@@ -391,6 +391,20 @@ Either way the *same* PoAI proof governs payment and slashing, so a user can pic
 a trust level anywhere from "decentralized with cryptographic recourse" to "as
 trusted as a centralized cloud" without changing the protocol.
 
+### Scope of network capacity and work claims
+
+A registered operator, node, device, eligible worker, active lease and
+verified computation are distinct states. A proof MUST identify the
+specific computation and supported verifier scope. A verified matrix
+operation does not by itself establish model quality, full training
+correctness, data rights, hardware ownership or availability for another
+job. Record model/artifact digest, lease, challenge or proof, verifier
+version, scope and outcome; reject replay or duplicate reward claims.
+Unsupported computation types MUST report their proof coverage rather
+than inherit the strongest proof tier. Use HIP-0121 for fleet capacity
+and metering; the reward standard governs compensation. Testnet evidence
+does not establish production settlement.
+
 ## Security Considerations
 
 - **Soundness.** Per challenge vector, a fabricated product is caught with

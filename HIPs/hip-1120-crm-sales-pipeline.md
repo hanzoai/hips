@@ -138,6 +138,22 @@ lineage: the entity model mirrors Twenty's standard objects — company, person,
 opportunity — with composite fields flattened to scalar document fields, so a
 migration is a column mapping. Nothing of Twenty's implementation is in the tree.
 
+### §7 Agentic CRM application profile
+
+The Base amendment remains authoritative. A managed CRM application
+MUST use the org's canonical customer, person, opportunity, activity,
+note and task records; no second sales system of record. The Solar CRM
+reference workflow MUST demonstrate creation, import/deduplication,
+pipeline movement, contact timeline, search, permission-scoped agent
+assistance, follow-up tasks, reporting and actual persisted readback.
+Use registered schema/base operations, Flow graphs, Tasks durable runs,
+Auto triggers and isolated authorized MCP tools. Agents may draft
+outreach and recommend next actions; external sends, sensitive changes
+and commitments require applicable consent and policy. A projection
+must not invent pipeline metrics or revenue. Preserve external IDs,
+reconcile connector retries, and test tenant isolation, cancellation,
+approval and recovery. No simulation can satisfy release acceptance.
+
 ## Rationale
 
 A module rather than an app, because nothing in a sales pipeline is unusual. The
