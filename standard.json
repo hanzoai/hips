@@ -1,47 +1,86 @@
 {
   "schema_version": "1.0.0",
   "name": "Hanzo OS Specification",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "hips": [
     "0000",
     "1400",
     "1401",
     "1402",
     "1403",
-    "1404"
+    "1404",
+    "1414"
   ],
   "layers": {
     "specification": {
       "repository": "hanzoai/hips",
-      "hips": ["0000", "1400"]
+      "hips": [
+        "0000",
+        "1400"
+      ]
     },
     "daemon": {
       "repository": "hanzoai/node",
-      "hips": ["1325", "1330", "1350", "1400"]
+      "hips": [
+        "1325",
+        "1330",
+        "1350",
+        "1400"
+      ]
     },
     "harness": {
       "repository": "hanzoai/kata",
-      "hips": ["1400", "1401", "1404"]
+      "hips": [
+        "1400",
+        "1401",
+        "1404"
+      ]
     },
     "engine": {
       "repository": "hanzoai/gen",
-      "hips": ["1330", "1400"]
+      "hips": [
+        "1330",
+        "1400"
+      ]
     },
     "sandbox": {
       "repository": "hanzoai/visor",
-      "hips": ["0053", "0123", "1172"]
+      "hips": [
+        "0053",
+        "0123",
+        "1172"
+      ]
     },
     "router": {
       "repository": "hanzoai/enso",
-      "hips": ["0510", "1401"]
+      "hips": [
+        "0510",
+        "1401"
+      ]
     },
     "evidence": {
       "repository": "hanzoai/audit",
-      "hips": ["1103", "1334", "1402"]
+      "hips": [
+        "1103",
+        "1334",
+        "1402"
+      ]
     },
     "research": {
       "repository": "hanzoai/research",
-      "hips": ["1145", "1334", "1401", "1403", "1404"]
+      "hips": [
+        "1145",
+        "1334",
+        "1401",
+        "1403",
+        "1404"
+      ]
+    },
+    "os-runtime": {
+      "repository": "hanzoai/os",
+      "hips": [
+        "1414"
+      ]
     }
   }
 }

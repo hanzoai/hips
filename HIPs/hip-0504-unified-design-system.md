@@ -62,6 +62,22 @@ Each phase builds green and passes the visual-regression gate before the next be
 - **Phase 1 — Brands.** `@luxfi/ui` and `@zooai/ui` become token/theme overlays on the new `@hanzo/ui`; brand-unique widgets re-expressed as substrate compositions.
 - **Phase 2 — Adopt.** Sites and apps move to the unified brand `ui` and inherit web / native / desktop.
 
+### Generated interfaces
+
+The renderer MUST support a versioned declarative view representation
+over the same registered components and token system. A view describes
+component identifiers, typed properties, layout, accessibility labels
+and declared bindings/actions; it MUST NOT carry executable script.
+Validate trees, limits and supported props before rendering. Preserve
+focus, keyboard navigation, reduced motion, contrast and responsive
+layout; unsupported components fail visibly or use an explicitly defined
+safe representation. First-party authored and generated views resolve
+to the same component definitions. HIP-0528 owns permissions, layer
+persistence, action dispatch, user approval and mod isolation; the
+rendering substrate MUST NOT create another authorization or storage
+model. Browser Linux windows are optional compatibility surfaces
+under HIP-1414, not the default rendering path.
+
 ## Conformance
 
 A package or app is conformant iff: it imports exactly one `ui` package (its brand's); it defines no component that already exists upstream; it contributes no brand-scoped substrate; and (for migration PRs) it passes the visual-regression gate. The `@hanzo/gui` developer reference is the gui-docs Architecture page; this HIP is the binding form.

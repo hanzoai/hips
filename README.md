@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 108 |
-| C++ | 1 | 2 | 0 | 309 |
-| Rust | 10 | 32 | 1 | 269 |
+| Go | 148 | 52 | 4 | 109 |
+| C++ | 1 | 2 | 0 | 310 |
+| Rust | 10 | 32 | 1 | 270 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -343,6 +343,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1411](./HIPs/hip-1411-hanzo-sound.md) | Hanzo Sound — Music and Audio Workstation | Standards Track | Application | Draft | - | - | - |
 | [HIP-1412](./HIPs/hip-1412-hanzo-dj.md) | Hanzo DJ — Live Mixing and Performance | Standards Track | Application | Draft | - | - | - |
 | [HIP-1413](./HIPs/hip-1413-hanzo-audio.md) | Hanzo Audio — Real-Time DSP and Synchronization | Standards Track | Core | Draft | - | - | - |
+| [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | Hanzo OS — Reproducible Native and Web Runtime | Standards Track | Infrastructure | Draft | - | - | - |
 
 ## HIP Process
 
@@ -438,7 +439,7 @@ Every HIP by number is indexed below. This is the order it is learnable in, deri
 
 | | Required by | |
 |:--|--:|:--|
-| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 28 | Hanzo Service Conventions |
+| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 29 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 26 | Secrets Management Standard |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 16 | Hanzo IAM Authentication Standard |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 16 | Post-Quantum Security for AI Infrastructure |

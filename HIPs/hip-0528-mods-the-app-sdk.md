@@ -855,6 +855,35 @@ on a mod sit under the operator's view of the capability that owns the row
 - The CI review job runs on every repository that calls `hanzoai/ci`'s build.
   Its output is an exit status, not yet §7's verdict record.
 
+### §12 Workspace profiles and generated views
+
+The single app shell MUST support personal and business workspace profiles
+over the same registered apps, capabilities and identity system. Switching
+profiles re-resolves IAM, scoped records, files, memory, settings, agent
+permissions, workflows and billing. Workspace-local layer patches and
+personalized views MUST NOT cross scopes implicitly. An organization may
+enforce its own signed app and policy layer; a personal customization
+cannot weaken that layer or grant authority. A profile is not a second
+runtime, separate product account or independent app catalog.
+
+An agent MAY produce declarative view trees consisting of registered
+component IDs, typed props, authorized data bindings, layout, actions and
+accessible labels. Treat all generated content as data, validate against
+the public component and action registry, impose tree/resource limits,
+and refuse unknown actions or capability escalation. No raw script or
+arbitrary network access follows from a view description. Read-only
+previews do not confer write permissions. Sensitive actions remain behind
+existing authorization and consent. Save a customization as a versioned
+layer patch or signed mod using the existing review, undo and audit
+mechanisms, not a second generative-UI store.
+
+Render first-party web applications directly through the design system.
+Optional Linux guest windows are a capability-scoped integration under
+HIP-1414, not a privileged mod or independent app shell. App manifests
+declare supported placement and required capabilities. Persisted runs
+and scheduled work use Tasks; closing a tab must not be portrayed as
+guaranteed local background execution.
+
 ## Rationale
 
 **One contract for the first party.** The alternative — first-party apps
