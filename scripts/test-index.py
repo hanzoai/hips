@@ -171,7 +171,7 @@ def main() -> int:
         clean = os.path.join(base, "clean")
         os.makedirs(clean)
         shutil.copytree(os.path.join(ROOT, "HIPs"), os.path.join(clean, "HIPs"))
-        for f in ("README.md", "vocabulary.json"):
+        for f in ("README.md", "vocabulary.json", "reading-paths.json"):
             shutil.copy(os.path.join(ROOT, f), clean)
         shutil.copytree(os.path.join(ROOT, "scripts"), os.path.join(clean, "scripts"))
 

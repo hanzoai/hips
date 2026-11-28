@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 import vocabulary from '../../vocabulary.json';
+import readingPaths from '../../reading-paths.json';
 
 export type Status = keyof typeof vocabulary.status;
 export type Type = keyof typeof vocabulary.type;
@@ -309,6 +310,17 @@ const HIP_CATEGORIES: CategoryMeta[] = [
     learnMore: 'One capability, one HIP (HIP-0139). HIP-1211 is the model API; HIP-1330 the agent loop; HIP-1332 Kai, the decision model, at POST /v1/decisions.',
     keyTopics: ['Capabilities', 'AI', 'Agents', 'Decisions', 'Commerce', 'Platform'],
   },
+  {
+    slug: 'open-intelligence',
+    name: 'Open Intelligence & Hanzo OS',
+    shortDesc: 'OS, creative products, generated UI and research',
+    description: 'Operating system conformance and runtime profiles, autonomous research, creative standards, design, browser and generative UI.',
+    range: [1400, 1499],
+    icon: 'layers',
+    color: 'slate',
+    learnMore: 'Start with HIP-1400 and HIP-1414 for conformance and runtime placement. Each editor and shared creative, audio and UI contract has its own specification.',
+    keyTopics: ['Hanzo OS', 'Creative', 'Generative UI', 'Research', 'Conformance'],
+  },
 ];
 
 function getAllHIPFiles(): string[] {
@@ -369,7 +381,10 @@ function readHIPFile(filename: string): HIPPage | null {
 function getHIPNumber(page: HIPPage): number {
   const hip = page.data.frontmatter.hip;
   if (typeof hip === 'number') return hip;
-  if (typeof hip === 'string') return parseInt(hip, 10) || 9999;
+  if (typeof hip === 'string') {
+    const n = parseInt(hip, 10);
+    return Number.isNaN(n) ? 9999 : n;
+  }
   return 9999;
 }
 
@@ -403,6 +418,18 @@ export const source = {
       .map(readHIPFile)
       .filter((page): page is HIPPage => page !== null)
       .sort((a, b) => getHIPNumber(a) - getHIPNumber(b));
+  },
+
+  getReadingPaths() {
+    const pages = new Map(this.getAllPages().map(page => [getHIPNumber(page), page]));
+    return readingPaths.map(path => ({
+      ...path,
+      pages: path.hips.map(number => {
+        const page = pages.get(number);
+        if (!page) throw new Error(`Reading path references missing HIP-${number}`);
+        return page;
+      }),
+    }));
   },
 
   getCategorizedPages(): HIPCategory[] {

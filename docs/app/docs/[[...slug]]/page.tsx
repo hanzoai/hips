@@ -1,4 +1,5 @@
 import { source } from '@/lib/source';
+import { ReadingPaths } from '@/components/reading-paths';
 import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -47,11 +48,13 @@ function DocsIndexPage() {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-4">All Hanzo Improvement Proposals</h1>
+      <h1 className="text-3xl font-bold mb-4">Hanzo Standards</h1>
       <p className="text-muted-foreground mb-8">
         Browse all {stats.total} proposals organized by category. Use the sidebar to navigate
         or press <kbd className="px-2 py-0.5 rounded bg-accent text-xs font-mono">Ctrl+K</kbd> to search.
       </p>
+
+      <ReadingPaths />
 
       {/* Quick Stats */}
       <div className="grid grid-cols-4 gap-4 mb-12 p-4 rounded-lg border border-border bg-card">
@@ -67,6 +70,7 @@ function DocsIndexPage() {
         ))}
       </div>
 
+      <h2 className="text-2xl font-bold mb-6">Complete numerical reference</h2>
       {/* Categories */}
       {categories.map((cat) => (
         <section key={cat.name} className="mb-12">
@@ -224,10 +228,12 @@ export default async function Page({ params }: PageProps) {
           remarkPlugins={[remarkGfm]}
           components={{
             a: ({ href, children }) => {
-              const isExternal = href?.startsWith('http');
+              const relativeHIP = href?.match(/^\.\/?(hip-\d{4}-[a-z0-9-]+)\.md(#[^ ]*)?$/);
+              const target = relativeHIP ? `/docs/${relativeHIP[1]}${relativeHIP[2] || ''}` : href;
+              const isExternal = target?.startsWith('http');
               return (
                 <a
-                  href={href}
+                  href={target}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
                   className="inline-flex items-center gap-1"

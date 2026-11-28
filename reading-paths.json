@@ -1,0 +1,146 @@
+[
+  {
+    "title": "1. Understand the system",
+    "description": "Start with the map, then learn the invariants of identity, capabilities and composition.",
+    "hips": [
+      0,
+      1400,
+      139,
+      106,
+      26,
+      519,
+      527,
+      119,
+      128,
+      130
+    ]
+  },
+  {
+    "title": "2. Understand intelligence",
+    "description": "Learn the model families, routing, decisions, local inference and memory.",
+    "hips": [
+      511,
+      39,
+      904,
+      510,
+      1332,
+      43,
+      1211,
+      522,
+      526,
+      524
+    ]
+  },
+  {
+    "title": "3. Execute durable work",
+    "description": "Compose agents, tools, graphs, triggers and recovery without duplicating the runtime.",
+    "hips": [
+      9,
+      1210,
+      10,
+      300,
+      1213,
+      1061,
+      1062,
+      1064,
+      1063,
+      1347,
+      1330
+    ]
+  },
+  {
+    "title": "4. Use and extend the operating system",
+    "description": "Understand placement, native and web execution, application shells and generated interfaces.",
+    "hips": [
+      1414,
+      504,
+      528,
+      1415,
+      1417,
+      1350,
+      1337
+    ]
+  },
+  {
+    "title": "5. Create with editable applications",
+    "description": "Learn the shared project model, studio, design, image, video and real-time audio editors.",
+    "hips": [
+      1406,
+      506,
+      1416,
+      1407,
+      1408,
+      1409,
+      1410,
+      1413,
+      1411,
+      1412
+    ]
+  },
+  {
+    "title": "6. Run a personal or agentic business",
+    "description": "Workspaces, collaboration, CRM, commerce, company operations and entitlements.",
+    "hips": [
+      521,
+      1048,
+      1107,
+      1120,
+      1220,
+      1223,
+      903,
+      1312,
+      1181,
+      1202
+    ]
+  },
+  {
+    "title": "7. Operate infrastructure and sovereign compute",
+    "description": "Build the cloud, durable data, isolated hosts, network, verified capacity and metering.",
+    "hips": [
+      117,
+      1104,
+      1342,
+      1343,
+      123,
+      121,
+      1325,
+      1172,
+      1173,
+      901,
+      96,
+      1313
+    ]
+  },
+  {
+    "title": "8. Research, evaluate and improve",
+    "description": "Train models, qualify evidence, reproduce discoveries and evolve the system safely.",
+    "hips": [
+      1333,
+      129,
+      1105,
+      1103,
+      1334,
+      1401,
+      1402,
+      1403,
+      1404,
+      1348
+    ]
+  },
+  {
+    "title": "9. Contribute and govern",
+    "description": "Learn open-source ownership, release practices, security, and sustainability.",
+    "hips": [
+      135,
+      137,
+      36,
+      74,
+      5,
+      143,
+      200,
+      201,
+      251,
+      1405
+    ]
+  }
+]
