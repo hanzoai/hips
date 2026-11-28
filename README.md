@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 100 |
-| C++ | 1 | 2 | 0 | 301 |
-| Rust | 10 | 32 | 1 | 261 |
+| Go | 148 | 52 | 4 | 108 |
+| C++ | 1 | 2 | 0 | 309 |
+| Rust | 10 | 32 | 1 | 269 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -335,6 +335,14 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1403](./HIPs/hip-1403-autonomous-scientific-research-protocol.md) | Autonomous Scientific Research Protocol | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1404](./HIPs/hip-1404-errors-become-fixes.md) | Errors Become Fixes | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1405](./HIPs/hip-1405-unified-global-analytics.md) | Hanzo Unified Global Analytics | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | Hanzo Creative — Shared Standard Library | Standards Track | Core | Draft | - | - | - |
+| [HIP-1407](./HIPs/hip-1407-hanzo-image.md) | Hanzo Image — Layered Image Editing | Standards Track | Application | Draft | - | - | - |
+| [HIP-1408](./HIPs/hip-1408-hanzo-film.md) | Hanzo Film — Nonlinear Editing | Standards Track | Application | Draft | - | - | - |
+| [HIP-1409](./HIPs/hip-1409-hanzo-effects.md) | Hanzo Effects — Motion and Compositing | Standards Track | Application | Draft | - | - | - |
+| [HIP-1410](./HIPs/hip-1410-hanzo-clips.md) | Hanzo Clips — Conversational Video Editing | Standards Track | Application | Draft | - | - | - |
+| [HIP-1411](./HIPs/hip-1411-hanzo-sound.md) | Hanzo Sound — Music and Audio Workstation | Standards Track | Application | Draft | - | - | - |
+| [HIP-1412](./HIPs/hip-1412-hanzo-dj.md) | Hanzo DJ — Live Mixing and Performance | Standards Track | Application | Draft | - | - | - |
+| [HIP-1413](./HIPs/hip-1413-hanzo-audio.md) | Hanzo Audio — Real-Time DSP and Synchronization | Standards Track | Core | Draft | - | - | - |
 
 ## HIP Process
 
@@ -430,7 +438,7 @@ Every HIP by number is indexed below. This is the order it is learnable in, deri
 
 | | Required by | |
 |:--|--:|:--|
-| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 27 | Hanzo Service Conventions |
+| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 28 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 26 | Secrets Management Standard |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 16 | Hanzo IAM Authentication Standard |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 16 | Post-Quantum Security for AI Infrastructure |
@@ -450,6 +458,7 @@ Every HIP by number is indexed below. This is the order it is learnable in, deri
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 7 | Research — The Unified Research Runtime |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 7 | Hanzo AI Architecture & Framework |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
+| [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 6 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 6 | Payment Processing Standard |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 6 | Hanzo Sovereign L1 Chain Architecture |
