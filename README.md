@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 109 |
-| C++ | 1 | 2 | 0 | 310 |
-| Rust | 10 | 32 | 1 | 270 |
+| Go | 148 | 52 | 4 | 110 |
+| C++ | 1 | 2 | 0 | 311 |
+| Rust | 10 | 32 | 1 | 271 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -344,6 +344,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1412](./HIPs/hip-1412-hanzo-dj.md) | Hanzo DJ — Live Mixing and Performance | Standards Track | Application | Draft | - | - | - |
 | [HIP-1413](./HIPs/hip-1413-hanzo-audio.md) | Hanzo Audio — Real-Time DSP and Synchronization | Standards Track | Core | Draft | - | - | - |
 | [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | Hanzo OS — Reproducible Native and Web Runtime | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | Generative UI Protocol (A2UI 1.0) | Standards Track | Interface | Draft | - | - | - |
 
 ## HIP Process
 
@@ -450,6 +451,7 @@ Every HIP by number is indexed below. This is the order it is learnable in, deri
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 9 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 9 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
+| [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 9 | Responsible AI Principles and Commitments |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 8 | Kai — The Decision Model and the Decision Plane |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
@@ -458,15 +460,16 @@ Every HIP by number is indexed below. This is the order it is learnable in, deri
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 8 | One Identity Boundary |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 7 | Research — The Unified Research Runtime |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 7 | Hanzo AI Architecture & Framework |
+| [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
-| [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 6 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 6 | Payment Processing Standard |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 6 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 6 | Audit — The Tamper-Evident Trail |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 6 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 6 | CI/CD Build System Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
+| [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 5 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |

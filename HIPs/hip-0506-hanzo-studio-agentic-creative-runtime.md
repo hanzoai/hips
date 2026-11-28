@@ -165,14 +165,24 @@ reconciliation. Existing connector runtime owns credentials, not creative nodes.
 
 ### 6. UI, CLI and SDK projections
 
-The shared Hanzo UI/design system governs navigation, typography, dark theme,
-identity, accessibility, keyboard interaction and responsive layouts. Studio
-provides a chat-first home, asset/project browser, presets, review and
-Advanced Flow canvas. Image, Film, Effects, Clips, Sound and DJ expose specialized
-editor layouts with the same assets and history; Chat returns editable projects
-when the capability exists. User-visible capability badges distinguish native,
-headless, local, browser and cloud support. Render and automation status MUST
-reflect actual durable state, not progress animations unrelated to execution.
+Studio and all six integrated editor workspaces (Image, Film, Effects, Clips,
+Sound, and DJ) MUST conform to [HIP-0504 — Unified Cross-Platform Design System](./hip-0504-unified-design-system.md)
+(`@hanzo/ui`, `@hanzo/gui`, `@hanzo/design`, and unified Hanzo Settings) for
+all user-facing chrome, shells, menus, inspectors, dialogs, typography, dark
+theme, identity, accessibility, keyboard interaction, and responsive layouts,
+with zero upstream third-party branding and preserved open-source legal notices.
+High-FPS domain viewports (GPU/WebGPU canvases, monitors, waveforms, piano
+rolls) MAY render inside dedicated canvas viewports while all surrounding chrome
+and controls conform to `HIP-0504`. Agent-generated parameter panels, workflow
+questionnaires, and review controls MUST render natively via `@hanzo/ui/a2ui`
+per [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
+without blocking real-time render or audio threads. Studio provides a chat-first
+home, asset/project browser, presets, review and Advanced Flow canvas. Image,
+Film, Effects, Clips, Sound and DJ expose specialized editor layouts with the
+same assets and history; Chat returns editable projects when the capability
+exists. User-visible capability badges distinguish native, headless, local,
+browser and cloud support. Render and automation status MUST reflect actual
+durable state, not progress animations unrelated to execution.
 
 The existing `hanzo studio` CLI remains the entry point for creative catalog
 and workflows; generated typed SDK/CLI/MCP projections MUST expose editor and
@@ -239,7 +249,7 @@ cross-tenant data through caches, previews, render queues or error messages.
 - HIP-0106 — Plugin Contract
 - HIP-0117 — Cloud-in-a-Box
 - HIP-0128 — Resource Surface Standard
-- HIP-0504 — Unified Design System
+- [HIP-0504 — Unified Cross-Platform Design System](./hip-0504-unified-design-system.md)
 - HIP-0511 — Model Families
 - HIP-1061 — MQ
 - HIP-1062 — Workflow
@@ -251,6 +261,7 @@ cross-tenant data through caches, previews, render queues or error messages.
 - HIP-1342 — Disk
 - HIP-1343 — Visor
 - HIP-1347 — Event-Driven Agent Reliability
+- [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
 
 ## Copyright
 

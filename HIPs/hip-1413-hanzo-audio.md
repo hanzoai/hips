@@ -31,6 +31,11 @@ Audio callbacks MUST NOT allocate unbounded memory, block on locks, perform
 disk/network IO, wait for model inference or invoke durable task APIs.
 Use bounded preallocated buffers and nonblocking control/event queues;
 apply parameter and graph changes at safe boundaries with smoothing.
+Editor UI shells ([HIP-0504](./hip-0504-unified-design-system.md)) and
+generative UI panels ([HIP-1415](./hip-1415-generative-ui-a2ui-protocol.md))
+MUST communicate with the DSP engine exclusively through these nonblocking
+parameter/command rings on the UI side; audio callbacks MUST NEVER wait on UI
+rendering, A2UI surface reconciliation, or agent calls.
 Support device enumeration, routing, capture, playback, monitoring, resampling,
 gain/pan, mixing, metering, EQ/dynamics, delay/reverb, time stretch/pitch
 and offline rendering using the same declared DSP semantics. Distinguish
@@ -93,7 +98,8 @@ Validate all asset and project references against IAM, isolate untrusted media a
 - HIP-1064 — Flow
 - HIP-1062 — Workflow
 - HIP-0010 — MCP
-- HIP-0504 — Unified Design System
+- [HIP-0504 — Unified Cross-Platform Design System](./hip-0504-unified-design-system.md)
+- [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
 
 ## Copyright
 

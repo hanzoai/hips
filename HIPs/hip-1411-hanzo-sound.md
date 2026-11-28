@@ -6,7 +6,7 @@ type: Standards Track
 category: Application
 status: Draft
 created: 2026-11-28
-requires: HIP-1406, HIP-1413
+requires: HIP-1406, HIP-1413, HIP-0504, HIP-1415
 ---
 
 # HIP-1411: Hanzo Sound — Music and Audio Workstation
@@ -80,8 +80,15 @@ Expose the same typed, versioned commands through the UI, SDK, CLI, MCP and Flow
 unsupported operations fail closed and MUST NOT be advertised as shipped.
 Honor local-only execution and project revision/authorization constraints.
 Use Hanzo branding exclusively on product surfaces; retain required upstream
-legal attribution in notices. Publish real end-to-end fixtures, supported
-platform/format matrix, pinned engine versions, hashes and run receipts.
+legal attribution in notices. All application chrome, mixer/inspector shells,
+transport controls, dialogs, and unified Hanzo Settings MUST conform to
+[HIP-0504](./hip-0504-unified-design-system.md) (GPU/canvas viewports permitted
+for high-FPS waveforms, piano rolls, and meters), and agent-generated rack,
+synth, and mix panels MUST render via `@hanzo/ui/a2ui` per
+[HIP-1415](./hip-1415-generative-ui-a2ui-protocol.md), communicating with the
+`HIP-1413` DSP engine exclusively through lock-free parameter rings so UI
+reconciliation never blocks audio callbacks. Publish real end-to-end fixtures,
+supported platform/format matrix, pinned engine versions, hashes and run receipts.
 
 ## Security Considerations
 
@@ -95,7 +102,8 @@ Validate all asset and project references against IAM, isolate untrusted media a
 - HIP-1064 — Flow
 - HIP-1062 — Workflow
 - HIP-0010 — MCP
-- HIP-0504 — Unified Design System
+- [HIP-0504 — Unified Cross-Platform Design System](./hip-0504-unified-design-system.md)
+- [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
 
 ## Copyright
 
