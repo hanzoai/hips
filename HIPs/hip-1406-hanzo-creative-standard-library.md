@@ -116,6 +116,13 @@ commands and unsupported commands; no promise that every UI action is headless.
 Preview APIs MUST expose frames, regions, contact sheets, audio waveforms and
 structured edit diffs where supported. Agents MUST inspect rendered results
 when validating visual edits. Undo history and project recovery are first-class.
+Interactive editor shells, inspectors, dialogs and settings built over this
+library MUST conform to [HIP-0504 — Unified Cross-Platform Design System](./hip-0504-unified-design-system.md)
+(`@hanzo/ui`, `@hanzo/gui`, `@hanzo/design`, unified Hanzo Settings), and
+agent-generated control panels MUST project through `@hanzo/ui/a2ui` per
+[HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md),
+dispatching the same typed command registry without blocking real-time render
+or audio threads.
 
 Each adapter MUST publish its capability matrix, supported native snapshots,
 interchange loss reports, runtime requirements and version. Use approved
@@ -158,7 +165,8 @@ Validate all asset and project references against IAM, isolate untrusted media a
 - HIP-1064 — Flow
 - HIP-1062 — Workflow
 - HIP-0010 — MCP
-- HIP-0504 — Unified Design System
+- [HIP-0504 — Unified Cross-Platform Design System](./hip-0504-unified-design-system.md)
+- [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
 
 ## Copyright
 

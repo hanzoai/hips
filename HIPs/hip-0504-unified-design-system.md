@@ -14,7 +14,11 @@ requires: HIP-0036
 
 ## Abstract
 
-This proposal defines the canonical design-system architecture for every Hanzo, Lux, and Zoo surface — web, native (React Native / Expo), and desktop (Tauri). It establishes one substrate (`@hanzo/gui`), one component library (`@hanzo/ui`), and brands as values (`@luxfi/ui`, `@zooai/ui`) rather than forks. A component is defined once, themed many times, and rendered everywhere. The standard is binding: per-brand component forks and brand-scoped substrates are non-conformant.
+This proposal defines the canonical design-system architecture for every Hanzo, Lux, and Zoo surface — web, native (React Native / Expo), and desktop (Tauri). It establishes one substrate (`@hanzo/gui`), one component library (`@hanzo/ui`), one semantic token layer (`@hanzo/design`), and brands as values (`@luxfi/ui`, `@zooai/ui`) rather than forks. A component is defined once, themed many times, and rendered everywhere — across greenfield apps, adopted/forked open-source applications, and agent-generated surfaces (`HIP-1415`). The standard is binding: per-brand component forks, brand-scoped substrates, and un-themed upstream UI chrome are non-conformant.
+
+## Motivation
+
+Maintaining separate component forks per brand or preserving disparate upstream UI toolkits inside adopted applications fractures keyboard shortcuts, dark/light theming, accessibility, settings persistence, and security review. Converging every product shell, inspector, dialog, settings panel, and agent-generated surface onto one token-driven design system makes every Hanzo application cohesive and keeps visual, accessibility, and security updates centralized.
 
 ## Specification
 
@@ -62,7 +66,16 @@ Each phase builds green and passes the visual-regression gate before the next be
 - **Phase 1 — Brands.** `@luxfi/ui` and `@zooai/ui` become token/theme overlays on the new `@hanzo/ui`; brand-unique widgets re-expressed as substrate compositions.
 - **Phase 2 — Adopt.** Sites and apps move to the unified brand `ui` and inherit web / native / desktop.
 
-### Generated interfaces
+### Adopted & Forked Open-Source Applications
+
+Every Hanzo product — whether built greenfield or adopted/forked from upstream open-source projects, including the Creative Suite (Image, Film, Effects, Clips, Sound, DJ), Studio, Flow, Dev, Bot, Team, and Platform — MUST converge its user-facing presentation layer onto this standard:
+
+1. **Unified chrome and tokens.** All application shells, menus, toolbars, inspectors, property panels, modals, dialogs, typography, and semantic design tokens MUST converge onto `@hanzo/ui`, `@hanzo/gui`, and `@hanzo/design`.
+2. **Unified Settings.** Product preferences, account/workspace identity, model/provider configuration, keyboard shortcuts, and diagnostics MUST converge onto unified **Hanzo Settings** (`@hanzo/dev` / `@hanzo/settings`). Parallel per-app settings stores or independent login/account chrome are non-conformant.
+3. **Zero upstream branding, intact legal attribution.** Shipped Hanzo product surfaces MUST contain zero upstream third-party branding and zero un-themed upstream UI frameworks. Legally required upstream copyright, license, and attribution notices MUST be preserved intact in **About / Open-Source Licenses** and source legal files, while maintaining strict license boundaries between permissive core packages (MIT/Apache-2.0) and excluded copyleft upstreams.
+4. **High-FPS domain viewports.** Domain-specialized high-FPS viewports — including WebGL/WebGPU canvases, shader compositors, waveform and piano-roll renderers, video monitors, and scrubbers — MAY render directly inside GPU or canvas viewports to meet real-time frame and latency budgets, provided ALL surrounding application chrome, inspectors, dialogs, settings, and AI generative controls conform to this HIP and [HIP-1415](./hip-1415-generative-ui-a2ui-protocol.md).
+
+### Generated interfaces and Generative UI (HIP-1415)
 
 The renderer MUST support a versioned declarative view representation
 over the same registered components and token system. A view describes
@@ -78,13 +91,28 @@ rendering substrate MUST NOT create another authorization or storage
 model. Browser Linux windows are optional compatibility surfaces
 under HIP-1414, not the default rendering path.
 
+The canonical wire protocol and renderer for declarative generated interfaces is
+**`@hanzo/ui/a2ui`** as specified in [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md):
+
+1. Every conforming Hanzo product surface that hosts agent interaction MUST support on-demand declarative generative panels and controls via `@hanzo/ui/a2ui` over the allowlisted `@hanzo/ui` / `@hanzo/gui` / `@hanzo/design` token catalog (zero `eval`, zero raw HTML injection), inheriting the active brand and dark/light theme automatically.
+2. Domain-specific generative controls (creative inspectors, DAW rack strips, timeline/render sheets, research comparators) MUST extend `defaultA2UICatalog` under the `HIP-1415` zero-trust contract rather than embedding untrusted iframes or bespoke widget frameworks.
+3. When bound to real-time creative or audio engines (`HIP-1413`), generative UI reconciliation MUST execute asynchronously on the UI thread and communicate strictly via lock-free parameter/command rings without blocking DSP or frame render threads.
+
 ## Conformance
 
-A package or app is conformant iff: it imports exactly one `ui` package (its brand's); it defines no component that already exists upstream; it contributes no brand-scoped substrate; and (for migration PRs) it passes the visual-regression gate. The `@hanzo/gui` developer reference is the gui-docs Architecture page; this HIP is the binding form.
+A package or app is conformant iff: it imports exactly one `ui` package (its brand's); it defines no component that already exists upstream; it contributes no brand-scoped substrate; adopted/forked products converge all surrounding chrome, inspectors, dialogs, and Settings onto `@hanzo/ui` + `@hanzo/design` + unified Hanzo Settings with zero third-party branding outside legal notices; agent-capable surfaces render declarative panels via `@hanzo/ui/a2ui` (`HIP-1415`); and (for migration PRs) it passes the visual-regression gate. The `@hanzo/gui` developer reference is the gui-docs Architecture page; this HIP is the binding form.
 
 ## Security Considerations
 
-The web3 substrate (`@hanzo/gui-web3`) is the single place key-handling primitives (wallet connect, hardware-wallet bridge, address entry) live, so security review and supply-chain scrutiny concentrate on one audited module rather than N brand forks. Brand packages, holding only tokens and compositions, carry no key-handling surface.
+The web3 substrate (`@hanzo/gui-web3`) is the single place key-handling primitives (wallet connect, hardware-wallet bridge, address entry) live, so security review and supply-chain scrutiny concentrate on one audited module rather than N brand forks. Brand packages, holding only tokens and compositions, carry no key-handling surface. Agent-generated panels rendered via `@hanzo/ui/a2ui` (`HIP-1415`) enforce an allowlisted declarative catalog with zero `eval`, zero raw HTML injection, safe URL/JSON-Pointer validation, and scoped `action.event.context` submission under `HIP-0528` authorization.
+
+## References
+
+- [HIP-0036 — CI/CD Build System Standard](./hip-0036-ci-cd-build-system-standard.md)
+- [HIP-0528 — Mods: The App SDK](./hip-0528-mods-the-app-sdk.md)
+- [HIP-1413 — Hanzo Audio — Real-Time DSP and Synchronization](./hip-1413-hanzo-audio.md)
+- [HIP-1414 — Hanzo OS — Native and Web Runtime](./hip-1414-hanzo-os-runtime.md)
+- [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
 
 ## Copyright
 
