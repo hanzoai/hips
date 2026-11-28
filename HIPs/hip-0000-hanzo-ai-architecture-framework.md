@@ -7,335 +7,138 @@ status: Living
 created: 2024-12-20
 ---
 
-
-
 # HIP-0000: Hanzo AI Architecture & Framework
 
 ## Abstract
 
-This document outlines the Hanzo AI architecture, development framework, and the Hanzo Improvement Proposal (HIP) process. It serves as the foundational reference for understanding Hanzo's AI infrastructure, multimodal capabilities, and community governance model.
+Hanzo is an open intelligence operating environment for people, organizations,
+and autonomous workloads. This living map explains how its pieces fit together
+and how to learn the standards. It is not a second normative specification or
+a statement that all proposed features are deployed. Each capability and
+product has an owning HIP; the machine-readable conformance manifest is
+[HIP-1400](./hip-1400-os-conformance-and-specification-manifest.md). The implementation and release evidence for each component is
+separate from its design.
 
-## Hanzo AI Overview
+## The mental model
 
-### Evolution: From Web2.0 to Blockchain AI
+Start with a person or organization that owns a workspace. The workspace
+contains editable applications, records, files and authorized agents. Agents
+use the same tools and permissions as people, while durable execution can
+continue on an authorized host after an interactive session ends. Intelligence
+is selected for the job; policy determines what it is allowed to do. The system
+can run on a local machine, in a browser, on a managed host, or across authorized
+network compute. Those are placement options, not independent products or
+identity systems.
 
-Hanzo began as **hanzo.ai** in the Web2.0 era, pioneering AI infrastructure and services. We've now evolved to **hanzo.network**, launching initially as L2 on Lux Network with a clear path to sovereign L1 status, bringing our AI expertise to the blockchain ecosystem.
-
-**Timeline:**
-- **Web2.0 Era (hanzo.ai)**: AI infrastructure, enterprise services, and foundational model development
-- **Blockchain Launch (hanzo.network)**: Initial L2 deployment on Lux Network
-- **Sovereignty Upgrade**: Forthcoming transition to full sovereign L1
-- **Current Architecture**: Hybrid web2/web3 with progressive decentralization
-
-### Current Architecture
-
-Hanzo operates as an L2 on Lux Network with a sovereign L1 upgrade path:
-
-**Phase 1 (Live Now)**: 
-- L2 EVM chain deployed on Lux Network
-- AI infrastructure and $AI tokenomics active
-- Integration with Lux infrastructure services
-
-**Phase 2 (Next)**: 
-- HMM chain launch with native DEX functionality
-- Sovereign L1 upgrade maintaining Lux integration
-
-**Key Components:**
-1. **Blockchain**: L2 on Lux Network → Sovereign L1 (next)
-2. **HMM DEX**: Native exchange for AI compute resources
-3. **AI Models**: Multimodal (text/vision/audio/3D)
-4. **Ownership**: Per-user model forks as assets
-5. **Security**: Quantum-safe via Lux Q-Chain rollups
-6. **Token**: $AI for governance, compute, training
-
-**Lux Infrastructure** (see [Lux LIPs](https://github.com/luxfi/LIPs)):
-- **Wallet**: Multi-sig via Lux Safe (LIP-1)
-- **Exchange**: $AI trading on lux.exchange (LIP-2)
-- **Bridge**: Cross-chain via Lux Bridge (LIP-3)
-- **Identity**: SSO via Lux ID (LIP-4)
-- **Consensus**: Quasar photonic selection (LIP-5)
-
-### Technical Architecture
-
-```yaml
-Current Status: L2 EVM chain on Lux Network (Live)
-Next Phase: HMM chain launch with sovereign L1 upgrade
-Consensus: Proof of Compute (PoC) - miners provide compute
-Block Time: 2 seconds
-Finality: Instant (single-slot)
-Validators: Compute providers with GPU resources
-Native Token: $AI
-Quantum Safety: Lux Network Q-Chain quantum rollups
-Compute DEX: HMM (Hanzo Market Maker) for AI resources
-
-Upgrade Path:
-  Phase 1 (Live): L2 EVM chain on Lux
-  Phase 2 (Next): HMM chain + Sovereign L1
+```text
+People and organizations
+  Personal OS / Business OS — one shell, distinct scoped workspaces
+    Apps / generated views / Mods / CLI / SDK
+      Agents / tools / model routing / decisions
+        Flow graphs / Tasks runs / Auto triggers / messaging
+          Records / files / memory / evidence / authorization
+            Native / web / isolated workers / authorized compute fleet
 ```
 
-### Proof of Compute (PoC) Consensus
+The layers are contracts, not a mandatory synchronous call stack. Interactive
+editing and real-time audio stay local; durable workflows and managed jobs use
+the execution plane. Policies and identity apply at every boundary.
 
-Hanzo uses Proof of Compute where miners provide AI compute resources to secure the network:
+## Learning order
 
-```yaml
-PoC Protocol:
-  - Compute Mining: Miners provide GPU/TPU resources for AI tasks
-  - Work Validation: Cryptographic proof of computation performed
-  - Rewards: $AI tokens for validated compute contributions
-  - Quality Metrics: Performance-based reward adjustments
-  - Resource Types:
-    - Model training compute
-    - Inference serving
-    - Fine-tuning operations
-    - Embedding generation
-```
+The guided reading-path catalog in the repository is an editorial projection of
+the HIP corpus. Follow the conceptual order on the [standards overview](https://hips.hanzo.ai/docs),
+then follow each HIP's declared prerequisites as needed. Numbers are stable
+addresses, not a curriculum or release sequence.
 
-### Quantum Safety via Q-Chain
+| Layer | Start here | What you learn |
+|---|---|---|
+| Foundations | [HIP-0139](./hip-0139-capability.md) · [HIP-0106](./hip-0106-hanzo-plugin-contract.md) · [HIP-0026](./hip-0026-identity-access-management-standard.md) · [HIP-0527](./hip-0527-tenancy.md) · [HIP-0128](./hip-0128-resource-surface-standard.md) | One capability, one contract; identity, tenancy and composition. |
+| Intelligence | [HIP-0511](./hip-0511-model-families.md) · [HIP-0039](./hip-0039-zen-model-architecture.md) · [HIP-0510](./hip-0510-enso-learned-router.md) · [HIP-1332](./hip-1332-kai-the-decision-model.md) · [HIP-0043](./hip-0043-llm-inference-engine-standard.md) · [HIP-0526](./hip-0526-semantic-memory.md) | Zen generates, Enso routes, Kai decides; Engine executes models and memory holds scoped context. |
+| Execution | [HIP-1210](./hip-1210-agents-define-run-keep.md) · [HIP-1213](./hip-1213-tools-the-tool-plane.md) · [HIP-1062](./hip-1062-tasks-the-durable-run.md) · [HIP-1064](./hip-1064-flow-the-canvas-plane.md) · [HIP-1063](./hip-1063-auto-flows-that-run-themselves.md) | Agents invoke tools, Flow authors graphs, Tasks owns runs, Auto owns triggers. |
+| Application environment | [HIP-1414](./hip-1414-hanzo-os-runtime.md) · [HIP-0528](./hip-0528-mods-the-app-sdk.md) · [HIP-0504](./hip-0504-unified-design-system.md) · [HIP-1415](./hip-1415-generative-ui-a2ui-protocol.md) | Native/web runtimes, workspace shell, extensions, components and generated views. |
+| Creative applications | [HIP-1406](./hip-1406-hanzo-creative-standard-library.md) · [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md) · [HIP-1416](./hip-1416-hanzo-design.md) · [HIP-1413](./hip-1413-hanzo-audio.md) | Shared editable resources, catalog, design and real-time processing; editor HIPs own their semantics. |
+| Business applications | [HIP-1048](./hip-1048-team.md) · [HIP-1107](./hip-1107-bot-runs-on-a-surface.md) · [HIP-1120](./hip-1120-crm-sales-pipeline.md) · [HIP-1220](./hip-1220-commerce-the-merchant-half.md) · [HIP-0903](./hip-0903-agentic-company.md) | Collaboration, durable agents, customer records, commerce and autonomous company policy. |
+| Infrastructure | [HIP-0117](./hip-0117-cloud-in-a-box.md) · [HIP-1104](./hip-1104-base-hosted-backend.md) · [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) · [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) · [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md) · [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) | Cloud, records, files, isolated execution and authorized fleet. |
+| Research and proof | [HIP-1333](./hip-1333-train-one-endpoint-for-training.md) · [HIP-1334](./hip-1334-research-unified-runtime.md) · [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) · [HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) · [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) · [HIP-1105](./hip-1105-benchmark-measurement-arena.md) | Training, reproducible experiments, evolution, scoped proof and measured performance. |
 
-Hanzo achieves full quantum safety through Lux Network's Q-Chain quantum rollups:
+## Ownership and decomplection
 
-```yaml
-Q-Chain Integration:
-  - Quantum Rollups: All transactions quantum-resistant
-  - PQC Algorithms: NIST-approved ML-KEM/ML-DSA
-  - Cross-Chain Security: Quantum safety across EVM and HMM chains
-  - Future-Proof: Ready for quantum computing era
-  - Zero-Knowledge: Optional ZK proofs for privacy
-```
+| Concern | Owner | It does not own |
+|---|---|---|
+| Identity and scope | [HIP-0026](./hip-0026-identity-access-management-standard.md), [HIP-0519](./hip-0519-one-identity-boundary.md), [HIP-0527](./hip-0527-tenancy.md) | A second login or tenant directory per app |
+| Model generation | [HIP-0039](./hip-0039-zen-model-architecture.md) | Routing, decision authority or billing |
+| Model selection | [HIP-0510](./hip-0510-enso-learned-router.md) | Permission to violate locality or policy |
+| Structured decisions | [HIP-1332](./hip-1332-kai-the-decision-model.md) | Generative text or permission escalation |
+| Durable runs | [HIP-1062](./hip-1062-tasks-the-durable-run.md) | Graph editing, triggers or UI session state |
+| Workflow graphs | [HIP-1064](./hip-1064-flow-the-canvas-plane.md) | A second authoritative run store |
+| Triggers | [HIP-1063](./hip-1063-auto-flows-that-run-themselves.md) | A second workflow engine |
+| Application shell | [HIP-0528](./hip-0528-mods-the-app-sdk.md) | A second identity system or rendering protocol |
+| UI substrate | [HIP-0504](./hip-0504-unified-design-system.md) | Application permissions or persistent mods |
+| Generative UI | [HIP-1415](./hip-1415-generative-ui-a2ui-protocol.md) | Arbitrary executable code or authority |
+| Creative types and commands | [HIP-1406](./hip-1406-hanzo-creative-standard-library.md) | Editor-specific semantics or a second catalog |
+| Studio | [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md) | A second graph engine or product specification |
+| Native and web distribution | [HIP-1414](./hip-1414-hanzo-os-runtime.md) | A second app ecosystem or model gateway |
+| Research and evidence | [HIP-1334](./hip-1334-research-unified-runtime.md), [HIP-1103](./hip-1103-audit-tamper-evident-trail.md), [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) | Unverified release claims or autonomous promotion |
 
-### HMM Native DEX
+For public interface ownership and compatibility, read [HIP-0135](./hip-0135-what-is-public.md) and
+[HIP-0139](./hip-0139-capability.md). A published HIP number stays bound to its concept; the corpus
+can remove obsolete text and retire redundant proposals only when the
+successor preserves required semantics, dependencies and references.
+The repository's process and generated index are the authority for status
+and retirement, not an older lifecycle copied into this overview.
 
-The **HMM (Hanzo Market Maker)** is our native decentralized exchange specifically designed for AI compute resources:
+## Expansion order
 
-```yaml
-HMM Features:
-  - Compute Resource Trading: Buy/sell GPU time, model inference, training slots
-  - Dynamic Pricing: Market-based pricing for AI compute
-  - Resource Pools: Liquidity pools for different compute types
-  - Instant Settlement: Sub-second compute allocation
-  - Quality Metrics: Performance-based pricing adjustments
-  - Cross-Chain Bridge: Access compute from Lux, Ethereum, and other chains
-  - Quantum-Safe: All transactions protected by Q-Chain
-```
+This is a dependency-aware implementation sequence, not a release calendar.
+Each increment must have an independently verifiable working vertical slice.
 
-## Architecture Components
+1. **Foundations:** establish identity, scope, capability and conformance
+   manifests, isolated execution, records, files and verified recovery.
+2. **Intelligence and tools:** qualify Zen/Enso/Kai and local/remote placement,
+   typed tools, memory and authorization. Measure real supported hardware.
+3. **Durable work:** qualify an agent run, graph, trigger, approval, retry,
+   cancellation and recovery against the same authoritative history.
+4. **Application environment:** qualify the common shell, personal/business
+   scopes, generated views and mod lifecycle. Add browser-native execution
+   first, optional Linux guest compatibility and native boot independently.
+5. **Products:** implement editable creative applications and live audio;
+   prove the CRM, commerce and Team/Bot vertical slices against real state.
+6. **Sovereign scale:** qualify fleet enrollment, placement, metering,
+   proof coverage, distributed training, privacy and verified capacity.
+7. **Recursive improvement:** retain hypotheses, frozen gates, artifacts,
+   negative results and replication evidence; promote only through the
+   conformance and evolutionary standards.
 
-### Core Infrastructure
+Parallel implementation is encouraged where contracts are pinned. A component
+is not shipped because an adjacent component or its specification is ready.
 
-```
-hanzo/
-├── llm/              # LLM gateway and routing
-├── agent/            # Agent SDK and orchestration
-├── mcp/              # Model Context Protocol
-├── jin/              # Multimodal framework
-├── search/           # AI-powered search
-├── platform/         # PaaS infrastructure
-└── node/             # Hanzo Node with PQC
-```
+## Research and network context
 
-### Hanzo Multimodal Models (HMMs)
+The decentralized compute and settlement architecture is defined by
+[HIP-0024](./hip-0024-hanzo-sovereign-l1-chain-architecture.md), [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md), [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) and [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md). The current chain or token
+parameters and settlement status belong in their owning standards and actual
+release evidence, not this map. Registered devices are not equivalent to
+usable accelerator capacity. Research progression and evolutionary fitness
+are defined in [HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) and [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md); contributor XP is defined in
+[HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md). Model size and research targets are not measured intelligence or
+proof of a release.
 
-Hanzo's proprietary multimodal AI models supporting:
-- **Text**: Natural language understanding and generation
-- **Vision**: Image understanding and generation
-- **Audio**: Speech recognition and synthesis
-- **3D**: Spatial understanding and generation
-- **Cross-modal**: Unified representations across modalities
+## How to contribute
 
-### Agent Framework
-
-- **Autonomous Agents**: Self-directed task completion
-- **Tool Use**: Integration with external tools and APIs
-- **Memory Systems**: Long-term and working memory
-- **Planning**: Multi-step reasoning and execution
-- **Collaboration**: Multi-agent coordination
-
-### Security Infrastructure
-
-- **Post-Quantum Cryptography**: NIST-compliant ML-KEM/ML-DSA
-- **TEE Integration**: Secure enclaves for sensitive operations
-- **Privacy Tiers**: Adaptive security levels
-- **Key Management**: Hanzo KBS for secure key handling
-
-## HIP Process
-
-### Proposal Lifecycle
-
-1. **Idea**: Community discussion and refinement
-2. **Draft**: Formal proposal creation
-3. **Review**: Technical and community review
-4. **Last Call**: Final review period (14 days)
-5. **Final**: Accepted and ready for implementation
-6. **Superseded**: Replaced by newer proposal
-
-### Proposal Types
-
-- **Standards Track**: Technical specifications
-- **Meta**: Process and governance
-- **Informational**: Best practices and guidelines
-
-### Numbering Convention
-
-- **0-99**: Core infrastructure and governance
-- **100-199**: AI models and architectures
-- **200-299**: Agent frameworks
-- **300-399**: Tools and integrations
-- **400-499**: Security and privacy
-- **500+**: Application standards
-
-## Development Principles
-
-### AI-First Design
-- Every component designed for AI workloads
-- Optimized for inference and training
-- Multimodal by default
-
-### Scalability
-- Horizontal scaling for inference
-- Distributed training support
-- Edge to cloud deployment
-
-### Interoperability
-- Open standards (MCP, OpenAI API)
-- Multiple model provider support
-- Cross-platform compatibility
-
-### Security
-- Quantum-resistant by design
-- Defense in depth
-- Privacy-preserving computation
-
-## Community Governance
-
-### Decision Making
-- Rough consensus model
-- Technical merit primary consideration
-- Community input via forums and discussions
-
-### Roles
-- **Authors**: Propose and maintain HIPs
-- **Editors**: Review and merge proposals
-- **Implementers**: Build HIP specifications
-- **Community**: Provide feedback and consensus
-
-### Communication Channels
-- GitHub: Code and proposals
-- Forum: Long-form discussions
-- Discord: Real-time chat
-- Twitter: Announcements
-
-## Implementation Requirements
-
-### For HIP Authors
-1. Clear problem statement
-2. Detailed specification
-3. Security considerations
-4. Test cases
-5. Reference implementation (when applicable)
-
-### For Implementers
-1. Follow HIP specifications exactly
-2. Include comprehensive tests
-3. Document deviations
-4. Provide migration guides
-
-## Future Direction
-
-### Short-term (Q1-Q2 2025)
-- HMM v1.0 release
-- Agent framework standardization
-- MCP full integration
-
-### Medium-term (Q3-Q4 2025)
-- Distributed inference protocol
-- Federated learning support
-- Advanced multimodal capabilities
-
-### Long-term (2026+)
-- AGI research initiatives
-- Neuromorphic computing
-- Quantum AI algorithms
-
-## Hanzo OS (Hanzo Dō) Architectural Pillars
-
-Hanzo OS (also referred to as **Hanzo Dō**) organizes the vertically integrated AI operating system into five decoupled, independently evolvable layers governed by open specifications and verifiable evidence:
-
-1. **Specification (`hanzoai/hips`, `standard.json`)**: The curated, versioned AI OS specification (HIP-1400). Acts as the single authority for all interfaces, schemas, wire formats, and conformance requirements across the stack.
-2. **Harness (`hanzoai/kata`)**: The reproducible execution form. Owns agent lifecycle management, policy enforcement, resource budgeting, supervision, and evaluation triggering.
-3. **Agent Engine (`hanzoai/gen`)**: The core intelligence loop. Owns reasoning, action selection, tool orchestration, context management, and error recovery. Domain-specialized agents such as the coding agent (`hanzoai/dev`, HIP-1330) compose on top of the Engine.
-4. **Sandbox (`hanzoai/visor`)**: The isolated execution environment (HIP-0053, HIP-0123, HIP-1172). Provides reproducible, isolated compute, networking, and filesystem access for both production workloads and experimental evaluations.
-5. **Evidence & XP (`hanzoai/audit`, `hanzoai/research`)**: Immutable provenance and tamper-evident audit records (HIP-1103, HIP-1334) together with deterministic contribution projections (**Hanzo XP**, HIP-1402). XP is strictly non-transferable and subordinate to Evidence.
-
-## Evolutionary Fitness Protocol
-
-Every layer of Hanzo OS is independently evolvable under an evidence-based recursive improvement loop (HIP-1401, HIP-1403). Progress is governed by two levels of fitness:
-
-### Level 1: Product Fitness
-
-Measures the capability, efficiency, and reliability of a deployed system (Agent, Harness, Router, or Model):
-
-- **Verified Success**: Task completion verified under independent holdout evaluation.
-- **Cost Efficiency**: Total compute and token execution cost per verified success.
-- **Latency**: Wall-clock time to verified completion (median and tail percentiles).
-- **Robustness**: Regression rates across private holdout, edge-case, and adversarial suites.
-
-### Level 2: Evolutionary Fitness
-
-Measures the system's ability to discover, validate, and reproduce improvements to itself:
-
-- **Research Yield ($Y_R$)**: Verified capability gain per unit of total research expenditure, defined as $Y_R = \Delta H_{\text{verified}} / C_{\text{total\_research}}$.
-- **Successor Research Lift ($L_R$)**: Relative improvement in research yield of a successor configuration over its predecessor, defined as $L_R = Y_R(\text{successor}) / Y_R(\text{predecessor})$.
-- **Discovery Rate**: Count of independently qualified improvements per 100 executed experiments.
-- **Transfer Rate**: Generalization of a qualified improvement across unseen tasks, repositories, and environments.
-- **Reproducibility**: Fraction of claimed discoveries independently replicated under clean sandboxed runs.
-
-### Evolutionary Requirements
-
-- **Provenance**: Every evolutionary candidate MUST maintain immutable parent lineage recorded in the Evidence ledger (HIP-1103, HIP-1401).
-- **Isolation**: Research agents propose mutations within declared mutation surfaces; they MUST NOT modify production security boundaries, evaluation holdouts, or promotion authority.
-- **Independent Qualification**: Promotion to production requires independent holdout verification, integrity checks, and a validated rollback path (HIP-1334, HIP-1401).
-- **Population-based Search**: The system preserves diverse evolutionary branches along a multi-objective Pareto frontier (Quality, Cost, Latency, Robustness, Safety) to avoid local optima.
-
-## Appendix A: Repository Responsibility Matrix
-
-This matrix maps Hanzo OS layers to public repositories, defining ownership boundaries and decoupling targets:
-
-| Layer | Canonical Repository | Current Audit Focus | Target Responsibility | Boundary & Migration Note |
-| :--- | :--- | :--- | :--- | :--- |
-| **Specification** | `hanzoai/hips` | HIPs, OpenAPI, schemas | Curated AI OS standards, `standard.json` manifest, conformance suites | Authoritative spec layer (HIP-1400); no runtime code |
-| **Harness** | `hanzoai/kata` | Harness logic, execution supervision | Reproducible harness, agent lifecycle, policy enforcement, evaluation triggering | Keep domain-specific coding triage out of Harness (belongs in `hanzoai/dev`) |
-| **Agent Engine** | `hanzoai/gen` | Reasoning loop, launching, integrations | Generic agent engine, context management, tool orchestration, recovery | Move process/container launching concerns into Harness (`hanzoai/kata`) |
-| **Coding Agent** | `hanzoai/dev` | Agent loop, repo tools, patch workflows | Coding-specialized agent built on the Agent Engine (HIP-1330) | Retain specialized coding intelligence; consume Harness and Sandbox interfaces |
-| **Sandbox** | `hanzoai/visor` | Sandboxed execution, compute isolation | Universal isolated execution environment (compute, network, filesystem) | Canonical Sandbox runtime (HIP-0053, HIP-0123, HIP-1172) |
-| **Model Router** | `hanzoai/enso` | Model routing and cascades | Learned model orchestration and cost/quality routing (HIP-0510) | Retain as independent routing layer between Engine and inference backends |
-| **Model & Kernel Engines** | `hanzoai/ml` | Training, inference, DSL kernels | Model training, inference runtime, and hardware kernel lowering | Keep orthogonal to Harness and Agent Engine loops |
-| **Evidence & XP** | `hanzoai/audit`, `hanzoai/research` | Audit trail, research records, evals | Tamper-evident Evidence ledger (HIP-1103), Research runtime (HIP-1334), XP projection (HIP-1402) | XP is a deterministic, non-transferable projection strictly subordinate to Evidence |
-
-## Appendix B: Evolutionary Research Roadmap
-
-The Hanzo OS evolutionary progression is structured into six verifiable stages (**E0** through **E5**):
-
-| Stage | Name | Entry Gate | Exit Criteria |
-| :--- | :--- | :--- | :--- |
-| **E0** | **Specification & Baseline** | `standard.json` published (HIP-1400) | Conformance suites passing; baseline Level 1 Product Fitness measured on frozen holdouts |
-| **E1** | **Controlled Harness Evolution** | Immutable Evidence & Sandbox isolation live | Automated single-surface mutations (prompts, harness policies) passing independent qualification |
-| **E2** | **Population Search** | E1 qualification and rollback gates proven | Multi-objective Pareto population archive active (HIP-1401) across Quality, Cost, and Latency |
-| **E3** | **Cross-Layer Co-Evolution** | E2 transfer rate verified across domains | Coordinated candidate evaluation across Harness, Engine, and Model Router with zero security regressions |
-| **E4** | **Autonomous Scientific Research** | E3 reproducibility threshold met | Agents register falsifiable hypotheses, execute sandboxed experiments, and pass independent replication (HIP-1403) |
-| **E5** | **Recursive Improvement ($L_R > 1$)** | E4 replication & retraction workflows proven | Sustained Successor Research Lift ($L_R > 1$) verified across consecutive generations under frozen gates |
+Read the owning HIP and its prerequisites, identify the exact implementation
+repository and supported target, and provide a reproducible test and evidence.
+If a concept already has a HIP, extend the owning standard or propose a
+compatible amendment instead of creating another owner. Keep the numerical
+index, reading paths, status vocabulary and capability registry consistent.
+For implementation and publication requirements use [HIP-0036](./hip-0036-ci-cd-build-system-standard.md), [HIP-1105](./hip-1105-benchmark-measurement-arena.md)
+and [HIP-1400](./hip-1400-os-conformance-and-specification-manifest.md).
 
 ## References
 
-1. [Hanzo AI Documentation](https://docs.hanzo.ai)
-2. [Hanzo Node Repository](https://github.com/hanzoai/node)
-3. [Model Context Protocol](https://modelcontextprotocol.io)
-4. [NIST PQC Standards](https://csrc.nist.gov/projects/post-quantum-cryptography)
-5. HIP-1103 — Audit Tamper-Evident Trail
-6. HIP-1334 — Research: The Unified Research Runtime
-7. HIP-1400 — Hanzo OS Conformance & Specification Manifest
-8. HIP-1401 — Evolutionary Candidate & Population Protocol
-9. HIP-1402 — Hanzo XP — Verified Contribution Protocol
-10. HIP-1403 — Autonomous Scientific Research Protocol
+- [Hanzo documentation](https://docs.hanzo.ai)
+- [Hanzo standards](https://hips.hanzo.ai)
+- [HIP repository and contribution process](https://github.com/hanzoai/hips)
 
 ## Copyright
 

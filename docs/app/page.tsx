@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { source } from '@/lib/source';
 import { HomeHeader } from '@/components/home-header';
 import { DocsFooter } from '@/components/docs-footer';
+import { ReadingPaths } from '@/components/reading-paths';
 import {
   ArrowRight,
   FileText,
@@ -92,15 +93,14 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Technical standards and protocols for Hanzo AI infrastructure &mdash; Model Context Protocol,
-              Agent SDK, LLM Gateway, and services powering the next generation of AI applications.
+              The open standards for Hanzo OS: intelligence, agents, applications, durable execution and sovereign infrastructure.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
-                href="/docs"
+                href="/docs/hip-0000-hanzo-ai-architecture-framework"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
               >
-                Browse HIPs
+                Start with the architecture
                 <ArrowRight className="size-4" />
               </Link>
               <a
@@ -115,6 +115,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <div className="container max-w-6xl mx-auto px-4 py-12"><ReadingPaths /></div>
 
       {/* Stats */}
       <section className="py-12 border-y border-border bg-muted/30">
