@@ -432,6 +432,19 @@ Final:
   requirements on whatever serves it. Today that is HIP-1198's plane and nothing
   else.
 
+### Workspace-local memory and portability
+
+Personal and business memory MUST be scoped to the authenticated
+workspace and permitted purpose. Sharing a device or account is not
+permission to merge memory. Retrieval, embedding, indexing and
+summarization honor local-only and residency policy; untrusted
+retrieved content cannot authorize actions. Record provenance,
+retention, scope, consent, model version and derivation; provide
+authorized export, correction and removal using the existing memory
+and context graph interfaces. Cross-scope transfer requires explicit
+authorization and an auditable derivative. Verify revocation and
+scope isolation, including cache and vector-search results.
+
 ## Rationale
 
 **Three store interfaces rather than one.** A single interface over similarity,

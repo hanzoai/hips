@@ -91,6 +91,19 @@ clients and the tool list. It derives from no OSS upstream; each
 catalog row names the public dataset its items come from as data, and the
 Python research prototype it supersedes is Hanzo's own.
 
+### Release and comparative evidence
+
+Publish a benchmark result with task/fixture version, baseline,
+model/engine version, hardware, OS, settings, date, commands, sample
+size, quality metrics, latency and cost definitions, uncertainty and raw
+evidence or a reproducible public subset. Distinguish target, upstream
+measurement, Hanzo measurement, beta availability and production
+release. A specification is not benchmark evidence. Separate native,
+browser-direct, emulated guest and remote placements. No extrapolation
+from one model size, hardware count or demo to universal performance.
+Correct or retract unsupported claims through the existing evidence
+workflow; product and marketing copy MUST link the evidence it relies on.
+
 ## Rationale
 
 The alternative is one blended number per model, which is what most boards show

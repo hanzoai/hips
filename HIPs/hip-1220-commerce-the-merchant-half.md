@@ -132,6 +132,24 @@ datastore, middleware — embedded in-process. PAN-touching paths relay to the
 out-of-process Payments/Vault; this binary holds tokens and intent ids only
 and is not in PCI-DSS scope (`apps/commerce/mount.go:16-19`).
 
+### §9 Agentic storefront and creative production profile
+
+A merchant workspace MUST use canonical catalog, inventory, price,
+cart, order, customer and payment records. A reference agentic commerce
+deployment should demonstrate product import, product-image variants,
+editable campaign assets through Studio and Design, scoped publishing
+approval, checkout, order creation, fulfillment, returns and reconciled
+merchant reporting. Flow authors graphs, Tasks owns durable runs and
+Auto owns event triggers. Use creative asset IDs and exact approved
+revisions, not copied private stores or fabricated conversion data.
+Payment and publication require existing authorization, idempotency,
+external receipts and reconciliation. Respect stock, price, consent,
+connector permissions and tax/shipping policy. Test end-to-end real
+checkout in an approved test environment, duplicate webhook handling,
+failure recovery and correct ledger readback. Production claims require
+actual deployment evidence; the billing and commerce boundary above
+remains unchanged.
+
 ## Rationale
 
 The alternative to the fold is a split into cart, store, payments and catalog

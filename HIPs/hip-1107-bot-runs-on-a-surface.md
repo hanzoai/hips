@@ -156,6 +156,20 @@ a call, and decides whether a cleartext hop is allowed. Today those bytes move
 over HTTP; moving them to ZAP (HIP-0106) is a change to that one file plus each
 caller's stub.
 
+### §9 Persistent agent product integration
+
+The public framework and SDK remain reusable; the managed Bot product
+is a composition over the same authorized execution surface. Long-running
+agent work MUST use the existing Tasks run and its durable history, with
+Flow for authored graphs and Auto for triggers, rather than a UI session
+or duplicated scheduler. A desktop or browser session is a capability
+with an explicit owner, lifetime and placement. Show live execution,
+pause, cancel and human takeover only from real state. Shared Team/Bot
+work references the same authorized records, events and run IDs.
+Validate recovery after caller and worker restart, idempotent effects,
+revoked grants and durable artifact readback. A mock session is not
+proof of a running agent.
+
 ## Rationale
 
 The alternative to asking the executor is mirroring its registry here, which

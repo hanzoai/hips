@@ -212,6 +212,20 @@ are one lookup apart and must never be one table.
 a license carries and holds no key, no fingerprint and no signer. The vocabulary
 is here; the signature never is.
 
+### §10 Unified membership and launch offers
+
+A cross-application membership MUST resolve from this canonical plan
+catalog and the existing entitlement/pricing standards. Web, desktop,
+CLI, API and checkout MUST consume the same plan ID, currency, billing
+period, included usage, limits, eligibility and renewal terms. A launch
+or seasonal offer is a versioned approved catalog entry with effective
+dates, price, terms, eligible products and checkout reconciliation.
+Do not advertise unlimited execution where quotas or fair-use constraints
+apply, or infer application availability from an entitlement. Validate
+signup, checkout, receipt, grant, renewal/cancellation and limit
+enforcement against actual deployed services before publication.
+No speculative offer prices are set by this section.
+
 ## Rationale
 
 The alternative to running the data package's own transforms is porting them, and

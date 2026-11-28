@@ -232,6 +232,19 @@ upstream code runs: the engine here is Go on the shared durable runtime, and a
 connector action executes in the in-process runtime HIP-0126 names. Persistence
 is `github.com/hanzoai/sqlite`.
 
+### Agentic workspace triggers
+
+A user or organization may authorize a trigger for a saved Flow revision.
+Use existing Auto trigger ownership and Tasks durable execution; never
+create per-product schedulers. Pin event identity, workspace, graph
+revision, budget, placement, deduplication key and actor. Human approvals
+are durable waits; revocation prevents new side effects. A trigger event
+is not a successful run. Persist delivery and reconcile with authoritative
+Tasks state. For local-only execution, require an eligible local host
+that remains available; a closed browser tab does not guarantee work.
+Validate repeat delivery, crash recovery, pause, cancellation and
+scope isolation with real records.
+
 ## Rationale
 
 The alternative to composing the durable engine is an execution loop inside this

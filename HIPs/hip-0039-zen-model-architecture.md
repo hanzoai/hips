@@ -178,6 +178,21 @@ served SKUs, because `/v1/models` does not list them (§2.2).
 truth for Zen model definitions. It covers the zen3 and zen5 generations and the unversioned
 lines. It has no zen5.8 and no zen6, so it is behind §4.1.
 
+### §5 Future reasoning-model research
+
+Large reasoning-model research belongs to the Zen family and the existing
+Train and Research standards, not a new production model family merely
+because a parameter target was proposed. A candidate MUST identify total
+and active parameters, architecture, routing, training objective, data and
+license provenance, precision, inference and training resource estimates,
+checkpoint hashes, evaluation gates and comparison baselines. A ten-trillion
+parameter experiment MAY be proposed as a research hypothesis; neither a
+checkpoint nor its feasibility is established by this text. Model size alone
+MUST NOT be represented as measured intelligence or a universal scaling
+plateau. Compare quality, recall, reasoning, tool use, calibration, cost,
+latency and energy with frozen tasks and smaller baselines. Assign a release
+name and availability only under this HIP's existing release contract.
+
 ## Rationale
 
 - **Why the lineup is a measurement.** Written as a normative list, it would be wrong at the next

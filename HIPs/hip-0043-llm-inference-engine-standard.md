@@ -523,6 +523,20 @@ docker run --gpus all -p 8080:8080 -p 9090:9090 \
 
 Standard Kubernetes Deployment with GPU resource requests (`nvidia.com/gpu`), Prometheus scrape annotations, readiness probe on `/ready`, and liveness probe on `/alive`. Model weights are stored on a PersistentVolumeClaim; engine configuration is mounted from a ConfigMap. Each model size gets its own Deployment with appropriate GPU and memory resource limits.
 
+### Local and browser execution profile
+
+The existing Engine repository owns local inference backends. Add a
+capability-discovered WebAssembly/WebGPU profile where supported; native
+Metal, CPU and GPU paths remain independent. Publish model architecture,
+quantization, context, memory, cache and operator support per backend.
+A local-only request MUST fail closed when its backend, memory or model
+is unavailable rather than switch to a remote provider. Model downloads
+are opt-in, pinned and license-checked; offline inference tests MUST deny
+external traffic. Use HIP-1414 for browser lifetime and placement rules.
+Report time to first token, throughput, peak resident and device memory,
+energy where measurable, task accuracy and failure rate on named hardware;
+never infer full native parity from a successful small-model demo.
+
 ## Performance Benchmarks
 
 Benchmarks measured on a single NVIDIA A100 80GB GPU, zen-72b with INT4 quantization (AWQ):

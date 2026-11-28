@@ -76,6 +76,22 @@ When an evolutionary loop modifies `research.protocol` (hypothesis generation, e
 - **Successor Research Lift ($L_R$)**: $Y_R(\text{successor}) / Y_R(\text{predecessor})$.
 - Promotion of a successor research protocol to Stage E5 (HIP-0000 Appendix B) MUST require sustained $L_R > 1.0$ across independent, prospectively frozen evaluation suites with zero degradation in replication rate.
 
+### 6. Provider-neutral research integrity
+
+A study of model behavior under different task framing MUST preregister
+the intervention, task set, hypotheses, baseline, model identifiers,
+provider settings, tool permissions, budgets, seeds where supported,
+sample size and analysis. Randomize or counterbalance framing, use
+blinded scoring where possible, report confidence intervals, exclusions,
+failures, cost, turns and quality separately, and preserve negative
+results. Compare authorized local and remote configurations under
+equivalent task conditions. Behavioral differences do not establish
+provider intent; causal and intentional claims require distinct evidence.
+Model-size research MUST separate total/active parameters from memory,
+retrieval, tool use and compute, and evaluate held-out reasoning and
+recall independently. Promote only reproducible results through the
+existing evidence and replication gates.
+
 ## Rationale
 
 Separating exploratory runs from pre-registered confirmatory runs prevents silent hypothesis shopping while still allowing agents to explore freely. Requiring full-cost accounting in $C_{\text{total\_research}}$ (including failed experiments and replication overhead) prevents meta-optimizers from inflating apparent yield by hiding search costs.

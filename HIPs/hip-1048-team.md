@@ -159,6 +159,21 @@ protocol — the server is a relay and update log, not an embedded CRDT engine
 (`apps/team/collabws.go:13`) — and the document contract is the one the Team
 front's own collaborator client states (`apps/team/collab.go:3-7`).
 
+### 10. Agent collaboration profile
+
+The Team workspace MUST expose human and agent participants under the
+existing membership and identity boundary. Agent presence is distinct
+from durable work state. Tasks owns the run and recovery, Flow the graph,
+Auto triggers, and the existing channel and file planes own communication
+and artifacts. Bot and Team MUST reference the same authorized run,
+message and asset records rather than maintain divergent simulations.
+A workspace switch re-resolves memberships and grants; personal memory
+does not become organization context implicitly. Real-time events and
+reconnects must reconcile with persisted records; replay must not
+duplicate messages or external actions. Verify permissions, reconnect,
+live status, artifact readback, agent takeover and revocation against
+a real backend before declaring capability availability.
+
 ## Rationale
 
 Membership could be read from a signed claim in the workspace token, which is

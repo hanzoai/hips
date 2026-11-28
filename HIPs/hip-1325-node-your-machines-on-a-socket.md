@@ -154,6 +154,20 @@ It derives from no third-party OSS project. The socket wire is protocol version
 3 of the `@hanzo/bot` TypeScript gateway, which Hanzo also maintains,
 implemented here frame-for-frame.
 
+### Voluntary fleet participation profile
+
+Expose opt-in registration, verified hardware capability, health,
+version, availability, resource limits, pause and withdrawal through
+the existing node and fleet contracts. A connected machine is not
+necessarily an eligible accelerator or leased worker. Reconcile
+disconnect and revocation with active leases; do not grant an agent
+unrestricted machine control through enrollment. Scale admission
+and heartbeat processing with bounded resource consumption and
+tenant isolation. Publish measured active/eligible worker counts,
+effective work throughput and failure rate, separately from total
+registered operators. Large enrollment goals are not capacity claims.
+Use HIP-0121 for fleet and billing and HIP-0901 for verified AI work.
+
 ## Rationale
 
 The alternative rendezvous is the presence store's own pub/sub, publishing

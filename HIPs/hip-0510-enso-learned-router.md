@@ -231,6 +231,19 @@ is promoted.
 This HIP adds no requirement; HIP-1332 carries it. No repository implements
 `enso.decide`.
 
+### Sovereign placement profile
+
+A route MUST respect deterministic workspace placement, privacy,
+residency, license, provider and budget restrictions before ranking
+eligible candidates. Local-only requests may never fall back to a
+remote inference provider without a new explicit authorization.
+Capability discovery includes actual reachable backend, supported
+model, context, memory, hardware and execution mode. An unavailable
+eligible set yields a typed refusal. Record selected model, version,
+placement and policy reason in the existing receipt without disclosing
+private prompt contents. Compare quality, cost, latency and failure
+rates on fixed tasks; do not treat parameter count as a routing oracle.
+
 ## Rationale
 
 The learned policy is deliberately a small feature vector and a bilinear form rather

@@ -558,6 +558,25 @@ Then in `hanzoai/cloud`, with the new hanzoai/ai pinned:
 drops `/v1/ai/finetune/*` from `private.yaml` and `openapi.yaml` and so from the generated
 clients and the CLI.
 
+### §15 Distributed training research profile
+
+The existing training job and artifact contract owns this proposed profile.
+A large or federated run MUST declare total/active parameters, topology,
+partitioning, optimizer and precision, checkpoint/shard format, data and
+license provenance, worker memory/bandwidth requirements, effective
+throughput, synchronization and failure model. Admission uses verified
+fleet leases under HIP-0121. Separate tightly coupled synchronous training
+from asynchronous, local adaptation and federated workloads; heterogeneous
+internet-connected workers MUST NOT be assumed equivalent to a GPU fabric.
+Pin dataset, base, code and evaluation gates. Checkpoint atomically with
+shard hashes and verify restore; fence stale worker attempts, reconcile
+lost leases and meter actual usage. Private gradients, weights and data
+must not leave their authorized scope; secure aggregation or other
+privacy techniques require their own threat model and tests. Use Tasks
+for durable orchestration without putting tensors in history. A new
+foundation checkpoint is a research artifact until model release gates
+are met. No parameter target is a trained model or a cost guarantee.
+
 ## Rationale
 
 One endpoint puts every training call behind the gateway's bearer and org (§9). The
