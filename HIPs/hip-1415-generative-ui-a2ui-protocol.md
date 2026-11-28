@@ -227,6 +227,18 @@ A conformant A2UI 1.0 implementation MUST pass automated verification for:
 - non-blocking lock-free ring isolation when bridged to a real-time audio or
   GPU engine.
 
+### 8. Operating environment interoperability
+
+A generated interface remains a declarative view regardless of whether
+it is rendered in the web, desktop, native OS or authorized remote
+session. HIP-1414 owns runtime placement and compatibility guests;
+HIP-0528 owns persisted layer patches, mod approval, workspace switching
+and grants; HIP-0504 owns the component substrate. HIP-1416 owns design
+documents and their editable export. A generated view MUST NOT bypass
+those boundaries, invent a second catalog, or require the optional Linux
+guest to render first-party components. Verify local/native rendering,
+accessibility and action-denial behavior for each supported profile.
+
 ## Rationale
 
 Rendering agent UIs through an allowlisted declarative catalog on `@hanzo/ui`

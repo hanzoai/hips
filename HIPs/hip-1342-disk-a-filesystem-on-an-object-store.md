@@ -836,6 +836,19 @@ A process that mounts a Disk MUST NOT open files on its own mount: the kernel as
 filesystem for readiness while the process's poller is the thing that would answer. A
 test serves the Disk from a child process.
 
+### Browser-local file projection
+
+Browser-direct applications and optional compatibility guests MUST
+use a scoped storage adapter under the existing Disk and OS contracts.
+A browser-local working set has explicit quota, eviction and lifetime
+limits and is not automatically equivalent to a durable remote volume.
+Use immutable asset hashes, atomic revision commits, conflict detection,
+export/reset and recovery. A guest overlay is separate from the host
+workspace; mounts are explicitly granted. Local-only data MUST NOT
+upload implicitly. Authorized synchronization to the durable volume
+uses the existing journal and reconciliation contract, not a second
+object store or a claim of persistence without readback.
+
 ## Rationale
 
 *One conditional write, not a lock service.* The store already decides atomically which of
