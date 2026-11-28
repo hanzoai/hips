@@ -102,6 +102,23 @@ A component claiming conformance to specification version `MAJOR.MINOR.PATCH` MU
 2. Any candidate artifact (human-authored or produced by an evolutionary loop under HIP-1401) MUST pass its layer's normative conformance suite before entering qualification or production promotion.
 3. Conformance results MUST be emitted as structured Evidence records (HIP-1103) referencing the exact commit digest of `standard.json`, the component artifact digest, and the test suite digest.
 
+### 5. Runtime profiles and scoped conformance
+
+HIP-1414 owns the distribution and runtime profiles (native, web, Linux
+compatibility, desktop, edge and network) of `hanzoai/os`. Add the runtime
+layer to the manifest as a separately conforming component. An additive
+profile does not require unrelated components to implement a guest kernel.
+A component manifest claiming the OS runtime MUST state its supported
+profile identifiers, platform and browser/device matrix, artifact digests
+and conformance evidence. A partially implemented profile MUST report
+partial support and MUST NOT inherit another profile's status.
+
+The app shell and personalization contract remains HIP-0528, the rendering
+contract HIP-0504, and each product owns its own HIP. Profile-specific
+acceptance includes local-only execution, recovery, security, reproducible
+build and truthful placement; an unsupported profile never becomes
+conformant by falling back to another profile without consent.
+
 ## Rationale
 
 Centralizing the specification manifest as `standard.json` in `hanzoai/hips` preserves the single-source-of-truth invariant established across the HIP corpus (`vocabulary.json`, `HIPs/*.md`) while giving automated Harness, Engine, and Evolution tooling a stable, parseable contract. Separating the root specification manifest from per-component conformance manifests avoids coupling the specification repository to individual component release cadences.
