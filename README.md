@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 110 |
-| C++ | 1 | 2 | 0 | 311 |
-| Rust | 10 | 32 | 1 | 271 |
+| Go | 148 | 52 | 4 | 112 |
+| C++ | 1 | 2 | 0 | 313 |
+| Rust | 10 | 32 | 1 | 273 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -345,6 +345,8 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1413](./HIPs/hip-1413-hanzo-audio.md) | Hanzo Audio — Real-Time DSP and Synchronization | Standards Track | Core | Draft | - | - | - |
 | [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | Hanzo OS — Reproducible Native and Web Runtime | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | Generative UI Protocol (A2UI 1.0) | Standards Track | Interface | Draft | - | - | - |
+| [HIP-1416](./HIPs/hip-1416-hanzo-design.md) | Hanzo Design — Vector and Interface Design | Standards Track | Application | Draft | - | - | - |
+| [HIP-1417](./HIPs/hip-1417-hanzo-browser.md) | Hanzo Browser — Agentic Web Workspace | Standards Track | Application | Draft | - | - | - |
 
 ## HIP Process
 

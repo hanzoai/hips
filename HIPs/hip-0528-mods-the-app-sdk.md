@@ -884,6 +884,14 @@ declare supported placement and required capabilities. Persisted runs
 and scheduled work use Tasks; closing a tab must not be portrayed as
 guaranteed local background execution.
 
+### §13 Protocol ownership
+
+Generated view trees and messages MUST conform to HIP-1415 when using the
+generative UI wire protocol. The app SDK owns layer persistence, workspace
+switching, grants, mod lifecycle and the permission-checked action bridge.
+It MUST NOT define a competing wire protocol or renderer. Product Design
+(HIP-1416) and Browser (HIP-1417) register through the same shell and grants.
+
 ## Rationale
 
 **One contract for the first party.** The alternative — first-party apps

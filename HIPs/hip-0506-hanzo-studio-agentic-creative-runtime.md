@@ -224,6 +224,13 @@ The shared library and each product HIP own measurable feature and performance g
 Implementation order: shared SDK and asset contract; Image and Film; Flow to Tasks; Clips and Effects; Audio, Sound and DJ; unified UI; commerce/CRM workflows; release evidence. Prefer small reviewable PRs;
 avoid a wholesale engine rewrite.
 
+### Design integration
+
+Hanzo Design is a separate editor product governed by HIP-1416. Studio
+owns its catalog and review integration; the Design HIP owns vector,
+layout and interface editing semantics. Do not create a parallel design
+asset store or design-system registry. Creative library contracts apply.
+
 ## Rationale
 
 A standard library makes creative operations reusable without requiring every

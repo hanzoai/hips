@@ -98,6 +98,14 @@ The canonical wire protocol and renderer for declarative generated interfaces is
 2. Domain-specific generative controls (creative inspectors, DAW rack strips, timeline/render sheets, research comparators) MUST extend `defaultA2UICatalog` under the `HIP-1415` zero-trust contract rather than embedding untrusted iframes or bespoke widget frameworks.
 3. When bound to real-time creative or audio engines (`HIP-1413`), generative UI reconciliation MUST execute asynchronously on the UI thread and communicate strictly via lock-free parameter/command rings without blocking DSP or frame render threads.
 
+### Protocol boundary
+
+HIP-1415 is the owning standard for generative UI message shapes, catalog
+identity and agent emission. This HIP owns the component/token/rendering
+substrate; HIP-0528 owns the application shell, grants and persistent
+customizations. HIP-1416 owns editable design documents, not the renderer.
+No second generative UI wire protocol is defined here.
+
 ## Conformance
 
 A package or app is conformant iff: it imports exactly one `ui` package (its brand's); it defines no component that already exists upstream; it contributes no brand-scoped substrate; adopted/forked products converge all surrounding chrome, inspectors, dialogs, and Settings onto `@hanzo/ui` + `@hanzo/design` + unified Hanzo Settings with zero third-party branding outside legal notices; agent-capable surfaces render declarative panels via `@hanzo/ui/a2ui` (`HIP-1415`); and (for migration PRs) it passes the visual-regression gate. The `@hanzo/gui` developer reference is the gui-docs Architecture page; this HIP is the binding form.

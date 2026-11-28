@@ -293,6 +293,15 @@ separately identified from the permissively licensed Hanzo creative and
 application libraries. Product-facing branding is Hanzo only. No claim
 that process separation alone resolves license obligations.
 
+### 11. Additional registered workspaces
+
+Hanzo Design (HIP-1416) and Hanzo Browser (HIP-1417) use the same shell,
+workspace and placement contracts. Design and other first-party apps
+MUST prefer direct web/native execution. Browser sessions and optional
+Linux guests are separate capabilities, never alternate identity systems.
+The generative UI wire protocol is HIP-1415; the design system owns
+component rendering and Mods owns persistent personalization.
+
 ## Rationale
 
 Native execution and browser-native WebAssembly avoid paying the compatibility

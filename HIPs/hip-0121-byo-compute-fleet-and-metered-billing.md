@@ -276,6 +276,22 @@ Everything in this HIP stays mode-agnostic: never hardcode `hanzo.ai`, always
 resolve brand + endpoints from config, never assume Hanzo's KMS/commerce is
 reachable.
 
+### Verified capacity and voluntary network participation
+
+Use the same fleet registry for voluntarily linked machines. Distinguish
+registered, online, eligible, leased, actively executing and verified
+workers. Record accelerator type/count, memory, bandwidth, health,
+software and attestation, placement consent, price and availability.
+Never equate blockchain node count with usable GPU count. Owners may
+pause, cap usage or withdraw resources; revocation prevents new leases.
+Use existing metering and Proof of AI where supported, not self-reported
+work or registration alone. Testnet participation MUST NOT imply mainnet
+settlement. Report actual effective throughput and economic costs,
+including network, storage, coordination, energy and operator compensation.
+The published fee contract above is unchanged; free platform fees do not
+mean zero marginal compute cost. Private work requires eligible trusted
+placement and explicitly authorized data handling.
+
 ## Rationale
 
 **Why one `/v1/clusters` for every org.** The fleet is inherently cross-tenant
