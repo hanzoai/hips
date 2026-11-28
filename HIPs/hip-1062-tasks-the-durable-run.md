@@ -170,6 +170,37 @@ Temporal (MIT). What survives in HEAD is the event-sourced core — workflows,
 activities, schedules, task queues, workers — embedded in-process
 (`tasksengine.Embed`), with the gRPC surface removed.
 
+### Integration contract for graph and creative callers
+
+Flow, Studio, domain render services, agents and automation are consumers of
+this engine, not owners of another durable execution store. A graph definition
+or editable creative project belongs to its domain; a durable run belongs
+here. Use the existing owner interface to submit workflows, schedule activities,
+await signals, cancel, inspect and recover; do not open another engine's store.
+A run ID is the authoritative execution reference, not an editor's job ID or a
+message acknowledgment. This clarifies the integration contract for new
+callers; it does not assert new routes or shipped domain features.
+
+A caller MUST pin graph/project revisions and immutable input references.
+Workflow orchestration MUST be replay-safe: model inference, random/clock
+reads, code execution, media processing, storage writes and network effects
+are activities with recorded results. Large artifacts remain in the authorized
+object store with hashes and references in history. Use bounded retries,
+heartbeats, cancellation and task queue capabilities; human approvals use
+durable signals/waits. Every activity that commits a side effect MUST have
+an idempotency strategy and reconciliation for ambiguous external outcomes.
+A durable success is recorded only after verified commit/readback. Tenant,
+budget, policy and placement requirements MUST travel through the established
+principal and worker boundaries. No unscoped fallback or duplicate execution
+store is allowed.
+
+Consumer acceptance includes restarting the caller and workers during work,
+replaying history, recovering checkpoints, canceling outstanding work,
+deduplicating submission/side effects, and reading the same run after restart.
+Any new wire projection or lifecycle event MUST be explicitly specified,
+implemented and tested before being advertised. Existing endpoint and fee
+semantics are unchanged.
+
 ## Rationale
 
 The alternative to a relay is to model the engine's surface in cloud and translate.
