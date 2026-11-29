@@ -119,6 +119,11 @@ acceptance includes local-only execution, recovery, security, reproducible
 build and truthful placement; an unsupported profile never becomes
 conformant by falling back to another profile without consent.
 
+### 6. Evolutionary scientific research conformance profile
+
+A component claiming Phase II conformance MUST pin HIP-1401/1403 and HIP-1334 revisions and report test evidence for its specific role: shared SDK parity and canonical genomes; controller recovery and fencing; dataset custody and sealed evaluation; resource accounting; native runtime qualification; typed executable sandbox; or Science evidence projection. Report partial support explicitly. A complete campaign conformance receipt binds all roles, versioned artifacts, test results, and the applicable release gate. The existence of a HIP, manifest entry, pilot result or passing unit tests alone MUST NOT be interpreted as deployed end-to-end conformance. No candidate or meta-controller may rewrite this profile or the verification authority.
+
+
 ## Rationale
 
 Centralizing the specification manifest as `standard.json` in `hanzoai/hips` preserves the single-source-of-truth invariant established across the HIP corpus (`vocabulary.json`, `HIPs/*.md`) while giving automated Harness, Engine, and Evolution tooling a stable, parseable contract. Separating the root specification manifest from per-component conformance manifests avoids coupling the specification repository to individual component release cadences.
