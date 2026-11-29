@@ -23,4 +23,4 @@ jobs:
           pnpm build
           test -f out/index.html
           grep -Fq 'Everything works together' out/index.html
-          grep -Fq '99 applications' out/index.html
+          grep -Eq '99(<!-- -->)? applications' out/index.html
