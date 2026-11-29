@@ -849,6 +849,11 @@ upload implicitly. Authorized synchronization to the durable volume
 uses the existing journal and reconciliation contract, not a second
 object store or a claim of persistence without readback.
 
+### Evolutionary storage algorithm profile
+
+HIP-1401/1403 allow sandboxed research on VFS cache, prefetch, writeback, reclamation and scheduling algorithms only within authorized mutation surfaces. Candidates MUST preserve the existing fsync, crash recovery, consistency, isolation and durability contract; verify fault injection, replay, data integrity, and differential filesystem semantics before throughput tests. Pin storage backend, workload, concurrency, hardware, cache state and persistence policy; report tail latency, bandwidth, amplification and resource cost. No optimization may trade away an acknowledged durability guarantee. Promote only through normal qualification and rollback.
+
+
 ## Rationale
 
 *One conditional write, not a lock service.* The store already decides atomically which of
