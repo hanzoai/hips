@@ -938,6 +938,38 @@ pnpm dev
 pnpm build
 ```
 
+## Specification synchronization and closure
+
+Documentation is part of the engineering change, not a follow-up. A change is
+incomplete until its affected specification, interface, example, documentation,
+public claim and migration records are reconciled. The `hanzoai/hips` repository
+is the authority for HIP metadata, canonical terminology, application identity,
+reading paths and the machine-readable editorial/evidence graph; implementation
+repositories remain the authority for executable behavior and release receipts.
+
+CI SHOULD validate HIP metadata and dependencies, vocabulary and architecture
+placement, API schemas, SDK examples, executable tutorials, links, model cards,
+licenses, benchmark metadata, claim evidence, secrets, publication permissions,
+redirects, accessibility, branding, version alignment, duplicate definitions and
+specification/implementation status. A failed check creates a durable remediation
+item; it never silently weakens the gate.
+
+The engineering closure record MUST state: implementation complete; relevant HIP
+reviewed; automated tests passing; conformance evidence recorded; API schemas
+synchronized; SDK examples tested; documentation synchronized; related editorial
+content reviewed; marketing claims reconciled; migration instructions supplied
+where needed; release notes prepared; and deployment evidence verified. Items that
+do not apply are explicitly marked not applicable with a reason. Proposed,
+experimental, beta and production capabilities remain distinct in every surface.
+
+`editorial-catalog.json`, `evidence-catalog.json`, `claims-catalog.json`,
+`distribution-catalog.json`, `community-catalog.json`, `migration-catalog.json`,
+`hip-reconciliation.json` and `traceability-catalog.json` are projections of this
+contract. They do not authorize publication, replace the content lifecycle in
+HIP-1116, or turn a catalog entry into a release. Historical documentation retains
+its original date and meaning; substantive corrections carry an update or
+supersession note.
+
 ## Future Work
 
 ### Phase 4: Automation (Q4 2026)

@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-29",
+  "owner": "Mark",
+  "policy": "Distribution surfaces are inventory targets, not evidence that a route, account, integration, or publication exists. Automation remains disabled until policy, authorization, claims, and leadership approval are recorded.",
+  "surfaces": [
+    {
+      "id": "hanzo-ai",
+      "name": "hanzo.ai",
+      "kind": "website",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "kind": "repository",
+      "owner": "Dev",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "hugging-face",
+      "name": "Hugging Face",
+      "kind": "model-registry",
+      "owner": "Science",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "hacker-news",
+      "name": "Hacker News",
+      "kind": "community",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "kind": "community",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "kind": "social",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "kind": "social",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "bluesky",
+      "name": "Bluesky",
+      "kind": "social",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "mastodon",
+      "name": "Mastodon",
+      "kind": "social",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "dev-community",
+      "name": "DEV Community",
+      "kind": "community",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "hashnode",
+      "name": "Hashnode",
+      "kind": "community",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "kind": "video",
+      "owner": "Design",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "short-form-video",
+      "name": "Short-form video",
+      "kind": "video",
+      "owner": "Design",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "discord",
+      "name": "Discord",
+      "kind": "community",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "newsletters",
+      "name": "Newsletters",
+      "kind": "email",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "podcasts",
+      "name": "Podcasts",
+      "kind": "audio",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "conferences",
+      "name": "Conferences",
+      "kind": "event",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "academic-repositories",
+      "name": "Academic repositories",
+      "kind": "research",
+      "owner": "Science",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "package-registries",
+      "name": "Package registries",
+      "kind": "package",
+      "owner": "Dev",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "developer-forums",
+      "name": "Developer forums",
+      "kind": "community",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    },
+    {
+      "id": "enterprise-events",
+      "name": "Enterprise events",
+      "kind": "event",
+      "owner": "Mark",
+      "status": "inventory-required",
+      "automation": "disabled",
+      "claims_required": true,
+      "claim_ids": [],
+      "publication_receipt": null,
+      "published_at": null
+    }
+  ],
+  "website_routes": [
+    {
+      "id": "route-01",
+      "path": "/blog",
+      "purpose": "Editorial articles",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-02",
+      "path": "/manifesto",
+      "purpose": "Open Intelligence manifesto",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-03",
+      "path": "/research",
+      "purpose": "Scientific papers and model research",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-04",
+      "path": "/engineering",
+      "purpose": "Technical engineering articles",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-05",
+      "path": "/benchmarks",
+      "purpose": "Model and infrastructure evaluations",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-06",
+      "path": "/university",
+      "purpose": "Free educational courses",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-07",
+      "path": "/guides",
+      "purpose": "Practical implementation tutorials",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-08",
+      "path": "/experiments",
+      "purpose": "Interactive experiments and demonstrations",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-09",
+      "path": "/case-studies",
+      "purpose": "Verified customer and application outcomes",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-10",
+      "path": "/whitepapers",
+      "purpose": "Technical and economic white papers",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-11",
+      "path": "/hip",
+      "purpose": "Canonical improvement proposals",
+      "status": "proposed",
+      "deployment_receipt": null
+    },
+    {
+      "id": "route-12",
+      "path": "/apps",
+      "purpose": "Application ecosystem",
+      "status": "proposed",
+      "deployment_receipt": null
+    }
+  ]
+}

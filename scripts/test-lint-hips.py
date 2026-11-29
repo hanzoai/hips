@@ -13,6 +13,7 @@ and no test, this file fails.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -153,8 +154,14 @@ def m_pl002(root):
 
 def m_sm001(root):
     std = os.path.join(root, "standard.json")
+    doc = json.loads(open(std, encoding="utf-8").read())
+    doc["hips"].append("9999")
+    open(std, "w", encoding="utf-8").write(json.dumps(doc, indent=2) + "\n")
+
+def m_sm001_architecture(root):
+    std = os.path.join(root, "standard.json")
     s = open(std, encoding="utf-8").read()
-    open(std, "w", encoding="utf-8").write(s.replace('"0000"', '"9999"', 1))
+    open(std, "w", encoding="utf-8").write(s.replace('"master_hip": "0000"', '"master_hip": "9999"', 1))
 
 
 CASES = [
@@ -181,6 +188,7 @@ CASES = [
     ("PL001", "'as good as Terraform' added", m_pl001),
     ("PL002", "a private-org repository cited", m_pl002),
     ("SM001", "standard.json names a HIP that does not exist", m_sm001),
+    ("SM001", "master architecture does not point to HIP-0000", m_sm001_architecture),
 ]
 
 
@@ -199,11 +207,11 @@ def main() -> int:
             print("CONTROL FAILED: the unmutated corpus does not lint clean.")
             print(out)
             return 1
-        print(f"control: clean corpus lints clean (exit 0)\n")
+        print("control: clean corpus lints clean (exit 0)\n")
 
         failures = []
-        for code, what, mutate in CASES:
-            root = os.path.join(base, code)
+        for index, (code, what, mutate) in enumerate(CASES):
+            root = os.path.join(base, f"{code}-{index:02d}")
             shutil.copytree(clean_root, root)
             mutate(root)
             rc, out = run(root)

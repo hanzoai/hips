@@ -1,0 +1,208 @@
+{
+  "schema_version": "1.0.0",
+  "source": {
+    "path": "app-catalog.json",
+    "digest": "sha256:d17e398e3d243a1aac09d15c6d7797c69c71af87df0d35774ecd27105788a7c0"
+  },
+  "policy": "Compatibility aliases preserve existing IDs and routes. They are not evidence of a completed catalog migration.",
+  "records": [
+    {
+      "id": "app-agents-bot",
+      "kind": "application-ownership",
+      "legacy": "agents",
+      "canonical": "bot",
+      "disposition": "runtime-primitive",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/agents",
+        "canonical": "/bot",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-jobs-tasks",
+      "kind": "application-ownership",
+      "legacy": "jobs",
+      "canonical": "tasks",
+      "disposition": "execution-plane",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/jobs",
+        "canonical": "/tasks",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-auto-flow",
+      "kind": "application-ownership",
+      "legacy": "auto",
+      "canonical": "flow",
+      "disposition": "workflow",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/auto",
+        "canonical": "/flow",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-assets-library",
+      "kind": "application-ownership",
+      "legacy": "assets",
+      "canonical": "library",
+      "disposition": "rename",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/assets",
+        "canonical": "/library",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-scheduler-flow",
+      "kind": "application-ownership",
+      "legacy": "scheduler",
+      "canonical": "flow",
+      "disposition": "scheduled-workflow",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/scheduler",
+        "canonical": "/flow",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-pos-commerce",
+      "kind": "application-ownership",
+      "legacy": "pos",
+      "canonical": "commerce",
+      "disposition": "capability",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/pos",
+        "canonical": "/commerce",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-ecommerce-commerce",
+      "kind": "application-ownership",
+      "legacy": "ecommerce",
+      "canonical": "commerce",
+      "disposition": "capability",
+      "status": "compatibility-alias",
+      "routes": null,
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-billing-commerce",
+      "kind": "application-ownership",
+      "legacy": "billing",
+      "canonical": "commerce",
+      "disposition": "capability",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/billing",
+        "canonical": "/commerce",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-campaigns-marketing",
+      "kind": "application-ownership",
+      "legacy": "campaigns",
+      "canonical": "marketing",
+      "disposition": "product-consolidation",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/campaigns",
+        "canonical": "/marketing",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-recruit-hr",
+      "kind": "application-ownership",
+      "legacy": "recruit",
+      "canonical": "hr",
+      "disposition": "product-consolidation",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/recruit",
+        "canonical": "/hr",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-sales-crm",
+      "kind": "application-ownership",
+      "legacy": "sales",
+      "canonical": "crm",
+      "disposition": "product-consolidation",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/sales",
+        "canonical": "/crm",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-fundraise-crm",
+      "kind": "application-ownership",
+      "legacy": "fundraise",
+      "canonical": "crm",
+      "disposition": "product-consolidation",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/fundraise",
+        "canonical": "/crm",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "app-sign-esign",
+      "kind": "application-ownership",
+      "legacy": "sign",
+      "canonical": "esign",
+      "disposition": "rename",
+      "status": "compatibility-alias",
+      "routes": {
+        "legacy": "/sign",
+        "canonical": "/esign",
+        "policy": "legacy-route-remains-valid"
+      },
+      "source": "app-catalog.json.ownership"
+    },
+    {
+      "id": "term-personal-os",
+      "kind": "terminology",
+      "legacy": "Personal OS",
+      "canonical": "PersonalOS",
+      "disposition": "terminology",
+      "status": "canonical-term",
+      "routes": null,
+      "source": "HIP-0000"
+    },
+    {
+      "id": "term-business-os",
+      "kind": "terminology",
+      "legacy": "Business OS",
+      "canonical": "BusinessOS",
+      "disposition": "terminology",
+      "status": "canonical-term",
+      "routes": null,
+      "source": "HIP-0000"
+    }
+  ]
+}
