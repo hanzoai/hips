@@ -1,0 +1,156 @@
+---
+hip: 1418
+title: Hanzo AI — Application Catalog and Launch Contract
+author: Hanzo AI
+type: Standards Track
+category: Application
+status: Draft
+created: 2026-11-28
+requires: HIP-0139, HIP-0106, HIP-0026
+---
+
+# HIP-1418: Hanzo AI — Application Catalog and Launch Contract
+
+## Abstract
+
+Hanzo AI is the customer-facing brand for one adaptive application environment. Hanzo OS is the runtime (HIP-1414), not a competing product. Personal and Business are scoped workspace profiles; Cloud is infrastructure. This proposal defines the launch catalog and evidence contract, not an implementation claim.
+
+## Motivation
+
+A numbered, stable catalog prevents duplicate concepts, incompatible application runtimes, and misleading availability claims. One canonical HIP owns each app; a shared engine never creates a second authority.
+
+## Specification
+
+### 1. Catalog
+
+Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. The JSON catalog at the repository root is the machine-readable projection of this table. The status is unverified until a signed release receipt establishes it.
+
+| # | App | Canonical HIP | Source foundation | License evidence |
+|---:|---|---|---|---|
+| 1 | Hanzo Chat | [HIP-1419](./hip-1419-hanzo-chat.md) | hanzoai/chat; hanzoai/engine | review; MIT |
+| 2 | Hanzo Bot | [HIP-1107](./hip-1107-bot-runs-on-a-surface.md) | hanzoai/bot | Apache-2.0 |
+| 3 | Hanzo Agents | [HIP-1210](./hip-1210-agents-define-run-keep.md) | hanzoai/gen | MIT |
+| 4 | Hanzo Models | [HIP-1211](./hip-1211-ai-the-model-api.md) | hanzoai/engine; huggingface/candle | MIT; Apache-2.0 |
+| 5 | Hanzo Memory | [HIP-0526](./hip-0526-semantic-memory.md) | hanzoai/memory; loro-dev/loro | internal; MIT |
+| 6 | Hanzo Search | [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | quickwit-oss/tantivy | MIT |
+| 7 | Hanzo Knowledge | [HIP-1260](./hip-1260-knowledge.md) | loro-dev/loro; hanzoai/base | MIT; review |
+| 8 | Hanzo Voice | [HIP-1420](./hip-1420-hanzo-voice.md) | hanzoai/voice; RustAudio/cpal | review; Apache-2.0 |
+| 9 | Hanzo Translate | [HIP-0516](./hip-0516-translate.md) | hanzoai/engine | MIT engine; model license review |
+| 10 | Hanzo Docs | [HIP-1421](./hip-1421-hanzo-docs.md) | openooxml/betteroffice | Apache-2.0 |
+| 11 | Hanzo Sheets | [HIP-1422](./hip-1422-hanzo-sheets.md) | openooxml/betteroffice; ironcalc/IronCalc | Apache-2.0 |
+| 12 | Hanzo Slides | [HIP-1423](./hip-1423-hanzo-slides.md) | openooxml/betteroffice | Apache-2.0 |
+| 13 | Hanzo PDF | [HIP-1424](./hip-1424-hanzo-pdf.md) | storytold/pdfcraft; LaurenzV/hayro | Apache-2.0 |
+| 14 | Hanzo Notes | [HIP-1425](./hip-1425-hanzo-notes.md) | loro-dev/loro | MIT |
+| 15 | Hanzo Whiteboard | [HIP-1426](./hip-1426-hanzo-whiteboard.md) | GraphiteEditor/Graphite; linebender/vello | Apache-2.0 |
+| 16 | Hanzo Forms | [HIP-1427](./hip-1427-hanzo-forms.md) | hanzoai/app; hanzoai/ui | Apache-2.0; MIT |
+| 17 | Hanzo Publish | [HIP-1428](./hip-1428-hanzo-publish.md) | typst/typst; storytold/designcraft | Apache-2.0 |
+| 18 | Hanzo Reader | [HIP-1429](./hip-1429-hanzo-reader.md) | LaurenzV/hayro; storytold/pdfcraft | Apache-2.0 |
+| 19 | Hanzo Mail | [HIP-1430](./hip-1430-hanzo-mail.md) | hanzoai/mail | MIT |
+| 20 | Hanzo Calendar | [HIP-1431](./hip-1431-hanzo-calendar.md) | hanzoai/calendar | MIT |
+| 21 | Hanzo Contacts | [HIP-1432](./hip-1432-hanzo-contacts.md) | hanzoai/base; hanzoai/ui | review; MIT |
+| 22 | Hanzo Tasks | [HIP-1160](./hip-1160-todo-work-item-board.md) | hanzoai/tasks; hanzoai/base | MIT; review |
+| 23 | Hanzo Drive | [HIP-1337](./hip-1337-space-workspaces-drives-and-files.md) | hanzoai/vfs; hanzoai/s3 | review; Apache-2.0 |
+| 24 | Hanzo Browser | [HIP-1417](./hip-1417-hanzo-browser.md) | hanzoai/app | Apache-2.0 shell; browser license review |
+| 25 | Hanzo Passwords | [HIP-1433](./hip-1433-hanzo-passwords.md) | hanzoai/vault | BSD-3-Clause |
+| 26 | Hanzo Journal | [HIP-1434](./hip-1434-hanzo-journal.md) | loro-dev/loro | MIT |
+| 27 | Hanzo Budget | [HIP-1435](./hip-1435-hanzo-budget.md) | ironcalc/IronCalc; pola-rs/polars | Apache-2.0; MIT |
+| 28 | Hanzo Studio | [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md) | hanzoai/flow | MIT; shared creative runtime |
+| 29 | Hanzo Design | [HIP-1416](./hip-1416-hanzo-design.md) | storytold/designcraft; GraphiteEditor/Graphite | Apache-2.0 |
+| 30 | Hanzo Image | [HIP-1407](./hip-1407-hanzo-image.md) | storytold/photocraft | Apache-2.0 |
+| 31 | Hanzo Photo | [HIP-1436](./hip-1436-hanzo-photo.md) | storytold/lightcraft | Apache-2.0 |
+| 32 | Hanzo Vector | [HIP-1437](./hip-1437-hanzo-vector.md) | storytold/vectorcraft; GraphiteEditor/Graphite | Apache-2.0 |
+| 33 | Hanzo Draw | [HIP-1438](./hip-1438-hanzo-draw.md) | linebender/vello; image-rs/image | Apache-2.0 |
+| 34 | Hanzo Brand | [HIP-1439](./hip-1439-hanzo-brand.md) | storytold/designcraft; storytold/vectorcraft | Apache-2.0 |
+| 35 | Hanzo Fonts | [HIP-1440](./hip-1440-hanzo-fonts.md) | harfbuzz/ttf-parser; linebender/kurbo | Apache-2.0 |
+| 36 | Hanzo Assets | [HIP-1441](./hip-1441-hanzo-assets.md) | hanzoai/s3; quickwit-oss/tantivy | Apache-2.0; MIT |
+| 37 | Hanzo Film | [HIP-1408](./hip-1408-hanzo-film.md) | storytold/filmcraft | Apache-2.0 |
+| 38 | Hanzo Effects | [HIP-1409](./hip-1409-hanzo-effects.md) | storytold/effectcraft | Apache-2.0 |
+| 39 | Hanzo Clips | [HIP-1410](./hip-1410-hanzo-clips.md) | 1mrnewton/cutlass | Apache-2.0 |
+| 40 | Hanzo Sound | [HIP-1411](./hip-1411-hanzo-sound.md) | storytold/soundcraft | Apache-2.0 |
+| 41 | Hanzo DJ | [HIP-1412](./hip-1412-hanzo-dj.md) | storytold/soundcraft; RustAudio/cpal | Apache-2.0 |
+| 42 | Hanzo Animate | [HIP-1442](./hip-1442-hanzo-animate.md) | storytold/effectcraft; bevyengine/bevy | Apache-2.0 |
+| 43 | Hanzo Podcast | [HIP-1443](./hip-1443-hanzo-podcast.md) | storytold/soundcraft; storytold/filmcraft | Apache-2.0 |
+| 44 | Hanzo Stream | [HIP-1444](./hip-1444-hanzo-stream.md) | storytold/filmcraft; storytold/soundcraft; gfx-rs/wgpu | Apache-2.0 |
+| 45 | Hanzo Transcribe | [HIP-1445](./hip-1445-hanzo-transcribe.md) | hanzoai/engine; huggingface/candle | MIT; Apache-2.0; model review |
+| 46 | Hanzo Dev | [HIP-1330](./hip-1330-dev-the-agent-loop.md) | hanzoai/dev | MIT |
+| 47 | Hanzo Editor | [HIP-1446](./hip-1446-hanzo-editor.md) | lapce/lapce | Apache-2.0 |
+| 48 | Hanzo Terminal | [HIP-1447](./hip-1447-hanzo-terminal.md) | alacritty/alacritty; nushell/nushell | Apache-2.0; MIT |
+| 49 | Hanzo Git | [HIP-1232](./hip-1232-git-repository-hosting.md) | GitoxideLabs/gitoxide; hanzoai/git | Apache-2.0; internal MIT |
+| 50 | Hanzo API | [HIP-1448](./hip-1448-hanzo-api.md) | hanzoai/app | Apache-2.0 |
+| 51 | Hanzo Database | [HIP-1449](./hip-1449-hanzo-database.md) | apache/datafusion; hanzoai/base | Apache-2.0; review |
+| 52 | Hanzo Notebook | [HIP-1450](./hip-1450-hanzo-notebook.md) | pola-rs/polars; apache/arrow-rs | MIT; Apache-2.0 |
+| 53 | Hanzo Deploy | [HIP-1122](./hip-1122-deploy-gitops-plane.md) | hanzoai/visor; hanzoai/platform | Apache-2.0; review |
+| 54 | Hanzo Cloud | [HIP-1230](./hip-1230-platform-the-container-plane.md) | hanzoai/cloud | review |
+| 55 | Hanzo Flow | [HIP-1064](./hip-1064-flow-the-canvas-plane.md) | hanzoai/flow | MIT |
+| 56 | Hanzo Auto | [HIP-1063](./hip-1063-auto-flows-that-run-themselves.md) | hanzoai/auto; hanzoai/tasks | internal; MIT |
+| 57 | Hanzo Jobs | [HIP-1062](./hip-1062-tasks-the-durable-run.md) | hanzoai/tasks | MIT |
+| 58 | Hanzo Integrations | [HIP-1250](./hip-1250-integrations-the-connection-registry.md) | hanzoai/integrations | review |
+| 59 | Hanzo Mods | [HIP-0528](./hip-0528-mods-the-app-sdk.md) | hanzoai/app; bytecodealliance/wasmtime | Apache-2.0 |
+| 60 | Hanzo Builder | [HIP-1451](./hip-1451-hanzo-builder.md) | hanzoai/dev; hanzoai/gui | MIT |
+| 61 | Hanzo Monitor | [HIP-1240](./hip-1240-o11y-the-observability-plane.md) | hanzoai/analytics; hanzoai/visor | review; Apache-2.0 |
+| 62 | Hanzo Approvals | [HIP-1452](./hip-1452-hanzo-approvals.md) | hanzoai/tasks; hanzoai/kai | MIT; review |
+| 63 | Hanzo Scheduler | [HIP-1453](./hip-1453-hanzo-scheduler.md) | hanzoai/tasks; hanzoai/calendar | MIT |
+| 64 | Hanzo CRM | [HIP-1120](./hip-1120-crm-sales-pipeline.md) | hanzoai/crm; Solar CRM | review |
+| 65 | Hanzo Commerce | [HIP-1220](./hip-1220-commerce-the-merchant-half.md) | hanzoai/commerce | review |
+| 66 | Hanzo POS | [HIP-1454](./hip-1454-hanzo-pos.md) | hanzoai/commerce; hanzoai/app | review; Apache-2.0 |
+| 67 | Hanzo Marketing | [HIP-1136](./hip-1136-marketing-lifecycle-email.md) | hanzoai/marketing; hanzoai/flow | internal; MIT |
+| 68 | Hanzo Campaigns | [HIP-1110](./hip-1110-campaign.md) | hanzoai/flow; hanzoai/tasks | MIT |
+| 69 | Hanzo Social | [HIP-1153](./hip-1153-social-transport-publishing.md) | hanzoai/integrations; hanzoai/tasks | review; MIT |
+| 70 | Hanzo Support | [HIP-1131](./hip-1131-help-support-desk.md) | hanzoai/bot; hanzoai/team | Apache-2.0 |
+| 71 | Hanzo Booking | [HIP-1455](./hip-1455-hanzo-booking.md) | hanzoai/calendar; hanzoai/commerce | MIT; review |
+| 72 | Hanzo Sales | [HIP-1456](./hip-1456-hanzo-sales.md) | hanzoai/bot; hanzoai/crm | Apache-2.0; review |
+| 73 | Hanzo Team | [HIP-1048](./hip-1048-team.md) | hanzoai/team | Apache-2.0 |
+| 74 | Hanzo Projects | [HIP-1457](./hip-1457-hanzo-projects.md) | hanzoai/tasks; hanzoai/base | MIT; review |
+| 75 | Hanzo HR | [HIP-1458](./hip-1458-hanzo-hr.md) | hanzoai/base; hanzoai/app | review; Apache-2.0 |
+| 76 | Hanzo Recruit | [HIP-1459](./hip-1459-hanzo-recruit.md) | hanzoai/base; hanzoai/flow | review; MIT |
+| 77 | Hanzo Legal | [HIP-1135](./hip-1135-legal-documents.md) | typst/typst; openooxml/betteroffice | Apache-2.0 |
+| 78 | Hanzo Sign | [HIP-1125](./hip-1125-esign-signatures.md) | hanzoai/esign; storytold/pdfcraft | AGPL-3.0; Apache-2.0 |
+| 79 | Hanzo Company | [HIP-1312](./hip-1312-company-the-formation-machine.md) | hanzoai/tasks; Hanzo Company | MIT; review |
+| 80 | Hanzo CapTable | [HIP-1111](./hip-1111-captable.md) | hanzoai/captable | AGPL-3.0 |
+| 81 | Hanzo Fundraise | [HIP-1460](./hip-1460-hanzo-fundraise.md) | hanzoai/app; Hanzo Company; Hanzo CRM | Apache-2.0; review |
+| 82 | Hanzo Accounting | [HIP-1001](./hip-1001-ledger-double-entry-ledger.md) | pola-rs/polars; hanzoai/ledger | MIT; internal MIT |
+| 83 | Hanzo Finance | [HIP-1461](./hip-1461-hanzo-finance.md) | ironcalc/IronCalc; pola-rs/polars | Apache-2.0; MIT |
+| 84 | Hanzo Billing | [HIP-1462](./hip-1462-hanzo-billing.md) | hanzoai/commerce; hanzoai/tasks | review; MIT |
+| 85 | Hanzo Payments | [HIP-0018](./hip-0018-payment-processing-standard.md) | hanzoai/commerce | review |
+| 86 | Hanzo Treasury | [HIP-1221](./hip-1221-treasury-the-reserve-fund.md) | Hanzo Treasury; hanzoai/ledger | internal; internal MIT |
+| 87 | Hanzo Insights | [HIP-1405](./hip-1405-unified-global-analytics.md) | hanzoai/analytics; apache/datafusion | review; Apache-2.0 |
+| 88 | Hanzo ERP | [HIP-1463](./hip-1463-hanzo-erp.md) | hanzoai/base; hanzoai/commerce; hanzoai/tasks | review; MIT |
+| 89 | Hanzo Supply | [HIP-1464](./hip-1464-hanzo-supply.md) | hanzoai/commerce; pola-rs/polars | review; MIT |
+| 90 | Hanzo Data | [HIP-1465](./hip-1465-hanzo-data.md) | pola-rs/polars; apache/datafusion; apache/arrow-rs | MIT; Apache-2.0 |
+| 91 | Hanzo Research | [HIP-1334](./hip-1334-research-unified-runtime.md) | hanzoai/research; hanzoai/gen | review; MIT |
+| 92 | Hanzo Science | [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) | hanzoai/eval; hanzoai/visor | MIT; Apache-2.0 |
+| 93 | Hanzo Train | [HIP-1333](./hip-1333-train-one-endpoint-for-training.md) | hanzoai/ml; huggingface/candle | review; Apache-2.0 |
+| 94 | Hanzo Eval | [HIP-0129](./hip-0129-eval-the-judgment-plane.md) | hanzoai/eval | MIT |
+| 95 | Hanzo 3D | [HIP-1466](./hip-1466-hanzo-3d.md) | bevyengine/bevy; gfx-rs/wgpu | Apache-2.0 |
+| 96 | Hanzo CAD | [HIP-1467](./hip-1467-hanzo-cad.md) | ricosjp/truck | Apache-2.0 |
+| 97 | Hanzo Games | [HIP-1468](./hip-1468-hanzo-games.md) | bevyengine/bevy; dimforge/rapier | Apache-2.0 |
+| 98 | Hanzo Simulate | [HIP-1469](./hip-1469-hanzo-simulate.md) | dimforge/rapier; bevyengine/bevy | Apache-2.0 |
+| 99 | Hanzo Maps | [HIP-1470](./hip-1470-hanzo-maps.md) | maplibre/maplibre-rs | Apache-2.0 |
+
+### 2. Shared contracts
+
+Every app MUST use HIP-0528 manifests, HIP-0504 components and HIP-1415 declarative UI, HIP-1337 workspace/files, HIP-0118 tenant isolation, HIP-0300 typed MCP, HIP-1064 Flow and HIP-1062 durable workflow execution where applicable. Browser execution MUST prefer portable native WASM with WebGPU capability detection; native-only features MUST be labeled and optionally delegated to authorized execution. No mandatory VM for direct web apps. Apps MUST reuse canonical backend records, enforce authorization on commands, preserve import/export and support versioned modifications and rollback. Personal and organization data MUST be isolated on scope changes. The app shell is not a second operating system distribution.
+
+### 3. Release and license gates
+
+A catalog entry MUST NOT be marked available without a real launch target, executable artifact digest, supported target matrix, versioned command schema, reproducible acceptance tests, access-control tests, license/SBOM review under HIP-0074 and HIP-0137, and user-facing documentation. Beta and preview require functioning scoped experiences and documented limitations; planned means not yet usable. A private source, unrecognized license, or AGPL service is not permissive OSS. Prefer MIT/Apache-2.0; retain attribution and review transitive dependencies, codecs, models and assets. Independently implement restricted integrations or obtain legal approval; do not imply relicensing. Source mappings are candidate foundations, not dependency locks.
+
+### 4. Founders launch
+
+Proposed Cyber Monday offer: USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Before sale the actual terms, refund behavior, jurisdictional disclosures and payment-to-entitlement receipts MUST be approved and tested; no live billing change is authorized by this draft. Do not advertise 99 available apps until all 99 qualify. A release-index backed count MUST be visible on the catalog and checkout, and the offer MUST clearly say as released if fewer qualify.
+
+### 5. Acquisition and conformance
+
+One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-99 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 99.
+
+## Security Considerations
+
+Entitlements never grant data access, payment authority, arbitrary code execution or cross-tenant access. AI-proposed modifications require scoped capabilities and reversible audit records. Use existing authority and billing paths, not a new app-specific account system.
+
+## References
+
+HIP-1414, HIP-1415, HIP-0528, HIP-0504, HIP-1202, HIP-1222, HIP-1400, HIP-1405, HIP-0137, HIP-0074.
+
+## Copyright
+
+Released under CC0 1.0 Universal Public Domain Dedication.
