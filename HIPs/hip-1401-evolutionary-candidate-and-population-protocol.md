@@ -75,11 +75,11 @@ Evolutionary proposers MUST NOT mutate:
 
 ### 3. Fitness Evaluation
 
-Every candidate MUST be evaluated against two levels of fitness as defined in HIP-0000:
+Candidates MUST be assessed with the applicable fitness profile. Private holdout fitness is available only to precommitted finalists under §7 and HIP-1403, never every search trial.
 
 #### 3.1 Level 1: Product Fitness
 
-Evaluated inside an isolated Sandbox (`hanzoai/visor`) on a prospectively frozen gate:
+For qualification, evaluated inside an isolated Sandbox (`hanzoai/visor`) on a prospectively frozen gate; search uses development proxies only:
 
 - **Verified Success**: Fraction of holdout tasks passing independent verification.
 - **Cost Efficiency**: Total compute and token cost per verified success.
