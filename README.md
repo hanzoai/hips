@@ -531,7 +531,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 14 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 14 | What Is Public |
-| [HIP-0077](./HIPs/hip-0077-mesh-identity-gossip-and-payments.md) | 11 | Mesh Identity, Gossip & Payments (PQ) |
+| [HIP-0077](./HIPs/hip-0077-mesh-identity-gossip-and-payments.md) | 12 | Mesh Identity, Gossip & Payments (PQ) |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 9 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 9 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
