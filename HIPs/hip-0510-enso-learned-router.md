@@ -244,6 +244,11 @@ placement and policy reason in the existing receipt without disclosing
 private prompt contents. Compare quality, cost, latency and failure
 rates on fixed tasks; do not treat parameter count as a routing oracle.
 
+### Evolutionary routing research
+
+HIP-1401/1403 govern bounded mutation of routing, cascade, batching and cache policies. Use matched request traces, pinned provider/model revisions, separated search and sealed qualification, and predeclared quality, latency and cost objectives. Include fallback and failed requests, teacher inference and cache cost. No evolved policy may weaken permission, privacy, placement, budget or deterministic safety gates. Qualify native routing behavior against the prior policy, preserve rollback and avoid claiming fleet-wide savings from exploratory samples.
+
+
 ## Rationale
 
 The learned policy is deliberately a small feature vector and a bilinear form rather
