@@ -447,6 +447,13 @@ serves.
   - Enso savings;
   - any end-to-end engineering or acquisition result.
 
+### §23 Evolutionary decision architecture qualification (Phase II)
+
+Kai remains typed structured decision inference, not a text generator or policy authority. HIP-1401/1403 govern evolution of frozen-encoder readers, layer choice, chunking, evidence conditioning, cross-option reasoning, rubric scoring, multilingual encoders, teacher mixtures, distillation, multi-task training, quantization and adaptive computation. Record exact backbone and adapter/checkpoint digests; a frozen-backbone claim requires unchanged weight digests. Preserve confidence calibration, typed output and policy semantics across candidate changes.
+
+A development-selected reader is not a release. Package the finalist as the actual native Rust artifact and exercise kai serve and POST /v1/decisions with the pinned manifest, not a Python substitute. Verify preprocessing, logits/decisions, calibration, abstention, structured schema and policy parity against the reference implementation at preregistered tolerances; benchmark native CPU/GPU profiles separately. Qualification MUST use sealed paired predictions against the pinned Jev baseline (or declared alternative), with independent replay, no leakage, confidence intervals and multiplicity handling. Report latency, memory and throughput on the served artifact. Retest existing qualified suites plus adversarial invariance, routing, inversion, integrity, and unrelated-program regressions under existing release gates; fail closed on missing evidence. Existing thresholds remain in force, never weakened by an evolved candidate. Store rollback artifacts and readback receipts. The reported 17/37 campaign tally is historical reported evidence, not a new qualified win or a replacement for §18's dated results; 37/37 is a target.
+
+
 ## Rationale
 
 One large model can imitate every role here. It is not therefore the cheapest, most testable,
