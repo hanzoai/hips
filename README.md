@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 165 |
-| C++ | 1 | 2 | 0 | 366 |
-| Rust | 10 | 32 | 1 | 326 |
+| Go | 148 | 52 | 4 | 166 |
+| C++ | 1 | 2 | 0 | 367 |
+| Rust | 10 | 32 | 1 | 327 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -400,6 +400,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1468](./HIPs/hip-1468-hanzo-games.md) | Hanzo Games — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1469](./HIPs/hip-1469-hanzo-simulate.md) | Hanzo Simulate — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1470](./HIPs/hip-1470-hanzo-maps.md) | Hanzo Maps — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1473](./HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, U... | Standards Track | Infrastructure | Draft | - | - | - |
 
 ## HIP Process
 
@@ -515,7 +516,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 134 | The Hanzo Plugin Contract |
 | [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 132 | Identity & Access Management Standard |
-| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 52 | Hanzo AI — Application Catalog and Launch Contract |
+| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 53 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
 
