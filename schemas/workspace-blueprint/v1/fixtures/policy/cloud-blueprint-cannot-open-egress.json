@@ -1,0 +1,37 @@
+{
+  "layers": [
+    {
+      "layer": "mode",
+      "mode": "cloud"
+    },
+    {
+      "layer": "blueprint",
+      "policy": {
+        "egress": {
+          "default": "allow"
+        }
+      },
+      "permissions": []
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "permissions": {
+      "granted": [],
+      "withheld": []
+    },
+    "sources": {
+      "egress.allow": "default",
+      "egress.default": "default",
+      "fallback": "default",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  }
+}

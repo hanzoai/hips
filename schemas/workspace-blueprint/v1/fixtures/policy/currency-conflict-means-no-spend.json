@@ -1,0 +1,59 @@
+{
+  "layers": [
+    {
+      "layer": "organization",
+      "budgets": {
+        "currency": "USD",
+        "monthlyMinor": 5000
+      },
+      "consent": []
+    },
+    {
+      "layer": "blueprint",
+      "budgets": {
+        "currency": "EUR",
+        "monthlyMinor": 2000
+      },
+      "permissions": []
+    },
+    {
+      "layer": "user",
+      "budgets": {
+        "currency": "USD",
+        "perRunMinor": 10
+      },
+      "consent": []
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "budgets": {
+      "currency": "USD",
+      "monthlyMinor": 0,
+      "perRunMinor": 0,
+      "currencyConflict": [
+        "blueprint"
+      ]
+    },
+    "permissions": {
+      "granted": [],
+      "withheld": []
+    },
+    "sources": {
+      "budgets.currency": "organization",
+      "budgets.monthlyMinor": "currency-conflict",
+      "budgets.perRunMinor": "currency-conflict",
+      "egress.allow": "default",
+      "egress.default": "default",
+      "fallback": "default",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  }
+}

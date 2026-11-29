@@ -1,0 +1,73 @@
+{
+  "apiVersion": "workspace.hanzo.ai/v1",
+  "kind": "WorkspaceExport",
+  "mode": "local",
+  "revision": 2,
+  "blueprint": {
+    "path": "blueprint.json",
+    "digest": "sha256:b3db027150dbbaaeb295ba9b3b2524635bfb9a01081d96938bbabc1fc158cf54"
+  },
+  "document": {
+    "path": "document.json",
+    "digest": "sha256:cd90fef1ba313ebb8099dde18f09767a514eb777be0cf7d8e502a1f30cc034d6"
+  },
+  "answers": {
+    "owner.name": "Aoife",
+    "business.name": "Carbon Coffee",
+    "briefing.max_items": 10
+  },
+  "policy": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "retentionDays": 365,
+    "budgets": {
+      "currency": "EUR",
+      "monthlyMinor": 0,
+      "perRunMinor": 0
+    },
+    "permissions": {
+      "granted": [],
+      "withheld": [
+        "connector:google",
+        "read:calendar",
+        "read:mail",
+        "read:space",
+        "write:base",
+        "write:mail"
+      ]
+    },
+    "sources": {
+      "budgets.currency": "blueprint",
+      "budgets.monthlyMinor": "blueprint",
+      "budgets.perRunMinor": "blueprint",
+      "egress.allow": "default",
+      "egress.default": "default",
+      "fallback": "default",
+      "retentionDays": "blueprint",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  },
+  "records": [
+    {
+      "type": "briefing",
+      "revision": 2,
+      "path": "records/briefing.jsonl",
+      "count": 2,
+      "digest": "sha256:a43e69e5aefcdfe1dd117b0523894e239d4ed5df21a68e99394d35b9b8817e4d"
+    }
+  ],
+  "secrets": [
+    {
+      "name": "IMAP_PASSWORD",
+      "app": "mail",
+      "required": false,
+      "description": "Only for a self-hosted mail server in sovereign mode. A Google connection is held by the connector broker, never here."
+    }
+  ]
+}

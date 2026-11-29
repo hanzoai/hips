@@ -1,0 +1,43 @@
+{
+  "layers": [
+    {
+      "layer": "platform",
+      "policy": {
+        "retentionDays": 3650
+      }
+    },
+    {
+      "layer": "mode",
+      "mode": "cloud"
+    },
+    {
+      "layer": "blueprint",
+      "policy": {
+        "telemetry": "aggregate"
+      },
+      "permissions": []
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "retentionDays": 3650,
+    "permissions": {
+      "granted": [],
+      "withheld": []
+    },
+    "sources": {
+      "egress.allow": "default",
+      "egress.default": "default",
+      "fallback": "default",
+      "retentionDays": "platform",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  }
+}

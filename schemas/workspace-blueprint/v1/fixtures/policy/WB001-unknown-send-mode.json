@@ -1,0 +1,12 @@
+{
+  "layers": [
+    {
+      "layer": "organization",
+      "policy": {
+        "sendMode": "yolo"
+      },
+      "consent": []
+    }
+  ],
+  "expect_error": "WB001"
+}

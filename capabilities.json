@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-11-29T11:06:00-08:00",
+  "generated_at": "2026-11-29T11:10:33-08:00",
   "snapshot_commits": {
-    "hips": "e4482f8757b0172119a0496b0b7a6d47ba482496",
+    "hips": "55b6aa40edb001f31954ccfba4258cd2111d420d",
     "openapi": "b9b362bb662ce9b84551dce33bf2c37d644679cd",
     "cloud": "7a82703a6fd692bfa64fd27f388d4a37bf984922",
     "cli": "743f4313d5e0085d8741ce2b6be20a724542524b",
@@ -8348,9 +8348,9 @@
     }
   },
   "coverage_metrics": {
-    "total_hips": 371,
+    "total_hips": 372,
     "hips_by_status": {
-      "Draft": 116,
+      "Draft": 117,
       "Final": 238,
       "Living": 17
     },

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hips.hanzo.ai/schemas/workspace-blueprint/v1/policy-layers.schema.json",
+  "title": "PolicyLayers",
+  "description": "HIP-1471 section 8. The ordered layers effective policy is computed from. Order and combination are section 8; this file is their shape.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["layers"],
+  "properties": {
+    "layers": { "type": "array", "maxItems": 5, "items": { "$ref": "#/$defs/layer" } }
+  },
+  "$defs": {
+    "layer": {
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["layer"],
+          "properties": {
+            "layer": { "const": "platform" },
+            "policy": { "$ref": "workspace-blueprint.schema.json#/$defs/policy" },
+            "budgets": { "$ref": "workspace-blueprint.schema.json#/$defs/budgets" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["layer", "consent"],
+          "properties": {
+            "layer": { "enum": ["organization", "user"] },
+            "policy": { "$ref": "workspace-blueprint.schema.json#/$defs/policy" },
+            "budgets": { "$ref": "workspace-blueprint.schema.json#/$defs/budgets" },
+            "consent": { "type": "array", "uniqueItems": true, "items": { "$ref": "workspace-blueprint.schema.json#/$defs/grant" } }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["layer", "mode"],
+          "properties": {
+            "layer": { "const": "mode" },
+            "mode": { "$ref": "workspace-blueprint.schema.json#/$defs/mode" }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["layer", "permissions"],
+          "properties": {
+            "layer": { "const": "blueprint" },
+            "policy": { "$ref": "workspace-blueprint.schema.json#/$defs/policy" },
+            "budgets": { "$ref": "workspace-blueprint.schema.json#/$defs/budgets" },
+            "permissions": { "type": "array", "uniqueItems": true, "items": { "$ref": "workspace-blueprint.schema.json#/$defs/grant" } }
+          }
+        }
+      ]
+    }
+  }
+}

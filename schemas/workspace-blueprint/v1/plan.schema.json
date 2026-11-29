@@ -1,0 +1,350 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hips.hanzo.ai/schemas/workspace-blueprint/v1/plan.schema.json",
+  "title": "WorkspacePlan",
+  "description": "HIP-1471 section 9.2. What POST /v1/workspace/plan returns and POST /v1/workspace/apply takes. Its digest (section 3) is the plan digest.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "base",
+    "blueprint",
+    "document",
+    "mode",
+    "answers",
+    "policy",
+    "downloads",
+    "actions",
+    "conflicts",
+    "consent",
+    "disabled",
+    "applicable"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "workspace.hanzo.ai/v1"
+    },
+    "kind": {
+      "const": "WorkspacePlan"
+    },
+    "base": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The revision this plan was computed against; 0 for a first apply."
+    },
+    "blueprint": {
+      "$ref": "#/$defs/ref",
+      "description": "The blueprint being installed or upgraded to."
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "value"
+      ],
+      "description": "The workspace document this plan produces (section 10): the blueprint with the operator's kept edits. Apply writes exactly this.",
+      "properties": {
+        "digest": {
+          "$ref": "workspace-blueprint.schema.json#/$defs/digest"
+        },
+        "value": {
+          "$ref": "workspace-blueprint.schema.json"
+        }
+      }
+    },
+    "mode": {
+      "$ref": "workspace-blueprint.schema.json#/$defs/mode"
+    },
+    "answers": {
+      "type": "object",
+      "description": "Every declared setting, with its answer or its default.",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer",
+          "boolean"
+        ]
+      }
+    },
+    "policy": {
+      "$ref": "#/$defs/effectivePolicy"
+    },
+    "downloads": {
+      "type": "array",
+      "description": "The setup download set (section 7): disclosed before any byte moves, verified after.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "weights",
+          "digest",
+          "sizeBytes"
+        ],
+        "properties": {
+          "model": {
+            "$ref": "workspace-blueprint.schema.json#/$defs/id"
+          },
+          "weights": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string"
+          },
+          "digest": {
+            "$ref": "workspace-blueprint.schema.json#/$defs/digest"
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "op",
+          "resource"
+        ],
+        "properties": {
+          "op": {
+            "enum": [
+              "create",
+              "update",
+              "delete",
+              "retire"
+            ]
+          },
+          "resource": {
+            "type": "string"
+          },
+          "migrate": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "to": {
+                "type": "integer",
+                "minimum": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "resource",
+          "field"
+        ],
+        "properties": {
+          "resource": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "consent": {
+      "type": "array",
+      "items": {
+        "$ref": "workspace-blueprint.schema.json#/$defs/grant"
+      },
+      "description": "Grants this plan asks for that the workspace does not hold yet."
+    },
+    "disabled": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routine",
+          "reason"
+        ],
+        "properties": {
+          "routine": {
+            "$ref": "workspace-blueprint.schema.json#/$defs/id"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "applicable": {
+      "type": "boolean",
+      "description": "false while any conflict is unresolved."
+    }
+  },
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publisher",
+        "name",
+        "version",
+        "digest"
+      ],
+      "properties": {
+        "publisher": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+        },
+        "name": {
+          "$ref": "workspace-blueprint.schema.json#/$defs/id"
+        },
+        "version": {
+          "$ref": "workspace-blueprint.schema.json#/$defs/semver"
+        },
+        "digest": {
+          "$ref": "workspace-blueprint.schema.json#/$defs/digest"
+        }
+      }
+    },
+    "effectivePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "egress",
+        "telemetry",
+        "fallback",
+        "sendMode",
+        "sources"
+      ],
+      "description": "Section 8: the effective policy and, per field, the layer that decided it.",
+      "properties": {
+        "egress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "default"
+          ],
+          "properties": {
+            "default": {
+              "enum": [
+                "deny",
+                "allow"
+              ]
+            },
+            "allow": {
+              "type": "array",
+              "items": {
+                "$ref": "workspace-blueprint.schema.json#/$defs/host"
+              }
+            }
+          }
+        },
+        "telemetry": {
+          "enum": [
+            "off",
+            "local",
+            "aggregate"
+          ]
+        },
+        "fallback": {
+          "enum": [
+            "none",
+            "cloud"
+          ]
+        },
+        "sendMode": {
+          "$ref": "workspace-blueprint.schema.json#/$defs/sendMode"
+        },
+        "retentionDays": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currency"
+          ],
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "monthlyMinor": {
+              "$ref": "workspace-blueprint.schema.json#/$defs/minor"
+            },
+            "perRunMinor": {
+              "$ref": "workspace-blueprint.schema.json#/$defs/minor"
+            },
+            "currencyConflict": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "platform",
+                  "organization",
+                  "mode",
+                  "blueprint",
+                  "user"
+                ]
+              }
+            }
+          }
+        },
+        "permissions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "granted",
+            "withheld"
+          ],
+          "properties": {
+            "granted": {
+              "type": "array",
+              "items": {
+                "$ref": "workspace-blueprint.schema.json#/$defs/grant"
+              }
+            },
+            "withheld": {
+              "type": "array",
+              "items": {
+                "$ref": "workspace-blueprint.schema.json#/$defs/grant"
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "platform",
+              "organization",
+              "mode",
+              "blueprint",
+              "user",
+              "default",
+              "currency-conflict"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

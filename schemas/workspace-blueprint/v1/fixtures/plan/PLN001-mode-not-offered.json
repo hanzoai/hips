@@ -1,0 +1,67 @@
+{
+  "input": {
+    "blueprint": {
+      "apiVersion": "workspace.hanzo.ai/v1",
+      "kind": "WorkspaceBlueprint",
+      "metadata": {
+        "name": "empty-cloud",
+        "version": "0.1.0",
+        "title": "Smallest valid blueprint",
+        "publisher": "hanzo",
+        "contract": "1.0"
+      },
+      "deployment": {
+        "modes": [
+          "cloud"
+        ],
+        "default": "cloud"
+      }
+    },
+    "mode": "local",
+    "answers": {
+      "owner.name": "Aoife"
+    },
+    "layers": [
+      {
+        "layer": "organization",
+        "policy": {
+          "egress": {
+            "default": "deny",
+            "allow": [
+              "gmail.googleapis.com",
+              "www.googleapis.com"
+            ]
+          }
+        },
+        "budgets": {
+          "currency": "EUR",
+          "monthlyMinor": 5000
+        },
+        "consent": [
+          "read:mail",
+          "write:mail",
+          "read:calendar",
+          "read:space",
+          "write:base",
+          "connector:google",
+          "spend",
+          "sandbox"
+        ]
+      },
+      {
+        "layer": "user",
+        "consent": [
+          "read:mail",
+          "read:calendar",
+          "write:base",
+          "connector:google",
+          "read:space"
+        ]
+      }
+    ],
+    "workspace": {
+      "revision": 0
+    }
+  },
+  "expect_error": "PLN001"
+}
