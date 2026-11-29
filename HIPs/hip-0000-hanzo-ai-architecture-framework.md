@@ -124,6 +124,9 @@ are defined in [HIP-1401](./hip-1401-evolutionary-candidate-and-population-proto
 [HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md). Model size and research targets are not measured intelligence or
 proof of a release.
 
+Hanzo Science has three bounded evolutionary levels: Level I improves models and algorithms; Level II improves discovery strategies; Level III improves allocation and coordination of research campaigns. HIP-1401 owns genomes, populations and operators; HIP-1403 owns scientific protocol, sealed qualification, meta-evolution and durable campaign lifecycle; HIP-1334 owns research records, HIP-1062 owns workflow execution, HIP-1105 owns comparative benchmark publication and HIP-1402 owns verified contribution projections. The shared Python/Rust SDK is a binding to these contracts, not another research backend. hanzod supervises execution independently of agent sessions. Safety, evaluator custody, authority and budgets remain outside the evolutionary search space.
+
+
 ## How to contribute
 
 Read the owning HIP and its prerequisites, identify the exact implementation

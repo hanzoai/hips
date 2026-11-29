@@ -858,6 +858,11 @@ status is the outcome, 204 for a void result and 404 for a miss, with no
 envelope. Converting a noun from one to the other is a wire break and lands with
 its caller in the same change.
 
+### Research lease profile
+
+For HIP-1403 durable research activities, Cloud admission/compute leases enforce tenant, resource class, concurrency and authorized budget before dispatch. Use unique attempts, lease expiry and fencing, reconcile actual accelerator/CPU/storage use and retain partial consumption on preemption or cancellation. A resumed controller MUST reconcile existing work before launching replacements. Meta-allocation cannot acquire additional budget or cross tenant boundaries. This profile does not create another compute API or claim lease extensions are already shipped.
+
+
 ## Rationale
 
 The alternative to one face over a compute service is the console and the CLI

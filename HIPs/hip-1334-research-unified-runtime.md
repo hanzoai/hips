@@ -1317,6 +1317,17 @@ An implementation passes each of these; each names the section it tests.
     sync` then leaves `train sync --check` clean.
 16. §15: every route of §14.1 answers `404` for another org's id.
 
+### §18 Evolutionary research projection (Phase II)
+
+HIP-1401 and HIP-1403 are normative extensions for autonomous evolutionary research. Preserve the seven canonical objects: campaign/population manifests, genomes, strategy states and checkpoints are versioned Artifacts; trials are Runs; search and qualification scores are Evaluations; release criteria are Gates; matched strategy or model baselines are Comparisons; replicated conclusions are Claims. Archive and campaign state are projections of append-only evidence and durable workflow history, not a second system of record.
+
+Map campaign training to train, search development to dev, independent validation to dev with a bounded finalist-selection grant, sealed lockbox and protected OOD qualification to sealed_eval. The campaign-specific admission rule is stricter than §3's general matrix: independent validation cannot be used for teacher queries, derivation or adaptive proposals, and eval_only cannot serve as a sealed lockbox. Purpose never changes; exposure is a separate append-only disqualification record. A sealed score, even aggregate, must not flow to adaptive controllers before closure. The server enforces split identity, contamination lineage, finalist commitment, idempotent evaluation access and quarantine; a retry returns the same evaluation receipt.
+
+Each research run binds the campaign manifest, genome, parent/strategy/operator digest, fidelity, seed, workflow/attempt reference and resource receipts via versioned artifact references or explicitly versioned wire additions. State projections join those records; do not silently introduce unsupported wire fields or alternate routes. SDK parity uses the canonical encoding of §2, the spool of §13, and shared fixtures across Rust and Python. Cache identity must bind source split, tenant, model, preprocessing, layer and precision; no derivation from sealed evidence. Publish separate search/qualification views with explicit status, and expose real lineage, failure history, budgets, archive and frontier through Hanzo Science. Route and UI additions require implementation and authorization tests before advertising availability.
+
+Conformance extends §17 with lockbox noninterference, invalid cross-split cache reuse, replay of archive/checkpoint receipts, single settlement across retries, contaminated claim retraction, paired prediction qualification and parity of shared SDK fixtures. No change to live implementation attestations is implied.
+
+
 ## Rationale
 
 **Events rather than records.** A run recorded after it ends can say anything about how it got

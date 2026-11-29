@@ -193,6 +193,11 @@ plateau. Compare quality, recall, reasoning, tool use, calibration, cost,
 latency and energy with frozen tasks and smaller baselines. Assign a release
 name and availability only under this HIP's existing release contract.
 
+### §6 Evolutionary model research
+
+Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architecture, distillation, curricula, quantization and inference policies. Pin base weights, model license, training lineage and evaluator; qualify on sealed quality, safety, efficiency and compatibility gates with independent replication. Do not change Zen's open-weight licensing requirements, publish an exploratory score as a release, or turn Kai's typed decision contract into generative output. Use the existing model release and rollback process.
+
+
 ## Rationale
 
 - **Why the lineup is a measurement.** Written as a normative list, it would be wrong at the next

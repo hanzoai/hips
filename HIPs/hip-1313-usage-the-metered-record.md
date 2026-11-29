@@ -124,6 +124,11 @@ The two stay two because the store boundary already exists: leaderboard owns the
 opt-in rows and reads a derived pre-aggregation of `hanzo.cloud_usage`, which is
 the warehouse's, not this capability's series.
 
+### Research resource accounting
+
+HIP-1403 comparisons MUST include preprocessing, teacher inference, representation extraction/cache, failed and interrupted attempts, controller overhead, qualification and replication. Associate usage with campaign/run/attempt and idempotency identity, settle actual charges once, retain partial use and reconcile reservations. Separate marginal search and end-to-end cost, shared cost allocation, accelerator active versus allocated time, and declared price schedule. Do not infer energy or cost from absent measurements. The usage plane remains the metered record; research yield is a derived evidence projection, not a billing authority.
+
+
 ## Rationale
 
 The alternative is a usage store: materialize every debit and every request row

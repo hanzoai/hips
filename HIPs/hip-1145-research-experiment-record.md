@@ -176,6 +176,11 @@ Derives from none. The OLAP half reuses the platform's own
 `hanzoai/datastore` connection beside the account-usage warehouse; nothing
 external is forked, embedded or mirrored.
 
+### Evolutionary experiment lineage
+
+For HIP-1401/1403 campaigns, the experiment record MUST retain all trial attempts, including invalid genomes, failed evaluations, budget interruption, negative results and resumed attempts. Associate immutable genome, strategy, parent, manifest and checkpoint artifact references with the HIP-1334 Run; bind the HIP-1062 execution reference and resource receipts. Corrections append evidence; a successful retry cannot erase the failed attempt. Search scores and sealed qualification records have different access and admissibility; exposed evidence is quarantined with reason, never overwritten. Research dashboards and exports MUST preserve this distinction. No additional capability or database is introduced.
+
+
 ## Rationale
 
 Versioned-retained, rather than mutate-in-place with an audit log, is the load

@@ -112,6 +112,11 @@ prefix answers 404 unless the caller's org holds the `ml` flag.
 - `k8s.io/client-go` and `k8s.io/apimachinery` (Apache-2.0): the imported
   client through which every cluster call goes.
 
+### Evolutionary model integration
+
+Shared Python/Rust evolutionary SDKs use HIP-1401/1403 and HIP-1334 artifacts, not an independent ML experiment store. Freeze model, dataset purpose, runtime and evaluation manifest; verify native artifact digest and API contract before publication. Keep candidate deployment isolated from production and preserve versioned rollback. Record unsupported or failed candidates honestly; no exploratory result is a serving release.
+
+
 ## Rationale
 
 The alternative to a thin bridge is reimplementing serving — a scheduler, a

@@ -104,6 +104,11 @@ from one model size, hardware count or demo to universal performance.
 Correct or retract unsupported claims through the existing evidence
 workflow; product and marketing copy MUST link the evidence it relies on.
 
+### Evolutionary and paired benchmark qualification
+
+For HIP-1401/1403, a benchmark entry MUST distinguish search-development, independent validation, sealed qualification, fresh OOD and replicated evidence. Search winners and vendor canonical figures measured on different samples are not qualified head-to-head wins. Count a win only once per declared suite, against a pinned baseline, on matched sample IDs and protocol using paired predictions and preregistered effect, uncertainty and multiplicity gates. Publish the numerator, denominator, suite registry version and status of missing, tied, failed or quarantined suites. Keep vendor figures separate even when numerical values are close. Record runtime/native endpoint, hardware, precision, latency, cost and evidence digests; a Python-only reader score is not native Kai release evidence. Retract or qualify entries when contamination, failed replication or gate changes invalidate the comparison. No target or exploratory measurement may increase a qualified tally.
+
+
 ## Rationale
 
 The alternative is one blended number per model, which is what most boards show

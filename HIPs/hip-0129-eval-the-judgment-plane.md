@@ -361,6 +361,11 @@ an empty result that reads as a real one.
 - A tracer provider, an exporter, or a datastore connection of eval's own.
 - An aggregate-only dashboard on this plane.
 
+### §11 Evolutionary research evaluation isolation
+
+Under HIP-1401/1403, evaluation owns versioned rubric/judge and scoring behavior; the research plane owns manifests, purpose grants, finalist commitment, comparison and claims. A worker or adaptive strategy MUST NOT choose or mutate a sealed judge, access hidden labels or observe qualification feedback during search. Freeze evaluator and metric versions and access policy before trials; distinguish development scores from sealed qualification and independently replicated evidence. Idempotently return the recorded qualification receipt for a retry, and reject unauthorized candidate/split access. Use paired predictions and declared statistical gates, preserve failures, and never silently substitute a judge or fabricate a score when unavailable. This profile adds no second evaluation plane or route.
+
+
 ## Migration
 
 One release; the old spellings are removed, not aliased — two ways to say one thing

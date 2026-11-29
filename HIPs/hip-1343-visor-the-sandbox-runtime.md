@@ -165,6 +165,11 @@ filesystem over the Disk's objects is unmeasured and is not specified. The
 execution daemon that runs inside a sandbox, and the wire on which the runtime's
 own processes call one another, are separate contracts.
 
+### Evolutionary research isolation
+
+The sandbox boundary is immutable to HIP-1401/1403 candidate code and strategy genomes. Execute typed genetic-programming candidates under explicit CPU/GPU, memory, disk, time, syscall and egress limits; deny production credentials, evaluator implementation, hidden labels and promotion authority. Checkpoint/restore MUST verify artifact and tenant identity and reject stale lease writes. An isolated qualification runner uses separate credentials and evaluation custody. Containment failure disqualifies the candidate; the controller may not evolve away that constraint.
+
+
 ## Rationale
 
 *The gofer path, not a FUSE mount in the sandbox.* The path through the gofer
