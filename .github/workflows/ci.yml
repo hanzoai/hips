@@ -30,6 +30,18 @@ jobs:
             python3 -m pip install --quiet --user pyyaml
           python3 -c 'import yaml; print("PyYAML", yaml.__version__)'
 
+      # HIP-1471's validator checks blueprints against a Draft 2020-12 JSON Schema.
+      - name: jsonschema
+        run: |
+          python3 -c 'import jsonschema' 2>/dev/null ||
+            python3 -m pip install --quiet --user --break-system-packages 'jsonschema>=4.18' ||
+            python3 -m pip install --quiet --user 'jsonschema>=4.18'
+          python3 -c 'import importlib.metadata as m; print("jsonschema", m.version("jsonschema"))'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: the lint fails when it should
         run: python3 scripts/test-lint-hips.py
 
@@ -64,3 +76,11 @@ jobs:
         env:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
         run: python3 scripts/discover-capabilities.py --check
+
+      # HIP-1471: every fixture gives the answer it records, and a second runtime
+      # reproduces every canonical form and digest byte for byte.
+      - name: the workspace blueprint contract holds
+        run: python3 scripts/test-workspace-blueprint.py
+
+      - name: blueprint digests agree in a second runtime
+        run: node scripts/test-workspace-blueprint-digest.mjs

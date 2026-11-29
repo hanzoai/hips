@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "name": "Hanzo OS Specification",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "hips": [
     "0000",
     "1400",
@@ -10,14 +10,16 @@
     "1403",
     "1404",
     "1414",
-    "1418"
+    "1418",
+    "1471"
   ],
   "layers": {
     "specification": {
       "repository": "hanzoai/hips",
       "hips": [
         "0000",
-        "1400"
+        "1400",
+        "1471"
       ]
     },
     "daemon": {
@@ -26,7 +28,8 @@
         "1325",
         "1330",
         "1350",
-        "1400"
+        "1400",
+        "1471"
       ]
     },
     "harness": {

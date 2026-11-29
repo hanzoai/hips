@@ -1,0 +1,14 @@
+{
+  "layers": [
+    {
+      "layer": "blueprint",
+      "permissions": [
+        "spend"
+      ],
+      "consent": [
+        "spend"
+      ]
+    }
+  ],
+  "expect_error": "WB001"
+}

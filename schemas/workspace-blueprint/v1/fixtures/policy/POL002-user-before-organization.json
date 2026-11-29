@@ -1,0 +1,19 @@
+{
+  "layers": [
+    {
+      "layer": "user",
+      "policy": {
+        "sendMode": "draft"
+      },
+      "consent": []
+    },
+    {
+      "layer": "organization",
+      "policy": {
+        "sendMode": "send"
+      },
+      "consent": []
+    }
+  ],
+  "expect_error": "POL002"
+}

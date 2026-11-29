@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 167 |
-| C++ | 1 | 2 | 0 | 368 |
-| Rust | 10 | 32 | 1 | 328 |
+| Go | 148 | 52 | 4 | 168 |
+| C++ | 1 | 2 | 0 | 369 |
+| Rust | 10 | 32 | 1 | 329 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -400,6 +400,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1468](./HIPs/hip-1468-hanzo-games.md) | Hanzo Games — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1469](./HIPs/hip-1469-hanzo-simulate.md) | Hanzo Simulate — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1470](./HIPs/hip-1470-hanzo-maps.md) | Hanzo Maps — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1471](./HIPs/hip-1471-workspace-blueprint.md) | Workspace Blueprint — The Versioned Sovereign Worksp... | Standards Track | Interface | Draft | - | - | - |
 | [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | Decentralized Intelligence Factory and Proof of Usef... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1473](./HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, U... | Standards Track | Infrastructure | Draft | - | - | - |
 
@@ -516,7 +517,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 134 | The Hanzo Plugin Contract |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 132 | Identity & Access Management Standard |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 133 | Identity & Access Management Standard |
 | [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 54 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
@@ -552,14 +553,15 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 6 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 6 | CI/CD Build System Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
+| [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 5 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |
 | [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) | 5 | Event — The Product Analytics Plane |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 5 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
-| [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 5 | One Secret, One Path |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
+| [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 5 | Hanzo OS Conformance & Specification Manifest |
 
 ### The capabilities
 

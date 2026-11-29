@@ -1,0 +1,45 @@
+{
+  "layers": [
+    {
+      "layer": "organization",
+      "consent": [
+        "read:mail",
+        "spend"
+      ]
+    },
+    {
+      "layer": "mode",
+      "mode": "cloud"
+    },
+    {
+      "layer": "blueprint",
+      "permissions": [
+        "read:mail",
+        "spend"
+      ]
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "permissions": {
+      "granted": [],
+      "withheld": [
+        "read:mail",
+        "spend"
+      ]
+    },
+    "sources": {
+      "egress.allow": "default",
+      "egress.default": "default",
+      "fallback": "default",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  }
+}

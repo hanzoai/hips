@@ -1,0 +1,105 @@
+{
+  "layers": [
+    {
+      "layer": "organization",
+      "policy": {
+        "egress": {
+          "default": "deny",
+          "allow": [
+            "gmail.googleapis.com",
+            "api.hanzo.ai"
+          ]
+        }
+      },
+      "budgets": {
+        "currency": "EUR",
+        "monthlyMinor": 5000
+      },
+      "consent": [
+        "read:mail",
+        "spend"
+      ]
+    },
+    {
+      "layer": "mode",
+      "mode": "hybrid"
+    },
+    {
+      "layer": "blueprint",
+      "policy": {
+        "egress": {
+          "default": "deny",
+          "allow": [
+            "gmail.googleapis.com",
+            "www.googleapis.com",
+            "api.hanzo.ai"
+          ]
+        },
+        "fallback": "cloud",
+        "sendMode": "confirm"
+      },
+      "budgets": {
+        "currency": "EUR",
+        "monthlyMinor": 2000,
+        "perRunMinor": 25
+      },
+      "permissions": [
+        "read:mail",
+        "spend",
+        "sandbox"
+      ]
+    },
+    {
+      "layer": "user",
+      "policy": {
+        "egress": {
+          "default": "deny",
+          "allow": [
+            "api.hanzo.ai",
+            "gmail.googleapis.com"
+          ]
+        }
+      },
+      "consent": [
+        "read:mail",
+        "sandbox"
+      ]
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": [
+        "api.hanzo.ai",
+        "gmail.googleapis.com"
+      ]
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "budgets": {
+      "currency": "EUR",
+      "monthlyMinor": 2000,
+      "perRunMinor": 25
+    },
+    "permissions": {
+      "granted": [
+        "read:mail"
+      ],
+      "withheld": [
+        "sandbox",
+        "spend"
+      ]
+    },
+    "sources": {
+      "budgets.currency": "organization",
+      "budgets.monthlyMinor": "blueprint",
+      "budgets.perRunMinor": "blueprint",
+      "egress.allow": "organization",
+      "egress.default": "organization",
+      "fallback": "default",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  }
+}

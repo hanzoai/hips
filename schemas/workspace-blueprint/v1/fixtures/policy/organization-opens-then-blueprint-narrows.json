@@ -1,0 +1,58 @@
+{
+  "layers": [
+    {
+      "layer": "platform",
+      "policy": {
+        "telemetry": "local"
+      }
+    },
+    {
+      "layer": "organization",
+      "policy": {
+        "telemetry": "aggregate",
+        "sendMode": "confirm",
+        "egress": {
+          "default": "allow"
+        }
+      },
+      "consent": []
+    },
+    {
+      "layer": "mode",
+      "mode": "cloud"
+    },
+    {
+      "layer": "blueprint",
+      "policy": {
+        "sendMode": "send",
+        "egress": {
+          "default": "deny",
+          "allow": [
+            "api.example.com"
+          ]
+        }
+      },
+      "permissions": []
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "local",
+    "fallback": "none",
+    "sendMode": "confirm",
+    "permissions": {
+      "granted": [],
+      "withheld": []
+    },
+    "sources": {
+      "egress.allow": "blueprint",
+      "egress.default": "blueprint",
+      "fallback": "default",
+      "sendMode": "organization",
+      "telemetry": "platform"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "layers": [
+    {
+      "layer": "organization",
+      "policy": {
+        "egress": {
+          "default": "allow"
+        },
+        "telemetry": "aggregate",
+        "sendMode": "send",
+        "fallback": "cloud"
+      },
+      "consent": []
+    },
+    {
+      "layer": "mode",
+      "mode": "cloud"
+    },
+    {
+      "layer": "blueprint",
+      "permissions": []
+    },
+    {
+      "layer": "user",
+      "consent": []
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "allow"
+    },
+    "telemetry": "aggregate",
+    "fallback": "cloud",
+    "sendMode": "send",
+    "permissions": {
+      "granted": [],
+      "withheld": []
+    },
+    "sources": {
+      "egress.default": "organization",
+      "fallback": "organization",
+      "sendMode": "organization",
+      "telemetry": "organization"
+    }
+  }
+}

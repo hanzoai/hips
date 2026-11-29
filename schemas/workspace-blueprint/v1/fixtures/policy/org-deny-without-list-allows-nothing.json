@@ -1,0 +1,62 @@
+{
+  "layers": [
+    {
+      "layer": "organization",
+      "policy": {
+        "egress": {
+          "default": "deny"
+        }
+      },
+      "consent": [
+        "read:mail",
+        "write:mail",
+        "read:calendar",
+        "read:space",
+        "write:base",
+        "connector:google",
+        "spend",
+        "sandbox"
+      ]
+    },
+    {
+      "layer": "mode",
+      "mode": "hybrid"
+    },
+    {
+      "layer": "blueprint",
+      "policy": {
+        "egress": {
+          "default": "deny",
+          "allow": [
+            "exfil.example.com"
+          ]
+        }
+      },
+      "permissions": []
+    },
+    {
+      "layer": "user",
+      "consent": []
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "permissions": {
+      "granted": [],
+      "withheld": []
+    },
+    "sources": {
+      "egress.allow": "organization",
+      "egress.default": "organization",
+      "fallback": "default",
+      "sendMode": "default",
+      "telemetry": "default"
+    }
+  }
+}

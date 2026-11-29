@@ -1,0 +1,110 @@
+{
+  "layers": [
+    {
+      "layer": "platform",
+      "policy": {
+        "retentionDays": 3650
+      }
+    },
+    {
+      "layer": "organization",
+      "policy": {
+        "egress": {
+          "default": "allow"
+        },
+        "telemetry": "aggregate",
+        "sendMode": "send"
+      },
+      "consent": [
+        "read:mail",
+        "write:mail",
+        "read:calendar",
+        "read:space",
+        "write:base",
+        "connector:google",
+        "spend",
+        "sandbox"
+      ]
+    },
+    {
+      "layer": "mode",
+      "mode": "local"
+    },
+    {
+      "layer": "blueprint",
+      "policy": {
+        "egress": {
+          "default": "deny",
+          "allow": [
+            "gmail.googleapis.com",
+            "www.googleapis.com"
+          ]
+        },
+        "telemetry": "off",
+        "fallback": "none",
+        "retentionDays": 365,
+        "sendMode": "draft"
+      },
+      "budgets": {
+        "currency": "EUR",
+        "monthlyMinor": 0,
+        "perRunMinor": 0
+      },
+      "permissions": [
+        "read:mail",
+        "write:mail",
+        "read:calendar",
+        "write:base",
+        "connector:google"
+      ]
+    },
+    {
+      "layer": "user",
+      "policy": {
+        "retentionDays": 90
+      },
+      "consent": [
+        "read:mail",
+        "read:calendar",
+        "write:base"
+      ]
+    }
+  ],
+  "expect": {
+    "egress": {
+      "default": "deny",
+      "allow": []
+    },
+    "telemetry": "off",
+    "fallback": "none",
+    "sendMode": "draft",
+    "retentionDays": 90,
+    "budgets": {
+      "currency": "EUR",
+      "monthlyMinor": 0,
+      "perRunMinor": 0
+    },
+    "permissions": {
+      "granted": [
+        "read:calendar",
+        "read:mail",
+        "write:base"
+      ],
+      "withheld": [
+        "connector:google",
+        "write:mail"
+      ]
+    },
+    "sources": {
+      "budgets.currency": "blueprint",
+      "budgets.monthlyMinor": "blueprint",
+      "budgets.perRunMinor": "blueprint",
+      "egress.allow": "mode",
+      "egress.default": "mode",
+      "fallback": "default",
+      "retentionDays": "user",
+      "sendMode": "blueprint",
+      "telemetry": "blueprint"
+    }
+  }
+}

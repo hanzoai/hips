@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hips.hanzo.ai/schemas/workspace-blueprint/v1/export.schema.json",
+  "title": "WorkspaceExport",
+  "description": "HIP-1471 section 13. manifest.json at the root of a workspace export archive. Every file it lists is named by path and sha256; no secret value appears anywhere in the archive.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "mode",
+    "revision",
+    "blueprint",
+    "document",
+    "answers",
+    "policy",
+    "records",
+    "secrets"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "workspace.hanzo.ai/v1"
+    },
+    "kind": {
+      "const": "WorkspaceExport"
+    },
+    "mode": {
+      "$ref": "workspace-blueprint.schema.json#/$defs/mode"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "blueprint": {
+      "$ref": "#/$defs/file",
+      "description": "blueprint.json: the installed blueprint exactly as published."
+    },
+    "document": {
+      "$ref": "#/$defs/file",
+      "description": "document.json: the workspace document, the blueprint plus the operator's kept edits."
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer",
+          "boolean"
+        ]
+      }
+    },
+    "policy": {
+      "$ref": "plan.schema.json#/$defs/effectivePolicy"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "revision",
+          "path",
+          "count",
+          "digest"
+        ],
+        "properties": {
+          "type": {
+            "$ref": "workspace-blueprint.schema.json#/$defs/recordType"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^records/[a-z][a-z0-9_]{0,62}\\.jsonl$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "digest": {
+            "$ref": "workspace-blueprint.schema.json#/$defs/digest"
+          }
+        }
+      }
+    },
+    "secrets": {
+      "type": "array",
+      "items": {
+        "$ref": "workspace-blueprint.schema.json#/$defs/secret"
+      },
+      "description": "Declarations only; the importer re-enters each value."
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "digest"
+      ],
+      "properties": {
+        "path": {
+          "enum": [
+            "blueprint.json",
+            "document.json"
+          ]
+        },
+        "digest": {
+          "$ref": "workspace-blueprint.schema.json#/$defs/digest",
+          "description": "The section 3 digest of the document in that file."
+        }
+      }
+    }
+  }
+}
