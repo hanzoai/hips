@@ -81,7 +81,7 @@ Each projection event derived from an Evidence record MUST conform to:
 
 ### 5. Optional External Verifiable Attestations
 
-A principal's XP summary or individual projection record MAY carry an optional `attestations` field referencing external verifiable credentials or third-party cryptographic attestations. This extension point is reserved for future specification (planned **HIP-1404**) and MUST remain strictly optional: full conformance with HIP-1402 MUST NOT require a blockchain or external settlement layer.
+A principal's XP summary or individual projection record MAY carry an optional `attestations` field referencing external verifiable credentials or third-party cryptographic attestations. This extension point is reserved for future specification and MUST remain strictly optional: full conformance with HIP-1402 MUST NOT require a blockchain or external settlement layer.
 
 ### 6. Evolutionary contribution and anti-gaming
 
