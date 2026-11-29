@@ -110,6 +110,12 @@ It derives from none: no OSS project is forked, embedded or mirrored in HEAD.
 The optional Formance backend is a network client onto a separately deployed
 service, stated as the dependency it is; none of its code survives here.
 
+The former "Hanzo Treasury" foundation is withdrawn: it names an internal
+product, not a repository with verified Apache-2.0/MIT license evidence. The
+admitted foundations are `hanzoai/ledger` (MIT) for the reserve record and
+`hanzoai/app` (Apache-2.0) for the surface; the treasury domain stays
+first-party under this HIP.
+
 ## Rationale
 
 The alternative to its own capability is folding the reads into billing, since

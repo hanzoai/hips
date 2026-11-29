@@ -82,13 +82,16 @@ capability is reached by flag (HIP-0139 §8).
 
 ### §6 Upstream
 
-dataroom embeds `github.com/hanzoai/dataroom` v1.1.7 — the ESM-free port of the
-Papermark API handlers, pinned and checksummed rather than copied in. The
-upstream is Papermark, AGPL-3.0 outside its `ee/` directories (the module's
-LICENSE carries the split), and what survives in HEAD is the domain logic as a
-goja bundle: documents, rooms, links, viewers, analytics. The Go leaf adds only
-the tenant schema, the object-storage seam, the bcrypt host function and the
-link index; zero domain logic lives in Go (`apps/dataroom/dataroom.go:17-20`).
+dataroom admits only Apache-2.0 or MIT foundations. The Papermark-lineage
+`github.com/hanzoai/dataroom` bundle (AGPL-3.0 outside its `ee/` directories) is
+withdrawn; no AGPL or non-Apache/MIT dependency may be linked into the service.
+The retained foundations are `hanzoai/s3` (Apache-2.0), `hanzoai/app`
+(Apache-2.0) and `hanzoai/base` under an approved Apache/MIT record. The domain
+logic — documents, rooms, links, viewers, analytics — and the tenant schema,
+object-storage seam, bcrypt host function and link index are implemented
+first-party under MIT (`apps/dataroom/dataroom.go:17-20`). Attribution for the
+withdrawn lineage remains in the repository's license notices; it is not a
+runtime or build dependency.
 
 ## Rationale
 

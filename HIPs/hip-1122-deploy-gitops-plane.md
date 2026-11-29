@@ -91,6 +91,12 @@ dashboard's own address shapes so that console consumes it unchanged
 (`apps/deploy/deploy.go:13-15`) — a wire dialect implemented, not code
 inherited.
 
+The former `hanzoai/platform` foundation is withdrawn: no Apache-2.0/MIT
+license evidence exists for that repository in this record, and the local
+deployment tree carries a proprietary license. `kubernetes/client-go`
+(Apache-2.0), already named above, is the replacement cluster-read foundation
+alongside `hanzoai/visor` (Apache-2.0).
+
 ## Rationale
 
 The alternative to reading the cluster is keeping a deployment database and

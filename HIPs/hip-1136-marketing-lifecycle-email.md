@@ -98,6 +98,11 @@ request span every route gets.
 durable engine it composes is `hanzoai/tasks` (HIP-1062), embedded, not
 mirrored here.
 
+The former `hanzoai/marketing` foundation is withdrawn: the local tree
+carries a proprietary license, so it cannot be admitted under this catalog.
+`hanzoai/tasks` (MIT), already named above, is the replacement alongside
+`hanzoai/flow` (MIT); lifecycle messaging is implemented first-party.
+
 ## Rationale
 
 The alternative to one send seam is a suppression check in every handler,

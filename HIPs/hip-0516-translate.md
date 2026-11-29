@@ -116,7 +116,10 @@ It publishes nothing on the bus; a customer's webhooks receive no
 MADLAD-400 3B/10B weights (apache-2.0) served under CTranslate2 (MIT) are the
 bulk engine — spoken to over the JSON contract in §2, not linked into the
 binary. The memory rides `github.com/hanzoai/sqlite` (MIT / Apache-2.0 dual).
-Nothing is forked.
+Nothing is forked. The bulk model is pinned to `google/madlad400-3b-mt`
+(Apache-2.0, verified from its Hugging Face model card), so no model-license
+review token is needed for that admitted tier. CC-BY-NC weights and AGPL
+components named above stay excluded.
 
 ### §8 Stage
 

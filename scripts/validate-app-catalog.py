@@ -28,6 +28,8 @@ VALID_STATUS = {"live", "beta"}
 ISSUE_BASE = 589
 EXPECTED_COUNT = 99
 LIVE_RECEIPT_KEYS = ("surface", "source_repo", "source_commit", "entry_point")
+ADMITTED_LICENSES = {"apache-2.0", "mit"}
+DISALLOWED_LICENSES = ("bsd", "lgpl", "gpl", "mpl", "isc")
 
 
 def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tuple[list[str], list[str]]:
@@ -101,10 +103,17 @@ def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tupl
                 errors.append(f"{where}: beta.request_route should be /beta")
 
         license_text = a.get("license", "")
-        if "AGPL" in license_text:
-            findings.append(f"{where}: AGPL foundation — explicit compatibility decision required")
-        elif "review" in license_text:
-            findings.append(f"{where}: license marked review — qualify before availability")
+        if "AGPL" in license_text.upper():
+            errors.append(f"{where}: AGPL foundation is disallowed; replace with Apache-2.0 or MIT")
+        else:
+            for token in (t.strip() for t in license_text.split(";")):
+                low = token.lower()
+                if low in ADMITTED_LICENSES:
+                    continue
+                if any(x in low for x in DISALLOWED_LICENSES):
+                    errors.append(f"{where}: non-Apache/MIT license {token!r}")
+                else:
+                    findings.append(f"{where}: license token {token!r} is not Apache-2.0/MIT — qualify before availability")
 
     ids = {a.get("id") for a in apps}
     if "cyber" not in ids:

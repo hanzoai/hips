@@ -85,16 +85,16 @@ We evaluated three approaches for the visualization layer:
 | Approach | Build Time | Maintenance | Ecosystem | Extensibility |
 |----------|-----------|-------------|-----------|---------------|
 | Custom React app | 3-6 months | High (every panel custom) | None | Unlimited but costly |
-| Grafana (open-source) | 2-4 weeks | Low (community maintains) | 100+ data source plugins | Custom plugins when needed |
+| Apache Superset + Prometheus | 4-6 weeks | Low (community maintains) | Prometheus/ClickHouse data sources | First-party panels on Hanzo UI |
 | Datadog/New Relic SaaS | 0 | Zero (vendor manages) | Vendor-locked | Limited |
 
 **Custom React app**: Maximum control, maximum cost. Every chart, every filter, every time-range selector must be built and maintained. We estimated 3-6 engineer-months for a minimum viable dashboard, with ongoing maintenance consuming 20-30% of one engineer's time. This is a poor allocation when the same engineer could build AI features.
 
-**Grafana**: Open-source (AGPL v3), battle-tested at scale (Netflix, Uber, GitLab all use it), supports Prometheus and ClickHouse natively, has a rich plugin ecosystem, and allows custom plugins for domain-specific visualizations. Setup time: days, not months. The trade-off is that Grafana's UI is opinionated -- but its opinions are good, refined over a decade of usage.
+**Apache Superset**: Apache-2.0, battle-tested at scale, with Prometheus and ClickHouse data sources. Grafana (AGPL v3) is excluded: Hanzo admits only Apache-2.0 or MIT foundations. AI-specific panels are first-party panels built on `@hanzo/ui` (Apache-2.0/MIT), not plugins into a copyleft host. Setup is weeks, not months.
 
 **SaaS (Datadog/New Relic)**: Zero build time, but $12K-18K/month at our volume (see HIP-1241 cost analysis), vendor lock-in, and no custom AI-specific panels. The cost alone disqualifies this option.
 
-**Decision**: Grafana with custom plugins for AI-specific visualizations. We get 90% of the dashboard functionality for free, and build the remaining 10% (AI metrics panels, cost attribution views) as Grafana plugins.
+**Decision**: Apache Superset (Apache-2.0) for visualization over Prometheus/ClickHouse, with first-party AI metrics and cost-attribution panels on `@hanzo/ui`. No AGPL component is linked into the monitoring plane.
 
 ### Why AI Monitoring AI (Anomaly Detection)
 

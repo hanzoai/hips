@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Register, basket, taxes, receipts, returns and offline reconciliation; Commerce owns transactions. Its candidate source foundations are [hanzoai/commerce](https://github.com/hanzoai/commerce), [hanzoai/app](https://github.com/hanzoai/app). Repository-level license indications: review; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Register, basket, taxes, receipts, returns and offline reconciliation; Commerce owns transactions. Its candidate source foundations are [hanzoai/commerce](https://github.com/hanzoai/commerce), [hanzoai/app](https://github.com/hanzoai/app). Repository-level license indications: MIT; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

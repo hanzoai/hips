@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Supplier catalogs, purchase planning, shipment tracking and stock forecasting. Its candidate source foundations are [hanzoai/commerce](https://github.com/hanzoai/commerce), [pola-rs/polars](https://github.com/pola-rs/polars). Repository-level license indications: review; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Supplier catalogs, purchase planning, shipment tracking and stock forecasting. Its candidate source foundations are [hanzoai/commerce](https://github.com/hanzoai/commerce), [pola-rs/polars](https://github.com/pola-rs/polars). Repository-level license indications: MIT; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

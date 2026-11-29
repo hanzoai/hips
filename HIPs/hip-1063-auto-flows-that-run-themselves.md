@@ -232,6 +232,11 @@ upstream code runs: the engine here is Go on the shared durable runtime, and a
 connector action executes in the in-process runtime HIP-0126 names. Persistence
 is `github.com/hanzoai/sqlite`.
 
+Only the MIT Expat portion of `hanzoai/auto` is admitted. Its separately
+licensed enterprise tree — including `packages/ee` where present — is
+withdrawn as a catalog foundation; no code from that tree is linked or
+mirrored here.
+
 ### Agentic workspace triggers
 
 A user or organization may authorize a trigger for a saved Flow revision.

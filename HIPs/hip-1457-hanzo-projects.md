@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Project planning, milestones, dependencies and work-item views; task records stay HIP-1160. Its candidate source foundations are [hanzoai/tasks](https://github.com/hanzoai/tasks), [hanzoai/base](https://github.com/hanzoai/base). Repository-level license indications: MIT; review. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Project planning, milestones, dependencies and work-item views; task records stay HIP-1160. Its candidate source foundations are [hanzoai/tasks](https://github.com/hanzoai/tasks), [hanzoai/base](https://github.com/hanzoai/base). Repository-level license indications: MIT; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

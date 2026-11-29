@@ -47,7 +47,7 @@
         "hanzoai/chat",
         "hanzoai/engine"
       ],
-      "license": "MIT OR Apache-2.0; MIT",
+      "license": "MIT; MIT",
       "status": "live",
       "tier": "free",
       "live_route": "/chat",
@@ -239,10 +239,10 @@
       "site_url": "https://hanzo.ai/memory",
       "app_url": "https://hanzo.app/memory",
       "source": [
-        "hanzoai/memory",
+        "hanzoai/semantic",
         "loro-dev/loro"
       ],
-      "license": "internal; MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -334,7 +334,7 @@
         "loro-dev/loro",
         "hanzoai/base"
       ],
-      "license": "MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -377,10 +377,10 @@
       "site_url": "https://hanzo.ai/voice",
       "app_url": "https://hanzo.app/voice",
       "source": [
-        "hanzoai/voice",
+        "hanzoai/engine",
         "RustAudio/cpal"
       ],
-      "license": "MIT OR Apache-2.0; Apache-2.0",
+      "license": "MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -421,9 +421,10 @@
       "site_url": "https://hanzo.ai/translate",
       "app_url": "https://hanzo.app/translate",
       "source": [
-        "hanzoai/engine"
+        "hanzoai/engine",
+        "google/madlad400-3b-mt"
       ],
-      "license": "MIT engine; model license review",
+      "license": "MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -464,7 +465,7 @@
       "site_url": "https://hanzo.ai/docs",
       "app_url": "https://hanzo.app/docs",
       "source": [
-        "hanzoai/betteroffice"
+        "openooxml/betteroffice"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -508,7 +509,7 @@
       "site_url": "https://hanzo.ai/sheets",
       "app_url": "https://hanzo.app/sheets",
       "source": [
-        "hanzoai/betteroffice",
+        "openooxml/betteroffice",
         "ironcalc/IronCalc"
       ],
       "license": "Apache-2.0",
@@ -553,7 +554,7 @@
       "site_url": "https://hanzo.ai/slides",
       "app_url": "https://hanzo.app/slides",
       "source": [
-        "hanzoai/betteroffice"
+        "openooxml/betteroffice"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -597,7 +598,7 @@
       "site_url": "https://hanzo.ai/pdf",
       "app_url": "https://hanzo.app/pdf",
       "source": [
-        "hanzoai/pdfcraft",
+        "storytold/pdfcraft",
         "LaurenzV/hayro"
       ],
       "license": "Apache-2.0",
@@ -686,7 +687,7 @@
       "site_url": "https://hanzo.ai/whiteboard",
       "app_url": "https://hanzo.app/whiteboard",
       "source": [
-        "hanzoai/graphite",
+        "GraphiteEditor/Graphite",
         "linebender/vello"
       ],
       "license": "Apache-2.0",
@@ -778,7 +779,7 @@
       "app_url": "https://hanzo.app/publish",
       "source": [
         "typst/typst",
-        "hanzoai/designcraft"
+        "storytold/designcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -823,7 +824,7 @@
       "app_url": "https://hanzo.app/reader",
       "source": [
         "LaurenzV/hayro",
-        "hanzoai/pdfcraft"
+        "storytold/pdfcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -960,7 +961,7 @@
         "hanzoai/base",
         "hanzoai/ui"
       ],
-      "license": "MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -1005,7 +1006,7 @@
         "hanzoai/tasks",
         "hanzoai/base"
       ],
-      "license": "MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "free",
       "beta": {
@@ -1051,7 +1052,7 @@
         "hanzoai/vfs",
         "hanzoai/s3"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0; Apache-2.0",
       "status": "beta",
       "tier": "free",
       "beta": {
@@ -1093,9 +1094,10 @@
       "site_url": "https://hanzo.ai/browser",
       "app_url": "https://hanzo.app/browser",
       "source": [
-        "hanzoai/app"
+        "hanzoai/app",
+        "bytecodealliance/wasmtime"
       ],
-      "license": "Apache-2.0 shell; browser license review",
+      "license": "Apache-2.0; Apache-2.0",
       "status": "beta",
       "tier": "free",
       "beta": {
@@ -1138,9 +1140,10 @@
       "site_url": "https://hanzo.ai/passwords",
       "app_url": "https://hanzo.app/passwords",
       "source": [
-        "hanzoai/vault"
+        "hanzoai/kms",
+        "hanzoai/app"
       ],
-      "license": "BSD-3-Clause",
+      "license": "MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -1269,9 +1272,10 @@
       "site_url": "https://hanzo.ai/studio",
       "app_url": "https://hanzo.app/studio",
       "source": [
-        "hanzoai/flow"
+        "hanzoai/flow",
+        "storytold/designcraft"
       ],
-      "license": "MIT; shared creative runtime",
+      "license": "MIT; Apache-2.0",
       "status": "live",
       "tier": "free",
       "live_route": "/studio",
@@ -1319,11 +1323,10 @@
       "site_url": "https://hanzo.ai/design",
       "app_url": "https://hanzo.app/design",
       "source": [
-        "hanzoai/design",
-        "hanzoai/designcraft",
-        "hanzoai/graphite"
+        "storytold/designcraft",
+        "GraphiteEditor/Graphite"
       ],
-      "license": "MIT; MIT OR Apache-2.0",
+      "license": "Apache-2.0",
       "status": "live",
       "tier": "free",
       "live_route": "/design",
@@ -1370,7 +1373,7 @@
       "site_url": "https://hanzo.ai/image",
       "app_url": "https://hanzo.app/image",
       "source": [
-        "hanzoai/photocraft"
+        "storytold/photocraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1415,7 +1418,7 @@
       "site_url": "https://hanzo.ai/photo",
       "app_url": "https://hanzo.app/photo",
       "source": [
-        "hanzoai/lightcraft"
+        "storytold/lightcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1459,8 +1462,8 @@
       "site_url": "https://hanzo.ai/vector",
       "app_url": "https://hanzo.app/vector",
       "source": [
-        "hanzoai/vectorcraft",
-        "hanzoai/graphite"
+        "storytold/vectorcraft",
+        "GraphiteEditor/Graphite"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1549,8 +1552,8 @@
       "site_url": "https://hanzo.ai/brand",
       "app_url": "https://hanzo.app/brand",
       "source": [
-        "hanzoai/designcraft",
-        "hanzoai/vectorcraft"
+        "storytold/designcraft",
+        "storytold/vectorcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1686,7 +1689,7 @@
       "site_url": "https://hanzo.ai/film",
       "app_url": "https://hanzo.app/film",
       "source": [
-        "hanzoai/filmcraft"
+        "storytold/filmcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1731,7 +1734,7 @@
       "site_url": "https://hanzo.ai/effects",
       "app_url": "https://hanzo.app/effects",
       "source": [
-        "hanzoai/effectcraft"
+        "storytold/effectcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1776,7 +1779,7 @@
       "site_url": "https://hanzo.ai/clips",
       "app_url": "https://hanzo.app/clips",
       "source": [
-        "hanzoai/cutlass"
+        "1mrnewton/cutlass"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1821,7 +1824,7 @@
       "site_url": "https://hanzo.ai/sound",
       "app_url": "https://hanzo.app/sound",
       "source": [
-        "hanzoai/soundcraft"
+        "storytold/soundcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -1865,7 +1868,7 @@
       "site_url": "https://hanzo.ai/dj",
       "app_url": "https://hanzo.app/dj",
       "source": [
-        "hanzoai/soundcraft",
+        "storytold/soundcraft",
         "RustAudio/cpal"
       ],
       "license": "Apache-2.0",
@@ -1910,7 +1913,7 @@
       "site_url": "https://hanzo.ai/animate",
       "app_url": "https://hanzo.app/animate",
       "source": [
-        "hanzoai/effectcraft",
+        "storytold/effectcraft",
         "bevyengine/bevy"
       ],
       "license": "Apache-2.0",
@@ -1956,8 +1959,8 @@
       "site_url": "https://hanzo.ai/podcast",
       "app_url": "https://hanzo.app/podcast",
       "source": [
-        "hanzoai/soundcraft",
-        "hanzoai/filmcraft"
+        "storytold/soundcraft",
+        "storytold/filmcraft"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -2002,8 +2005,8 @@
       "site_url": "https://hanzo.ai/stream",
       "app_url": "https://hanzo.app/stream",
       "source": [
-        "hanzoai/filmcraft",
-        "hanzoai/soundcraft",
+        "storytold/filmcraft",
+        "storytold/soundcraft",
         "gfx-rs/wgpu"
       ],
       "license": "Apache-2.0",
@@ -2049,9 +2052,10 @@
       "app_url": "https://hanzo.app/transcribe",
       "source": [
         "hanzoai/engine",
-        "huggingface/candle"
+        "huggingface/candle",
+        "openai/whisper-large-v3"
       ],
-      "license": "MIT; Apache-2.0; model review",
+      "license": "MIT; Apache-2.0; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2146,7 +2150,7 @@
       "site_url": "https://hanzo.ai/editor",
       "app_url": "https://hanzo.app/editor",
       "source": [
-        "hanzoai/lapce"
+        "lapce/lapce"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -2245,7 +2249,7 @@
         "GitoxideLabs/gitoxide",
         "hanzoai/git"
       ],
-      "license": "Apache-2.0; internal MIT",
+      "license": "Apache-2.0; MIT",
       "status": "beta",
       "tier": "free",
       "beta": {
@@ -2424,9 +2428,9 @@
       "app_url": "https://hanzo.app/deploy",
       "source": [
         "hanzoai/visor",
-        "hanzoai/platform"
+        "kubernetes/client-go"
       ],
-      "license": "Apache-2.0; review",
+      "license": "Apache-2.0; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2471,7 +2475,7 @@
       "source": [
         "hanzoai/cloud"
       ],
-      "license": "MIT OR Apache-2.0",
+      "license": "Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2568,7 +2572,7 @@
         "hanzoai/auto",
         "hanzoai/tasks"
       ],
-      "license": "internal; MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2657,7 +2661,7 @@
       "source": [
         "hanzoai/integrations"
       ],
-      "license": "MIT OR Apache-2.0",
+      "license": "Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2791,7 +2795,7 @@
       "site_url": "https://hanzo.ai/monitor",
       "app_url": "https://hanzo.app/monitor",
       "source": [
-        "hanzoai/analytics",
+        "hanzoai/o11y",
         "hanzoai/visor"
       ],
       "license": "MIT; Apache-2.0",
@@ -2837,9 +2841,9 @@
       "app_url": "https://hanzo.app/approvals",
       "source": [
         "hanzoai/tasks",
-        "hanzoai/kai"
+        "hanzoai/engine"
       ],
-      "license": "MIT; MIT OR Apache-2.0",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2927,10 +2931,10 @@
       "site_url": "https://hanzo.ai/crm",
       "app_url": "https://hanzo.app/crm",
       "source": [
-        "hanzoai/crm",
-        "hanzo-inc/crm"
+        "hanzoai/base",
+        "hanzoai/tasks"
       ],
-      "license": "review",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -2976,7 +2980,7 @@
       "source": [
         "hanzoai/commerce"
       ],
-      "license": "MIT OR Apache-2.0",
+      "license": "MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3023,7 +3027,7 @@
         "hanzoai/commerce",
         "hanzoai/app"
       ],
-      "license": "MIT OR Apache-2.0; Apache-2.0",
+      "license": "MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3065,10 +3069,10 @@
       "site_url": "https://hanzo.ai/marketing",
       "app_url": "https://hanzo.app/marketing",
       "source": [
-        "hanzoai/marketing",
+        "hanzoai/tasks",
         "hanzoai/flow"
       ],
-      "license": "internal; MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3161,7 +3165,7 @@
         "hanzoai/integrations",
         "hanzoai/tasks"
       ],
-      "license": "MIT OR Apache-2.0; MIT",
+      "license": "Apache-2.0; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3255,7 +3259,7 @@
         "hanzoai/calendar",
         "hanzoai/commerce"
       ],
-      "license": "MIT; MIT OR Apache-2.0",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3299,9 +3303,9 @@
       "app_url": "https://hanzo.app/sales",
       "source": [
         "hanzoai/bot",
-        "hanzoai/crm"
+        "hanzoai/base"
       ],
-      "license": "Apache-2.0; review",
+      "license": "Apache-2.0; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3397,7 +3401,7 @@
         "hanzoai/tasks",
         "hanzoai/base"
       ],
-      "license": "MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3488,7 +3492,7 @@
         "hanzoai/base",
         "hanzoai/flow"
       ],
-      "license": "MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3532,7 +3536,7 @@
       "app_url": "https://hanzo.app/legal",
       "source": [
         "typst/typst",
-        "hanzoai/betteroffice"
+        "openooxml/betteroffice"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -3576,10 +3580,11 @@
       "site_url": "https://hanzo.ai/sign",
       "app_url": "https://hanzo.app/sign",
       "source": [
-        "hanzoai/esign",
-        "hanzoai/pdfcraft"
+        "apache/pdfbox",
+        "storytold/pdfcraft",
+        "hanzoai/app"
       ],
-      "license": "AGPL-3.0; Apache-2.0",
+      "license": "Apache-2.0; Apache-2.0; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3626,7 +3631,7 @@
         "hanzoai/tasks",
         "hanzoai/base"
       ],
-      "license": "MIT; review",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3669,9 +3674,10 @@
       "site_url": "https://hanzo.ai/captable",
       "app_url": "https://hanzo.app/captable",
       "source": [
-        "hanzoai/captable"
+        "hanzoai/ledger",
+        "hanzoai/app"
       ],
-      "license": "AGPL-3.0",
+      "license": "MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3714,10 +3720,10 @@
       "app_url": "https://hanzo.app/fundraise",
       "source": [
         "hanzoai/app",
-        "hanzoai/base",
-        "hanzo-inc/crm"
+        "hanzoai/ledger",
+        "hanzoai/s3"
       ],
-      "license": "Apache-2.0; review",
+      "license": "Apache-2.0; MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3763,7 +3769,7 @@
         "pola-rs/polars",
         "hanzoai/ledger"
       ],
-      "license": "MIT; internal MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3855,7 +3861,7 @@
         "hanzoai/commerce",
         "hanzoai/tasks"
       ],
-      "license": "MIT OR Apache-2.0; MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3900,7 +3906,7 @@
       "source": [
         "hanzoai/commerce"
       ],
-      "license": "MIT OR Apache-2.0",
+      "license": "MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3943,10 +3949,10 @@
       "site_url": "https://hanzo.ai/treasury",
       "app_url": "https://hanzo.app/treasury",
       "source": [
-        "hanzoai/treasury",
+        "hanzoai/app",
         "hanzoai/ledger"
       ],
-      "license": "internal; internal MIT",
+      "license": "Apache-2.0; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -3989,7 +3995,7 @@
       "site_url": "https://hanzo.ai/insights",
       "app_url": "https://hanzo.app/insights",
       "source": [
-        "hanzoai/analytics",
+        "hanzoai/o11y",
         "apache/datafusion"
       ],
       "license": "MIT; Apache-2.0",
@@ -4040,7 +4046,7 @@
         "hanzoai/commerce",
         "hanzoai/tasks"
       ],
-      "license": "MIT; MIT OR Apache-2.0",
+      "license": "MIT; MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -4087,7 +4093,7 @@
         "hanzoai/commerce",
         "pola-rs/polars"
       ],
-      "license": "MIT OR Apache-2.0; MIT",
+      "license": "MIT; MIT",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -4180,7 +4186,7 @@
         "hanzoai/research",
         "hanzoai/gen"
       ],
-      "license": "MIT OR Apache-2.0; MIT",
+      "license": "MIT; MIT",
       "status": "live",
       "tier": "free",
       "live_route": "/research",
@@ -4281,7 +4287,7 @@
         "hanzoai/ml",
         "huggingface/candle"
       ],
-      "license": "MIT OR Apache-2.0",
+      "license": "MIT; Apache-2.0",
       "status": "beta",
       "tier": "founders",
       "beta": {
@@ -4551,7 +4557,7 @@
       "site_url": "https://hanzo.ai/maps",
       "app_url": "https://hanzo.app/maps",
       "source": [
-        "hanzoai/maplibre-rs"
+        "maplibre/maplibre-rs"
       ],
       "license": "Apache-2.0",
       "status": "beta",
@@ -4611,119 +4617,5 @@
     "provider_policy": "HIP-1350",
     "qualification": "independent",
     "compensation": "approved-funded-program-only"
-  },
-  "provisioned_forks": [
-    {
-      "repo": "hanzoai/craft-libs",
-      "upstream": "storytold/craft-libs",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "e67fa11c552a708abbc4339674bc6ed6a3ad0833",
-      "head_sha": "e67fa11c552a708abbc4339674bc6ed6a3ad0833"
-    },
-    {
-      "repo": "hanzoai/egui",
-      "upstream": "storytold/egui",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "faa2876b9fda5996fec5cdeb0b9d6a5d12b1eb85",
-      "head_sha": "faa2876b9fda5996fec5cdeb0b9d6a5d12b1eb85"
-    },
-    {
-      "repo": "hanzoai/photocraft",
-      "upstream": "storytold/photocraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "cf0753ad7b42547215205de67cf6f2aae30ec52e",
-      "head_sha": "78f3ce40ad296abdcfa03935e1b818b0462ed71b"
-    },
-    {
-      "repo": "hanzoai/filmcraft",
-      "upstream": "storytold/filmcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "99073f6e407140f9da3850a7d376de7d44d14a18",
-      "head_sha": "b0c5f69299a1bf87cb13aa618eded5ac9b589f97"
-    },
-    {
-      "repo": "hanzoai/effectcraft",
-      "upstream": "storytold/effectcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "0e0d7120bf50a3b62dcda77be6e0f55c4a7afac9",
-      "head_sha": "314e789d65e154c03c056c5aea0c1f594c865ffc"
-    },
-    {
-      "repo": "hanzoai/soundcraft",
-      "upstream": "storytold/soundcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "35dcf1d412b9d33ab8b79b57d24275281dd2265a",
-      "head_sha": "16aa7bb29a6ea4814ff605923a7c00127716e7c1"
-    },
-    {
-      "repo": "hanzoai/lightcraft",
-      "upstream": "storytold/lightcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "e4b673581877f4e9492424025b1f6f2d68f91c50",
-      "head_sha": "c82cdf0ff737a2ef8e672cbf4859bdc2b39cd05c"
-    },
-    {
-      "repo": "hanzoai/vectorcraft",
-      "upstream": "storytold/vectorcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "9bbc3950e1212b77200ff19da79f25cc9c14af8e",
-      "head_sha": "39c406bce6e1164ab816df71356985b698815305"
-    },
-    {
-      "repo": "hanzoai/designcraft",
-      "upstream": "storytold/designcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "336b668377512e57d52362d8c0ed37ec3920e61e",
-      "head_sha": "fa07541e570d0545cca7b685c28c9bc80b5d32a5"
-    },
-    {
-      "repo": "hanzoai/pdfcraft",
-      "upstream": "storytold/pdfcraft",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "a54bd301d3f98388aac863cd7042dfef55dcbd5b",
-      "head_sha": "d814a3ad06c89480ccef6588de8f980b1bb210b7"
-    },
-    {
-      "repo": "hanzoai/cutlass",
-      "upstream": "1mrnewton/cutlass",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "fc383af54b8b430839fcbfdcc80c8cd67c6307ac",
-      "head_sha": "059f9974b5498bfbaa14b9341cb6dce460a2ffb0"
-    },
-    {
-      "repo": "hanzoai/betteroffice",
-      "upstream": "openooxml/betteroffice",
-      "license": "Apache-2.0",
-      "upstream_sha": "f3bc4701014ea39b6eaae7b007c01b1de8d44ee8",
-      "head_sha": "5560e9f30526f73d2ac546657e7ff52346863939"
-    },
-    {
-      "repo": "hanzoai/graphite",
-      "upstream": "GraphiteEditor/Graphite",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "d8b9f67adb89283677de7c36b6945eba63befbf6",
-      "head_sha": "e56df03f442582c88a3c5bdc014d11f44d34875a"
-    },
-    {
-      "repo": "hanzoai/lapce",
-      "upstream": "lapce/lapce",
-      "license": "Apache-2.0",
-      "upstream_sha": "fbd06b35ba353d19e09a211509d902a2eb3ca294",
-      "head_sha": "63544233bbdd4409e053656011740220da7a20fe"
-    },
-    {
-      "repo": "hanzoai/maplibre-rs",
-      "upstream": "maplibre/maplibre-rs",
-      "license": "MIT OR Apache-2.0",
-      "upstream_sha": "96b50a09d4925f46bd68e184e754d22ac3e356a2",
-      "head_sha": "3e7d804c92a6a22b622699f118fc7f43d288b9bd"
-    },
-    {
-      "repo": "hanzoai/design",
-      "upstream": "open-pencil/open-pencil",
-      "license": "MIT",
-      "upstream_sha": "47cfa734dbc4",
-      "head_sha": "c22085bdf5a869dabd03602e23e325054c2066f1"
-    }
-  ]
+  }
 }

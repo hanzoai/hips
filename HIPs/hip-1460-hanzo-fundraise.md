@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Investor pipeline, data-room access, fundraising milestones and approved communications; no new equity ledger. Its candidate source foundations are [hanzoai/app](https://github.com/hanzoai/app), Hanzo Company, Hanzo CRM. Repository-level license indications: Apache-2.0; review. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Investor pipeline, data-room access, fundraising milestones and approved communications; no new equity ledger. Its candidate source foundations are [hanzoai/app](https://github.com/hanzoai/app), [hanzoai/ledger](https://github.com/hanzoai/ledger), [hanzoai/s3](https://github.com/hanzoai/s3). Repository-level license indications: Apache-2.0; MIT; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Personal credential vault UI, local unlock, scoped autofill and recovery; KMS retains custody. Its candidate source foundations are [hanzoai/vault](https://github.com/hanzoai/vault). Repository-level license indications: BSD-3-Clause. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Personal credential vault UI, local unlock, scoped autofill and recovery; KMS retains custody. Its candidate source foundations are [hanzoai/kms](https://github.com/hanzoai/kms), [hanzoai/app](https://github.com/hanzoai/app). Repository-level license indications: MIT; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 
@@ -40,6 +40,16 @@ Use the universal shell and Mods (HIP-0528), design system (HIP-0504), generativ
 - An authorized agent completes the same workflow through typed operations; a foreign-tenant or insufficient-scope caller is denied.
 - Errors, cancellation and retry are exercised with durable evidence, not simulated success.
 - Release receipt records source commit, artifact digest, dependency and license audit, target support, test results, and user-facing limitations per HIP-1418.
+
+### 5. Upstream
+
+Passwords admits only Apache-2.0 or MIT foundations. The BSD-3-Clause
+`hanzoai/vault` foundation named above is withdrawn; no BSD-licensed repository
+is admitted as a source foundation for this catalog. The admitted foundations
+are `hanzoai/kms` (MIT) for custody and `hanzoai/app` (Apache-2.0) for the
+surface. Credential records and grants stay under HIP-0139/IAM authority;
+attribution for the withdrawn lineage remains in license notices, not in the
+runtime or build dependency set.
 
 ## Security Considerations
 

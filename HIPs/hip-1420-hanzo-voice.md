@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Microphone permission, push-to-talk, streaming speech, output device and transcript. Its candidate source foundations are [hanzoai/voice](https://github.com/hanzoai/voice), [RustAudio/cpal](https://github.com/RustAudio/cpal). Repository-level license indications: review; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Microphone permission, push-to-talk, streaming speech, output device and transcript. Its candidate source foundations are [hanzoai/engine](https://github.com/hanzoai/engine), [RustAudio/cpal](https://github.com/RustAudio/cpal). Repository-level license indications: MIT; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 
@@ -40,6 +40,15 @@ Use the universal shell and Mods (HIP-0528), design system (HIP-0504), generativ
 - An authorized agent completes the same workflow through typed operations; a foreign-tenant or insufficient-scope caller is denied.
 - Errors, cancellation and retry are exercised with durable evidence, not simulated success.
 - Release receipt records source commit, artifact digest, dependency and license audit, target support, test results, and user-facing limitations per HIP-1418.
+
+### 5. Upstream
+
+Voice admits only Apache-2.0 or MIT foundations. `hanzoai/voice` is withdrawn:
+no Apache-2.0 or MIT license evidence exists for that repository in this
+record. The admitted foundations are `hanzoai/engine` (MIT) for speech
+inference and `RustAudio/cpal` (Apache-2.0) for audio device I/O. Model weights
+and codecs remain subject to the per-release HIP-0137 license audit; a
+non-permissive model is not admitted by naming a permissive code foundation.
 
 ## Security Considerations
 

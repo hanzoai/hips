@@ -109,12 +109,18 @@ reached by flag (HIP-0139 §8).
 
 ### §7 Upstream
 
-esign embeds `github.com/hanzoai/sign` v1.0.0 — the Documenso-lineage domain
-logic ported to a self-contained goja bundle, AGPL-3.0 (the module's LICENSE).
-What survives in HEAD is the signing domain: documents, recipients, fields,
-flow, audit, completion. The Go leaf adds the two host primitives:
-`github.com/pdfcpu/pdfcpu` v0.11.0 (Apache-2.0) for rendering and
-`github.com/digitorus/pdfsign` (BSD-2-Clause) for the PKCS#7 seal.
+esign admits only Apache-2.0 or MIT foundations. The Documenso-lineage
+`github.com/hanzoai/sign` bundle (AGPL-3.0) and `github.com/digitorus/pdfsign`
+(BSD-2-Clause) are withdrawn from the catalog; no AGPL or non-Apache/MIT
+dependency may be linked into the service. The retained foundation is
+`github.com/pdfcpu/pdfcpu` v0.11.0 (Apache-2.0) for PDF rendering, together with
+`storytold/pdfcraft` (Apache-2.0) for document composition and `hanzoai/app`
+(Apache-2.0) for the shell. The signing domain — documents, recipients, fields,
+flow, audit, completion — and the PKCS#7 seal are implemented first-party under
+MIT using the Go standard library's crypto primitives, with the internal
+implementation owned by this HIP rather than inherited from a restricted
+upstream. Attribution for the withdrawn lineage remains in the repository's
+license notices; it is not a runtime or build dependency.
 
 ## Rationale
 

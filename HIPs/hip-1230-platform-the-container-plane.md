@@ -150,6 +150,10 @@ write operator CRs, and `Masterminds/sprig` v3 (MIT) for template functions.
 Builds execute in an in-cluster BuildKit (Apache-2.0) Job launched by image;
 nothing of BuildKit is linked into the binary.
 
+The catalog admits only the OSS core of `hanzoai/cloud` (MIT OR Apache-2.0).
+Proprietary deployment trees are withdrawn as source foundations; no code
+from them is inherited here.
+
 ## Rationale
 
 The alternative to carrying the hook and the board in this HIP is two more

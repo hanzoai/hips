@@ -138,6 +138,14 @@ lineage: the entity model mirrors Twenty's standard objects — company, person,
 opportunity — with composite fields flattened to scalar document fields, so a
 migration is a column mapping. Nothing of Twenty's implementation is in the tree.
 
+The catalog's former `hanzoai/crm` and "Solar CRM" foundations are withdrawn:
+neither has verified Apache-2.0/MIT license evidence as a repository. The
+admitted foundations are `hanzoai/base` (MIT) for canonical customer, person
+and opportunity records and `hanzoai/tasks` (MIT) for durable work; the CRM
+domain is implemented first-party under this HIP. Attribution for the
+withdrawn lineage remains in license notices; it is not a runtime or build
+dependency.
+
 ### §7 Agentic CRM application profile
 
 The Base amendment remains authoritative. A managed CRM application

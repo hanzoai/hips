@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Job requisitions, applicant records, interview schedules and documented human decisions. Its candidate source foundations are [hanzoai/base](https://github.com/hanzoai/base), [hanzoai/flow](https://github.com/hanzoai/flow). Repository-level license indications: review; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Job requisitions, applicant records, interview schedules and documented human decisions. Its candidate source foundations are [hanzoai/base](https://github.com/hanzoai/base), [hanzoai/flow](https://github.com/hanzoai/flow). Repository-level license indications: MIT; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

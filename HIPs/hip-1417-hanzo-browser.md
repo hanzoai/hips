@@ -75,6 +75,16 @@ Verify actual action results and external-side-effect deduplication.
 No demo-only browser automation or hidden cloud fallback. Hanzo branding
 and legal upstream notices are mandatory.
 
+### 5. Upstream
+
+Browser admits only Apache-2.0 or MIT foundations. The unnamed browser
+automation repository previously cited as an implementation candidate is
+withdrawn: no Apache-2.0/MIT license was verified for it, and no code from it
+is a catalog foundation. The admitted foundations are `hanzoai/app`
+(Apache-2.0) for the shell and `bytecodealliance/wasmtime` (Apache-2.0) for
+portable browser-side execution with capability detection; browser engines
+and extension hosts remain authorized external runtimes, not inherited code.
+
 ## Security Considerations
 
 Separate privileged extension/native code from untrusted web origins.

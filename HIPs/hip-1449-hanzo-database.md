@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Schema browser, SQL/query workspace, transactions and export; no second database authority. Its candidate source foundations are [apache/datafusion](https://github.com/apache/datafusion), [hanzoai/base](https://github.com/hanzoai/base). Repository-level license indications: Apache-2.0; review. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Schema browser, SQL/query workspace, transactions and export; no second database authority. Its candidate source foundations are [apache/datafusion](https://github.com/apache/datafusion), [hanzoai/base](https://github.com/hanzoai/base). Repository-level license indications: Apache-2.0; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

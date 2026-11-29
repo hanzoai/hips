@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Prospecting queues, sequences, consent and outreach approvals; CRM remains record authority. Its candidate source foundations are [hanzoai/bot](https://github.com/hanzoai/bot), [hanzoai/crm](https://github.com/hanzoai/crm). Repository-level license indications: Apache-2.0; review. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Prospecting queues, sequences, consent and outreach approvals; CRM remains record authority. Its candidate source foundations are [hanzoai/bot](https://github.com/hanzoai/bot), [hanzoai/base](https://github.com/hanzoai/base). Repository-level license indications: Apache-2.0; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

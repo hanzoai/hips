@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Cross-functional resource planning, procurement, inventory and accounting projections; no duplicate records. Its candidate source foundations are [hanzoai/base](https://github.com/hanzoai/base), [hanzoai/commerce](https://github.com/hanzoai/commerce), [hanzoai/tasks](https://github.com/hanzoai/tasks). Repository-level license indications: review; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Cross-functional resource planning, procurement, inventory and accounting projections; no duplicate records. Its candidate source foundations are [hanzoai/base](https://github.com/hanzoai/base), [hanzoai/commerce](https://github.com/hanzoai/commerce), [hanzoai/tasks](https://github.com/hanzoai/tasks). Repository-level license indications: MIT; MIT; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Invoice and subscription management UI over Commerce/Plan/Pricing; no separate billing truth. Its candidate source foundations are [hanzoai/commerce](https://github.com/hanzoai/commerce), [hanzoai/tasks](https://github.com/hanzoai/tasks). Repository-level license indications: review; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Invoice and subscription management UI over Commerce/Plan/Pricing; no separate billing truth. Its candidate source foundations are [hanzoai/commerce](https://github.com/hanzoai/commerce), [hanzoai/tasks](https://github.com/hanzoai/tasks). Repository-level license indications: MIT; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

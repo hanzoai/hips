@@ -231,6 +231,19 @@ owns its catalog and review integration; the Design HIP owns vector,
 layout and interface editing semantics. Do not create a parallel design
 asset store or design-system registry. Creative library contracts apply.
 
+### 9. Upstream
+
+Studio admits only Apache-2.0 or MIT foundations. The GPL-3.0
+`hanzoai/studio` bundle named above as the public implementation is withdrawn
+as a catalog foundation; no GPL- or AGPL-licensed editor code may be linked
+into the app. The admitted foundations are `hanzoai/flow` (MIT) for authored
+graphs and `storytold/designcraft` (Apache-2.0) for composition, with the
+catalog, operations and reviewer experience implemented first-party. The
+creative editor capabilities named in this HIP remain contract targets that
+need their own release evidence; the withdrawal removes a source claim, not
+the product boundary. Attribution for the withdrawn bundle stays in license
+notices; it is not a runtime or build dependency.
+
 ## Rationale
 
 A standard library makes creative operations reusable without requiring every

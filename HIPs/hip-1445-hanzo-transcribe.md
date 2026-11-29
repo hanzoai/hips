@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Timestamped speech transcription, diarization, edits and subtitle export. Its candidate source foundations are [hanzoai/engine](https://github.com/hanzoai/engine), [huggingface/candle](https://github.com/huggingface/candle). Repository-level license indications: MIT; Apache-2.0; model review. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Timestamped speech transcription, diarization, edits and subtitle export. Its candidate source foundations are [hanzoai/engine](https://github.com/hanzoai/engine), [huggingface/candle](https://github.com/huggingface/candle), [openai/whisper-large-v3](https://huggingface.co/openai/whisper-large-v3). Repository-level license indications: MIT; Apache-2.0; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

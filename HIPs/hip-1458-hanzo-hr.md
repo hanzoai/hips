@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Employee directory, onboarding, leave, role transitions and access reviews. Its candidate source foundations are [hanzoai/base](https://github.com/hanzoai/base), [hanzoai/app](https://github.com/hanzoai/app). Repository-level license indications: review; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Employee directory, onboarding, leave, role transitions and access reviews. Its candidate source foundations are [hanzoai/base](https://github.com/hanzoai/base), [hanzoai/app](https://github.com/hanzoai/app). Repository-level license indications: MIT; Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 
