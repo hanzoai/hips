@@ -51,3 +51,6 @@ jobs:
         env:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
         run: python3 scripts/coverage.py
+
+      - name: the application catalog has 99 distinct canonical HIPs
+        run: python3 scripts/check-app-catalog.py
