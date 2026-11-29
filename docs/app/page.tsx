@@ -109,11 +109,24 @@ export default function HomePage() {
               >
                 View on GitHub
               </a>
+              <a href="#application-ecosystem" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors">Explore the 99 apps</a>
             </div>
           </div>
         </div>
       </section>
 
+      <section className="container max-w-6xl mx-auto px-4 py-8" aria-labelledby="open-building">
+        <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
+          <h2 id="open-building" className="text-2xl font-bold">Don't just use intelligence. Build it.</h2>
+          <p className="mt-2 text-muted-foreground">Co-imagination. Co-creation. Co-evolution. Bring your expertise, reproducible tests, research ideas or authorized coding agents. You do not need a paid membership to contribute.</p>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm">
+            <a className="font-medium hover:underline" href="#application-ecosystem">Find your application →</a>
+            <a className="font-medium hover:underline" href="https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md">Contribution guide →</a>
+            <a className="font-medium hover:underline" href="https://hanzo.ai/founders?utm_source=hips&utm_medium=website&utm_campaign=cyber-monday-founders">Explore Founders Edition →</a>
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">Proposals and contributions require review; beta status does not establish release readiness. No token rewards or acceptance guarantees.</p>
+        </div>
+      </section>
       <div className="container max-w-6xl mx-auto px-4 py-12"><ReadingPaths /></div>
 
       {/* Stats */}
