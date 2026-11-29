@@ -44,6 +44,11 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted 
 9. **Dual-Control Business-Agent Benchmark (Bounty #39, `hanzoai/agents` / `hanzoai/cloud`)**: Verify human+agent concurrent state edits under randomized permissions and tool outcomes.
 10. **Computer-Workflow Benchmark on Visor (Bounty #40, `hanzoai/visor` / `hanzoai/agents`)**: Evaluate reproducible OS/desktop task subsets inside supported sandboxes, measuring completion rate, cold-start time, CPU/RAM footprint, and teardown hygiene.
 
+### 3. Research continuation profile
+
+HIP-1403 research workflows MUST run independently of interactive agent sessions and provider subscription quotas. hanzod supervises the controller; HIP-1062 owns durable execution and HIP-1334 owns scientific evidence. Agents propose hypotheses or inspect authorized projections, not maintain campaign liveness. Recovery MUST reconcile leases, attempts, checkpoints and budget reservations before resuming; replay events idempotently, fence stale workers, record partial usage, and stop admissions at authorized limits. Exercise agent disconnect, quota exhaustion, controller and host restart, network partition and GPU preemption. No duplicate job or silent loss of failed evidence is permitted.
+
+
 ## Rationale
 
 Establishing deterministic idempotency keys, reactivation-split telemetry, and credential boundaries inside the core platform lets every agent benchmark run against production invariants rather than idealized single-tenant mocks.
