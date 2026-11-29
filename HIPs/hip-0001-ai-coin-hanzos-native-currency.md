@@ -1,68 +1,69 @@
 ---
 hip: "0001"
-title: AI Token - Hanzo's Native Currency
+title: AI Coin - Hanzo Network's Native Currency
 author: Hanzo AI Team
 type: Standards Track
 category: Core
 status: Final
 created: 2024-12-20
-updated: 2026-07-08
+updated: 2026-11-27
 ---
 
 
-# HIP-0001: AI Token - Hanzo's Native Currency
+# HIP-0001: AI Coin - Hanzo Network's Native Currency
 
 ## Abstract
 
-This proposal defines the $AI token, Hanzo's native cryptocurrency that powers the AI compute economy. The $AI token incentivizes compute providers, rewards model training, enables AI service payments, and governs the Hanzo network through a Proof of Compute consensus mechanism.
+This proposal defines the `$AI` coin, Hanzo Network's native Layer-1 cryptocurrency that powers the open AI compute economy. `$AI` serves as native gas and settlement currency on Hanzo Network (`Chain ID 36963` mainnet / `36962` testnet), incentivizes compute providers and validators via Proof of AI (PoAI), enables AI service payments, and governs the Hanzo Network protocol.
 
-**Trading**: [$AI on Lux Exchange](https://lux.exchange/trade/AI)
+The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`1T` fixed genesis DAO allocation + `1T` Proof of AI mining and validator pool), superseding the earlier 1B L2 ERC-20 draft.
 
 ## Specification
 
-### Token Parameters
+### Canonical Tokenomics Parameters
+
+| Parameter | Canonical Value |
+| --- | --- |
+| Symbol | `$AI` |
+| Asset type | Native Hanzo Network L1 coin (18 decimals) |
+| Maximum protocol supply | `2,000,000,000,000` (2T `$AI`, hard-capped) |
+| DAO allocation | `1,000,000,000,000` (1T `$AI`, fixed at genesis; never mined) |
+| Proof of AI mining & validator allocation | `1,000,000,000,000` (1T `$AI`, earned strictly by proved work) |
+| Mainnet Chain ID | `36963` |
+| Testnet Chain ID | `36962` |
+
+### Genesis Reference-Price & Daily Supply Schedule (`$AI Genesis`)
+
+The public-sale pool is drawn from the `1,000,000,000,000 $AI` (`1T`) DAO allocation (distinct from the protocol's `2T` hard supply cap). Unsold daily supply never rolls over into subsequent windows.
+
+| Parameter | Canonical Value |
+| --- | --- |
+| Public-sale pool ceiling | `1,000,000,000,000 $AI` (`1T` DAO allocation) |
+| Initial reference price (Day 0) | `$0.00001` per `$AI` (`1e13` USD18) |
+| Initial allocation per USD | `100,000 $AI` |
+| Initial implied FDV (arithmetic) | `$20M` |
+| Daily price increment | `+$0.0000001` (`+1%` of initial reference price per day, simple) |
+| Pricing windows | `369` (Day `0` through Day `368`) |
+| Final reference price (Day 368) | `$0.0000468` per `$AI` (`468e11` USD18) |
+| Final implied FDV (arithmetic) | `$93.6M` |
+| Day 0 supply cap | `10%` of sale pool (`100B $AI`; `$1,000,000` USD cap at Day 0 price) |
+| Days 1–368 supply curve | Remaining `90%` (`900B $AI`) via inverse-price taper (`~5.79B` on Day 1 → `~1.25B` on Day 368; steady `~$58,465/day` USD cap; zero rollover) |
+| Resale restriction / lockup | Fixed `182` days (`26` weeks) per independent delivery tranche; locked `$AI` may be spent directly on allowlisted Hanzo compute billing contracts while peer transfers remain blocked |
+
+*Note: Implied FDV figures are arithmetic products of the scheduled reference price and the 2T hard supply cap; they are not independently established market valuations or projected returns. Secondary markets trade independently in parallel.*
+
+### Protocol Issuance & Distribution
 
 ```yaml
-Token Name: AI
-Token Symbol: $AI
-Total Supply: 1,000,000,000 $AI
-Decimals: 18
-Network: Hanzo L2 (EVM-compatible)
-Contract: 0x... (TBD at deployment)
-Exchange: lux.exchange/trade/AI
-```
+Protocol Supply (Hard Cap: 2,000,000,000,000 $AI):
+  DAO Allocation: 50% (1,000,000,000,000 $AI)
+    - Fixed at genesis; can never be mined
+    - Funds public genesis distribution (sub-allocation ceiling distinct from 2T max supply),
+      ecosystem grants, liquidity, and protocol treasury under Hanzo DAO governance
 
-### Token Distribution
-
-```yaml
-Initial Distribution:
-  Compute Mining: 30% (300M $AI)
-    - Released via Proof of Compute mining
-    - Rewards for GPU/TPU providers
-    
-  Training Rewards: 20% (200M $AI)
-    - User interaction rewards
-    - Model improvement incentives
-    
-  Ecosystem Fund: 15% (150M $AI)
-    - Developer grants
-    - Partnership incentives
-    
-  Community Treasury: 15% (150M $AI)
-    - DAO-controlled funds
-    - Community initiatives
-    
-  Team & Advisors: 10% (100M $AI)
-    - 4-year vesting with 1-year cliff
-    - 25% unlock annually after cliff
-    
-  Public Sale: 5% (50M $AI)
-    - Initial token offering
-    - Price discovery mechanism
-    
-  Liquidity: 5% (50M $AI)
-    - DEX liquidity pools
-    - HMM initial liquidity
+  Proof of AI Mining & Validator Pool: 50% (1,000,000,000,000 $AI)
+    - Earned strictly via verifiable compute, training, and validator work
+    - Halving eras (4-year nominal era length; Era k cap = POOL * 2^-(k+1))
 ```
 
 ### Token Utility
@@ -175,24 +176,23 @@ class ProofOfCompute:
 ### Emission Schedule
 
 ```python
-def calculate_annual_emission(year):
-    """
-    Deflationary emission with 4-year halving cycles
-    """
-    initial_emission = 100_000_000  # 100M $AI first year
-    halvings = year // 4
-    
-    if halvings >= 5:
-        return 6_250_000  # Minimum emission after 20 years
-    
-    return initial_emission / (2 ** halvings)
+POAI_MINING_POOL = 1_000_000_000_000  # 1T $AI hard-capped mining & validator pool
+ERA_YEARS = 4
 
-# Year 1-4: 100M $AI/year
-# Year 5-8: 50M $AI/year  
-# Year 9-12: 25M $AI/year
-# Year 13-16: 12.5M AI/year
-# Year 17-20: 6.25M $AI/year
-# Year 21+: 6.25M $AI/year (terminal emission)
+def calculate_era_and_annual_emission(era: int) -> tuple[float, float]:
+    """
+    4-year halving eras bounded strictly by the 1T $AI PoAI pool:
+    Era k cap = POOL * 2^-(k+1); zero terminal inflation beyond the 2T hard cap.
+    """
+    era_cap = POAI_MINING_POOL * (2 ** -(era + 1))
+    return era_cap, era_cap / ERA_YEARS
+
+# Era 0 (Years 1-4):   500B $AI era cap  (~125B $AI/year)
+# Era 1 (Years 5-8):   250B $AI era cap  (~62.5B $AI/year)
+# Era 2 (Years 9-12):  125B $AI era cap  (~31.25B $AI/year)
+# Era 3 (Years 13-16): 62.5B $AI era cap (~15.625B $AI/year)
+# Era 4 (Years 17-20): 31.25B $AI era cap (~7.8125B $AI/year)
+# Asymptotic sum across all eras = 1,000,000,000,000 $AI (no terminal tail emission)
 ```
 
 ### Burn Mechanisms
@@ -269,8 +269,6 @@ Staking Tiers:
 2. **Treasury Reserves**: DAO can provide liquidity
 3. **Dynamic Fees**: Adjust based on network usage
 4. **Burn Rate**: Increases with usage
-
-isms/)
 
 ## Copyright
 
