@@ -67,6 +67,9 @@ jobs:
       - name: the application catalog has 99 distinct canonical HIPs
         run: python3 scripts/check-app-catalog.py
 
+      - name: the 99 OSS ecosystem targets registry is valid and permissive-only
+        run: python3 scripts/check-oss-targets.py
+
       - name: the capability registry drift gate fails when it should
         env:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
