@@ -59,6 +59,31 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: chat; root / on hanzo.app)"
+      },
+      "presentation": {
+        "tagline": "People and intelligence. Together.",
+        "description": "A private and community messaging workspace for people and AI agents, with direct messages, groups, shared files, tasks and optional AI assistance.",
+        "alternatives": [
+          "WhatsApp",
+          "Signal",
+          "Telegram",
+          "Discord"
+        ],
+        "icon_id": "hanzo-app-chat",
+        "icon_glyph": "MessagesSquare",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "team",
+          "bot",
+          "ai",
+          "notify",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -87,6 +112,28 @@
         "source_repo": "hanzo-inc/app",
         "source_commit": "5c2afc38fac293965d0d9479bac621e3baeb717d",
         "entry_point": "web/src/host.tsx (isBotsPath, BotWorkspaceShell; also https://hanzo.bot)"
+      },
+      "presentation": {
+        "tagline": "Always there. Always ready.",
+        "description": "Autonomous AI teammates with dedicated wallets, messaging channels, and scoped permissions.",
+        "alternatives": [
+          "OpenClaw",
+          "Telegram bots",
+          "Poe"
+        ],
+        "icon_id": "hanzo-app-bot",
+        "icon_glyph": "Bot",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "bot",
+          "agents",
+          "task"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -110,6 +157,28 @@
         "eligible": true,
         "flag": "beta.agents",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Put intelligence to work.",
+        "description": "Define, orchestrate, and supervise multi-agent swarms with typed tool policies.",
+        "alternatives": [
+          "CrewAI",
+          "AutoGen",
+          "LangGraph"
+        ],
+        "icon_id": "hanzo-app-agents",
+        "icon_glyph": "Network",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "agents",
+          "task",
+          "tools"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -134,6 +203,28 @@
         "eligible": true,
         "flag": "beta.models",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "A world of intelligence.",
+        "description": "Unified local and hosted model hub for discovering, running, and benchmarking weights.",
+        "alternatives": [
+          "Ollama",
+          "LM Studio",
+          "Hugging Face"
+        ],
+        "icon_id": "hanzo-app-models",
+        "icon_glyph": "Boxes",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "ai",
+          "engine",
+          "provider"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -158,6 +249,28 @@
         "eligible": true,
         "flag": "beta.memory",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Never lose the thread.",
+        "description": "Semantic long-term memory with local-first sync and scoped recall across apps.",
+        "alternatives": [
+          "Mem0",
+          "Zep",
+          "Mem"
+        ],
+        "icon_id": "hanzo-app-memory",
+        "icon_glyph": "Brain",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "graph",
+          "knowledge",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -182,6 +295,28 @@
         "flag": "beta.search",
         "request_route": "/beta",
         "preview_href": "https://platform.hanzo.ai/search"
+      },
+      "presentation": {
+        "tagline": "Find what matters.",
+        "description": "Hybrid full-text and vector search across workspaces, documents, and code.",
+        "alternatives": [
+          "Glean",
+          "Algolia",
+          "Perplexity"
+        ],
+        "icon_id": "hanzo-app-search",
+        "icon_glyph": "Search",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "search",
+          "index",
+          "websearch"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -206,6 +341,28 @@
         "eligible": true,
         "flag": "beta.knowledge",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Everything you know. Connected.",
+        "description": "Structured org wiki and RAG knowledge bases with live collaborative editing.",
+        "alternatives": [
+          "Notion",
+          "Confluence",
+          "Guru"
+        ],
+        "icon_id": "hanzo-app-knowledge",
+        "icon_glyph": "BookOpen",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "knowledge",
+          "graph",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -230,6 +387,26 @@
         "eligible": true,
         "flag": "beta.voice",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Just say it.",
+        "description": "Real-time bidirectional speech interface with low-latency synthesis and transcription.",
+        "alternatives": [
+          "Wispr Flow",
+          "Superwhisper"
+        ],
+        "icon_id": "hanzo-app-voice",
+        "icon_glyph": "AudioLines",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "ai",
+          "transport"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -253,6 +430,26 @@
         "eligible": true,
         "flag": "beta.translate",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Beyond words. Beyond borders.",
+        "description": "Context-aware neural translation across documents, interfaces, and live conversations.",
+        "alternatives": [
+          "DeepL",
+          "Google Translate"
+        ],
+        "icon_id": "hanzo-app-translate",
+        "icon_glyph": "Languages",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "translate",
+          "ai"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -276,6 +473,27 @@
         "eligible": true,
         "flag": "beta.docs",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make every word count.",
+        "description": "Collaborative rich-text document editor with native OOXML import and export.",
+        "alternatives": [
+          "Word",
+          "Google Docs",
+          "Pages"
+        ],
+        "icon_id": "hanzo-app-docs",
+        "icon_glyph": "FileText",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -300,6 +518,27 @@
         "eligible": true,
         "flag": "beta.sheets",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "See the story in your numbers.",
+        "description": "High-performance spreadsheet engine with formula recalculation and AI data analysis.",
+        "alternatives": [
+          "Excel",
+          "Google Sheets",
+          "Numbers"
+        ],
+        "icon_id": "hanzo-app-sheets",
+        "icon_glyph": "Grid3X3",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -323,6 +562,27 @@
         "eligible": true,
         "flag": "beta.slides",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make every idea unforgettable.",
+        "description": "Presentation authoring and deck generation with shared design tokens and themes.",
+        "alternatives": [
+          "PowerPoint",
+          "Keynote",
+          "Gamma"
+        ],
+        "icon_id": "hanzo-app-slides",
+        "icon_glyph": "Presentation",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "studio"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -347,6 +607,27 @@
         "eligible": true,
         "flag": "beta.pdf",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Every document. In your hands.",
+        "description": "Native PDF viewer, annotator, form filler, and cryptographic document bundler.",
+        "alternatives": [
+          "Acrobat",
+          "PDF Expert",
+          "Foxit"
+        ],
+        "icon_id": "hanzo-app-pdf",
+        "icon_glyph": "FileType",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -370,6 +651,27 @@
         "eligible": true,
         "flag": "beta.notes",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Catch every thought.",
+        "description": "Local-first CRDT notes for rapid capture, backlinks, and offline synchronization.",
+        "alternatives": [
+          "Apple Notes",
+          "Obsidian",
+          "Evernote"
+        ],
+        "icon_id": "hanzo-app-notes",
+        "icon_glyph": "NotebookPen",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "knowledge"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -394,6 +696,27 @@
         "eligible": true,
         "flag": "beta.whiteboard",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Think outside the page.",
+        "description": "Infinite collaborative canvas for diagrams, sticky notes, and visual brainstorming.",
+        "alternatives": [
+          "Miro",
+          "FigJam",
+          "Freeform"
+        ],
+        "icon_id": "hanzo-app-whiteboard",
+        "icon_glyph": "StickyNote",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "team"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -418,6 +741,28 @@
         "eligible": true,
         "flag": "beta.forms",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Ask better questions.",
+        "description": "Interactive form and survey builder connected to workspace tables and workflows.",
+        "alternatives": [
+          "Typeform",
+          "Google Forms",
+          "Jotform"
+        ],
+        "icon_id": "hanzo-app-forms",
+        "icon_glyph": "ListChecks",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "form",
+          "base",
+          "flow"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -442,6 +787,27 @@
         "eligible": true,
         "flag": "beta.publish",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Ready for the world.",
+        "description": "Typesetting and publication studio for books, papers, and print-ready layouts.",
+        "alternatives": [
+          "InDesign",
+          "Typst",
+          "Affinity Publisher"
+        ],
+        "icon_id": "hanzo-app-publish",
+        "icon_glyph": "BookOpenText",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "content"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -466,6 +832,28 @@
         "eligible": true,
         "flag": "beta.reader",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Get more from every page.",
+        "description": "Distraction-free reader for PDFs, papers, ebooks, and annotated research libraries.",
+        "alternatives": [
+          "Kindle",
+          "Readwise Reader",
+          "Zotero"
+        ],
+        "icon_id": "hanzo-app-reader",
+        "icon_glyph": "BookMarked",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "library",
+          "space",
+          "knowledge"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -489,6 +877,27 @@
         "eligible": true,
         "flag": "beta.mail",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "A better way to stay connected.",
+        "description": "End-to-end encrypted email client with AI triage, threads, and org routing.",
+        "alternatives": [
+          "Gmail",
+          "Outlook",
+          "Superhuman"
+        ],
+        "icon_id": "hanzo-app-mail",
+        "icon_glyph": "Mail",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "email",
+          "notify"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -512,6 +921,28 @@
         "eligible": true,
         "flag": "beta.calendar",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make time for what matters.",
+        "description": "Scheduling calendar with availability links, team calendars, and automated reminders.",
+        "alternatives": [
+          "Google Calendar",
+          "Fantastical",
+          "Apple Calendar"
+        ],
+        "icon_id": "hanzo-app-calendar",
+        "icon_glyph": "CalendarDays",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "task",
+          "notify"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -536,6 +967,27 @@
         "eligible": true,
         "flag": "beta.contacts",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Every connection counts.",
+        "description": "Unified directory for people, organizations, and agent profiles across workspaces.",
+        "alternatives": [
+          "Google Contacts",
+          "Apple Contacts",
+          "Clay"
+        ],
+        "icon_id": "hanzo-app-contacts",
+        "icon_glyph": "ContactRound",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "crm"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -561,6 +1013,27 @@
         "flag": "beta.tasks",
         "request_route": "/beta",
         "preview_href": "https://platform.hanzo.ai/tasks"
+      },
+      "presentation": {
+        "tagline": "Make more of every day.",
+        "description": "Personal and team task lists linked to durable workflows and issue boards.",
+        "alternatives": [
+          "Todoist",
+          "Things",
+          "Microsoft To Do"
+        ],
+        "icon_id": "hanzo-app-tasks",
+        "icon_glyph": "CircleCheckBig",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "task",
+          "projects"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -585,6 +1058,27 @@
         "eligible": true,
         "flag": "beta.drive",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Everything in its place.",
+        "description": "Encrypted virtual filesystem and cloud drive with versioning and granular sharing.",
+        "alternatives": [
+          "Dropbox",
+          "Google Drive",
+          "OneDrive"
+        ],
+        "icon_id": "hanzo-app-drive",
+        "icon_glyph": "HardDrive",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "s3"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -608,6 +1102,28 @@
         "eligible": true,
         "flag": "beta.browser",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Discover a more intelligent web.",
+        "description": "AI-native browser shell with isolated profiles, privacy controls, and agent automation.",
+        "alternatives": [
+          "Chrome",
+          "Safari",
+          "Arc"
+        ],
+        "icon_id": "hanzo-app-browser",
+        "icon_glyph": "Compass",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "crawl",
+          "websearch",
+          "tools"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -631,6 +1147,27 @@
         "eligible": true,
         "flag": "beta.passwords",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Your digital life. Protected.",
+        "description": "Zero-knowledge credential and passkey vault backed by org KMS policies.",
+        "alternatives": [
+          "1Password",
+          "Bitwarden",
+          "Apple Passwords"
+        ],
+        "icon_id": "hanzo-app-passwords",
+        "icon_glyph": "KeyRound",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "kms",
+          "iam"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -654,6 +1191,26 @@
         "eligible": true,
         "flag": "beta.journal",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "A little space for yourself.",
+        "description": "Private encrypted daily journal with structured prompts and local-first storage.",
+        "alternatives": [
+          "Day One",
+          "Apple Journal"
+        ],
+        "icon_id": "hanzo-app-journal",
+        "icon_glyph": "BookHeart",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -678,6 +1235,26 @@
         "eligible": true,
         "flag": "beta.budget",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make every dollar count.",
+        "description": "Personal and household budgeting with automated categorization and cash-flow projections.",
+        "alternatives": [
+          "YNAB",
+          "Monarch Money"
+        ],
+        "icon_id": "hanzo-app-budget",
+        "icon_glyph": "Wallet",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "books"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -706,6 +1283,28 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: studio; also https://studio.hanzo.ai)"
+      },
+      "presentation": {
+        "tagline": "Your imagination. In every medium.",
+        "description": "Multi-modal creative studio for video, audio, 3D, and AI-directed production.",
+        "alternatives": [
+          "Adobe Creative Cloud",
+          "Canva",
+          "Runway"
+        ],
+        "icon_id": "hanzo-app-studio",
+        "icon_glyph": "Palette",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "ai"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -735,6 +1334,27 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: design, DesignPane)"
+      },
+      "presentation": {
+        "tagline": "Make the remarkable.",
+        "description": "AI-native 2D interface and vector design canvas with live component systems.",
+        "alternatives": [
+          "Figma",
+          "Sketch",
+          "Penpot"
+        ],
+        "icon_id": "hanzo-app-design",
+        "icon_glyph": "LayoutTemplate",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -758,6 +1378,28 @@
         "eligible": true,
         "flag": "beta.image",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Every pixel. Your imagination.",
+        "description": "Non-destructive raster image editor with layer compositing and generative tools.",
+        "alternatives": [
+          "Photoshop",
+          "Photopea",
+          "GIMP"
+        ],
+        "icon_id": "hanzo-app-image",
+        "icon_glyph": "Layers",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "ai"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -781,6 +1423,27 @@
         "eligible": true,
         "flag": "beta.photo",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "See things differently.",
+        "description": "RAW photo library, color grading, and non-destructive developing suite.",
+        "alternatives": [
+          "Lightroom",
+          "Capture One",
+          "Apple Photos"
+        ],
+        "icon_id": "hanzo-app-photo",
+        "icon_glyph": "Aperture",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -805,6 +1468,27 @@
         "eligible": true,
         "flag": "beta.vector",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Precision meets imagination.",
+        "description": "Precision vector illustration studio with parametric paths and SVG pipelines.",
+        "alternatives": [
+          "Illustrator",
+          "Affinity Designer",
+          "Inkscape"
+        ],
+        "icon_id": "hanzo-app-vector",
+        "icon_glyph": "Spline",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -829,6 +1513,27 @@
         "eligible": true,
         "flag": "beta.draw",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Let your ideas take shape.",
+        "description": "GPU-accelerated digital painting and sketching canvas with responsive brush engines.",
+        "alternatives": [
+          "Procreate",
+          "Krita",
+          "Fresco"
+        ],
+        "icon_id": "hanzo-app-draw",
+        "icon_glyph": "Paintbrush",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -853,6 +1558,28 @@
         "eligible": true,
         "flag": "beta.brand",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make your identity unmistakable.",
+        "description": "Centralized brand kit manager for logos, typography, color systems, and guidelines.",
+        "alternatives": [
+          "Frontify",
+          "Brandfolder",
+          "Canva Brand Kit"
+        ],
+        "icon_id": "hanzo-app-brand",
+        "icon_glyph": "Shapes",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -877,6 +1604,27 @@
         "eligible": true,
         "flag": "beta.fonts",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Give every word character.",
+        "description": "Font library, variable typography inspector, and glyph authoring utility.",
+        "alternatives": [
+          "Glyphs",
+          "FontLab",
+          "FontBase"
+        ],
+        "icon_id": "hanzo-app-fonts",
+        "icon_glyph": "Type",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -901,6 +1649,28 @@
         "eligible": true,
         "flag": "beta.assets",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Creativity, beautifully organized.",
+        "description": "Searchable digital asset management for creative media, textures, and templates.",
+        "alternatives": [
+          "Eagle",
+          "Adobe Bridge",
+          "Bynder"
+        ],
+        "icon_id": "hanzo-app-assets",
+        "icon_glyph": "Images",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "s3",
+          "index"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -924,6 +1694,28 @@
         "eligible": true,
         "flag": "beta.film",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Your story. Every frame.",
+        "description": "Non-linear video editor with GPU timeline playback and AI-assisted cuts.",
+        "alternatives": [
+          "Premiere Pro",
+          "Final Cut Pro",
+          "DaVinci Resolve"
+        ],
+        "icon_id": "hanzo-app-film",
+        "icon_glyph": "Film",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -947,6 +1739,28 @@
         "eligible": true,
         "flag": "beta.effects",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make the impossible visible.",
+        "description": "Node-based motion graphics, compositing, and visual effects workstation.",
+        "alternatives": [
+          "After Effects",
+          "Nuke",
+          "Fusion"
+        ],
+        "icon_id": "hanzo-app-effects",
+        "icon_glyph": "Sparkles",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -970,6 +1784,28 @@
         "eligible": true,
         "flag": "beta.clips",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make every moment count.",
+        "description": "Fast short-form video cutter, captioner, and social aspect-ratio publisher.",
+        "alternatives": [
+          "CapCut",
+          "OpusClip",
+          "VEED"
+        ],
+        "icon_id": "hanzo-app-clips",
+        "icon_glyph": "Scissors",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "ai"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -993,6 +1829,27 @@
         "eligible": true,
         "flag": "beta.sound",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make something worth hearing.",
+        "description": "Digital audio workstation for multitrack recording, mixing, and mastering.",
+        "alternatives": [
+          "Ableton Live",
+          "Logic Pro",
+          "FL Studio"
+        ],
+        "icon_id": "hanzo-app-sound",
+        "icon_glyph": "SlidersVertical",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1017,6 +1874,27 @@
         "eligible": true,
         "flag": "beta.dj",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Feel the next beat.",
+        "description": "Live stem mixing, beatmatching, and performance deck controller.",
+        "alternatives": [
+          "rekordbox",
+          "Serato DJ",
+          "Traktor"
+        ],
+        "icon_id": "hanzo-app-dj",
+        "icon_glyph": "Disc3",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1041,6 +1919,28 @@
         "eligible": true,
         "flag": "beta.animate",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Bring imagination to life.",
+        "description": "2D and 3D keyframe animation studio with rigging and procedural timelines.",
+        "alternatives": [
+          "Adobe Animate",
+          "Toon Boom",
+          "Rive"
+        ],
+        "icon_id": "hanzo-app-animate",
+        "icon_glyph": "Clapperboard",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1065,6 +1965,28 @@
         "eligible": true,
         "flag": "beta.podcast",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Give your ideas a voice.",
+        "description": "Multitrack podcast recording, cleanup, chaptering, and distribution studio.",
+        "alternatives": [
+          "Riverside",
+          "Descript",
+          "Adobe Podcast"
+        ],
+        "icon_id": "hanzo-app-podcast",
+        "icon_glyph": "Mic",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "ai"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1090,6 +2012,27 @@
         "eligible": true,
         "flag": "beta.stream",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Share the moment. Live.",
+        "description": "Low-latency live broadcast composer with scene switching and hardware encoding.",
+        "alternatives": [
+          "OBS Studio",
+          "Streamlabs",
+          "vMix"
+        ],
+        "icon_id": "hanzo-app-stream",
+        "icon_glyph": "RadioTower",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "transport"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1114,6 +2057,28 @@
         "eligible": true,
         "flag": "beta.transcribe",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Every word, captured.",
+        "description": "Local and cloud speech-to-text workstation with speaker diarization and subtitles.",
+        "alternatives": [
+          "Otter",
+          "Trint",
+          "Whisper tooling"
+        ],
+        "icon_id": "hanzo-app-transcribe",
+        "icon_glyph": "Captions",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "ai",
+          "studio",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1142,6 +2107,30 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: dev, DevInterior)"
+      },
+      "presentation": {
+        "tagline": "Build anything.",
+        "description": "Autonomous coding environment with cloud builders, sandboxes, and git integration.",
+        "alternatives": [
+          "Claude Code",
+          "Codex",
+          "Cursor",
+          "Windsurf"
+        ],
+        "icon_id": "hanzo-app-dev",
+        "icon_glyph": "CodeXml",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "dev",
+          "git",
+          "sandbox",
+          "task"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1165,6 +2154,28 @@
         "eligible": true,
         "flag": "beta.editor",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Where great code begins.",
+        "description": "Native high-speed code editor with LSP diagnostics and local-first editing.",
+        "alternatives": [
+          "VS Code",
+          "Zed",
+          "Sublime Text"
+        ],
+        "icon_id": "hanzo-app-editor",
+        "icon_glyph": "FileCode",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "dev",
+          "lsp",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1194,6 +2205,28 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: tabs, Terminals; also https://tabs.hanzo.ai)"
+      },
+      "presentation": {
+        "tagline": "Power at your fingertips.",
+        "description": "GPU-accelerated tiled terminal workspaces across linked machines and sandboxes.",
+        "alternatives": [
+          "iTerm2",
+          "Ghostty",
+          "Warp"
+        ],
+        "icon_id": "hanzo-app-terminal",
+        "icon_glyph": "Terminal",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "exec",
+          "node",
+          "sandbox"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1218,6 +2251,27 @@
         "eligible": true,
         "flag": "beta.git",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Every change. Every possibility.",
+        "description": "Self-hosted git repository forge with code review, branches, and signed commits.",
+        "alternatives": [
+          "GitHub",
+          "GitLab",
+          "Gitea"
+        ],
+        "icon_id": "hanzo-app-git",
+        "icon_glyph": "GitBranch",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "git",
+          "ci"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1241,6 +2295,27 @@
         "eligible": true,
         "flag": "beta.api",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Everything connects.",
+        "description": "Interactive HTTP, gRPC, and GraphQL client for testing and documenting endpoints.",
+        "alternatives": [
+          "Postman",
+          "Insomnia",
+          "Bruno"
+        ],
+        "icon_id": "hanzo-app-api",
+        "icon_glyph": "ArrowLeftRight",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "gateway",
+          "tools"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1265,6 +2340,27 @@
         "eligible": true,
         "flag": "beta.database",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Give your data a foundation.",
+        "description": "Visual SQL and DataFusion workbench for querying, browsing, and migrating schemas.",
+        "alternatives": [
+          "DBeaver",
+          "TablePlus",
+          "DataGrip"
+        ],
+        "icon_id": "hanzo-app-database",
+        "icon_glyph": "Database",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "kv"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1290,6 +2386,28 @@
         "flag": "beta.notebook",
         "request_route": "/beta",
         "preview_href": "/science?view=notebook"
+      },
+      "presentation": {
+        "tagline": "Explore ideas. Discover answers.",
+        "description": "Reactive computational notebooks for Python, SQL, and Arrow data exploration.",
+        "alternatives": [
+          "Jupyter",
+          "Colab",
+          "Hex"
+        ],
+        "icon_id": "hanzo-app-notebook",
+        "icon_glyph": "NotebookTabs",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "sandbox",
+          "space",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1314,6 +2432,28 @@
         "eligible": true,
         "flag": "beta.deploy",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Ready for the world.",
+        "description": "GitOps deployment console for previews, rollbacks, and multi-region releases.",
+        "alternatives": [
+          "Vercel",
+          "Netlify",
+          "Railway"
+        ],
+        "icon_id": "hanzo-app-deploy",
+        "icon_glyph": "Rocket",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "deploy",
+          "platform",
+          "ci"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1337,6 +2477,29 @@
         "eligible": true,
         "flag": "beta.cloud",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Intelligence. At any scale.",
+        "description": "Container, VM, and GPU infrastructure control plane for Hanzo Cloud.",
+        "alternatives": [
+          "AWS",
+          "Azure",
+          "Google Cloud"
+        ],
+        "icon_id": "hanzo-app-cloud",
+        "icon_glyph": "Cloud",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "platform",
+          "compute",
+          "node",
+          "network"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1365,6 +2528,28 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: flow, FlowPane)"
+      },
+      "presentation": {
+        "tagline": "Make everything flow.",
+        "description": "Visual agentic workflow canvas for chaining models, tools, and event triggers.",
+        "alternatives": [
+          "n8n",
+          "Zapier",
+          "Make"
+        ],
+        "icon_id": "hanzo-app-flow",
+        "icon_glyph": "Workflow",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "flow",
+          "task",
+          "tools"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1389,6 +2574,27 @@
         "eligible": true,
         "flag": "beta.auto",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Let intelligence handle the routine.",
+        "description": "Autonomous background flows that monitor triggers and execute recurring work.",
+        "alternatives": [
+          "IFTTT",
+          "Power Automate"
+        ],
+        "icon_id": "hanzo-app-auto",
+        "icon_glyph": "Zap",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "auto",
+          "task",
+          "event"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1412,6 +2618,28 @@
         "eligible": true,
         "flag": "beta.jobs",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Get the work done.",
+        "description": "Durable distributed job runner with retries, replayable histories, and queues.",
+        "alternatives": [
+          "Temporal",
+          "Inngest",
+          "Trigger.dev"
+        ],
+        "icon_id": "hanzo-app-jobs",
+        "icon_glyph": "ListOrdered",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "task",
+          "workflow",
+          "mq"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1435,6 +2663,28 @@
         "eligible": true,
         "flag": "beta.integrations",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Better together.",
+        "description": "Connection registry for OAuth apps, webhooks, MCP servers, and API credentials.",
+        "alternatives": [
+          "Nango",
+          "Pipedream",
+          "Workato"
+        ],
+        "icon_id": "hanzo-app-integrations",
+        "icon_glyph": "Plug",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "tools",
+          "provider",
+          "webhook"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1459,6 +2709,27 @@
         "eligible": true,
         "flag": "beta.mods",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make it yours.",
+        "description": "Sandboxed WebAssembly app extension and theme studio for customizing Hanzo OS.",
+        "alternatives": [
+          "Raycast",
+          "browser extensions"
+        ],
+        "icon_id": "hanzo-app-mods",
+        "icon_glyph": "Puzzle",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "plugin",
+          "tools",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1483,6 +2754,28 @@
         "eligible": true,
         "flag": "beta.builder",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "If you can imagine it, build it.",
+        "description": "Visual full-stack application builder powered by shared declarative UI primitives.",
+        "alternatives": [
+          "Retool",
+          "Bubble",
+          "Lovable"
+        ],
+        "icon_id": "hanzo-app-builder",
+        "icon_glyph": "Blocks",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "dev",
+          "blueprint",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1507,6 +2800,27 @@
         "eligible": true,
         "flag": "beta.monitor",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "See everything that matters.",
+        "description": "Unified observability console for traces, metrics, logs, and uptime alerts.",
+        "alternatives": [
+          "Datadog",
+          "Grafana",
+          "New Relic"
+        ],
+        "icon_id": "hanzo-app-monitor",
+        "icon_glyph": "Activity",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "o11y",
+          "notify"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1531,6 +2845,27 @@
         "eligible": true,
         "flag": "beta.approvals",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "You're always in control.",
+        "description": "Human-in-the-loop review and policy approval queue for sensitive agent actions.",
+        "alternatives": [
+          "Approveit",
+          "Power Automate Approvals"
+        ],
+        "icon_id": "hanzo-app-approvals",
+        "icon_glyph": "ShieldCheck",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "task",
+          "iam",
+          "auditlog"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1555,6 +2890,28 @@
         "eligible": true,
         "flag": "beta.scheduler",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Right on time. Every time.",
+        "description": "Cron and event-driven execution scheduler across workflows and calendars.",
+        "alternatives": [
+          "Cron",
+          "Airflow",
+          "Quartz"
+        ],
+        "icon_id": "hanzo-app-scheduler",
+        "icon_glyph": "Clock",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "task",
+          "auto",
+          "workflow"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1581,6 +2938,27 @@
         "request_route": "/beta",
         "preview_href": "https://crm.hanzo.ai/",
         "embed": "frame"
+      },
+      "presentation": {
+        "tagline": "Every relationship matters.",
+        "description": "Customer relationship management for companies, contacts, and sales pipelines per org.",
+        "alternatives": [
+          "Salesforce",
+          "HubSpot",
+          "Twenty"
+        ],
+        "icon_id": "hanzo-app-crm",
+        "icon_glyph": "Handshake",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "crm",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1606,6 +2984,27 @@
         "request_route": "/beta",
         "preview_href": "https://commerce-admin.hanzo.ai/admin/",
         "embed": "frame"
+      },
+      "presentation": {
+        "tagline": "Make business beautiful.",
+        "description": "Headless commerce engine for catalogs, carts, subscriptions, and order fulfillment.",
+        "alternatives": [
+          "Shopify",
+          "Medusa",
+          "WooCommerce"
+        ],
+        "icon_id": "hanzo-app-commerce",
+        "icon_glyph": "ShoppingBag",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "commerce",
+          "billing"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1630,6 +3029,27 @@
         "eligible": true,
         "flag": "beta.pos",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Every sale starts here.",
+        "description": "Point-of-sale checkout terminal with inventory sync and hardware payment support.",
+        "alternatives": [
+          "Square POS",
+          "Toast",
+          "Clover"
+        ],
+        "icon_id": "hanzo-app-pos",
+        "icon_glyph": "Store",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "commerce",
+          "billing"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1655,6 +3075,28 @@
         "flag": "beta.marketing",
         "request_route": "/beta",
         "preview_href": "https://marketing.hanzo.ai"
+      },
+      "presentation": {
+        "tagline": "Make your message matter.",
+        "description": "Lifecycle email, audience segmentation, and automated growth journeys.",
+        "alternatives": [
+          "Mailchimp",
+          "Klaviyo",
+          "Customer.io"
+        ],
+        "icon_id": "hanzo-app-marketing",
+        "icon_glyph": "Megaphone",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "campaign",
+          "email",
+          "analytics"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1679,6 +3121,28 @@
         "eligible": true,
         "flag": "beta.campaigns",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Turn attention into action.",
+        "description": "Multi-channel campaign planner with attribution tracking and spend controls.",
+        "alternatives": [
+          "Google Ads",
+          "Meta Ads",
+          "Skai"
+        ],
+        "icon_id": "hanzo-app-campaigns",
+        "icon_glyph": "Target",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "campaign",
+          "ad",
+          "analytics"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1704,6 +3168,27 @@
         "flag": "beta.social",
         "request_route": "/beta",
         "preview_href": "https://social.hanzo.ai"
+      },
+      "presentation": {
+        "tagline": "Be part of the conversation.",
+        "description": "Social publishing calendar for scheduling, drafting, and analyzing cross-network posts.",
+        "alternatives": [
+          "Buffer",
+          "Hootsuite",
+          "Sprout Social"
+        ],
+        "icon_id": "hanzo-app-social",
+        "icon_glyph": "Share2",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "social",
+          "task"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1730,6 +3215,28 @@
         "request_route": "/beta",
         "preview_href": "https://hanzo.help",
         "cloud_flag": "beta.helpdesk"
+      },
+      "presentation": {
+        "tagline": "Be there when it matters.",
+        "description": "Omnichannel customer support help desk with tickets, SLAs, and AI triage.",
+        "alternatives": [
+          "Zendesk",
+          "Intercom",
+          "Freshdesk"
+        ],
+        "icon_id": "hanzo-app-support",
+        "icon_glyph": "Headset",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "help",
+          "bot",
+          "team"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1754,6 +3261,28 @@
         "eligible": true,
         "flag": "beta.booking",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make connecting effortless.",
+        "description": "Client appointment scheduling with service catalogs, deposits, and reminders.",
+        "alternatives": [
+          "Calendly",
+          "Acuity",
+          "Booksy"
+        ],
+        "icon_id": "hanzo-app-booking",
+        "icon_glyph": "CalendarClock",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "commerce",
+          "notify"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1778,6 +3307,28 @@
         "eligible": true,
         "flag": "beta.sales",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Turn possibilities into progress.",
+        "description": "AI-assisted sales engagement workspace for outreach, call intelligence, and deal rooms.",
+        "alternatives": [
+          "Outreach",
+          "Salesloft",
+          "Apollo"
+        ],
+        "icon_id": "hanzo-app-sales",
+        "icon_glyph": "TrendingUp",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "crm",
+          "bot",
+          "task"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1806,6 +3357,28 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/lib/host.ts (WORKSPACE = https://hanzo.team) & pkg/app/src/Rail.tsx (ext-team)"
+      },
+      "presentation": {
+        "tagline": "Great minds. Working together.",
+        "description": "Unified organization workspace for channels, threads, issues, projects, and collaboration.",
+        "alternatives": [
+          "Slack",
+          "Microsoft Teams",
+          "Discord"
+        ],
+        "icon_id": "hanzo-app-team",
+        "icon_glyph": "UsersRound",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "team",
+          "space",
+          "bot"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1830,6 +3403,28 @@
         "eligible": true,
         "flag": "beta.projects",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Bring ambitious ideas to life.",
+        "description": "Cross-functional project tracker with milestones, sprints, timelines, and dependencies.",
+        "alternatives": [
+          "Linear",
+          "Jira",
+          "Asana"
+        ],
+        "icon_id": "hanzo-app-projects",
+        "icon_glyph": "Kanban",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "projects",
+          "task",
+          "team"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1854,6 +3449,27 @@
         "eligible": true,
         "flag": "beta.hr",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Put people first.",
+        "description": "Employee directory, onboarding checklists, time-off tracking, and org charts.",
+        "alternatives": [
+          "BambooHR",
+          "Rippling",
+          "HiBob"
+        ],
+        "icon_id": "hanzo-app-hr",
+        "icon_glyph": "Contact",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "iam"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1878,6 +3494,28 @@
         "eligible": true,
         "flag": "beta.recruit",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Find your next great teammate.",
+        "description": "Applicant tracking pipeline for job postings, candidate reviews, and interviews.",
+        "alternatives": [
+          "Greenhouse",
+          "Lever",
+          "Ashby"
+        ],
+        "icon_id": "hanzo-app-recruit",
+        "icon_glyph": "UserSearch",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "crm",
+          "task"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1902,6 +3540,27 @@
         "eligible": true,
         "flag": "beta.legal",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Clarity in every agreement.",
+        "description": "Contract drafting, clause libraries, redlining, and legal document management.",
+        "alternatives": [
+          "Ironclad",
+          "Harvey",
+          "Spellbook"
+        ],
+        "icon_id": "hanzo-app-legal",
+        "icon_glyph": "Scale",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "legal",
+          "space"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1927,6 +3586,28 @@
         "flag": "beta.sign",
         "request_route": "/beta",
         "preview_href": "https://esign.hanzo.ai"
+      },
+      "presentation": {
+        "tagline": "Make it official.",
+        "description": "Cryptographically verifiable electronic signatures with full document audit trails.",
+        "alternatives": [
+          "DocuSign",
+          "Adobe Sign",
+          "Dropbox Sign"
+        ],
+        "icon_id": "hanzo-app-sign",
+        "icon_glyph": "Signature",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "esign",
+          "space",
+          "auditlog"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1952,6 +3633,27 @@
         "flag": "beta.company",
         "request_route": "/beta",
         "preview_href": "https://platform.hanzo.ai/company"
+      },
+      "presentation": {
+        "tagline": "Build something that lasts.",
+        "description": "Entity formation, corporate filings, registered agent records, and governance workflows.",
+        "alternatives": [
+          "Stripe Atlas",
+          "Clerky",
+          "Doola"
+        ],
+        "icon_id": "hanzo-app-company",
+        "icon_glyph": "Building2",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "company",
+          "legal"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -1975,6 +3677,27 @@
         "eligible": true,
         "flag": "beta.captable",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Know what you own.",
+        "description": "Equity ledger for cap tables, SAFEs, option grants, and dilution modeling.",
+        "alternatives": [
+          "Carta",
+          "Pulley",
+          "Ledgy"
+        ],
+        "icon_id": "hanzo-app-captable",
+        "icon_glyph": "ChartPie",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "captable",
+          "company"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2000,6 +3723,28 @@
         "eligible": true,
         "flag": "beta.fundraise",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Turn ambition into opportunity.",
+        "description": "Investor data rooms, pitch tracking, and round management for founders.",
+        "alternatives": [
+          "Visible",
+          "Foundersuite",
+          "DocSend"
+        ],
+        "icon_id": "hanzo-app-fundraise",
+        "icon_glyph": "Sprout",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "crm",
+          "dataroom",
+          "captable"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2024,6 +3769,27 @@
         "eligible": true,
         "flag": "beta.accounting",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Everything adds up.",
+        "description": "Double-entry bookkeeping ledger with chart of accounts and reconciliation.",
+        "alternatives": [
+          "QuickBooks",
+          "Xero",
+          "FreshBooks"
+        ],
+        "icon_id": "hanzo-app-accounting",
+        "icon_glyph": "BookCopy",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "books",
+          "billing"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2049,6 +3815,28 @@
         "flag": "beta.finance",
         "request_route": "/beta",
         "preview_href": "https://finance.hanzo.ai"
+      },
+      "presentation": {
+        "tagline": "See the bigger picture.",
+        "description": "Financial planning, forecasting, scenario modeling, and KPI dashboards.",
+        "alternatives": [
+          "Pigment",
+          "Anaplan",
+          "Runway"
+        ],
+        "icon_id": "hanzo-app-finance",
+        "icon_glyph": "ChartLine",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "books",
+          "analytics",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2073,6 +3861,28 @@
         "eligible": true,
         "flag": "beta.billing",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Get paid. Simply.",
+        "description": "Automated invoicing, usage metering, and subscription billing operations.",
+        "alternatives": [
+          "Stripe Billing",
+          "Chargebee",
+          "Recurly"
+        ],
+        "icon_id": "hanzo-app-billing",
+        "icon_glyph": "ReceiptText",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "billing",
+          "usage",
+          "commerce"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2096,6 +3906,28 @@
         "eligible": true,
         "flag": "beta.payments",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Value moves with you.",
+        "description": "Multi-rail payment processing for cards, bank transfers, and digital assets.",
+        "alternatives": [
+          "Stripe Payments",
+          "Adyen",
+          "PayPal"
+        ],
+        "icon_id": "hanzo-app-payments",
+        "icon_glyph": "CreditCard",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "commerce",
+          "billing",
+          "wallet"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2120,6 +3952,28 @@
         "eligible": true,
         "flag": "beta.treasury",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Stay in command of your capital.",
+        "description": "Cash management, reserves, liquidity routing, and multi-currency payouts.",
+        "alternatives": [
+          "Modern Treasury",
+          "Kyriba",
+          "Trovata"
+        ],
+        "icon_id": "hanzo-app-treasury",
+        "icon_glyph": "Vault",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "treasury",
+          "books",
+          "wallet"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2146,6 +4000,27 @@
         "request_route": "/beta",
         "preview_href": "https://insights.hanzo.ai",
         "embed": "frame"
+      },
+      "presentation": {
+        "tagline": "See what others miss.",
+        "description": "Unified product and business analytics with funnels, cohorts, and experiments.",
+        "alternatives": [
+          "PostHog",
+          "Mixpanel",
+          "Amplitude"
+        ],
+        "icon_id": "hanzo-app-insights",
+        "icon_glyph": "ChartNoAxesCombined",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "analytics",
+          "experiment"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2172,6 +4047,28 @@
         "flag": "beta.erp",
         "request_route": "/beta",
         "preview_href": "https://platform.hanzo.ai/erp"
+      },
+      "presentation": {
+        "tagline": "Your entire business. In harmony.",
+        "description": "Integrated enterprise resource planning across inventory, procurement, and operations.",
+        "alternatives": [
+          "NetSuite",
+          "SAP Business One",
+          "Odoo"
+        ],
+        "icon_id": "hanzo-app-erp",
+        "icon_glyph": "LayoutGrid",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "erp",
+          "commerce",
+          "books"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2196,6 +4093,28 @@
         "eligible": true,
         "flag": "beta.supply",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Keep everything moving.",
+        "description": "Supply chain visibility for vendors, purchase orders, logistics, and fulfillment.",
+        "alternatives": [
+          "SAP Ariba",
+          "Coupa",
+          "project44"
+        ],
+        "icon_id": "hanzo-app-supply",
+        "icon_glyph": "Package",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "erp",
+          "commerce",
+          "base"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2221,6 +4140,28 @@
         "eligible": true,
         "flag": "beta.data",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Make the complex clear.",
+        "description": "High-speed analytical data workbench built on Arrow, Polars, and DataFusion.",
+        "alternatives": [
+          "Tableau Prep",
+          "Alteryx",
+          "DuckDB"
+        ],
+        "icon_id": "hanzo-app-data",
+        "icon_glyph": "Filter",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "base",
+          "analytics",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2250,6 +4191,28 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/lib/host.ts (RESEARCH = /research) & pkg/app/src/App.tsx (mode: research)"
+      },
+      "presentation": {
+        "tagline": "Follow your curiosity.",
+        "description": "Unified research runtime tracking datasets, runs, evaluations, and verifiable claims.",
+        "alternatives": [
+          "Elicit",
+          "ResearchRabbit",
+          "OSF"
+        ],
+        "icon_id": "hanzo-app-research",
+        "icon_glyph": "Microscope",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "research",
+          "dataset",
+          "eval"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2279,6 +4242,27 @@
         "source_repo": "hanzoai/hanzo-app-pkg",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/lib/host.ts (SCIENCE = /science) & pkg/app/src/science/Science.tsx"
+      },
+      "presentation": {
+        "tagline": "Discover what comes next.",
+        "description": "Autonomous scientific discovery console for hypotheses, studies, machines, and schedules.",
+        "alternatives": [
+          "AI co-scientist systems",
+          "lab workflows"
+        ],
+        "icon_id": "hanzo-app-science",
+        "icon_glyph": "Atom",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "research",
+          "experiment",
+          "eval"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2303,6 +4287,28 @@
         "eligible": true,
         "flag": "beta.train",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Build better intelligence.",
+        "description": "Distributed model training and fine-tuning workbench with checkpoint lineage.",
+        "alternatives": [
+          "Axolotl",
+          "NeMo",
+          "Hugging Face training"
+        ],
+        "icon_id": "hanzo-app-train",
+        "icon_glyph": "BrainCircuit",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "train",
+          "ml",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2326,6 +4332,27 @@
         "eligible": true,
         "flag": "beta.eval",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Know how good it really is.",
+        "description": "Systematic model evaluation suite with frozen gates, rubrics, and regressions.",
+        "alternatives": [
+          "LangSmith",
+          "Braintrust",
+          "DeepEval"
+        ],
+        "icon_id": "hanzo-app-eval",
+        "icon_glyph": "ClipboardCheck",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "eval",
+          "benchmark"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2350,6 +4377,28 @@
         "eligible": true,
         "flag": "beta.3d",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Give imagination another dimension.",
+        "description": "Real-time 3D scene modeling, shading, and WebGPU asset authoring studio.",
+        "alternatives": [
+          "Blender",
+          "Cinema 4D",
+          "Maya"
+        ],
+        "icon_id": "hanzo-app-3d",
+        "icon_glyph": "Box",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2373,6 +4422,28 @@
         "eligible": true,
         "flag": "beta.cad",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Engineer what's next.",
+        "description": "Parametric solid modeling and engineering CAD studio for manufacturing workflows.",
+        "alternatives": [
+          "AutoCAD",
+          "Fusion",
+          "FreeCAD"
+        ],
+        "icon_id": "hanzo-app-cad",
+        "icon_glyph": "DraftingCompass",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "studio",
+          "space",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2397,6 +4468,28 @@
         "eligible": true,
         "flag": "beta.games",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Create worlds worth exploring.",
+        "description": "Interactive 2D and 3D game development studio with physics and live scenes.",
+        "alternatives": [
+          "Unity",
+          "Godot",
+          "Unreal Engine"
+        ],
+        "icon_id": "hanzo-app-games",
+        "icon_glyph": "Gamepad2",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "worlds",
+          "studio",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2421,6 +4514,28 @@
         "eligible": true,
         "flag": "beta.simulate",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Explore the possible.",
+        "description": "Physics and multi-agent simulation environment for testing complex systems.",
+        "alternatives": [
+          "Simulink",
+          "AnyLogic",
+          "Ansys"
+        ],
+        "icon_id": "hanzo-app-simulate",
+        "icon_glyph": "Orbit",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "compute",
+          "research",
+          "worlds"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     },
     {
@@ -2444,7 +4559,56 @@
         "eligible": true,
         "flag": "beta.maps",
         "request_route": "/beta"
+      },
+      "presentation": {
+        "tagline": "Discover a world of possibilities.",
+        "description": "Vector cartography, geospatial layers, and offline-capable interactive mapping.",
+        "alternatives": [
+          "ArcGIS",
+          "QGIS",
+          "Mapbox"
+        ],
+        "icon_id": "hanzo-app-maps",
+        "icon_glyph": "MapPinned",
+        "icon_status": "proposed",
+        "comparison_status": "category-reference"
+      },
+      "runtime": {
+        "backend_capability_candidates": [
+          "space",
+          "base",
+          "compute"
+        ],
+        "profile": "hanzod-or-managed-cloud",
+        "verification": "unverified"
       }
     }
-  ]
+  ],
+  "presentation_version": "1.0.0",
+  "directory": {
+    "canonical_url": "https://hanzo.app/apps",
+    "specification": "HIP-1418",
+    "preferences": "/v1/pref",
+    "preference_key": "app_rail",
+    "chat_url": "https://hanzo.chat",
+    "status": "proposed"
+  },
+  "contribution": {
+    "default": "disabled",
+    "specifications": [
+      "HIP-1350",
+      "HIP-1401",
+      "HIP-1402",
+      "HIP-1403"
+    ],
+    "sources": [
+      "local-private-model",
+      "authorized-local-provider-client",
+      "authorized-api-key",
+      "hanzo-cloud"
+    ],
+    "provider_policy": "HIP-1350",
+    "qualification": "independent",
+    "compensation": "approved-funded-program-only"
+  }
 }

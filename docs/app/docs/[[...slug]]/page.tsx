@@ -1,3 +1,4 @@
+import { AppPresentation } from '@/components/app-presentation';
 import { source } from '@/lib/source';
 import { ReadingPaths } from '@/components/reading-paths';
 import { notFound } from 'next/navigation';
@@ -221,6 +222,8 @@ export default async function Page({ params }: PageProps) {
           </div>
         )}
       </div>
+
+      <AppPresentation hip={Number(frontmatter.hip)} />
 
       {/* Content */}
       <article className="prose prose-neutral dark:prose-invert max-w-none">

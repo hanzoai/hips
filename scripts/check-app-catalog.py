@@ -78,3 +78,21 @@ print(
     f"99 unique application IDs, HIPs, canonical routes, and issues verified "
     f"({live_count} live, {beta_count} beta); founders & beta_program schema checked."
 )
+
+# Presentation is a target, not a release receipt.
+icons = set()
+glyphs = set()
+for app in apps:
+    p = app["presentation"]
+    assert p["icon_id"] == "hanzo-app-" + app["id"]
+    assert p["icon_id"] not in icons and p["icon_glyph"] not in glyphs
+    icons.add(p["icon_id"])
+    glyphs.add(p["icon_glyph"])
+    assert p["tagline"] and p["description"] and p["alternatives"]
+    assert p["icon_status"] in {"proposed", "qualified"}
+    assert p["comparison_status"] == "category-reference"
+    assert app["runtime"]["backend_capability_candidates"]
+    assert app["runtime"]["verification"] in {"unverified", "qualified"}
+assert doc["directory"]["canonical_url"] == "https://hanzo.app/apps"
+assert doc["contribution"]["default"] == "disabled"
+print("99 unique presentation IDs and glyph directions; local backend candidates and opt-in contribution policy checked.")

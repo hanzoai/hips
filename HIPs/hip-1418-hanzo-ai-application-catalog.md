@@ -143,6 +143,20 @@ Founders Edition (`status: active`): USD 99 one-time for a named user's perpetua
 
 One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-99 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 99.
 
+### 6. Application directory, presentation and personal rail
+
+The canonical public application directory MUST be hanzo.app/apps; it is a read-only projection of this repository's app-catalog.json, not a second manually maintained list. Each app has a stable icon identifier, initial glyph direction, tagline, description, category-reference alternatives, and candidate Cloud subsystem mappings. These are proposed presentation and placement targets, not evidence of implementation or parity. The canonical HIP page SHOULD render the same presentation by joining on HIP number. Cloud, local hanzod, web, desktop and marketing clients MUST consume a versioned, digest-pinned projection of this catalog. The existing cross-org project/repository catalog remains a separate concern.
+
+Authenticated users MAY add, remove and reorder eligible applications in the shared app rail. Persist user UI preferences under the existing per-user /v1/pref authority (proposed app_rail key, ordered app IDs); validate IDs and bound length. Rail preferences do not grant commercial entitlement, beta admission, data access or native artifact installation. Server-side IAM, flags and entitlement checks remain authoritative. Native install requires platform qualification, signed artifact and explicit user intent. Removing a rail shortcut does not delete data, uninstall software or revoke entitlements. Local hanzod MUST use the same backend contracts as managed Cloud; unsupported capabilities remain explicit, and external dependencies are never silently called.
+
+### 7. Co-development and local intelligence
+
+Every catalog application SHOULD expose its HIP, scoped contribution tasks, local development instructions, reproducible tests and evidence lineage. Users may explicitly authorize their own agents and compute to improve the app, shared core or local Cloud developer experience under HIP-1401/1402/1403. Local private AI and authorized provider accounts are routed under HIP-1350: subscription credentials stay local, provider policy governs permitted use, no subscription pooling, resale, token relay or quota circumvention. API keys stay in approved secret custody. Default contribution is off; distinguish user-private work from public contribution and commissioned jobs. The contribution flow is scoped proposal, isolated branch/worktree, tests, reviewed PR, independent qualification, attribution and applicable approved compensation. No automatic production write authority, private data disclosure or guaranteed rewards.
+
+### 8. Messaging boundary
+
+Hanzo Chat (HIP-1419; proposed public surface hanzo.chat) targets human-to-human, human-to-agent and group/community messaging for individuals and small organizations. The existing multi-model assistant experience remains supported; it does not establish that group/community messaging has shipped. Team owns the richer organization collaboration surface, Bot owns persistent agent runs, and shared conversation identities and storage MUST NOT fork by client.
+
 ## Security Considerations
 
 Entitlements never grant data access, payment authority, arbitrary code execution or cross-tenant access. AI-proposed modifications require scoped capabilities and reversible audit records. Use existing authority and billing paths, not a new app-specific account system.
