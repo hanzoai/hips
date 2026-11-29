@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 166 |
-| C++ | 1 | 2 | 0 | 367 |
-| Rust | 10 | 32 | 1 | 327 |
+| Go | 148 | 52 | 4 | 167 |
+| C++ | 1 | 2 | 0 | 368 |
+| Rust | 10 | 32 | 1 | 328 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -400,6 +400,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1468](./HIPs/hip-1468-hanzo-games.md) | Hanzo Games — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1469](./HIPs/hip-1469-hanzo-simulate.md) | Hanzo Simulate — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1470](./HIPs/hip-1470-hanzo-maps.md) | Hanzo Maps — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | Decentralized Intelligence Factory and Proof of Usef... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1473](./HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, U... | Standards Track | Infrastructure | Draft | - | - | - |
 
 ## HIP Process
@@ -516,7 +517,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 134 | The Hanzo Plugin Contract |
 | [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 132 | Identity & Access Management Standard |
-| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 53 | Hanzo AI — Application Catalog and Launch Contract |
+| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 54 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
 
@@ -536,18 +537,18 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 9 | Responsible AI Principles and Commitments |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 8 | Kai — The Decision Model and the Decision Plane |
+| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 8 | Hanzo AI Architecture & Framework |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
 | [HIP-0079](./HIPs/hip-0079-q-chain-finality-blocks.md) | 8 | Q-Chain — Quasar Finality Block Standard |
 | [HIP-0078](./HIPs/hip-0078-z-chain-pq-identity-rollup.md) | 8 | Z-Chain — Post-Quantum Identity & Attestation Rollup |
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 8 | One Identity Boundary |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 7 | Research — The Unified Research Runtime |
-| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 7 | Hanzo AI Architecture & Framework |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
+| [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 6 | Payment Processing Standard |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 6 | Hanzo Sovereign L1 Chain Architecture |
-| [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 6 | Audit — The Tamper-Evident Trail |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 6 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 6 | CI/CD Build System Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
