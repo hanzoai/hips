@@ -23,7 +23,7 @@ A numbered, stable catalog prevents duplicate concepts, incompatible application
 
 ### 1. Catalog
 
-Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/<id>`, application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 89 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
+Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/products/<id>` (legacy `https://hanzo.ai/<id>` redirects or aliases during migration), application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 89 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
 
 | # | App | Canonical HIP | Source foundation | License evidence |
 |---:|---|---|---|---|
@@ -156,6 +156,62 @@ Every catalog application SHOULD expose its HIP, scoped contribution tasks, loca
 ### 8. Messaging boundary
 
 Hanzo Chat (HIP-1419; proposed public surface hanzo.chat) targets human-to-human, human-to-agent and group/community messaging for individuals and small organizations. The existing multi-model assistant experience remains supported; it does not establish that group/community messaging has shipped. Team owns the richer organization collaboration surface, Bot owns persistent agent runs, and shared conversation identities and storage MUST NOT fork by client.
+
+### 9. Autonomous Intelligence Factory
+
+The Autonomous Intelligence Factory coordinates application production and continuous improvement across Dev (HIP-1330), Science (HIP-1403), security engineering, and Cloud (HIP-0117). It is a campaign over existing authorities, not a new execution engine, identity system, product catalog or scientific evaluator. The initial campaign is tracked by the canonical `hanzo.app` application release epic (aligning `hanzoai/app` and `app-catalog.json`), reusing the existing per-application catalog issues without duplicating them.
+
+Each application MUST retain a durable, resumable qualification history: specified → source qualified → adopted → integrated → verified → deployed → admitted beta → live. Advancement requires evidence for the exact revision and target; failed or revoked gates block promotion and create a remediation task. Continuous improvement is an ongoing campaign, not an availability state. Existing beta labels in the catalog are admission candidates, not proof of functional beta deployments. Migration MUST separately project planned, qualified beta and live counts from actual evidence, preserving existing identifiers and clients until consumers support the versioned schema. No user may be admitted solely on the basis of a legacy beta label.
+
+Each run MUST resolve the owning HIP, pinned upstream and license, source and dependency lineage, isolated build, signed artifact, functional and access-control tests, target-specific verification, documentation, and publication receipts. Upstream updates, failures, security findings and feedback create bounded, idempotent work under HIP-1062–1064; Dev implements, Science evaluates against frozen gates, and authorized security capabilities qualify and remediate. Resource budgets, evaluator custody, repository policy, authorization and release approval remain outside the optimization space. Preserve negative results and support cancellation, recovery, rollback and deduplication.
+
+### 10. Product projections and agent discovery
+
+The versioned application registry MUST be the common identity and release projection for the application directory, workspace-scoped app rail, marketing pages, Commerce, documentation and Business Graph. HIPs own normative design, signed release evidence owns qualification, and Commerce owns products, offers and commercial entitlement state. No independent competing catalog.
+
+Each published application MUST provide a unique canonical icon, scoped installation and pinning, typed MCP capability manifest, launch URL, product URL, versioned documentation, and Commerce-linked content and offers. Marketing pages at `hanzo.ai/products/<id>` MUST distinguish available capabilities from planned work; old public URLs MUST remain compatible. CMS content MUST support revisions, previews and rollback. Publication MUST reconcile all projections to an identified release/content revision and verify targets before enabling admission. Entitlements do not grant execution or data authority.
+
+The Business Graph MUST link application IDs to versioned HIP requirements, capabilities, repositories and source symbols, dependencies, issues, tests, evidence, releases, documentation, commercial products and experiments. Authorized MCP discovery MUST support layered context resolution with provenance and access controls. Private implementation or customer data MUST NOT leak into public product projections.
+
+Community contributors MAY bring permitted local or remote model integrations and propose private mods, code, experiments or standards amendments. Contribution attribution follows HIP-1402; reputation does not grant operational privileges. Contributions MUST pass applicable license, isolation, evaluation and release gates.
+
+### 11. Catalog membership proposal: Hanzo Cyber
+
+Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for authorized defensive security engineering, with reusable capabilities across the fleet. Its owning HIP and stable ID MUST be established through the catalog review process. Consolidating Transcribe into shared Voice/Sound/Podcast capabilities is a candidate way to retain 99 initial active applications; preserve Transcribe's existing HIP, identifier and compatibility routes. No membership or numbering change is authorized by this draft alone.
+
+### 12. Mission and public language (proposed)
+
+**Hanzo — The Factory for Decentralized Intelligence.**
+
+**Collective growth towards superintelligence.**
+
+Open Intelligence is the master-brand philosophy; autonomous intelligence is the execution capability; decentralized intelligence is the architecture of participation; collective intelligence is the shared outcome. Co-imagination, co-creation and co-evolution describe the community process. The mission is to enable humans and authorized autonomous agents to collectively improve useful intelligence, applications, models, infrastructure and scientific methods through verifiable contributions.
+
+Public positioning SHOULD preserve the customer-facing Open Intelligence brand and the exact Founders offer, while the Factory unifies Hanzo AI, OS/AnyOS, Cloud, Network, Dev, Science, Cyber capabilities and all 99 application communities. The public community and DAO experience SHOULD make Use, Build, Govern, Power and Discover accessible without requiring cryptocurrency participation. "Collective growth towards superintelligence" expresses a research ambition, not an attained intelligence level, promised trajectory, guaranteed outcome or unrestricted recursive autonomy. Progress MUST be supported by qualified evidence, independent evaluation, governed resource budgets and human-authorized release policies. Neither software membership nor contribution reputation confers economic or governance rights.
+
+### 13. Decentralized useful-work coordination (proposed)
+
+Proof of Useful Intelligence (PoUI) is an umbrella for category-specific qualification, not a new proof system, consensus, currency or ledger. HIP-0901 owns native AI execution proofs, HIP-0902 proof-of-code/ref policy, HIP-1401/1403 evolutionary and scientific evaluation, HIP-1402 non-transferable XP, HIP-0096 compute reward policy, and HIP-1472 the Decentralized Intelligence Factory and PoUI protocol. HIP-1137 tool listings remain distinct from contribution opportunities. Reuse existing Tasks, Research, Audit, Base/Graph, Compute and Commerce authorities.
+
+A versioned opportunity MUST bind its sponsor, authorized scope, category (compute, software, model, science, security, evaluation, infrastructure, knowledge), objective, baseline, artifact requirements, immutable acceptance-policy digest, evaluator custody, permitted execution and egress, resource and verification budgets, expiry and funding state. Unfunded opportunities MUST be labeled. A claim MUST bind opportunity/version, principal, agent and execution identities, source/artifact digests, lineage, measured resources, evidence and attribution weights. Submissions are immutable; retries are idempotent.
+
+Lifecycle: proposed → authorized → available → leased → submitted → evaluating → qualified or rejected → integrated where applicable → attributed. Expiry, cancellation, dispute and retraction are durable transitions. Qualification receipts bind inputs, outputs, policy, evaluator identities, outcome, limitations and evidence class (cryptographic statement, measurement, reproducible test or reviewed judgment). A matrix-product proof alone does not prove complete inference or economic utility; green CI alone does not establish originality or security. Enforce independent evaluation as required by owning HIPs, duplicate detection and replay protection.
+
+XP MUST remain deterministic, reversible and non-transferable under HIP-1402. Metered credits and commercial obligations are separate. Transferable settlement remains disabled pending token supply reconciliation, canonical admission/finality and nullifier controls, verifier qualification, economic review and applicable legal approval. This amendment authorizes no mint, issuance change or mainnet activation. Off-chain artifacts remain access-controlled.
+
+### 14. Opt-in nodes and member control (proposed)
+
+Reuse hanzod, Hanzo Link, IAM, Compute, Engine and Visor for eligible node enrollment. Devices are private by default; sharing requires explicit, revocable consent, workload and provider permissions, resource/time/energy budgets and isolation. Public application deployment requires qualified placement, durable state, availability and egress controls. Mobile/edge capacity is capability-specific, not assumed equivalent to a production server. Connected agent accounts retain native authorization and provider restrictions; mobile agent and device session control MUST align with the canonical `hanzo.app` mobile control contract and HIP-1350.
+
+### 15. DAO member experience and public transparency (proposed)
+
+hanzo.ai is the public discovery and accountability surface: applications, Factory mission, public roadmap, contribution opportunities, governance proposals and outcomes, treasury reports where authorized, qualified releases and network transparency. Provide a coherent public community/DAO hub, reuse existing /apps, /os, /network and /founders, and link to canonical authenticated actions in hanzo.app and protocol evidence in hanzo.network. Route selection MUST preserve existing canonical URL/redirect policy.
+
+The member workspace in hanzo.app MUST project the actual authorized identity, membership and governance eligibility, selected communities, open opportunities, own agents/devices, submissions, verification, attribution, approved proposals and pending actions. Founders software entitlement MUST NOT imply governance rights, equity, tokens or rewards. Voting, delegation, treasury expenditure and execution require the actual governing authority, eligibility, proposal version, quorum/threshold, authorization and authoritative receipts; no simulated voting or balances. Proposal lifecycle and execution state MUST be separate. Publish read-only snapshots only from authoritative sources with provenance, timestamps, redaction and explicit unavailable states. No private account, personal data, secret, security finding or customer record becomes public by default.
+
+The public experience MUST allow a visitor to Use, Build, Govern, Power and Discover, with available vs proposed capabilities labeled. Governance actions remain disabled when governance mechanisms or eligibility are unverified. Existing Team, Tasks, Approvals, Commerce, Books and Network governance authorities own execution and accounting; the website is a projection, not a parallel DAO or treasury ledger.
+
+Launch acceptance: demonstrate a real public opportunity → authorized isolated contribution → independent qualification → reviewed integration → attribution, with source/test/run receipts. Separately verify member identity and a read-only governance projection from genuine records before enabling governance actions. Public copy MUST distinguish the Factory for Decentralized Intelligence vision from available capabilities and keep the $99 named-user software offer separate from financial participation.
 
 ## Security Considerations
 
