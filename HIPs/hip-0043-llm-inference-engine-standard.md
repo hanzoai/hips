@@ -537,6 +537,11 @@ Report time to first token, throughput, peak resident and device memory,
 energy where measurable, task accuracy and failure rate on named hardware;
 never infer full native parity from a successful small-model demo.
 
+### Evolutionary kernel and inference profile
+
+HIP-1401/1403 permit typed, authorized candidates for kernel selection/code, quantization, batching, cache policies and inference scheduling. Isolate compilation and execution; prove numerical correctness, memory safety, resource limits and differential parity before timing; preserve baseline, hardware, compiler, precision, warmup, workload, seeds and artifact digests. Report quality, p50/p95 latency, throughput, memory and full search cost separately. A faster kernel with a correctness or safety regression is ineligible. Native release gates, canary and tested rollback remain authoritative.
+
+
 ## Performance Benchmarks
 
 Benchmarks measured on a single NVIDIA A100 80GB GPU, zen-72b with INT4 quantization (AWQ):
