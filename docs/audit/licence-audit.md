@@ -1,6 +1,6 @@
 # Licence Audit — Hanzo Runtime Repos
 
-Generated: 2026-11-29T23:37:05.314261Z
+Generated: 2026-11-29T23:41:15.491483Z
 Repos checked: 17
 
 ## Summary
