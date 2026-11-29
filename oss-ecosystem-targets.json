@@ -1,0 +1,4386 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-29T20:08:10Z",
+  "source_hip": "HIP-1418",
+  "total_targets": 99,
+  "categories_count": 11,
+  "targets_per_category": 9,
+  "thesis": "Hanzo does not need to invent every category of software. It needs to become the unified intelligence, execution, distribution and commercial layer through which existing open-source software becomes dramatically more useful.",
+  "policy": {
+    "no_competing_forks_directive": "Do not create 99 competing implementations simply to match the number of upstream projects. Preserve existing Hanzo architecture and authoritative services.",
+    "eligible_licenses": [
+      "MIT",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "Apache-2.0"
+    ],
+    "preferred_systems_language": "Rust",
+    "allowed_strategies": [
+      "upstream-contribution",
+      "integration",
+      "managed-hosting",
+      "compatibility",
+      "fork",
+      "independent-clean-room"
+    ]
+  },
+  "evaluation_criteria": {
+    "weights": {
+      "commercial_ai": 0.3,
+      "community": 0.25,
+      "technical_fit": 0.2,
+      "cross_product_leverage": 0.15,
+      "integration_feasibility": 0.1
+    },
+    "dimensions": {
+      "commercial_ai": "Leverage for api.hanzo.ai inference, agents, MCP, billing, and enterprise monetization.",
+      "community": "Developer/user community scale, velocity, and ecosystem pull.",
+      "technical_fit": "Architecture quality, Rust/systems performance fit, and permissive license cleanliness.",
+      "cross_product_leverage": "Shared utility across multiple HIP-1418 Hanzo apps and primitives.",
+      "integration_feasibility": "Clean API/protocol/embedding boundary without maintaining a divergent fork."
+    }
+  },
+  "highest_priority_communities": {
+    "disclaimer": "NON-FORECAST DISCLAIMER: Priority community rankings and live GitHub star/fork counts are point-in-time ecosystem activity signals for integration prioritization only. They are not revenue, user acquisition, conversion, or market-share forecasts.",
+    "communities": [
+      {
+        "rank": 1,
+        "name": "OpenClaw",
+        "repo": "openclaw/openclaw",
+        "rationale": "Fastest-growing permissive personal/autonomous AI agent community; direct gateway, MCP, and Bot alignment."
+      },
+      {
+        "rank": 2,
+        "name": "OpenCode",
+        "repo": "anomalyco/opencode",
+        "rationale": "Leading permissive terminal coding-agent community; direct fit with api.hanzo.ai and Hanzo Dev."
+      },
+      {
+        "rank": 3,
+        "name": "Ollama",
+        "repo": "ollama/ollama",
+        "rationale": "Ubiquitous local model distribution ecosystem for Zen open-weight models and hybrid local/cloud routing."
+      },
+      {
+        "rank": 4,
+        "name": "LangChain",
+        "repo": "langchain-ai/langchain",
+        "rationale": "Broad enterprise AI developer graph for Hanzo Gateway, O11y tracing, and MCP tool integration."
+      },
+      {
+        "rank": 5,
+        "name": "llama.cpp",
+        "repo": "ggml-org/llama.cpp",
+        "rationale": "Foundational local CPU/Metal/CUDA inference engine for desktop and edge Zen model execution."
+      },
+      {
+        "rank": 6,
+        "name": "vLLM",
+        "repo": "vllm-project/vllm",
+        "rationale": "Standard high-throughput GPU serving engine for api.hanzo.ai production inference clusters."
+      },
+      {
+        "rank": 7,
+        "name": "Excalidraw",
+        "repo": "excalidraw/excalidraw",
+        "rationale": "Massive developer and product diagramming community with strong AI diagram-generation leverage."
+      },
+      {
+        "rank": 8,
+        "name": "Typst",
+        "repo": "typst/typst",
+        "rationale": "Modern Rust publishing and technical typesetting ecosystem powering Hanzo Publish and Legal."
+      },
+      {
+        "rank": 9,
+        "name": "Tauri",
+        "repo": "tauri-apps/tauri",
+        "rationale": "Primary Rust native desktop/mobile shell community for lightweight cross-platform AI apps."
+      },
+      {
+        "rank": 10,
+        "name": "Godot & Bevy",
+        "repo": "godotengine/godot",
+        "rationale": "Largest permissive game and 3D simulation communities (paired with Bevy Rust ECS in Hanzo 3D/Games)."
+      },
+      {
+        "rank": 11,
+        "name": "DuckDB & Polars",
+        "repo": "duckdb/duckdb",
+        "rationale": "Modern local-first analytical SQL and Rust DataFrame communities powering Hanzo Data, Finance, and Notebook."
+      },
+      {
+        "rank": 12,
+        "name": "Kubernetes & PyTorch",
+        "repo": "kubernetes/kubernetes",
+        "rationale": "Core cloud infrastructure and AI training ecosystems grounding Hanzo Cloud, Deploy, and Train."
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "AI intelligence & agents",
+      "target_count": 9
+    },
+    {
+      "id": 2,
+      "name": "Agentic apps & knowledge automation",
+      "target_count": 9
+    },
+    {
+      "id": 3,
+      "name": "Developer experience & native apps",
+      "target_count": 9
+    },
+    {
+      "id": 4,
+      "name": "Office, docs & personal knowledge",
+      "target_count": 9
+    },
+    {
+      "id": 5,
+      "name": "Commerce, business & financial infra",
+      "target_count": 9
+    },
+    {
+      "id": 6,
+      "name": "Personal computing & communication",
+      "target_count": 9
+    },
+    {
+      "id": 7,
+      "name": "Productivity, app building & CMS",
+      "target_count": 9
+    },
+    {
+      "id": 8,
+      "name": "Data, analytics & information retrieval",
+      "target_count": 9
+    },
+    {
+      "id": 9,
+      "name": "Creative software & graphics engines",
+      "target_count": 9
+    },
+    {
+      "id": 10,
+      "name": "Cloud, infrastructure & security",
+      "target_count": 9
+    },
+    {
+      "id": 11,
+      "name": "Scientific computing & engineering",
+      "target_count": 9
+    }
+  ],
+  "targets": [
+    {
+      "number": 1,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "OpenClaw",
+      "repo": "openclaw/openclaw",
+      "canonical_repo": "openclaw/openclaw",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; permissive agent harness.",
+      "open_core_signals": [],
+      "stars_live": 395436,
+      "forks_live": 83032,
+      "default_branch": "main",
+      "head_sha": "943da73f9b0c4c2191eb466b913883033ea5d381",
+      "pushed_at": "2026-11-29T20:07:32Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "bot",
+        "agents",
+        "chat"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/bot",
+        "hanzo/mcp",
+        "hanzo/iam"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 2,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "OpenCode",
+      "repo": "anomalyco/opencode",
+      "canonical_repo": "anomalyco/opencode",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; terminal AI coding agent.",
+      "open_core_signals": [],
+      "stars_live": 229981,
+      "forks_live": 31353,
+      "default_branch": "dev",
+      "head_sha": "04d430dc4b3c0ea85a31b0c70b1eaab998568c42",
+      "pushed_at": "2026-11-29T20:04:42Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "dev",
+        "terminal",
+        "agents"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/dev",
+        "hanzo/mcp",
+        "hanzo/kms"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 3,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "Ollama",
+      "repo": "ollama/ollama",
+      "canonical_repo": "ollama/ollama",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; local model runtime and registry.",
+      "open_core_signals": [],
+      "stars_live": 188517,
+      "forks_live": 19281,
+      "default_branch": "main",
+      "head_sha": "d0e848237e61ea0b4c2a66f825752103abb12b63",
+      "pushed_at": "2026-11-29T18:03:39Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "models",
+        "chat",
+        "dev"
+      ],
+      "hanzo_primitives": [
+        "hanzo/engine",
+        "hanzo/gateway",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 4,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "Transformers",
+      "repo": "huggingface/transformers",
+      "canonical_repo": "huggingface/transformers",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; model architecture standard.",
+      "open_core_signals": [],
+      "stars_live": 169380,
+      "forks_live": 35340,
+      "default_branch": "main",
+      "head_sha": "539b6c4e16c3dc36a4cb26509269a22a96163029",
+      "pushed_at": "2026-11-29T19:11:03Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "models",
+        "train",
+        "eval",
+        "research"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ml",
+        "hanzo/engine",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 5,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "LangChain",
+      "repo": "langchain-ai/langchain",
+      "canonical_repo": "langchain-ai/langchain",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; agent/LLM orchestration ecosystem (LangSmith cloud is separate proprietary SaaS).",
+      "open_core_signals": [],
+      "stars_live": 150149,
+      "forks_live": 25202,
+      "default_branch": "master",
+      "head_sha": "fbe26955936c0af7c0c5616ca62ebbbf0f0de216",
+      "pushed_at": "2026-11-29T08:16:46Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "agents",
+        "flow",
+        "chat"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/o11y",
+        "hanzo/mcp",
+        "hanzo/flow"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 6,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "llama.cpp",
+      "repo": "ggml-org/llama.cpp",
+      "canonical_repo": "ggml-org/llama.cpp",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; C/C++ local inference engine.",
+      "open_core_signals": [],
+      "stars_live": 136624,
+      "forks_live": 26263,
+      "default_branch": "master",
+      "head_sha": "f6d944f6d5d3fd08e21414811d592a68d1f2c558",
+      "pushed_at": "2026-11-29T18:54:34Z",
+      "is_archived": false,
+      "primary_language": "C++",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "models",
+        "chat",
+        "voice",
+        "translate"
+      ],
+      "hanzo_primitives": [
+        "hanzo/engine",
+        "hanzo/gateway",
+        "hanzo/ml"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 7,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "vLLM",
+      "repo": "vllm-project/vllm",
+      "canonical_repo": "vllm-project/vllm",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; high-throughput GPU inference server.",
+      "open_core_signals": [],
+      "stars_live": 97825,
+      "forks_live": 25457,
+      "default_branch": "main",
+      "head_sha": "6d779a4ff1f8d1e5dd4c7990bb8c314f40b9cba5",
+      "pushed_at": "2026-11-29T14:02:39Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "models",
+        "cloud",
+        "eval"
+      ],
+      "hanzo_primitives": [
+        "hanzo/engine",
+        "hanzo/gateway",
+        "hanzo/cloud",
+        "hanzo/o11y"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 8,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "OpenHands",
+      "repo": "OpenHands/OpenHands",
+      "canonical_repo": "OpenHands/OpenHands",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; autonomous software engineering agent runtime.",
+      "open_core_signals": [],
+      "stars_live": 94557,
+      "forks_live": 12693,
+      "default_branch": "main",
+      "head_sha": "e53082b2b6da71b36b95172dbb26932ac22b509a",
+      "pushed_at": "2026-11-29T19:39:59Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "dev",
+        "agents",
+        "jobs"
+      ],
+      "hanzo_primitives": [
+        "hanzo/visor",
+        "hanzo/gateway",
+        "hanzo/tasks",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 9,
+      "category": 1,
+      "category_name": "AI intelligence & agents",
+      "name": "Mem0",
+      "repo": "mem0ai/mem0",
+      "canonical_repo": "mem0ai/mem0",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; agent memory layer (hosted Mem0 Platform is separate commercial SaaS).",
+      "open_core_signals": [],
+      "stars_live": 69632,
+      "forks_live": 8294,
+      "default_branch": "main",
+      "head_sha": "cae3d8cda89437863e047a311688d7f44cceef60",
+      "pushed_at": "2026-11-27T15:43:44Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "memory",
+        "knowledge",
+        "agents"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/search",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 10,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "MarkItDown",
+      "repo": "microsoft/markitdown",
+      "canonical_repo": "microsoft/markitdown",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; multi-format document-to-Markdown converter.",
+      "open_core_signals": [],
+      "stars_live": 198982,
+      "forks_live": 15122,
+      "default_branch": "main",
+      "head_sha": "ed178952a6672abdfd35b5f9e76a80b6cefc086e",
+      "pushed_at": "2026-11-07T00:14:01Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "knowledge",
+        "docs",
+        "pdf",
+        "search"
+      ],
+      "hanzo_primitives": [
+        "hanzo/vfs",
+        "hanzo/search",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 11,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "Langflow",
+      "repo": "langflow-ai/langflow",
+      "canonical_repo": "langflow-ai/langflow",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; visual agent workflow builder; Hanzo Flow (hanzoai/flow) is authoritative.",
+      "open_core_signals": [],
+      "stars_live": 157016,
+      "forks_live": 10472,
+      "default_branch": "main",
+      "head_sha": "2b6faa1cc296499a38c7bdd5bc31d8de7e85bd0b",
+      "pushed_at": "2026-11-29T10:27:54Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "flow",
+        "agents",
+        "auto"
+      ],
+      "hanzo_primitives": [
+        "hanzo/flow",
+        "hanzo/gateway",
+        "hanzo/cloud",
+        "hanzo/iam"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 12,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "Browser Use",
+      "repo": "browser-use/browser-use",
+      "canonical_repo": "browser-use/browser-use",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; browser automation agent SDK.",
+      "open_core_signals": [],
+      "stars_live": 122344,
+      "forks_live": 13692,
+      "default_branch": "main",
+      "head_sha": "456ff150afb8fd09fc32db1a0d4d64bd85c505cd",
+      "pushed_at": "2026-11-28T04:47:43Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "browser",
+        "agents",
+        "auto"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/visor",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 13,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "Playwright",
+      "repo": "microsoft/playwright",
+      "canonical_repo": "microsoft/playwright",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; browser automation protocol; Hanzo standardizes on native CDP (@hanzo/browser) with Playwright compatibility.",
+      "open_core_signals": [],
+      "stars_live": 101326,
+      "forks_live": 7012,
+      "default_branch": "main",
+      "head_sha": "a804c193562095b0da20e5d4679fa87e4c8e5563",
+      "pushed_at": "2026-11-27T09:20:10Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "compatibility",
+      "hanzo_apps": [
+        "browser",
+        "auto",
+        "dev"
+      ],
+      "hanzo_primitives": [
+        "hanzo/visor",
+        "hanzo/mcp",
+        "hanzo/o11y"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 14,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "RAGFlow",
+      "repo": "infiniflow/ragflow",
+      "canonical_repo": "infiniflow/ragflow",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; contains build_ee.sh enterprise build script — restrict consumption strictly to Apache-2.0 core.",
+      "open_core_signals": [
+        "build_ee.sh"
+      ],
+      "stars_live": 94901,
+      "forks_live": 11436,
+      "default_branch": "main",
+      "head_sha": "70ed4c95d7eb4af7d893da7d340a4a02550a3b50",
+      "pushed_at": "2026-11-27T13:09:01Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "knowledge",
+        "search",
+        "chat"
+      ],
+      "hanzo_primitives": [
+        "hanzo/search",
+        "hanzo/s3",
+        "hanzo/gateway",
+        "hanzo/base"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 15,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "Crawl4AI",
+      "repo": "unclecode/crawl4ai",
+      "canonical_repo": "unclecode/crawl4ai",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; LLM-ready web crawler and extraction pipeline.",
+      "open_core_signals": [],
+      "stars_live": 88133,
+      "forks_live": 9203,
+      "default_branch": "main",
+      "head_sha": "4e4bab5d44a7557eb403f137ec589833368a3e38",
+      "pushed_at": "2026-11-23T06:00:27Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "research",
+        "search",
+        "knowledge",
+        "browser"
+      ],
+      "hanzo_primitives": [
+        "hanzo/search",
+        "hanzo/visor",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 16,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "Docling",
+      "repo": "docling-project/docling",
+      "canonical_repo": "docling-project/docling",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; structured document parsing (PDF/DOCX/PPTX/OCR) for AI pipelines.",
+      "open_core_signals": [],
+      "stars_live": 71195,
+      "forks_live": 5480,
+      "default_branch": "main",
+      "head_sha": "01f7db4097b6050e691898d6656b537cbf627540",
+      "pushed_at": "2026-11-28T15:34:48Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "pdf",
+        "docs",
+        "knowledge",
+        "research"
+      ],
+      "hanzo_primitives": [
+        "hanzo/vfs",
+        "hanzo/s3",
+        "hanzo/search"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 17,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "LibreChat",
+      "repo": "LibreChat-AI/LibreChat",
+      "canonical_repo": "LibreChat-AI/LibreChat",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; multi-provider AI chat UI; Hanzo Chat (hanzoai/chat) is authoritative while LibreChat is supported via managed hosting and gateway integration.",
+      "open_core_signals": [],
+      "stars_live": 47645,
+      "forks_live": 9833,
+      "default_branch": "main",
+      "head_sha": "4700c44eb77c142b4f9f8b87476924f22890eb39",
+      "pushed_at": "2026-11-29T19:01:15Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "chat",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/iam",
+        "hanzo/cloud",
+        "hanzo/billing"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 18,
+      "category": 2,
+      "category_name": "Agentic apps & knowledge automation",
+      "name": "Unstructured",
+      "repo": "Unstructured-IO/unstructured",
+      "canonical_repo": "Unstructured-IO/unstructured",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; open-source document ETL library (Unstructured Platform cloud is separate commercial SaaS).",
+      "open_core_signals": [],
+      "stars_live": 15805,
+      "forks_live": 1415,
+      "default_branch": "main",
+      "head_sha": "2653935aa783e72b89b345cf63a74324962cdd75",
+      "pushed_at": "2026-11-24T21:10:25Z",
+      "is_archived": false,
+      "primary_language": "HTML",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "knowledge",
+        "data",
+        "pdf"
+      ],
+      "hanzo_primitives": [
+        "hanzo/s3",
+        "hanzo/search",
+        "hanzo/tasks"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 19,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Tauri",
+      "repo": "tauri-apps/tauri",
+      "canonical_repo": "tauri-apps/tauri",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); Rust native desktop/mobile shell.",
+      "open_core_signals": [],
+      "stars_live": 113277,
+      "forks_live": 4244,
+      "default_branch": "dev",
+      "head_sha": "9379ff12ec0d87b969bb3e845acc5e34f19f5b31",
+      "pushed_at": "2026-11-28T16:11:42Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "browser",
+        "builder",
+        "editor"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/ui",
+        "hanzo/iam"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 20,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Deno",
+      "repo": "denoland/deno",
+      "canonical_repo": "denoland/deno",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Rust TypeScript/JS secure sandbox runtime.",
+      "open_core_signals": [],
+      "stars_live": 109042,
+      "forks_live": 6663,
+      "default_branch": "main",
+      "head_sha": "7d6595b7160af4a673723b3f960cfc3ac1600b51",
+      "pushed_at": "2026-11-29T12:41:02Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "dev",
+        "cloud",
+        "mods"
+      ],
+      "hanzo_primitives": [
+        "hanzo/visor",
+        "hanzo/cloud",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 21,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "uv",
+      "repo": "astral-sh/uv",
+      "canonical_repo": "astral-sh/uv",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); canonical Rust Python package manager across Hanzo.",
+      "open_core_signals": [],
+      "stars_live": 92724,
+      "forks_live": 4007,
+      "default_branch": "main",
+      "head_sha": "9bf01bef71c76643290ca17635970076fab1bd0d",
+      "pushed_at": "2026-11-28T19:55:44Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "dev",
+        "science",
+        "notebook",
+        "train"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/ml",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 22,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Alacritty",
+      "repo": "alacritty/alacritty",
+      "canonical_repo": "alacritty/alacritty",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; GPU-accelerated Rust terminal engine backing HIP-1447 Hanzo Terminal.",
+      "open_core_signals": [],
+      "stars_live": 66373,
+      "forks_live": 3717,
+      "default_branch": "master",
+      "head_sha": "791efff6d74c66bee390c259e322626ca93aadb6",
+      "pushed_at": "2026-11-18T15:50:57Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "terminal",
+        "dev"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/dev"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 23,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Ruff",
+      "repo": "astral-sh/ruff",
+      "canonical_repo": "astral-sh/ruff",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Rust Python linter and formatter.",
+      "open_core_signals": [],
+      "stars_live": 51581,
+      "forks_live": 2841,
+      "default_branch": "main",
+      "head_sha": "faf3d689c3eb6898c8fafbf3eea876902ca748d8",
+      "pushed_at": "2026-11-29T20:02:01Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "dev",
+        "editor"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 24,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Nushell",
+      "repo": "nushell/nushell",
+      "canonical_repo": "nushell/nushell",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; structured-data Rust shell backing HIP-1447 Hanzo Terminal.",
+      "open_core_signals": [],
+      "stars_live": 41180,
+      "forks_live": 2374,
+      "default_branch": "main",
+      "head_sha": "12f7273ab47a9471979a1c363c2862c86776ad8b",
+      "pushed_at": "2026-11-29T20:01:47Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "terminal",
+        "dev",
+        "data"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 25,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Lapce",
+      "repo": "lapce/lapce",
+      "canonical_repo": "lapce/lapce",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust native editor backing HIP-1446 Hanzo Editor via public fork hanzoai/lapce.",
+      "open_core_signals": [],
+      "stars_live": 39140,
+      "forks_live": 1371,
+      "default_branch": "master",
+      "head_sha": "fbd06b35ba353d19e09a211509d902a2eb3ca294",
+      "pushed_at": "2026-11-29T00:24:38Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": "hanzoai/lapce",
+      "strategy": "fork",
+      "hanzo_apps": [
+        "editor",
+        "dev"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/gui",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 26,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "Podman",
+      "repo": "podman-container-tools/podman",
+      "canonical_repo": "podman-container-tools/podman",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; daemonless OCI container engine for Dockerless developer workflows.",
+      "open_core_signals": [],
+      "stars_live": 33430,
+      "forks_live": 3492,
+      "default_branch": "main",
+      "head_sha": "fb80e70998d721ce6f52ed150e0afc2b3d042776",
+      "pushed_at": "2026-11-28T03:47:59Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "cloud",
+        "deploy",
+        "dev"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/visor"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 27,
+      "category": 3,
+      "category_name": "Developer experience & native apps",
+      "name": "gitoxide",
+      "repo": "GitoxideLabs/gitoxide",
+      "canonical_repo": "GitoxideLabs/gitoxide",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); pure-Rust Git implementation backing HIP-1232 Hanzo Git.",
+      "open_core_signals": [],
+      "stars_live": 12181,
+      "forks_live": 610,
+      "default_branch": "main",
+      "head_sha": "883fd8b89a43e947bc1f9f9ee513d86286ad7209",
+      "pushed_at": "2026-11-29T16:56:38Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "git",
+        "dev",
+        "editor"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/vfs"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 28,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "Excalidraw",
+      "repo": "excalidraw/excalidraw",
+      "canonical_repo": "excalidraw/excalidraw",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; canvas whiteboard library (Excalidraw+ is separate commercial SaaS).",
+      "open_core_signals": [],
+      "stars_live": 136519,
+      "forks_live": 16362,
+      "default_branch": "master",
+      "head_sha": "a0d99e7191a5a0c6c08268c7a3742a36bb5c0fe6",
+      "pushed_at": "2026-11-29T19:53:20Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "whiteboard",
+        "draw",
+        "notes"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ui",
+        "hanzo/base",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 29,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "Memos",
+      "repo": "usememos/memos",
+      "canonical_repo": "usememos/memos",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; lightweight self-hosted notes app; Hanzo Notes/Journal uses Loro CRDT.",
+      "open_core_signals": [],
+      "stars_live": 64783,
+      "forks_live": 5014,
+      "default_branch": "main",
+      "head_sha": "691c2d1470ccf8c45ae52a1272739b3f9200b0a7",
+      "pushed_at": "2026-11-29T15:59:49Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "notes",
+        "journal",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/base"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 30,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "Typst",
+      "repo": "typst/typst",
+      "canonical_repo": "typst/typst",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust typesetting engine backing HIP-1428 Hanzo Publish and HIP-1135 Hanzo Legal.",
+      "open_core_signals": [],
+      "stars_live": 57530,
+      "forks_live": 1810,
+      "default_branch": "main",
+      "head_sha": "2a5eb389b0365ab8b08dd7bf9cb9f621cf835fa5",
+      "pushed_at": "2026-11-27T14:54:37Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "publish",
+        "docs",
+        "legal",
+        "pdf"
+      ],
+      "hanzo_primitives": [
+        "hanzo/vfs",
+        "hanzo/s3",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 31,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "PDF.js",
+      "repo": "mozilla/pdf.js",
+      "canonical_repo": "mozilla/pdf.js",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; web PDF renderer complementing Rust pdfcraft/hayro in Hanzo PDF & Reader.",
+      "open_core_signals": [],
+      "stars_live": 54205,
+      "forks_live": 10745,
+      "default_branch": "master",
+      "head_sha": "9e2f31c8438ce32e38c4ef686c4698778315e708",
+      "pushed_at": "2026-11-29T19:49:49Z",
+      "is_archived": false,
+      "primary_language": "JavaScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "pdf",
+        "reader",
+        "sign"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ui",
+        "hanzo/vfs"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 32,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "Tiptap",
+      "repo": "ueberdosis/tiptap",
+      "canonical_repo": "ueberdosis/tiptap",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "OPEN-CORE AUDIT: Core editor packages are MIT; Tiptap Pro, Tiptap Cloud, Collaboration, and AI commercial extensions are closed-source paid add-ons. Audit per-package licenses (including packages/ai-toolkit) before bundling.",
+      "open_core_signals": [],
+      "stars_live": 39166,
+      "forks_live": 3224,
+      "default_branch": "main",
+      "head_sha": "018ab5478ccc7f3120486d0f94f3268732f5311b",
+      "pushed_at": "2026-11-28T21:16:22Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "docs",
+        "notes",
+        "mail"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ui",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 33,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "Univer",
+      "repo": "dream-num/univer",
+      "canonical_repo": "dream-num/univer",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "OPEN-CORE AUDIT: Core spreadsheet/doc/slide packages in repo are Apache-2.0; Univer Pro (collaboration, print, import/export server plugins) is proprietary commercial software. Keep strict Apache-2.0 boundary.",
+      "open_core_signals": [],
+      "stars_live": 32133,
+      "forks_live": 2874,
+      "default_branch": "dev",
+      "head_sha": "f68e7a6d7be1033c8af691e64bf306b0fdd59679",
+      "pushed_at": "2026-11-29T06:23:30Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "sheets",
+        "docs",
+        "slides"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ui",
+        "hanzo/base",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 34,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "draw.io",
+      "repo": "jgraph/drawio",
+      "canonical_repo": "jgraph/drawio",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; diagramming standard (.drawio/mxGraph format compatibility).",
+      "open_core_signals": [],
+      "stars_live": 9646,
+      "forks_live": 1408,
+      "default_branch": "dev",
+      "head_sha": "44dc33fb1ec64c9675b4346e667191a4e0de24de",
+      "pushed_at": "2026-11-25T18:47:42Z",
+      "is_archived": false,
+      "primary_language": "JavaScript",
+      "existing_hanzo_fork": null,
+      "strategy": "compatibility",
+      "hanzo_apps": [
+        "whiteboard",
+        "draw",
+        "docs"
+      ],
+      "hanzo_primitives": [
+        "hanzo/vfs",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 35,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "Loro",
+      "repo": "loro-dev/loro",
+      "canonical_repo": "loro-dev/loro",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Rust CRDT engine backing Hanzo Memory, Knowledge, Notes, and Journal.",
+      "open_core_signals": [],
+      "stars_live": 6333,
+      "forks_live": 216,
+      "default_branch": "main",
+      "head_sha": "0bbab234affc8e72ba97971271335e4c45282cd5",
+      "pushed_at": "2026-11-28T06:58:27Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "notes",
+        "journal",
+        "memory",
+        "knowledge"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/vfs"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 36,
+      "category": 4,
+      "category_name": "Office, docs & personal knowledge",
+      "name": "IronCalc",
+      "repo": "ironcalc/IronCalc",
+      "canonical_repo": "ironcalc/IronCalc",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); Rust spreadsheet engine backing Hanzo Sheets, Budget, and Finance.",
+      "open_core_signals": [],
+      "stars_live": 4297,
+      "forks_live": 251,
+      "default_branch": "main",
+      "head_sha": "07bb2b9d74d15a770b9438340aff01437f1a4f17",
+      "pushed_at": "2026-11-29T11:15:25Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "sheets",
+        "budget",
+        "finance"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/ledger"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 37,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Hyperswitch",
+      "repo": "juspay/hyperswitch",
+      "canonical_repo": "juspay/hyperswitch",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust multi-PSP payment router complementing Hanzo Payments/Commerce.",
+      "open_core_signals": [],
+      "stars_live": 45945,
+      "forks_live": 6708,
+      "default_branch": "main",
+      "head_sha": "049b187688b88df982f36e3402bd1e24fe600c49",
+      "pushed_at": "2026-11-28T10:19:05Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "payments",
+        "commerce",
+        "billing"
+      ],
+      "hanzo_primitives": [
+        "hanzo/commerce",
+        "hanzo/billing",
+        "hanzo/kms",
+        "hanzo/ledger"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 38,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Chatwoot",
+      "repo": "chatwoot/chatwoot",
+      "canonical_repo": "chatwoot/chatwoot",
+      "license_spdx": "MIT",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "OPEN-CORE TRAP (GitHub SPDX=NOASSERTION): Root LICENSE splits enterprise/ directory under proprietary Chatwoot Enterprise License; non-enterprise core is MIT. Exclude enterprise/ completely; Hanzo Support (hanzoai/bot + hanzoai/team) is authoritative.",
+      "open_core_signals": [
+        "enterprise/"
+      ],
+      "stars_live": 40780,
+      "forks_live": 9941,
+      "default_branch": "develop",
+      "head_sha": "06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0",
+      "pushed_at": "2026-11-28T13:18:39Z",
+      "is_archived": false,
+      "primary_language": "Ruby",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "support",
+        "crm",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/bot",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 39,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Medusa",
+      "repo": "medusajs/medusa",
+      "canonical_repo": "medusajs/medusa",
+      "license_spdx": "MIT",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "OPEN-CORE TRAP (GitHub SPDX=NOASSERTION): Root LICENSE is MIT except Enterprise Edition materials governed by ENTERPRISE-LICENSE.md. Exclude EE modules; Hanzo Commerce (hanzoai/commerce) is authoritative.",
+      "open_core_signals": [
+        "ENTERPRISE-LICENSE.md"
+      ],
+      "stars_live": 37502,
+      "forks_live": 5579,
+      "default_branch": "develop",
+      "head_sha": "01f39c444b980bde087fdaeda1d7b54ba51a9f97",
+      "pushed_at": "2026-11-28T19:14:28Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "commerce",
+        "pos",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/commerce",
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/billing"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 40,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Actual Budget",
+      "repo": "actualbudget/actual",
+      "canonical_repo": "actualbudget/actual",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; local-first personal budgeting app; managed hosting + format interop with Hanzo Budget.",
+      "open_core_signals": [],
+      "stars_live": 30541,
+      "forks_live": 3411,
+      "default_branch": "master",
+      "head_sha": "a8bed4949a1b51ced3e71b37c7155cf749fec73e",
+      "pushed_at": "2026-11-28T22:15:46Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "budget",
+        "finance",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/base"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 41,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Saleor",
+      "repo": "saleor/saleor",
+      "canonical_repo": "saleor/saleor",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "BSD-3-Clause",
+      "license_notes": "BSD-3-Clause verified via GitHub SPDX; GraphQL headless commerce engine offered via managed hosting alongside Hanzo Commerce.",
+      "open_core_signals": [],
+      "stars_live": 23621,
+      "forks_live": 6230,
+      "default_branch": "main",
+      "head_sha": "e1ccf4d580025b06c2ff01441a1e798dc4635f24",
+      "pushed_at": "2026-11-27T10:56:14Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "commerce",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/commerce"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 42,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "TigerBeetle",
+      "repo": "tigerbeetle/tigerbeetle",
+      "canonical_repo": "tigerbeetle/tigerbeetle",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; high-throughput Zig financial accounting database complementing Hanzo Ledger.",
+      "open_core_signals": [],
+      "stars_live": 17517,
+      "forks_live": 947,
+      "default_branch": "main",
+      "head_sha": "0aeb306561365e21b97775c729bfc439f6c16d72",
+      "pushed_at": "2026-11-27T17:37:01Z",
+      "is_archived": false,
+      "primary_language": "Zig",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "accounting",
+        "treasury",
+        "payments",
+        "billing"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ledger",
+        "hanzo/billing",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 43,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Formily",
+      "repo": "alibaba/formily",
+      "canonical_repo": "alibaba/formily",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; JSON-schema dynamic form engine for Hanzo Forms and CRM workflows.",
+      "open_core_signals": [],
+      "stars_live": 12589,
+      "forks_live": 1589,
+      "default_branch": "formily_next",
+      "head_sha": "d9a46442a575aa5f0fc1bd945e34d9a85d191d0e",
+      "pushed_at": "2025-06-21T01:46:14Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "forms",
+        "crm",
+        "approvals"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ui",
+        "hanzo/base"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 44,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Frappe Framework",
+      "repo": "frappe/frappe",
+      "canonical_repo": "frappe/frappe",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX (strictly distinct from GPL-3.0 ERPNext which is excluded). Public mirror maintained at hanzoai/frappe.",
+      "open_core_signals": [],
+      "stars_live": 11173,
+      "forks_live": 5564,
+      "default_branch": "develop",
+      "head_sha": "a52ffbe6ae7a87759bd7368c0ce8d2357477a0e5",
+      "pushed_at": "2026-11-29T17:19:19Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": "hanzoai/frappe",
+      "strategy": "fork",
+      "hanzo_apps": [
+        "erp",
+        "crm",
+        "builder"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/iam",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 45,
+      "category": 5,
+      "category_name": "Commerce, business & financial infra",
+      "name": "Kill Bill",
+      "repo": "killbill/killbill",
+      "canonical_repo": "killbill/killbill",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; enterprise subscription billing engine; Hanzo Billing/Commerce is authoritative.",
+      "open_core_signals": [],
+      "stars_live": 5874,
+      "forks_live": 996,
+      "default_branch": "master",
+      "head_sha": "5c549cbfbb0a961cca8c63b2a6c35fcc974cb2e9",
+      "pushed_at": "2026-11-27T11:38:20Z",
+      "is_archived": false,
+      "primary_language": "Java",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "billing",
+        "payments",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/billing",
+        "hanzo/cloud",
+        "hanzo/ledger"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 46,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "LocalSend",
+      "repo": "localsend/localsend",
+      "canonical_repo": "localsend/localsend",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; cross-platform LAN file transfer protocol compatible with Hanzo Drive.",
+      "open_core_signals": [],
+      "stars_live": 101470,
+      "forks_live": 5881,
+      "default_branch": "main",
+      "head_sha": "44f48f18a5503c43873570ff489d27ff1983e198",
+      "pushed_at": "2026-11-24T15:18:45Z",
+      "is_archived": false,
+      "primary_language": "Dart",
+      "existing_hanzo_fork": null,
+      "strategy": "compatibility",
+      "hanzo_apps": [
+        "drive",
+        "assets"
+      ],
+      "hanzo_primitives": [
+        "hanzo/vfs",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 47,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "Home Assistant",
+      "repo": "home-assistant/core",
+      "canonical_repo": "home-assistant/core",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; IoT/home automation hub integrated via Hanzo MCP, Bot, and Auto.",
+      "open_core_signals": [],
+      "stars_live": 92530,
+      "forks_live": 39387,
+      "default_branch": "dev",
+      "head_sha": "fd5e6161fc6737c29937b81b5123884db9722dec",
+      "pushed_at": "2026-11-29T19:22:14Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "auto",
+        "bot",
+        "integrations"
+      ],
+      "hanzo_primitives": [
+        "hanzo/mcp",
+        "hanzo/bot",
+        "hanzo/integrations",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 48,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "File Browser",
+      "repo": "filebrowser/filebrowser",
+      "canonical_repo": "filebrowser/filebrowser",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "ARCHIVED UPSTREAM (Apache-2.0, isArchived=true): Do not fork or depend on archived runtime; Hanzo Drive (hanzoai/vfs + hanzoai/s3) is our clean-room authoritative implementation.",
+      "open_core_signals": [],
+      "stars_live": 35824,
+      "forks_live": 4215,
+      "default_branch": "master",
+      "head_sha": "833d908884d5c801f30f5c098d7977177eb3a36b",
+      "pushed_at": "2026-07-31T10:06:58Z",
+      "is_archived": true,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "independent-clean-room",
+      "hanzo_apps": [
+        "drive",
+        "assets"
+      ],
+      "hanzo_primitives": [
+        "hanzo/vfs",
+        "hanzo/s3",
+        "hanzo/iam"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 49,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "Jitsi Meet",
+      "repo": "jitsi/jitsi-meet",
+      "canonical_repo": "jitsi/jitsi-meet",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; WebRTC video conferencing offered via managed hosting and Team integration.",
+      "open_core_signals": [],
+      "stars_live": 30327,
+      "forks_live": 8154,
+      "default_branch": "master",
+      "head_sha": "f6e06d3a325e94035a618c3799b7e80ddfeff913",
+      "pushed_at": "2026-11-27T09:07:51Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "team",
+        "stream",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/team"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 50,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "Zulip",
+      "repo": "zulip/zulip",
+      "canonical_repo": "zulip/zulip",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "OPEN-CORE AUDIT: Core server and corporate/ code in repo are Apache-2.0; Zulip Cloud and self-hosted mobile push notification tiers have commercial service terms. Hanzo Team (hanzoai/team) is authoritative.",
+      "open_core_signals": [],
+      "stars_live": 26338,
+      "forks_live": 10717,
+      "default_branch": "main",
+      "head_sha": "5def7b482e7006ebce36b29e9931a39e8f24ae7e",
+      "pushed_at": "2026-11-29T15:41:18Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "team",
+        "bot",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/bot",
+        "hanzo/team"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 51,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "LiveKit",
+      "repo": "livekit/livekit",
+      "canonical_repo": "livekit/livekit",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; real-time WebRTC audio/video/agent media server maintained via hanzoai/livekit.",
+      "open_core_signals": [],
+      "stars_live": 22440,
+      "forks_live": 2619,
+      "default_branch": "master",
+      "head_sha": "e3aeda59c5a983d5af859972f4780ac45196c12e",
+      "pushed_at": "2026-11-29T19:08:00Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": "hanzoai/livekit",
+      "strategy": "fork",
+      "hanzo_apps": [
+        "voice",
+        "stream",
+        "team",
+        "podcast"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/engine",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 52,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "Postal",
+      "repo": "postalserver/postal",
+      "canonical_repo": "postalserver/postal",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Ruby mail delivery server; Hanzo Mail uses Go-native hanzoai/mail (mox) as clean-room authoritative service.",
+      "open_core_signals": [],
+      "stars_live": 16988,
+      "forks_live": 1327,
+      "default_branch": "main",
+      "head_sha": "7cd8bf8f2def2bca6cb857b41cb5ec39cd855dfc",
+      "pushed_at": "2026-11-20T14:57:27Z",
+      "is_archived": false,
+      "primary_language": "Ruby",
+      "existing_hanzo_fork": null,
+      "strategy": "independent-clean-room",
+      "hanzo_apps": [
+        "mail",
+        "marketing",
+        "campaigns"
+      ],
+      "hanzo_primitives": [
+        "hanzo/mail",
+        "hanzo/iam",
+        "hanzo/tasks"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 53,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "Gotify",
+      "repo": "gotify/server",
+      "canonical_repo": "gotify/server",
+      "license_spdx": "MIT",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "MIT verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to bundled attribution header); lightweight self-hosted notification server.",
+      "open_core_signals": [],
+      "stars_live": 16244,
+      "forks_live": 901,
+      "default_branch": "master",
+      "head_sha": "03dfc3d7cbb4c1f5a99f28ad560bf05a42445f3d",
+      "pushed_at": "2026-11-29T15:35:48Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "monitor",
+        "auto",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/o11y",
+        "hanzo/tasks"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 54,
+      "category": 6,
+      "category_name": "Personal computing & communication",
+      "name": "Mailpit",
+      "repo": "axllent/mailpit",
+      "canonical_repo": "axllent/mailpit",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Go SMTP/email testing sandbox for developer workspaces.",
+      "open_core_signals": [],
+      "stars_live": 11063,
+      "forks_live": 384,
+      "default_branch": "develop",
+      "head_sha": "931e694eaeb77cce88de2f42639ffb0ac0f13493",
+      "pushed_at": "2026-11-29T06:31:37Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "mail",
+        "dev",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/mail",
+        "hanzo/dev",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 55,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Hoppscotch",
+      "repo": "hoppscotch/hoppscotch",
+      "canonical_repo": "hoppscotch/hoppscotch",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "OPEN-CORE AUDIT: Community repo is MIT; Hoppscotch Self-Host Enterprise (SAML/OIDC/audit) is separate commercial offering. Hanzo API + IAM covers enterprise auth.",
+      "open_core_signals": [],
+      "stars_live": 81019,
+      "forks_live": 6269,
+      "default_branch": "main",
+      "head_sha": "6177eae1875ea4cc8fc46604d65bf85478912d85",
+      "pushed_at": "2026-11-27T13:31:56Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "api",
+        "dev",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/iam",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 56,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Strapi",
+      "repo": "strapi/strapi",
+      "canonical_repo": "strapi/strapi",
+      "license_spdx": "MIT",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "OPEN-CORE TRAP (GitHub SPDX=NOASSERTION): Root LICENSE is MIT except ee/ directories governed by Strapi Enterprise Edition license. Strictly exclude ee/ directories in any hosted image.",
+      "open_core_signals": [],
+      "stars_live": 73595,
+      "forks_live": 9972,
+      "default_branch": "develop",
+      "head_sha": "a8555e1bded71bd5b33734296c7a83a00bec0e57",
+      "pushed_at": "2026-11-28T23:30:44Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "builder",
+        "publish",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/base",
+        "hanzo/iam",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 57,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Bruno",
+      "repo": "usebruno/bruno",
+      "canonical_repo": "usebruno/bruno",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "OPEN-CORE AUDIT: Core CLI/app is MIT (verified in HEAD:license.md); Bruno Golden Edition / Pro / Ultimate features are closed-source paid add-ons. Support .bru format compatibility in Hanzo API.",
+      "open_core_signals": [],
+      "stars_live": 48641,
+      "forks_live": 3180,
+      "default_branch": "main",
+      "head_sha": "7ebed64e74b37c0495c12f96e82c41ddc2768f50",
+      "pushed_at": "2026-11-27T13:56:34Z",
+      "is_archived": false,
+      "primary_language": "JavaScript",
+      "existing_hanzo_fork": null,
+      "strategy": "compatibility",
+      "hanzo_apps": [
+        "api",
+        "dev",
+        "git"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 58,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Payload CMS",
+      "repo": "payloadcms/payload",
+      "canonical_repo": "payloadcms/payload",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX (Payload Cloud is separate managed hosting). Strong TypeScript CMS for managed hosting on Hanzo Cloud.",
+      "open_core_signals": [],
+      "stars_live": 46053,
+      "forks_live": 4500,
+      "default_branch": "main",
+      "head_sha": "9402c414cfb0b4b863d52a8ad3b5e99bad2025f9",
+      "pushed_at": "2026-11-28T18:50:17Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "builder",
+        "publish",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/base",
+        "hanzo/s3",
+        "hanzo/iam"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 59,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Appsmith",
+      "repo": "appsmithorg/appsmith",
+      "canonical_repo": "appsmithorg/appsmith",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "OPEN-CORE TRAP: Core repo is Apache-2.0, but contains app/client/src/ee enterprise directory. Restrict any managed deployment strictly to Apache-2.0 Community Edition.",
+      "open_core_signals": [
+        "app/client/src/ee/"
+      ],
+      "stars_live": 41325,
+      "forks_live": 4864,
+      "default_branch": "release",
+      "head_sha": "1102c1735f890c27dcef8fa245492c6847fb310a",
+      "pushed_at": "2026-11-29T16:04:08Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "builder",
+        "flow",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/base",
+        "hanzo/iam",
+        "hanzo/integrations"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 60,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Super Productivity",
+      "repo": "super-productivity/super-productivity",
+      "canonical_repo": "super-productivity/super-productivity",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; personal task/time-tracking client with export compatibility into Hanzo Tasks & Projects.",
+      "open_core_signals": [],
+      "stars_live": 24184,
+      "forks_live": 2451,
+      "default_branch": "master",
+      "head_sha": "718aed4ce834705deb990a51e70785a87f2f3d76",
+      "pushed_at": "2026-11-29T11:30:34Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "compatibility",
+      "hanzo_apps": [
+        "tasks",
+        "projects",
+        "scheduler"
+      ],
+      "hanzo_primitives": [
+        "hanzo/tasks",
+        "hanzo/calendar"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 61,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "BookStack",
+      "repo": "BookStackApp/BookStack",
+      "canonical_repo": "BookStackApp/BookStack",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; PHP wiki/documentation platform offered via managed hosting; Hanzo Knowledge is authoritative.",
+      "open_core_signals": [],
+      "stars_live": 19160,
+      "forks_live": 2433,
+      "default_branch": "development",
+      "head_sha": "8291c026b9f8c4c803199d29727aba95623d666c",
+      "pushed_at": "2026-11-29T04:31:17Z",
+      "is_archived": false,
+      "primary_language": "PHP",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "knowledge",
+        "docs",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/iam",
+        "hanzo/search"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 62,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Kanboard",
+      "repo": "kanboard/kanboard",
+      "canonical_repo": "kanboard/kanboard",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; PHP Kanban board offered via managed hosting; Hanzo Projects & Tasks are authoritative.",
+      "open_core_signals": [],
+      "stars_live": 9987,
+      "forks_live": 2029,
+      "default_branch": "main",
+      "head_sha": "c04dc0a2b5d6c9705ead93b295da6aa6bcb43738",
+      "pushed_at": "2026-11-25T18:37:33Z",
+      "is_archived": false,
+      "primary_language": "PHP",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "projects",
+        "tasks",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/tasks",
+        "hanzo/iam"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 63,
+      "category": 7,
+      "category_name": "Productivity, app building & CMS",
+      "name": "Rowy",
+      "repo": "buildship-ai/rowy",
+      "canonical_repo": "buildship-ai/rowy",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "Apache-2.0 verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to copyright header formatting).",
+      "open_core_signals": [],
+      "stars_live": 6843,
+      "forks_live": 561,
+      "default_branch": "main",
+      "head_sha": "a5b4316cf04c7b653f007e8420ca189b587637cf",
+      "pushed_at": "2024-11-23T19:46:34Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "database",
+        "builder",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/cloud",
+        "hanzo/flow"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 64,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Apache Superset",
+      "repo": "apache/superset",
+      "canonical_repo": "apache/superset",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (ASF); BI visualization layer integrated with Hanzo Insights and Data.",
+      "open_core_signals": [],
+      "stars_live": 75739,
+      "forks_live": 18654,
+      "default_branch": "master",
+      "head_sha": "209398813c7d6085a082b10edc7b0646c20bef1a",
+      "pushed_at": "2026-11-29T18:03:44Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "insights",
+        "data",
+        "database"
+      ],
+      "hanzo_primitives": [
+        "hanzo/o11y",
+        "hanzo/base",
+        "hanzo/iam",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 65,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Milvus",
+      "repo": "milvus-io/milvus",
+      "canonical_repo": "milvus-io/milvus",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (LF AI & Data); distributed vector database for large-scale semantic retrieval.",
+      "open_core_signals": [],
+      "stars_live": 46756,
+      "forks_live": 4351,
+      "default_branch": "master",
+      "head_sha": "90f7d71f2177ece701a6168463011d3266f54d5d",
+      "pushed_at": "2026-11-29T10:38:16Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "search",
+        "memory",
+        "data"
+      ],
+      "hanzo_primitives": [
+        "hanzo/search",
+        "hanzo/cloud",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 66,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "DuckDB",
+      "repo": "duckdb/duckdb",
+      "canonical_repo": "duckdb/duckdb",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; embedded analytical SQL engine for local-first analytics and Parquet/Arrow workloads.",
+      "open_core_signals": [],
+      "stars_live": 43493,
+      "forks_live": 4226,
+      "default_branch": "main",
+      "head_sha": "9345a4d95c12ea6402115faaeca139fc4653c1c8",
+      "pushed_at": "2026-11-29T14:30:49Z",
+      "is_archived": false,
+      "primary_language": "C++",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "data",
+        "database",
+        "insights",
+        "notebook"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/s3",
+        "hanzo/o11y"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 67,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Polars",
+      "repo": "pola-rs/polars",
+      "canonical_repo": "pola-rs/polars",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Rust DataFrame engine backing Hanzo Data, Notebook, Accounting, Finance, Budget, and Supply.",
+      "open_core_signals": [],
+      "stars_live": 40582,
+      "forks_live": 3279,
+      "default_branch": "main",
+      "head_sha": "556a6415fe58ffd73f1721864ee40990f988a204",
+      "pushed_at": "2026-11-29T03:17:36Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "data",
+        "notebook",
+        "accounting",
+        "finance",
+        "budget",
+        "supply"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/ml",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 68,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Qdrant",
+      "repo": "qdrant/qdrant",
+      "canonical_repo": "qdrant/qdrant",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust vector search engine (Qdrant Cloud is separate managed SaaS).",
+      "open_core_signals": [],
+      "stars_live": 35763,
+      "forks_live": 2862,
+      "default_branch": "master",
+      "head_sha": "23065a0bf6857c3e5da45f6c8939cc746cc0580e",
+      "pushed_at": "2026-11-29T20:06:18Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "search",
+        "memory",
+        "knowledge"
+      ],
+      "hanzo_primitives": [
+        "hanzo/search",
+        "hanzo/cloud",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 69,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Apache Arrow",
+      "repo": "apache/arrow",
+      "canonical_repo": "apache/arrow",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (ASF); zero-copy columnar memory format across Hanzo Data, Notebook, and DataFusion.",
+      "open_core_signals": [],
+      "stars_live": 17378,
+      "forks_live": 4512,
+      "default_branch": "main",
+      "head_sha": "6f040e8c82d28a9aa8044a619f617df35c6b5031",
+      "pushed_at": "2026-11-29T12:29:48Z",
+      "is_archived": false,
+      "primary_language": "C++",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "data",
+        "notebook",
+        "database"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/s3",
+        "hanzo/ml"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 70,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Tantivy",
+      "repo": "quickwit-oss/tantivy",
+      "canonical_repo": "quickwit-oss/tantivy",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; Rust full-text search engine backing HIP-1147 Hanzo Search and HIP-1441 Hanzo Assets.",
+      "open_core_signals": [],
+      "stars_live": 16505,
+      "forks_live": 1065,
+      "default_branch": "main",
+      "head_sha": "c005b68425675a1a022f5c28c872d932260e454b",
+      "pushed_at": "2026-11-27T13:52:15Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "search",
+        "assets",
+        "knowledge"
+      ],
+      "hanzo_primitives": [
+        "hanzo/search",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 71,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "LanceDB",
+      "repo": "lancedb/lancedb",
+      "canonical_repo": "lancedb/lancedb",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust multimodal vector lakehouse on object storage (S3).",
+      "open_core_signals": [],
+      "stars_live": 12001,
+      "forks_live": 1199,
+      "default_branch": "main",
+      "head_sha": "9e3af3625d03e90506fb29bf9b48dec162b17dc0",
+      "pushed_at": "2026-11-29T10:39:22Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "search",
+        "memory",
+        "data",
+        "assets"
+      ],
+      "hanzo_primitives": [
+        "hanzo/s3",
+        "hanzo/search",
+        "hanzo/ml"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 72,
+      "category": 8,
+      "category_name": "Data, analytics & information retrieval",
+      "name": "Apache DataFusion",
+      "repo": "apache/datafusion",
+      "canonical_repo": "apache/datafusion",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (ASF); Rust SQL query engine backing Hanzo Database, Insights, and Data.",
+      "open_core_signals": [],
+      "stars_live": 9693,
+      "forks_live": 2702,
+      "default_branch": "main",
+      "head_sha": "f2b60645ef956415fdbba58cee88a7d87cf532af",
+      "pushed_at": "2026-11-29T14:00:12Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "database",
+        "insights",
+        "data"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/o11y",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 73,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "Godot",
+      "repo": "godotengine/godot",
+      "canonical_repo": "godotengine/godot",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; open-source 2D/3D game engine integrated with Hanzo Agents, Dev, and Cloud.",
+      "open_core_signals": [],
+      "stars_live": 121168,
+      "forks_live": 27715,
+      "default_branch": "master",
+      "head_sha": "7c97c297793ce4711679491d34693a5719a79ebe",
+      "pushed_at": "2026-11-26T23:52:18Z",
+      "is_archived": false,
+      "primary_language": "C++",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "games",
+        "3d",
+        "animate"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gateway",
+        "hanzo/mcp",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 74,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "Bevy",
+      "repo": "bevyengine/bevy",
+      "canonical_repo": "bevyengine/bevy",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); Rust ECS engine backing Hanzo 3D, Games, Simulate, and Animate.",
+      "open_core_signals": [],
+      "stars_live": 50096,
+      "forks_live": 5115,
+      "default_branch": "main",
+      "head_sha": "370b958dc0867308d2fe671007e60d8619b33b13",
+      "pushed_at": "2026-11-29T19:52:16Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "3d",
+        "games",
+        "simulate",
+        "animate"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 75,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "Graphite",
+      "repo": "GraphiteEditor/Graphite",
+      "canonical_repo": "GraphiteEditor/Graphite",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust procedural vector/raster engine backing Hanzo Design, Vector, and Whiteboard via public fork hanzoai/graphite.",
+      "open_core_signals": [],
+      "stars_live": 28073,
+      "forks_live": 1346,
+      "default_branch": "master",
+      "head_sha": "d8b9f67adb89283677de7c36b6945eba63befbf6",
+      "pushed_at": "2026-11-29T02:55:54Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": "hanzoai/graphite",
+      "strategy": "fork",
+      "hanzo_apps": [
+        "design",
+        "vector",
+        "whiteboard",
+        "studio"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/s3",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 76,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "wgpu",
+      "repo": "gfx-rs/wgpu",
+      "canonical_repo": "gfx-rs/wgpu",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); portable Rust WebGPU engine backing Hanzo 3D, Stream, and GUI rendering.",
+      "open_core_signals": [],
+      "stars_live": 18662,
+      "forks_live": 1713,
+      "default_branch": "trunk",
+      "head_sha": "bfa9aff16046e7e248e58129369d4bffeeb33d8d",
+      "pushed_at": "2026-11-27T14:50:59Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "3d",
+        "stream",
+        "draw",
+        "design"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/engine"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 77,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "image-rs",
+      "repo": "image-rs/image",
+      "canonical_repo": "image-rs/image",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); foundational Rust image codec/processing crate.",
+      "open_core_signals": [],
+      "stars_live": 5922,
+      "forks_live": 754,
+      "default_branch": "main",
+      "head_sha": "e70e9fe5073f4b298a33b72993847241a8eaaca6",
+      "pushed_at": "2026-11-11T10:56:23Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "image",
+        "photo",
+        "draw",
+        "assets"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 78,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "Vello",
+      "repo": "linebender/vello",
+      "canonical_repo": "linebender/vello",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); GPU-accelerated 2D Rust renderer backing Hanzo Draw and Whiteboard.",
+      "open_core_signals": [],
+      "stars_live": 4551,
+      "forks_live": 352,
+      "default_branch": "main",
+      "head_sha": "570f0c4dfa22b2fde082356ab69ee3ff2b93a12d",
+      "pushed_at": "2026-11-27T22:46:21Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "draw",
+        "whiteboard",
+        "vector",
+        "design"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/ui"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 79,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "cpal",
+      "repo": "RustAudio/cpal",
+      "canonical_repo": "RustAudio/cpal",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; cross-platform Rust audio I/O library backing Hanzo Voice, Sound, and DJ.",
+      "open_core_signals": [],
+      "stars_live": 4038,
+      "forks_live": 589,
+      "default_branch": "master",
+      "head_sha": "99ec27f29a5c8498d21902970a66dd5233bb1653",
+      "pushed_at": "2026-11-28T13:44:14Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "voice",
+        "sound",
+        "dj",
+        "podcast"
+      ],
+      "hanzo_primitives": [
+        "hanzo/engine",
+        "hanzo/gui"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 80,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "tscircuit",
+      "repo": "tscircuit/tscircuit",
+      "canonical_repo": "tscircuit/tscircuit",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; code-first TypeScript PCB/electronics CAD toolchain for AI hardware design.",
+      "open_core_signals": [],
+      "stars_live": 3090,
+      "forks_live": 363,
+      "default_branch": "main",
+      "head_sha": "a692c93d573ec724867fb3e0821e657eb1adfe4b",
+      "pushed_at": "2026-11-29T05:06:27Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "cad",
+        "dev",
+        "simulate"
+      ],
+      "hanzo_primitives": [
+        "hanzo/dev",
+        "hanzo/mcp",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 81,
+      "category": 9,
+      "category_name": "Creative software & graphics engines",
+      "name": "Fontations",
+      "repo": "googlefonts/fontations",
+      "canonical_repo": "googlefonts/fontations",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); memory-safe Rust font parsing/rendering stack for Hanzo Fonts and Publish.",
+      "open_core_signals": [],
+      "stars_live": 858,
+      "forks_live": 92,
+      "default_branch": "main",
+      "head_sha": "4f115482ebf24d1989e2c4446bf877d4812a268b",
+      "pushed_at": "2026-11-25T22:08:08Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "fonts",
+        "publish",
+        "brand",
+        "design"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/ui"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 82,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "Kubernetes",
+      "repo": "kubernetes/kubernetes",
+      "canonical_repo": "kubernetes/kubernetes",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); primary container orchestration plane backing Hanzo Cloud and Deploy.",
+      "open_core_signals": [],
+      "stars_live": 129360,
+      "forks_live": 45019,
+      "default_branch": "master",
+      "head_sha": "ce9710e510979a14cdbe27f70fd695cf5a703db7",
+      "pushed_at": "2026-11-27T07:00:48Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "cloud",
+        "deploy",
+        "monitor"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/o11y",
+        "hanzo/kms"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 83,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "Prometheus",
+      "repo": "prometheus/prometheus",
+      "canonical_repo": "prometheus/prometheus",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); metrics scraping and alerting standard integrated with Hanzo Monitor (hanzoai/o11y).",
+      "open_core_signals": [],
+      "stars_live": 68034,
+      "forks_live": 11068,
+      "default_branch": "main",
+      "head_sha": "ccdfcea89903f5966d3f6b73631f1b37f907dbeb",
+      "pushed_at": "2026-11-29T19:15:21Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "monitor",
+        "insights",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/o11y",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 84,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "Trivy",
+      "repo": "aquasecurity/trivy",
+      "canonical_repo": "aquasecurity/trivy",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; vulnerability, SBOM, and misconfiguration scanner for Hanzo CI/Deploy pipelines.",
+      "open_core_signals": [],
+      "stars_live": 39883,
+      "forks_live": 970,
+      "default_branch": "main",
+      "head_sha": "e7c7720564f96b2c53b9837c95f6431f3a5690a1",
+      "pushed_at": "2026-11-27T10:32:29Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "deploy",
+        "cloud",
+        "monitor"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/kms",
+        "hanzo/o11y"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 85,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "Keycloak",
+      "repo": "keycloak/keycloak",
+      "canonical_repo": "keycloak/keycloak",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); OIDC/SAML identity provider for enterprise federation; Hanzo IAM (hanzo.id) remains authoritative.",
+      "open_core_signals": [],
+      "stars_live": 38123,
+      "forks_live": 9266,
+      "default_branch": "main",
+      "head_sha": "94ec569eb1fb59aa79f5a2dbd5d55621c9436717",
+      "pushed_at": "2026-11-29T03:06:18Z",
+      "is_archived": false,
+      "primary_language": "Java",
+      "existing_hanzo_fork": null,
+      "strategy": "managed-hosting",
+      "hanzo_apps": [
+        "cloud",
+        "passwords"
+      ],
+      "hanzo_primitives": [
+        "hanzo/iam",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 86,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "K3s",
+      "repo": "k3s-io/k3s",
+      "canonical_repo": "k3s-io/k3s",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); lightweight Kubernetes distribution for local UDE (hanzo up) and edge nodes.",
+      "open_core_signals": [],
+      "stars_live": 34569,
+      "forks_live": 2798,
+      "default_branch": "main",
+      "head_sha": "9b575d910f0ac0052a199f8b86e0c6ccc7c22e47",
+      "pushed_at": "2026-11-26T18:18:46Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "cloud",
+        "deploy",
+        "dev"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/visor"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 87,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "Temporal",
+      "repo": "temporalio/temporal",
+      "canonical_repo": "temporalio/temporal",
+      "license_spdx": "MIT",
+      "github_license_spdx": "MIT",
+      "license_notes": "MIT verified via GitHub SPDX; durable workflow execution engine backing Hanzo Tasks, Jobs, and Auto.",
+      "open_core_signals": [],
+      "stars_live": 24750,
+      "forks_live": 2179,
+      "default_branch": "main",
+      "head_sha": "2babb62c2c4bf358775eee17ebdeda554f0990e8",
+      "pushed_at": "2026-11-29T19:38:22Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "jobs",
+        "auto",
+        "tasks",
+        "approvals"
+      ],
+      "hanzo_primitives": [
+        "hanzo/tasks",
+        "hanzo/cloud",
+        "hanzo/o11y"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 88,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "containerd",
+      "repo": "containerd/containerd",
+      "canonical_repo": "containerd/containerd",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); OCI container runtime beneath Hanzo Cloud and Visor sandboxes.",
+      "open_core_signals": [],
+      "stars_live": 21549,
+      "forks_live": 4236,
+      "default_branch": "main",
+      "head_sha": "0e1fb1bf00c3e690e13e2447cd034db9ed4f96fb",
+      "pushed_at": "2026-11-28T02:39:22Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "cloud",
+        "deploy"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/visor"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 89,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "gVisor",
+      "repo": "google/gvisor",
+      "canonical_repo": "gvisor/gvisor",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX (canonical GitHub path redirected to gvisor/gvisor); application kernel powering Hanzo Visor via public fork hanzoai/visor.",
+      "open_core_signals": [],
+      "stars_live": 20156,
+      "forks_live": 2123,
+      "default_branch": "master",
+      "head_sha": "d6bc91f79b8f231e6f9ee675d152c4254a16f24a",
+      "pushed_at": "2026-11-29T01:19:48Z",
+      "is_archived": false,
+      "primary_language": "Go",
+      "existing_hanzo_fork": "hanzoai/visor",
+      "strategy": "fork",
+      "hanzo_apps": [
+        "deploy",
+        "monitor",
+        "science",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/visor",
+        "hanzo/vfs",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 90,
+      "category": 10,
+      "category_name": "Cloud, infrastructure & security",
+      "name": "Wasmtime",
+      "repo": "bytecodealliance/wasmtime",
+      "canonical_repo": "bytecodealliance/wasmtime",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 with LLVM-exception (GitHub SPDX reports Apache-2.0); Rust WebAssembly sandbox backing HIP-0528 Hanzo Mods and HIP-1417 Hanzo Browser.",
+      "open_core_signals": [],
+      "stars_live": 18913,
+      "forks_live": 1956,
+      "default_branch": "main",
+      "head_sha": "88b8d15bf0b2ff02fe31848da1376fa3d0c927fe",
+      "pushed_at": "2026-11-29T20:07:38Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "mods",
+        "browser",
+        "cloud"
+      ],
+      "hanzo_primitives": [
+        "hanzo/visor",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 91,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "PyTorch",
+      "repo": "pytorch/pytorch",
+      "canonical_repo": "pytorch/pytorch",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to multi-contributor bundled notices); primary deep learning framework.",
+      "open_core_signals": [],
+      "stars_live": 105745,
+      "forks_live": 30632,
+      "default_branch": "main",
+      "head_sha": "6b36411a7108e6edfe65cfc182bbc35c3695c4e1",
+      "pushed_at": "2026-11-29T20:04:52Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "train",
+        "research",
+        "science",
+        "eval"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ml",
+        "hanzo/cloud",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P0-community",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 92,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "scikit-learn",
+      "repo": "scikit-learn/scikit-learn",
+      "canonical_repo": "scikit-learn/scikit-learn",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "BSD-3-Clause",
+      "license_notes": "BSD-3-Clause verified via GitHub SPDX; classical machine learning library for Hanzo Science and Notebook.",
+      "open_core_signals": [],
+      "stars_live": 68381,
+      "forks_live": 27724,
+      "default_branch": "main",
+      "head_sha": "fc603cdfb7d5cd601cbd075165626d102c8af226",
+      "pushed_at": "2026-11-28T17:22:44Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "science",
+        "data",
+        "notebook",
+        "eval"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ml",
+        "hanzo/base"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 93,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "Candle",
+      "repo": "huggingface/candle",
+      "canonical_repo": "huggingface/candle",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); minimalist Rust ML framework backing Hanzo Models, Train, and Transcribe.",
+      "open_core_signals": [],
+      "stars_live": 21449,
+      "forks_live": 1896,
+      "default_branch": "main",
+      "head_sha": "9c1fcffaf956fcfd629fdddc9fc25adefb95c052",
+      "pushed_at": "2026-11-27T23:36:28Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "models",
+        "train",
+        "transcribe",
+        "science"
+      ],
+      "hanzo_primitives": [
+        "hanzo/engine",
+        "hanzo/ml"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 94,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "JupyterLab",
+      "repo": "jupyterlab/jupyterlab",
+      "canonical_repo": "jupyterlab/jupyterlab",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "BSD-3-Clause",
+      "license_notes": "BSD-3-Clause verified via GitHub SPDX; interactive notebook ecosystem integrated with Hanzo Notebook (.ipynb compatibility) and Cloud.",
+      "open_core_signals": [],
+      "stars_live": 15429,
+      "forks_live": 4191,
+      "default_branch": "main",
+      "head_sha": "3b08074e4dc6f9a5be867f763a55b3bbaf887627",
+      "pushed_at": "2026-11-29T12:41:16Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "notebook",
+        "science",
+        "research",
+        "data"
+      ],
+      "hanzo_primitives": [
+        "hanzo/cloud",
+        "hanzo/ml",
+        "hanzo/gateway"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 95,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "SciPy",
+      "repo": "scipy/scipy",
+      "canonical_repo": "scipy/scipy",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "BSD-3-Clause",
+      "license_notes": "BSD-3-Clause verified via GitHub SPDX; foundational scientific computing library for Hanzo Science and Simulate.",
+      "open_core_signals": [],
+      "stars_live": 15265,
+      "forks_live": 6147,
+      "default_branch": "main",
+      "head_sha": "01341838a0b856845ec232f138ab476673132266",
+      "pushed_at": "2026-11-29T19:17:56Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "science",
+        "simulate",
+        "notebook",
+        "research"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ml",
+        "hanzo/cloud"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 96,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "SymPy",
+      "repo": "sympy/sympy",
+      "canonical_repo": "sympy/sympy",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to LICENSES_BUNDLED.txt); symbolic mathematics engine for formal reasoning and science.",
+      "open_core_signals": [],
+      "stars_live": 15142,
+      "forks_live": 5780,
+      "default_branch": "master",
+      "head_sha": "f1e93aadeed73e1cbfe34a82687b857707e3f140",
+      "pushed_at": "2026-11-29T13:18:06Z",
+      "is_archived": false,
+      "primary_language": "Python",
+      "existing_hanzo_fork": null,
+      "strategy": "integration",
+      "hanzo_apps": [
+        "science",
+        "research",
+        "notebook"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ml",
+        "hanzo/mcp"
+      ],
+      "priority_tier": "P2-interop",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 97,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "MapLibre GL JS",
+      "repo": "maplibre/maplibre-gl-js",
+      "canonical_repo": "maplibre/maplibre-gl-js",
+      "license_spdx": "BSD-3-Clause",
+      "github_license_spdx": "NOASSERTION",
+      "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE.txt (GitHub API reports NOASSERTION); web vector maps engine. Hanzo also maintains Rust WebGPU sibling fork hanzoai/maplibre-rs for HIP-1470 Hanzo Maps.",
+      "open_core_signals": [],
+      "stars_live": 12211,
+      "forks_live": 1372,
+      "default_branch": "main",
+      "head_sha": "bbf254dda24e722083a00148a822b2a57b333aa3",
+      "pushed_at": "2026-11-28T20:41:04Z",
+      "is_archived": false,
+      "primary_language": "TypeScript",
+      "existing_hanzo_fork": "hanzoai/maplibre-rs (Rust sibling fork)",
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "maps",
+        "data"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/ui",
+        "hanzo/s3"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 98,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "Rapier",
+      "repo": "dimforge/rapier",
+      "canonical_repo": "dimforge/rapier",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust 2D/3D physics engine backing HIP-1468 Hanzo Games and HIP-1469 Hanzo Simulate.",
+      "open_core_signals": [],
+      "stars_live": 6145,
+      "forks_live": 450,
+      "default_branch": "master",
+      "head_sha": "475caa3ff4646fd9a796b67d14116256f4962bc7",
+      "pushed_at": "2026-11-01T21:48:29Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "simulate",
+        "games",
+        "3d"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/engine"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    },
+    {
+      "number": 99,
+      "category": 11,
+      "category_name": "Scientific computing & engineering",
+      "name": "Truck",
+      "repo": "ricosjp/truck",
+      "canonical_repo": "ricosjp/truck",
+      "license_spdx": "Apache-2.0",
+      "github_license_spdx": "Apache-2.0",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; pure-Rust B-rep CAD kernel backing HIP-1467 Hanzo CAD.",
+      "open_core_signals": [],
+      "stars_live": 1705,
+      "forks_live": 134,
+      "default_branch": "master",
+      "head_sha": "117470c2e2a8ce184177c6d76b41c8dd5b1b2935",
+      "pushed_at": "2026-11-23T17:29:12Z",
+      "is_archived": false,
+      "primary_language": "Rust",
+      "existing_hanzo_fork": null,
+      "strategy": "upstream-contribution",
+      "hanzo_apps": [
+        "cad",
+        "3d",
+        "simulate"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/vfs"
+      ],
+      "priority_tier": "P1-core-engine",
+      "evaluation_weights": {
+        "commercial_ai": 0.3,
+        "community": 0.25,
+        "technical_fit": 0.2,
+        "cross_product_leverage": 0.15,
+        "integration_feasibility": 0.1
+      }
+    }
+  ],
+  "commercial_gaps": [
+    {
+      "name": "AI bookkeeping",
+      "rationale": "No permissive modern double-entry AI-native bookkeeping suite with automated bank feeds, reconciliation, tax categorization, and audit trails exists (ERPNext is GPL-3.0).",
+      "hanzo_apps": [
+        "accounting",
+        "finance"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ledger",
+        "hanzo/base",
+        "hanzo/gateway"
+      ]
+    },
+    {
+      "name": "CRM",
+      "rationale": "Permissive AI-native CRM with unified pipeline, email/call enrichment, revenue intelligence, and multi-tenant IAM does not exist without AGPL/EE lock-in.",
+      "hanzo_apps": [
+        "crm",
+        "sales",
+        "contacts"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/tasks",
+        "hanzo/bot",
+        "hanzo/mail"
+      ]
+    },
+    {
+      "name": "ERP",
+      "rationale": "Dominant open-source ERP (ERPNext) is GPL-3.0; enterprise-grade permissive ERP unifying inventory, procurement, accounting, and compliance requires original Hanzo engineering.",
+      "hanzo_apps": [
+        "erp",
+        "supply",
+        "company"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/commerce",
+        "hanzo/ledger",
+        "hanzo/tasks"
+      ]
+    },
+    {
+      "name": "Payroll",
+      "rationale": "Multi-jurisdiction tax filing, benefits deductions, compliance ledgers, and automated disbursement have no viable permissive OSS foundation.",
+      "hanzo_apps": [
+        "hr",
+        "payments",
+        "accounting"
+      ],
+      "hanzo_primitives": [
+        "hanzo/ledger",
+        "hanzo/commerce",
+        "hanzo/kms",
+        "hanzo/iam"
+      ]
+    },
+    {
+      "name": "eSign",
+      "rationale": "Cryptographically verifiable, audit-trailed electronic signature and contract execution workflows (DocuSign-class) lack a permissive full-stack open-source standard.",
+      "hanzo_apps": [
+        "sign",
+        "legal",
+        "pdf"
+      ],
+      "hanzo_primitives": [
+        "hanzo/kms",
+        "hanzo/iam",
+        "hanzo/s3"
+      ]
+    },
+    {
+      "name": "Project management",
+      "rationale": "Modern Linear/Jira-class project management with native agent task execution is dominated by AGPL/EE products (Plane); Kanboard is legacy PHP.",
+      "hanzo_apps": [
+        "projects",
+        "tasks",
+        "approvals"
+      ],
+      "hanzo_primitives": [
+        "hanzo/tasks",
+        "hanzo/base",
+        "hanzo/iam"
+      ]
+    },
+    {
+      "name": "DAW",
+      "rationale": "No permissive full-featured digital audio workstation exists (Audacity is GPL-3.0, Ardour is GPL); requires original Rust audio graph engineering over cpal/soundcraft.",
+      "hanzo_apps": [
+        "sound",
+        "podcast"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/engine",
+        "hanzo/s3"
+      ]
+    },
+    {
+      "name": "Film",
+      "rationale": "No permissive non-linear video editor and compositing suite exists (Blender/Kdenlive/Shotcut are GPL); requires original GPU-native timeline engineering (filmcraft/effectcraft).",
+      "hanzo_apps": [
+        "film",
+        "effects",
+        "clips"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/engine",
+        "hanzo/s3"
+      ]
+    },
+    {
+      "name": "DJ",
+      "rationale": "No permissive real-time stem-separation, beat-sync, and live performance DJ software exists (Mixxx is GPL-2.0); requires original low-latency Rust audio engineering.",
+      "hanzo_apps": [
+        "dj",
+        "sound"
+      ],
+      "hanzo_primitives": [
+        "hanzo/gui",
+        "hanzo/engine"
+      ]
+    },
+    {
+      "name": "Health",
+      "rationale": "Personal and clinical health-record intelligence (HIPAA/local-first biometric aggregation, wearable synthesis, longitudinal care records) lacks a permissive consumer-grade OSS suite; reserved as a dedicated post-initial vertical.",
+      "hanzo_apps": [
+        "journal",
+        "data"
+      ],
+      "hanzo_primitives": [
+        "hanzo/base",
+        "hanzo/kms",
+        "hanzo/iam",
+        "hanzo/gateway"
+      ]
+    }
+  ],
+  "excluded_projects": [
+    {
+      "name": "n8n",
+      "repo": "n8n-io/n8n",
+      "canonical_repo": "n8n-io/n8n",
+      "license_spdx": "Sustainable-Use-License-1.0",
+      "github_license_spdx": "NOASSERTION",
+      "license_class": "source-available-sul",
+      "stars_live": 212475,
+      "exclusion_reason": "Sustainable Use License (SUL) + proprietary n8n Enterprise License; non-OSI source-available license prohibiting hosted commercial SaaS/resale.",
+      "hanzo_alternative_apps": [
+        "flow",
+        "auto",
+        "integrations"
+      ]
+    },
+    {
+      "name": "Blender",
+      "repo": "blender/blender",
+      "canonical_repo": "blender/blender",
+      "license_spdx": "GPL-3.0-or-later",
+      "github_license_spdx": "NOASSERTION",
+      "license_class": "copyleft",
+      "stars_live": 22796,
+      "exclusion_reason": "Strong copyleft (GPL-2.0/GPL-3.0-or-later); incompatible with Hanzo's permissive MIT/BSD/Apache-2.0 core requirement.",
+      "hanzo_alternative_apps": [
+        "3d",
+        "animate",
+        "film"
+      ]
+    },
+    {
+      "name": "ComfyUI",
+      "repo": "Comfy-Org/ComfyUI",
+      "canonical_repo": "Comfy-Org/ComfyUI",
+      "license_spdx": "GPL-3.0",
+      "github_license_spdx": "GPL-3.0",
+      "license_class": "copyleft",
+      "stars_live": 149208,
+      "exclusion_reason": "Strong copyleft (GPL-3.0); excluded from permissive distribution; Hanzo Studio & Flow provide permissive graph workflows.",
+      "hanzo_alternative_apps": [
+        "studio",
+        "flow",
+        "image"
+      ]
+    },
+    {
+      "name": "Audacity",
+      "repo": "audacity/audacity",
+      "canonical_repo": "audacity/audacity",
+      "license_spdx": "GPL-3.0",
+      "github_license_spdx": "NOASSERTION",
+      "license_class": "copyleft",
+      "stars_live": 19216,
+      "exclusion_reason": "Strong copyleft (GPL-3.0); excluded in favor of permissive Rust audio stack (cpal + soundcraft).",
+      "hanzo_alternative_apps": [
+        "sound",
+        "podcast"
+      ]
+    },
+    {
+      "name": "Krita",
+      "repo": "KDE/krita",
+      "canonical_repo": "KDE/krita",
+      "license_spdx": "GPL-3.0",
+      "github_license_spdx": "GPL-3.0",
+      "license_class": "copyleft",
+      "stars_live": 10840,
+      "exclusion_reason": "Strong copyleft (GPL-3.0); excluded in favor of permissive Rust graphics engines (Graphite, Vello, photocraft).",
+      "hanzo_alternative_apps": [
+        "draw",
+        "image",
+        "design"
+      ]
+    },
+    {
+      "name": "Penpot",
+      "repo": "penpot/penpot",
+      "canonical_repo": "penpot/penpot",
+      "license_spdx": "MPL-2.0",
+      "github_license_spdx": "MPL-2.0",
+      "license_class": "weak-copyleft",
+      "stars_live": 62904,
+      "exclusion_reason": "File-level copyleft (MPL-2.0); outside Hanzo's strict MIT/BSD/Apache-2.0 permissive gate; Hanzo Design uses Apache-2.0 foundations.",
+      "hanzo_alternative_apps": [
+        "design",
+        "vector",
+        "brand"
+      ]
+    },
+    {
+      "name": "ERPNext",
+      "repo": "frappe/erpnext",
+      "canonical_repo": "frappe/erpnext",
+      "license_spdx": "GPL-3.0",
+      "github_license_spdx": "GPL-3.0",
+      "license_class": "copyleft",
+      "stars_live": 41730,
+      "exclusion_reason": "Strong copyleft (GPL-3.0), unlike the MIT-licensed Frappe framework; excluded from permissive commercial core.",
+      "hanzo_alternative_apps": [
+        "erp",
+        "accounting",
+        "supply"
+      ]
+    },
+    {
+      "name": "AppFlowy",
+      "repo": "AppFlowy-IO/AppFlowy",
+      "canonical_repo": "AppFlowy-IO/AppFlowy",
+      "license_spdx": "AGPL-3.0",
+      "github_license_spdx": "AGPL-3.0",
+      "license_class": "copyleft",
+      "stars_live": 79759,
+      "exclusion_reason": "Network copyleft (AGPL-3.0); excluded in favor of MIT Loro CRDT + Hanzo Notes/Knowledge.",
+      "hanzo_alternative_apps": [
+        "notes",
+        "knowledge",
+        "docs"
+      ]
+    },
+    {
+      "name": "Cal.com",
+      "repo": "calcom/cal.com",
+      "canonical_repo": "calcom/cal.diy",
+      "license_spdx": "AGPL-3.0 / EE-Hybrid",
+      "github_license_spdx": "MIT",
+      "license_class": "copyleft",
+      "stars_live": 50484,
+      "exclusion_reason": "Historically AGPL-3.0 with proprietary ee/ Enterprise Edition (repo now redirects to calcom/cal.diy with MIT core while retaining EE/commercial boundary); excluded from the permissive-only acquisition list while Hanzo Calendar maintains an independent license audit.",
+      "hanzo_alternative_apps": [
+        "calendar",
+        "booking",
+        "scheduler"
+      ]
+    },
+    {
+      "name": "Immich",
+      "repo": "immich-app/immich",
+      "canonical_repo": "immich-app/immich",
+      "license_spdx": "AGPL-3.0",
+      "github_license_spdx": "AGPL-3.0",
+      "license_class": "copyleft",
+      "stars_live": 120452,
+      "exclusion_reason": "Network copyleft (AGPL-3.0); excluded in favor of Apache-2.0 Hanzo Photo/Assets/Drive.",
+      "hanzo_alternative_apps": [
+        "photo",
+        "assets",
+        "drive"
+      ]
+    },
+    {
+      "name": "Plane",
+      "repo": "makeplane/plane",
+      "canonical_repo": "makeplane/plane",
+      "license_spdx": "AGPL-3.0",
+      "github_license_spdx": "AGPL-3.0",
+      "license_class": "copyleft",
+      "stars_live": 63393,
+      "exclusion_reason": "Network copyleft (AGPL-3.0) + proprietary ee/ commercial edition; excluded in favor of MIT Hanzo Projects & Tasks.",
+      "hanzo_alternative_apps": [
+        "projects",
+        "tasks"
+      ]
+    },
+    {
+      "name": "Zed",
+      "repo": "zed-industries/zed",
+      "canonical_repo": "zed-industries/zed",
+      "license_spdx": "GPL-3.0 / AGPL-3.0",
+      "github_license_spdx": "NOASSERTION",
+      "license_class": "copyleft",
+      "stars_live": 95970,
+      "exclusion_reason": "Editor is GPL-3.0 and collaboration server is AGPL-3.0 (only GPUI is Apache-2.0); Hanzo Editor uses Apache-2.0 Lapce fork.",
+      "hanzo_alternative_apps": [
+        "editor",
+        "dev"
+      ]
+    },
+    {
+      "name": "Open WebUI",
+      "repo": "open-webui/open-webui",
+      "canonical_repo": "open-webui/open-webui",
+      "license_spdx": "Open-WebUI-License",
+      "github_license_spdx": "NOASSERTION",
+      "license_class": "restricted-commercial",
+      "stars_live": 159813,
+      "exclusion_reason": "Non-OSI Open WebUI License adds proprietary branding/attribution restrictions for >50 users; Hanzo Chat (MIT) is authoritative.",
+      "hanzo_alternative_apps": [
+        "chat",
+        "models"
+      ]
+    }
+  ]
+}
