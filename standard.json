@@ -9,7 +9,8 @@
     "1402",
     "1403",
     "1404",
-    "1414"
+    "1414",
+    "1418"
   ],
   "layers": {
     "specification": {
@@ -80,6 +81,12 @@
       "repository": "hanzoai/os",
       "hips": [
         "1414"
+      ]
+    },
+    "application-catalog": {
+      "repository": "hanzoai/hips",
+      "hips": [
+        "1418"
       ]
     }
   }

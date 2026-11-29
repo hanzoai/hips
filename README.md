@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 112 |
-| C++ | 1 | 2 | 0 | 313 |
-| Rust | 10 | 32 | 1 | 273 |
+| Go | 148 | 52 | 4 | 165 |
+| C++ | 1 | 2 | 0 | 366 |
+| Rust | 10 | 32 | 1 | 326 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -347,6 +347,59 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | Generative UI Protocol (A2UI 1.0) | Standards Track | Interface | Draft | - | - | - |
 | [HIP-1416](./HIPs/hip-1416-hanzo-design.md) | Hanzo Design — Vector and Interface Design | Standards Track | Application | Draft | - | - | - |
 | [HIP-1417](./HIPs/hip-1417-hanzo-browser.md) | Hanzo Browser — Agentic Web Workspace | Standards Track | Application | Draft | - | - | - |
+| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | Hanzo AI — Application Catalog and Launch Contract | Standards Track | Application | Draft | - | - | - |
+| [HIP-1419](./HIPs/hip-1419-hanzo-chat.md) | Hanzo Chat — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1420](./HIPs/hip-1420-hanzo-voice.md) | Hanzo Voice — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1421](./HIPs/hip-1421-hanzo-docs.md) | Hanzo Docs — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1422](./HIPs/hip-1422-hanzo-sheets.md) | Hanzo Sheets — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1423](./HIPs/hip-1423-hanzo-slides.md) | Hanzo Slides — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1424](./HIPs/hip-1424-hanzo-pdf.md) | Hanzo PDF — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1425](./HIPs/hip-1425-hanzo-notes.md) | Hanzo Notes — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1426](./HIPs/hip-1426-hanzo-whiteboard.md) | Hanzo Whiteboard — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1427](./HIPs/hip-1427-hanzo-forms.md) | Hanzo Forms — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1428](./HIPs/hip-1428-hanzo-publish.md) | Hanzo Publish — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1429](./HIPs/hip-1429-hanzo-reader.md) | Hanzo Reader — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1430](./HIPs/hip-1430-hanzo-mail.md) | Hanzo Mail — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1431](./HIPs/hip-1431-hanzo-calendar.md) | Hanzo Calendar — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1432](./HIPs/hip-1432-hanzo-contacts.md) | Hanzo Contacts — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1433](./HIPs/hip-1433-hanzo-passwords.md) | Hanzo Passwords — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1434](./HIPs/hip-1434-hanzo-journal.md) | Hanzo Journal — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1435](./HIPs/hip-1435-hanzo-budget.md) | Hanzo Budget — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1436](./HIPs/hip-1436-hanzo-photo.md) | Hanzo Photo — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1437](./HIPs/hip-1437-hanzo-vector.md) | Hanzo Vector — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1438](./HIPs/hip-1438-hanzo-draw.md) | Hanzo Draw — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1439](./HIPs/hip-1439-hanzo-brand.md) | Hanzo Brand — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1440](./HIPs/hip-1440-hanzo-fonts.md) | Hanzo Fonts — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1441](./HIPs/hip-1441-hanzo-assets.md) | Hanzo Assets — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1442](./HIPs/hip-1442-hanzo-animate.md) | Hanzo Animate — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1443](./HIPs/hip-1443-hanzo-podcast.md) | Hanzo Podcast — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1444](./HIPs/hip-1444-hanzo-stream.md) | Hanzo Stream — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1445](./HIPs/hip-1445-hanzo-transcribe.md) | Hanzo Transcribe — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1446](./HIPs/hip-1446-hanzo-editor.md) | Hanzo Editor — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1447](./HIPs/hip-1447-hanzo-terminal.md) | Hanzo Terminal — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1448](./HIPs/hip-1448-hanzo-api.md) | Hanzo API — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1449](./HIPs/hip-1449-hanzo-database.md) | Hanzo Database — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1450](./HIPs/hip-1450-hanzo-notebook.md) | Hanzo Notebook — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1451](./HIPs/hip-1451-hanzo-builder.md) | Hanzo Builder — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1452](./HIPs/hip-1452-hanzo-approvals.md) | Hanzo Approvals — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1453](./HIPs/hip-1453-hanzo-scheduler.md) | Hanzo Scheduler — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1454](./HIPs/hip-1454-hanzo-pos.md) | Hanzo POS — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1455](./HIPs/hip-1455-hanzo-booking.md) | Hanzo Booking — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1456](./HIPs/hip-1456-hanzo-sales.md) | Hanzo Sales — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1457](./HIPs/hip-1457-hanzo-projects.md) | Hanzo Projects — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1458](./HIPs/hip-1458-hanzo-hr.md) | Hanzo HR — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1459](./HIPs/hip-1459-hanzo-recruit.md) | Hanzo Recruit — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1460](./HIPs/hip-1460-hanzo-fundraise.md) | Hanzo Fundraise — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1461](./HIPs/hip-1461-hanzo-finance.md) | Hanzo Finance — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1462](./HIPs/hip-1462-hanzo-billing.md) | Hanzo Billing — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1463](./HIPs/hip-1463-hanzo-erp.md) | Hanzo ERP — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1464](./HIPs/hip-1464-hanzo-supply.md) | Hanzo Supply — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1465](./HIPs/hip-1465-hanzo-data.md) | Hanzo Data — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1466](./HIPs/hip-1466-hanzo-3d.md) | Hanzo 3D — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1467](./HIPs/hip-1467-hanzo-cad.md) | Hanzo CAD — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1468](./HIPs/hip-1468-hanzo-games.md) | Hanzo Games — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1469](./HIPs/hip-1469-hanzo-simulate.md) | Hanzo Simulate — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1470](./HIPs/hip-1470-hanzo-maps.md) | Hanzo Maps — Application Standard | Standards Track | Application | Draft | - | - | - |
 
 ## HIP Process
 
@@ -457,9 +510,10 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | | Required by | |
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
-| [HIP-0139](./HIPs/hip-0139-capability.md) | 137 | Capability |
-| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 133 | The Hanzo Plugin Contract |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 131 | Identity & Access Management Standard |
+| [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
+| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 134 | The Hanzo Plugin Contract |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 132 | Identity & Access Management Standard |
+| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 52 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
 
