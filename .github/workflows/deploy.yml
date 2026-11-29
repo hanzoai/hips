@@ -6,7 +6,7 @@ name: deploy
 on:
   push:
     branches: [main]
-    paths: ['HIPs/**', 'docs/**', '.github/workflows/deploy.yml']
+    paths: ['HIPs/**', 'docs/**', 'reading-paths.json', 'app-catalog.json', 'vocabulary.json', '.github/workflows/deploy.yml']
   workflow_dispatch:
 
 concurrency:

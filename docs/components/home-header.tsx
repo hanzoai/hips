@@ -99,7 +99,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
             href="https://github.com/hanzoai/hips"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="GitHub"
           >
             <GitHubIcon className="h-4 w-4" />
@@ -108,7 +108,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
             href="https://x.com/hanaboroshi"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="X (Twitter)"
           >
             <XIcon className="h-4 w-4" />
