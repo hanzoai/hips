@@ -2,19 +2,25 @@
 """Audit and generate oss-ecosystem-targets.json using live GitHub GraphQL metadata.
 
 Qualifies all 99 strategic permissive open-source targets (11 categories x 9)
-against Hanzo's HIP-1418 application catalog, license policy (MIT/BSD/Apache-2.0),
-open-core ee/ boundaries, and existing public hanzoai/* forks without creating
-99 competing forks.
+at repository-license scope against Hanzo's HIP-1418 application ownership,
+license policy (MIT/BSD/Apache-2.0), open-core boundaries, and existing public
+hanzoai/* forks without creating 99 competing forks. Transitive dependencies,
+assets, and model weights remain separately unverified. Use --offline to rebuild
+mappings and derived counts from committed metadata without GitHub calls.
 """
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from typing import Any, Dict, List, Optional
+
+from ecosystem import LICENSE_FILE_EVIDENCE, canonical_app_ids, canonical_apps, ownership
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_PATH = ROOT / "oss-ecosystem-targets.json"
@@ -545,7 +551,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Kill Bill",
         "repo": "killbill/killbill",
         "license_spdx": "Apache-2.0",
-        "license_notes": "Apache-2.0 verified via GitHub SPDX; enterprise subscription billing engine; Hanzo Billing/Commerce is authoritative.",
+        "license_notes": "Apache-2.0 verified via GitHub SPDX; enterprise subscription billing engine; Hanzo Commerce is authoritative.",
         "strategy": "managed-hosting",
         "hanzo_apps": ["billing", "payments", "cloud"],
         "hanzo_primitives": ["hanzo/billing", "hanzo/cloud", "hanzo/ledger"],
@@ -568,7 +574,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Home Assistant",
         "repo": "home-assistant/core",
         "license_spdx": "Apache-2.0",
-        "license_notes": "Apache-2.0 verified via GitHub SPDX; IoT/home automation hub integrated via Hanzo MCP, Bot, and Auto.",
+        "license_notes": "Apache-2.0 verified via GitHub SPDX; IoT/home automation hub integrated via Hanzo MCP, Bot, and Flow.",
         "strategy": "integration",
         "hanzo_apps": ["auto", "bot", "integrations"],
         "hanzo_primitives": ["hanzo/mcp", "hanzo/bot", "hanzo/integrations", "hanzo/gateway"],
@@ -823,7 +829,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Tantivy",
         "repo": "quickwit-oss/tantivy",
         "license_spdx": "MIT",
-        "license_notes": "MIT verified via GitHub SPDX; Rust full-text search engine backing HIP-1147 Hanzo Search and HIP-1441 Hanzo Assets.",
+        "license_notes": "MIT verified via GitHub SPDX; Rust full-text search engine backing HIP-1147 Hanzo Search and HIP-1441 Hanzo Library (legacy Assets).",
         "strategy": "upstream-contribution",
         "hanzo_apps": ["search", "assets", "knowledge"],
         "hanzo_primitives": ["hanzo/search", "hanzo/s3"],
@@ -857,7 +863,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Godot",
         "repo": "godotengine/godot",
         "license_spdx": "MIT",
-        "license_notes": "MIT verified via GitHub SPDX; open-source 2D/3D game engine integrated with Hanzo Agents, Dev, and Cloud.",
+        "license_notes": "MIT verified via GitHub SPDX; open-source 2D/3D game engine integrated with Hanzo Bot, Dev, and Cloud.",
         "strategy": "integration",
         "hanzo_apps": ["games", "3d", "animate"],
         "hanzo_primitives": ["hanzo/gateway", "hanzo/mcp", "hanzo/s3"],
@@ -1012,7 +1018,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Temporal",
         "repo": "temporalio/temporal",
         "license_spdx": "MIT",
-        "license_notes": "MIT verified via GitHub SPDX; durable workflow execution engine backing Hanzo Tasks, Jobs, and Auto.",
+        "license_notes": "MIT verified via GitHub SPDX; durable workflow execution engine backing Hanzo Tasks and Flow.",
         "strategy": "integration",
         "hanzo_apps": ["jobs", "auto", "tasks", "approvals"],
         "hanzo_primitives": ["hanzo/tasks", "hanzo/cloud", "hanzo/o11y"],
@@ -1366,9 +1372,9 @@ EXCLUDED_PROJECTS_SPEC: List[Dict[str, Any]] = [
     {
         "name": "Cal.com",
         "repo": "calcom/cal.com",
-        "license_spdx": "AGPL-3.0 / EE-Hybrid",
-        "license_class": "copyleft",
-        "exclusion_reason": "Historically AGPL-3.0 with proprietary ee/ Enterprise Edition (repo now redirects to calcom/cal.diy with MIT core while retaining EE/commercial boundary); excluded from the permissive-only acquisition list while Hanzo Calendar maintains an independent license audit.",
+        "license_spdx": "MIT core / proprietary EE",
+        "license_class": "open-core",
+        "exclusion_reason": "The canonical calcom/cal.diy repository has an MIT core with a proprietary ee/commercial boundary; excluded pending package-level license review while Hanzo Calendar maintains an independent implementation.",
         "hanzo_alternative_apps": ["calendar", "booking", "scheduler"],
     },
     {
@@ -1376,7 +1382,7 @@ EXCLUDED_PROJECTS_SPEC: List[Dict[str, Any]] = [
         "repo": "immich-app/immich",
         "license_spdx": "AGPL-3.0",
         "license_class": "copyleft",
-        "exclusion_reason": "Network copyleft (AGPL-3.0); excluded in favor of Apache-2.0 Hanzo Photo/Assets/Drive.",
+        "exclusion_reason": "Network copyleft (AGPL-3.0); excluded in favor of Apache-2.0 Hanzo Photo/Library/Drive.",
         "hanzo_alternative_apps": ["photo", "assets", "drive"],
     },
     {
@@ -1409,7 +1415,28 @@ EXCLUDED_PROJECTS_SPEC: List[Dict[str, Any]] = [
 PUBLIC_HANZO_MIRRORS: Dict[str, str] = {
     "frappe/frappe": "hanzoai/frappe",
     "livekit/livekit": "hanzoai/livekit",
-    "maplibre/maplibre-gl-js": "hanzoai/maplibre-rs (Rust sibling fork)",
+    "maplibre/maplibre-gl-js": "hanzoai/maplibre-rs",
+}
+KNOWN_OPEN_CORE_PATHS: Dict[str, List[str]] = {
+    "infiniflow/ragflow": ["build_ee.sh"],
+    "chatwoot/chatwoot": ["enterprise/"],
+    "medusajs/medusa": ["ENTERPRISE-LICENSE.md"],
+    "appsmithorg/appsmith": ["app/client/src/ee/"],
+}
+OPEN_CORE_REVIEW: Dict[str, Dict[str, List[str]]] = {
+    "infiniflow/ragflow": {"packages": ["enterprise build output"], "services": []},
+    "ueberdosis/tiptap": {
+        "packages": ["Tiptap Pro", "Tiptap Cloud", "Collaboration", "AI commercial extensions", "packages/ai-toolkit"],
+        "services": ["Tiptap Cloud"],
+    },
+    "dream-num/univer": {"packages": ["Univer Pro"], "services": []},
+    "chatwoot/chatwoot": {"packages": ["enterprise/**"], "services": []},
+    "medusajs/medusa": {"packages": ["Enterprise Edition modules"], "services": []},
+    "zulip/zulip": {"packages": [], "services": ["Zulip Cloud", "self-hosted mobile push notification tiers"]},
+    "hoppscotch/hoppscotch": {"packages": [], "services": ["Hoppscotch Self-Host Enterprise"]},
+    "strapi/strapi": {"packages": ["**/ee/**"], "services": []},
+    "usebruno/bruno": {"packages": ["Bruno Golden Edition", "Bruno Pro", "Bruno Ultimate"], "services": []},
+    "appsmithorg/appsmith": {"packages": ["app/client/src/ee/**"], "services": []},
 }
 
 
@@ -1493,21 +1520,63 @@ def fetch_repos_batch(slugs: List[str], batch_size: int = 33) -> Dict[str, Dict[
     return results
 
 
-def build_registry() -> Dict[str, Any]:
+def offline_target_metadata(target: Dict[str, Any]) -> Dict[str, Any]:
+    signals = target.get("open_core_signals") or KNOWN_OPEN_CORE_PATHS.get(target["repo"], [])
+    return {
+        **target,
+        "nameWithOwner": target["canonical_repo"],
+        "isArchived": target["is_archived"],
+        "stargazerCount": target["stars_live"],
+        "forkCount": target["forks_live"],
+        "pushedAt": target["pushed_at"],
+        "primaryLanguage": {"name": target["primary_language"]},
+        "eeDir": "ee/" in signals,
+        "entDir": "enterprise/" in signals,
+        "appClientEe": "app/client/src/ee/" in signals,
+        "entLicense": "ENTERPRISE-LICENSE.md" in signals,
+        "buildEe": "build_ee.sh" in signals,
+        "licenseInfo": {"spdxId": target["github_license_spdx"]},
+        "defaultBranchRef": {
+            "name": target["default_branch"],
+            "target": {"oid": target["head_sha"]},
+        },
+    }
+
+
+def build_registry(previous: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     app_catalog = json.loads(APP_CATALOG_PATH.read_text(encoding="utf-8"))
-    valid_app_ids = {app["id"] for app in app_catalog["apps"]}
+    valid_app_ids = canonical_app_ids(app_catalog)
 
     target_slugs = [t["repo"] for t in TARGETS_SPEC]
     excluded_slugs = [e["repo"] for e in EXCLUDED_PROJECTS_SPEC]
 
-    print(f"Fetching live GitHub metadata for {len(target_slugs)} targets...", file=sys.stderr)
-    live_targets = fetch_repos_batch(target_slugs, batch_size=33)
-
-    print(f"Fetching live GitHub metadata for {len(excluded_slugs)} excluded projects...", file=sys.stderr)
-    live_excluded = fetch_repos_batch(excluded_slugs, batch_size=20)
-
-    print("Discovering existing public hanzoai/* forks...", file=sys.stderr)
-    public_forks = fetch_public_hanzo_forks()
+    if previous is None:
+        print(f"Fetching live GitHub metadata for {len(target_slugs)} targets...", file=sys.stderr)
+        live_targets = fetch_repos_batch(target_slugs, batch_size=33)
+        print(f"Fetching live GitHub metadata for {len(excluded_slugs)} excluded projects...", file=sys.stderr)
+        live_excluded = fetch_repos_batch(excluded_slugs, batch_size=20)
+        print("Discovering existing public hanzoai/* forks...", file=sys.stderr)
+        public_forks = fetch_public_hanzo_forks()
+    else:
+        live_targets = {
+            target["repo"]: offline_target_metadata(target)
+            for target in previous["targets"]
+        }
+        live_excluded = {}
+        for excluded in previous["excluded_projects"]:
+            live_excluded[excluded["repo"]] = {
+                **excluded,
+                "nameWithOwner": excluded["canonical_repo"],
+                "stargazerCount": excluded["stars_live"],
+                "licenseInfo": {"spdxId": excluded["github_license_spdx"]},
+            }
+        public_forks = {
+            t["canonical_repo"].lower(): t["existing_hanzo_fork"]
+            for t in previous["targets"]
+            if t.get("existing_hanzo_fork")
+            and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", t["existing_hanzo_fork"])
+        }
+        print("Rebuilding from the committed registry metadata (--offline).", file=sys.stderr)
 
     cat_names = {c["id"]: c["name"] for c in CATEGORIES}
     targets_out: List[Dict[str, Any]] = []
@@ -1540,11 +1609,15 @@ def build_registry() -> Dict[str, Any]:
             or PUBLIC_HANZO_MIRRORS.get(slug)
         )
 
-        # Verify app IDs immediately
-        bad_apps = [a for a in spec["hanzo_apps"] if a not in valid_app_ids]
+        mapped_apps = canonical_apps(spec["hanzo_apps"], app_catalog)
+        bad_apps = [a for a in mapped_apps if a not in valid_app_ids]
         if bad_apps:
             raise ValueError(f"Target {slug} references unknown app-catalog IDs: {bad_apps}")
 
+        review = OPEN_CORE_REVIEW.get(slug, {"packages": [], "services": []})
+        open_core = bool(ee_signals) or "OPEN-CORE" in spec["license_notes"].upper() or slug in OPEN_CORE_REVIEW
+        manual_review = github_spdx == "NOASSERTION" or open_core
+        archived = bool(live["isArchived"])
         entry: Dict[str, Any] = {
             "number": number,
             "category": spec["category"],
@@ -1556,6 +1629,46 @@ def build_registry() -> Dict[str, Any]:
             "github_license_spdx": github_spdx,
             "license_notes": spec["license_notes"],
             "open_core_signals": ee_signals,
+            "license_boundary": {
+                "classification": "open-core" if open_core else "permissive-repository",
+                "repository_evidence": "github-spdx" if github_spdx != "NOASSERTION" else "head-license-file",
+                "license_file": (
+                    {
+                        **LICENSE_FILE_EVIDENCE[slug],
+                        "url": f"https://github.com/{slug}/blob/{head_sha}/{LICENSE_FILE_EVIDENCE[slug]['path']}",
+                        "verified_at": "2026-11-29",
+                    }
+                    if github_spdx == "NOASSERTION" and slug in LICENSE_FILE_EVIDENCE else None
+                ),
+                "excluded_paths": ee_signals,
+                "package_review": review["packages"],
+                "service_review": review["services"],
+                "manual_review_required": manual_review,
+                "transitive_dependencies": "unverified",
+                "assets": "unverified",
+                "model_weights": "unverified"
+            },
+            "qualification_status": "historical-reference" if archived else "repository-only",
+            "dependency_status": (
+                "historical-only" if archived
+                else "do-not-depend" if spec["strategy"] == "independent-clean-room"
+                else "candidate"
+            ),
+            "hosting_qualification": (
+                {
+                    "status": "unqualified",
+                    "iam": "unverified",
+                    "tenant_isolation": "unverified",
+                    "storage_persistence": "unverified",
+                    "backup_restore": "unverified",
+                    "license_boundary": "unverified",
+                    "metering": "unverified",
+                    "operational_acceptance": "unverified",
+                    "acceptance_receipt": None,
+                }
+                if spec["strategy"] == "managed-hosting" else None
+            ),
+            "shipping_qualified": False,
             "stars_live": int(live["stargazerCount"]),
             "forks_live": int(live["forkCount"]),
             "default_branch": default_branch,
@@ -1565,7 +1678,7 @@ def build_registry() -> Dict[str, Any]:
             "primary_language": primary_lang,
             "existing_hanzo_fork": existing_fork,
             "strategy": spec["strategy"],
-            "hanzo_apps": spec["hanzo_apps"],
+            "hanzo_apps": mapped_apps,
             "hanzo_primitives": spec["hanzo_primitives"],
             "priority_tier": spec["priority_tier"],
             "evaluation_weights": dict(EVALUATION_WEIGHTS),
@@ -1585,16 +1698,48 @@ def build_registry() -> Dict[str, Any]:
                 "license_class": spec["license_class"],
                 "stars_live": int(live["stargazerCount"]),
                 "exclusion_reason": spec["exclusion_reason"],
-                "hanzo_alternative_apps": spec["hanzo_alternative_apps"],
+                "hanzo_alternative_apps": canonical_apps(spec["hanzo_alternative_apps"], app_catalog),
             }
         )
 
     categories_out = [
         {"id": c["id"], "name": c["name"], "target_count": 9} for c in CATEGORIES
     ]
+    gaps_out = []
+    for gap in COMMERCIAL_GAPS:
+        item = dict(gap)
+        rationale = item["rationale"]
+        item["rationale"] = rationale if rationale.startswith("Research hypothesis:") else f"Research hypothesis: {rationale}"
+        item["evidence_status"] = "research-required"
+        item["hanzo_apps"] = canonical_apps(gap["hanzo_apps"], app_catalog)
+        gaps_out.append(item)
+
+    boundaries = [t for t in targets_out if t["license_boundary"]["classification"] == "open-core"]
+    manual_reviews = [t for t in targets_out if t["license_boundary"]["manual_review_required"]]
+    summary = {
+        "scope": "Point-in-time upstream activity signals; not Hanzo users, unique people, adoption, or revenue.",
+        "stars_total": sum(t["stars_live"] for t in targets_out),
+        "forks_total": sum(t["forks_live"] for t in targets_out),
+        "license_distribution": dict(sorted(Counter(t["license_spdx"] for t in targets_out).items())),
+        "strategy_distribution": dict(sorted(Counter(t["strategy"] for t in targets_out).items())),
+        "priority_distribution": dict(sorted(Counter(t["priority_tier"] for t in targets_out).items())),
+        "language_distribution": dict(sorted(Counter(t["primary_language"] for t in targets_out).items())),
+        "rust_projects": sum(t["primary_language"] == "Rust" for t in targets_out),
+        "open_core_boundary_count": len(boundaries),
+        "manual_license_review_count": len(manual_reviews),
+        "manual_license_review_repos": sorted(t["repo"] for t in manual_reviews),
+        "archived_count": sum(t["is_archived"] for t in targets_out),
+        "superseded_upstream_count": sum(t["dependency_status"] == "do-not-depend" for t in targets_out),
+        "managed_hosting_candidates": sum(t["strategy"] == "managed-hosting" for t in targets_out),
+        "managed_hosting_qualified_count": sum(
+            t["hosting_qualification"] is not None and t["hosting_qualification"]["status"] == "qualified"
+            for t in targets_out
+        ),
+        "shipping_qualified_count": sum(t["shipping_qualified"] for t in targets_out)
+    }
 
     return {
-        "schema_version": "1.0.0",
+        "schema_version": "1.1.0",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_hip": "HIP-1418",
         "total_targets": len(targets_out),
@@ -1608,6 +1753,8 @@ def build_registry() -> Dict[str, Any]:
                 "authoritative services."
             ),
             "eligible_licenses": ["MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0"],
+            "qualification_scope": "Repository license evidence only; transitive dependencies, assets, and model weights require separate qualification before shipping or hosting.",
+            "application_ownership": ownership(app_catalog),
             "preferred_systems_language": "Rust",
             "allowed_strategies": [
                 "upstream-contribution",
@@ -1631,7 +1778,8 @@ def build_registry() -> Dict[str, Any]:
         "highest_priority_communities": HIGHEST_PRIORITY_COMMUNITIES,
         "categories": categories_out,
         "targets": targets_out,
-        "commercial_gaps": COMMERCIAL_GAPS,
+        "summary": summary,
+        "commercial_gaps": gaps_out,
         "excluded_projects": excluded_out,
     }
 
@@ -1644,9 +1792,15 @@ def main() -> int:
         default=OUTPUT_PATH,
         help="Path to write oss-ecosystem-targets.json (default: repo root)",
     )
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Rebuild mappings and derived counts from committed metadata without GitHub calls",
+    )
     args = parser.parse_args()
 
-    registry = build_registry()
+    previous = json.loads(OUTPUT_PATH.read_text(encoding="utf-8")) if args.offline else None
+    registry = build_registry(previous)
     args.output.write_text(
         json.dumps(registry, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",

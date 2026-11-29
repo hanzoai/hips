@@ -5,15 +5,19 @@ from collections import Counter
 from pathlib import Path
 import re
 
+from ecosystem import ownership
+
 root = Path(__file__).resolve().parents[1]
 doc = json.loads((root / "app-catalog.json").read_text())
 apps = doc["apps"]
 
 assert doc["brand"] == "Hanzo AI", "brand must be Hanzo AI"
+assert doc["schema_version"] == "1.2.0", "unsupported app catalog schema"
 assert doc["initial_count"] == len(apps) == 99, "initial catalog must contain 99 apps"
 assert [a["number"] for a in apps] == list(range(1, 100)), "nonsequential numbering"
 assert len({a["id"] for a in apps}) == len({a["hip"] for a in apps}) == 99, "duplicate app ID or HIP"
 assert sorted(Counter(a["suite"] for a in apps).values()) == [9] * 11, "suite count"
+ownership(doc)
 
 founders = doc.get("founders")
 assert isinstance(founders, dict), "missing founders metadata"

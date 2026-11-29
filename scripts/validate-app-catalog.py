@@ -24,6 +24,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from ecosystem import ownership
+
 VALID_STATUS = {"live", "beta"}
 ISSUE_BASE = 589
 EXPECTED_COUNT = 99
@@ -35,6 +37,13 @@ DISALLOWED_LICENSES = ("bsd", "lgpl", "gpl", "mpl", "isc")
 def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     findings: list[str] = []
+
+    if catalog.get("schema_version") != "1.2.0":
+        errors.append("unsupported app-catalog schema_version")
+    try:
+        ownership(catalog)
+    except AssertionError as exc:
+        errors.append(f"invalid application ownership: {exc}")
 
     apps = catalog.get("apps")
     if not isinstance(apps, list):

@@ -127,6 +127,28 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | 98 | Hanzo Simulate | [HIP-1469](./hip-1469-hanzo-simulate.md) | dimforge/rapier; bevyengine/bevy | Apache-2.0 |
 | 99 | Hanzo Maps | [HIP-1470](./hip-1470-hanzo-maps.md) | maplibre/maplibre-rs | Apache-2.0 |
 
+#### 1.1 Canonical application ownership
+
+`app-catalog.json.ownership` is the machine-readable authority for mapping upstream ecosystems onto Hanzo products. Tasks is the sole durable execution plane. Flow owns workflow composition and automation. Bot is the application; agents are runtime primitives. Library replaces Assets. CRM incorporates Sales and Fundraise. Commerce includes ecommerce, POS and billing. HR incorporates recruitment. eSign replaces Sign while preserving compatibility.
+
+| Legacy concept | Canonical application | Treatment |
+|---|---|---|
+| Agents | Bot | Runtime primitive, not a second application |
+| Jobs | Tasks | Durable execution plane |
+| Auto | Flow | Workflow composition and automation |
+| Scheduler | Flow | Scheduled workflow composition |
+| Assets | Library | Canonical rename |
+| Sign | eSign | Canonical rename with compatibility |
+| POS | Commerce | Capability |
+| ecommerce | Commerce | Capability |
+| Billing | Commerce | Capability |
+| Campaigns | Marketing | Product consolidation |
+| Recruit | HR | Product consolidation |
+| Sales | CRM | Product consolidation |
+| Fundraise | CRM | Product consolidation |
+
+This mapping overlay does not renumber, remove, or reroute the initial 99 catalog entries. Legacy IDs and routes remain compatibility surfaces until a separately reviewed catalog migration. New upstream mappings, campaigns, and product projections MUST use canonical IDs and MUST NOT duplicate a canonical owner. `library` and `esign` identify canonical product concepts; their use in an ecosystem mapping is not an availability claim.
+
 ### 2. Shared contracts
 
 Every app MUST use HIP-0528 manifests, HIP-0504 components and HIP-1415 declarative UI, HIP-1337 workspace/files, HIP-0118 tenant isolation, HIP-0300 typed MCP, HIP-1064 Flow and HIP-1062 durable workflow execution where applicable. Browser execution MUST prefer portable native WASM with WebGPU capability detection; native-only features MUST be labeled and optionally delegated to authorized execution. No mandatory VM for direct web apps. Apps MUST reuse canonical backend records, enforce authorization on commands, preserve import/export and support versioned modifications and rollback. Personal and organization data MUST be isolated on scope changes. The app shell is not a second operating system distribution.
@@ -142,6 +164,14 @@ Founders Edition (`status: active`): USD 99 one-time for a named user's perpetua
 ### 5. Acquisition and conformance
 
 One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-99 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 99.
+
+#### 5.1 Open-source ecosystem acquisition
+
+`oss-ecosystem-targets.json` qualifies upstream opportunities; it is not the Hanzo product catalog and does not establish an integration, deployment, partnership, user community, or revenue. `ecosystem-campaigns.json` links each campaign to a pinned upstream revision, repository license boundary, canonical Hanzo products, existing integration evidence, required Tasks work, maintainer and community engagement, acquisition channels, demonstration, installation and migration paths, Commerce-backed landing page, compatibility monitoring, and activation, retention, and conversion events. The relationship between upstream projects and Hanzo products is many-to-many.
+
+Repository SPDX or license-file evidence does not qualify transitive dependencies, assets, or model weights. Open-core packages and paths require explicit exclusion and package-level review. Archived upstreams remain historical references and MUST NOT become active engineering dependencies. Commercial-gap statements remain research hypotheses until substantiated. Stars and forks are aggregate upstream activity signals, not unique users or transferable customers.
+
+A campaign MUST label unverified support, missing demonstrations, planned pages, and uninstrumented events honestly. Promotion requires reproducible integration tests, a working user-facing demonstration, installation and migration documentation, operational acceptance where hosting is offered, and receipts for the exact revision. Installation, activation, retention, and paid conversion are separate measured events; no campaign may infer them from repository activity.
 
 ### 6. Application directory, presentation and personal rail
 
