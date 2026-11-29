@@ -23,7 +23,7 @@ A numbered, stable catalog prevents duplicate concepts, incompatible application
 
 ### 1. Catalog
 
-Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. The JSON catalog at the repository root is the machine-readable projection of this table. The status is unverified until a signed release receipt establishes it.
+Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/<id>`, application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 89 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
 
 | # | App | Canonical HIP | Source foundation | License evidence |
 |---:|---|---|---|---|
@@ -135,9 +135,9 @@ Every app MUST use HIP-0528 manifests, HIP-0504 components and HIP-1415 declarat
 
 A catalog entry MUST NOT be marked available without a real launch target, executable artifact digest, supported target matrix, versioned command schema, reproducible acceptance tests, access-control tests, license/SBOM review under HIP-0074 and HIP-0137, and user-facing documentation. Beta and preview require functioning scoped experiences and documented limitations; planned means not yet usable. A private source, unrecognized license, or AGPL service is not permissive OSS. Prefer MIT/Apache-2.0; retain attribution and review transitive dependencies, codecs, models and assets. Independently implement restricted integrations or obtain legal approval; do not imply relicensing. Source mappings are candidate foundations, not dependency locks.
 
-### 4. Founders launch
+### 4. Founders launch and progressive beta unlock
 
-Proposed Cyber Monday offer: USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Before sale the actual terms, refund behavior, jurisdictional disclosures and payment-to-entitlement receipts MUST be approved and tested; no live billing change is authorized by this draft. Do not advertise 99 available apps until all 99 qualify. A release-index backed count MUST be visible on the catalog and checkout, and the offer MUST clearly say as released if fewer qualify.
+Founders Edition (`status: active`): USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Unshipped applications in the initial 99 are admitted through the `/beta` progressive unlock program (`initial_picks: 3`, `daily_unlock_rate: 1`, `controlled_admission: true`), keyed by per-principal feature flags (`beta.<id>`). Do not advertise 99 live apps until all 99 qualify; the catalog and checkout MUST surface the verified live vs. beta count from `app-catalog.json` (`10 live / 89 beta`) and clearly label remaining applications as beta / as released.
 
 ### 5. Acquisition and conformance
 
