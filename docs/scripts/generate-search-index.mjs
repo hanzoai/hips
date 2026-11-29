@@ -32,7 +32,7 @@ function main() {
       const { data, content: body } = matter(content);
 
       const hipMatch = file.match(/hip-(\d+)/);
-      const hipNumber = data.hip || (hipMatch ? parseInt(hipMatch[1], 10) : null);
+      const hipNumber = (hipMatch ? parseInt(hipMatch[1], 10) : null) ?? data.hip ?? null;
       const slug = file.replace(/\.mdx?$/, '');
 
       // Convert Date objects
