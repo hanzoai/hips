@@ -577,6 +577,11 @@ for durable orchestration without putting tensors in history. A new
 foundation checkpoint is a research artifact until model release gates
 are met. No parameter target is a trained model or a cost guarantee.
 
+### §16 Evolutionary training profile
+
+HIP-1401/1403 campaigns submit training as existing jobs/activities, not a second train service. Pin genome, parent checkpoint, training split, teacher mixture, objective, backbone, optimizer and seed. Checkpoint inheritance requires verified compatibility and permitted lineage; a frozen-backbone run proves weights unchanged. Reject disallowed data purposes and cache reuse; independent validation and sealed qualification cannot provide gradient, teacher, calibration or adaptive feedback. Capture preprocessing, teacher, cache, failed and resumed work in HIP-1334 and usage receipts. Promotion still requires the existing publish gate, native serving qualification when applicable and rollback. No new endpoint or implementation status is asserted.
+
+
 ## Rationale
 
 One endpoint puts every training call behind the gateway's bearer and org (§9). The
