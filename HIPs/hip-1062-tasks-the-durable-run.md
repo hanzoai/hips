@@ -201,6 +201,11 @@ Any new wire projection or lifecycle event MUST be explicitly specified,
 implemented and tested before being advertised. Existing endpoint and fee
 semantics are unchanged.
 
+### Persistent research workflows
+
+The HIP-1403 research controller is a consumer of this workflow engine, supervised by hanzod, not a second scheduler. Campaign manifest/strategy/archive data remain research artifacts (HIP-1334); durable activity and event history remain here. Bind a campaign to one logical workflow; use stable trial IDs, distinct attempt IDs, recorded random/clock values, fenced resource leases and idempotent submission, checkpoint, finalization and usage settlement. On restart reconcile leases, committed artifacts and pending attempts before issuing work. Resume within remaining authorized budget; provider quota or loss of the interactive agent pauses/retries affected activities according to policy, not the entire durable service. Test controller crash, worker crash, preemption, offline sync, partial upload, stale lease, duplicate events and cancel with no duplicate logical completion/charge. No new workflow route or implementation status is asserted.
+
+
 ## Rationale
 
 The alternative to a relay is to model the engine's surface in cloud and translate.
