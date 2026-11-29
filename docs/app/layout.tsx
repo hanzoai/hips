@@ -78,7 +78,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             }}
             theme={{
               enabled: true,
-              defaultTheme: 'system',
+              defaultTheme: 'dark',
               storageKey: 'hanzo-hips-theme',
             }}
           >

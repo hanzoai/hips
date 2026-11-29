@@ -78,8 +78,6 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-purple-500/5" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-foreground/5 via-transparent to-transparent" />
         <div className="container relative max-w-6xl mx-auto px-4">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-6">
@@ -88,7 +86,7 @@ export default function HomePage() {
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
               Hanzo{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/60">
+              <span className="text-foreground">
                 Improvement Proposals
               </span>
             </h1>
@@ -98,7 +96,7 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href="/docs/hip-0000-hanzo-ai-architecture-framework"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
               >
                 Start with the architecture
                 <ArrowRight className="size-4" />
@@ -107,7 +105,7 @@ export default function HomePage() {
                 href="https://github.com/hanzoai/hips"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border font-medium hover:bg-muted transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors"
               >
                 View on GitHub
               </a>
@@ -218,7 +216,7 @@ export default function HomePage() {
                           {category.hips.length} HIPs
                         </span>
                         <span className="text-muted-foreground">
-                          HIP-{category.range[0]} to HIP-{category.range[1]}
+                          HIP-{String(category.range[0]).padStart(4, "0")}–{String(category.range[1]).padStart(4, "0")}
                         </span>
                       </div>
                     </div>
@@ -236,7 +234,7 @@ export default function HomePage() {
         <section className="py-20">
           <div className="container max-w-6xl mx-auto px-4">
             <div className="flex items-center justify-between mb-8">
-              <h2 className="text-3xl font-bold">Recent Proposals</h2>
+              <h2 className="text-3xl font-bold">Latest HIP numbers</h2>
               <Link
                 href="/docs"
                 className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -288,7 +286,7 @@ export default function HomePage() {
               href="https://docs.hanzo.ai/docs/contributing"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
             >
               Read Contributing Guide
             </a>
@@ -296,7 +294,7 @@ export default function HomePage() {
               href="https://discord.gg/XthHQQj"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border font-medium hover:bg-muted transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors"
             >
               Join Discord
             </a>

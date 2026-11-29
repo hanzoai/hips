@@ -36,15 +36,17 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <LogoWithText size={18} />
+          <LogoWithText size={24} />
         </Link>
-        <nav className="hidden items-center gap-4 text-sm md:flex">
+        <nav aria-label="Standards navigation" className="hidden items-center gap-3 text-sm lg:flex">
           <Link href="/docs" className="text-muted-foreground transition-colors hover:text-foreground">
             Proposals
           </Link>
+          <Link href="/#reading-paths-heading" className="text-muted-foreground hover:text-foreground">Architecture</Link>
+          <a href="https://hanzo.ai" className="text-muted-foreground hover:text-foreground">Hanzo AI ↗</a>
           <a
             href="https://docs.hanzo.ai/docs/contributing"
             target="_blank"
@@ -63,11 +65,11 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
             <ExternalLink className="h-3 w-3" />
           </a>
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
             onClick={handleSearchClick}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            title="Search (⌘K)"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            aria-label="Search proposals" title="Search (⌘K)"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -76,7 +78,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
               href="https://discord.gg/XthHQQj"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+              className="hidden h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:inline-flex"
               title="Join Discord"
             >
               <MessageSquare className="h-4 w-4" />
@@ -87,17 +89,17 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
               href="https://github.com/hanzoai/hips/fork"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:inline-flex"
+              className="hidden h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:inline-flex"
               title="Fork to contribute"
             >
               <GitFork className="h-4 w-4" />
             </a>
           )}
           <a
-            href="https://github.com/hanzoai"
+            href="https://github.com/hanzoai/hips"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="GitHub"
           >
             <GitHubIcon className="h-4 w-4" />
@@ -106,7 +108,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
             href="https://x.com/hanaboroshi"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="hidden md:inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             title="X (Twitter)"
           >
             <XIcon className="h-4 w-4" />
@@ -115,7 +117,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
           {showBrowse && (
             <Link
               href="/docs"
-              className="inline-flex h-8 items-center justify-center rounded-md bg-foreground px-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
+              className="inline-flex h-8 items-center justify-center rounded-full bg-foreground px-3 text-sm font-medium text-background transition-colors hover:bg-foreground/90"
             >
               Browse
             </Link>

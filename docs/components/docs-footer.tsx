@@ -1,151 +1,27 @@
-'use client';
-
 import Link from 'next/link';
-import { Logo } from './logo';
+import { LogoStatic } from './logo';
+
+const groups = [
+  ['Standards', [['All proposals','/docs'],['Architecture','/#reading-paths-heading'],['Application ecosystem','/#application-ecosystem'],['Source','https://github.com/hanzoai/hips']]],
+  ['Explore Hanzo', [['Hanzo AI','https://hanzo.ai'],['Team','https://hanzo.ai/team'],['Dev','https://hanzo.ai/dev'],['Studio','https://hanzo.ai/studio'],['Cloud','https://hanzo.ai/cloud'],['Science','https://hanzo.ai/science']]],
+  ['Developers', [['Documentation','https://docs.hanzo.ai'],['API','https://api.hanzo.ai'],['Research','https://hanzo.ai/research'],['Blog','https://hanzo.blog'],['Contribute','https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md']]],
+  ['Community', [['GitHub','https://github.com/hanzoai'],['Discord','https://discord.gg/XthHQQj'],['X / Twitter','https://x.com/hanaboroshi'],['Lux Network','https://lux.network'],['Zoo Labs','https://zoo.ngo']]],
+] as const;
 
 export function DocsFooter() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border bg-card/30 mt-auto">
-      <div className="container mx-auto px-4 py-12">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
-          {/* Categories */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4 text-sm">Categories</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Core Infrastructure
-                </Link>
-              </li>
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Interface Standards
-                </Link>
-              </li>
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Agent Frameworks
-                </Link>
-              </li>
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Model Standards
-                </Link>
-              </li>
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Security & Trust
-                </Link>
-              </li>
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Compute Marketplace
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Documentation */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4 text-sm">Documentation</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/docs" className="text-muted-foreground hover:text-foreground transition-colors">
-                  All Proposals
-                </Link>
-              </li>
-              <li>
-                <a href="https://docs.hanzo.ai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Developer Docs
-                </a>
-              </li>
-              <li>
-                <a href="https://docs.hanzo.ai/docs/contributing" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Contributing Guide
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/hanzoai/hips" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  GitHub
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Ecosystem */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4 text-sm">Ecosystem</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="https://hanzo.ai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Hanzo AI
-                </a>
-              </li>
-              <li>
-                <a href="https://api.hanzo.ai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Hanzo API
-                </a>
-              </li>
-              <li>
-                <a href="https://lux.network" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Lux Network
-                </a>
-              </li>
-              <li>
-                <a href="https://zoo.ngo" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Zoo Labs
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Community */}
-          <div>
-            <h3 className="font-semibold text-foreground mb-4 text-sm">Community</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <a href="https://github.com/hanzoai" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a href="https://x.com/hanaboroshi" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  X / Twitter
-                </a>
-              </li>
-              <li>
-                <a href="https://discord.gg/XthHQQj" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Discord
-                </a>
-              </li>
-            </ul>
-          </div>
+    <footer className="mt-auto border-t border-border bg-muted/20">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="mb-10 flex flex-col gap-3">
+          <Link href="/" className="w-fit" aria-label="Hanzo HIPs home"><LogoStatic size={24} text="Hanzo" /></Link>
+          <p className="text-sm text-muted-foreground">Open Intelligence. Open standards.</p>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-border pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          {/* Brand */}
-          <div className="flex items-center gap-3">
-            <Logo size={20} />
-            <span className="text-sm text-muted-foreground">
-              &copy; {currentYear} Hanzo AI. Released under CC0.
-            </span>
-          </div>
-
-          {/* Status */}
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <a
-              href="https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors"
-            >
-              Contribute
-            </a>
-          </div>
+        <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4">
+          {groups.map(([title, links]) => <div key={title}><h2 className="mb-3 text-sm font-semibold">{title}</h2><ul className="space-y-2 text-sm">{links.map(([label, href]) => <li key={label}><Link href={href} className="text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4">{label}</Link></li>)}</ul></div>)}
+        </nav>
+        <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
+          <span>© {new Date().getFullYear()} Hanzo AI. Proposals released under CC0.</span>
+          <div className="flex gap-4"><a href="https://hanzo.ai/privacy">Privacy</a><a href="https://hanzo.ai/trust">Trust</a><a href="https://github.com/hanzoai/hips/blob/main/LICENSE">License</a></div>
         </div>
       </div>
     </footer>

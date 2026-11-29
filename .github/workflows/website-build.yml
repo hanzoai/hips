@@ -1,0 +1,26 @@
+name: website build
+
+on:
+  pull_request:
+    paths: ['HIPs/**', 'docs/**', 'reading-paths.json', 'app-catalog.json', 'vocabulary.json', '.github/workflows/website-build.yml']
+  workflow_dispatch:
+
+jobs:
+  website-build:
+    runs-on: [linux-amd64]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate static export before deployment
+        run: |
+          set -euo pipefail
+          corepack enable
+          cd docs
+          pnpm install --frozen-lockfile
+          pnpm build
+          test -f out/index.html
+          grep -Fq 'Everything works together' out/index.html
+          grep -Eq '99(<!-- -->)? applications' out/index.html

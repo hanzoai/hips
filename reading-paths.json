@@ -32,7 +32,7 @@
     ]
   },
   {
-    "title": "3. Execute durable work",
+    "title": "3. Put intelligence to work",
     "description": "Compose agents, tools, graphs, triggers and recovery without duplicating the runtime.",
     "hips": [
       9,
@@ -49,7 +49,7 @@
     ]
   },
   {
-    "title": "4. Use and extend the operating system",
+    "title": "4. Build on Hanzo OS",
     "description": "Understand placement, native and web execution, application shells and generated interfaces.",
     "hips": [
       1414,
@@ -62,7 +62,7 @@
     ]
   },
   {
-    "title": "5. Create with editable applications",
+    "title": "5. Create without boundaries",
     "description": "Learn the shared project model, studio, design, image, video and real-time audio editors.",
     "hips": [
       1406,
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "title": "6. Run a personal or agentic business",
+    "title": "6. Work better together",
     "description": "Workspaces, collaboration, CRM, commerce, company operations and entitlements.",
     "hips": [
       521,
@@ -94,7 +94,7 @@
     ]
   },
   {
-    "title": "7. Operate infrastructure and sovereign compute",
+    "title": "7. Run intelligence anywhere",
     "description": "Build the cloud, durable data, isolated hosts, network, verified capacity and metering.",
     "hips": [
       117,
@@ -112,7 +112,7 @@
     ]
   },
   {
-    "title": "8. Research, evaluate and improve",
+    "title": "8. Discover and evolve",
     "description": "Train models, qualify evidence, reproduce discoveries and evolve the system safely.",
     "hips": [
       1333,
@@ -128,7 +128,7 @@
     ]
   },
   {
-    "title": "9. Contribute and govern",
+    "title": "9. Build an open future",
     "description": "Learn open-source ownership, release practices, security, and sustainability.",
     "hips": [
       135,
@@ -141,6 +141,13 @@
       201,
       251,
       1405
+    ]
+  },
+  {
+    "title": "10. Everything works together",
+    "description": "Explore the complete application ecosystem, connected by shared intelligence, knowledge, agents and infrastructure.",
+    "hips": [
+      1418
     ]
   }
 ]
