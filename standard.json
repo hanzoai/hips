@@ -1,7 +1,30 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "name": "Hanzo OS Specification",
-  "version": "1.2.0",
+  "version": "1.3.0",
+  "architecture": {
+    "master_hip": "0000",
+    "status": "living-map",
+    "layers": [
+      {"id": "hanzo", "name": "hanzo — Open Intelligence", "owns": "Customer-facing intelligence ecosystem and economic architecture", "hips": ["0000", "1418", "1472", "1473", "1474"]},
+      {"id": "hanzo-os", "name": "hanzo os", "owns": "One runtime environment; PersonalOS and BusinessOS are scoped workspace profiles", "hips": ["1414", "1400", "0528", "0504", "1415"]},
+      {"id": "application-environment", "name": "Application environment", "owns": "hanzo app, hanzo bot, hanzo team and the 99-application catalog", "hips": ["1418", "1107", "1048", "1419", "0528"]},
+      {"id": "economic-production", "name": "Economic production", "owns": "hanzo dev, hanzo science, hanzo cyber as a composition of security capabilities, and hanzo commerce", "hips": ["1330", "1404", "1403", "0054", "0210", "1343", "1220", "0018"]},
+      {"id": "knowledge", "name": "Knowledge", "owns": "hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context; a dedicated ontology owner remains outstanding", "hips": ["0522", "1198", "1260", "0526", "0026", "0527"]},
+      {"id": "intelligence", "name": "Intelligence", "owns": "Enso routing, Kai decisions, Zen generation, agents, tools and events", "hips": ["0039", "0510", "1332", "0009", "0010", "0300", "1213", "0132", "1190", "1347"]},
+      {"id": "execution", "name": "Execution", "owns": "hanzo cloud, inference, compute, storage and sandboxes", "hips": ["0117", "1230", "0043", "0121", "1342", "1343", "1325", "1104", "1165", "1337", "1146"]},
+      {"id": "coordination", "name": "Coordination", "owns": "hanzo network, verification and proposed settlement; $AI remains subject to technical and legal evidence", "hips": ["0024", "0001", "0096", "0901", "0097", "1173"]}
+    ],
+    "dependency_direction": [
+      "Identity, tenancy, authorization, secrets and audit apply at every boundary.",
+      "Applications compose capabilities and never create parallel identity, catalog, workflow, evidence or billing authorities.",
+      "Intelligence recommends; policy and IAM grant authority.",
+      "Durable execution records outlive interactive sessions.",
+      "Knowledge is tenant-scoped and permission-filtered before retrieval.",
+      "Network participation and reputation do not confer operational or commercial authority."
+    ],
+    "maturity_rule": "HIP status, runtime implementation fields, conformance tests, release artifacts and deployment receipts are separate evidence classes."
+  },
   "hips": [
     "0000",
     "1400",
@@ -11,7 +34,10 @@
     "1404",
     "1414",
     "1418",
-    "1471"
+    "1471",
+    "1472",
+    "1473",
+    "1474"
   ],
   "layers": {
     "specification": {

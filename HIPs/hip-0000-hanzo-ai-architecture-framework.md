@@ -44,6 +44,89 @@ The layers are contracts, not a mandatory synchronous call stack. Interactive
 editing and real-time audio stay local; durable workflows and managed jobs use
 the execution plane. Policies and identity apply at every boundary.
 
+## Canonical architecture
+
+HIP-0000 is the living top-level map for **hanzo — Open Intelligence**. It owns
+terminology, layer boundaries and dependency direction; it does not replace the
+owning HIP for a capability or turn a proposed design into an implementation
+claim. `standard.json.architecture` is the machine-readable projection of this
+map. Existing HIP numbers remain stable.
+
+| Layer | Canonical responsibility | Owning HIPs |
+|---|---|---|
+| **hanzo** | Customer-facing intelligence ecosystem and economic architecture | HIP-0000, HIP-1418, HIP-1472, HIP-1473, HIP-1474 |
+| **hanzo os** | One runtime environment; PersonalOS and BusinessOS are scoped workspace profiles, not competing operating systems | HIP-1414, HIP-1400, HIP-0528, HIP-0504, HIP-1415 |
+| **Application environment** | hanzo app is the interface, hanzo bot the workforce, hanzo team the workplace, and the 99-application catalog is the shared product directory | HIP-1418, HIP-1107, HIP-1048, HIP-1419, HIP-0528 |
+| **Economic production** | hanzo dev implements, hanzo science evaluates, hanzo cyber composes authorized security capabilities, and hanzo commerce owns commercial records and entitlements | HIP-1330, HIP-1404, HIP-1403, HIP-0054, HIP-0210, HIP-1343, HIP-1220, HIP-0018 |
+| **Knowledge** | hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context accumulate organizational knowledge without creating application silos; a dedicated ontology owner remains outstanding | HIP-0522, HIP-1198, HIP-1260, HIP-0526, HIP-0026, HIP-0527 |
+| **Intelligence** | Enso routes, Kai returns structured decisions, Zen generates, and agents, tools and events execute under policy | HIP-0039, HIP-0510, HIP-1332, HIP-0009, HIP-0010, HIP-0300, HIP-1213, HIP-0132, HIP-1190, HIP-1347 |
+| **Execution** | hanzo cloud, inference, compute, storage and sandboxes provide durable and isolated execution | HIP-0117, HIP-1230, HIP-0043, HIP-0121, HIP-1342, HIP-1343, HIP-1325, HIP-1104, HIP-1165, HIP-1337, HIP-1146 |
+| **Coordination** | hanzo network owns authorized coordination, verification and proposed settlement; `$AI` remains subject to its protocol specification, deployment evidence and legal review | HIP-0024, HIP-0001, HIP-0096, HIP-0901, HIP-0097, HIP-1173 |
+
+### Terminology and ownership
+
+- **hanzo ai** is the customer-facing ecosystem. **hanzo os** is its runtime, not
+  a second product catalog.
+- **PersonalOS** and **BusinessOS** are workspace profiles of the same environment.
+- **hanzo app**, **hanzo bot** and **hanzo team** are the interface, workforce and
+  workplace. Launcher and command features belong to the shared application
+  environment rather than separate desktop products.
+- The **99 applications** are catalog entries. `app-catalog.json` records verified
+  live versus beta status; a catalog entry alone is not a release.
+- **Enso** selects intelligence, **Kai** decides, and **Zen** generates. None of
+  them grants permission, changes policy or owns billing.
+- **Agents** are runtime principals. **Tasks** owns durable execution, **Flow**
+  owns workflow composition, and **Bot** owns the persistent agent application.
+- **Hanzo business graph** is permissioned organizational knowledge. Application
+  records remain owned by their canonical backend capabilities.
+- **hanzo network** coordinates authorized resources. Proposed `$AI` economics
+  are not an operational or financial fact without protocol, deployment and
+  legal evidence.
+
+### Dependency direction and invariants
+
+Identity, tenancy, authorization, secrets and audit are foundational and apply
+at every boundary. Applications compose capabilities; they do not create
+parallel identity, catalog, workflow, evidence or billing authorities.
+Intelligence may recommend an action but cannot grant itself authority. Durable
+execution records outlive interactive sessions. Knowledge is tenant-scoped and
+permission-filtered before retrieval. Network participation and reputation never
+confer operational privilege, commercial entitlement or governance authority by
+themselves.
+
+The architecture MUST preserve one identity boundary, one durable event
+architecture, one persistent workforce, one permissioned knowledge layer, one
+design system, one infrastructure architecture and one authoritative backend
+source of truth. Kubernetes-first deployment does not require Docker. Public
+`hanzoai/*` open-source and `hanzo-inc/*` commercial boundaries remain explicit.
+Simulations, drafts, catalog entries and passing unit tests MUST NOT be presented
+as functioning production systems.
+
+### Maturity, evidence and editorial traceability
+
+HIP-1474 owns the canonical product set and product-status map. Its proposed
+`ecosystem-status.json` projection and probe receipts are separate from this layer
+map and from `app-catalog.json`; no product is live merely because it appears in
+either registry.
+
+HIP status, runtime implementation fields and release evidence answer different
+questions. `Final` means the specified thing exists; `implementation-go`,
+`implementation-cpp` and `implementation-rust` record assessed runtime progress;
+an absent field means unassessed. None of these substitutes for a reproducible
+conformance test, signed artifact, supported target or deployment receipt.
+
+`hip-reconciliation.json` records the corpus inventory and outstanding review
+work. `evidence-catalog.json` records benchmark, test, release and inventory
+evidence. `claims-catalog.json` records dated public claims and approval state.
+`editorial-catalog.json` preserves canonical article identity, while
+`traceability-catalog.json` links architecture invariants through owning HIPs,
+implementations, contracts, tests, releases, documentation, publications and
+measurement. `migration-catalog.json` records retired terms and redirects.
+These are projections of the same specification system, not independent product
+databases. Public claims require evidence and leadership approval; historical
+content retains its original meaning and receives explicit correction or
+supersession guidance.
+
 ## Learning order
 
 The guided reading-path catalog in the repository is an editorial projection of

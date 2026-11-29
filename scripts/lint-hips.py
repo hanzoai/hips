@@ -471,6 +471,59 @@ def lint_standard(rep: Report, known: set[int]) -> None:
                 elif int(h) not in known:
                     rep.error("SM001", where, f"hips names HIP-{h}, which does not exist in HIPs/")
 
+    architecture = doc.get("architecture")
+    if not isinstance(architecture, dict):
+        rep.error("SM001", STANDARD, "architecture must be an object")
+    else:
+        if architecture.get("master_hip") != "0000":
+            rep.error("SM001", f"{STANDARD}:architecture", "master_hip must be '0000'")
+        if architecture.get("status") != "living-map":
+            rep.error("SM001", f"{STANDARD}:architecture", "status must be 'living-map'")
+        expected_names = {
+            "hanzo": "hanzo — Open Intelligence",
+            "hanzo-os": "hanzo os",
+            "application-environment": "Application environment",
+            "economic-production": "Economic production",
+            "knowledge": "Knowledge",
+            "intelligence": "Intelligence",
+            "execution": "Execution",
+            "coordination": "Coordination",
+        }
+        master_layers = architecture.get("layers")
+        if not isinstance(master_layers, list) or len(master_layers) != 8:
+            rep.error("SM001", f"{STANDARD}:architecture", "layers must contain exactly eight master layers")
+        else:
+            seen = set()
+            for layer in master_layers:
+                if not isinstance(layer, dict):
+                    rep.error("SM001", f"{STANDARD}:architecture", "master layer must be an object")
+                    continue
+                lid = layer.get("id")
+                if not isinstance(lid, str) or not lid or lid in seen:
+                    rep.error("SM001", f"{STANDARD}:architecture", f"invalid or duplicate layer ID {lid!r}")
+                    continue
+                seen.add(lid)
+                if layer.get("name") != expected_names.get(lid):
+                    rep.error("SM001", f"{STANDARD}:architecture.{lid}", "noncanonical layer name")
+                if not isinstance(layer.get("owns"), str) or not layer["owns"]:
+                    rep.error("SM001", f"{STANDARD}:architecture.{lid}", "missing ownership responsibility")
+                lhips = layer.get("hips")
+                if not isinstance(lhips, list) or not lhips:
+                    rep.error("SM001", f"{STANDARD}:architecture.{lid}", "hips must be a non-empty list")
+                    continue
+                for h in lhips:
+                    if not isinstance(h, str) or not re.fullmatch(r"\d{4}", h):
+                        rep.error("SM001", f"{STANDARD}:architecture.{lid}", f"invalid HIP {h!r}")
+                    elif int(h) not in known:
+                        rep.error("SM001", f"{STANDARD}:architecture.{lid}", f"unknown HIP-{h}")
+            if seen != set(expected_names):
+                rep.error("SM001", f"{STANDARD}:architecture", "noncanonical master layer ID set")
+        direction = architecture.get("dependency_direction")
+        if not isinstance(direction, list) or not direction or not all(isinstance(item, str) and item for item in direction):
+            rep.error("SM001", f"{STANDARD}:architecture", "dependency direction must be nonempty strings")
+        if architecture.get("maturity_rule") != "HIP status, runtime implementation fields, conformance tests, release artifacts and deployment receipts are separate evidence classes.":
+            rep.error("SM001", f"{STANDARD}:architecture", "noncanonical maturity rule")
+
 
 def main() -> int:
     if "--list" in sys.argv:
