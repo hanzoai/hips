@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { source } from '@/lib/source';
 import { statusClass } from '@/lib/status';
+import { ApplicationCatalog } from '@/components/application-catalog';
 
 export function ReadingPaths() {
   const paths = source.getReadingPaths();
@@ -10,7 +11,7 @@ export function ReadingPaths() {
       <p className="text-sm text-muted-foreground mb-6">Follow a guided conceptual sequence or jump to the layer you are building. HIP numbers stay permanent; draft standards are proposed implementation targets, not shipped features.</p>
       <div className="grid gap-4 md:grid-cols-2">
         {paths.map(path => (
-          <section key={path.title} className="rounded-xl border border-border bg-card p-5">
+          <section key={path.title} id={path.hips.includes(1418) ? "application-ecosystem" : undefined} className={`rounded-2xl border border-border bg-card p-5 sm:p-6 scroll-mt-24 ${path.hips.includes(1418) ? "md:col-span-2" : ""}`}>
             <h3 className="font-semibold mb-1">{path.title}</h3>
             <p className="text-sm text-muted-foreground mb-3">{path.description}</p>
             <ul className="space-y-2">
@@ -24,6 +25,7 @@ export function ReadingPaths() {
                 </li>
               ))}
             </ul>
+            {path.hips.includes(1418) && <ApplicationCatalog />}
           </section>
         ))}
       </div>
