@@ -25,9 +25,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 168 |
-| C++ | 1 | 2 | 0 | 369 |
-| Rust | 10 | 32 | 1 | 329 |
+| Go | 148 | 52 | 4 | 169 |
+| C++ | 1 | 2 | 0 | 370 |
+| Rust | 10 | 32 | 1 | 330 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -403,6 +403,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1471](./HIPs/hip-1471-workspace-blueprint.md) | Workspace Blueprint — The Versioned Sovereign Worksp... | Standards Track | Interface | Draft | - | - | - |
 | [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | Decentralized Intelligence Factory and Proof of Usef... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1473](./HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, U... | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1474](./HIPs/hip-1474-canonical-ecosystem-architecture-product-status-map.md) | Canonical Ecosystem Architecture and Product-Status Map | Standards Track | Core | Draft | - | - | - |
 
 ## HIP Process
 
@@ -515,10 +516,10 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | | Required by | |
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
-| [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
+| [HIP-0139](./HIPs/hip-0139-capability.md) | 139 | Capability |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 134 | The Hanzo Plugin Contract |
 | [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 133 | Identity & Access Management Standard |
-| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 54 | Hanzo AI — Application Catalog and Launch Contract |
+| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 55 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
 
@@ -533,12 +534,12 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 14 | What Is Public |
 | [HIP-0077](./HIPs/hip-0077-mesh-identity-gossip-and-payments.md) | 12 | Mesh Identity, Gossip & Payments (PQ) |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
+| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 9 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 9 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 9 | Responsible AI Principles and Commitments |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 8 | Kai — The Decision Model and the Decision Plane |
-| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 8 | Hanzo AI Architecture & Framework |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
 | [HIP-0079](./HIPs/hip-0079-q-chain-finality-blocks.md) | 8 | Q-Chain — Quasar Finality Block Standard |
 | [HIP-0078](./HIPs/hip-0078-z-chain-pq-identity-rollup.md) | 8 | Z-Chain — Post-Quantum Identity & Attestation Rollup |
@@ -554,6 +555,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 6 | CI/CD Build System Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
+| [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 5 | Resource Surface Standard — Generated REST over ZAP |
@@ -561,7 +563,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) | 5 | Event — The Product Analytics Plane |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 5 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
-| [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 5 | Hanzo OS Conformance & Specification Manifest |
 
 ### The capabilities
 
