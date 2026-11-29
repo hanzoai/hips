@@ -48,7 +48,7 @@ Before executing a confirmatory experiment, a research agent MUST register an im
 
 ### 2. Sandboxed Experimental Execution
 
-All autonomous research experiments MUST execute under Harness supervision (`hanzoai/kata`) inside isolated Sandbox environments (`hanzoai/visor`, HIP-1172):
+All autonomous research experiments MUST execute under durable research supervision (§8), with Harness (`hanzoai/kata`) where agent execution is required, inside isolated Sandbox environments (`hanzoai/visor`, HIP-1172):
 
 - **Determinism & Environment Capture**: Container image digest, dependency lockfile digest, random seeds, hardware profile, and input dataset digests MUST be captured in the `Run` record (HIP-1145, HIP-1334).
 - **Network & Data Isolation**: Confirmatory runs MUST NOT have access to private holdout labels, external uncontrolled web endpoints, or production credentials.
@@ -59,7 +59,7 @@ All autonomous research experiments MUST execute under Harness supervision (`han
 A `Claim` produced by an autonomous research run MUST remain in `unreplicated` state until independent replication succeeds:
 
 1. **Clean-Room Replay**: An independent replication agent or verifier MUST re-execute the experiment from the recorded `Artifact` and `Dataset` digests in a fresh Visor sandbox without sharing mutable state with the proposing agent.
-2. **Statistical Agreement**: Replicated metrics MUST satisfy the pre-registered `gate_ref` thresholds and remain within the declared confidence interval of the original run.
+2. **Statistical Agreement**: Replicated metrics MUST satisfy the pre-registered `gate_ref` thresholds and replication agreement criterion (see §7); confidence-interval overlap alone is insufficient.
 3. **Qualification & XP**: Only after independent replication succeeds MAY the claim be promoted to `replicated` status and become eligible for `science` domain XP projection under HIP-1402.
 
 ### 4. Retraction & Correction Protocol
@@ -72,9 +72,9 @@ A `Claim` produced by an autonomous research run MUST remain in `unreplicated` s
 
 When an evolutionary loop modifies `research.protocol` (hypothesis generation, experimental design, or search scheduling under HIP-1401), the modified research agent MUST be evaluated using Level 2 Evolutionary Fitness (HIP-0000):
 
-- **Research Yield ($Y_R$)**: $\Delta H_{\text{verified}} / C_{\text{total\_research}}$, where $\Delta H_{\text{verified}}$ counts only independently replicated gains and $C_{\text{total\_research}}$ includes all failed, exploratory, and replication runs.
+- **Research Yield ($Y_R$)**: $\Delta H_{\text{verified}} / C_{\text{total\_research}}$, where $\Delta H_{\text{verified}}$ measures the magnitude of independently replicated gains and $C_{\text{total\_research}}$ includes all failed, exploratory, and replication runs.
 - **Successor Research Lift ($L_R$)**: $Y_R(\text{successor}) / Y_R(\text{predecessor})$.
-- Promotion of a successor research protocol to Stage E5 (HIP-0000 Appendix B) MUST require sustained $L_R > 1.0$ across independent, prospectively frozen evaluation suites with zero degradation in replication rate.
+- Promotion of a successor research protocol to production MUST require sustained $L_R > 1.0$ across independent, prospectively frozen evaluation suites with zero degradation in replication rate.
 
 ### 6. Provider-neutral research integrity
 
