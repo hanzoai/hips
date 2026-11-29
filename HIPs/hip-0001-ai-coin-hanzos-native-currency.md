@@ -16,7 +16,7 @@ updated: 2026-11-27
 
 This proposal defines the `$AI` coin, Hanzo Network's native Layer-1 cryptocurrency that powers the open AI compute economy. `$AI` serves as native gas and settlement currency on Hanzo Network (`Chain ID 36963` mainnet / `36962` testnet), incentivizes compute providers and validators via Proof of AI (PoAI), enables AI service payments, and governs the Hanzo Network protocol.
 
-**Canonical Tokenomics (Reconciled November 16, 2026)**: The earlier draft parameter of `1,000,000,000 $AI` (1B) on an L2 ERC-20 is superseded by the canonical native L1 supply specification below (`2,000,000,000,000 $AI` hard cap = `1T` DAO + `1T` Proof of AI mining and validator rewards).
+The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`1T` fixed genesis DAO allocation + `1T` Proof of AI mining and validator pool), superseding the earlier 1B L2 ERC-20 draft.
 
 ## Specification
 
@@ -176,24 +176,23 @@ class ProofOfCompute:
 ### Emission Schedule
 
 ```python
-def calculate_annual_emission(year):
-    """
-    Deflationary emission with 4-year halving cycles
-    """
-    initial_emission = 100_000_000  # 100M $AI first year
-    halvings = year // 4
-    
-    if halvings >= 5:
-        return 6_250_000  # Minimum emission after 20 years
-    
-    return initial_emission / (2 ** halvings)
+POAI_MINING_POOL = 1_000_000_000_000  # 1T $AI hard-capped mining & validator pool
+ERA_YEARS = 4
 
-# Year 1-4: 100M $AI/year
-# Year 5-8: 50M $AI/year  
-# Year 9-12: 25M $AI/year
-# Year 13-16: 12.5M AI/year
-# Year 17-20: 6.25M $AI/year
-# Year 21+: 6.25M $AI/year (terminal emission)
+def calculate_era_and_annual_emission(era: int) -> tuple[float, float]:
+    """
+    4-year halving eras bounded strictly by the 1T $AI PoAI pool:
+    Era k cap = POOL * 2^-(k+1); zero terminal inflation beyond the 2T hard cap.
+    """
+    era_cap = POAI_MINING_POOL * (2 ** -(era + 1))
+    return era_cap, era_cap / ERA_YEARS
+
+# Era 0 (Years 1-4):   500B $AI era cap  (~125B $AI/year)
+# Era 1 (Years 5-8):   250B $AI era cap  (~62.5B $AI/year)
+# Era 2 (Years 9-12):  125B $AI era cap  (~31.25B $AI/year)
+# Era 3 (Years 13-16): 62.5B $AI era cap (~15.625B $AI/year)
+# Era 4 (Years 17-20): 31.25B $AI era cap (~7.8125B $AI/year)
+# Asymptotic sum across all eras = 1,000,000,000,000 $AI (no terminal tail emission)
 ```
 
 ### Burn Mechanisms
@@ -270,8 +269,6 @@ Staking Tiers:
 2. **Treasury Reserves**: DAO can provide liquidity
 3. **Dynamic Fees**: Adjust based on network usage
 4. **Burn Rate**: Increases with usage
-
-isms/)
 
 ## Copyright
 

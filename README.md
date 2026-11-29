@@ -32,7 +32,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | Hanzo AI Architecture & Framework | Meta | - | Living | - | - | - |
-| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | AI Token - Hanzo's Native Currency | Standards Track | Core | Final | - | - | - |
+| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | AI Coin - Hanzo Network's Native Currency | Standards Track | Core | Final | - | - | - |
 | [HIP-0002](./HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md) | Hamiltonian Large Language Models (HLLMs) Specification | Standards Track | Core | Final | - | - | - |
 | [HIP-0003](./HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — An Unbuilt Multimodal Model | Standards Track | Core | Draft | - | - | - |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | LLM Gateway - Unified AI Provider Interface | Standards Track | Interface | Final | shipped | - | - |
@@ -524,7 +524,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 16 | Hanzo IAM Authentication Standard |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 16 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 14 | AI Token - Hanzo's Native Currency |
+| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 14 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 14 | What Is Public |
 | [HIP-0077](./HIPs/hip-0077-mesh-identity-gossip-and-payments.md) | 11 | Mesh Identity, Gossip & Payments (PQ) |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
