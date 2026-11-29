@@ -1,14 +1,28 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "initial_count": 99,
-  "availability": "not independently verified",
+  "availability": {
+    "verified_at": "2026-11-29",
+    "live_count": 10,
+    "beta_count": 89,
+    "verification_sources": {
+      "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+      "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d"
+    }
+  },
   "founders": {
-    "status": "proposed",
+    "status": "active",
     "price_usd": 99,
     "billing": "one-time",
     "scope": "named-user first-party applications as released; personal and commercial use",
+    "beta_program": {
+      "initial_picks": 3,
+      "daily_unlock_rate": 1,
+      "controlled_admission": true,
+      "route": "/beta"
+    },
     "excludes": [
       "metered inference",
       "hosted compute",
@@ -23,1258 +37,2414 @@
       "id": "chat",
       "name": "Hanzo Chat",
       "suite": "Intelligence",
+      "summary": "Multi-model AI chat workspace with persistent threads, artifacts, and tool execution.",
       "hip": "HIP-1419",
+      "issue": "https://github.com/hanzo-inc/app/issues/589",
+      "route": "/chat",
+      "site_url": "https://hanzo.ai/chat",
+      "app_url": "https://hanzo.app/chat",
       "source": [
         "hanzoai/chat",
         "hanzoai/engine"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/chat",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/App.tsx (mode: chat; root / on hanzo.app)"
+      }
     },
     {
       "number": 2,
       "id": "bot",
       "name": "Hanzo Bot",
       "suite": "Intelligence",
+      "summary": "Autonomous AI teammates with dedicated wallets, messaging channels, and scoped permissions.",
       "hip": "HIP-1107",
+      "issue": "https://github.com/hanzo-inc/app/issues/590",
+      "route": "/bot",
+      "site_url": "https://hanzo.ai/bot",
+      "app_url": "https://hanzo.app/bot",
       "source": [
         "hanzoai/bot"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/bots",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "5c2afc38fac293965d0d9479bac621e3baeb717d",
+        "entry_point": "web/src/host.tsx (isBotsPath, BotWorkspaceShell; also https://hanzo.bot)"
+      }
     },
     {
       "number": 3,
       "id": "agents",
       "name": "Hanzo Agents",
       "suite": "Intelligence",
+      "summary": "Define, orchestrate, and supervise multi-agent swarms with typed tool policies.",
       "hip": "HIP-1210",
+      "issue": "https://github.com/hanzo-inc/app/issues/591",
+      "route": "/agents",
+      "site_url": "https://hanzo.ai/agents",
+      "app_url": "https://hanzo.app/agents",
       "source": [
         "hanzoai/gen"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.agents",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 4,
       "id": "models",
       "name": "Hanzo Models",
       "suite": "Intelligence",
+      "summary": "Unified local and hosted model hub for discovering, running, and benchmarking weights.",
       "hip": "HIP-1211",
+      "issue": "https://github.com/hanzo-inc/app/issues/592",
+      "route": "/models",
+      "site_url": "https://hanzo.ai/models",
+      "app_url": "https://hanzo.app/models",
       "source": [
         "hanzoai/engine",
         "huggingface/candle"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.models",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 5,
       "id": "memory",
       "name": "Hanzo Memory",
       "suite": "Intelligence",
+      "summary": "Semantic long-term memory with local-first sync and scoped recall across apps.",
       "hip": "HIP-0526",
+      "issue": "https://github.com/hanzo-inc/app/issues/593",
+      "route": "/memory",
+      "site_url": "https://hanzo.ai/memory",
+      "app_url": "https://hanzo.app/memory",
       "source": [
         "hanzoai/memory",
         "loro-dev/loro"
       ],
       "license": "internal; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.memory",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 6,
       "id": "search",
       "name": "Hanzo Search",
       "suite": "Intelligence",
+      "summary": "Hybrid full-text and vector search across workspaces, documents, and code.",
       "hip": "HIP-1147",
+      "issue": "https://github.com/hanzo-inc/app/issues/594",
+      "route": "/search",
+      "site_url": "https://hanzo.ai/search",
+      "app_url": "https://hanzo.app/search",
       "source": [
         "quickwit-oss/tantivy"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.search",
+        "request_route": "/beta",
+        "preview_href": "https://platform.hanzo.ai/search"
+      }
     },
     {
       "number": 7,
       "id": "knowledge",
       "name": "Hanzo Knowledge",
       "suite": "Intelligence",
+      "summary": "Structured org wiki and RAG knowledge bases with live collaborative editing.",
       "hip": "HIP-1260",
+      "issue": "https://github.com/hanzo-inc/app/issues/595",
+      "route": "/knowledge",
+      "site_url": "https://hanzo.ai/knowledge",
+      "app_url": "https://hanzo.app/knowledge",
       "source": [
         "loro-dev/loro",
         "hanzoai/base"
       ],
       "license": "MIT; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.knowledge",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 8,
       "id": "voice",
       "name": "Hanzo Voice",
       "suite": "Intelligence",
+      "summary": "Real-time bidirectional speech interface with low-latency synthesis and transcription.",
       "hip": "HIP-1420",
+      "issue": "https://github.com/hanzo-inc/app/issues/596",
+      "route": "/voice",
+      "site_url": "https://hanzo.ai/voice",
+      "app_url": "https://hanzo.app/voice",
       "source": [
         "hanzoai/voice",
         "RustAudio/cpal"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.voice",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 9,
       "id": "translate",
       "name": "Hanzo Translate",
       "suite": "Intelligence",
+      "summary": "Context-aware neural translation across documents, interfaces, and live conversations.",
       "hip": "HIP-0516",
+      "issue": "https://github.com/hanzo-inc/app/issues/597",
+      "route": "/translate",
+      "site_url": "https://hanzo.ai/translate",
+      "app_url": "https://hanzo.app/translate",
       "source": [
         "hanzoai/engine"
       ],
       "license": "MIT engine; model license review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.translate",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 10,
       "id": "docs",
       "name": "Hanzo Docs",
       "suite": "Office",
+      "summary": "Collaborative rich-text document editor with native OOXML import and export.",
       "hip": "HIP-1421",
+      "issue": "https://github.com/hanzo-inc/app/issues/598",
+      "route": "/docs",
+      "site_url": "https://hanzo.ai/docs",
+      "app_url": "https://hanzo.app/docs",
       "source": [
         "openooxml/betteroffice"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.docs",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 11,
       "id": "sheets",
       "name": "Hanzo Sheets",
       "suite": "Office",
+      "summary": "High-performance spreadsheet engine with formula recalculation and AI data analysis.",
       "hip": "HIP-1422",
+      "issue": "https://github.com/hanzo-inc/app/issues/599",
+      "route": "/sheets",
+      "site_url": "https://hanzo.ai/sheets",
+      "app_url": "https://hanzo.app/sheets",
       "source": [
         "openooxml/betteroffice",
         "ironcalc/IronCalc"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.sheets",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 12,
       "id": "slides",
       "name": "Hanzo Slides",
       "suite": "Office",
+      "summary": "Presentation authoring and deck generation with shared design tokens and themes.",
       "hip": "HIP-1423",
+      "issue": "https://github.com/hanzo-inc/app/issues/600",
+      "route": "/slides",
+      "site_url": "https://hanzo.ai/slides",
+      "app_url": "https://hanzo.app/slides",
       "source": [
         "openooxml/betteroffice"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.slides",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 13,
       "id": "pdf",
       "name": "Hanzo PDF",
       "suite": "Office",
+      "summary": "Native PDF viewer, annotator, form filler, and cryptographic document bundler.",
       "hip": "HIP-1424",
+      "issue": "https://github.com/hanzo-inc/app/issues/601",
+      "route": "/pdf",
+      "site_url": "https://hanzo.ai/pdf",
+      "app_url": "https://hanzo.app/pdf",
       "source": [
         "storytold/pdfcraft",
         "LaurenzV/hayro"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.pdf",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 14,
       "id": "notes",
       "name": "Hanzo Notes",
       "suite": "Office",
+      "summary": "Local-first CRDT notes for rapid capture, backlinks, and offline synchronization.",
       "hip": "HIP-1425",
+      "issue": "https://github.com/hanzo-inc/app/issues/602",
+      "route": "/notes",
+      "site_url": "https://hanzo.ai/notes",
+      "app_url": "https://hanzo.app/notes",
       "source": [
         "loro-dev/loro"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.notes",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 15,
       "id": "whiteboard",
       "name": "Hanzo Whiteboard",
       "suite": "Office",
+      "summary": "Infinite collaborative canvas for diagrams, sticky notes, and visual brainstorming.",
       "hip": "HIP-1426",
+      "issue": "https://github.com/hanzo-inc/app/issues/603",
+      "route": "/whiteboard",
+      "site_url": "https://hanzo.ai/whiteboard",
+      "app_url": "https://hanzo.app/whiteboard",
       "source": [
         "GraphiteEditor/Graphite",
         "linebender/vello"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.whiteboard",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 16,
       "id": "forms",
       "name": "Hanzo Forms",
       "suite": "Office",
+      "summary": "Interactive form and survey builder connected to workspace tables and workflows.",
       "hip": "HIP-1427",
+      "issue": "https://github.com/hanzo-inc/app/issues/604",
+      "route": "/forms",
+      "site_url": "https://hanzo.ai/forms",
+      "app_url": "https://hanzo.app/forms",
       "source": [
         "hanzoai/app",
         "hanzoai/ui"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.forms",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 17,
       "id": "publish",
       "name": "Hanzo Publish",
       "suite": "Office",
+      "summary": "Typesetting and publication studio for books, papers, and print-ready layouts.",
       "hip": "HIP-1428",
+      "issue": "https://github.com/hanzo-inc/app/issues/605",
+      "route": "/publish",
+      "site_url": "https://hanzo.ai/publish",
+      "app_url": "https://hanzo.app/publish",
       "source": [
         "typst/typst",
         "storytold/designcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.publish",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 18,
       "id": "reader",
       "name": "Hanzo Reader",
       "suite": "Office",
+      "summary": "Distraction-free reader for PDFs, papers, ebooks, and annotated research libraries.",
       "hip": "HIP-1429",
+      "issue": "https://github.com/hanzo-inc/app/issues/606",
+      "route": "/reader",
+      "site_url": "https://hanzo.ai/reader",
+      "app_url": "https://hanzo.app/reader",
       "source": [
         "LaurenzV/hayro",
         "storytold/pdfcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.reader",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 19,
       "id": "mail",
       "name": "Hanzo Mail",
       "suite": "Personal",
+      "summary": "End-to-end encrypted email client with AI triage, threads, and org routing.",
       "hip": "HIP-1430",
+      "issue": "https://github.com/hanzo-inc/app/issues/607",
+      "route": "/mail",
+      "site_url": "https://hanzo.ai/mail",
+      "app_url": "https://hanzo.app/mail",
       "source": [
         "hanzoai/mail"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.mail",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 20,
       "id": "calendar",
       "name": "Hanzo Calendar",
       "suite": "Personal",
+      "summary": "Scheduling calendar with availability links, team calendars, and automated reminders.",
       "hip": "HIP-1431",
+      "issue": "https://github.com/hanzo-inc/app/issues/608",
+      "route": "/calendar",
+      "site_url": "https://hanzo.ai/calendar",
+      "app_url": "https://hanzo.app/calendar",
       "source": [
         "hanzoai/calendar"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.calendar",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 21,
       "id": "contacts",
       "name": "Hanzo Contacts",
       "suite": "Personal",
+      "summary": "Unified directory for people, organizations, and agent profiles across workspaces.",
       "hip": "HIP-1432",
+      "issue": "https://github.com/hanzo-inc/app/issues/609",
+      "route": "/contacts",
+      "site_url": "https://hanzo.ai/contacts",
+      "app_url": "https://hanzo.app/contacts",
       "source": [
         "hanzoai/base",
         "hanzoai/ui"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.contacts",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 22,
       "id": "tasks",
       "name": "Hanzo Tasks",
       "suite": "Personal",
+      "summary": "Personal and team task lists linked to durable workflows and issue boards.",
       "hip": "HIP-1160",
+      "issue": "https://github.com/hanzo-inc/app/issues/610",
+      "route": "/tasks",
+      "site_url": "https://hanzo.ai/tasks",
+      "app_url": "https://hanzo.app/tasks",
       "source": [
         "hanzoai/tasks",
         "hanzoai/base"
       ],
       "license": "MIT; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.tasks",
+        "request_route": "/beta",
+        "preview_href": "https://platform.hanzo.ai/tasks"
+      }
     },
     {
       "number": 23,
       "id": "drive",
       "name": "Hanzo Drive",
       "suite": "Personal",
+      "summary": "Encrypted virtual filesystem and cloud drive with versioning and granular sharing.",
       "hip": "HIP-1337",
+      "issue": "https://github.com/hanzo-inc/app/issues/611",
+      "route": "/drive",
+      "site_url": "https://hanzo.ai/drive",
+      "app_url": "https://hanzo.app/drive",
       "source": [
         "hanzoai/vfs",
         "hanzoai/s3"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.drive",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 24,
       "id": "browser",
       "name": "Hanzo Browser",
       "suite": "Personal",
+      "summary": "AI-native browser shell with isolated profiles, privacy controls, and agent automation.",
       "hip": "HIP-1417",
+      "issue": "https://github.com/hanzo-inc/app/issues/612",
+      "route": "/browser",
+      "site_url": "https://hanzo.ai/browser",
+      "app_url": "https://hanzo.app/browser",
       "source": [
         "hanzoai/app"
       ],
       "license": "Apache-2.0 shell; browser license review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.browser",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 25,
       "id": "passwords",
       "name": "Hanzo Passwords",
       "suite": "Personal",
+      "summary": "Zero-knowledge credential and passkey vault backed by org KMS policies.",
       "hip": "HIP-1433",
+      "issue": "https://github.com/hanzo-inc/app/issues/613",
+      "route": "/passwords",
+      "site_url": "https://hanzo.ai/passwords",
+      "app_url": "https://hanzo.app/passwords",
       "source": [
         "hanzoai/vault"
       ],
       "license": "BSD-3-Clause",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.passwords",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 26,
       "id": "journal",
       "name": "Hanzo Journal",
       "suite": "Personal",
+      "summary": "Private encrypted daily journal with structured prompts and local-first storage.",
       "hip": "HIP-1434",
+      "issue": "https://github.com/hanzo-inc/app/issues/614",
+      "route": "/journal",
+      "site_url": "https://hanzo.ai/journal",
+      "app_url": "https://hanzo.app/journal",
       "source": [
         "loro-dev/loro"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.journal",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 27,
       "id": "budget",
       "name": "Hanzo Budget",
       "suite": "Personal",
+      "summary": "Personal and household budgeting with automated categorization and cash-flow projections.",
       "hip": "HIP-1435",
+      "issue": "https://github.com/hanzo-inc/app/issues/615",
+      "route": "/budget",
+      "site_url": "https://hanzo.ai/budget",
+      "app_url": "https://hanzo.app/budget",
       "source": [
         "ironcalc/IronCalc",
         "pola-rs/polars"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.budget",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 28,
       "id": "studio",
       "name": "Hanzo Studio",
       "suite": "Design & Photography",
+      "summary": "Multi-modal creative studio for video, audio, 3D, and AI-directed production.",
       "hip": "HIP-0506",
+      "issue": "https://github.com/hanzo-inc/app/issues/616",
+      "route": "/studio",
+      "site_url": "https://hanzo.ai/studio",
+      "app_url": "https://hanzo.app/studio",
       "source": [
         "hanzoai/flow"
       ],
       "license": "MIT; shared creative runtime",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/studio",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/App.tsx (mode: studio; also https://studio.hanzo.ai)"
+      }
     },
     {
       "number": 29,
       "id": "design",
       "name": "Hanzo Design",
       "suite": "Design & Photography",
+      "summary": "AI-native 2D interface and vector design canvas with live component systems.",
       "hip": "HIP-1416",
+      "issue": "https://github.com/hanzo-inc/app/issues/617",
+      "route": "/design",
+      "site_url": "https://hanzo.ai/design",
+      "app_url": "https://hanzo.app/design",
       "source": [
         "storytold/designcraft",
         "GraphiteEditor/Graphite"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/design",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/App.tsx (mode: design, DesignPane)"
+      }
     },
     {
       "number": 30,
       "id": "image",
       "name": "Hanzo Image",
       "suite": "Design & Photography",
+      "summary": "Non-destructive raster image editor with layer compositing and generative tools.",
       "hip": "HIP-1407",
+      "issue": "https://github.com/hanzo-inc/app/issues/618",
+      "route": "/image",
+      "site_url": "https://hanzo.ai/image",
+      "app_url": "https://hanzo.app/image",
       "source": [
         "storytold/photocraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.image",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 31,
       "id": "photo",
       "name": "Hanzo Photo",
       "suite": "Design & Photography",
+      "summary": "RAW photo library, color grading, and non-destructive developing suite.",
       "hip": "HIP-1436",
+      "issue": "https://github.com/hanzo-inc/app/issues/619",
+      "route": "/photo",
+      "site_url": "https://hanzo.ai/photo",
+      "app_url": "https://hanzo.app/photo",
       "source": [
         "storytold/lightcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.photo",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 32,
       "id": "vector",
       "name": "Hanzo Vector",
       "suite": "Design & Photography",
+      "summary": "Precision vector illustration studio with parametric paths and SVG pipelines.",
       "hip": "HIP-1437",
+      "issue": "https://github.com/hanzo-inc/app/issues/620",
+      "route": "/vector",
+      "site_url": "https://hanzo.ai/vector",
+      "app_url": "https://hanzo.app/vector",
       "source": [
         "storytold/vectorcraft",
         "GraphiteEditor/Graphite"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.vector",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 33,
       "id": "draw",
       "name": "Hanzo Draw",
       "suite": "Design & Photography",
+      "summary": "GPU-accelerated digital painting and sketching canvas with responsive brush engines.",
       "hip": "HIP-1438",
+      "issue": "https://github.com/hanzo-inc/app/issues/621",
+      "route": "/draw",
+      "site_url": "https://hanzo.ai/draw",
+      "app_url": "https://hanzo.app/draw",
       "source": [
         "linebender/vello",
         "image-rs/image"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.draw",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 34,
       "id": "brand",
       "name": "Hanzo Brand",
       "suite": "Design & Photography",
+      "summary": "Centralized brand kit manager for logos, typography, color systems, and guidelines.",
       "hip": "HIP-1439",
+      "issue": "https://github.com/hanzo-inc/app/issues/622",
+      "route": "/brand",
+      "site_url": "https://hanzo.ai/brand",
+      "app_url": "https://hanzo.app/brand",
       "source": [
         "storytold/designcraft",
         "storytold/vectorcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.brand",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 35,
       "id": "fonts",
       "name": "Hanzo Fonts",
       "suite": "Design & Photography",
+      "summary": "Font library, variable typography inspector, and glyph authoring utility.",
       "hip": "HIP-1440",
+      "issue": "https://github.com/hanzo-inc/app/issues/623",
+      "route": "/fonts",
+      "site_url": "https://hanzo.ai/fonts",
+      "app_url": "https://hanzo.app/fonts",
       "source": [
         "harfbuzz/ttf-parser",
         "linebender/kurbo"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.fonts",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 36,
       "id": "assets",
       "name": "Hanzo Assets",
       "suite": "Design & Photography",
+      "summary": "Searchable digital asset management for creative media, textures, and templates.",
       "hip": "HIP-1441",
+      "issue": "https://github.com/hanzo-inc/app/issues/624",
+      "route": "/assets",
+      "site_url": "https://hanzo.ai/assets",
+      "app_url": "https://hanzo.app/assets",
       "source": [
         "hanzoai/s3",
         "quickwit-oss/tantivy"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.assets",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 37,
       "id": "film",
       "name": "Hanzo Film",
       "suite": "Film & Music",
+      "summary": "Non-linear video editor with GPU timeline playback and AI-assisted cuts.",
       "hip": "HIP-1408",
+      "issue": "https://github.com/hanzo-inc/app/issues/625",
+      "route": "/film",
+      "site_url": "https://hanzo.ai/film",
+      "app_url": "https://hanzo.app/film",
       "source": [
         "storytold/filmcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.film",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 38,
       "id": "effects",
       "name": "Hanzo Effects",
       "suite": "Film & Music",
+      "summary": "Node-based motion graphics, compositing, and visual effects workstation.",
       "hip": "HIP-1409",
+      "issue": "https://github.com/hanzo-inc/app/issues/626",
+      "route": "/effects",
+      "site_url": "https://hanzo.ai/effects",
+      "app_url": "https://hanzo.app/effects",
       "source": [
         "storytold/effectcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.effects",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 39,
       "id": "clips",
       "name": "Hanzo Clips",
       "suite": "Film & Music",
+      "summary": "Fast short-form video cutter, captioner, and social aspect-ratio publisher.",
       "hip": "HIP-1410",
+      "issue": "https://github.com/hanzo-inc/app/issues/627",
+      "route": "/clips",
+      "site_url": "https://hanzo.ai/clips",
+      "app_url": "https://hanzo.app/clips",
       "source": [
         "1mrnewton/cutlass"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.clips",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 40,
       "id": "sound",
       "name": "Hanzo Sound",
       "suite": "Film & Music",
+      "summary": "Digital audio workstation for multitrack recording, mixing, and mastering.",
       "hip": "HIP-1411",
+      "issue": "https://github.com/hanzo-inc/app/issues/628",
+      "route": "/sound",
+      "site_url": "https://hanzo.ai/sound",
+      "app_url": "https://hanzo.app/sound",
       "source": [
         "storytold/soundcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.sound",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 41,
       "id": "dj",
       "name": "Hanzo DJ",
       "suite": "Film & Music",
+      "summary": "Live stem mixing, beatmatching, and performance deck controller.",
       "hip": "HIP-1412",
+      "issue": "https://github.com/hanzo-inc/app/issues/629",
+      "route": "/dj",
+      "site_url": "https://hanzo.ai/dj",
+      "app_url": "https://hanzo.app/dj",
       "source": [
         "storytold/soundcraft",
         "RustAudio/cpal"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.dj",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 42,
       "id": "animate",
       "name": "Hanzo Animate",
       "suite": "Film & Music",
+      "summary": "2D and 3D keyframe animation studio with rigging and procedural timelines.",
       "hip": "HIP-1442",
+      "issue": "https://github.com/hanzo-inc/app/issues/630",
+      "route": "/animate",
+      "site_url": "https://hanzo.ai/animate",
+      "app_url": "https://hanzo.app/animate",
       "source": [
         "storytold/effectcraft",
         "bevyengine/bevy"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.animate",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 43,
       "id": "podcast",
       "name": "Hanzo Podcast",
       "suite": "Film & Music",
+      "summary": "Multitrack podcast recording, cleanup, chaptering, and distribution studio.",
       "hip": "HIP-1443",
+      "issue": "https://github.com/hanzo-inc/app/issues/631",
+      "route": "/podcast",
+      "site_url": "https://hanzo.ai/podcast",
+      "app_url": "https://hanzo.app/podcast",
       "source": [
         "storytold/soundcraft",
         "storytold/filmcraft"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.podcast",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 44,
       "id": "stream",
       "name": "Hanzo Stream",
       "suite": "Film & Music",
+      "summary": "Low-latency live broadcast composer with scene switching and hardware encoding.",
       "hip": "HIP-1444",
+      "issue": "https://github.com/hanzo-inc/app/issues/632",
+      "route": "/stream",
+      "site_url": "https://hanzo.ai/stream",
+      "app_url": "https://hanzo.app/stream",
       "source": [
         "storytold/filmcraft",
         "storytold/soundcraft",
         "gfx-rs/wgpu"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.stream",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 45,
       "id": "transcribe",
       "name": "Hanzo Transcribe",
       "suite": "Film & Music",
+      "summary": "Local and cloud speech-to-text workstation with speaker diarization and subtitles.",
       "hip": "HIP-1445",
+      "issue": "https://github.com/hanzo-inc/app/issues/633",
+      "route": "/transcribe",
+      "site_url": "https://hanzo.ai/transcribe",
+      "app_url": "https://hanzo.app/transcribe",
       "source": [
         "hanzoai/engine",
         "huggingface/candle"
       ],
       "license": "MIT; Apache-2.0; model review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.transcribe",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 46,
       "id": "dev",
       "name": "Hanzo Dev",
       "suite": "Development",
+      "summary": "Autonomous coding environment with cloud builders, sandboxes, and git integration.",
       "hip": "HIP-1330",
+      "issue": "https://github.com/hanzo-inc/app/issues/634",
+      "route": "/dev",
+      "site_url": "https://hanzo.ai/dev",
+      "app_url": "https://hanzo.app/dev",
       "source": [
         "hanzoai/dev"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/dev",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/App.tsx (mode: dev, DevInterior)"
+      }
     },
     {
       "number": 47,
       "id": "editor",
       "name": "Hanzo Editor",
       "suite": "Development",
+      "summary": "Native high-speed code editor with LSP diagnostics and local-first editing.",
       "hip": "HIP-1446",
+      "issue": "https://github.com/hanzo-inc/app/issues/635",
+      "route": "/editor",
+      "site_url": "https://hanzo.ai/editor",
+      "app_url": "https://hanzo.app/editor",
       "source": [
         "lapce/lapce"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.editor",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 48,
       "id": "terminal",
       "name": "Hanzo Terminal",
       "suite": "Development",
+      "summary": "GPU-accelerated tiled terminal workspaces across linked machines and sandboxes.",
       "hip": "HIP-1447",
+      "issue": "https://github.com/hanzo-inc/app/issues/636",
+      "route": "/terminal",
+      "site_url": "https://hanzo.ai/terminal",
+      "app_url": "https://hanzo.app/terminal",
       "source": [
         "alacritty/alacritty",
         "nushell/nushell"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/tabs",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/App.tsx (mode: tabs, Terminals; also https://tabs.hanzo.ai)"
+      }
     },
     {
       "number": 49,
       "id": "git",
       "name": "Hanzo Git",
       "suite": "Development",
+      "summary": "Self-hosted git repository forge with code review, branches, and signed commits.",
       "hip": "HIP-1232",
+      "issue": "https://github.com/hanzo-inc/app/issues/637",
+      "route": "/git",
+      "site_url": "https://hanzo.ai/git",
+      "app_url": "https://hanzo.app/git",
       "source": [
         "GitoxideLabs/gitoxide",
         "hanzoai/git"
       ],
       "license": "Apache-2.0; internal MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "free",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.git",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 50,
       "id": "api",
       "name": "Hanzo API",
       "suite": "Development",
+      "summary": "Interactive HTTP, gRPC, and GraphQL client for testing and documenting endpoints.",
       "hip": "HIP-1448",
+      "issue": "https://github.com/hanzo-inc/app/issues/638",
+      "route": "/api",
+      "site_url": "https://hanzo.ai/api",
+      "app_url": "https://hanzo.app/api",
       "source": [
         "hanzoai/app"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.api",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 51,
       "id": "database",
       "name": "Hanzo Database",
       "suite": "Development",
+      "summary": "Visual SQL and DataFusion workbench for querying, browsing, and migrating schemas.",
       "hip": "HIP-1449",
+      "issue": "https://github.com/hanzo-inc/app/issues/639",
+      "route": "/database",
+      "site_url": "https://hanzo.ai/database",
+      "app_url": "https://hanzo.app/database",
       "source": [
         "apache/datafusion",
         "hanzoai/base"
       ],
       "license": "Apache-2.0; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.database",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 52,
       "id": "notebook",
       "name": "Hanzo Notebook",
       "suite": "Development",
+      "summary": "Reactive computational notebooks for Python, SQL, and Arrow data exploration.",
       "hip": "HIP-1450",
+      "issue": "https://github.com/hanzo-inc/app/issues/640",
+      "route": "/notebook",
+      "site_url": "https://hanzo.ai/notebook",
+      "app_url": "https://hanzo.app/notebook",
       "source": [
         "pola-rs/polars",
         "apache/arrow-rs"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.notebook",
+        "request_route": "/beta",
+        "preview_href": "/science?view=notebook"
+      }
     },
     {
       "number": 53,
       "id": "deploy",
       "name": "Hanzo Deploy",
       "suite": "Development",
+      "summary": "GitOps deployment console for previews, rollbacks, and multi-region releases.",
       "hip": "HIP-1122",
+      "issue": "https://github.com/hanzo-inc/app/issues/641",
+      "route": "/deploy",
+      "site_url": "https://hanzo.ai/deploy",
+      "app_url": "https://hanzo.app/deploy",
       "source": [
         "hanzoai/visor",
         "hanzoai/platform"
       ],
       "license": "Apache-2.0; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.deploy",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 54,
       "id": "cloud",
       "name": "Hanzo Cloud",
       "suite": "Development",
+      "summary": "Container, VM, and GPU infrastructure control plane for Hanzo Cloud.",
       "hip": "HIP-1230",
+      "issue": "https://github.com/hanzo-inc/app/issues/642",
+      "route": "/cloud",
+      "site_url": "https://hanzo.ai/cloud",
+      "app_url": "https://hanzo.app/cloud",
       "source": [
         "hanzoai/cloud"
       ],
       "license": "review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.cloud",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 55,
       "id": "flow",
       "name": "Hanzo Flow",
       "suite": "Automation",
+      "summary": "Visual agentic workflow canvas for chaining models, tools, and event triggers.",
       "hip": "HIP-1064",
+      "issue": "https://github.com/hanzo-inc/app/issues/643",
+      "route": "/flow",
+      "site_url": "https://hanzo.ai/flow",
+      "app_url": "https://hanzo.app/flow",
       "source": [
         "hanzoai/flow"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/flow",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/App.tsx (mode: flow, FlowPane)"
+      }
     },
     {
       "number": 56,
       "id": "auto",
       "name": "Hanzo Auto",
       "suite": "Automation",
+      "summary": "Autonomous background flows that monitor triggers and execute recurring work.",
       "hip": "HIP-1063",
+      "issue": "https://github.com/hanzo-inc/app/issues/644",
+      "route": "/auto",
+      "site_url": "https://hanzo.ai/auto",
+      "app_url": "https://hanzo.app/auto",
       "source": [
         "hanzoai/auto",
         "hanzoai/tasks"
       ],
       "license": "internal; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.auto",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 57,
       "id": "jobs",
       "name": "Hanzo Jobs",
       "suite": "Automation",
+      "summary": "Durable distributed job runner with retries, replayable histories, and queues.",
       "hip": "HIP-1062",
+      "issue": "https://github.com/hanzo-inc/app/issues/645",
+      "route": "/jobs",
+      "site_url": "https://hanzo.ai/jobs",
+      "app_url": "https://hanzo.app/jobs",
       "source": [
         "hanzoai/tasks"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.jobs",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 58,
       "id": "integrations",
       "name": "Hanzo Integrations",
       "suite": "Automation",
+      "summary": "Connection registry for OAuth apps, webhooks, MCP servers, and API credentials.",
       "hip": "HIP-1250",
+      "issue": "https://github.com/hanzo-inc/app/issues/646",
+      "route": "/integrations",
+      "site_url": "https://hanzo.ai/integrations",
+      "app_url": "https://hanzo.app/integrations",
       "source": [
         "hanzoai/integrations"
       ],
       "license": "review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.integrations",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 59,
       "id": "mods",
       "name": "Hanzo Mods",
       "suite": "Automation",
+      "summary": "Sandboxed WebAssembly app extension and theme studio for customizing Hanzo OS.",
       "hip": "HIP-0528",
+      "issue": "https://github.com/hanzo-inc/app/issues/647",
+      "route": "/mods",
+      "site_url": "https://hanzo.ai/mods",
+      "app_url": "https://hanzo.app/mods",
       "source": [
         "hanzoai/app",
         "bytecodealliance/wasmtime"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.mods",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 60,
       "id": "builder",
       "name": "Hanzo Builder",
       "suite": "Automation",
+      "summary": "Visual full-stack application builder powered by shared declarative UI primitives.",
       "hip": "HIP-1451",
+      "issue": "https://github.com/hanzo-inc/app/issues/648",
+      "route": "/builder",
+      "site_url": "https://hanzo.ai/builder",
+      "app_url": "https://hanzo.app/builder",
       "source": [
         "hanzoai/dev",
         "hanzoai/gui"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.builder",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 61,
       "id": "monitor",
       "name": "Hanzo Monitor",
       "suite": "Automation",
+      "summary": "Unified observability console for traces, metrics, logs, and uptime alerts.",
       "hip": "HIP-1240",
+      "issue": "https://github.com/hanzo-inc/app/issues/649",
+      "route": "/monitor",
+      "site_url": "https://hanzo.ai/monitor",
+      "app_url": "https://hanzo.app/monitor",
       "source": [
         "hanzoai/analytics",
         "hanzoai/visor"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.monitor",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 62,
       "id": "approvals",
       "name": "Hanzo Approvals",
       "suite": "Automation",
+      "summary": "Human-in-the-loop review and policy approval queue for sensitive agent actions.",
       "hip": "HIP-1452",
+      "issue": "https://github.com/hanzo-inc/app/issues/650",
+      "route": "/approvals",
+      "site_url": "https://hanzo.ai/approvals",
+      "app_url": "https://hanzo.app/approvals",
       "source": [
         "hanzoai/tasks",
         "hanzoai/kai"
       ],
       "license": "MIT; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.approvals",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 63,
       "id": "scheduler",
       "name": "Hanzo Scheduler",
       "suite": "Automation",
+      "summary": "Cron and event-driven execution scheduler across workflows and calendars.",
       "hip": "HIP-1453",
+      "issue": "https://github.com/hanzo-inc/app/issues/651",
+      "route": "/scheduler",
+      "site_url": "https://hanzo.ai/scheduler",
+      "app_url": "https://hanzo.app/scheduler",
       "source": [
         "hanzoai/tasks",
         "hanzoai/calendar"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.scheduler",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 64,
       "id": "crm",
       "name": "Hanzo CRM",
       "suite": "Sales & Commerce",
+      "summary": "Customer relationship management for companies, contacts, and sales pipelines per org.",
       "hip": "HIP-1120",
+      "issue": "https://github.com/hanzo-inc/app/issues/652",
+      "route": "/crm",
+      "site_url": "https://hanzo.ai/crm",
+      "app_url": "https://hanzo.app/crm",
       "source": [
         "hanzoai/crm",
         "Solar CRM"
       ],
       "license": "review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.crm",
+        "request_route": "/beta",
+        "preview_href": "https://crm.hanzo.ai/",
+        "embed": "frame"
+      }
     },
     {
       "number": 65,
       "id": "commerce",
       "name": "Hanzo Commerce",
       "suite": "Sales & Commerce",
+      "summary": "Headless commerce engine for catalogs, carts, subscriptions, and order fulfillment.",
       "hip": "HIP-1220",
+      "issue": "https://github.com/hanzo-inc/app/issues/653",
+      "route": "/commerce",
+      "site_url": "https://hanzo.ai/commerce",
+      "app_url": "https://hanzo.app/commerce",
       "source": [
         "hanzoai/commerce"
       ],
       "license": "review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.commerce",
+        "request_route": "/beta",
+        "preview_href": "https://commerce-admin.hanzo.ai/admin/",
+        "embed": "frame"
+      }
     },
     {
       "number": 66,
       "id": "pos",
       "name": "Hanzo POS",
       "suite": "Sales & Commerce",
+      "summary": "Point-of-sale checkout terminal with inventory sync and hardware payment support.",
       "hip": "HIP-1454",
+      "issue": "https://github.com/hanzo-inc/app/issues/654",
+      "route": "/pos",
+      "site_url": "https://hanzo.ai/pos",
+      "app_url": "https://hanzo.app/pos",
       "source": [
         "hanzoai/commerce",
         "hanzoai/app"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.pos",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 67,
       "id": "marketing",
       "name": "Hanzo Marketing",
       "suite": "Sales & Commerce",
+      "summary": "Lifecycle email, audience segmentation, and automated growth journeys.",
       "hip": "HIP-1136",
+      "issue": "https://github.com/hanzo-inc/app/issues/655",
+      "route": "/marketing",
+      "site_url": "https://hanzo.ai/marketing",
+      "app_url": "https://hanzo.app/marketing",
       "source": [
         "hanzoai/marketing",
         "hanzoai/flow"
       ],
       "license": "internal; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.marketing",
+        "request_route": "/beta",
+        "preview_href": "https://marketing.hanzo.ai"
+      }
     },
     {
       "number": 68,
       "id": "campaigns",
       "name": "Hanzo Campaigns",
       "suite": "Sales & Commerce",
+      "summary": "Multi-channel campaign planner with attribution tracking and spend controls.",
       "hip": "HIP-1110",
+      "issue": "https://github.com/hanzo-inc/app/issues/656",
+      "route": "/campaigns",
+      "site_url": "https://hanzo.ai/campaigns",
+      "app_url": "https://hanzo.app/campaigns",
       "source": [
         "hanzoai/flow",
         "hanzoai/tasks"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.campaigns",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 69,
       "id": "social",
       "name": "Hanzo Social",
       "suite": "Sales & Commerce",
+      "summary": "Social publishing calendar for scheduling, drafting, and analyzing cross-network posts.",
       "hip": "HIP-1153",
+      "issue": "https://github.com/hanzo-inc/app/issues/657",
+      "route": "/social",
+      "site_url": "https://hanzo.ai/social",
+      "app_url": "https://hanzo.app/social",
       "source": [
         "hanzoai/integrations",
         "hanzoai/tasks"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.social",
+        "request_route": "/beta",
+        "preview_href": "https://social.hanzo.ai"
+      }
     },
     {
       "number": 70,
       "id": "support",
       "name": "Hanzo Support",
       "suite": "Sales & Commerce",
+      "summary": "Omnichannel customer support help desk with tickets, SLAs, and AI triage.",
       "hip": "HIP-1131",
+      "issue": "https://github.com/hanzo-inc/app/issues/658",
+      "route": "/support",
+      "site_url": "https://hanzo.ai/support",
+      "app_url": "https://hanzo.app/support",
       "source": [
         "hanzoai/bot",
         "hanzoai/team"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.support",
+        "request_route": "/beta",
+        "preview_href": "https://hanzo.help",
+        "cloud_flag": "beta.helpdesk"
+      }
     },
     {
       "number": 71,
       "id": "booking",
       "name": "Hanzo Booking",
       "suite": "Sales & Commerce",
+      "summary": "Client appointment scheduling with service catalogs, deposits, and reminders.",
       "hip": "HIP-1455",
+      "issue": "https://github.com/hanzo-inc/app/issues/659",
+      "route": "/booking",
+      "site_url": "https://hanzo.ai/booking",
+      "app_url": "https://hanzo.app/booking",
       "source": [
         "hanzoai/calendar",
         "hanzoai/commerce"
       ],
       "license": "MIT; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.booking",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 72,
       "id": "sales",
       "name": "Hanzo Sales",
       "suite": "Sales & Commerce",
+      "summary": "AI-assisted sales engagement workspace for outreach, call intelligence, and deal rooms.",
       "hip": "HIP-1456",
+      "issue": "https://github.com/hanzo-inc/app/issues/660",
+      "route": "/sales",
+      "site_url": "https://hanzo.ai/sales",
+      "app_url": "https://hanzo.app/sales",
       "source": [
         "hanzoai/bot",
         "hanzoai/crm"
       ],
       "license": "Apache-2.0; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.sales",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 73,
       "id": "team",
       "name": "Hanzo Team",
       "suite": "Business Operations",
+      "summary": "Unified organization workspace for channels, threads, issues, projects, and collaboration.",
       "hip": "HIP-1048",
+      "issue": "https://github.com/hanzo-inc/app/issues/661",
+      "route": "/team",
+      "site_url": "https://hanzo.ai/team",
+      "app_url": "https://hanzo.app/team",
       "source": [
         "hanzoai/team"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "live",
+      "tier": "founders",
+      "live_route": "https://hanzo.team",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.team",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/lib/host.ts (WORKSPACE = https://hanzo.team) & pkg/app/src/Rail.tsx (ext-team)"
+      }
     },
     {
       "number": 74,
       "id": "projects",
       "name": "Hanzo Projects",
       "suite": "Business Operations",
+      "summary": "Cross-functional project tracker with milestones, sprints, timelines, and dependencies.",
       "hip": "HIP-1457",
+      "issue": "https://github.com/hanzo-inc/app/issues/662",
+      "route": "/projects",
+      "site_url": "https://hanzo.ai/projects",
+      "app_url": "https://hanzo.app/projects",
       "source": [
         "hanzoai/tasks",
         "hanzoai/base"
       ],
       "license": "MIT; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.projects",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 75,
       "id": "hr",
       "name": "Hanzo HR",
       "suite": "Business Operations",
+      "summary": "Employee directory, onboarding checklists, time-off tracking, and org charts.",
       "hip": "HIP-1458",
+      "issue": "https://github.com/hanzo-inc/app/issues/663",
+      "route": "/hr",
+      "site_url": "https://hanzo.ai/hr",
+      "app_url": "https://hanzo.app/hr",
       "source": [
         "hanzoai/base",
         "hanzoai/app"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.hr",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 76,
       "id": "recruit",
       "name": "Hanzo Recruit",
       "suite": "Business Operations",
+      "summary": "Applicant tracking pipeline for job postings, candidate reviews, and interviews.",
       "hip": "HIP-1459",
+      "issue": "https://github.com/hanzo-inc/app/issues/664",
+      "route": "/recruit",
+      "site_url": "https://hanzo.ai/recruit",
+      "app_url": "https://hanzo.app/recruit",
       "source": [
         "hanzoai/base",
         "hanzoai/flow"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.recruit",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 77,
       "id": "legal",
       "name": "Hanzo Legal",
       "suite": "Business Operations",
+      "summary": "Contract drafting, clause libraries, redlining, and legal document management.",
       "hip": "HIP-1135",
+      "issue": "https://github.com/hanzo-inc/app/issues/665",
+      "route": "/legal",
+      "site_url": "https://hanzo.ai/legal",
+      "app_url": "https://hanzo.app/legal",
       "source": [
         "typst/typst",
         "openooxml/betteroffice"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.legal",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 78,
       "id": "sign",
       "name": "Hanzo Sign",
       "suite": "Business Operations",
+      "summary": "Cryptographically verifiable electronic signatures with full document audit trails.",
       "hip": "HIP-1125",
+      "issue": "https://github.com/hanzo-inc/app/issues/666",
+      "route": "/sign",
+      "site_url": "https://hanzo.ai/sign",
+      "app_url": "https://hanzo.app/sign",
       "source": [
         "hanzoai/esign",
         "storytold/pdfcraft"
       ],
       "license": "AGPL-3.0; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.sign",
+        "request_route": "/beta",
+        "preview_href": "https://esign.hanzo.ai"
+      }
     },
     {
       "number": 79,
       "id": "company",
       "name": "Hanzo Company",
       "suite": "Business Operations",
+      "summary": "Entity formation, corporate filings, registered agent records, and governance workflows.",
       "hip": "HIP-1312",
+      "issue": "https://github.com/hanzo-inc/app/issues/667",
+      "route": "/company",
+      "site_url": "https://hanzo.ai/company",
+      "app_url": "https://hanzo.app/company",
       "source": [
         "hanzoai/tasks",
         "Hanzo Company"
       ],
       "license": "MIT; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.company",
+        "request_route": "/beta",
+        "preview_href": "https://platform.hanzo.ai/company"
+      }
     },
     {
       "number": 80,
       "id": "captable",
       "name": "Hanzo CapTable",
       "suite": "Business Operations",
+      "summary": "Equity ledger for cap tables, SAFEs, option grants, and dilution modeling.",
       "hip": "HIP-1111",
+      "issue": "https://github.com/hanzo-inc/app/issues/668",
+      "route": "/captable",
+      "site_url": "https://hanzo.ai/captable",
+      "app_url": "https://hanzo.app/captable",
       "source": [
         "hanzoai/captable"
       ],
       "license": "AGPL-3.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.captable",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 81,
       "id": "fundraise",
       "name": "Hanzo Fundraise",
       "suite": "Business Operations",
+      "summary": "Investor data rooms, pitch tracking, and round management for founders.",
       "hip": "HIP-1460",
+      "issue": "https://github.com/hanzo-inc/app/issues/669",
+      "route": "/fundraise",
+      "site_url": "https://hanzo.ai/fundraise",
+      "app_url": "https://hanzo.app/fundraise",
       "source": [
         "hanzoai/app",
         "Hanzo Company",
         "Hanzo CRM"
       ],
       "license": "Apache-2.0; review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.fundraise",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 82,
       "id": "accounting",
       "name": "Hanzo Accounting",
       "suite": "Finance & Analytics",
+      "summary": "Double-entry bookkeeping ledger with chart of accounts and reconciliation.",
       "hip": "HIP-1001",
+      "issue": "https://github.com/hanzo-inc/app/issues/670",
+      "route": "/accounting",
+      "site_url": "https://hanzo.ai/accounting",
+      "app_url": "https://hanzo.app/accounting",
       "source": [
         "pola-rs/polars",
         "hanzoai/ledger"
       ],
       "license": "MIT; internal MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.accounting",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 83,
       "id": "finance",
       "name": "Hanzo Finance",
       "suite": "Finance & Analytics",
+      "summary": "Financial planning, forecasting, scenario modeling, and KPI dashboards.",
       "hip": "HIP-1461",
+      "issue": "https://github.com/hanzo-inc/app/issues/671",
+      "route": "/finance",
+      "site_url": "https://hanzo.ai/finance",
+      "app_url": "https://hanzo.app/finance",
       "source": [
         "ironcalc/IronCalc",
         "pola-rs/polars"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.finance",
+        "request_route": "/beta",
+        "preview_href": "https://finance.hanzo.ai"
+      }
     },
     {
       "number": 84,
       "id": "billing",
       "name": "Hanzo Billing",
       "suite": "Finance & Analytics",
+      "summary": "Automated invoicing, usage metering, and subscription billing operations.",
       "hip": "HIP-1462",
+      "issue": "https://github.com/hanzo-inc/app/issues/672",
+      "route": "/billing",
+      "site_url": "https://hanzo.ai/billing",
+      "app_url": "https://hanzo.app/billing",
       "source": [
         "hanzoai/commerce",
         "hanzoai/tasks"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.billing",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 85,
       "id": "payments",
       "name": "Hanzo Payments",
       "suite": "Finance & Analytics",
+      "summary": "Multi-rail payment processing for cards, bank transfers, and digital assets.",
       "hip": "HIP-0018",
+      "issue": "https://github.com/hanzo-inc/app/issues/673",
+      "route": "/payments",
+      "site_url": "https://hanzo.ai/payments",
+      "app_url": "https://hanzo.app/payments",
       "source": [
         "hanzoai/commerce"
       ],
       "license": "review",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.payments",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 86,
       "id": "treasury",
       "name": "Hanzo Treasury",
       "suite": "Finance & Analytics",
+      "summary": "Cash management, reserves, liquidity routing, and multi-currency payouts.",
       "hip": "HIP-1221",
+      "issue": "https://github.com/hanzo-inc/app/issues/674",
+      "route": "/treasury",
+      "site_url": "https://hanzo.ai/treasury",
+      "app_url": "https://hanzo.app/treasury",
       "source": [
         "Hanzo Treasury",
         "hanzoai/ledger"
       ],
       "license": "internal; internal MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.treasury",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 87,
       "id": "insights",
       "name": "Hanzo Insights",
       "suite": "Finance & Analytics",
+      "summary": "Unified product and business analytics with funnels, cohorts, and experiments.",
       "hip": "HIP-1405",
+      "issue": "https://github.com/hanzo-inc/app/issues/675",
+      "route": "/insights",
+      "site_url": "https://hanzo.ai/insights",
+      "app_url": "https://hanzo.app/insights",
       "source": [
         "hanzoai/analytics",
         "apache/datafusion"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.insights",
+        "request_route": "/beta",
+        "preview_href": "https://insights.hanzo.ai",
+        "embed": "frame"
+      }
     },
     {
       "number": 88,
       "id": "erp",
       "name": "Hanzo ERP",
       "suite": "Finance & Analytics",
+      "summary": "Integrated enterprise resource planning across inventory, procurement, and operations.",
       "hip": "HIP-1463",
+      "issue": "https://github.com/hanzo-inc/app/issues/676",
+      "route": "/erp",
+      "site_url": "https://hanzo.ai/erp",
+      "app_url": "https://hanzo.app/erp",
       "source": [
         "hanzoai/base",
         "hanzoai/commerce",
         "hanzoai/tasks"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.erp",
+        "request_route": "/beta",
+        "preview_href": "https://platform.hanzo.ai/erp"
+      }
     },
     {
       "number": 89,
       "id": "supply",
       "name": "Hanzo Supply",
       "suite": "Finance & Analytics",
+      "summary": "Supply chain visibility for vendors, purchase orders, logistics, and fulfillment.",
       "hip": "HIP-1464",
+      "issue": "https://github.com/hanzo-inc/app/issues/677",
+      "route": "/supply",
+      "site_url": "https://hanzo.ai/supply",
+      "app_url": "https://hanzo.app/supply",
       "source": [
         "hanzoai/commerce",
         "pola-rs/polars"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.supply",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 90,
       "id": "data",
       "name": "Hanzo Data",
       "suite": "Finance & Analytics",
+      "summary": "High-speed analytical data workbench built on Arrow, Polars, and DataFusion.",
       "hip": "HIP-1465",
+      "issue": "https://github.com/hanzo-inc/app/issues/678",
+      "route": "/data",
+      "site_url": "https://hanzo.ai/data",
+      "app_url": "https://hanzo.app/data",
       "source": [
         "pola-rs/polars",
         "apache/datafusion",
         "apache/arrow-rs"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.data",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 91,
       "id": "research",
       "name": "Hanzo Research",
       "suite": "Science & Engineering",
+      "summary": "Unified research runtime tracking datasets, runs, evaluations, and verifiable claims.",
       "hip": "HIP-1334",
+      "issue": "https://github.com/hanzo-inc/app/issues/679",
+      "route": "/research",
+      "site_url": "https://hanzo.ai/research",
+      "app_url": "https://hanzo.app/research",
       "source": [
         "hanzoai/research",
         "hanzoai/gen"
       ],
       "license": "review; MIT",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/research",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/lib/host.ts (RESEARCH = /research) & pkg/app/src/App.tsx (mode: research)"
+      }
     },
     {
       "number": 92,
       "id": "science",
       "name": "Hanzo Science",
       "suite": "Science & Engineering",
+      "summary": "Autonomous scientific discovery console for hypotheses, studies, machines, and schedules.",
       "hip": "HIP-1403",
+      "issue": "https://github.com/hanzo-inc/app/issues/680",
+      "route": "/science",
+      "site_url": "https://hanzo.ai/science",
+      "app_url": "https://hanzo.app/science",
       "source": [
         "hanzoai/eval",
         "hanzoai/visor"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "unverified"
+      "status": "live",
+      "tier": "free",
+      "live_route": "/science",
+      "beta": {
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
+        "entry_point": "pkg/app/src/lib/host.ts (SCIENCE = /science) & pkg/app/src/science/Science.tsx"
+      }
     },
     {
       "number": 93,
       "id": "train",
       "name": "Hanzo Train",
       "suite": "Science & Engineering",
+      "summary": "Distributed model training and fine-tuning workbench with checkpoint lineage.",
       "hip": "HIP-1333",
+      "issue": "https://github.com/hanzo-inc/app/issues/681",
+      "route": "/train",
+      "site_url": "https://hanzo.ai/train",
+      "app_url": "https://hanzo.app/train",
       "source": [
         "hanzoai/ml",
         "huggingface/candle"
       ],
       "license": "review; Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.train",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 94,
       "id": "eval",
       "name": "Hanzo Eval",
       "suite": "Science & Engineering",
+      "summary": "Systematic model evaluation suite with frozen gates, rubrics, and regressions.",
       "hip": "HIP-0129",
+      "issue": "https://github.com/hanzo-inc/app/issues/682",
+      "route": "/eval",
+      "site_url": "https://hanzo.ai/eval",
+      "app_url": "https://hanzo.app/eval",
       "source": [
         "hanzoai/eval"
       ],
       "license": "MIT",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.eval",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 95,
       "id": "3d",
       "name": "Hanzo 3D",
       "suite": "Science & Engineering",
+      "summary": "Real-time 3D scene modeling, shading, and WebGPU asset authoring studio.",
       "hip": "HIP-1466",
+      "issue": "https://github.com/hanzo-inc/app/issues/683",
+      "route": "/3d",
+      "site_url": "https://hanzo.ai/3d",
+      "app_url": "https://hanzo.app/3d",
       "source": [
         "bevyengine/bevy",
         "gfx-rs/wgpu"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.3d",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 96,
       "id": "cad",
       "name": "Hanzo CAD",
       "suite": "Science & Engineering",
+      "summary": "Parametric solid modeling and engineering CAD studio for manufacturing workflows.",
       "hip": "HIP-1467",
+      "issue": "https://github.com/hanzo-inc/app/issues/684",
+      "route": "/cad",
+      "site_url": "https://hanzo.ai/cad",
+      "app_url": "https://hanzo.app/cad",
       "source": [
         "ricosjp/truck"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.cad",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 97,
       "id": "games",
       "name": "Hanzo Games",
       "suite": "Science & Engineering",
+      "summary": "Interactive 2D and 3D game development studio with physics and live scenes.",
       "hip": "HIP-1468",
+      "issue": "https://github.com/hanzo-inc/app/issues/685",
+      "route": "/games",
+      "site_url": "https://hanzo.ai/games",
+      "app_url": "https://hanzo.app/games",
       "source": [
         "bevyengine/bevy",
         "dimforge/rapier"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.games",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 98,
       "id": "simulate",
       "name": "Hanzo Simulate",
       "suite": "Science & Engineering",
+      "summary": "Physics and multi-agent simulation environment for testing complex systems.",
       "hip": "HIP-1469",
+      "issue": "https://github.com/hanzo-inc/app/issues/686",
+      "route": "/simulate",
+      "site_url": "https://hanzo.ai/simulate",
+      "app_url": "https://hanzo.app/simulate",
       "source": [
         "dimforge/rapier",
         "bevyengine/bevy"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.simulate",
+        "request_route": "/beta"
+      }
     },
     {
       "number": 99,
       "id": "maps",
       "name": "Hanzo Maps",
       "suite": "Science & Engineering",
+      "summary": "Vector cartography, geospatial layers, and offline-capable interactive mapping.",
       "hip": "HIP-1470",
+      "issue": "https://github.com/hanzo-inc/app/issues/687",
+      "route": "/maps",
+      "site_url": "https://hanzo.ai/maps",
+      "app_url": "https://hanzo.app/maps",
       "source": [
         "maplibre/maplibre-rs"
       ],
       "license": "Apache-2.0",
-      "status": "unverified"
+      "status": "beta",
+      "tier": "founders",
+      "beta": {
+        "eligible": true,
+        "flag": "beta.maps",
+        "request_route": "/beta"
+      }
     }
   ]
 }
