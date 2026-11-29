@@ -83,6 +83,11 @@ Each projection event derived from an Evidence record MUST conform to:
 
 A principal's XP summary or individual projection record MAY carry an optional `attestations` field referencing external verifiable credentials or third-party cryptographic attestations. This extension point is reserved for future specification (planned **HIP-1404**) and MUST remain strictly optional: full conformance with HIP-1402 MUST NOT require a blockchain or external settlement layer.
 
+### 6. Evolutionary contribution and anti-gaming
+
+HIP-1401/1403 Phase II distinguishes trial volume, search fitness and independently replicated discoveries. XP MUST NOT be granted for exploratory gains, duplicated genomes, repeated lockbox inspection, strategy micro-deltas below a frozen minimum effect or unverified meta-optimization. Attribute a qualified improvement once to its evidence digest and declared lineage weights; prevent double credit across campaigns, migrations, levels or retries. Revocation and recomputation MUST follow contamination and retraction events. Resource consumption and raw discovery counts are telemetry, not proof of contribution.
+
+
 ## Rationale
 
 Making XP a read-only projection over HIP-1103 Evidence ensures there is never a split-brain between what happened and what was credited. Enforcing strict non-transferability eliminates financial speculation and preserves XP as an honest engineering signal of verified mastery and agent reliability.
