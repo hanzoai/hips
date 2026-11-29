@@ -86,6 +86,11 @@ request, and the best-effort mirror row into the datastore. Stage `ga`: the
 compliance trail is observability core, table stakes for the self-service
 cloud. It derives from no OSS upstream.
 
+### Research evidence audit profile
+
+HIP-1401/1403 campaign events MUST retain manifest commitments, access grants, exposure/quarantine, proposal and lineage transitions, qualification receipts, lease fencing, resource settlement, promotion and retraction references with authorized principal, stable event identity and sequence. The audit stream records digests and decisions, not sealed labels, secrets or unauthorized per-example data. Replays must not double-count evidence or charges. The research and workflow stores remain their respective owners; audit failure follows the existing fail-closed contract.
+
+
 ## Rationale
 
 The alternative primary is the OLAP store the mirror uses. It shards and scales,
