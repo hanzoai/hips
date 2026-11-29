@@ -343,11 +343,11 @@ function readHIPFile(filename: string): HIPPage | null {
 
     const slug = filename.replace(/\.mdx?$/, '').split('/');
 
-    // Extract HIP number from filename
+    // Extract canonical decimal HIP number from filename (avoids YAML 1.1 octal parsing of unquoted leading zeros like `hip: 0026`).
     const hipMatch = filename.match(/hip-(\d+)/);
     const hipNumber =
-      (data.hip !== undefined && data.hip !== null ? String(data.hip) : null) ??
-      (hipMatch ? hipMatch[1] : null);
+      (hipMatch ? hipMatch[1] : null) ??
+      (data.hip !== undefined && data.hip !== null ? String(data.hip) : null);
 
     // Convert Date objects to strings
     const processedData: Record<string, unknown> = {};
