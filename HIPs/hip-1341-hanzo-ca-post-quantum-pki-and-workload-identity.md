@@ -4,8 +4,9 @@ title: Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity
 author: Hanzo AI Team
 type: Standards Track
 category: Security
-status: Draft
+status: Final
 created: 2026-11-01
+updated: 2026-11-29
 requires: HIP-0005, HIP-0119, HIP-0122, HIP-0134
 ---
 
