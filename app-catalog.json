@@ -4,12 +4,12 @@
   "runtime": "Hanzo OS",
   "initial_count": 99,
   "availability": {
-    "verified_at": "2026-11-29",
+    "verified_at": "2026-11-30",
     "live_count": 10,
     "beta_count": 89,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
-      "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d"
+      "hanzo_app_web": "a4876f7abb67bb3ec1c07eea1e0262738a63fdc2"
     }
   },
   "founders": {
@@ -56,7 +56,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: chat; root / on hanzo.app)"
       },
@@ -109,9 +109,9 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzo-inc/app",
-        "source_commit": "5c2afc38fac293965d0d9479bac621e3baeb717d",
-        "entry_point": "web/src/host.tsx (isBotsPath, BotWorkspaceShell; also https://hanzo.bot)"
+        "source_repo": "hanzoai/app",
+        "source_commit": "a4876f7abb67bb3ec1c07eea1e0262738a63fdc2",
+        "entry_point": "pkg/app/src/bots/Bots.tsx (hanzo.app/bots)"
       },
       "presentation": {
         "tagline": "Always there. Always ready.",
@@ -1284,7 +1284,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: studio; also https://studio.hanzo.ai)"
       },
@@ -1335,7 +1335,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: design, DesignPane)"
       },
@@ -2109,7 +2109,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: dev, DevInterior)"
       },
@@ -2207,7 +2207,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: tabs, Terminals; also https://tabs.hanzo.ai)"
       },
@@ -2530,7 +2530,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/App.tsx (mode: flow, FlowPane)"
       },
@@ -3359,7 +3359,7 @@
       },
       "verification": {
         "surface": "hanzo.team",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/lib/host.ts (WORKSPACE = https://hanzo.team) & pkg/app/src/Rail.tsx (ext-team)"
       },
@@ -4195,7 +4195,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/lib/host.ts (RESEARCH = /research) & pkg/app/src/App.tsx (mode: research)"
       },
@@ -4246,7 +4246,7 @@
       },
       "verification": {
         "surface": "hanzo.app",
-        "source_repo": "hanzoai/hanzo-app-pkg",
+        "source_repo": "hanzoai/app",
         "source_commit": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
         "entry_point": "pkg/app/src/lib/host.ts (SCIENCE = /science) & pkg/app/src/science/Science.tsx"
       },
