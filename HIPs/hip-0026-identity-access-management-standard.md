@@ -4,7 +4,8 @@ title: Identity & Access Management Standard
 author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
-status: Draft
+status: Final
+implementation-go: shipped
 created: 2025-01-15
 requires: HIP-0027, HIP-0111, HIP-0144
 capability: iam
@@ -31,8 +32,7 @@ driver.
 It implements OAuth 2.0, OpenID Connect, and SCIM 2.0, and provides multi-tenant
 authentication with per-organization white-label identity domains. Any
 organization registered in IAM can be assigned a branded login page and identity
-domain; the default deployment ships hanzo.id, lux.id, zoo.id, pars.id and
-id.ad.nexus.
+domain; the default deployment ships hanzo.id, lux.id, zoo.id, pars.id, id.adnexus.dev, osage.id, zoolabs.id, and bootno.de.
 
 **Repository**: [github.com/hanzoai/iam](https://github.com/hanzoai/iam)
 **Image**: `ghcr.io/hanzoai/iam`
@@ -90,7 +90,10 @@ Each organization gets its own white-label identity domain. The system supports 
 | Lux | lux.id | #e4e4e7 (zinc) | Blockchain network |
 | Zoo | zoo.id | #10b981 (emerald) | Research foundation |
 | Pars | pars.id | #3b82f6 (blue) | Regional platform |
-| AdNexus | id.ad.nexus | #3b82f6 (blue) | Advertising platform |
+| Adnexus | id.adnexus.dev | #3b82f6 (blue) | Advertising platform |
+| Osage | osage.id | #3b82f6 (blue) | Blockchain platform |
+| Zoo Labs | zoolabs.id | #10b981 (emerald) | Research foundation |
+| Bootnode | id.bootno.de | #3b82f6 (blue) | Mesh identity |
 
 Adding a new tenant requires:
 1. Create the organization in IAM (via API or init_data.json)
@@ -142,7 +145,7 @@ calling, never of what they can afford.
                               │
               ┌───────────────┼───────────────┐
               │               │               │
-         hanzo.id         lux.id          zoo.id ...
+         hanzo.id         lux.id          zoo.id         osage.id       zoolabs.id       id.bootno.de ...
               │               │               │
               └───────────────┼───────────────┘
                               │
@@ -229,7 +232,7 @@ Each service in the ecosystem registers as an OAuth application with its own cli
 | app-zoo | zoo-app-client-id | zoo | zoo.ngo/callback, zips.zoo.ngo/callback |
 | app-lux | lux-app-client-id | lux | lux.network/callback, wallet.lux.network/callback |
 | app-pars | pars-app-client-id | pars | pars.ai/callback |
-| app-adnexus | adnexus-app-client-id | adnexus | ad.nexus/callback |
+| app-adnexus | adnexus-app-client-id | adnexus | id.adnexus.dev/callback |
 
 All applications use:
 - **Grant types**: `authorization_code`, `refresh_token`, `client_credentials`, `implicit`, `password`
@@ -277,7 +280,9 @@ IAM bootstraps from `init_data.json` on first startup. This file defines the ini
     { "name": "zoo", "displayName": "Zoo Labs", "colorPrimary": "#10b981" },
     { "name": "lux", "displayName": "Lux Network", "colorPrimary": "#e4e4e7" },
     { "name": "pars", "displayName": "Pars", "colorPrimary": "#3b82f6" },
-    { "name": "adnexus", "displayName": "AdNexus", "colorPrimary": "#3b82f6" }
+    { "name": "adnexus", "displayName": "Adnexus", "colorPrimary": "#3b82f6" },
+    { "name": "osage", "displayName": "Osage", "colorPrimary": "#3b82f6" },
+    { "name": "bootnode", "displayName": "Bootnode", "colorPrimary": "#3b82f6" }
   ],
   "applications": [
     {
