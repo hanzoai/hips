@@ -173,7 +173,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0523](./HIPs/hip-0523-channels-one-store-two-views-many-bridges.md) | Channels — One Store, Two Views, Many Bridges | Standards Track | Core | Final | partial | - | - |
 | [HIP-0524](./HIPs/hip-0524-the-personal-agent.md) | The Personal Agent — What It May Send Without You | Standards Track | Core | Final | partial | - | - |
 | [HIP-0525](./HIPs/hip-0525-rendezvous.md) | Rendezvous — When Every Participant Is a Machine | Standards Track | Core | Draft | - | - | - |
-| [HIP-0526](./HIPs/hip-0526-semantic-memory.md) | Semantic Memory — The Substrate Under the Graph | Standards Track | Core | Draft | partial | - | - |
+| [HIP-0526](./HIPs/hip-0526-semantic-memory.md) | Semantic Memory — The Substrate Under the Graph | Standards Track | Core | Final | partial | - | - |
 | [HIP-0527](./HIPs/hip-0527-tenancy.md) | Tenancy | Standards Track | Security | Draft | partial | - | - |
 | [HIP-0528](./HIPs/hip-0528-mods-the-app-sdk.md) | Mods — The App SDK | Standards Track | Interface | Draft | none | - | - |
 | [HIP-0529](./HIPs/hip-0529-unified-settings.md) | Unified Settings — One Control Plane for Hanzo | Informational | Interface | Draft | - | - | - |

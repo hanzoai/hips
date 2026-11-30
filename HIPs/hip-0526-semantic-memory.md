@@ -4,9 +4,10 @@ title: Semantic Memory — The Substrate Under the Graph
 author: Hanzo AI
 type: Standards Track
 category: Core
-status: Draft
+status: Final
 implementation-go: partial
 created: 2026-09-09
+updated: 2026-11-29
 requires: HIP-0111, HIP-0522, HIP-1198
 ---
 
