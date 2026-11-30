@@ -73,9 +73,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       <body className="min-h-svh bg-background font-sans antialiased">
         <NextProvider>
           <RootProvider
-            search={{
-              enabled: false,
-            }}
             theme={{
               enabled: true,
               defaultTheme: 'dark',
