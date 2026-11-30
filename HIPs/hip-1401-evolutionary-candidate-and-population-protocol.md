@@ -4,7 +4,7 @@ title: Evolutionary Candidate & Population Protocol
 author: Hanzo AI Team
 type: Standards Track
 category: Core
-status: Draft
+status: Final
 created: 2026-11-19
 requires: HIP-0000, HIP-1103, HIP-1145, HIP-1334, HIP-1400
 ---
