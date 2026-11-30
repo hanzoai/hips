@@ -5,6 +5,7 @@ author: Hanzo AI Team
 type: Meta
 status: Living
 created: 2024-12-20
+updated: 2026-11-29
 ---
 
 # HIP-0000: Hanzo AI Architecture & Framework
@@ -61,6 +62,134 @@ addresses, not a curriculum or release sequence.
 | Business applications | [HIP-1048](./hip-1048-team.md) · [HIP-1107](./hip-1107-bot-runs-on-a-surface.md) · [HIP-1120](./hip-1120-crm-sales-pipeline.md) · [HIP-1220](./hip-1220-commerce-the-merchant-half.md) · [HIP-0903](./hip-0903-agentic-company.md) | Collaboration, durable agents, customer records, commerce and autonomous company policy. |
 | Infrastructure | [HIP-0117](./hip-0117-cloud-in-a-box.md) · [HIP-1104](./hip-1104-base-hosted-backend.md) · [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) · [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) · [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md) · [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) | Cloud, records, files, isolated execution and authorized fleet. |
 | Research and proof | [HIP-1333](./hip-1333-train-one-endpoint-for-training.md) · [HIP-1334](./hip-1334-research-unified-runtime.md) · [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) · [HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) · [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) · [HIP-1105](./hip-1105-benchmark-measurement-arena.md) | Training, reproducible experiments, evolution, scoped proof and measured performance. |
+
+## Canonical layers
+
+The following layers constitute the §16.1 canonical architecture of the Hanzo
+ecosystem. Each layer is named as a literal term and mapped to its owning HIP
+(or to HIP-1474's canonical product set where that HIP already owns the
+mapping). HIP-1474 is the normative reference for the product set, status
+taxonomy, evidence contract, probe rule, and `ecosystem-status.json` schema;
+this section references it rather than duplicating its content.
+
+| Canonical Layer | Literal Term | Owning Reference | Notes |
+|---|---|---|---|
+| PersonalOS | `PersonalOS` | HIP-1414 (hanzo-os), HIP-0527 (tenancy) | Scoped workspace profile; "Personal OS" in mental-model diagram |
+| BusinessOS | `BusinessOS` | HIP-1414 (hanzo-os), HIP-0527 (tenancy) | Scoped workspace profile; "Business OS" in mental-model diagram |
+| hanzo app | `hanzo app` | HIP-1418 (application catalog) | Brand entry point; HIP-1418 §1 lists 99 apps |
+| hanzo bot | `hanzo bot` | HIP-1107 | Durable agents on a surface; HIP-1474: `hanzo-bot` live |
+| hanzo team | `hanzo team` | HIP-1048 | Collaboration; HIP-1474: `hanzo-team` live |
+| hanzo dev | `hanzo dev` | HIP-1330 (Draft) | Agent loop; HIP-1474: `hanzo-dev` live |
+| hanzo cyber | `hanzo cyber` | HIP-1418 §11 (proposed) | Proposed in app catalog; no dedicated owning HIP yet |
+| hanzo commerce | `hanzo commerce` | HIP-1220 | Merchant half; HIP-1474: `hanzo-commerce` beta |
+| business graph | `business graph` | HIP-1198 (graph capability) | Assertion plane; HIP-1474: `hanzo-business-graph` in_development |
+| ontology | `ontology` | HIP-1198 (graph), HIP-0526 (semantic memory) | No dedicated ontology HIP; schema lives in graph assertions |
+| hanzo cloud | `hanzo cloud` | HIP-1230 | Container plane; HIP-1474: `hanzo-cloud` beta |
+| hanzo network | `hanzo network` | HIP-1173 (Final), HIP-0054 (Draft) | Zero Trust overlay; HIP-1474: `network` live |
+| $AI | `$AI` | HIP-0001 (Final) | Native currency; chain/token params pending (issue #70) |
+| storage | `storage` | HIP-1342 (disk), HIP-1337 (space/files), HIP-1348 (Draft) | Object, file, and verifiable storage economics |
+| verification | `verification` | HIP-1348 (Draft), HIP-0901 (proofs), HIP-1103 (audit) | Tamper-evident trails, proof-of-AI, verifiable infrastructure |
+
+> **Note:** HIP-0026, HIP-0054, HIP-1332, HIP-1403, HIP-1414, HIP-1330, HIP-1348 are **Draft**. Their normative content is not settled; references here point to the current draft text. HIP-1474 is also Draft.
+
+## §16.1 Normative content by reference
+
+HIP-0000 remains a living map, not a second normative specification. The
+following §16.1 required elements are satisfied **by reference only** to their
+owning HIPs. Each entry is one or two sentences plus the owning-HIP link.
+Where an owning HIP is Draft, that is stated explicitly.
+
+### Terminology
+
+The canonical vocabulary for status (`live`, `beta`, `in_development`,
+`proposed`, `unverified`), product identifiers (`hanzo-ai`, `hanzo-bot`, …,
+`dollar-ai`), and layer names (`PersonalOS`, `BusinessOS`, …,
+`verification`) is defined in [HIP-1474](./hip-1474-canonical-ecosystem-architecture-product-status-map.md) (Draft).
+Capability-level terminology (e.g., `iam`, `graph`, `dev`, `network`) is
+defined in [HIP-0139](./hip-0139-capability.md) and the `standard.json` manifest
+([HIP-1400](./hip-1400-os-conformance-and-specification-manifest.md), Draft).
+
+### Interfaces
+
+Public wire interfaces are declared per capability in the owning HIPs and
+collected in the `standard.json` layer map ([HIP-1400](./hip-1400-os-conformance-and-specification-manifest.md), Draft).
+Key examples: `/v1/graph` (HIP-1198), `/v1/network` (HIP-1173), `/v1/dev`
+(HIP-1330, Draft), `/v1/tasks` (HIP-1062), `/v1/flow` (HIP-1064), `/v1/auto`
+(HIP-1063), model API (HIP-1211), IAM/OIDC (HIP-0026, Draft; HIP-0111).
+No interface is normatively specified in this HIP.
+
+### Ownership boundaries
+
+Ownership follows the decomplection table in this HIP and the capability
+registry ([HIP-0139](./hip-0139-capability.md)). Each capability has exactly one
+owning HIP; no capability has a second authority. Product-level ownership
+(which HIP owns `hanzo-bot`, `hanzo-team`, etc.) is defined in
+[HIP-1474](./hip-1474-canonical-ecosystem-architecture-product-status-map.md)
+(Draft) §1 Canonical Product Set. HIP-1418 owns the application catalog brand
+(`hanzo-ai`); it does not own the runtime (HIP-1414) or infrastructure.
+
+### Dependency direction
+
+Dependencies flow **up** the mental-model diagram: applications depend on the
+application environment (HIP-1414, Draft; HIP-0528, HIP-0504, HIP-1415);
+the application environment depends on execution (HIP-1210, HIP-1213, HIP-1062,
+HIP-1064, HIP-1063); execution depends on intelligence (HIP-0511, HIP-0039,
+HIP-0510, HIP-1332 Draft, HIP-0043, HIP-0526); intelligence depends on
+foundations (HIP-0139, HIP-0106, HIP-0026 Draft, HIP-0527, HIP-0128).
+Infrastructure (HIP-0117, HIP-1104, HIP-1342, HIP-1343, HIP-0121, HIP-1325)
+and research (HIP-1333, HIP-1334, HIP-1403 Draft, HIP-1401, HIP-0901,
+HIP-1105) are orthogonal planes called by the layers above. Circular
+dependencies between layers are prohibited; cross-layer calls go through
+capability interfaces declared in `standard.json`.
+
+### Security invariants
+
+Zero Trust is mandatory at every boundary: service-to-service uses mTLS with
+SPIFFE identities ([HIP-0054](./hip-0054-zero-trust-architecture-standard.md), Draft;
+[HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), Final); agent-to-service
+uses short-lived IAM-issued JWTs ([HIP-0026](./hip-0026-identity-access-management-standard.md),
+Draft; [HIP-0111](./hip-0111-iam-authentication-standard.md)); human operators use
+BeyondCorp-style proxy, never VPN. All allow/deny decisions are logged to an
+immutable audit trail ([HIP-1103](./hip-1103-audit-tamper-evident-trail.md)).
+Verifiable infrastructure invariants (budget enforcement, provenance,
+syscall boundaries) are specified in [HIP-1348](./hip-1348-reliable-economical-and-verifiable-ai-infrastructure.md) (Draft).
+Proof-of-AI execution proofs are defined in [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md).
+
+### Economic relationships
+
+$AI is the native settlement currency ([HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md),
+Final; chain/token parameters pending issue #70 — the 2T/$0.00001 vs deployed
+100M/$0.01 conflict is undecided and not resolved here). Compute metering and
+billing are defined in [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md)
+and the cloud platform spec [HIP-1230](./hip-1230-platform-the-container-plane.md).
+Commerce (merchant half) is [HIP-1220](./hip-1220-commerce-the-merchant-half.md).
+Contributor XP and verified contribution projections are [HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md).
+Research yield ($Y_R$) and Successor Research Lift ($L_R$) are [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) (Draft).
+No economic parameter is normatively set in this HIP.
+
+### Compatibility
+
+Public interface compatibility is governed by [HIP-0135](./hip-0135-what-is-public.md) and
+the capability contract [HIP-0139](./hip-0139-capability.md). A published HIP
+number stays bound to its concept; the corpus removes obsolete text and retires
+redundant proposals only when the successor preserves required semantics,
+dependencies, and references. The generated index and repository process are
+the authority for status and retirement. The `ecosystem-status.json` schema
+([HIP-1474](./hip-1474-canonical-ecosystem-architecture-product-status-map.md), Draft)
+is versioned (`schema_version: "1.0.0"`) and MUST remain backward-compatible
+within a major version.
+
+### Maturity
+
+Maturity is expressed **only** through the status taxonomy in
+[HIP-1474](./hip-1474-canonical-ecosystem-architecture-product-status-map.md)
+(Draft): `live` (3 consecutive daily probe passes), `beta`, `in_development`,
+`proposed`, `unverified`. HIP front-matter `status` (Living, Draft, Final) and
+`implementation-*` fields convey specification maturity, not product release
+status. HIP-0000's own status remains **Living**; it is a map, not a
+specification that can be Final. Draft owning HIPs (HIP-0026, HIP-0054,
+HIP-1332, HIP-1403, HIP-1414, HIP-1330, HIP-1348, HIP-1474) have unsettled
+normative content; references to them do not imply stability.
 
 ## Ownership and decomplection
 
@@ -126,6 +255,26 @@ proof of a release.
 
 Hanzo Science has three bounded evolutionary levels: Level I improves models and algorithms; Level II improves discovery strategies; Level III improves allocation and coordination of research campaigns. HIP-1401 owns genomes, populations and operators; HIP-1403 owns scientific protocol, sealed qualification, meta-evolution and durable campaign lifecycle; HIP-1334 owns research records, HIP-1062 owns workflow execution, HIP-1105 owns comparative benchmark publication and HIP-1402 owns verified contribution projections. The shared Python/Rust SDK is a binding to these contracts, not another research backend. hanzod supervises execution independently of agent sessions. Safety, evaluator custody, authority and budgets remain outside the evolutionary search space.
 
+## Learning-order extensions (pointers to canonical layers)
+
+The canonical layers from §16.1 are also reachable via the learning order:
+
+| Layer | Start here | What you learn |
+|---|---|---|
+| PersonalOS / BusinessOS | [HIP-1414](./hip-1414-hanzo-os-runtime.md) (Draft) · [HIP-0527](./hip-0527-tenancy.md) | Scoped workspace profiles; tenancy model |
+| hanzo app | [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) (Draft) | 99-app catalog, launch contract, status evidence |
+| hanzo bot | [HIP-1107](./hip-1107-bot-runs-on-a-surface.md) | Durable agents on a surface |
+| hanzo team | [HIP-1048](./hip-1048-team.md) | Collaboration, shared workspaces |
+| hanzo dev | [HIP-1330](./hip-1330-dev-the-agent-loop.md) (Draft) | Agent loop capability |
+| hanzo cyber | [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §11 (proposed) | Proposed; no dedicated HIP yet |
+| hanzo commerce | [HIP-1220](./hip-1220-commerce-the-merchant-half.md) | Merchant-facing commerce |
+| business graph | [HIP-1198](./hip-1198-graph-assertion-plane.md) | Assertion plane, graph capability |
+| ontology | [HIP-1198](./hip-1198-graph-assertion-plane.md) · [HIP-0526](./hip-0526-semantic-memory.md) | Graph assertions + semantic memory |
+| hanzo cloud | [HIP-1230](./hip-1230-platform-the-container-plane.md) | Container plane, fleet enrollment |
+| hanzo network | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md) · [HIP-0054](./hip-0054-zero-trust-architecture-standard.md) (Draft) | Zero Trust overlay, ZT standard |
+| $AI | [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) | Native currency, tokenomics (params pending #70) |
+| storage | [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) · [HIP-1337](./hip-1337-space-workspaces-drives-and-files.md) · [HIP-1348](./hip-1348-reliable-economical-and-verifiable-ai-infrastructure.md) (Draft) | Object, file, verifiable storage |
+| verification | [HIP-1348](./hip-1348-reliable-economical-and-verifiable-ai-infrastructure.md) (Draft) · [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) · [HIP-1103](./hip-1103-audit-tamper-evident-trail.md) | Verifiable infra, proofs, audit |
 
 ## How to contribute
 
