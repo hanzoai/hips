@@ -10,7 +10,7 @@ on:
 
 jobs:
   lint:
-    runs-on: [linux-amd64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
