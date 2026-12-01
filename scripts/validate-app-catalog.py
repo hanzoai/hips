@@ -28,7 +28,13 @@ from ecosystem import ownership
 
 VALID_STATUS = {"live", "beta"}
 ISSUE_BASE = 589
-EXPECTED_COUNT = 99
+EXPECTED_COUNT = 97
+# Numbers 78 (sign) and 80 (captable) retired 2026-11-30: AGPL foundations
+# quarantined (hanzoai/esign-v2, hanzoai/captable-v1, private + archived);
+# replacements hanzoai/opensign (MIT), hanzoai/opencap (Apache-2.0).
+# Retired numbers are never reused; surviving entries keep their numbers
+# (and therefore their issue URLs, derived as 588 + number).
+RETIRED_NUMBERS = {78, 80}
 LIVE_RECEIPT_KEYS = ("surface", "source_repo", "source_commit", "entry_point")
 ADMITTED_LICENSES = {"apache-2.0", "mit"}
 DISALLOWED_LICENSES = ("bsd", "lgpl", "gpl", "mpl", "isc")
@@ -56,8 +62,8 @@ def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tupl
         errors.append(f"{len(apps)} apps, expected {EXPECTED_COUNT}")
 
     numbers = [a.get("number") for a in apps]
-    if sorted(numbers) != list(range(1, EXPECTED_COUNT + 1)):
-        errors.append("app numbers are not exactly 1..99")
+    if sorted(numbers) != [n for n in range(1, 100) if n not in RETIRED_NUMBERS]:
+        errors.append("app numbers are not exactly 1..99 except retired 78 and 80")
     for field in ("id", "hip"):
         dupes = [k for k, v in Counter(a.get(field) for a in apps).items() if v > 1]
         if dupes:
