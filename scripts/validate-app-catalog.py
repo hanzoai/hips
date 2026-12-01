@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate app-catalog.json as the ONE registry contract.
 
-HIP-1418 section 5 makes catalog CI reject non-99 counts, duplicate IDs or
+HIP-1418 section 5 makes catalog CI reject non-97 counts, duplicate IDs or
 canonical HIP assignments, missing HIP links, and availability without receipts.
 This is that gate. It reads the catalog and fails closed on a broken contract;
 license and lifecycle questions it cannot answer are reported as findings, not
@@ -132,7 +132,7 @@ def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tupl
 
     ids = {a.get("id") for a in apps}
     if "cyber" not in ids:
-        findings.append("Hanzo Cyber is absent from the 99; add as proposed only, after HIP-1418 review")
+        findings.append("Hanzo Cyber is absent from the 97; add as proposed only, after HIP-1418 review")
     if "transcribe" in ids:
         findings.append("Hanzo Transcribe still occupies #45; consolidation needs HIP-1418 review")
 
