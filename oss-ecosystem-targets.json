@@ -1600,7 +1600,7 @@
       "canonical_repo": "lapce/lapce",
       "license_spdx": "Apache-2.0",
       "github_license_spdx": "Apache-2.0",
-      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust native editor backing HIP-1446 Hanzo Editor via public fork hanzoai/lapce.",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust native editor backing HIP-1446 Hanzo Editor.",
       "open_core_signals": [],
       "license_boundary": {
         "classification": "permissive-repository",
@@ -1625,7 +1625,7 @@
       "pushed_at": "2026-11-29T00:24:38Z",
       "is_archived": false,
       "primary_language": "Rust",
-      "existing_hanzo_fork": "hanzoai/lapce",
+      "existing_hanzo_fork": null,
       "strategy": "fork",
       "hanzo_apps": [
         "editor",
@@ -4583,7 +4583,7 @@
       "canonical_repo": "GraphiteEditor/Graphite",
       "license_spdx": "Apache-2.0",
       "github_license_spdx": "Apache-2.0",
-      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust procedural vector/raster engine backing Hanzo Design, Vector, and Whiteboard via public fork hanzoai/graphite.",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust procedural vector/raster engine backing Hanzo Design, Vector, and Whiteboard.",
       "open_core_signals": [],
       "license_boundary": {
         "classification": "permissive-repository",
@@ -4608,7 +4608,7 @@
       "pushed_at": "2026-11-29T02:55:54Z",
       "is_archived": false,
       "primary_language": "Rust",
-      "existing_hanzo_fork": "hanzoai/graphite",
+      "existing_hanzo_fork": null,
       "strategy": "fork",
       "hanzo_apps": [
         "design",
@@ -5809,7 +5809,7 @@
       "canonical_repo": "maplibre/maplibre-gl-js",
       "license_spdx": "BSD-3-Clause",
       "github_license_spdx": "NOASSERTION",
-      "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE.txt (GitHub API reports NOASSERTION); web vector maps engine. Hanzo also maintains Rust WebGPU sibling fork hanzoai/maplibre-rs for HIP-1470 Hanzo Maps.",
+      "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE.txt (GitHub API reports NOASSERTION); web vector maps engine backing HIP-1470 Hanzo Maps.",
       "open_core_signals": [],
       "license_boundary": {
         "classification": "permissive-repository",
@@ -5839,7 +5839,7 @@
       "pushed_at": "2026-11-28T20:41:04Z",
       "is_archived": false,
       "primary_language": "TypeScript",
-      "existing_hanzo_fork": "hanzoai/maplibre-rs",
+      "existing_hanzo_fork": null,
       "strategy": "upstream-contribution",
       "hanzo_apps": [
         "maps",
