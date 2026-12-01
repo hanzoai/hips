@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-29T15:23:25-08:00",
+  "generated_at": "2026-12-01T00:36:57Z",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "source_catalog": "app-catalog.json",
@@ -8,18 +8,21 @@
   "suite_count": 11,
   "apps_per_suite": 9,
   "availability": {
-    "verified_at": "2026-11-29",
+    "verified_at": "2026-11-30",
     "live_count": 10,
     "beta_count": 89,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
       "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d"
-    }
+    },
+    "revealed_count": 10,
+    "mystery_count": 89
   },
   "disclosures": {
     "familiar_alternatives": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
     "external_standards": "Interoperability target only (affiliation: interoperable_target_only). Hanzo AI claims no official membership, endorsement, certification, or standards-body authority.",
-    "co_creation": "Participation is optional, does not grant arbitrary repository write access, and carries no guaranteed compensation without an approved funded program and an accepted deliverable."
+    "co_creation": "Participation is optional, does not grant arbitrary repository write access, and carries no guaranteed compensation without an approved funded program and an accepted deliverable.",
+    "reveal_policy": "Only verified live applications are revealed publicly; unreleased beta applications remain mystery coming-soon entries until verified release evidence lands."
   },
   "co_creation_program": {
     "tagline": "Made for you. Built with you.",
@@ -309,6 +312,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -358,9 +363,9 @@
         "Messaging Assistants"
       ],
       "familiar_alternatives": [
-        "OpenClaw",
         "Poe bots",
-        "Telegram bots"
+        "Telegram bots",
+        "Discord bots"
       ],
       "familiar_alternatives_note": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
       "verified_migration_capabilities": [],
@@ -399,6 +404,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -489,6 +496,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -538,9 +547,9 @@
         "Local & Hosted Model Runners"
       ],
       "familiar_alternatives": [
-        "Ollama",
         "LM Studio",
-        "Hugging Face"
+        "Hugging Face",
+        "Replicate"
       ],
       "familiar_alternatives_note": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
       "verified_migration_capabilities": [],
@@ -579,6 +588,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -664,6 +675,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -750,6 +763,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -835,6 +850,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -926,6 +943,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1010,6 +1029,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1095,6 +1116,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1180,6 +1203,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1260,6 +1285,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1345,6 +1372,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1430,6 +1459,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1515,6 +1546,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1600,6 +1633,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1680,6 +1715,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1766,6 +1803,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1852,6 +1891,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -1937,6 +1978,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2022,6 +2065,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2107,6 +2152,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2192,6 +2239,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2283,6 +2332,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2368,6 +2419,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2448,6 +2501,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2528,6 +2583,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2618,6 +2675,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2703,6 +2762,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2788,6 +2849,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2873,6 +2936,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2953,6 +3018,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3033,6 +3100,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3113,6 +3182,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3193,6 +3264,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3278,6 +3351,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3363,6 +3438,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3453,6 +3530,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3538,6 +3617,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3624,6 +3705,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3709,6 +3792,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3789,6 +3874,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3879,6 +3966,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -3964,6 +4053,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4049,6 +4140,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4140,6 +4233,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4225,6 +4320,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4310,6 +4407,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4400,6 +4499,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4485,6 +4586,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4570,6 +4673,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4660,6 +4765,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4751,6 +4858,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4847,6 +4956,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4932,6 +5043,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5017,6 +5130,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5102,6 +5217,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5192,6 +5309,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5282,6 +5401,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5368,6 +5489,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5453,6 +5576,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5543,6 +5668,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5628,6 +5755,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5713,6 +5842,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5763,8 +5894,8 @@
       ],
       "familiar_alternatives": [
         "Shopify",
-        "Medusa",
-        "WooCommerce"
+        "WooCommerce",
+        "BigCommerce"
       ],
       "familiar_alternatives_note": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
       "verified_migration_capabilities": [],
@@ -5803,6 +5934,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5888,6 +6021,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5973,6 +6108,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6053,6 +6190,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6138,6 +6277,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6223,6 +6364,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6308,6 +6451,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6393,6 +6538,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6483,6 +6630,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6569,6 +6718,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6654,6 +6805,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6739,6 +6892,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6824,6 +6979,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6914,6 +7071,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6994,6 +7153,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7074,6 +7235,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7159,6 +7322,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7239,6 +7404,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7319,6 +7486,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7404,6 +7573,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7489,6 +7660,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7574,6 +7747,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7639,7 +7814,7 @@
       "research_objectives": [
         "Sequential hypothesis testing (mSPRT/always-valid p-values) preventing peeking bias in experiments",
         "Privacy-preserving first-party event aggregation with cookieless session modeling",
-        "Sub-second interactive funnel and retention queries over columnar ClickHouse/DuckDB engines"
+        "Sub-second interactive funnel and retention queries over columnar ClickHouse and Apache Arrow engines"
       ],
       "hip": "HIP-1405",
       "external_standards": [
@@ -7660,6 +7835,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7745,6 +7922,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7830,6 +8009,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7863,7 +8044,7 @@
       "suite_tagline": "Clarity changes everything.",
       "tagline": "Make the complex clear.",
       "description": "High-speed analytical data workbench built on Arrow, Polars, and DataFusion.",
-      "extended_description": "Hanzo Data is a fast data preparation, transformation, and analytical pipeline workbench powered by columnar SQL, DuckDB, and Apache Arrow. Ingest, clean, join, test, and publish trusted datasets without spinning up heavy legacy ETL clusters.",
+      "extended_description": "Hanzo Data is a fast data preparation, transformation, and analytical pipeline workbench powered by columnar SQL, Apache DataFusion, Polars, and Apache Arrow. Ingest, clean, join, test, and publish trusted datasets without spinning up heavy legacy ETL clusters.",
       "customer_outcomes": [
         "Clean, transform, and join multi-source datasets interactively with instant preview",
         "Enforce schema tests, data quality assertions, and lineage graphs on every pipeline run",
@@ -7881,7 +8062,7 @@
       "familiar_alternatives": [
         "Tableau Prep",
         "Alteryx",
-        "DuckDB tooling"
+        "dbt"
       ],
       "familiar_alternatives_note": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
       "verified_migration_capabilities": [],
@@ -7893,7 +8074,7 @@
       "contribute_route": "https://hanzo.app/data?contribute=1",
       "research_objectives": [
         "Column-level lineage tracking and automated contract-drift detection across SQL/Arrow DAGs",
-        "Out-of-core vectorized query execution over S3 Parquet/Iceberg lakes via DuckDB/Arrow",
+        "Out-of-core vectorized query execution over S3 Parquet/Iceberg lakes via DataFusion, Polars, and Apache Arrow",
         "Reproducible deterministic data snapshots with content-addressed dataset versioning"
       ],
       "hip": "HIP-1465",
@@ -7920,6 +8101,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8005,6 +8188,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8095,6 +8280,8 @@
         }
       ],
       "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8185,6 +8372,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8276,6 +8465,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8361,6 +8552,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8447,6 +8640,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8532,6 +8727,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8617,6 +8814,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -8703,6 +8902,8 @@
         }
       ],
       "status": "beta",
+      "reveal_state": "mystery",
+      "coming_soon": true,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "owner": "Doc",
   "policy": "No claim is approved for public use merely because it appears here. Performance, customer, revenue, security, sovereignty, network, and token claims require their specified evidence and review.",
   "claims": [
@@ -63,11 +63,11 @@
       "verification_status": "internally-reconciled",
       "public_status": "not-approved",
       "owner": "Doc",
-      "evidence_ids": ["inventory.applications"],
-      "as_of": "2026-11-29",
+      "evidence_ids": ["inventory.applications", "evidence.product-surface-probes"],
+      "as_of": "2026-11-30",
       "leadership_approval": "pending",
       "legal_review": "not-required",
-      "limitations": ["Catalog count only; the registry records 10 live and 89 beta applications, not 99 independently verified deployments."]
+      "limitations": ["Catalog count only; the registry records 10 live (revealed) and 89 beta (mystery/coming-soon) applications, not 99 independently verified deployments."]
     },
     {
       "id": "claim.upstream-stars",
@@ -116,10 +116,49 @@
       "public_status": "not-approved",
       "owner": "Doc",
       "evidence_ids": ["evidence.hip-corpus"],
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "leadership_approval": "pending",
       "legal_review": "not-required",
-      "limitations": ["Directory count only; complete applicability-aware content review remains outstanding."]
+      "limitations": ["Directory count only; all 373 HIPs have canonical categories and HIP-0000 layer assignments, while complete applicability-aware content review remains outstanding."]
+    },
+    {
+      "id": "claim.product-routes-reachable",
+      "text": "99/99 hanzo.ai/products/<id> catalog pages return HTTP 200",
+      "category": "surface-reachability",
+      "verification_status": "verified",
+      "public_status": "not-approved",
+      "owner": "Dev",
+      "evidence_ids": ["evidence.product-surface-probes"],
+      "as_of": "2026-11-30",
+      "leadership_approval": "pending",
+      "legal_review": "not-required",
+      "limitations": ["Verifies public HTTP 200 page serving only; 89 of 99 applications remain beta/mystery coming-soon and are not independently verified production deployments."]
+    },
+    {
+      "id": "claim.app-routes-reachable",
+      "text": "98/99 hanzo.app/<id> routes return HTTP 200 and hanzo.app/chat redirects (HTTP 308) to hanzo.app/",
+      "category": "surface-reachability",
+      "verification_status": "verified",
+      "public_status": "not-approved",
+      "owner": "Dev",
+      "evidence_ids": ["evidence.product-surface-probes"],
+      "as_of": "2026-11-30",
+      "leadership_approval": "pending",
+      "legal_review": "not-required",
+      "limitations": ["Verifies HTTP route reachability only; 10 applications are verified live while 89 remain gated beta/mystery routes."]
+    },
+    {
+      "id": "claim.catalog-permissive-foundations",
+      "text": "All 99 application catalog entries declare Apache-2.0 or MIT foundations with zero AGPL exposure",
+      "category": "license-hygiene",
+      "verification_status": "verified",
+      "public_status": "not-approved",
+      "owner": "Law",
+      "evidence_ids": ["evidence.agpl-quarantine-audit"],
+      "as_of": "2026-11-30",
+      "leadership_approval": "pending",
+      "legal_review": "required",
+      "limitations": ["Catalog-level foundation license verification only; transitive dependency SBOM audits and fork fitness reviews remain required before release."]
     }
   ]
 }

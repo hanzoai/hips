@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 
+from ecosystem import PRIVATE_ORG_PATTERN
 from project_hip_reconciliation import build as build_hip_reconciliation
 from project_migration_catalog import build as build_migration_catalog
 
@@ -107,6 +108,26 @@ def valid_source(value: object) -> bool:
 
 
 def validate(docs: dict[str, dict]) -> None:
+    for name in ("editorial", "evidence", "claims", "distribution", "traceability"):
+        assert valid_timestamp(docs[name].get("as_of")), (
+            f"{name}: missing or invalid top-level as_of date"
+        )
+    for name in (
+        "standard",
+        "migration",
+        "editorial",
+        "evidence",
+        "claims",
+        "distribution",
+        "community",
+        "traceability",
+    ):
+        serialized = json.dumps(docs[name], ensure_ascii=False)
+        leak = PRIVATE_ORG_PATTERN.search(serialized)
+        assert leak is None, (
+            f"{name}: private-org reference leaked into public registry ({leak.group(0)})"
+        )
+
     standard = docs["standard"]
     architecture = standard.get("architecture")
     assert (
@@ -159,6 +180,13 @@ def validate(docs: dict[str, dict]) -> None:
                 f"architecture references unknown {hip}"
             )
     for record in hips["hips"]:
+        assert record.get("category"), f"{record['hip']}: unassigned category"
+        assert record["architecture_layers"], (
+            f"{record['hip']}: unassigned architecture layer"
+        )
+        assert record["architecture_assignment"] != "unassigned", (
+            f"{record['hip']}: architecture_assignment must not be unassigned"
+        )
         assert set(record["architecture_layers"]) <= layer_ids, (
             f"{record['hip']}: unknown architecture layer"
         )
@@ -168,6 +196,12 @@ def validate(docs: dict[str, dict]) -> None:
         assert record["review"]["applicability"] == "unassessed", (
             f"{record['hip']}: applicability requires content review"
         )
+    assert hips["summary"]["category"].get("unassigned", 0) == 0, (
+        "HIP reconciliation must have 0 unassigned categories"
+    )
+    assert hips["summary"]["architecture_assignment"].get("unassigned", 0) == 0, (
+        "HIP reconciliation must have 0 unassigned architecture layers"
+    )
     discrepancies = hips.get("material_discrepancies")
     assert isinstance(discrepancies, list) and discrepancies, (
         "missing material discrepancy register"
@@ -382,6 +416,19 @@ def validate(docs: dict[str, dict]) -> None:
         assert record.get("methodology") and record.get("required_artifacts"), (
             f"{record['id']}: incomplete evidence plan"
         )
+        if record["status"] == "missing":
+            assert not record.get("artifacts"), (
+                f"{record['id']}: missing evidence cannot carry fabricated artifacts"
+            )
+        if record["status"] in {
+            "partial",
+            "registry-reconciled",
+            "verified",
+            "independently-reproduced",
+        }:
+            assert valid_timestamp(record.get("observed_at")), (
+                f"{record['id']}: {record['status']} evidence has no valid observed_at date"
+            )
         if record["status"] in {"verified", "independently-reproduced"}:
             assert valid_source(record.get("source")), (
                 f"{record['id']}: verified evidence has no usable source"
@@ -424,6 +471,16 @@ def validate(docs: dict[str, dict]) -> None:
         assert set(claim["evidence_ids"]) <= evidence_ids, (
             f"{claim['id']}: unknown evidence reference"
         )
+        if claim["verification_status"] != "draft":
+            assert valid_timestamp(claim.get("as_of")), (
+                f"{claim['id']}: non-draft claim must carry a valid as_of date"
+            )
+        if claim["verification_status"] in {"verified", "independently-reproduced"}:
+            assert all(
+                evidence_by_id[item]["status"]
+                in {"verified", "independently-reproduced"}
+                for item in claim["evidence_ids"]
+            ), f"{claim['id']}: verified claim cannot cite unverified evidence"
         if claim["public_status"] == "approved":
             assert claim["verification_status"] in {
                 "verified",
@@ -435,12 +492,30 @@ def validate(docs: dict[str, dict]) -> None:
             assert claim.get("legal_review") in {"cleared", "not-required"}, (
                 f"{claim['id']}: legal review not cleared"
             )
-            assert claim.get("as_of"), f"{claim['id']}: approved claim has no date"
+            assert valid_timestamp(claim.get("as_of")), (
+                f"{claim['id']}: approved claim has no valid date"
+            )
             assert all(
                 evidence_by_id[item]["status"]
                 in {"verified", "independently-reproduced"}
                 for item in claim["evidence_ids"]
             ), f"{claim['id']}: approved claim references incomplete evidence"
+
+    for plan in plans:
+        plan_claims = plan.get("claim_ids")
+        assert isinstance(plan_claims, list) and set(plan_claims) <= claim_ids, (
+            f"{plan['id']}: unknown or malformed claim_ids in editorial evidence plan"
+        )
+        plan_evidence = plan.get("evidence_ids")
+        assert isinstance(plan_evidence, list) and set(plan_evidence) <= evidence_ids, (
+            f"{plan['id']}: unknown or malformed evidence_ids in editorial evidence plan"
+        )
+    for article in articles:
+        if "claim_ids" in article:
+            art_claims = article["claim_ids"]
+            assert isinstance(art_claims, list) and set(art_claims) <= claim_ids, (
+                f"{article['id']}: unknown claim_ids in editorial article"
+            )
 
     distribution = docs["distribution"]
     unique(distribution["surfaces"], "distribution surfaces")
@@ -553,6 +628,10 @@ def validate(docs: dict[str, dict]) -> None:
         )
         assert set(record.get("hips", [])) <= hip_ids, (
             f"{record['id']}: unknown HIP reference"
+        )
+        record_claims = record.get("claim_ids")
+        assert isinstance(record_claims, list) and set(record_claims) <= claim_ids, (
+            f"{record['id']}: unknown or malformed claim_ids reference"
         )
         assert record.get("invariant"), f"{record['id']}: missing invariant"
         for stage in TRACE_STAGES[1:]:

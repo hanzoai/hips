@@ -128,12 +128,13 @@ CHECKS = [
     ("FM003", "front-matter hip: disagrees with the filename"),
     ("FM004", "status: is outside the closed vocabulary"),
     ("FM005", "type: is outside the closed vocabulary"),
-    ("FM006", "category: is outside the closed vocabulary, or missing on Standards Track"),
+    ("FM006", "category: is outside the closed vocabulary or missing"),
     ("FM007", "requires: names a HIP that does not exist"),
     ("FM008", "a tombstone field: superseded-by, or a status this corpus deleted"),
     ("FM009", "filename is not hip-NNNN-kebab-case.md"),
     ("FM010", "implementation-<runtime>: is outside the closed vocabulary"),
     ("FM011", "status: Final contradicts implementation-go: none"),
+    ("FM012", "requires: introduces a self-dependency or new circular dependency cycle"),
     ("ST001", "body has no H1, or more than one"),
     ("ST002", "H1 does not read 'HIP-NNNN: <title from front matter>'"),
     ("ST003", "two headings at the same level have identical text"),
@@ -229,6 +230,55 @@ def hip_numbers_in(value: str) -> list[int]:
     return [int(n) for n in re.findall(r"\d+", stripped)]
 
 
+# Existing legacy dependency-cycle baseline (ratchet: may only shrink, never grow).
+# Any self-dependency or any cycle containing a HIP outside this set is an FM012 error.
+LEGACY_CYCLE_HIPS = frozenset({
+    3, 14, 19, 20, 26, 36, 39, 41, 43, 65, 68, 78, 79, 84,
+    106, 111, 113, 114, 119, 120, 122, 127, 128, 129, 132, 134, 136, 139, 142, 144,
+    302, 512, 1104, 1134, 1164, 1173, 1211, 1241,
+})
+
+
+def dependency_cycles(graph: dict[int, set[int]]) -> list[list[int]]:
+    """Return strongly connected components of size > 1 (Tarjan's algorithm)."""
+    index = 0
+    stack: list[int] = []
+    on_stack: set[int] = set()
+    indices: dict[int, int] = {}
+    low: dict[int, int] = {}
+    cycles: list[list[int]] = []
+
+    def visit(node: int) -> None:
+        nonlocal index
+        indices[node] = low[node] = index
+        index += 1
+        stack.append(node)
+        on_stack.add(node)
+        for target in sorted(graph.get(node, ())):
+            if target not in graph:
+                continue
+            if target not in indices:
+                visit(target)
+                low[node] = min(low[node], low[target])
+            elif target in on_stack:
+                low[node] = min(low[node], indices[target])
+        if low[node] == indices[node]:
+            component: list[int] = []
+            while True:
+                item = stack.pop()
+                on_stack.remove(item)
+                component.append(item)
+                if item == node:
+                    break
+            if len(component) > 1:
+                cycles.append(sorted(component))
+
+    for node in sorted(graph):
+        if node not in indices:
+            visit(node)
+    return sorted(cycles, key=lambda c: c[0])
+
+
 def lint() -> Report:
     rep = Report()
     vocab = vocabulary()
@@ -264,6 +314,7 @@ def lint() -> Report:
             by_number[int(m.group(1))].append(name)
 
     known = set(by_number)
+    req_graph: dict[int, set[int]] = {}
 
     for number, names in sorted(by_number.items()):
         if len(names) > 1:
@@ -296,8 +347,8 @@ def lint() -> Report:
         category = fm.get("category")
         if category and category not in CATEGORY:
             rep.error("FM006", name, f"category: {category!r} is not one of {sorted(CATEGORY)}")
-        elif htype == "Standards Track" and not category:
-            rep.error("FM006", name, "Standards Track HIP has no category:")
+        elif not category:
+            rep.error("FM006", name, "HIP has no category:")
 
         for runtime in RUNTIME:
             field = f"implementation-{runtime}"
@@ -312,9 +363,14 @@ def lint() -> Report:
                           f"status is Final and {field} is none; both are claims "
                           "about the same code")
 
-        for target in hip_numbers_in(fm.get("requires", "")):
+        targets = hip_numbers_in(fm.get("requires", ""))
+        if number is not None:
+            req_graph[number] = {t for t in targets if t in known}
+        for target in targets:
             if target not in known:
                 rep.error("FM007", name, f"requires HIP-{target:04d}, which does not exist")
+            elif number is not None and target == number:
+                rep.error("FM012", name, f"requires itself (HIP-{number:04d})")
 
         # A superseded HIP is DELETED and its successor carries the text. Keeping
         # the dead document alive in the index under a tombstone status is one
@@ -415,6 +471,15 @@ def lint() -> Report:
             for hit in PRIVATE_ORG.finditer(body):
                 rep.error("PL002", name,
                           f"depends on the private repository {hit.group(0)}")
+
+    for cycle in dependency_cycles(req_graph):
+        labels = ", ".join(f"HIP-{n:04d}" for n in cycle)
+        new_nodes = [n for n in cycle if n not in LEGACY_CYCLE_HIPS]
+        if new_nodes:
+            new_labels = ", ".join(f"HIP-{n:04d}" for n in new_nodes)
+            rep.error("FM012", new_labels, f"introduces circular requires: dependency ({labels})")
+        else:
+            rep.warn("FM012", f"HIP-{cycle[0]:04d}", f"legacy requires: cycle ({len(cycle)} HIPs: {labels[:80]})")
 
     lint_standard(rep, known)
     return rep
