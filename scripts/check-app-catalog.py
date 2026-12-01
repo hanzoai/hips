@@ -13,10 +13,12 @@ apps = doc["apps"]
 
 assert doc["brand"] == "Hanzo AI", "brand must be Hanzo AI"
 assert doc["schema_version"] == "1.2.0", "unsupported app catalog schema"
-assert doc["initial_count"] == len(apps) == 99, "initial catalog must contain 99 apps"
-assert [a["number"] for a in apps] == list(range(1, 100)), "nonsequential numbering"
-assert len({a["id"] for a in apps}) == len({a["hip"] for a in apps}) == 99, "duplicate app ID or HIP"
-assert sorted(Counter(a["suite"] for a in apps).values()) == [9] * 11, "suite count"
+assert doc["initial_count"] == len(apps) == 97, "initial catalog must contain 97 apps"
+# Numbers 78 (sign) and 80 (captable) retired 2026-11-30 (AGPL quarantine);
+# retired numbers are never reused.
+assert [a["number"] for a in apps] == [n for n in range(1, 100) if n not in (78, 80)], "nonsequential numbering"
+assert len({a["id"] for a in apps}) == len({a["hip"] for a in apps}) == 97, "duplicate app ID or HIP"
+assert sorted(Counter(a["suite"] for a in apps).values()) == [7] + [9] * 10, "suite count"
 ownership(doc)
 
 founders = doc.get("founders")
@@ -76,10 +78,10 @@ avail = doc.get("availability")
 assert isinstance(avail, dict), "availability must be a verified summary object"
 assert avail.get("live_count") == live_count, f"availability.live_count mismatch: {avail.get('live_count')} != {live_count}"
 assert avail.get("beta_count") == beta_count, f"availability.beta_count mismatch: {avail.get('beta_count')} != {beta_count}"
-assert live_count + beta_count == 99, f"expected 99 classified apps, got {live_count} live + {beta_count} beta"
+assert live_count + beta_count == 97, f"expected 97 classified apps, got {live_count} live + {beta_count} beta"
 
 print(
-    f"99 unique application IDs, HIPs, canonical routes, and issues verified "
+    f"97 unique application IDs, HIPs, canonical routes, and issues verified "
     f"({live_count} live, {beta_count} beta); founders & beta_program schema checked."
 )
 
@@ -99,4 +101,4 @@ for app in apps:
     assert app["runtime"]["verification"] in {"unverified", "qualified"}
 assert doc["directory"]["canonical_url"] == "https://hanzo.app/apps"
 assert doc["contribution"]["default"] == "disabled"
-print("99 unique presentation IDs and glyph directions; local backend candidates and opt-in contribution policy checked.")
+print("97 unique presentation IDs and glyph directions; local backend candidates and opt-in contribution policy checked.")

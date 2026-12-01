@@ -16,8 +16,8 @@ class Projection(unittest.TestCase):
     def test_counts_and_digest(self):
         out = subprocess.check_output([sys.executable, str(SCRIPT)], text=True)
         p = json.loads(out)
-        self.assertEqual(p["counts"], {"live": 10, "qualified": 89})
-        self.assertEqual(len(p["apps"]), 99)
+        self.assertEqual(p["counts"], {"live": 10, "qualified": 87})
+        self.assertEqual(len(p["apps"]), 97)
         self.assertEqual(len(p["catalog_digest"]), 64)
         chat = next(a for a in p["apps"] if a["id"] == "chat")
         self.assertEqual(chat["lifecycle"], "live")

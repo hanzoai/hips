@@ -31,6 +31,14 @@ EXPECTED_ALIASES = {
     "sign": {"canonical_id": "esign", "disposition": "rename"},
 }
 EXPECTED_ADDITIONAL_IDS = {"library", "esign"}
+# Legacy IDs whose catalog entries were retired but whose alias entries are
+# kept so the compatibility mapping still resolves: "sign" was retired
+# 2026-11-30 when catalog #78 Hanzo Sign was removed (AGPL quarantine;
+# replacement hanzoai/opensign). HIP-1418 §1.1 still promises the
+# "eSign replaces Sign" compatibility mapping, so the alias stays and
+# canonical_app_ids() exempts retired aliases the same way it exempts
+# "ecommerce" (a capability alias, never a catalog app).
+RETIRED_ALIASES = {"sign"}
 EXPECTED_COMPATIBILITY = (
     "Legacy catalog IDs and routes remain valid until a separately reviewed catalog migration. "
     "New ecosystem mappings MUST use canonical IDs."
@@ -100,9 +108,9 @@ def canonical_app_ids(catalog: dict[str, Any]) -> set[str]:
     additional = set(contract["additional_canonical_ids"])
     valid = (current - set(aliases)) | additional
     for legacy, rule in aliases.items():
-        assert legacy in current or legacy == "ecommerce", (
-            f"unknown legacy app ID: {legacy}"
-        )
+        assert (
+            legacy in current or legacy == "ecommerce" or legacy in RETIRED_ALIASES
+        ), f"unknown legacy app ID: {legacy}"
         assert rule["canonical_id"] in valid, (
             f"alias {legacy} targets unknown app ID: {rule['canonical_id']}"
         )

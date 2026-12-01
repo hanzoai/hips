@@ -23,7 +23,7 @@ A numbered, stable catalog prevents duplicate concepts, incompatible application
 
 ### 1. Catalog
 
-Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/products/<id>` (legacy `https://hanzo.ai/<id>` redirects or aliases during migration), application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 89 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
+Exactly 97 initial applications in eleven suites (ten of nine; Business Operations of seven, after the 2026-11-30 retirement of #78 and #80 — see the retirement note below the table). IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/products/<id>` (legacy `https://hanzo.ai/<id>` redirects or aliases during migration), application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 87 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
 
 | # | App | Canonical HIP | Source foundation | License evidence |
 |---:|---|---|---|---|
@@ -104,9 +104,7 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | 75 | Hanzo HR | [HIP-1458](./hip-1458-hanzo-hr.md) | hanzoai/base; hanzoai/app | MIT; Apache-2.0 |
 | 76 | Hanzo Recruit | [HIP-1459](./hip-1459-hanzo-recruit.md) | hanzoai/base; hanzoai/flow | MIT; MIT |
 | 77 | Hanzo Legal | [HIP-1135](./hip-1135-legal-documents.md) | typst/typst; openooxml/betteroffice | Apache-2.0 |
-| 78 | Hanzo Sign | [HIP-1125](./hip-1125-esign-signatures.md) | apache/pdfbox; storytold/pdfcraft; hanzoai/app | Apache-2.0; Apache-2.0; Apache-2.0 |
 | 79 | Hanzo Company | [HIP-1312](./hip-1312-company-the-formation-machine.md) | hanzoai/tasks; hanzoai/base | MIT; MIT |
-| 80 | Hanzo CapTable | [HIP-1111](./hip-1111-captable.md) | hanzoai/ledger; hanzoai/app | MIT; Apache-2.0 |
 | 81 | Hanzo Fundraise | [HIP-1460](./hip-1460-hanzo-fundraise.md) | hanzoai/app; hanzoai/ledger; hanzoai/s3 | Apache-2.0; MIT; Apache-2.0 |
 | 82 | Hanzo Accounting | [HIP-1001](./hip-1001-ledger-double-entry-ledger.md) | pola-rs/polars; hanzoai/ledger | MIT; MIT |
 | 83 | Hanzo Finance | [HIP-1461](./hip-1461-hanzo-finance.md) | ironcalc/IronCalc; pola-rs/polars | Apache-2.0; MIT |
@@ -126,6 +124,8 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | 97 | Hanzo Games | [HIP-1468](./hip-1468-hanzo-games.md) | bevyengine/bevy; dimforge/rapier | Apache-2.0 |
 | 98 | Hanzo Simulate | [HIP-1469](./hip-1469-hanzo-simulate.md) | dimforge/rapier; bevyengine/bevy | Apache-2.0 |
 | 99 | Hanzo Maps | [HIP-1470](./hip-1470-hanzo-maps.md) | maplibre/maplibre-rs | Apache-2.0 |
+
+**Retired numbers (2026-11-30):** #78 Hanzo Sign (HIP-1125) and #80 Hanzo CapTable (HIP-1111) were removed from the catalog. Their foundations `hanzoai/esign-v2` and `hanzoai/captable-v1` are AGPL-3.0 and were quarantined (renamed, made private, archived 2026-11-30) under §3. Replacements forked: `hanzoai/opensign` (MIT, upstream `Rafail-Vasilakis/opensign`) and `hanzoai/opencap` (Apache-2.0, upstream `Open-Cap-Stack/opencap`); each needs its fitness review before any build. Retired numbers are never reused.
 
 #### 1.1 Canonical application ownership
 
@@ -147,7 +147,7 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | Sales | CRM | Product consolidation |
 | Fundraise | CRM | Product consolidation |
 
-This mapping overlay does not renumber, remove, or reroute the initial 99 catalog entries. Legacy IDs and routes remain compatibility surfaces until a separately reviewed catalog migration. New upstream mappings, campaigns, and product projections MUST use canonical IDs and MUST NOT duplicate a canonical owner. `library` and `esign` identify canonical product concepts; their use in an ecosystem mapping is not an availability claim.
+This mapping overlay does not renumber or reroute catalog entries. The initial 99 entries were reduced to 97 by the separately reviewed 2026-11-30 removal of #78 and #80 (see the retirement note in §1); no other removal is authorized by this HIP alone. Legacy IDs and routes remain compatibility surfaces until a separately reviewed catalog migration. New upstream mappings, campaigns, and product projections MUST use canonical IDs and MUST NOT duplicate a canonical owner. `library` and `esign` identify canonical product concepts; their use in an ecosystem mapping is not an availability claim.
 
 ### 2. Shared contracts
 
@@ -159,11 +159,11 @@ A catalog entry MUST NOT be marked available without a real launch target, execu
 
 ### 4. Founders launch and progressive beta unlock
 
-Founders Edition (`status: active`): USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Unshipped applications in the initial 99 are admitted through the `/beta` progressive unlock program (`initial_picks: 3`, `daily_unlock_rate: 1`, `controlled_admission: true`), keyed by per-principal feature flags (`beta.<id>`). Do not advertise 99 live apps until all 99 qualify; the catalog and checkout MUST surface the verified live vs. beta count from `app-catalog.json` (`10 live / 89 beta`) and clearly label remaining applications as beta / as released.
+Founders Edition (`status: active`): USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Unshipped applications in the initial 97 are admitted through the `/beta` progressive unlock program (`initial_picks: 3`, `daily_unlock_rate: 1`, `controlled_admission: true`), keyed by per-principal feature flags (`beta.<id>`). Do not advertise 97 live apps until all 97 qualify; the catalog and checkout MUST surface the verified live vs. beta count from `app-catalog.json` (`10 live / 87 beta`) and clearly label remaining applications as beta / as released.
 
 ### 5. Acquisition and conformance
 
-One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-99 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 99.
+One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-97 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 97.
 
 #### 5.1 Open-source ecosystem acquisition
 
@@ -207,7 +207,7 @@ Community contributors MAY bring permitted local or remote model integrations an
 
 ### 11. Catalog membership proposal: Hanzo Cyber
 
-Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for authorized defensive security engineering, with reusable capabilities across the fleet. Its owning HIP and stable ID MUST be established through the catalog review process. Consolidating Transcribe into shared Voice/Sound/Podcast capabilities is a candidate way to retain 99 initial active applications; preserve Transcribe's existing HIP, identifier and compatibility routes. No membership or numbering change is authorized by this draft alone.
+Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for authorized defensive security engineering, with reusable capabilities across the fleet. Its owning HIP and stable ID MUST be established through the catalog review process. Consolidating Transcribe into shared Voice/Sound/Podcast capabilities is a candidate way to retain 97 initial active applications; preserve Transcribe's existing HIP, identifier and compatibility routes. No membership or numbering change is authorized by this draft alone.
 
 ### 12. Mission and public language (proposed)
 
@@ -217,7 +217,7 @@ Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for aut
 
 Open Intelligence is the master-brand philosophy; autonomous intelligence is the execution capability; decentralized intelligence is the architecture of participation; collective intelligence is the shared outcome. Co-imagination, co-creation and co-evolution describe the community process. The mission is to enable humans and authorized autonomous agents to collectively improve useful intelligence, applications, models, infrastructure and scientific methods through verifiable contributions.
 
-Public positioning SHOULD preserve the customer-facing Open Intelligence brand and the exact Founders offer, while the Factory unifies Hanzo AI, OS/AnyOS, Cloud, Network, Dev, Science, Cyber capabilities and all 99 application communities. The public community and DAO experience SHOULD make Use, Build, Govern, Power and Discover accessible without requiring cryptocurrency participation. "Collective growth towards superintelligence" expresses a research ambition, not an attained intelligence level, promised trajectory, guaranteed outcome or unrestricted recursive autonomy. Progress MUST be supported by qualified evidence, independent evaluation, governed resource budgets and human-authorized release policies. Neither software membership nor contribution reputation confers economic or governance rights.
+Public positioning SHOULD preserve the customer-facing Open Intelligence brand and the exact Founders offer, while the Factory unifies Hanzo AI, OS/AnyOS, Cloud, Network, Dev, Science, Cyber capabilities and all 97 application communities. The public community and DAO experience SHOULD make Use, Build, Govern, Power and Discover accessible without requiring cryptocurrency participation. "Collective growth towards superintelligence" expresses a research ambition, not an attained intelligence level, promised trajectory, guaranteed outcome or unrestricted recursive autonomy. Progress MUST be supported by qualified evidence, independent evaluation, governed resource budgets and human-authorized release policies. Neither software membership nor contribution reputation confers economic or governance rights.
 
 ### 13. Decentralized useful-work coordination (proposed)
 
