@@ -1,11 +1,11 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-11-29T15:23:25-08:00",
+  "generated_at": "2026-12-01T00:36:57Z",
   "snapshot_commits": {
-    "hips": "10b4fa7f9ce07efd8e8dc2692485aacba3369be9",
+    "hips": "aa26af5e89217d04e19c9879d681b4a2acf46eaa",
     "openapi": "b9b362bb662ce9b84551dce33bf2c37d644679cd",
-    "cloud": "7a82703a6fd692bfa64fd27f388d4a37bf984922",
-    "cli": "743f4313d5e0085d8741ce2b6be20a724542524b",
+    "cloud": "31a78f5c60e750b5a326746217efbcfbea4229f4",
+    "cli": "81cb32f3b26a534091f1634e085189704c5ae29b",
     "mcp": "5086828c417aa7d6dde70f5a92743da42729fd04"
   },
   "layers": [
@@ -2494,7 +2494,7 @@
       "layer": "L09",
       "system": "S05",
       "openapi_domain": "commerce",
-      "owning_repo": "hanzoai/captable",
+      "owning_repo": "hanzoai/opencap",
       "hips": [
         "HIP-1111"
       ],
@@ -3089,7 +3089,9 @@
         "/v1/devices"
       ],
       "api_operation_count": 9,
-      "cli_commands": [],
+      "cli_commands": [
+        "hanzo devices"
+      ],
       "mcp_tools": [
         "computer"
       ],
@@ -3277,7 +3279,7 @@
       "layer": "L11",
       "system": "S05",
       "openapi_domain": "applications",
-      "owning_repo": "hanzoai/esign",
+      "owning_repo": "hanzoai/opensign",
       "hips": [
         "HIP-1125"
       ],
@@ -4481,7 +4483,7 @@
       "api_prefixes": [
         "/v1/network"
       ],
-      "api_operation_count": 11,
+      "api_operation_count": 19,
       "cli_commands": [
         "hanzo connect",
         "hanzo link",
@@ -4944,7 +4946,7 @@
         "/v1/connection",
         "/v1/provider"
       ],
-      "api_operation_count": 81,
+      "api_operation_count": 88,
       "cli_commands": [
         "hanzo provider"
       ],
@@ -6316,9 +6318,9 @@
   ],
   "surfaces": {
     "api": {
-      "public_paths": 2131,
-      "public_v1_paths": 2130,
-      "public_operations": 2929,
+      "public_paths": 2142,
+      "public_v1_paths": 2141,
+      "public_operations": 2944,
       "excluded_internal_paths": 0,
       "distinct_tags": 138,
       "by_tag": {
@@ -6900,8 +6902,8 @@
           ]
         },
         "network": {
-          "paths": 9,
-          "operations": 11,
+          "paths": 15,
+          "operations": 19,
           "prefixes": [
             "/v1/network"
           ]
@@ -7003,8 +7005,8 @@
           ]
         },
         "provider": {
-          "paths": 72,
-          "operations": 81,
+          "paths": 77,
+          "operations": 88,
           "prefixes": [
             "/v1/connection",
             "/v1/provider"
@@ -7316,10 +7318,10 @@
           ]
         }
       },
-      "source": "hanzoai/cloud@7a82703a6fd6:openapi.yaml"
+      "source": "hanzoai/cloud@31a78f5c60e7:openapi.yaml"
     },
     "cli": {
-      "source": "hanzoai/cli@743f4313d5e0:src/",
+      "source": "hanzoai/cli@81cb32f3b26a:src/",
       "top_level_commands": [
         "app",
         "auth",
@@ -7428,6 +7430,7 @@
           "folders",
           "grant",
           "host",
+          "instructions",
           "revoke",
           "rm",
           "status"
@@ -7479,6 +7482,8 @@
         "up": [
           "console",
           "down",
+          "plan",
+          "rollback",
           "service",
           "status",
           "supervise"
@@ -7539,6 +7544,7 @@
         "deploy",
         "destination",
         "dev",
+        "devices",
         "dns",
         "domain",
         "email",
@@ -7656,7 +7662,7 @@
         "world",
         "x402"
       ],
-      "generated_product_operations": 2894
+      "generated_product_operations": 2911
     },
     "mcp": {
       "source": "hanzoai/mcp@5086828c417a:src/tools/",
@@ -7873,9 +7879,9 @@
       },
       {
         "repo": "hanzoai/app",
-        "visibility": "public",
         "license_spdx": "Apache-2.0 OR MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/authz",
@@ -7885,9 +7891,9 @@
       },
       {
         "repo": "hanzoai/base",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/benchmarks",
@@ -7903,27 +7909,21 @@
       },
       {
         "repo": "hanzoai/bot",
-        "visibility": "public",
         "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/browser",
-        "visibility": "public",
         "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/calendar",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
-      },
-      {
-        "repo": "hanzoai/captable",
-        "visibility": "public",
-        "license_spdx": "AGPL-3.0",
-        "clean_room_boundary": true
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/catalog",
@@ -7933,9 +7933,9 @@
       },
       {
         "repo": "hanzoai/chat",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/ci",
@@ -7951,9 +7951,9 @@
       },
       {
         "repo": "hanzoai/cloud",
-        "visibility": "public",
         "license_spdx": "MIT OR Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/code",
@@ -7963,9 +7963,9 @@
       },
       {
         "repo": "hanzoai/commerce",
-        "visibility": "public",
         "license_spdx": "MIT OR Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/compute",
@@ -7999,15 +7999,15 @@
       },
       {
         "repo": "hanzoai/design",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/dev",
-        "visibility": "public",
-        "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false
+        "license_spdx": "MIT",
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/dns",
@@ -8023,15 +8023,15 @@
       },
       {
         "repo": "hanzoai/drive",
-        "visibility": "public",
         "license_spdx": "UNLICENSED-PENDING",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/engine",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/enso",
@@ -8040,22 +8040,16 @@
         "visibility": "public"
       },
       {
-        "repo": "hanzoai/esign",
-        "visibility": "public",
-        "license_spdx": "AGPL-3.0",
-        "clean_room_boundary": true
-      },
-      {
         "repo": "hanzoai/eval",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/flow",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/form",
@@ -8077,21 +8071,21 @@
       },
       {
         "repo": "hanzoai/gen",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/gui",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/hips",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/iam",
@@ -8119,9 +8113,9 @@
       },
       {
         "repo": "hanzoai/kai",
-        "visibility": "public",
         "license_spdx": "UNLICENSED-PENDING",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/kata",
@@ -8149,9 +8143,9 @@
       },
       {
         "repo": "hanzoai/mail",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/market",
@@ -8167,9 +8161,9 @@
       },
       {
         "repo": "hanzoai/ml",
-        "visibility": "public",
         "license_spdx": "MIT OR Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/node",
@@ -8196,6 +8190,18 @@
         "visibility": "public"
       },
       {
+        "repo": "hanzoai/opencap",
+        "license_spdx": "Apache-2.0",
+        "clean_room_boundary": false,
+        "visibility": "public"
+      },
+      {
+        "repo": "hanzoai/opensign",
+        "license_spdx": "MIT",
+        "clean_room_boundary": false,
+        "visibility": "public"
+      },
+      {
         "repo": "hanzoai/operator",
         "license_spdx": "BSD-3-Clause",
         "clean_room_boundary": false,
@@ -8203,15 +8209,15 @@
       },
       {
         "repo": "hanzoai/os",
-        "visibility": "public",
         "license_spdx": "UNLICENSED-PENDING",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/pdf",
-        "visibility": "public",
         "license_spdx": "BSD-3-Clause",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/prompt",
@@ -8233,9 +8239,9 @@
       },
       {
         "repo": "hanzoai/research",
-        "visibility": "public",
         "license_spdx": "MIT OR Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/reward",
@@ -8245,9 +8251,9 @@
       },
       {
         "repo": "hanzoai/s3",
-        "visibility": "public",
         "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/skills",
@@ -8257,33 +8263,33 @@
       },
       {
         "repo": "hanzoai/studio",
-        "visibility": "public",
         "license_spdx": "GPL-3.0",
-        "clean_room_boundary": true
+        "clean_room_boundary": true,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/tasks",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/team",
-        "visibility": "public",
         "license_spdx": "Apache-2.0 OR MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/ui",
-        "visibility": "public",
         "license_spdx": "MIT",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/vault",
-        "visibility": "public",
         "license_spdx": "BSD-3-Clause",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/vector",
@@ -8293,21 +8299,21 @@
       },
       {
         "repo": "hanzoai/vfs",
-        "visibility": "public",
         "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/visor",
-        "visibility": "public",
         "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/voice",
-        "visibility": "public",
         "license_spdx": "UNLICENSED-PENDING",
-        "clean_room_boundary": false
+        "clean_room_boundary": false,
+        "visibility": "public"
       },
       {
         "repo": "hanzoai/zen",
@@ -8368,11 +8374,11 @@
     },
     "cross_cutting_capabilities": 27,
     "external_standards_mapped": 9,
-    "public_api_paths": 2131,
-    "public_api_operations": 2929,
+    "public_api_paths": 2142,
+    "public_api_operations": 2944,
     "cli_commands": 55,
-    "cli_product_groups": 162,
-    "cli_product_operations": 2894,
+    "cli_product_groups": 163,
+    "cli_product_operations": 2911,
     "mcp_canonical_tools": 19,
     "mcp_catalog_services": 128,
     "public_repos_classified": 79

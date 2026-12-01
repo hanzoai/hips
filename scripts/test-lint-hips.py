@@ -96,6 +96,23 @@ def m_fm011(root):
           re.sub(r"^status:(.*)$", r"status:\1\nimplementation-go: none",
                  text, count=1, flags=re.M))
 
+def m_fm012_self(root):
+    write(root, SUBJECT,
+          re.sub(r"^status:(.*)$", r"status:\1\nrequires: HIP-0517",
+                 read(root, SUBJECT), count=1, flags=re.M))
+
+def m_fm012_cycle(root):
+    peer = "hip-0045-documentation-framework-standard.md"
+    write(root, SUBJECT,
+          re.sub(r"^status:(.*)$", r"status:\1\nrequires: HIP-0045",
+                 read(root, SUBJECT), count=1, flags=re.M))
+    peer_text = read(root, peer)
+    if re.search(r"^requires:", peer_text, re.M):
+        peer_text = re.sub(r"^(requires:.*)$", r"\1, HIP-0517", peer_text, count=1, flags=re.M)
+    else:
+        peer_text = re.sub(r"^status:(.*)$", r"status:\1\nrequires: HIP-0517", peer_text, count=1, flags=re.M)
+    write(root, peer, peer_text)
+
 def m_st001(root):
     write(root, SUBJECT, re.sub(r"^# HIP-.*$", "", read(root, SUBJECT), count=1, flags=re.M))
 
@@ -176,6 +193,8 @@ CASES = [
     ("FM009", "filename given capitals and an underscore", m_fm009),
     ("FM010", "implementation-rust: set to a word not in the vocabulary", m_fm010),
     ("FM011", "a Final HIP declaring implementation-go: none", m_fm011),
+    ("FM012", "a HIP requiring itself", m_fm012_self),
+    ("FM012", "two HIPs forming a new circular dependency", m_fm012_cycle),
     ("ST001", "H1 deleted", m_st001),
     ("ST002", "H1 title made to disagree with front matter", m_st002),
     ("ST003", "a second '## Abstract' introduced", m_st003),

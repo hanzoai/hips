@@ -76,12 +76,68 @@ CATEGORY_LAYER = {
     "Meta": "hanzo",
     "Governance": "hanzo",
     "Application": "application-environment",
+    "Interface": "application-environment",
     "Security": "economic-production",
     "Cryptography": "coordination",
     "Infrastructure": "execution",
     "Platform": "execution",
     "Operator": "execution",
     "Bridge": "coordination",
+}
+# Domain-specific layer assignments for Interface HIPs whose canonical HIP-0000
+# responsibility sits outside the default application-environment surface.
+INTERFACE_DOMAIN_LAYERS = {
+    # Intelligence: model gateway, computer control, grounded answers, prompts, skills
+    "0004": ["intelligence"],
+    "0015": ["intelligence"],
+    "0044": ["intelligence"],
+    "1102": ["intelligence"],
+    "1142": ["intelligence"],
+    "1322": ["intelligence"],
+    # Knowledge: search, cross-org catalog discovery, taxonomy
+    "1112": ["knowledge"],
+    "1147": ["knowledge"],
+    "1155": ["knowledge"],
+    # Coordination: chain registry, JSON-RPC, native balances
+    "1020": ["coordination"],
+    "1021": ["coordination"],
+    "1022": ["coordination"],
+    # Execution: workflows, triggers, messaging, transports, connectors, API contract, templates
+    "0061": ["execution"],
+    "0063": ["execution"],
+    "0126": ["execution"],
+    "1030": ["execution"],
+    "1032": ["execution"],
+    "1063": ["execution"],
+    "1064": ["execution"],
+    "1066": ["execution"],
+    "1067": ["execution"],
+    "1069": ["execution"],
+    "1156": ["execution"],
+    # Hanzo OS: unified settings, appearance, avatar, preferences, workspace blueprint
+    "0529": ["hanzo-os"],
+    "1040": ["hanzo-os"],
+    "1042": ["hanzo-os"],
+    "1141": ["hanzo-os"],
+    "1471": ["hanzo-os"],
+    # Economic production: compliance/AML, commerce/CRM/marketing/legal/captable/esign/experiments
+    "0518": ["economic-production"],
+    "1106": ["economic-production"],
+    "1110": ["economic-production"],
+    "1111": ["economic-production"],
+    "1115": ["economic-production"],
+    "1116": ["economic-production"],
+    "1120": ["economic-production"],
+    "1121": ["economic-production"],
+    "1125": ["economic-production"],
+    "1131": ["economic-production"],
+    "1135": ["economic-production"],
+    "1136": ["economic-production"],
+    "1137": ["economic-production"],
+    "1143": ["economic-production"],
+    "1150": ["economic-production"],
+    "1153": ["economic-production"],
+    "1311": ["economic-production"],
 }
 LEGACY_TERMS = {
     "Hanzo Jobs": "tasks",
@@ -313,6 +369,8 @@ def layer_assignment(
     hip = str(meta.get("hip", "")).zfill(4)
     if hip in anchors:
         return anchors[hip], "master-anchor", "high"
+    if hip in INTERFACE_DOMAIN_LAYERS:
+        return list(INTERFACE_DOMAIN_LAYERS[hip]), "domain-mapping", "medium"
     layer = CATEGORY_LAYER.get(meta.get("category", ""))
     if layer:
         return [layer], "category-inference", "low"

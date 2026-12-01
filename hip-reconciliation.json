@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:3f95e0b6f090aed6b39f88c9563b98c04f4d6d13824706f19b5c768c38e7f526",
+    "digest": "sha256:7fe96547861e45a5fc9814b00b586e2a5beb5b77559ce30acc51e06e42679391",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -27,29 +27,28 @@
       "Bridge": 2,
       "Core": 57,
       "Cryptography": 7,
-      "Governance": 4,
+      "Governance": 14,
       "Infrastructure": 109,
       "Interface": 56,
-      "Meta": 3,
+      "Meta": 4,
       "Operator": 17,
       "Platform": 5,
-      "Security": 16,
-      "unassigned": 11
+      "Security": 16
     },
     "architecture_assignment": {
-      "category-inference": 261,
-      "master-anchor": 53,
-      "unassigned": 59
+      "category-inference": 275,
+      "domain-mapping": 45,
+      "master-anchor": 53
     },
     "architecture_layers": {
-      "application-environment": 85,
-      "coordination": 15,
-      "economic-production": 22,
-      "execution": 123,
-      "hanzo": 51,
-      "hanzo-os": 5,
-      "intelligence": 10,
-      "knowledge": 6
+      "application-environment": 90,
+      "coordination": 18,
+      "economic-production": 39,
+      "execution": 134,
+      "hanzo": 60,
+      "hanzo-os": 10,
+      "intelligence": 16,
+      "knowledge": 9
     },
     "implementation": {
       "go": {
@@ -341,7 +340,7 @@
       "title": "Hanzo AI Architecture & Framework",
       "status": "Living",
       "type": "Meta",
-      "category": null,
+      "category": "Meta",
       "architecture_layers": [
         "hanzo"
       ],
@@ -659,9 +658,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "intelligence"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -1284,9 +1285,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "intelligence"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -2062,9 +2065,11 @@
       "status": "Draft",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "application-environment"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -2220,9 +2225,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "application-environment"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -2290,9 +2297,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "application-environment"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -2463,9 +2472,11 @@
       "status": "Draft",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "intelligence"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "none",
         "cpp": "unassessed",
@@ -2549,9 +2560,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "application-environment"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -3009,9 +3022,11 @@
       "status": "Draft",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -3085,9 +3100,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -6412,9 +6429,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -7917,10 +7936,12 @@
       "title": "Responsible AI Principles and Commitments",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -7990,10 +8011,12 @@
       "title": "Model Risk Management",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8062,7 +8085,7 @@
       "title": "Safety Evaluation Framework",
       "status": "Living",
       "type": "Meta",
-      "category": null,
+      "category": "Governance",
       "architecture_layers": [
         "economic-production"
       ],
@@ -8137,10 +8160,12 @@
       "title": "Bias Detection & Mitigation",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8213,10 +8238,12 @@
       "title": "AI Transparency & Explainability",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8290,10 +8317,12 @@
       "title": "AI Incident Response",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8366,10 +8395,12 @@
       "title": "Sustainability Standards Alignment Matrix",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8441,10 +8472,12 @@
       "title": "AI Compute Carbon Footprint",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8520,10 +8553,12 @@
       "title": "Efficient Model Practices",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -8597,10 +8632,12 @@
       "title": "AI Supply Chain Responsibility",
       "status": "Living",
       "type": "Meta",
-      "category": null,
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -11109,9 +11146,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -11972,9 +12011,11 @@
       "status": "Draft",
       "type": "Informational",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "hanzo-os"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -12574,9 +12615,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "coordination"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -12647,9 +12690,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "coordination"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -12720,9 +12765,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "coordination"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -12794,9 +12841,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -12873,9 +12922,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
@@ -12950,9 +13001,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "hanzo-os"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -13104,9 +13157,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "hanzo-os"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -13952,9 +14007,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "partial",
         "cpp": "unassessed",
@@ -14029,9 +14086,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -14181,9 +14240,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "partial",
         "cpp": "unassessed",
@@ -14259,9 +14320,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -14350,9 +14413,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -14583,9 +14648,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "intelligence"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -14898,9 +14965,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -15052,9 +15121,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -15128,9 +15199,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -15203,9 +15276,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "knowledge"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -15435,9 +15510,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -15509,9 +15586,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -15660,9 +15739,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "partial",
         "cpp": "unassessed",
@@ -15737,9 +15818,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -16046,9 +16129,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -16278,9 +16363,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "application-environment"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -16353,9 +16440,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -16671,9 +16760,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -16747,9 +16838,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -16823,9 +16916,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "partial",
         "cpp": "unassessed",
@@ -16977,9 +17072,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "hanzo-os"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -17053,9 +17150,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "intelligence"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -17129,9 +17228,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -17437,9 +17538,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "knowledge"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "partial",
         "cpp": "unassessed",
@@ -17513,9 +17616,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -17745,9 +17850,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -17899,9 +18006,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "knowledge"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -17975,9 +18084,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -21329,9 +21440,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -21718,9 +21831,11 @@
       "status": "Final",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "intelligence"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "shipped",
         "cpp": "unassessed",
@@ -29605,9 +29720,11 @@
       "status": "Draft",
       "type": "Standards Track",
       "category": "Interface",
-      "architecture_layers": [],
-      "architecture_assignment": "unassigned",
-      "architecture_confidence": "none",
+      "architecture_layers": [
+        "hanzo-os"
+      ],
+      "architecture_assignment": "domain-mapping",
+      "architecture_confidence": "medium",
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",

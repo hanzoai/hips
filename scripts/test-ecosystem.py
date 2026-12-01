@@ -376,6 +376,20 @@ class EcosystemTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             validate_campaign(campaign, target, self.catalog)
 
+    def test_forbidden_catalog_terms_fail_closed(self) -> None:
+        for bad in ("OpenClaw", "OpenCode", "Ollama", "DuckDB", "Medusa", "AnyOS", "subnet", "AGPL-3.0", "GPL-3.0"):
+            hits = ecosystem.find_forbidden_catalog_terms({"alternatives": [bad]}, allow_private_org=True)
+            self.assertTrue(hits, f"expected {bad!r} to be flagged")
+        leak = ecosystem.find_forbidden_catalog_terms(
+            {"issue": "https://github.com/hanzo-inc/app/issues/589"},
+            allow_private_org=False,
+        )
+        self.assertTrue(leak, "expected hanzo-inc/ leak to be flagged in public projections")
+        self.assertEqual(
+            ecosystem.find_forbidden_catalog_terms(self.catalog, allow_private_org=True),
+            [],
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

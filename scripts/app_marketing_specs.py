@@ -483,7 +483,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
             "Engineering teams automating routine triage",
         ],
         "alternative_categories": ["Autonomous AI Bots", "Messaging Assistants"],
-        "familiar_alternatives": ["OpenClaw", "Poe bots", "Telegram bots"],
+        "familiar_alternatives": ["Poe bots", "Telegram bots", "Discord bots"],
         "icon_concept": "Robot face with two eyes",
         "research_objectives": [
             "Capability-scoped delegation and prompt-injection containment for multi-channel bots",
@@ -537,7 +537,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
             "Enterprise AI platform architects",
         ],
         "alternative_categories": ["Model Hubs", "Local & Hosted Model Runners"],
-        "familiar_alternatives": ["Ollama", "LM Studio", "Hugging Face"],
+        "familiar_alternatives": ["LM Studio", "Hugging Face", "Replicate"],
         "icon_concept": "Layered model blocks",
         "research_objectives": [
             "Hardware-adaptive quantization and speculative decoding across Apple Silicon, CUDA, and Vulkan",
@@ -2212,7 +2212,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
             "Developers building headless commerce experiences",
         ],
         "alternative_categories": ["E-Commerce Platforms", "Headless Commerce Engines"],
-        "familiar_alternatives": ["Shopify", "Medusa", "WooCommerce"],
+        "familiar_alternatives": ["Shopify", "WooCommerce", "BigCommerce"],
         "icon_concept": "Shopping bag",
         "research_objectives": [
             "Strongly consistent inventory reservation and multi-warehouse fulfillment routing under flash load",
@@ -2819,7 +2819,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "research_objectives": [
             "Sequential hypothesis testing (mSPRT/always-valid p-values) preventing peeking bias in experiments",
             "Privacy-preserving first-party event aggregation with cookieless session modeling",
-            "Sub-second interactive funnel and retention queries over columnar ClickHouse/DuckDB engines",
+            "Sub-second interactive funnel and retention queries over columnar ClickHouse and Apache Arrow engines",
         ],
         "external_standards": ["openapi", "cncf", "w3c"],
     },
@@ -2881,7 +2881,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "tagline": "Make the complex clear.",
         "extended_description": (
             "Hanzo Data is a fast data preparation, transformation, and analytical pipeline workbench "
-            "powered by columnar SQL, DuckDB, and Apache Arrow. Ingest, clean, join, test, and "
+            "powered by columnar SQL, Apache DataFusion, Polars, and Apache Arrow. Ingest, clean, join, test, and "
             "publish trusted datasets without spinning up heavy legacy ETL clusters."
         ),
         "customer_outcomes": [
@@ -2895,11 +2895,11 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
             "Operations teams automating reporting pipelines",
         ],
         "alternative_categories": ["Data Preparation & ETL", "Modern Analytical Workbenches"],
-        "familiar_alternatives": ["Tableau Prep", "Alteryx", "DuckDB tooling"],
+        "familiar_alternatives": ["Tableau Prep", "Alteryx", "dbt"],
         "icon_concept": "Three-column data transformation funnel",
         "research_objectives": [
             "Column-level lineage tracking and automated contract-drift detection across SQL/Arrow DAGs",
-            "Out-of-core vectorized query execution over S3 Parquet/Iceberg lakes via DuckDB/Arrow",
+            "Out-of-core vectorized query execution over S3 Parquet/Iceberg lakes via DataFusion, Polars, and Apache Arrow",
             "Reproducible deterministic data snapshots with content-addressed dataset versioning",
         ],
         "external_standards": ["openapi", "oci", "cncf", "webassembly"],

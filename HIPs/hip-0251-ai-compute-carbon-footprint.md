@@ -7,6 +7,7 @@ author: Hanzo AI Team (@hanzoai)
 discussions-to: https://github.com/hanzoai/hips/discussions
 status: Living
 type: Meta
+category: Governance
 created: 2025-12-17
 requires: HIP-0200, HIP-0250
 ---

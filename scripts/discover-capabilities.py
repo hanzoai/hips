@@ -51,6 +51,7 @@ from app_marketing_specs import (  # noqa: E402
     MARKETING_SCHEMA_VERSION,
     SUITE_SPECS,
 )
+from ecosystem import find_forbidden_catalog_terms  # noqa: E402
 
 SCHEMA_VERSION = "1.1.0"
 
@@ -81,11 +82,14 @@ CHECKS: list[tuple[str, str]] = [
     ("CAP012", "snapshot_commits missing or contains invalid commit SHA"),
     ("CAP013", "core_systems or external_standards missing, unverified, or violates interoperable_target_only"),
     ("CAP014", "app-marketing-catalog.json missing, malformed, or drifted from app-catalog.json / HIPs/"),
+    ("CAP015", "app-catalog.json or app-marketing-catalog.json contains retired/forbidden terms, AGPL/GPL claims, or private-org leaks"),
 ]
 
 EXCLUDED_OPERATOR_DOORS = ("admin", "plugins")
 PRIVATE_REPO_PREFIXES = ("hanzo-inc/", "lux-private/", "luxfi-private/")
 PRIVATE_HANZOAI_REPOS = {
+    "hanzoai/captable",
+    "hanzoai/esign",
     "hanzoai/memory",
     "hanzoai/git",
     "hanzoai/auto",
@@ -574,7 +578,7 @@ PUBLIC_OWNING_REPOS: dict[str, str] = {
     "benchmark": "hanzoai/benchmarks",
     "billing": "hanzoai/billing",
     "bot": "hanzoai/bot",
-    "captable": "hanzoai/captable",
+    "captable": "hanzoai/opencap",
     "catalog": "hanzoai/catalog",
     "ci": "hanzoai/ci",
     "code": "hanzoai/code",
@@ -590,7 +594,7 @@ PUBLIC_OWNING_REPOS: dict[str, str] = {
     "dns": "hanzoai/dns",
     "email": "hanzoai/mail",
     "engine": "hanzoai/engine",
-    "esign": "hanzoai/esign",
+    "esign": "hanzoai/opensign",
     "eval": "hanzoai/eval",
     "event": "hanzoai/o11y",
     "exec": "hanzoai/visor",
@@ -651,7 +655,6 @@ BASE_PUBLIC_REPOS: list[dict[str, Any]] = [
     {"repo": "hanzoai/bot", "license_spdx": "Apache-2.0", "clean_room_boundary": False},
     {"repo": "hanzoai/browser", "license_spdx": "Apache-2.0", "clean_room_boundary": False},
     {"repo": "hanzoai/calendar", "license_spdx": "MIT", "clean_room_boundary": False},
-    {"repo": "hanzoai/captable", "license_spdx": "AGPL-3.0", "clean_room_boundary": True},
     {"repo": "hanzoai/catalog", "license_spdx": "UNLICENSED-PENDING", "clean_room_boundary": False},
     {"repo": "hanzoai/chat", "license_spdx": "MIT", "clean_room_boundary": False},
     {"repo": "hanzoai/ci", "license_spdx": "Apache-2.0", "clean_room_boundary": False},
@@ -671,7 +674,6 @@ BASE_PUBLIC_REPOS: list[dict[str, Any]] = [
     {"repo": "hanzoai/drive", "license_spdx": "UNLICENSED-PENDING", "clean_room_boundary": False},
     {"repo": "hanzoai/engine", "license_spdx": "MIT", "clean_room_boundary": False},
     {"repo": "hanzoai/enso", "license_spdx": "UNLICENSED-PENDING", "clean_room_boundary": False},
-    {"repo": "hanzoai/esign", "license_spdx": "AGPL-3.0", "clean_room_boundary": True},
     {"repo": "hanzoai/eval", "license_spdx": "MIT", "clean_room_boundary": False},
     {"repo": "hanzoai/flow", "license_spdx": "MIT", "clean_room_boundary": False},
     {"repo": "hanzoai/form", "license_spdx": "UNLICENSED-PENDING", "clean_room_boundary": False},
@@ -697,6 +699,8 @@ BASE_PUBLIC_REPOS: list[dict[str, Any]] = [
     {"repo": "hanzoai/notify", "license_spdx": "MIT", "clean_room_boundary": False},
     {"repo": "hanzoai/o11y", "license_spdx": "MIT OR Apache-2.0", "clean_room_boundary": False},
     {"repo": "hanzoai/openapi", "license_spdx": "MIT OR Apache-2.0", "clean_room_boundary": False},
+    {"repo": "hanzoai/opencap", "license_spdx": "Apache-2.0", "clean_room_boundary": False},
+    {"repo": "hanzoai/opensign", "license_spdx": "MIT", "clean_room_boundary": False},
     {"repo": "hanzoai/operator", "license_spdx": "BSD-3-Clause", "clean_room_boundary": False},
     {"repo": "hanzoai/os", "license_spdx": "UNLICENSED-PENDING", "clean_room_boundary": False},
     {"repo": "hanzoai/pdf", "license_spdx": "BSD-3-Clause", "clean_room_boundary": False},
@@ -1511,11 +1515,24 @@ def build_registry(
     if mcp_surface is None:
         raise ValueError("MCP surface unavailable (provide --mcp-repo or existing capabilities.json)")
 
-    # 5. Resolve public repo inventory
+    # 5. Resolve public repo inventory (prune any newly private/quarantined repos & include BASE_PUBLIC_REPOS)
     if provenance_path and provenance_path.is_file():
         public_repos = load_public_repos(provenance_path)
     elif "public_repos" in existing_surfaces and existing_surfaces["public_repos"]:
-        public_repos = existing_surfaces["public_repos"]
+        by_slug: dict[str, dict[str, Any]] = {
+            entry["repo"]: dict(entry, visibility="public")
+            for entry in BASE_PUBLIC_REPOS
+        }
+        for entry in existing_surfaces["public_repos"]:
+            slug = entry.get("repo", "") if isinstance(entry, dict) else ""
+            if (
+                not slug.startswith("hanzoai/")
+                or any(slug.startswith(p) for p in PRIVATE_REPO_PREFIXES)
+                or slug in PRIVATE_HANZOAI_REPOS
+            ):
+                continue
+            by_slug.setdefault(slug, dict(entry))
+        public_repos = [by_slug[k] for k in sorted(by_slug)]
     else:
         public_repos = load_public_repos(None)
 
@@ -1974,6 +1991,8 @@ def build_marketing_catalog(root: Path, generated_at: str) -> dict[str, Any]:
                 "hip": hip_id,
                 "external_standards": ext_stds,
                 "status": app["status"],
+                "reveal_state": "revealed" if app["status"] == "live" else "mystery",
+                "coming_soon": app["status"] != "live",
                 "tier": app["tier"],
                 "co_creation": {
                     "tagline": CO_CREATION_PROGRAM["tagline"],
@@ -1993,6 +2012,8 @@ def build_marketing_catalog(root: Path, generated_at: str) -> dict[str, Any]:
     availability = dict(app_catalog.get("availability", {}))
     availability["live_count"] = live_count
     availability["beta_count"] = beta_count
+    availability["revealed_count"] = live_count
+    availability["mystery_count"] = beta_count
 
     return {
         "schema_version": MARKETING_SCHEMA_VERSION,
@@ -2008,6 +2029,10 @@ def build_marketing_catalog(root: Path, generated_at: str) -> dict[str, Any]:
             "familiar_alternatives": FAMILIAR_ALTERNATIVES_NOTE,
             "external_standards": EXTERNAL_STANDARDS_DISCLAIMER,
             "co_creation": CO_CREATION_DISCLOSURE,
+            "reveal_policy": (
+                "Only verified live applications are revealed publicly; unreleased beta "
+                "applications remain mystery coming-soon entries until verified release evidence lands."
+            ),
         },
         "co_creation_program": dict(CO_CREATION_PROGRAM),
         "suites": suites_out,
@@ -2116,6 +2141,12 @@ def validate_marketing_catalog(root: Path, doc: Any) -> list[tuple[str, str, str
             err(f"app:{aid}", f"suite mismatch: {entry.get('suite')!r} vs {src['suite']!r}")
         if entry.get("status") != src["status"]:
             err(f"app:{aid}", f"status mismatch (never fabricate live status): {entry.get('status')!r} vs {src['status']!r}")
+        expected_reveal = "revealed" if src["status"] == "live" else "mystery"
+        if entry.get("reveal_state") != expected_reveal:
+            err(f"app:{aid}", f"reveal_state {entry.get('reveal_state')!r} != {expected_reveal!r}")
+        expected_coming_soon = src["status"] != "live"
+        if entry.get("coming_soon") is not expected_coming_soon:
+            err(f"app:{aid}", f"coming_soon {entry.get('coming_soon')!r} != {expected_coming_soon!r}")
         if entry.get("hip") != src["hip"]:
             err(f"app:{aid}", f"hip mismatch: {entry.get('hip')!r} vs {src['hip']!r}")
 
@@ -2205,6 +2236,22 @@ def validate_marketing_catalog(root: Path, doc: Any) -> list[tuple[str, str, str
             f"availability counts ({avail.get('live_count')} live, {avail.get('beta_count')} beta) "
             f"disagree with app-catalog.json ({live_count} live, {beta_count} beta)",
         )
+    if avail.get("revealed_count") != live_count or avail.get("mystery_count") != beta_count:
+        err(
+            "availability",
+            f"reveal counts ({avail.get('revealed_count')} revealed, {avail.get('mystery_count')} mystery) "
+            f"disagree with app-catalog.json ({live_count} live, {beta_count} beta)",
+        )
+
+    # CAP015: Retired/forbidden vocabulary, AGPL/GPL claims, and zero private-org leaks
+    for path, token, reason in find_forbidden_catalog_terms(
+        app_catalog, allow_private_org=True
+    ):
+        errors.append(("CAP015", f"app-catalog.json:{path}", f"forbidden term {token!r}: {reason}"))
+    for path, token, reason in find_forbidden_catalog_terms(
+        doc, allow_private_org=False
+    ):
+        errors.append(("CAP015", f"app-marketing-catalog.json:{path}", f"forbidden term {token!r}: {reason}"))
 
     return errors
 

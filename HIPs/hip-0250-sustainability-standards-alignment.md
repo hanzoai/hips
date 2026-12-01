@@ -3,6 +3,7 @@ hip: 250
 title: Sustainability Standards Alignment Matrix
 author: Hanzo AI Team
 type: Meta
+category: Governance
 status: Living
 created: 2025-12-16
 requires: HIP-0200

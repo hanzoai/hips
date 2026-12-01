@@ -191,6 +191,39 @@ def m_cap014_co_creation_write_access_claim(root: Path) -> None:
     save_json(root, "app-marketing-catalog.json", doc)
 
 
+def m_cap014_beta_app_revealed(root: Path) -> None:
+    doc = load_json(root, "app-marketing-catalog.json")
+    for app in doc["apps"]:
+        if app["status"] == "beta":
+            app["reveal_state"] = "revealed"
+            break
+    save_json(root, "app-marketing-catalog.json", doc)
+
+
+def m_cap015_retired_term_in_catalog(root: Path) -> None:
+    doc = load_json(root, "app-catalog.json")
+    doc["apps"][1]["presentation"]["alternatives"].append("OpenClaw")
+    save_json(root, "app-catalog.json", doc)
+
+
+def m_cap015_forbidden_stack_in_marketing(root: Path) -> None:
+    doc = load_json(root, "app-marketing-catalog.json")
+    doc["apps"][0]["familiar_alternatives"].append("AnyOS")
+    save_json(root, "app-marketing-catalog.json", doc)
+
+
+def m_cap015_agpl_claim_in_catalog(root: Path) -> None:
+    doc = load_json(root, "app-catalog.json")
+    doc["apps"][0]["license"] = "AGPL-3.0"
+    save_json(root, "app-catalog.json", doc)
+
+
+def m_cap015_private_link_in_marketing(root: Path) -> None:
+    doc = load_json(root, "app-marketing-catalog.json")
+    doc["apps"][0]["contribute_route"] = "https://github.com/hanzo-inc/app/issues/589"
+    save_json(root, "app-marketing-catalog.json", doc)
+
+
 CASES: list[tuple[str, str, Callable[[Path], None], list[str]]] = [
     ("CAP001", "required top-level field removed", m_cap001_missing_field, []),
     ("CAP002", "layer removed from L01..L11", m_cap002_missing_layer, []),
@@ -216,6 +249,11 @@ CASES: list[tuple[str, str, Callable[[Path], None], list[str]]] = [
     ("CAP014", "duplicate icon_concept in app-marketing-catalog.json", m_cap014_duplicate_icon_concept, []),
     ("CAP014", "broken HIP docs_route in app-marketing-catalog.json", m_cap014_broken_docs_route, []),
     ("CAP014", "co_creation_program claims arbitrary_write_access", m_cap014_co_creation_write_access_claim, []),
+    ("CAP014", "beta app revealed instead of mystery in app-marketing-catalog.json", m_cap014_beta_app_revealed, []),
+    ("CAP015", "retired term OpenClaw inserted in app-catalog.json", m_cap015_retired_term_in_catalog, []),
+    ("CAP015", "retired term AnyOS inserted in app-marketing-catalog.json", m_cap015_forbidden_stack_in_marketing, []),
+    ("CAP015", "AGPL license claim inserted in app-catalog.json", m_cap015_agpl_claim_in_catalog, []),
+    ("CAP015", "private hanzo-inc tracker link leaked in app-marketing-catalog.json", m_cap015_private_link_in_marketing, []),
 ]
 
 
@@ -226,10 +264,21 @@ def verify_live_policy_invariants() -> list[str]:
     app_doc = json.loads((ROOT / "app-catalog.json").read_text(encoding="utf-8"))
     mkt_doc = json.loads((ROOT / "app-marketing-catalog.json").read_text(encoding="utf-8"))
 
-    # 1. Zero private org leaks in capabilities.json
+    # 1. Zero private org leaks in capabilities.json and app-marketing-catalog.json
+    mkt_raw = (ROOT / "app-marketing-catalog.json").read_text(encoding="utf-8")
     for forbidden in ("hanzo-inc/", "lux-private/", "luxfi-private/"):
         if forbidden in cap_raw:
             failures.append(f"capabilities.json contains private org slug {forbidden!r}")
+        if forbidden in mkt_raw:
+            failures.append(f"app-marketing-catalog.json contains private org slug {forbidden!r}")
+    if "AGPL" in cap_raw.upper():
+        failures.append("capabilities.json still references an AGPL repository")
+
+    # 1b. Exact 10 revealed / 89 mystery projection in app-marketing-catalog.json
+    revealed = sum(1 for a in mkt_doc.get("apps", []) if a.get("reveal_state") == "revealed")
+    mystery = sum(1 for a in mkt_doc.get("apps", []) if a.get("reveal_state") == "mystery")
+    if (revealed, mystery) != (10, 89):
+        failures.append(f"expected (10 revealed, 89 mystery), got ({revealed}, {mystery})")
 
     # 2. All 9 required external standards present & interoperable_target_only
     required_stds = {"mcp", "openapi", "w3c", "ietf", "openssf", "oci", "cncf", "onnx", "webassembly"}

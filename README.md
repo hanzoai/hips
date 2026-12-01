@@ -31,7 +31,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
-| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | Hanzo AI Architecture & Framework | Meta | - | Living | - | - | - |
+| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | Hanzo AI Architecture & Framework | Meta | Meta | Living | - | - | - |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | AI Coin - Hanzo Network's Native Currency | Standards Track | Core | Final | - | - | - |
 | [HIP-0002](./HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md) | Hamiltonian Large Language Models (HLLMs) Specification | Standards Track | Core | Final | - | - | - |
 | [HIP-0003](./HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — An Unbuilt Multimodal Model | Standards Track | Core | Draft | - | - | - |
@@ -124,16 +124,16 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0143](./HIPs/hip-0143-egress-outbound-trust-boundary.md) | Egress — The Outbound Trust Boundary | Standards Track | Security | Final | shipped | - | - |
 | [HIP-0144](./HIPs/hip-0144-where-state-lives.md) | Where State Lives | Standards Track | Infrastructure | Final | partial | - | - |
 | [HIP-0145](./HIPs/hip-0145-go-repository-layout.md) | Go Repository Layout | Standards Track | Infrastructure | Draft | none | - | - |
-| [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | Responsible AI Principles and Commitments | Meta | - | Living | - | - | - |
-| [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | Model Risk Management | Meta | - | Living | - | - | - |
-| [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | Safety Evaluation Framework | Meta | - | Living | - | - | - |
-| [HIP-0220](./HIPs/hip-0220-bias-detection-mitigation.md) | Bias Detection & Mitigation | Meta | - | Living | - | - | - |
-| [HIP-0230](./HIPs/hip-0230-ai-transparency-explainability.md) | AI Transparency & Explainability | Meta | - | Living | - | - | - |
-| [HIP-0240](./HIPs/hip-0240-ai-incident-response.md) | AI Incident Response | Meta | - | Living | - | - | - |
-| [HIP-0250](./HIPs/hip-0250-sustainability-standards-alignment.md) | Sustainability Standards Alignment Matrix | Meta | - | Living | - | - | - |
-| [HIP-0251](./HIPs/hip-0251-ai-compute-carbon-footprint.md) | AI Compute Carbon Footprint | Meta | - | Living | - | - | - |
-| [HIP-0260](./HIPs/hip-0260-efficient-model-practices.md) | Efficient Model Practices | Meta | - | Living | - | - | - |
-| [HIP-0270](./HIPs/hip-0270-ai-supply-chain-responsibility.md) | AI Supply Chain Responsibility | Meta | - | Living | - | - | - |
+| [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | Responsible AI Principles and Commitments | Meta | Governance | Living | - | - | - |
+| [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | Model Risk Management | Meta | Governance | Living | - | - | - |
+| [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | Safety Evaluation Framework | Meta | Governance | Living | - | - | - |
+| [HIP-0220](./HIPs/hip-0220-bias-detection-mitigation.md) | Bias Detection & Mitigation | Meta | Governance | Living | - | - | - |
+| [HIP-0230](./HIPs/hip-0230-ai-transparency-explainability.md) | AI Transparency & Explainability | Meta | Governance | Living | - | - | - |
+| [HIP-0240](./HIPs/hip-0240-ai-incident-response.md) | AI Incident Response | Meta | Governance | Living | - | - | - |
+| [HIP-0250](./HIPs/hip-0250-sustainability-standards-alignment.md) | Sustainability Standards Alignment Matrix | Meta | Governance | Living | - | - | - |
+| [HIP-0251](./HIPs/hip-0251-ai-compute-carbon-footprint.md) | AI Compute Carbon Footprint | Meta | Governance | Living | - | - | - |
+| [HIP-0260](./HIPs/hip-0260-efficient-model-practices.md) | Efficient Model Practices | Meta | Governance | Living | - | - | - |
+| [HIP-0270](./HIPs/hip-0270-ai-supply-chain-responsibility.md) | AI Supply Chain Responsibility | Meta | Governance | Living | - | - | - |
 | [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | Unified MCP — one endpoint, and local servers that f... | Standards Track | Interface | Final | shipped | - | partial |
 | [HIP-0301](./HIPs/hip-0301-python-sdk-agent-runtime-protocols.md) | Agent Runtime Protocols & Cross-Platform Parity | Standards Track | Core | Final | - | - | - |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | Hanzo Replicate: Encrypted SQLite Durability for Bas... | Standards Track | Infrastructure | Final | partial | - | - |

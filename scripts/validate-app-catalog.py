@@ -24,7 +24,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from ecosystem import ownership
+from ecosystem import find_forbidden_catalog_terms, ownership
 
 VALID_STATUS = {"live", "beta"}
 ISSUE_BASE = 589
@@ -123,6 +123,11 @@ def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tupl
                     errors.append(f"{where}: non-Apache/MIT license {token!r}")
                 else:
                     findings.append(f"{where}: license token {token!r} is not Apache-2.0/MIT — qualify before availability")
+
+    for path, token, reason in find_forbidden_catalog_terms(
+        catalog, allow_private_org=True
+    ):
+        errors.append(f"{path}: forbidden term {token!r} ({reason})")
 
     ids = {a.get("id") for a in apps}
     if "cyber" not in ids:

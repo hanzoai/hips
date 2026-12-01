@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 import re
 
-from ecosystem import ownership
+from ecosystem import find_forbidden_catalog_terms, ownership
 
 root = Path(__file__).resolve().parents[1]
 doc = json.loads((root / "app-catalog.json").read_text())
@@ -18,6 +18,8 @@ assert [a["number"] for a in apps] == list(range(1, 100)), "nonsequential number
 assert len({a["id"] for a in apps}) == len({a["hip"] for a in apps}) == 99, "duplicate app ID or HIP"
 assert sorted(Counter(a["suite"] for a in apps).values()) == [9] * 11, "suite count"
 ownership(doc)
+forbidden_hits = find_forbidden_catalog_terms(doc, allow_private_org=True)
+assert not forbidden_hits, f"forbidden catalog terms: {forbidden_hits[:5]}"
 
 founders = doc.get("founders")
 assert isinstance(founders, dict), "missing founders metadata"

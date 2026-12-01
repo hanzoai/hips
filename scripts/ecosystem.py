@@ -2,7 +2,64 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, Iterable
+
+FORBIDDEN_CATALOG_PATTERNS: tuple[tuple[str, re.Pattern[str], str], ...] = (
+    ("OpenClaw", re.compile(r"\bOpenClaw\b", re.I), "retired competitor term; canonical product is hanzo.bot"),
+    ("OpenCode", re.compile(r"\bOpenCode\b", re.I), "retired competitor term; canonical product is Hanzo Dev"),
+    ("Ollama", re.compile(r"\bOllama\b", re.I), "retired stack term; inference is native to hanzoai/engine"),
+    ("DuckDB", re.compile(r"\bDuckDB\b", re.I), "retired stack term; canonical stack uses DataFusion/Polars/Arrow and ClickHouse"),
+    ("Medusa", re.compile(r"\bMedusa\b", re.I), "Medusa is Hanzo Commerce, not a third-party alternative"),
+    ("AnyOS", re.compile(r"\bAnyOS\b", re.I), "retired runtime name; canonical name is Hanzo OS"),
+    ("subnet", re.compile(r"\bsubnet\b", re.I), "forbidden chain vocabulary; canonical term is chain"),
+    ("AGPL", re.compile(r"\bAGPL(?:-[0-9.]+)?\b", re.I), "AGPL foundations are disallowed in the catalog (HIP-1418 §3)"),
+    ("GPL", re.compile(r"\bGPL(?:-[0-9.]+)?\b", re.I), "GPL foundations are disallowed in the catalog (HIP-1418 §3)"),
+)
+PRIVATE_ORG_PATTERN = re.compile(
+    r"\b(?:hanzo-inc|lux-private|luxfi-private)/[A-Za-z0-9_.-]+"
+)
+
+
+def find_forbidden_catalog_terms(
+    value: Any,
+    *,
+    allow_private_org: bool = False,
+    path: str = "",
+) -> list[tuple[str, str, str]]:
+    """Scan a catalog or public projection object for retired/forbidden terms or private-org leaks."""
+    hits: list[tuple[str, str, str]] = []
+    if isinstance(value, dict):
+        for key, item in value.items():
+            child = f"{path}.{key}" if path else str(key)
+            hits.extend(
+                find_forbidden_catalog_terms(
+                    item, allow_private_org=allow_private_org, path=child
+                )
+            )
+    elif isinstance(value, list):
+        for idx, item in enumerate(value):
+            child = f"{path}[{idx}]"
+            hits.extend(
+                find_forbidden_catalog_terms(
+                    item, allow_private_org=allow_private_org, path=child
+                )
+            )
+    elif isinstance(value, str):
+        for label, pattern, reason in FORBIDDEN_CATALOG_PATTERNS:
+            if pattern.search(value):
+                hits.append((path or "<root>", label, reason))
+        if not allow_private_org:
+            match = PRIVATE_ORG_PATTERN.search(value)
+            if match:
+                hits.append(
+                    (
+                        path or "<root>",
+                        match.group(0),
+                        "private-org repository reference must not leak into public projections (PL002)",
+                    )
+                )
+    return hits
 
 
 EXPECTED_RULES = {

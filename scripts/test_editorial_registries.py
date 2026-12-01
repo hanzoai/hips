@@ -277,6 +277,72 @@ class EditorialRegistryTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             validate(docs)
 
+    def test_unassigned_hip_category_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["hips"]["hips"][0]["category"] = None
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_unassigned_hip_architecture_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["hips"]["hips"][0]["architecture_layers"] = []
+        docs["hips"]["hips"][0]["architecture_assignment"] = "unassigned"
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_invalid_top_level_as_of_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["claims"]["as_of"] = "not-a-date"
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_private_org_leak_in_public_registry_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["claims"]["policy"] += " See hanzo-inc/private-tracker."
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_missing_evidence_cannot_carry_artifacts(self) -> None:
+        docs = deepcopy(self.docs)
+        missing = next(r for r in docs["evidence"]["records"] if r["status"] == "missing")
+        missing["artifacts"] = ["standard.json"]
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_non_draft_claim_requires_valid_as_of(self) -> None:
+        docs = deepcopy(self.docs)
+        reconciled = next(
+            c for c in docs["claims"]["claims"] if c["verification_status"] != "draft"
+        )
+        reconciled["as_of"] = None
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_verified_claim_cannot_cite_unverified_evidence(self) -> None:
+        docs = deepcopy(self.docs)
+        claim = docs["claims"]["claims"][0]
+        claim.update(verification_status="verified", as_of="2026-11-30")
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_unknown_claim_in_editorial_plan_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["editorial"]["evidence_plans"][0]["claim_ids"].append("claim.nonexistent")
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_unknown_evidence_in_editorial_plan_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["editorial"]["evidence_plans"][0]["evidence_ids"].append("evidence.nonexistent")
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
+    def test_unknown_claim_in_traceability_is_rejected(self) -> None:
+        docs = deepcopy(self.docs)
+        docs["traceability"]["records"][0]["claim_ids"].append("claim.nonexistent")
+        with self.assertRaises(AssertionError):
+            validate(docs)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

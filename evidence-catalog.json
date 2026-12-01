@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "owner": "Doc",
   "policy": "Evidence records describe reproducible sources and their limits. A registry reconciliation is not an independently reproduced implementation test.",
   "records": [
@@ -63,10 +63,10 @@
       "status": "partial",
       "owner": "Dev",
       "source": {"path": "app-catalog.json", "revision": "registry"},
-      "observed_at": "2026-11-29",
-      "methodology": "Reconcile catalog IDs, owning HIPs, recorded live/beta status, and release receipts; independently test deployments separately.",
+      "observed_at": "2026-11-30",
+      "methodology": "Reconcile catalog IDs, owning HIPs, recorded live/beta status, permissive licenses, mystery reveal states, and release receipts; independently test deployments separately.",
       "required_artifacts": ["catalog validation", "per-application deployment receipts", "functional acceptance tests"],
-      "limitations": ["The registry records 10 live and 89 beta applications; those labels are not independently reproduced deployment tests."],
+      "limitations": ["The registry records 10 live (revealed) and 89 beta (mystery/coming-soon) applications with zero AGPL foundations; beta entries are not independently reproduced deployment tests."],
       "claim_ids": ["claim.application-count"]
     },
     {
@@ -141,10 +141,10 @@
       "status": "registry-reconciled",
       "owner": "Doc",
       "source": {"path": "hip-reconciliation.json", "revision": "generated"},
-      "observed_at": "2026-11-29",
-      "methodology": "Hash and inventory every HIP file, front-matter status, runtime declaration, layer assignment, and outstanding review issue.",
+      "observed_at": "2026-11-30",
+      "methodology": "Hash and inventory every HIP file, front-matter status, category, runtime declaration, HIP-0000 layer assignment, and outstanding review issue.",
       "required_artifacts": ["generated inventory", "corpus digest", "lint and index checks"],
-      "limitations": ["Mechanical section presence and recorded implementation labels are not content conformance or independent runtime tests."],
+      "limitations": ["All 373 HIPs carry canonical categories (0 unassigned) and HIP-0000 layer assignments (0 unassigned); mechanical section presence and recorded implementation labels are not content conformance or independent runtime tests."],
       "claim_ids": ["claim.hip-count"]
     },
     {
@@ -185,6 +185,36 @@
       "required_artifacts": ["editorial-catalog.json", "manuscripts", "technical evidence", "publication approvals"],
       "limitations": ["The outline is provided and reconciled; manuscripts, demonstrations, benchmarks, and publication approvals do not yet exist."],
       "claim_ids": ["claim.editorial-outline"]
+    },
+    {
+      "id": "evidence.product-surface-probes",
+      "kind": "http-probe-receipt",
+      "title": "Public product and application route HTTP reachability audit (2026-11-30)",
+      "status": "verified",
+      "owner": "Dev",
+      "source": {"path": "app-catalog.json", "url": "https://hanzo.ai/products/chat"},
+      "observed_at": "2026-11-30",
+      "artifacts": ["app-catalog.json", "https://hanzo.ai/products/chat", "https://hanzo.app/"],
+      "methodology": "Issue non-redirecting HTTP HEAD probes against https://hanzo.ai/products/<id> and https://hanzo.app/<id> for all 99 canonical application IDs in app-catalog.json.",
+      "observed_summary": "99/99 https://hanzo.ai/products/<id> returned HTTP 200; 98/99 https://hanzo.app/<id> returned HTTP 200 and https://hanzo.app/chat returned HTTP 308 redirecting to https://hanzo.app/ (HTTP 200).",
+      "required_artifacts": ["app-catalog.json", "per-route HTTP probe results", "observed_at timestamp"],
+      "limitations": ["HTTP 200 reachability verifies public page and route serving only; it is not proof of 99 independently deployed production applications or functional acceptance tests."],
+      "claim_ids": ["claim.product-routes-reachable", "claim.app-routes-reachable"]
+    },
+    {
+      "id": "evidence.agpl-quarantine-audit",
+      "kind": "license-hygiene-audit",
+      "title": "Catalog AGPL exclusion and permissive fork verification (2026-11-30)",
+      "status": "verified",
+      "owner": "Law",
+      "source": {"path": "app-catalog.json", "url": "https://github.com/hanzoai/opensign"},
+      "observed_at": "2026-11-30",
+      "artifacts": ["app-catalog.json", "scripts/validate-app-catalog.py", "https://github.com/hanzoai/opensign", "https://github.com/hanzoai/opencap"],
+      "methodology": "Validate zero AGPL/GPL license claims across all 99 entries in app-catalog.json and app-marketing-catalog.json via scripts/validate-app-catalog.py and verify public permissive replacement forks hanzoai/opensign (MIT) and hanzoai/opencap (Apache-2.0) on GitHub.",
+      "observed_summary": "99/99 catalog entries declare Apache-2.0 or MIT foundations with zero AGPL/GPL tokens; quarantined AGPL repositories were archived privately; permissive forks hanzoai/opensign (MIT, 8c5e9fda) and hanzoai/opencap (Apache-2.0, d6623ba9) verified public.",
+      "required_artifacts": ["app-catalog.json", "scripts/validate-app-catalog.py", "permissive replacement repository pins"],
+      "limitations": ["Catalog-level foundation license checks do not substitute for transitive dependency SBOM audits or fork security/architecture fitness reviews prior to build."],
+      "claim_ids": ["claim.catalog-permissive-foundations"]
     }
   ]
 }
