@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "generated_at": "2026-11-29T20:08:10Z",
+  "schema_version": "1.1.0",
+  "generated_at": "2026-11-29T22:37:19Z",
   "source_hip": "HIP-1418",
   "total_targets": 99,
   "categories_count": 11,
@@ -14,6 +14,80 @@
       "BSD-3-Clause",
       "Apache-2.0"
     ],
+    "qualification_scope": "Repository license evidence only; transitive dependencies, assets, and model weights require separate qualification before shipping or hosting.",
+    "application_ownership": {
+      "schema_version": "1.0.0",
+      "status": "canonical-mapping-overlay",
+      "additional_canonical_ids": [
+        "library",
+        "esign"
+      ],
+      "rules": {
+        "tasks": "Tasks is the sole durable execution plane.",
+        "flow": "Flow owns workflow composition and automation.",
+        "bot": "Bot is the application; agents are runtime primitives.",
+        "library": "Library replaces Assets.",
+        "crm": "CRM incorporates Sales and Fundraise.",
+        "commerce": "Commerce includes ecommerce, POS and billing.",
+        "hr": "HR incorporates recruitment.",
+        "esign": "eSign replaces Sign while preserving compatibility."
+      },
+      "aliases": {
+        "agents": {
+          "canonical_id": "bot",
+          "disposition": "runtime-primitive"
+        },
+        "jobs": {
+          "canonical_id": "tasks",
+          "disposition": "execution-plane"
+        },
+        "auto": {
+          "canonical_id": "flow",
+          "disposition": "workflow"
+        },
+        "assets": {
+          "canonical_id": "library",
+          "disposition": "rename"
+        },
+        "scheduler": {
+          "canonical_id": "flow",
+          "disposition": "scheduled-workflow"
+        },
+        "pos": {
+          "canonical_id": "commerce",
+          "disposition": "capability"
+        },
+        "ecommerce": {
+          "canonical_id": "commerce",
+          "disposition": "capability"
+        },
+        "billing": {
+          "canonical_id": "commerce",
+          "disposition": "capability"
+        },
+        "campaigns": {
+          "canonical_id": "marketing",
+          "disposition": "product-consolidation"
+        },
+        "recruit": {
+          "canonical_id": "hr",
+          "disposition": "product-consolidation"
+        },
+        "sales": {
+          "canonical_id": "crm",
+          "disposition": "product-consolidation"
+        },
+        "fundraise": {
+          "canonical_id": "crm",
+          "disposition": "product-consolidation"
+        },
+        "sign": {
+          "canonical_id": "esign",
+          "disposition": "rename"
+        }
+      },
+      "compatibility": "Legacy catalog IDs and routes remain valid until a separately reviewed catalog migration. New ecosystem mappings MUST use canonical IDs."
+    },
     "preferred_systems_language": "Rust",
     "allowed_strategies": [
       "upstream-contribution",
@@ -186,6 +260,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; permissive agent harness.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 395436,
       "forks_live": 83032,
       "default_branch": "main",
@@ -197,7 +287,6 @@
       "strategy": "integration",
       "hanzo_apps": [
         "bot",
-        "agents",
         "chat"
       ],
       "hanzo_primitives": [
@@ -226,6 +315,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; terminal AI coding agent.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 229981,
       "forks_live": 31353,
       "default_branch": "dev",
@@ -238,7 +343,7 @@
       "hanzo_apps": [
         "dev",
         "terminal",
-        "agents"
+        "bot"
       ],
       "hanzo_primitives": [
         "hanzo/gateway",
@@ -266,6 +371,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; local model runtime and registry.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 188517,
       "forks_live": 19281,
       "default_branch": "main",
@@ -305,6 +426,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; model architecture standard.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 169380,
       "forks_live": 35340,
       "default_branch": "main",
@@ -345,6 +482,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; agent/LLM orchestration ecosystem (LangSmith cloud is separate proprietary SaaS).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 150149,
       "forks_live": 25202,
       "default_branch": "master",
@@ -355,7 +508,7 @@
       "existing_hanzo_fork": null,
       "strategy": "integration",
       "hanzo_apps": [
-        "agents",
+        "bot",
         "flow",
         "chat"
       ],
@@ -385,6 +538,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; C/C++ local inference engine.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 136624,
       "forks_live": 26263,
       "default_branch": "master",
@@ -425,6 +594,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; high-throughput GPU inference server.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 97825,
       "forks_live": 25457,
       "default_branch": "main",
@@ -465,6 +650,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; autonomous software engineering agent runtime.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 94557,
       "forks_live": 12693,
       "default_branch": "main",
@@ -476,8 +677,8 @@
       "strategy": "integration",
       "hanzo_apps": [
         "dev",
-        "agents",
-        "jobs"
+        "bot",
+        "tasks"
       ],
       "hanzo_primitives": [
         "hanzo/visor",
@@ -505,6 +706,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; agent memory layer (hosted Mem0 Platform is separate commercial SaaS).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 69632,
       "forks_live": 8294,
       "default_branch": "main",
@@ -517,7 +734,7 @@
       "hanzo_apps": [
         "memory",
         "knowledge",
-        "agents"
+        "bot"
       ],
       "hanzo_primitives": [
         "hanzo/base",
@@ -544,6 +761,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; multi-format document-to-Markdown converter.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 198982,
       "forks_live": 15122,
       "default_branch": "main",
@@ -584,6 +817,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; visual agent workflow builder; Hanzo Flow (hanzoai/flow) is authoritative.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 157016,
       "forks_live": 10472,
       "default_branch": "main",
@@ -595,8 +844,7 @@
       "strategy": "integration",
       "hanzo_apps": [
         "flow",
-        "agents",
-        "auto"
+        "bot"
       ],
       "hanzo_primitives": [
         "hanzo/flow",
@@ -624,6 +872,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; browser automation agent SDK.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 122344,
       "forks_live": 13692,
       "default_branch": "main",
@@ -635,8 +899,8 @@
       "strategy": "integration",
       "hanzo_apps": [
         "browser",
-        "agents",
-        "auto"
+        "bot",
+        "flow"
       ],
       "hanzo_primitives": [
         "hanzo/gateway",
@@ -663,6 +927,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; browser automation protocol; Hanzo standardizes on native CDP (@hanzo/browser) with Playwright compatibility.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 101326,
       "forks_live": 7012,
       "default_branch": "main",
@@ -674,7 +954,7 @@
       "strategy": "compatibility",
       "hanzo_apps": [
         "browser",
-        "auto",
+        "flow",
         "dev"
       ],
       "hanzo_primitives": [
@@ -704,6 +984,26 @@
       "open_core_signals": [
         "build_ee.sh"
       ],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [
+          "build_ee.sh"
+        ],
+        "package_review": [
+          "enterprise build output"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 94901,
       "forks_live": 11436,
       "default_branch": "main",
@@ -744,6 +1044,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; LLM-ready web crawler and extraction pipeline.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 88133,
       "forks_live": 9203,
       "default_branch": "main",
@@ -784,6 +1100,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; structured document parsing (PDF/DOCX/PPTX/OCR) for AI pipelines.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 71195,
       "forks_live": 5480,
       "default_branch": "main",
@@ -824,6 +1156,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; multi-provider AI chat UI; Hanzo Chat (hanzoai/chat) is authoritative while LibreChat is supported via managed hosting and gateway integration.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 47645,
       "forks_live": 9833,
       "default_branch": "main",
@@ -863,6 +1221,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; open-source document ETL library (Unstructured Platform cloud is separate commercial SaaS).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 15805,
       "forks_live": 1415,
       "default_branch": "main",
@@ -902,6 +1276,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); Rust native desktop/mobile shell.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 113277,
       "forks_live": 4244,
       "default_branch": "dev",
@@ -941,6 +1331,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; Rust TypeScript/JS secure sandbox runtime.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 109042,
       "forks_live": 6663,
       "default_branch": "main",
@@ -980,6 +1386,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); canonical Rust Python package manager across Hanzo.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 92724,
       "forks_live": 4007,
       "default_branch": "main",
@@ -1020,6 +1442,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; GPU-accelerated Rust terminal engine backing HIP-1447 Hanzo Terminal.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 66373,
       "forks_live": 3717,
       "default_branch": "master",
@@ -1057,6 +1495,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; Rust Python linter and formatter.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 51581,
       "forks_live": 2841,
       "default_branch": "main",
@@ -1094,6 +1548,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; structured-data Rust shell backing HIP-1447 Hanzo Terminal.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 41180,
       "forks_live": 2374,
       "default_branch": "main",
@@ -1132,6 +1602,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust native editor backing HIP-1446 Hanzo Editor via public fork hanzoai/lapce.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 39140,
       "forks_live": 1371,
       "default_branch": "master",
@@ -1170,6 +1656,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; daemonless OCI container engine for Dockerless developer workflows.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 33430,
       "forks_live": 3492,
       "default_branch": "main",
@@ -1208,6 +1710,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); pure-Rust Git implementation backing HIP-1232 Hanzo Git.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 12181,
       "forks_live": 610,
       "default_branch": "main",
@@ -1246,6 +1764,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; canvas whiteboard library (Excalidraw+ is separate commercial SaaS).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 136519,
       "forks_live": 16362,
       "default_branch": "master",
@@ -1285,6 +1819,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; lightweight self-hosted notes app; Hanzo Notes/Journal uses Loro CRDT.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 64783,
       "forks_live": 5014,
       "default_branch": "main",
@@ -1324,6 +1884,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust typesetting engine backing HIP-1428 Hanzo Publish and HIP-1135 Hanzo Legal.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 57530,
       "forks_live": 1810,
       "default_branch": "main",
@@ -1364,6 +1940,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; web PDF renderer complementing Rust pdfcraft/hayro in Hanzo PDF & Reader.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 54205,
       "forks_live": 10745,
       "default_branch": "master",
@@ -1376,7 +1968,7 @@
       "hanzo_apps": [
         "pdf",
         "reader",
-        "sign"
+        "esign"
       ],
       "hanzo_primitives": [
         "hanzo/ui",
@@ -1402,6 +1994,30 @@
       "github_license_spdx": "MIT",
       "license_notes": "OPEN-CORE AUDIT: Core editor packages are MIT; Tiptap Pro, Tiptap Cloud, Collaboration, and AI commercial extensions are closed-source paid add-ons. Audit per-package licenses (including packages/ai-toolkit) before bundling.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [
+          "Tiptap Pro",
+          "Tiptap Cloud",
+          "Collaboration",
+          "AI commercial extensions",
+          "packages/ai-toolkit"
+        ],
+        "service_review": [
+          "Tiptap Cloud"
+        ],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 39166,
       "forks_live": 3224,
       "default_branch": "main",
@@ -1440,6 +2056,24 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "OPEN-CORE AUDIT: Core spreadsheet/doc/slide packages in repo are Apache-2.0; Univer Pro (collaboration, print, import/export server plugins) is proprietary commercial software. Keep strict Apache-2.0 boundary.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [
+          "Univer Pro"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 32133,
       "forks_live": 2874,
       "default_branch": "dev",
@@ -1479,6 +2113,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; diagramming standard (.drawio/mxGraph format compatibility).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 9646,
       "forks_live": 1408,
       "default_branch": "dev",
@@ -1517,6 +2167,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; Rust CRDT engine backing Hanzo Memory, Knowledge, Notes, and Journal.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 6333,
       "forks_live": 216,
       "default_branch": "main",
@@ -1556,6 +2222,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); Rust spreadsheet engine backing Hanzo Sheets, Budget, and Finance.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 4297,
       "forks_live": 251,
       "default_branch": "main",
@@ -1594,6 +2276,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust multi-PSP payment router complementing Hanzo Payments/Commerce.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 45945,
       "forks_live": 6708,
       "default_branch": "main",
@@ -1605,8 +2303,7 @@
       "strategy": "integration",
       "hanzo_apps": [
         "payments",
-        "commerce",
-        "billing"
+        "commerce"
       ],
       "hanzo_primitives": [
         "hanzo/commerce",
@@ -1636,6 +2333,41 @@
       "open_core_signals": [
         "enterprise/"
       ],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "602d38a808315f221a5e72e2e90e40cb9300f09aa4b317a6a8f1a0c7a3d2175d",
+          "url": "https://github.com/chatwoot/chatwoot/blob/06e6bf2bd041ae6e2fa5236b1c87d8ce349c92a0/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [
+          "enterprise/"
+        ],
+        "package_review": [
+          "enterprise/**"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 40780,
       "forks_live": 9941,
       "default_branch": "develop",
@@ -1678,6 +2410,41 @@
       "open_core_signals": [
         "ENTERPRISE-LICENSE.md"
       ],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "cf67cc556c17e0b00dc0c74a3d71db8dec9aae98af747a2503803a640fba9bb5",
+          "url": "https://github.com/medusajs/medusa/blob/01f39c444b980bde087fdaeda1d7b54ba51a9f97/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [
+          "ENTERPRISE-LICENSE.md"
+        ],
+        "package_review": [
+          "Enterprise Edition modules"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 37502,
       "forks_live": 5579,
       "default_branch": "develop",
@@ -1689,7 +2456,6 @@
       "strategy": "managed-hosting",
       "hanzo_apps": [
         "commerce",
-        "pos",
         "cloud"
       ],
       "hanzo_primitives": [
@@ -1718,6 +2484,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; local-first personal budgeting app; managed hosting + format interop with Hanzo Budget.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 30541,
       "forks_live": 3411,
       "default_branch": "master",
@@ -1757,6 +2549,32 @@
       "github_license_spdx": "BSD-3-Clause",
       "license_notes": "BSD-3-Clause verified via GitHub SPDX; GraphQL headless commerce engine offered via managed hosting alongside Hanzo Commerce.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 23621,
       "forks_live": 6230,
       "default_branch": "main",
@@ -1795,6 +2613,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; high-throughput Zig financial accounting database complementing Hanzo Ledger.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 17517,
       "forks_live": 947,
       "default_branch": "main",
@@ -1808,7 +2642,7 @@
         "accounting",
         "treasury",
         "payments",
-        "billing"
+        "commerce"
       ],
       "hanzo_primitives": [
         "hanzo/ledger",
@@ -1835,6 +2669,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; JSON-schema dynamic form engine for Hanzo Forms and CRM workflows.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 12589,
       "forks_live": 1589,
       "default_branch": "formily_next",
@@ -1873,6 +2723,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX (strictly distinct from GPL-3.0 ERPNext which is excluded). Public mirror maintained at hanzoai/frappe.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 11173,
       "forks_live": 5564,
       "default_branch": "develop",
@@ -1910,8 +2776,34 @@
       "canonical_repo": "killbill/killbill",
       "license_spdx": "Apache-2.0",
       "github_license_spdx": "Apache-2.0",
-      "license_notes": "Apache-2.0 verified via GitHub SPDX; enterprise subscription billing engine; Hanzo Billing/Commerce is authoritative.",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; enterprise subscription billing engine; Hanzo Commerce is authoritative.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 5874,
       "forks_live": 996,
       "default_branch": "master",
@@ -1922,7 +2814,7 @@
       "existing_hanzo_fork": null,
       "strategy": "managed-hosting",
       "hanzo_apps": [
-        "billing",
+        "commerce",
         "payments",
         "cloud"
       ],
@@ -1951,6 +2843,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; cross-platform LAN file transfer protocol compatible with Hanzo Drive.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 101470,
       "forks_live": 5881,
       "default_branch": "main",
@@ -1962,7 +2870,7 @@
       "strategy": "compatibility",
       "hanzo_apps": [
         "drive",
-        "assets"
+        "library"
       ],
       "hanzo_primitives": [
         "hanzo/vfs",
@@ -1986,8 +2894,24 @@
       "canonical_repo": "home-assistant/core",
       "license_spdx": "Apache-2.0",
       "github_license_spdx": "Apache-2.0",
-      "license_notes": "Apache-2.0 verified via GitHub SPDX; IoT/home automation hub integrated via Hanzo MCP, Bot, and Auto.",
+      "license_notes": "Apache-2.0 verified via GitHub SPDX; IoT/home automation hub integrated via Hanzo MCP, Bot, and Flow.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 92530,
       "forks_live": 39387,
       "default_branch": "dev",
@@ -1998,7 +2922,7 @@
       "existing_hanzo_fork": null,
       "strategy": "integration",
       "hanzo_apps": [
-        "auto",
+        "flow",
         "bot",
         "integrations"
       ],
@@ -2028,6 +2952,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "ARCHIVED UPSTREAM (Apache-2.0, isArchived=true): Do not fork or depend on archived runtime; Hanzo Drive (hanzoai/vfs + hanzoai/s3) is our clean-room authoritative implementation.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "historical-reference",
+      "dependency_status": "historical-only",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 35824,
       "forks_live": 4215,
       "default_branch": "master",
@@ -2039,7 +2979,7 @@
       "strategy": "independent-clean-room",
       "hanzo_apps": [
         "drive",
-        "assets"
+        "library"
       ],
       "hanzo_primitives": [
         "hanzo/vfs",
@@ -2066,6 +3006,32 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; WebRTC video conferencing offered via managed hosting and Team integration.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 30327,
       "forks_live": 8154,
       "default_branch": "master",
@@ -2105,6 +3071,35 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "OPEN-CORE AUDIT: Core server and corporate/ code in repo are Apache-2.0; Zulip Cloud and self-hosted mobile push notification tiers have commercial service terms. Hanzo Team (hanzoai/team) is authoritative.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [
+          "Zulip Cloud",
+          "self-hosted mobile push notification tiers"
+        ],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 26338,
       "forks_live": 10717,
       "default_branch": "main",
@@ -2145,6 +3140,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; real-time WebRTC audio/video/agent media server maintained via hanzoai/livekit.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 22440,
       "forks_live": 2619,
       "default_branch": "master",
@@ -2185,6 +3196,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; Ruby mail delivery server; Hanzo Mail uses Go-native hanzoai/mail (mox) as clean-room authoritative service.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "do-not-depend",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 16988,
       "forks_live": 1327,
       "default_branch": "main",
@@ -2196,8 +3223,7 @@
       "strategy": "independent-clean-room",
       "hanzo_apps": [
         "mail",
-        "marketing",
-        "campaigns"
+        "marketing"
       ],
       "hanzo_primitives": [
         "hanzo/mail",
@@ -2224,6 +3250,37 @@
       "github_license_spdx": "NOASSERTION",
       "license_notes": "MIT verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to bundled attribution header); lightweight self-hosted notification server.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "82b75f7d50d903a2071a69a37591fe034d064cf419ddf67112bd583ae6d9602c",
+          "url": "https://github.com/gotify/server/blob/03dfc3d7cbb4c1f5a99f28ad560bf05a42445f3d/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 16244,
       "forks_live": 901,
       "default_branch": "master",
@@ -2235,7 +3292,7 @@
       "strategy": "managed-hosting",
       "hanzo_apps": [
         "monitor",
-        "auto",
+        "flow",
         "cloud"
       ],
       "hanzo_primitives": [
@@ -2263,6 +3320,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; Go SMTP/email testing sandbox for developer workspaces.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 11063,
       "forks_live": 384,
       "default_branch": "develop",
@@ -2302,6 +3385,34 @@
       "github_license_spdx": "MIT",
       "license_notes": "OPEN-CORE AUDIT: Community repo is MIT; Hoppscotch Self-Host Enterprise (SAML/OIDC/audit) is separate commercial offering. Hanzo API + IAM covers enterprise auth.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [
+          "Hoppscotch Self-Host Enterprise"
+        ],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 81019,
       "forks_live": 6269,
       "default_branch": "main",
@@ -2341,6 +3452,39 @@
       "github_license_spdx": "NOASSERTION",
       "license_notes": "OPEN-CORE TRAP (GitHub SPDX=NOASSERTION): Root LICENSE is MIT except ee/ directories governed by Strapi Enterprise Edition license. Strictly exclude ee/ directories in any hosted image.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "b651f49834c5726917e473ceab038d25e1115041374b615ff5d1688e7403d36d",
+          "url": "https://github.com/strapi/strapi/blob/a8555e1bded71bd5b33734296c7a83a00bec0e57/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [],
+        "package_review": [
+          "**/ee/**"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 73595,
       "forks_live": 9972,
       "default_branch": "develop",
@@ -2381,6 +3525,26 @@
       "github_license_spdx": "MIT",
       "license_notes": "OPEN-CORE AUDIT: Core CLI/app is MIT (verified in HEAD:license.md); Bruno Golden Edition / Pro / Ultimate features are closed-source paid add-ons. Support .bru format compatibility in Hanzo API.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [
+          "Bruno Golden Edition",
+          "Bruno Pro",
+          "Bruno Ultimate"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 48641,
       "forks_live": 3180,
       "default_branch": "main",
@@ -2419,6 +3583,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX (Payload Cloud is separate managed hosting). Strong TypeScript CMS for managed hosting on Hanzo Cloud.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 46053,
       "forks_live": 4500,
       "default_branch": "main",
@@ -2461,6 +3651,36 @@
       "open_core_signals": [
         "app/client/src/ee/"
       ],
+      "license_boundary": {
+        "classification": "open-core",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [
+          "app/client/src/ee/"
+        ],
+        "package_review": [
+          "app/client/src/ee/**"
+        ],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 41325,
       "forks_live": 4864,
       "default_branch": "release",
@@ -2501,6 +3721,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; personal task/time-tracking client with export compatibility into Hanzo Tasks & Projects.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 24184,
       "forks_live": 2451,
       "default_branch": "master",
@@ -2513,7 +3749,7 @@
       "hanzo_apps": [
         "tasks",
         "projects",
-        "scheduler"
+        "flow"
       ],
       "hanzo_primitives": [
         "hanzo/tasks",
@@ -2539,6 +3775,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; PHP wiki/documentation platform offered via managed hosting; Hanzo Knowledge is authoritative.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 19160,
       "forks_live": 2433,
       "default_branch": "development",
@@ -2578,6 +3840,32 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; PHP Kanban board offered via managed hosting; Hanzo Projects & Tasks are authoritative.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 9987,
       "forks_live": 2029,
       "default_branch": "main",
@@ -2617,6 +3905,37 @@
       "github_license_spdx": "NOASSERTION",
       "license_notes": "Apache-2.0 verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to copyright header formatting).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "1927cecd1ac1146ebabf8704150a67307ec30aa6847b314521470e155a165330",
+          "url": "https://github.com/buildship-ai/rowy/blob/a5b4316cf04c7b653f007e8420ca189b587637cf/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 6843,
       "forks_live": 561,
       "default_branch": "main",
@@ -2656,6 +3975,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (ASF); BI visualization layer integrated with Hanzo Insights and Data.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 75739,
       "forks_live": 18654,
       "default_branch": "master",
@@ -2696,6 +4031,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (LF AI & Data); distributed vector database for large-scale semantic retrieval.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 46756,
       "forks_live": 4351,
       "default_branch": "master",
@@ -2735,6 +4086,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; embedded analytical SQL engine for local-first analytics and Parquet/Arrow workloads.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 43493,
       "forks_live": 4226,
       "default_branch": "main",
@@ -2775,6 +4142,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; Rust DataFrame engine backing Hanzo Data, Notebook, Accounting, Finance, Budget, and Supply.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 40582,
       "forks_live": 3279,
       "default_branch": "main",
@@ -2817,6 +4200,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust vector search engine (Qdrant Cloud is separate managed SaaS).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 35763,
       "forks_live": 2862,
       "default_branch": "master",
@@ -2856,6 +4255,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (ASF); zero-copy columnar memory format across Hanzo Data, Notebook, and DataFusion.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 17378,
       "forks_live": 4512,
       "default_branch": "main",
@@ -2893,8 +4308,24 @@
       "canonical_repo": "quickwit-oss/tantivy",
       "license_spdx": "MIT",
       "github_license_spdx": "MIT",
-      "license_notes": "MIT verified via GitHub SPDX; Rust full-text search engine backing HIP-1147 Hanzo Search and HIP-1441 Hanzo Assets.",
+      "license_notes": "MIT verified via GitHub SPDX; Rust full-text search engine backing HIP-1147 Hanzo Search and HIP-1441 Hanzo Library (legacy Assets).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 16505,
       "forks_live": 1065,
       "default_branch": "main",
@@ -2906,7 +4337,7 @@
       "strategy": "upstream-contribution",
       "hanzo_apps": [
         "search",
-        "assets",
+        "library",
         "knowledge"
       ],
       "hanzo_primitives": [
@@ -2933,6 +4364,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust multimodal vector lakehouse on object storage (S3).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 12001,
       "forks_live": 1199,
       "default_branch": "main",
@@ -2946,7 +4393,7 @@
         "search",
         "memory",
         "data",
-        "assets"
+        "library"
       ],
       "hanzo_primitives": [
         "hanzo/s3",
@@ -2973,6 +4420,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (ASF); Rust SQL query engine backing Hanzo Database, Insights, and Data.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 9693,
       "forks_live": 2702,
       "default_branch": "main",
@@ -3010,8 +4473,24 @@
       "canonical_repo": "godotengine/godot",
       "license_spdx": "MIT",
       "github_license_spdx": "MIT",
-      "license_notes": "MIT verified via GitHub SPDX; open-source 2D/3D game engine integrated with Hanzo Agents, Dev, and Cloud.",
+      "license_notes": "MIT verified via GitHub SPDX; open-source 2D/3D game engine integrated with Hanzo Bot, Dev, and Cloud.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 121168,
       "forks_live": 27715,
       "default_branch": "master",
@@ -3051,6 +4530,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); Rust ECS engine backing Hanzo 3D, Games, Simulate, and Animate.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 50096,
       "forks_live": 5115,
       "default_branch": "main",
@@ -3090,6 +4585,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust procedural vector/raster engine backing Hanzo Design, Vector, and Whiteboard via public fork hanzoai/graphite.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 28073,
       "forks_live": 1346,
       "default_branch": "master",
@@ -3130,6 +4641,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); portable Rust WebGPU engine backing Hanzo 3D, Stream, and GUI rendering.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 18662,
       "forks_live": 1713,
       "default_branch": "trunk",
@@ -3169,6 +4696,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); foundational Rust image codec/processing crate.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 5922,
       "forks_live": 754,
       "default_branch": "main",
@@ -3182,7 +4725,7 @@
         "image",
         "photo",
         "draw",
-        "assets"
+        "library"
       ],
       "hanzo_primitives": [
         "hanzo/gui",
@@ -3208,6 +4751,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); GPU-accelerated 2D Rust renderer backing Hanzo Draw and Whiteboard.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 4551,
       "forks_live": 352,
       "default_branch": "main",
@@ -3247,6 +4806,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; cross-platform Rust audio I/O library backing Hanzo Voice, Sound, and DJ.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 4038,
       "forks_live": 589,
       "default_branch": "master",
@@ -3286,6 +4861,22 @@
       "github_license_spdx": "MIT",
       "license_notes": "MIT verified via GitHub SPDX; code-first TypeScript PCB/electronics CAD toolchain for AI hardware design.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 3090,
       "forks_live": 363,
       "default_branch": "main",
@@ -3325,6 +4916,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); memory-safe Rust font parsing/rendering stack for Hanzo Fonts and Publish.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 858,
       "forks_live": 92,
       "default_branch": "main",
@@ -3364,6 +4971,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); primary container orchestration plane backing Hanzo Cloud and Deploy.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 129360,
       "forks_live": 45019,
       "default_branch": "master",
@@ -3403,6 +5026,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); metrics scraping and alerting standard integrated with Hanzo Monitor (hanzoai/o11y).",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 68034,
       "forks_live": 11068,
       "default_branch": "main",
@@ -3441,6 +5080,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; vulnerability, SBOM, and misconfiguration scanner for Hanzo CI/Deploy pipelines.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 39883,
       "forks_live": 970,
       "default_branch": "main",
@@ -3480,6 +5135,32 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); OIDC/SAML identity provider for enterprise federation; Hanzo IAM (hanzo.id) remains authoritative.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": {
+        "status": "unqualified",
+        "iam": "unverified",
+        "tenant_isolation": "unverified",
+        "storage_persistence": "unverified",
+        "backup_restore": "unverified",
+        "license_boundary": "unverified",
+        "metering": "unverified",
+        "operational_acceptance": "unverified",
+        "acceptance_receipt": null
+      },
+      "shipping_qualified": false,
       "stars_live": 38123,
       "forks_live": 9266,
       "default_branch": "main",
@@ -3517,6 +5198,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); lightweight Kubernetes distribution for local UDE (hanzo up) and edge nodes.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 34569,
       "forks_live": 2798,
       "default_branch": "main",
@@ -3553,8 +5250,24 @@
       "canonical_repo": "temporalio/temporal",
       "license_spdx": "MIT",
       "github_license_spdx": "MIT",
-      "license_notes": "MIT verified via GitHub SPDX; durable workflow execution engine backing Hanzo Tasks, Jobs, and Auto.",
+      "license_notes": "MIT verified via GitHub SPDX; durable workflow execution engine backing Hanzo Tasks and Flow.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 24750,
       "forks_live": 2179,
       "default_branch": "main",
@@ -3565,9 +5278,8 @@
       "existing_hanzo_fork": null,
       "strategy": "integration",
       "hanzo_apps": [
-        "jobs",
-        "auto",
         "tasks",
+        "flow",
         "approvals"
       ],
       "hanzo_primitives": [
@@ -3595,6 +5307,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (CNCF); OCI container runtime beneath Hanzo Cloud and Visor sandboxes.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 21549,
       "forks_live": 4236,
       "default_branch": "main",
@@ -3632,6 +5360,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX (canonical GitHub path redirected to gvisor/gvisor); application kernel powering Hanzo Visor via public fork hanzoai/visor.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 20156,
       "forks_live": 2123,
       "default_branch": "master",
@@ -3672,6 +5416,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 with LLVM-exception (GitHub SPDX reports Apache-2.0); Rust WebAssembly sandbox backing HIP-0528 Hanzo Mods and HIP-1417 Hanzo Browser.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 18913,
       "forks_live": 1956,
       "default_branch": "main",
@@ -3710,6 +5470,27 @@
       "github_license_spdx": "NOASSERTION",
       "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to multi-contributor bundled notices); primary deep learning framework.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+          "url": "https://github.com/pytorch/pytorch/blob/6b36411a7108e6edfe65cfc182bbc35c3695c4e1/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 105745,
       "forks_live": 30632,
       "default_branch": "main",
@@ -3750,6 +5531,22 @@
       "github_license_spdx": "BSD-3-Clause",
       "license_notes": "BSD-3-Clause verified via GitHub SPDX; classical machine learning library for Hanzo Science and Notebook.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 68381,
       "forks_live": 27724,
       "default_branch": "main",
@@ -3789,6 +5586,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Dual Apache-2.0 OR MIT (GitHub SPDX reports Apache-2.0); minimalist Rust ML framework backing Hanzo Models, Train, and Transcribe.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 21449,
       "forks_live": 1896,
       "default_branch": "main",
@@ -3828,6 +5641,22 @@
       "github_license_spdx": "BSD-3-Clause",
       "license_notes": "BSD-3-Clause verified via GitHub SPDX; interactive notebook ecosystem integrated with Hanzo Notebook (.ipynb compatibility) and Cloud.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 15429,
       "forks_live": 4191,
       "default_branch": "main",
@@ -3868,6 +5697,22 @@
       "github_license_spdx": "BSD-3-Clause",
       "license_notes": "BSD-3-Clause verified via GitHub SPDX; foundational scientific computing library for Hanzo Science and Simulate.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 15265,
       "forks_live": 6147,
       "default_branch": "main",
@@ -3907,6 +5752,27 @@
       "github_license_spdx": "NOASSERTION",
       "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE (GitHub API reports NOASSERTION due to LICENSES_BUNDLED.txt); symbolic mathematics engine for formal reasoning and science.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE",
+          "sha256": "7dd70629ccb62e03d679f6be35822c37bd34840ee841554a87d54b5af51443b5",
+          "url": "https://github.com/sympy/sympy/blob/f1e93aadeed73e1cbfe34a82687b857707e3f140/LICENSE",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 15142,
       "forks_live": 5780,
       "default_branch": "master",
@@ -3945,6 +5811,27 @@
       "github_license_spdx": "NOASSERTION",
       "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE.txt (GitHub API reports NOASSERTION); web vector maps engine. Hanzo also maintains Rust WebGPU sibling fork hanzoai/maplibre-rs for HIP-1470 Hanzo Maps.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "head-license-file",
+        "license_file": {
+          "path": "LICENSE.txt",
+          "sha256": "ee5fc05a0677eaf69601d2c7db0d9ecd6cc27c3abc1d0733bc9ed34707cf8ef2",
+          "url": "https://github.com/maplibre/maplibre-gl-js/blob/bbf254dda24e722083a00148a822b2a57b333aa3/LICENSE.txt",
+          "verified_at": "2026-11-29"
+        },
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": true,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 12211,
       "forks_live": 1372,
       "default_branch": "main",
@@ -3952,7 +5839,7 @@
       "pushed_at": "2026-11-28T20:41:04Z",
       "is_archived": false,
       "primary_language": "TypeScript",
-      "existing_hanzo_fork": "hanzoai/maplibre-rs (Rust sibling fork)",
+      "existing_hanzo_fork": "hanzoai/maplibre-rs",
       "strategy": "upstream-contribution",
       "hanzo_apps": [
         "maps",
@@ -3983,6 +5870,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust 2D/3D physics engine backing HIP-1468 Hanzo Games and HIP-1469 Hanzo Simulate.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 6145,
       "forks_live": 450,
       "default_branch": "master",
@@ -4021,6 +5924,22 @@
       "github_license_spdx": "Apache-2.0",
       "license_notes": "Apache-2.0 verified via GitHub SPDX; pure-Rust B-rep CAD kernel backing HIP-1467 Hanzo CAD.",
       "open_core_signals": [],
+      "license_boundary": {
+        "classification": "permissive-repository",
+        "repository_evidence": "github-spdx",
+        "license_file": null,
+        "excluded_paths": [],
+        "package_review": [],
+        "service_review": [],
+        "manual_review_required": false,
+        "transitive_dependencies": "unverified",
+        "assets": "unverified",
+        "model_weights": "unverified"
+      },
+      "qualification_status": "repository-only",
+      "dependency_status": "candidate",
+      "hosting_qualification": null,
+      "shipping_qualified": false,
       "stars_live": 1705,
       "forks_live": 134,
       "default_branch": "master",
@@ -4049,10 +5968,72 @@
       }
     }
   ],
+  "summary": {
+    "scope": "Point-in-time upstream activity signals; not Hanzo users, unique people, adoption, or revenue.",
+    "stars_total": 5513738,
+    "forks_total": 811442,
+    "license_distribution": {
+      "Apache-2.0": 53,
+      "BSD-3-Clause": 7,
+      "MIT": 39
+    },
+    "strategy_distribution": {
+      "compatibility": 5,
+      "fork": 5,
+      "independent-clean-room": 2,
+      "integration": 40,
+      "managed-hosting": 19,
+      "upstream-contribution": 28
+    },
+    "priority_distribution": {
+      "P0-community": 16,
+      "P1-core-engine": 48,
+      "P2-interop": 35
+    },
+    "language_distribution": {
+      "C++": 4,
+      "Dart": 1,
+      "Go": 15,
+      "HTML": 1,
+      "Java": 2,
+      "JavaScript": 3,
+      "PHP": 2,
+      "Python": 18,
+      "Ruby": 2,
+      "Rust": 28,
+      "TypeScript": 22,
+      "Zig": 1
+    },
+    "rust_projects": 28,
+    "open_core_boundary_count": 10,
+    "manual_license_review_count": 15,
+    "manual_license_review_repos": [
+      "appsmithorg/appsmith",
+      "buildship-ai/rowy",
+      "chatwoot/chatwoot",
+      "dream-num/univer",
+      "gotify/server",
+      "hoppscotch/hoppscotch",
+      "infiniflow/ragflow",
+      "maplibre/maplibre-gl-js",
+      "medusajs/medusa",
+      "pytorch/pytorch",
+      "strapi/strapi",
+      "sympy/sympy",
+      "ueberdosis/tiptap",
+      "usebruno/bruno",
+      "zulip/zulip"
+    ],
+    "archived_count": 1,
+    "superseded_upstream_count": 1,
+    "managed_hosting_candidates": 19,
+    "managed_hosting_qualified_count": 0,
+    "shipping_qualified_count": 0
+  },
   "commercial_gaps": [
     {
       "name": "AI bookkeeping",
-      "rationale": "No permissive modern double-entry AI-native bookkeeping suite with automated bank feeds, reconciliation, tax categorization, and audit trails exists (ERPNext is GPL-3.0).",
+      "rationale": "Research hypothesis: No permissive modern double-entry AI-native bookkeeping suite with automated bank feeds, reconciliation, tax categorization, and audit trails exists (ERPNext is GPL-3.0).",
       "hanzo_apps": [
         "accounting",
         "finance"
@@ -4061,14 +6042,14 @@
         "hanzo/ledger",
         "hanzo/base",
         "hanzo/gateway"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "CRM",
-      "rationale": "Permissive AI-native CRM with unified pipeline, email/call enrichment, revenue intelligence, and multi-tenant IAM does not exist without AGPL/EE lock-in.",
+      "rationale": "Research hypothesis: Permissive AI-native CRM with unified pipeline, email/call enrichment, revenue intelligence, and multi-tenant IAM does not exist without AGPL/EE lock-in.",
       "hanzo_apps": [
         "crm",
-        "sales",
         "contacts"
       ],
       "hanzo_primitives": [
@@ -4076,11 +6057,12 @@
         "hanzo/tasks",
         "hanzo/bot",
         "hanzo/mail"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "ERP",
-      "rationale": "Dominant open-source ERP (ERPNext) is GPL-3.0; enterprise-grade permissive ERP unifying inventory, procurement, accounting, and compliance requires original Hanzo engineering.",
+      "rationale": "Research hypothesis: Dominant open-source ERP (ERPNext) is GPL-3.0; enterprise-grade permissive ERP unifying inventory, procurement, accounting, and compliance requires original Hanzo engineering.",
       "hanzo_apps": [
         "erp",
         "supply",
@@ -4091,11 +6073,12 @@
         "hanzo/commerce",
         "hanzo/ledger",
         "hanzo/tasks"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "Payroll",
-      "rationale": "Multi-jurisdiction tax filing, benefits deductions, compliance ledgers, and automated disbursement have no viable permissive OSS foundation.",
+      "rationale": "Research hypothesis: Multi-jurisdiction tax filing, benefits deductions, compliance ledgers, and automated disbursement have no viable permissive OSS foundation.",
       "hanzo_apps": [
         "hr",
         "payments",
@@ -4106,13 +6089,14 @@
         "hanzo/commerce",
         "hanzo/kms",
         "hanzo/iam"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "eSign",
-      "rationale": "Cryptographically verifiable, audit-trailed electronic signature and contract execution workflows (DocuSign-class) lack a permissive full-stack open-source standard.",
+      "rationale": "Research hypothesis: Cryptographically verifiable, audit-trailed electronic signature and contract execution workflows (DocuSign-class) lack a permissive full-stack open-source standard.",
       "hanzo_apps": [
-        "sign",
+        "esign",
         "legal",
         "pdf"
       ],
@@ -4120,11 +6104,12 @@
         "hanzo/kms",
         "hanzo/iam",
         "hanzo/s3"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "Project management",
-      "rationale": "Modern Linear/Jira-class project management with native agent task execution is dominated by AGPL/EE products (Plane); Kanboard is legacy PHP.",
+      "rationale": "Research hypothesis: Modern Linear/Jira-class project management with native agent task execution is dominated by AGPL/EE products (Plane); Kanboard is legacy PHP.",
       "hanzo_apps": [
         "projects",
         "tasks",
@@ -4134,11 +6119,12 @@
         "hanzo/tasks",
         "hanzo/base",
         "hanzo/iam"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "DAW",
-      "rationale": "No permissive full-featured digital audio workstation exists (Audacity is GPL-3.0, Ardour is GPL); requires original Rust audio graph engineering over cpal/soundcraft.",
+      "rationale": "Research hypothesis: No permissive full-featured digital audio workstation exists (Audacity is GPL-3.0, Ardour is GPL); requires original Rust audio graph engineering over cpal/soundcraft.",
       "hanzo_apps": [
         "sound",
         "podcast"
@@ -4147,11 +6133,12 @@
         "hanzo/gui",
         "hanzo/engine",
         "hanzo/s3"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "Film",
-      "rationale": "No permissive non-linear video editor and compositing suite exists (Blender/Kdenlive/Shotcut are GPL); requires original GPU-native timeline engineering (filmcraft/effectcraft).",
+      "rationale": "Research hypothesis: No permissive non-linear video editor and compositing suite exists (Blender/Kdenlive/Shotcut are GPL); requires original GPU-native timeline engineering (filmcraft/effectcraft).",
       "hanzo_apps": [
         "film",
         "effects",
@@ -4161,11 +6148,12 @@
         "hanzo/gui",
         "hanzo/engine",
         "hanzo/s3"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "DJ",
-      "rationale": "No permissive real-time stem-separation, beat-sync, and live performance DJ software exists (Mixxx is GPL-2.0); requires original low-latency Rust audio engineering.",
+      "rationale": "Research hypothesis: No permissive real-time stem-separation, beat-sync, and live performance DJ software exists (Mixxx is GPL-2.0); requires original low-latency Rust audio engineering.",
       "hanzo_apps": [
         "dj",
         "sound"
@@ -4173,11 +6161,12 @@
       "hanzo_primitives": [
         "hanzo/gui",
         "hanzo/engine"
-      ]
+      ],
+      "evidence_status": "research-required"
     },
     {
       "name": "Health",
-      "rationale": "Personal and clinical health-record intelligence (HIPAA/local-first biometric aggregation, wearable synthesis, longitudinal care records) lacks a permissive consumer-grade OSS suite; reserved as a dedicated post-initial vertical.",
+      "rationale": "Research hypothesis: Personal and clinical health-record intelligence (HIPAA/local-first biometric aggregation, wearable synthesis, longitudinal care records) lacks a permissive consumer-grade OSS suite; reserved as a dedicated post-initial vertical.",
       "hanzo_apps": [
         "journal",
         "data"
@@ -4187,7 +6176,8 @@
         "hanzo/kms",
         "hanzo/iam",
         "hanzo/gateway"
-      ]
+      ],
+      "evidence_status": "research-required"
     }
   ],
   "excluded_projects": [
@@ -4202,7 +6192,6 @@
       "exclusion_reason": "Sustainable Use License (SUL) + proprietary n8n Enterprise License; non-OSI source-available license prohibiting hosted commercial SaaS/resale.",
       "hanzo_alternative_apps": [
         "flow",
-        "auto",
         "integrations"
       ]
     },
@@ -4314,15 +6303,15 @@
       "name": "Cal.com",
       "repo": "calcom/cal.com",
       "canonical_repo": "calcom/cal.diy",
-      "license_spdx": "AGPL-3.0 / EE-Hybrid",
+      "license_spdx": "MIT core / proprietary EE",
       "github_license_spdx": "MIT",
-      "license_class": "copyleft",
+      "license_class": "open-core",
       "stars_live": 50484,
-      "exclusion_reason": "Historically AGPL-3.0 with proprietary ee/ Enterprise Edition (repo now redirects to calcom/cal.diy with MIT core while retaining EE/commercial boundary); excluded from the permissive-only acquisition list while Hanzo Calendar maintains an independent license audit.",
+      "exclusion_reason": "The canonical calcom/cal.diy repository has an MIT core with a proprietary ee/commercial boundary; excluded pending package-level license review while Hanzo Calendar maintains an independent implementation.",
       "hanzo_alternative_apps": [
         "calendar",
         "booking",
-        "scheduler"
+        "flow"
       ]
     },
     {
@@ -4333,10 +6322,10 @@
       "github_license_spdx": "AGPL-3.0",
       "license_class": "copyleft",
       "stars_live": 120452,
-      "exclusion_reason": "Network copyleft (AGPL-3.0); excluded in favor of Apache-2.0 Hanzo Photo/Assets/Drive.",
+      "exclusion_reason": "Network copyleft (AGPL-3.0); excluded in favor of Apache-2.0 Hanzo Photo/Library/Drive.",
       "hanzo_alternative_apps": [
         "photo",
-        "assets",
+        "library",
         "drive"
       ]
     },

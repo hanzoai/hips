@@ -1,0 +1,1132 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-29T22:31:43Z",
+  "source_hip": "HIP-1418",
+  "source_registry": {
+    "path": "oss-ecosystem-targets.json",
+    "schema_version": "1.1.0"
+  },
+  "acquisition_mechanisms": [
+    "inference",
+    "hosting",
+    "native-application",
+    "intelligence-overlay",
+    "migration"
+  ],
+  "non_claims": [
+    "A campaign record is not evidence that an integration or managed service is live.",
+    "Upstream stars and forks are not Hanzo users, unique people, adoption, or revenue.",
+    "No maintainer relationship, community partnership, or upstream contribution is implied.",
+    "Repository license evidence does not qualify transitive dependencies, assets, or model weights for shipping."
+  ],
+  "delivery_contract": {
+    "required_stages": [
+      "Verify existing Hanzo support against the pinned upstream revision.",
+      "Implement the missing provider, protocol, SDK, or deployment integration.",
+      "Publish reproducible integration and acceptance tests.",
+      "Establish a working user-facing demonstration.",
+      "Publish installation and migration documentation.",
+      "Create a Commerce-backed ecosystem landing page.",
+      "Instrument installation, activation, retention, and commercial conversion.",
+      "Contribute useful improvements upstream where appropriate.",
+      "Establish automated upstream compatibility monitoring."
+    ],
+    "hosting_acceptance": [
+      "IAM integration and tenant isolation",
+      "persistent storage with backup and restore",
+      "license and open-core boundary enforcement",
+      "metering and operational acceptance",
+      "no competing authoritative Hanzo service"
+    ],
+    "failure_handling": "Every failed compatibility or acceptance run creates idempotent remediation work in Tasks."
+  },
+  "event_contract": {
+    "required_properties": ["campaign_id", "upstream_repo", "upstream_revision", "hanzo_app_id", "principal_id", "occurred_at"],
+    "principal_id": "Pseudonymous IAM subject; never an email address or provider credential.",
+    "prohibited_properties": ["email", "api_key", "token", "secret", "mnemonic", "private_key"],
+    "measurement": "Events record observed product behavior; upstream stars and forks are not acquisition events."
+  },
+  "evidence_contract": {
+    "url_receipt_fields": ["schema_version", "subject", "revision", "verified_at", "http_status"],
+    "url_receipt_rule": "Operational URLs require a repository-relative JSON receipt proving a 2xx response for the exact URL and pinned upstream revision."
+  },
+  "campaigns": [
+    {
+      "id": "openclaw",
+      "status": "planned",
+      "upstream": {
+        "name": "OpenClaw",
+        "repo": "openclaw/openclaw",
+        "revision": "943da73f9b0c4c2191eb466b913883033ea5d381",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["bot", "chat"],
+      "acquisition_product": "Hanzo Bot integration for OpenClaw",
+      "commercial_conversion": "Managed persistent Bot agents",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "openclaw-provider", "title": "Implement the Hanzo Gateway provider adapter for OpenClaw.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "openclaw-bot-runtime", "title": "Bind OpenClaw sessions to Bot runtime identity and scoped MCP capabilities.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "openclaw-iam", "title": "Add IAM-scoped credentials, revocation, and tenant isolation tests.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "openclaw-tests", "title": "Publish streaming, tool-call, recovery, and pinned-revision compatibility tests.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["OpenClaw integration documentation", "Hanzo Bot product page", "upstream-compatible developer demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["An OpenClaw user completes a real Bot task through Hanzo inference.", "The session survives restart without exposing cross-tenant data."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean OpenClaw installation configures Hanzo without replacing OpenClaw.", "Credential setup and revocation are documented and reproducible."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing OpenClaw agent configuration imports without silently changing provider policy.", "Rollback preserves the original configuration."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/openclaw", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "943da73f9b0c4c2191eb466b913883033ea5d381", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.openclaw.installation", "status": "uninstrumented", "criteria": "The Hanzo provider package is installed and configured.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.openclaw.activation", "status": "uninstrumented", "criteria": "The first Hanzo-powered OpenClaw task completes successfully.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.openclaw.retention", "status": "uninstrumented", "criteria": "The principal completes another Hanzo-powered task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.openclaw.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid managed-agent subscription or metered charge.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "opencode",
+      "status": "planned",
+      "upstream": {
+        "name": "OpenCode",
+        "repo": "anomalyco/opencode",
+        "revision": "04d430dc4b3c0ea85a31b0c70b1eaab998568c42",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["dev", "terminal", "bot"],
+      "acquisition_product": "Hanzo inference provider and Hanzo Dev for OpenCode",
+      "commercial_conversion": "Coding intelligence subscriptions and metered inference",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "opencode-provider", "title": "Implement and verify the Hanzo OpenAI-compatible provider in OpenCode.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "opencode-tools", "title": "Verify streaming, tool calls, images, and provider failover against the pinned revision.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "opencode-credentials", "title": "Bind provider credentials to IAM and approved KMS custody.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "opencode-tests", "title": "Publish clean-install and existing-workspace provider compatibility tests.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["OpenCode provider documentation", "Hanzo Dev product page", "terminal coding-agent demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["OpenCode completes a repository task using Hanzo inference and tools.", "The same workspace can later use Hanzo Dev, Git, Tasks, and Team without re-import."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean OpenCode install selects Hanzo through documented provider configuration.", "Existing provider configuration remains intact until explicit migration."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing OpenCode projects and settings import into Hanzo Dev.", "Provider rollback is explicit and lossless."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/opencode", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "04d430dc4b3c0ea85a31b0c70b1eaab998568c42", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.opencode.installation", "status": "uninstrumented", "criteria": "The Hanzo provider is installed in OpenCode.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.opencode.activation", "status": "uninstrumented", "criteria": "The first Hanzo-powered coding task completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.opencode.retention", "status": "uninstrumented", "criteria": "The principal completes another Hanzo-powered task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.opencode.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid coding-intelligence subscription or metered charge.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "ollama",
+      "status": "planned",
+      "upstream": {
+        "name": "Ollama",
+        "repo": "ollama/ollama",
+        "revision": "d0e848237e61ea0b4c2a66f825752103abb12b63",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["models", "chat", "dev"],
+      "acquisition_product": "Zen model distribution through Ollama",
+      "commercial_conversion": "Hybrid local and Hanzo Cloud inference",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "ollama-model-manifests", "title": "Publish digest-pinned Zen model manifests and weight license evidence for Ollama.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "ollama-routing", "title": "Implement local/cloud routing without subscription pooling or silent provider fallback.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "ollama-tests", "title": "Test model pull, generation, tool calls, and offline behavior on supported hosts.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "ollama-weights", "title": "Qualify model weights, tokenizer assets, and transitive runtime dependencies before distribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Ollama model library documentation", "Hanzo Models product page", "local/cloud inference demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A user pulls a qualified Zen model and completes a local Hanzo Chat task.", "An explicitly authorized cloud request routes through Hanzo Gateway with metering."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Clean-host installation verifies model digests and supported runtime versions.", "Existing Ollama models and settings are preserved."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing local model configuration can be bound to Hanzo policy without deleting models.", "Cloud credentials can be revoked independently."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/ollama", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "d0e848237e61ea0b4c2a66f825752103abb12b63", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.ollama.installation", "status": "uninstrumented", "criteria": "A qualified Zen model is installed through the Hanzo integration.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.ollama.activation", "status": "uninstrumented", "criteria": "The first local or authorized cloud Hanzo task completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.ollama.retention", "status": "uninstrumented", "criteria": "The principal completes another Hanzo-routed task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.ollama.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid cloud inference subscription or metered charge.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "langchain",
+      "status": "planned",
+      "upstream": {
+        "name": "LangChain",
+        "repo": "langchain-ai/langchain",
+        "revision": "fbe26955936c0af7c0c5616ca62ebbbf0f0de216",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["bot", "flow", "chat"],
+      "acquisition_product": "Hanzo provider for LangChain",
+      "commercial_conversion": "Enterprise inference, tools, and observability",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "langchain-provider", "title": "Publish a supported Hanzo chat-model provider configuration for LangChain.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "langchain-tools", "title": "Bind LangChain tools to scoped Hanzo MCP capabilities and Bot identities.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "langchain-tracing", "title": "Export provider, tool, and Flow traces to the canonical telemetry plane.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "langchain-tests", "title": "Test streaming, structured output, retries, tool errors, and tenant isolation.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["LangChain provider documentation", "Hanzo Flow and Bot pages", "enterprise agent example"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A LangChain agent completes a multi-tool task through Hanzo inference.", "The execution is visible in Flow and the canonical telemetry plane."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean Python environment installs the provider with pinned dependencies.", "Existing LangChain projects change provider through configuration only."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing chains and tools retain behavior under an explicit provider migration.", "Secrets are referenced from approved custody, never copied into source."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/langchain", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "fbe26955936c0af7c0c5616ca62ebbbf0f0de216", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.langchain.installation", "status": "uninstrumented", "criteria": "The Hanzo provider package is installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.langchain.activation", "status": "uninstrumented", "criteria": "The first Hanzo-powered LangChain agent task completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.langchain.retention", "status": "uninstrumented", "criteria": "The principal completes another agent task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.langchain.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid enterprise inference or tools subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "llama-cpp",
+      "status": "planned",
+      "upstream": {
+        "name": "llama.cpp",
+        "repo": "ggml-org/llama.cpp",
+        "revision": "f6d944f6d5d3fd08e21414811d592a68d1f2c558",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["models", "chat", "voice", "translate"],
+      "acquisition_product": "Local Zen model compatibility through llama.cpp",
+      "commercial_conversion": "Hanzo Engine and Cloud inference",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "llama-cpp-gguf", "title": "Publish qualified Zen GGUF artifacts with digest, tokenizer, and weight-license receipts.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "llama-cpp-server", "title": "Verify Hanzo-compatible local server behavior and explicit cloud handoff.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "llama-cpp-targets", "title": "Test CPU, Metal, and supported CUDA targets with documented limitations.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "llama-cpp-upstream", "title": "Prepare a narrowly scoped upstream-compatible interoperability contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["llama.cpp compatibility documentation", "Hanzo Models page", "local inference benchmark demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A qualified GGUF model completes Chat, Voice, or Translate work on a supported local target.", "Cloud handoff is explicit, authenticated, and metered."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Clean-host build or binary installation verifies the pinned revision and model digest.", "Existing model files are not overwritten."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing GGUF models can be qualified and bound to Hanzo policy.", "Unqualified weights remain local and are not silently distributed."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/llama-cpp", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "f6d944f6d5d3fd08e21414811d592a68d1f2c558", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.llama-cpp.installation", "status": "uninstrumented", "criteria": "The qualified runtime and model artifact are installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.llama-cpp.activation", "status": "uninstrumented", "criteria": "The first local Hanzo task completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.llama-cpp.retention", "status": "uninstrumented", "criteria": "The principal completes another local or cloud Hanzo task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.llama-cpp.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid Engine or Cloud inference charge.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "vllm",
+      "status": "planned",
+      "upstream": {
+        "name": "vLLM",
+        "repo": "vllm-project/vllm",
+        "revision": "6d779a4ff1f8d1e5dd4c7990bb8c314f40b9cba5",
+        "license_spdx": "Apache-2.0",
+        "github_license_spdx": "Apache-2.0",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["models", "cloud", "eval"],
+      "acquisition_product": "Hanzo inference interoperability with vLLM",
+      "commercial_conversion": "GPU hosting and production inference",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "vllm-provider", "title": "Verify the OpenAI-compatible server contract through Hanzo Gateway.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "vllm-gpu", "title": "Qualify GPU deployment, model digests, autoscaling, and failure recovery.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "vllm-eval", "title": "Run pinned quality, latency, throughput, and conformance evaluations.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "vllm-upstream", "title": "Prepare a narrowly scoped upstream interoperability contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["vLLM deployment documentation", "Hanzo Cloud and Models pages", "GPU serving benchmark"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A pinned vLLM deployment serves a qualified model through Hanzo Gateway.", "Cloud records metering, health, rollback, and evaluation receipts."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported GPU environment installs the pinned deployment.", "Existing inference endpoints remain available during explicit cutover."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing OpenAI-compatible clients change base URL without code forks.", "Model and admission configuration imports with validation and rollback."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/vllm", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "6d779a4ff1f8d1e5dd4c7990bb8c314f40b9cba5", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.vllm.installation", "status": "uninstrumented", "criteria": "The qualified vLLM deployment is installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.vllm.activation", "status": "uninstrumented", "criteria": "The first production inference request completes through Hanzo Gateway.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.vllm.retention", "status": "uninstrumented", "criteria": "The deployment remains healthy and serves traffic for seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.vllm.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid GPU-hosting or inference charge.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "tauri",
+      "status": "planned",
+      "upstream": {
+        "name": "Tauri",
+        "repo": "tauri-apps/tauri",
+        "revision": "9379ff12ec0d87b969bb3e845acc5e34f19f5b31",
+        "license_spdx": "Apache-2.0",
+        "github_license_spdx": "Apache-2.0",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["browser", "builder", "editor"],
+      "acquisition_product": "Hanzo native SDK for Tauri applications",
+      "commercial_conversion": "Native application distribution and desktop intelligence",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "tauri-sdk", "title": "Publish the Hanzo native SDK for IAM, deep links, secure credential custody, and typed MCP.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "tauri-targets", "title": "Build and test supported macOS, Windows, and Linux targets.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "tauri-updater", "title": "Implement signed artifact verification, rollback, and update receipts.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "tauri-upstream", "title": "Prepare an upstream-compatible SDK example and interoperability contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Tauri SDK documentation", "Hanzo native application page", "cross-platform desktop demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A Tauri application signs in through Hanzo IAM and completes an intelligence task.", "The signed application updates and rolls back on each supported target."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean target installs a signed Hanzo-enabled Tauri application.", "Unsupported native capabilities are labeled rather than silently emulated."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["An existing Tauri application adds the SDK without replacing its UI or data layer.", "Removing Hanzo integration preserves local application data."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/tauri", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "9379ff12ec0d87b969bb3e845acc5e34f19f5b31", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.tauri.installation", "status": "uninstrumented", "criteria": "A signed Hanzo-enabled Tauri application is installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.tauri.activation", "status": "uninstrumented", "criteria": "The application signs in and completes its first Hanzo task.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.tauri.retention", "status": "uninstrumented", "criteria": "The application completes another Hanzo task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.tauri.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid native distribution or intelligence subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "uv",
+      "status": "planned",
+      "upstream": {
+        "name": "uv",
+        "repo": "astral-sh/uv",
+        "revision": "9bf01bef71c76643290ca17635970076fab1bd0d",
+        "license_spdx": "Apache-2.0",
+        "github_license_spdx": "Apache-2.0",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["dev", "science", "notebook", "train"],
+      "acquisition_product": "Reproducible Hanzo agent environments with uv",
+      "commercial_conversion": "Dev execution, Science, Notebook, and Train workloads",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "uv-environment", "title": "Implement digest-pinned uv environment manifests for Hanzo Dev execution.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "uv-lock", "title": "Verify lockfile resolution, dependency licenses, and reproducible clean builds.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "uv-runtimes", "title": "Test supported Python versions and isolated Science, Notebook, and Train runtimes.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "uv-upstream", "title": "Prepare an upstream-compatible reproducible environment example.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["uv environment documentation", "Hanzo Dev and Science pages", "reproducible agent environment demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A clean workspace reproduces a Hanzo agent environment from a pinned uv lock.", "The same environment runs in Dev and a selected Science or Train workload."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported host installs the pinned uv integration.", "Existing Python environments and locks are preserved."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing requirements and pyproject configurations migrate to a reviewed uv lock.", "Dependency changes and rollback are explicit."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/uv", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "9bf01bef71c76643290ca17635970076fab1bd0d", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.uv.installation", "status": "uninstrumented", "criteria": "The Hanzo uv environment integration is installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.uv.activation", "status": "uninstrumented", "criteria": "The first pinned environment completes a Hanzo task.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.uv.retention", "status": "uninstrumented", "criteria": "The principal runs another task from the environment within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.uv.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid Dev execution or hosted workload.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "excalidraw",
+      "status": "planned",
+      "upstream": {
+        "name": "Excalidraw",
+        "repo": "excalidraw/excalidraw",
+        "revision": "a0d99e7191a5a0c6c08268c7a3742a36bb5c0fe6",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["whiteboard", "draw", "notes"],
+      "acquisition_product": "Hanzo Whiteboard with Excalidraw compatibility",
+      "commercial_conversion": "Collaboration and intelligence subscriptions",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "excalidraw-scenes", "title": "Implement Excalidraw scene import, export, and lossless compatibility tests.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "excalidraw-whiteboard", "title": "Integrate the compatible editor with Hanzo Whiteboard persistence and sharing.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "excalidraw-intelligence", "title": "Add scoped Bot generation and editing with user approval and rollback.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "excalidraw-collaboration", "title": "Test tenant isolation, concurrent editing, and recovery.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Excalidraw compatibility documentation", "Hanzo Whiteboard page", "AI diagramming demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["An existing Excalidraw scene opens in Hanzo Whiteboard and round-trips without data loss.", "A user approves an AI edit and can roll it back."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean Hanzo Whiteboard workspace enables the integration.", "Existing Excalidraw applications remain usable without Hanzo."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing scenes import with element, binding, and asset validation.", "Export returns a compatible scene and preserves the original file."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/excalidraw", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "a0d99e7191a5a0c6c08268c7a3742a36bb5c0fe6", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.excalidraw.installation", "status": "uninstrumented", "criteria": "The Excalidraw compatibility integration is enabled.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.excalidraw.activation", "status": "uninstrumented", "criteria": "The first scene is imported or created successfully.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.excalidraw.retention", "status": "uninstrumented", "criteria": "The principal edits or shares another scene within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.excalidraw.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid collaboration or intelligence subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "typst",
+      "status": "planned",
+      "upstream": {
+        "name": "Typst",
+        "repo": "typst/typst",
+        "revision": "2a5eb389b0365ab8b08dd7bf9cb9f621cf835fa5",
+        "license_spdx": "Apache-2.0",
+        "github_license_spdx": "Apache-2.0",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["publish", "docs", "legal", "pdf"],
+      "acquisition_product": "AI-native document creation with Typst",
+      "commercial_conversion": "Office and Legal workflows",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "typst-compiler", "title": "Integrate the pinned Typst compiler with Publish, Docs, Legal, and PDF rendering.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "typst-assets", "title": "Qualify fonts, packages, templates, and transitive compiler dependencies.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "typst-tests", "title": "Publish deterministic compile, preview, PDF, and error-path tests.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "typst-upstream", "title": "Prepare an upstream-compatible document integration example or contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Typst integration documentation", "Hanzo Publish and Legal pages", "AI document compilation demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A user creates and compiles a Typst document through a Hanzo application.", "The output is deterministic, accessible, and downloadable as PDF."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean workspace installs the pinned compiler integration.", "Existing Typst projects compile without replacement."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing Typst sources, packages, and fonts import with qualification checks.", "Source remains exportable and unchanged unless the user edits it."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/typst", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "2a5eb389b0365ab8b08dd7bf9cb9f621cf835fa5", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.typst.installation", "status": "uninstrumented", "criteria": "The Typst integration is enabled in a Hanzo workspace.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.typst.activation", "status": "uninstrumented", "criteria": "The first document compiles successfully.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.typst.retention", "status": "uninstrumented", "criteria": "The principal compiles or edits another document within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.typst.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid Office or Legal subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "duckdb",
+      "status": "planned",
+      "upstream": {
+        "name": "DuckDB",
+        "repo": "duckdb/duckdb",
+        "revision": "9345a4d95c12ea6402115faaeca139fc4653c1c8",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["data", "database", "insights", "notebook"],
+      "acquisition_product": "Local intelligence analytics with DuckDB",
+      "commercial_conversion": "Data, Finance, and hosted analytics",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "duckdb-connector", "title": "Implement a pinned DuckDB connector for Hanzo Data, Database, Insights, and Notebook.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "duckdb-local", "title": "Preserve local-first query execution with explicit authorized cloud import and export.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "duckdb-tests", "title": "Test Parquet, Arrow, SQL, extension licensing, and cross-tenant access boundaries.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "duckdb-upstream", "title": "Prepare an upstream-compatible local analytics example or contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["DuckDB integration documentation", "Hanzo Data and Notebook pages", "local analytics demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A local Parquet dataset is queried through DuckDB in a Hanzo application.", "The user explicitly exports qualified results to Hanzo Cloud with tenant isolation."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported environment installs the pinned connector.", "Existing DuckDB databases and extensions remain intact."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing databases and queries import with extension and license validation.", "Local source data is not uploaded without explicit consent."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/duckdb", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "9345a4d95c12ea6402115faaeca139fc4653c1c8", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.duckdb.installation", "status": "uninstrumented", "criteria": "The DuckDB connector is installed and configured.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.duckdb.activation", "status": "uninstrumented", "criteria": "The first local Hanzo analytics query completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.duckdb.retention", "status": "uninstrumented", "criteria": "The principal runs another analytics query within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.duckdb.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid Data, Finance, or hosted analytics subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "polars",
+      "status": "planned",
+      "upstream": {
+        "name": "Polars",
+        "repo": "pola-rs/polars",
+        "revision": "556a6415fe58ffd73f1721864ee40990f988a204",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["data", "notebook", "accounting", "finance", "budget", "supply"],
+      "acquisition_product": "Accelerated Hanzo data operations with Polars",
+      "commercial_conversion": "Business analytics, Accounting, Finance, and Supply",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "polars-runtime", "title": "Pin and integrate the Polars Rust runtime behind shared Hanzo data contracts.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "polars-python", "title": "Verify Python and Rust API compatibility for Notebook and agent workflows.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "polars-tests", "title": "Test deterministic transforms, streaming, memory bounds, and tenant isolation.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "polars-upstream", "title": "Prepare an upstream-compatible performance or interoperability contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Polars integration documentation", "Hanzo Data and Accounting pages", "accelerated analytics demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A Polars workflow completes a real Hanzo analytics or finance task.", "The same durable result is available to authorized downstream applications."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported environment installs the pinned Rust and Python integration.", "Existing Polars projects remain usable without Hanzo."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing scripts and notebooks migrate through configuration with validated outputs.", "Original scripts and datasets remain exportable."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/polars", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "556a6415fe58ffd73f1721864ee40990f988a204", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.polars.installation", "status": "uninstrumented", "criteria": "The Polars integration is installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.polars.activation", "status": "uninstrumented", "criteria": "The first Polars-backed Hanzo workflow completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.polars.retention", "status": "uninstrumented", "criteria": "The principal runs another workflow within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.polars.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid analytics or business-application subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "godot",
+      "status": "planned",
+      "upstream": {
+        "name": "Godot",
+        "repo": "godotengine/godot",
+        "revision": "7c97c297793ce4711679491d34693a5719a79ebe",
+        "license_spdx": "MIT",
+        "github_license_spdx": "MIT",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["games", "3d", "animate"],
+      "acquisition_product": "AI game development in Godot",
+      "commercial_conversion": "Games, 3D, Animate, and Cloud workloads",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "godot-mcp", "title": "Implement a scoped Godot editor MCP bridge for Hanzo Bot and Dev.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "godot-assets", "title": "Qualify imported models, textures, audio, and generated assets with attribution.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "godot-tests", "title": "Test scene edits, script generation, undo, rollback, and project isolation.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "godot-export", "title": "Verify supported export targets and signed artifact receipts.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Godot editor integration documentation", "Hanzo Games and 3D pages", "AI-assisted game development demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A user completes a real scene or script task through Hanzo Bot inside Godot.", "The edit is reviewable, reversible, and exportable on a supported target."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported Godot editor installs the integration.", "Existing projects open without forced migration."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["An existing project connects through explicit authorization.", "Generated changes remain in normal version-controlled project files with rollback."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/godot", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "7c97c297793ce4711679491d34693a5719a79ebe", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.godot.installation", "status": "uninstrumented", "criteria": "The Godot integration is installed in a project.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.godot.activation", "status": "uninstrumented", "criteria": "The first AI-assisted scene or script task completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.godot.retention", "status": "uninstrumented", "criteria": "The principal completes another Godot task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.godot.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid Games, 3D, or Cloud subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "bevy",
+      "status": "planned",
+      "upstream": {
+        "name": "Bevy",
+        "repo": "bevyengine/bevy",
+        "revision": "370b958dc0867308d2fe671007e60d8619b33b13",
+        "license_spdx": "Apache-2.0",
+        "github_license_spdx": "Apache-2.0",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "upstream-contribution"
+      },
+      "hanzo_apps": ["3d", "games", "simulate", "animate"],
+      "acquisition_product": "Rust-native creative intelligence for Bevy",
+      "commercial_conversion": "Creative software, Games, Simulate, and Animate",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "bevy-sdk", "title": "Publish a typed Rust Hanzo SDK for scoped Bot, MCP, and Gateway access.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "bevy-ecs", "title": "Implement reviewable ECS scene operations with validation and rollback.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "bevy-tests", "title": "Test deterministic builds, async runtime isolation, and supported graphics targets.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "bevy-upstream", "title": "Prepare an upstream-compatible Rust SDK example or contribution.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Bevy Rust SDK documentation", "Hanzo 3D and Games pages", "Rust creative-agent demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A Bevy project completes a real ECS task through Hanzo Bot.", "The change compiles, runs, and can be reverted from version control."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean Rust workspace adds the pinned SDK without replacing Bevy.", "Supported target and toolchain requirements are documented."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["An existing Bevy project enables scoped Hanzo capabilities through configuration.", "Removing the SDK leaves project data and assets intact."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/bevy", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "370b958dc0867308d2fe671007e60d8619b33b13", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.bevy.installation", "status": "uninstrumented", "criteria": "The Hanzo Rust SDK is added to a Bevy project.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.bevy.activation", "status": "uninstrumented", "criteria": "The first Hanzo-powered ECS task completes.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.bevy.retention", "status": "uninstrumented", "criteria": "The principal completes another Bevy task within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.bevy.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid creative-software or Cloud subscription.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "kubernetes",
+      "status": "planned",
+      "upstream": {
+        "name": "Kubernetes",
+        "repo": "kubernetes/kubernetes",
+        "revision": "ce9710e510979a14cdbe27f70fd695cf5a703db7",
+        "license_spdx": "Apache-2.0",
+        "github_license_spdx": "Apache-2.0",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "github-spdx",
+          "license_file": null,
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": false,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["cloud", "deploy", "monitor"],
+      "acquisition_product": "Sovereign Hanzo Cloud deployment for Kubernetes workloads",
+      "commercial_conversion": "Managed infrastructure and observability",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "kubernetes-cloud", "title": "Implement sovereign Cloud deployment templates using canonical IAM and tenant boundaries.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "kubernetes-storage", "title": "Qualify persistent storage, backup, restore, and disaster-recovery acceptance.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "kubernetes-metering", "title": "Integrate resource metering, quotas, billing receipts, and operational monitoring.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "kubernetes-tests", "title": "Publish deployment, isolation, failure, rollback, and restore tests on supported clusters.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["Kubernetes deployment documentation", "Hanzo Cloud and Deploy pages", "sovereign cluster demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A representative workload deploys to an authorized Hanzo Cloud cluster.", "Tenant isolation, persistence, metering, rollback, and restore are demonstrated with receipts."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported cluster installs the integration through approved deployment paths.", "Existing workloads and cluster policy are not silently replaced."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing manifests and configuration import with policy validation.", "Rollback restores the prior deployment and preserves persistent data."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/kubernetes", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "ce9710e510979a14cdbe27f70fd695cf5a703db7", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.kubernetes.installation", "status": "uninstrumented", "criteria": "The Cloud integration is installed on an authorized cluster.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.kubernetes.activation", "status": "uninstrumented", "criteria": "The first workload passes deployment and health acceptance.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.kubernetes.retention", "status": "uninstrumented", "criteria": "The workload remains healthy under management for seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.kubernetes.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid managed-infrastructure or metered resource charge.", "schema_receipt": null}
+      }
+    },
+    {
+      "id": "pytorch",
+      "status": "planned",
+      "upstream": {
+        "name": "PyTorch",
+        "repo": "pytorch/pytorch",
+        "revision": "6b36411a7108e6edfe65cfc182bbc35c3695c4e1",
+        "license_spdx": "BSD-3-Clause",
+        "github_license_spdx": "NOASSERTION",
+        "license_boundary": {
+          "classification": "permissive-repository",
+          "repository_evidence": "head-license-file",
+          "license_file": {
+            "path": "LICENSE",
+            "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43",
+            "url": "https://github.com/pytorch/pytorch/blob/6b36411a7108e6edfe65cfc182bbc35c3695c4e1/LICENSE",
+            "verified_at": "2026-11-29"
+          },
+          "excluded_paths": [],
+          "package_review": [],
+          "service_review": [],
+          "manual_review_required": true,
+          "transitive_dependencies": "unverified",
+          "assets": "unverified",
+          "model_weights": "unverified"
+        },
+        "qualification_status": "repository-only",
+        "dependency_status": "candidate",
+        "strategy": "integration"
+      },
+      "hanzo_apps": ["train", "research", "science", "eval"],
+      "acquisition_product": "Training interoperability with PyTorch",
+      "commercial_conversion": "GPU compute and Hanzo Train",
+      "support_verification": {"status": "unverified", "evidence": null},
+      "existing_integrations": [],
+      "engineering_tasks": [
+        {"id": "pytorch-train", "title": "Implement pinned PyTorch checkpoint, dataset, and job-contract interoperability for Train.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "pytorch-license", "title": "Review the HEAD license file, bundled notices, dependencies, assets, and weights before adoption.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "pytorch-gpu", "title": "Qualify distributed GPU execution, recovery, metering, and checkpoint restore.", "status": "todo", "task_plane": "tasks", "task_id": null},
+        {"id": "pytorch-tests", "title": "Publish deterministic training, evaluation, failure, and restore tests.", "status": "todo", "task_plane": "tasks", "task_id": null}
+      ],
+      "engagement": {"owner": null, "maintainer_status": "unassigned", "community_status": "not-contacted", "evidence": null},
+      "acquisition_channels": ["PyTorch interoperability documentation", "Hanzo Train and Science pages", "distributed training demo"],
+      "demonstration": {
+        "status": "planned",
+        "url": null,
+        "url_receipt": null,
+        "revision": null,
+        "test_receipt": null,
+        "acceptance": ["A pinned PyTorch training job runs through Hanzo Train on authorized GPU compute.", "Checkpoints restore after an injected failure and Eval records a reproducible result."]
+      },
+      "installation": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["A clean supported GPU environment installs the pinned integration.", "Existing PyTorch environments remain intact."]
+      },
+      "migration": {
+        "status": "planned",
+        "path": null,
+        "test_receipt": null,
+        "acceptance": ["Existing training scripts and checkpoints import with version and license validation.", "Original artifacts remain exportable and recoverable."]
+      },
+      "landing_page": {"status": "planned", "path": "/ecosystem/pytorch", "url": null, "url_receipt": null, "commerce_product_id": null, "receipt": null},
+      "compatibility_monitor": {"status": "planned", "upstream_revision": "6b36411a7108e6edfe65cfc182bbc35c3695c4e1", "failure_task_plane": "tasks", "workflow": null, "last_receipt": null},
+      "events": {
+        "installation": {"name": "ecosystem.pytorch.installation", "status": "uninstrumented", "criteria": "The PyTorch Train integration is installed.", "schema_receipt": null},
+        "activation": {"name": "ecosystem.pytorch.activation", "status": "uninstrumented", "criteria": "The first training job completes and produces a restorable checkpoint.", "schema_receipt": null},
+        "retention": {"name": "ecosystem.pytorch.retention", "status": "uninstrumented", "criteria": "The principal runs another training or evaluation job within seven days.", "schema_receipt": null},
+        "conversion": {"name": "ecosystem.pytorch.conversion", "status": "uninstrumented", "criteria": "Commerce confirms a paid GPU compute or Train charge.", "schema_receipt": null}
+      }
+    }
+  ]
+}

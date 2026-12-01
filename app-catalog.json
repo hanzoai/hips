@@ -1,8 +1,39 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "initial_count": 99,
+  "ownership": {
+    "schema_version": "1.0.0",
+    "status": "canonical-mapping-overlay",
+    "additional_canonical_ids": ["library", "esign"],
+    "rules": {
+      "tasks": "Tasks is the sole durable execution plane.",
+      "flow": "Flow owns workflow composition and automation.",
+      "bot": "Bot is the application; agents are runtime primitives.",
+      "library": "Library replaces Assets.",
+      "crm": "CRM incorporates Sales and Fundraise.",
+      "commerce": "Commerce includes ecommerce, POS and billing.",
+      "hr": "HR incorporates recruitment.",
+      "esign": "eSign replaces Sign while preserving compatibility."
+    },
+    "aliases": {
+      "agents": {"canonical_id": "bot", "disposition": "runtime-primitive"},
+      "jobs": {"canonical_id": "tasks", "disposition": "execution-plane"},
+      "auto": {"canonical_id": "flow", "disposition": "workflow"},
+      "assets": {"canonical_id": "library", "disposition": "rename"},
+      "scheduler": {"canonical_id": "flow", "disposition": "scheduled-workflow"},
+      "pos": {"canonical_id": "commerce", "disposition": "capability"},
+      "ecommerce": {"canonical_id": "commerce", "disposition": "capability"},
+      "billing": {"canonical_id": "commerce", "disposition": "capability"},
+      "campaigns": {"canonical_id": "marketing", "disposition": "product-consolidation"},
+      "recruit": {"canonical_id": "hr", "disposition": "product-consolidation"},
+      "sales": {"canonical_id": "crm", "disposition": "product-consolidation"},
+      "fundraise": {"canonical_id": "crm", "disposition": "product-consolidation"},
+      "sign": {"canonical_id": "esign", "disposition": "rename"}
+    },
+    "compatibility": "Legacy catalog IDs and routes remain valid until a separately reviewed catalog migration. New ecosystem mappings MUST use canonical IDs."
+  },
   "availability": {
     "verified_at": "2026-11-29",
     "live_count": 10,
