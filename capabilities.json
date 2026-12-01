@@ -2494,7 +2494,7 @@
       "layer": "L09",
       "system": "S05",
       "openapi_domain": "commerce",
-      "owning_repo": "hanzoai/opencap",
+      "owning_repo": "hanzoai/cloud",
       "hips": [
         "HIP-1111"
       ],
@@ -3279,7 +3279,7 @@
       "layer": "L11",
       "system": "S05",
       "openapi_domain": "applications",
-      "owning_repo": "hanzoai/opensign",
+      "owning_repo": "hanzoai/cloud",
       "hips": [
         "HIP-1125"
       ],
@@ -8190,18 +8190,6 @@
         "visibility": "public"
       },
       {
-        "repo": "hanzoai/opencap",
-        "license_spdx": "Apache-2.0",
-        "clean_room_boundary": false,
-        "visibility": "public"
-      },
-      {
-        "repo": "hanzoai/opensign",
-        "license_spdx": "MIT",
-        "clean_room_boundary": false,
-        "visibility": "public"
-      },
-      {
         "repo": "hanzoai/operator",
         "license_spdx": "BSD-3-Clause",
         "clean_room_boundary": false,
@@ -8381,6 +8369,6 @@
     "cli_product_operations": 2911,
     "mcp_canonical_tools": 19,
     "mcp_catalog_services": 128,
-    "public_repos_classified": 79
+    "public_repos_classified": 77
   }
 }

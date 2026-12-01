@@ -329,7 +329,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Lapce",
         "repo": "lapce/lapce",
         "license_spdx": "Apache-2.0",
-        "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust native editor backing HIP-1446 Hanzo Editor via public fork hanzoai/lapce.",
+        "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust native editor backing HIP-1446 Hanzo Editor.",
         "strategy": "fork",
         "hanzo_apps": ["editor", "dev"],
         "hanzo_primitives": ["hanzo/dev", "hanzo/gui", "hanzo/gateway"],
@@ -885,7 +885,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "Graphite",
         "repo": "GraphiteEditor/Graphite",
         "license_spdx": "Apache-2.0",
-        "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust procedural vector/raster engine backing Hanzo Design, Vector, and Whiteboard via public fork hanzoai/graphite.",
+        "license_notes": "Apache-2.0 verified via GitHub SPDX; Rust procedural vector/raster engine backing Hanzo Design, Vector, and Whiteboard.",
         "strategy": "fork",
         "hanzo_apps": ["design", "vector", "whiteboard", "studio"],
         "hanzo_primitives": ["hanzo/gui", "hanzo/s3", "hanzo/gateway"],
@@ -1129,7 +1129,7 @@ TARGETS_SPEC: List[Dict[str, Any]] = [
         "name": "MapLibre GL JS",
         "repo": "maplibre/maplibre-gl-js",
         "license_spdx": "BSD-3-Clause",
-        "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE.txt (GitHub API reports NOASSERTION); web vector maps engine. Hanzo also maintains Rust WebGPU sibling fork hanzoai/maplibre-rs for HIP-1470 Hanzo Maps.",
+        "license_notes": "BSD-3-Clause verified directly in HEAD:LICENSE.txt (GitHub API reports NOASSERTION); web vector maps engine backing HIP-1470 Hanzo Maps.",
         "strategy": "upstream-contribution",
         "hanzo_apps": ["maps", "data"],
         "hanzo_primitives": ["hanzo/gui", "hanzo/ui", "hanzo/s3"],
@@ -1415,7 +1415,6 @@ EXCLUDED_PROJECTS_SPEC: List[Dict[str, Any]] = [
 PUBLIC_HANZO_MIRRORS: Dict[str, str] = {
     "frappe/frappe": "hanzoai/frappe",
     "livekit/livekit": "hanzoai/livekit",
-    "maplibre/maplibre-gl-js": "hanzoai/maplibre-rs",
 }
 KNOWN_OPEN_CORE_PATHS: Dict[str, List[str]] = {
     "infiniflow/ragflow": ["build_ee.sh"],
