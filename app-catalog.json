@@ -2,7 +2,7 @@
   "schema_version": "1.2.0",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
-  "initial_count": 99,
+  "initial_count": 97,
   "ownership": {
     "schema_version": "1.0.0",
     "status": "canonical-mapping-overlay",
@@ -35,9 +35,9 @@
     "compatibility": "Legacy catalog IDs and routes remain valid until a separately reviewed catalog migration. New ecosystem mappings MUST use canonical IDs."
   },
   "availability": {
-    "verified_at": "2026-11-29",
+    "verified_at": "2026-11-30",
     "live_count": 10,
-    "beta_count": 89,
+    "beta_count": 87,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
       "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d"
@@ -3600,54 +3600,6 @@
       }
     },
     {
-      "number": 78,
-      "id": "sign",
-      "name": "Hanzo Sign",
-      "suite": "Business Operations",
-      "summary": "Cryptographically verifiable electronic signatures with full document audit trails.",
-      "hip": "HIP-1125",
-      "issue": "https://github.com/hanzo-inc/app/issues/666",
-      "route": "/sign",
-      "site_url": "https://hanzo.ai/sign",
-      "app_url": "https://hanzo.app/sign",
-      "source": [
-        "apache/pdfbox",
-        "storytold/pdfcraft",
-        "hanzoai/app"
-      ],
-      "license": "Apache-2.0; Apache-2.0; Apache-2.0",
-      "status": "beta",
-      "tier": "founders",
-      "beta": {
-        "eligible": true,
-        "flag": "beta.sign",
-        "request_route": "/beta",
-        "preview_href": "https://esign.hanzo.ai"
-      },
-      "presentation": {
-        "tagline": "Make it official.",
-        "description": "Cryptographically verifiable electronic signatures with full document audit trails.",
-        "alternatives": [
-          "DocuSign",
-          "Adobe Sign",
-          "Dropbox Sign"
-        ],
-        "icon_id": "hanzo-app-sign",
-        "icon_glyph": "Signature",
-        "icon_status": "proposed",
-        "comparison_status": "category-reference"
-      },
-      "runtime": {
-        "backend_capability_candidates": [
-          "esign",
-          "space",
-          "auditlog"
-        ],
-        "profile": "hanzod-or-managed-cloud",
-        "verification": "unverified"
-      }
-    },
-    {
       "number": 79,
       "id": "company",
       "name": "Hanzo Company",
@@ -3688,51 +3640,6 @@
         "backend_capability_candidates": [
           "company",
           "legal"
-        ],
-        "profile": "hanzod-or-managed-cloud",
-        "verification": "unverified"
-      }
-    },
-    {
-      "number": 80,
-      "id": "captable",
-      "name": "Hanzo CapTable",
-      "suite": "Business Operations",
-      "summary": "Equity ledger for cap tables, SAFEs, option grants, and dilution modeling.",
-      "hip": "HIP-1111",
-      "issue": "https://github.com/hanzo-inc/app/issues/668",
-      "route": "/captable",
-      "site_url": "https://hanzo.ai/captable",
-      "app_url": "https://hanzo.app/captable",
-      "source": [
-        "hanzoai/ledger",
-        "hanzoai/app"
-      ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
-      "tier": "founders",
-      "beta": {
-        "eligible": true,
-        "flag": "beta.captable",
-        "request_route": "/beta"
-      },
-      "presentation": {
-        "tagline": "Know what you own.",
-        "description": "Equity ledger for cap tables, SAFEs, option grants, and dilution modeling.",
-        "alternatives": [
-          "Carta",
-          "Pulley",
-          "Ledgy"
-        ],
-        "icon_id": "hanzo-app-captable",
-        "icon_glyph": "ChartPie",
-        "icon_status": "proposed",
-        "comparison_status": "category-reference"
-      },
-      "runtime": {
-        "backend_capability_candidates": [
-          "captable",
-          "company"
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
@@ -4761,6 +4668,20 @@
       "license": "MIT",
       "upstream_sha": "47cfa734dbc4",
       "head_sha": "c22085bdf5a869dabd03602e23e325054c2066f1"
+    },
+    {
+      "repo": "hanzoai/opensign",
+      "upstream": "Rafail-Vasilakis/opensign",
+      "license": "MIT",
+      "upstream_sha": "8c5e9fda39c72f499461f932ceac3b2a98110d0d",
+      "head_sha": "8c5e9fda39c72f499461f932ceac3b2a98110d0d"
+    },
+    {
+      "repo": "hanzoai/opencap",
+      "upstream": "Open-Cap-Stack/opencap",
+      "license": "Apache-2.0",
+      "upstream_sha": "d6623ba919fa85b51ffb7f96a9c2d4c4ba236b55",
+      "head_sha": "d6623ba919fa85b51ffb7f96a9c2d4c4ba236b55"
     }
   ]
 }
