@@ -106,10 +106,20 @@ class EcosystemTests(unittest.TestCase):
     def test_aliases_resolve_and_deduplicate(self) -> None:
         self.assertEqual(
             canonical_apps(
-                ["agents", "bot", "jobs", "auto", "assets", "sign"], self.catalog
+                ["agents", "bot", "jobs", "auto", "assets"], self.catalog
             ),
-            ["bot", "tasks", "flow", "library", "esign"],
+            ["bot", "tasks", "flow", "library"],
         )
+
+    def test_retired_alias_is_exempt(self) -> None:
+        # "sign" was retired 2026-11-30 (catalog #78 Hanzo Sign removed, AGPL
+        # quarantine) but its alias is kept so the "eSign replaces Sign"
+        # compatibility mapping in HIP-1418 §1.1 keeps working:
+        # canonical_app_ids() must not reject the retired alias, and
+        # canonical_apps() must still resolve it to "esign".
+        self.assertNotIn("sign", {app["id"] for app in self.catalog["apps"]})
+        ecosystem.canonical_app_ids(self.catalog)
+        self.assertEqual(canonical_apps(["sign"], self.catalog), ["esign"])
 
     def test_unknown_application_is_rejected(self) -> None:
         with self.assertRaises(AssertionError):
