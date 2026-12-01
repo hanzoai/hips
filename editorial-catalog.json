@@ -1,0 +1,1883 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-29",
+  "status": "canonical-outline",
+  "owner": "Mark",
+  "source_status": "user-provided",
+  "numbering_policy": "Preserve the user-provided article numbers 1..100 and ten series exactly. Articles are editorial briefs, not completed manuscripts.",
+  "non_claims": [
+    "The canonical outline is user-provided; manuscripts, demonstrations, benchmarks, and publication approvals do not yet exist.",
+    "Numbered briefs are not drafted, approved, or published articles.",
+    "Evidence plans identify required proof; they do not claim that proof has been produced."
+  ],
+  "portfolio": {
+    "status": "long-term-target",
+    "total": 10000,
+    "policy": "Targets are not a production quota. Quality, evidence, product maturity, original utility, community demand, and approval determine readiness.",
+    "allocation_note": "HIP explainers follow the current 373-entry corpus; cross-HIP synthesis absorbs the one-entry delta to preserve the 10,000 total.",
+    "categories": [
+      {
+        "id": "flagship",
+        "name": "Canonical flagship articles",
+        "target": 100
+      },
+      {
+        "id": "engineering-deep-dives",
+        "name": "Engineering deep dives",
+        "target": 500
+      },
+      {
+        "id": "developer-tutorials",
+        "name": "Developer tutorials",
+        "target": 1000
+      },
+      {
+        "id": "benchmarks",
+        "name": "Reproducible benchmarks",
+        "target": 500
+      },
+      {
+        "id": "technical-comparisons",
+        "name": "Competitive technical comparisons",
+        "target": 500
+      },
+      {
+        "id": "application-guides",
+        "name": "Application guides",
+        "target": 990
+      },
+      {
+        "id": "industry-use-cases",
+        "name": "Industry-specific use cases",
+        "target": 500
+      },
+      {
+        "id": "integration-guides",
+        "name": "Integration guides",
+        "target": 1000
+      },
+      {
+        "id": "language-guides",
+        "name": "Programming-language guides",
+        "target": 500
+      },
+      {
+        "id": "hardware-guides",
+        "name": "Hardware-specific guides",
+        "target": 300
+      },
+      {
+        "id": "scientific-research",
+        "name": "Scientific research articles",
+        "target": 250
+      },
+      {
+        "id": "security-research",
+        "name": "Security research articles",
+        "target": 250
+      },
+      {
+        "id": "architecture-explainers",
+        "name": "Architecture explainers",
+        "target": 300
+      },
+      {
+        "id": "educational",
+        "name": "Educational articles",
+        "target": 500
+      },
+      {
+        "id": "troubleshooting",
+        "name": "Troubleshooting guides",
+        "target": 500
+      },
+      {
+        "id": "migration-guides",
+        "name": "Migration guides",
+        "target": 300
+      },
+      {
+        "id": "customer-case-studies",
+        "name": "Customer case studies",
+        "target": 200
+      },
+      {
+        "id": "economic-research",
+        "name": "Economic and investment research",
+        "target": 100
+      },
+      {
+        "id": "release-articles",
+        "name": "Technical release articles",
+        "target": 500
+      },
+      {
+        "id": "community-contributions",
+        "name": "Community contribution articles",
+        "target": 200
+      },
+      {
+        "id": "videos",
+        "name": "Original videos and demonstrations",
+        "target": 500
+      },
+      {
+        "id": "hip-explainers",
+        "name": "HIP explainers",
+        "target": 373
+      },
+      {
+        "id": "cross-hip-synthesis",
+        "name": "Cross-HIP architectural synthesis",
+        "target": 87
+      },
+      {
+        "id": "conformance-reports",
+        "name": "Conformance and interoperability reports",
+        "target": 50
+      }
+    ]
+  },
+  "roles": {
+    "Mark": "Editorial strategy, planning, audience development, and distribution",
+    "Doc": "Factual verification, documentation, source records, and claim integrity",
+    "Dev": "Engineering gaps, implementation, reproducibility, examples, and conformance evidence",
+    "Science": "Research methodology and scientific validation",
+    "Cyber": "Threat models and security claim verification",
+    "Law": "Licensing, regulatory review, token, and network claims",
+    "Design": "Visual consistency, diagrams, and product presentation",
+    "Growth": "Attribution, activation, conversion, and commercial measurement"
+  },
+  "publication_gates": [
+    "Verified supporting evidence for every flagship article",
+    "Measurement methodology and limitations for every performance claim",
+    "Proposed functionality never described as production-ready",
+    "Legal review for $AI, network financial promotion, licensing, regulatory, security, customer, and revenue claims",
+    "Human leadership approval before external publication",
+    "Historical integrity with explicit correction or supersession notes"
+  ],
+  "content_lifecycle": {
+    "implementation": "hanzoai/cloud/apps/content/lifecycle.go",
+    "states": [
+      "draft",
+      "in_review",
+      "approved",
+      "queued",
+      "published",
+      "archived"
+    ],
+    "distribution_edge": "published",
+    "editorial_event_status": "proposed"
+  },
+  "editorial_events": [
+    {
+      "name": "hip.created",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "hip.updated",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "hip.superseded",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "release.published",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "benchmark.completed",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "benchmark.superseded",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "claim.proposed",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "claim.approved",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "claim.revoked",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.assigned",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.drafted",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.evidence_missing",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.technical_approved",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.legal_approved",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.leadership_approved",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.published",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.correction_required",
+      "status": "proposed",
+      "emitted": false
+    },
+    {
+      "name": "editorial.performance_measured",
+      "status": "proposed",
+      "emitted": false
+    }
+  ],
+  "volumes": [
+    {
+      "id": "volume-01",
+      "number": 1,
+      "name": "Series I — The philosophy and future of computing",
+      "status": "defined"
+    },
+    {
+      "id": "volume-02",
+      "number": 2,
+      "name": "Series II — Personal OS: The operating system for your life",
+      "status": "defined"
+    },
+    {
+      "id": "volume-03",
+      "number": 3,
+      "name": "Series III — Business OS: The autonomous organization",
+      "status": "defined"
+    },
+    {
+      "id": "volume-04",
+      "number": 4,
+      "name": "Series IV — Autonomous agents, multi-agent systems and digital labor",
+      "status": "defined"
+    },
+    {
+      "id": "volume-05",
+      "number": 5,
+      "name": "Series V — Open models, inference and machine intelligence",
+      "status": "defined"
+    },
+    {
+      "id": "volume-06",
+      "number": 6,
+      "name": "Series VI — Developer operating systems and open-source engineering",
+      "status": "defined"
+    },
+    {
+      "id": "volume-07",
+      "number": 7,
+      "name": "Series VII — Local AI, homelabs, sovereign computing and hardware",
+      "status": "defined"
+    },
+    {
+      "id": "volume-08",
+      "number": 8,
+      "name": "Series VIII — Science: Accelerating human discovery",
+      "status": "defined"
+    },
+    {
+      "id": "volume-09",
+      "number": 9,
+      "name": "Series IX — Cyber: Security, verification and trust",
+      "status": "defined"
+    },
+    {
+      "id": "volume-10",
+      "number": 10,
+      "name": "Series X — Commerce, decentralized intelligence and the new economy",
+      "status": "defined"
+    }
+  ],
+  "articles": [
+    {
+      "id": "article-001",
+      "number": 1,
+      "volume_id": "volume-01",
+      "title": "Open Intelligence: Beyond Open Source and Open Weights",
+      "slug": "open-intelligence-beyond-open-source-and-open-weights",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-002",
+      "number": 2,
+      "volume_id": "volume-01",
+      "title": "The AI Operating System: What Comes After Windows, macOS and Linux?",
+      "slug": "the-ai-operating-system-what-comes-after-windows-macos-and-linux",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-003",
+      "number": 3,
+      "volume_id": "volume-01",
+      "title": "Personal OS vs. Business OS: One Intelligence, Many Worlds",
+      "slug": "personal-os-vs-business-os-one-intelligence-many-worlds",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-004",
+      "number": 4,
+      "volume_id": "volume-01",
+      "title": "Beyond the Chatbot: The End of Prompt-and-Response Computing",
+      "slug": "beyond-the-chatbot-the-end-of-prompt-and-response-computing",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-005",
+      "number": 5,
+      "volume_id": "volume-01",
+      "title": "The Last Interface: Computing Without Applications",
+      "slug": "the-last-interface-computing-without-applications",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-006",
+      "number": 6,
+      "volume_id": "volume-01",
+      "title": "The Internet of Intelligence",
+      "slug": "the-internet-of-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-007",
+      "number": 7,
+      "volume_id": "volume-01",
+      "title": "Intelligence as a Utility: From Electricity to Compute to Cognition",
+      "slug": "intelligence-as-a-utility-from-electricity-to-compute-to-cognition",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-008",
+      "number": 8,
+      "volume_id": "volume-01",
+      "title": "Cybernetics, Feedback Loops and the Self-Improving Organization",
+      "slug": "cybernetics-feedback-loops-and-the-self-improving-organization",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-009",
+      "number": 9,
+      "volume_id": "volume-01",
+      "title": "The Bicycle for the Mind Becomes a Civilization Engine",
+      "slug": "the-bicycle-for-the-mind-becomes-a-civilization-engine",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-010",
+      "number": 10,
+      "volume_id": "volume-01",
+      "title": "The Open Intelligence Manifesto",
+      "slug": "the-open-intelligence-manifesto",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-011",
+      "number": 11,
+      "volume_id": "volume-02",
+      "title": "Build Your Own Personal AI Operating System",
+      "slug": "build-your-own-personal-ai-operating-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-012",
+      "number": 12,
+      "volume_id": "volume-02",
+      "title": "Your Second Brain Should Have a Brain",
+      "slug": "your-second-brain-should-have-a-brain",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-013",
+      "number": 13,
+      "volume_id": "volume-02",
+      "title": "My AI Chief of Staff: An Agent That Actually Runs My Day",
+      "slug": "my-ai-chief-of-staff-an-agent-that-actually-runs-my-day",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-014",
+      "number": 14,
+      "volume_id": "volume-02",
+      "title": "Quantified Self 2.0: An Intelligence Layer for Your Body",
+      "slug": "quantified-self-2-0-an-intelligence-layer-for-your-body",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-015",
+      "number": 15,
+      "volume_id": "volume-02",
+      "title": "Personal Finance Without Giving Away Your Financial Life",
+      "slug": "personal-finance-without-giving-away-your-financial-life",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-016",
+      "number": 16,
+      "volume_id": "volume-02",
+      "title": "The Family Operating System",
+      "slug": "the-family-operating-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-017",
+      "number": 17,
+      "volume_id": "volume-02",
+      "title": "The AI Tutor That Learns How You Learn",
+      "slug": "the-ai-tutor-that-learns-how-you-learn",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-018",
+      "number": 18,
+      "volume_id": "volume-02",
+      "title": "The Infinite Studio: An Operating System for Creative People",
+      "slug": "the-infinite-studio-an-operating-system-for-creative-people",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-019",
+      "number": 19,
+      "volume_id": "volume-02",
+      "title": "Ambient Intelligence: Your AI Beyond the Screen",
+      "slug": "ambient-intelligence-your-ai-beyond-the-screen",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-020",
+      "number": 20,
+      "volume_id": "volume-02",
+      "title": "I Replaced My Productivity Stack With One Operating System",
+      "slug": "i-replaced-my-productivity-stack-with-one-operating-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-021",
+      "number": 21,
+      "volume_id": "volume-03",
+      "title": "The Autonomous Company: What Happens When Every Department Has Intelligence?",
+      "slug": "the-autonomous-company-what-happens-when-every-department-has-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-022",
+      "number": 22,
+      "volume_id": "volume-03",
+      "title": "The Business Graph: Giving an Organization a Nervous System",
+      "slug": "the-business-graph-giving-an-organization-a-nervous-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-023",
+      "number": 23,
+      "volume_id": "volume-03",
+      "title": "Beyond Salesforce: Building an AI-Native CRM",
+      "slug": "beyond-salesforce-building-an-ai-native-crm",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-024",
+      "number": 24,
+      "volume_id": "volume-03",
+      "title": "The Autonomous Marketing Department",
+      "slug": "the-autonomous-marketing-department",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-025",
+      "number": 25,
+      "volume_id": "volume-03",
+      "title": "The Agentic CFO: Finance as a Continuous Process",
+      "slug": "the-agentic-cfo-finance-as-a-continuous-process",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-026",
+      "number": 26,
+      "volume_id": "volume-03",
+      "title": "The AI Workforce: Why Every Company Will Need an Agent Directory",
+      "slug": "the-ai-workforce-why-every-company-will-need-an-agent-directory",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-027",
+      "number": 27,
+      "volume_id": "volume-03",
+      "title": "Slack Was Built for Humans. What Does Collaboration Look Like for Humans and Agents?",
+      "slug": "slack-was-built-for-humans-what-does-collaboration-look-like-for-humans-and-agents",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-028",
+      "number": 28,
+      "volume_id": "volume-03",
+      "title": "The Autonomous Ecommerce Company",
+      "slug": "the-autonomous-ecommerce-company",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-029",
+      "number": 29,
+      "volume_id": "volume-03",
+      "title": "The One-Person Billion-Dollar Company: Hype or Economic Reality?",
+      "slug": "the-one-person-billion-dollar-company-hype-or-economic-reality",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-030",
+      "number": 30,
+      "volume_id": "volume-03",
+      "title": "From SaaS to Systems of Intelligence",
+      "slug": "from-saas-to-systems-of-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-031",
+      "number": 31,
+      "volume_id": "volume-04",
+      "title": "Beyond Agent Frameworks: The Persistent Agent Operating System",
+      "slug": "beyond-agent-frameworks-the-persistent-agent-operating-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-032",
+      "number": 32,
+      "volume_id": "volume-04",
+      "title": "Agents Are Processes, Not Prompts",
+      "slug": "agents-are-processes-not-prompts",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-033",
+      "number": 33,
+      "volume_id": "volume-04",
+      "title": "An Event-Driven Architecture for Autonomous Intelligence",
+      "slug": "an-event-driven-architecture-for-autonomous-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-034",
+      "number": 34,
+      "volume_id": "volume-04",
+      "title": "Multi-Agent Systems Without the Chaos",
+      "slug": "multi-agent-systems-without-the-chaos",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-035",
+      "number": 35,
+      "volume_id": "volume-04",
+      "title": "The Model Context Protocol Is Only the Beginning",
+      "slug": "the-model-context-protocol-is-only-the-beginning",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-036",
+      "number": 36,
+      "volume_id": "volume-04",
+      "title": "Decision Models vs. Reasoning Models: Why Agents Need Both",
+      "slug": "decision-models-vs-reasoning-models-why-agents-need-both",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-037",
+      "number": 37,
+      "volume_id": "volume-04",
+      "title": "Agent Memory Is a Distributed Systems Problem",
+      "slug": "agent-memory-is-a-distributed-systems-problem",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-038",
+      "number": 38,
+      "volume_id": "volume-04",
+      "title": "Recursive Self-Improvement Without Losing Control",
+      "slug": "recursive-self-improvement-without-losing-control",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-039",
+      "number": 39,
+      "volume_id": "volume-04",
+      "title": "Agentic Workflows as Executable Programs",
+      "slug": "agentic-workflows-as-executable-programs",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-040",
+      "number": 40,
+      "volume_id": "volume-04",
+      "title": "The Agent Economy: Delegating Work Across Organizations",
+      "slug": "the-agent-economy-delegating-work-across-organizations",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-041",
+      "number": 41,
+      "volume_id": "volume-05",
+      "title": "The Case for Owning the Entire Intelligence Stack",
+      "slug": "the-case-for-owning-the-entire-intelligence-stack",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-042",
+      "number": 42,
+      "volume_id": "volume-05",
+      "title": "Zen: Building an Open-Weight Model Family for Everything",
+      "slug": "zen-building-an-open-weight-model-family-for-everything",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-043",
+      "number": 43,
+      "volume_id": "volume-05",
+      "title": "Kai: Intelligence That Decides Instead of Generates",
+      "slug": "kai-intelligence-that-decides-instead-of-generates",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-044",
+      "number": 44,
+      "volume_id": "volume-05",
+      "title": "Enso: Why One Model Is Never Enough",
+      "slug": "enso-why-one-model-is-never-enough",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-045",
+      "number": 45,
+      "volume_id": "volume-05",
+      "title": "How Small Can Useful Intelligence Become?",
+      "slug": "how-small-can-useful-intelligence-become",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-046",
+      "number": 46,
+      "volume_id": "volume-05",
+      "title": "Ternary Models, BitNet and the Future of Low-Bit Intelligence",
+      "slug": "ternary-models-bitnet-and-the-future-of-low-bit-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-047",
+      "number": 47,
+      "volume_id": "volume-05",
+      "title": "Speculative Decoding: Making Intelligence Think Faster",
+      "slug": "speculative-decoding-making-intelligence-think-faster",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-048",
+      "number": 48,
+      "volume_id": "volume-05",
+      "title": "Context Windows Are Not Memory",
+      "slug": "context-windows-are-not-memory",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-049",
+      "number": 49,
+      "volume_id": "volume-05",
+      "title": "Benchmarking Intelligence Without Benchmarking Theater",
+      "slug": "benchmarking-intelligence-without-benchmarking-theater",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-050",
+      "number": 50,
+      "volume_id": "volume-05",
+      "title": "The Economics of Inference: What Does a Unit of Intelligence Actually Cost?",
+      "slug": "the-economics-of-inference-what-does-a-unit-of-intelligence-actually-cost",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-051",
+      "number": 51,
+      "volume_id": "volume-06",
+      "title": "The Terminal Is Becoming an Operating System for Intelligence",
+      "slug": "the-terminal-is-becoming-an-operating-system-for-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-052",
+      "number": 52,
+      "volume_id": "volume-06",
+      "title": "The End of the AI Coding Assistant",
+      "slug": "the-end-of-the-ai-coding-assistant",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-053",
+      "number": 53,
+      "volume_id": "volume-06",
+      "title": "Software Engineering at the Scale of Thousands of Repositories",
+      "slug": "software-engineering-at-the-scale-of-thousands-of-repositories",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-054",
+      "number": 54,
+      "volume_id": "volume-06",
+      "title": "An Open-Source Alternative to Proprietary Agentic Coding",
+      "slug": "an-open-source-alternative-to-proprietary-agentic-coding",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-055",
+      "number": 55,
+      "volume_id": "volume-06",
+      "title": "Go, Rust and TypeScript: A Pragmatic Stack for Agentic Infrastructure",
+      "slug": "go-rust-and-typescript-a-pragmatic-stack-for-agentic-infrastructure",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-056",
+      "number": 56,
+      "volume_id": "volume-06",
+      "title": "Kubernetes Without the Developer Experience Nightmare",
+      "slug": "kubernetes-without-the-developer-experience-nightmare",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-057",
+      "number": 57,
+      "volume_id": "volume-06",
+      "title": "Your Laptop Is a Cloud",
+      "slug": "your-laptop-is-a-cloud",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-058",
+      "number": 58,
+      "volume_id": "volume-06",
+      "title": "How to Build an MCP Server That Is Actually Production-Ready",
+      "slug": "how-to-build-an-mcp-server-that-is-actually-production-ready",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-059",
+      "number": 59,
+      "volume_id": "volume-06",
+      "title": "Infrastructure as Code Becomes Infrastructure as Intent",
+      "slug": "infrastructure-as-code-becomes-infrastructure-as-intent",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-060",
+      "number": 60,
+      "volume_id": "volume-06",
+      "title": "Building an Application Marketplace for the Agentic Internet",
+      "slug": "building-an-application-marketplace-for-the-agentic-internet",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-061",
+      "number": 61,
+      "volume_id": "volume-07",
+      "title": "Run Your Entire AI Stack at Home",
+      "slug": "run-your-entire-ai-stack-at-home",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-062",
+      "number": 62,
+      "volume_id": "volume-07",
+      "title": "Running an AI Operating System on an 8 GB Mac",
+      "slug": "running-an-ai-operating-system-on-an-8-gb-mac",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-063",
+      "number": 63,
+      "volume_id": "volume-07",
+      "title": "Raspberry Pi Intelligence: How Far Can Edge AI Go?",
+      "slug": "raspberry-pi-intelligence-how-far-can-edge-ai-go",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-064",
+      "number": 64,
+      "volume_id": "volume-07",
+      "title": "Sovereign AI: Your Models, Your Data, Your Infrastructure",
+      "slug": "sovereign-ai-your-models-your-data-your-infrastructure",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-065",
+      "number": 65,
+      "volume_id": "volume-07",
+      "title": "The Air-Gapped AI Operating System",
+      "slug": "the-air-gapped-ai-operating-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-066",
+      "number": 66,
+      "volume_id": "volume-07",
+      "title": "No Docker Required: Reimagining the Local Container Stack",
+      "slug": "no-docker-required-reimagining-the-local-container-stack",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-067",
+      "number": 67,
+      "volume_id": "volume-07",
+      "title": "The Internet Goes Down. Your Intelligence Shouldn't.",
+      "slug": "the-internet-goes-down-your-intelligence-shouldn-t",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-068",
+      "number": 68,
+      "volume_id": "volume-07",
+      "title": "The Distributed Filesystem for Autonomous Agents",
+      "slug": "the-distributed-filesystem-for-autonomous-agents",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-069",
+      "number": 69,
+      "volume_id": "volume-07",
+      "title": "Building a Private AI Supercomputer From Commodity Hardware",
+      "slug": "building-a-private-ai-supercomputer-from-commodity-hardware",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-070",
+      "number": 70,
+      "volume_id": "volume-07",
+      "title": "An Open Cloud That You Can Actually Leave",
+      "slug": "an-open-cloud-that-you-can-actually-leave",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-071",
+      "number": 71,
+      "volume_id": "volume-08",
+      "title": "The Scientific Method as an Executable Program",
+      "slug": "the-scientific-method-as-an-executable-program",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-072",
+      "number": 72,
+      "volume_id": "volume-08",
+      "title": "The Autonomous Research Lab",
+      "slug": "the-autonomous-research-lab",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-073",
+      "number": 73,
+      "volume_id": "volume-08",
+      "title": "Beyond Literature Search: Building an Intelligence System for Science",
+      "slug": "beyond-literature-search-building-an-intelligence-system-for-science",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-074",
+      "number": 74,
+      "volume_id": "volume-08",
+      "title": "AI for Mathematicians: From Conjecture to Verified Proof",
+      "slug": "ai-for-mathematicians-from-conjecture-to-verified-proof",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-075",
+      "number": 75,
+      "volume_id": "volume-08",
+      "title": "Computational Biology Meets Agentic Intelligence",
+      "slug": "computational-biology-meets-agentic-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-076",
+      "number": 76,
+      "volume_id": "volume-08",
+      "title": "AI for Physicists: Simulating the Universe With Intelligent Tools",
+      "slug": "ai-for-physicists-simulating-the-universe-with-intelligent-tools",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-077",
+      "number": 77,
+      "volume_id": "volume-08",
+      "title": "Robotics Needs an Intelligence Operating System",
+      "slug": "robotics-needs-an-intelligence-operating-system",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-078",
+      "number": 78,
+      "volume_id": "volume-08",
+      "title": "Open Intelligence for Materials Science and Energy",
+      "slug": "open-intelligence-for-materials-science-and-energy",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-079",
+      "number": 79,
+      "volume_id": "volume-08",
+      "title": "An Operating System for Independent Scientists",
+      "slug": "an-operating-system-for-independent-scientists",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-080",
+      "number": 80,
+      "volume_id": "volume-08",
+      "title": "Can Intelligence Accelerate the Rate of Scientific Discovery?",
+      "slug": "can-intelligence-accelerate-the-rate-of-scientific-discovery",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-081",
+      "number": 81,
+      "volume_id": "volume-09",
+      "title": "Zero Trust for Autonomous Agents",
+      "slug": "zero-trust-for-autonomous-agents",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-082",
+      "number": 82,
+      "volume_id": "volume-09",
+      "title": "Prompt Injection Is an Architectural Problem",
+      "slug": "prompt-injection-is-an-architectural-problem",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-083",
+      "number": 83,
+      "volume_id": "volume-09",
+      "title": "Can an AI Be Trusted With Your Secrets?",
+      "slug": "can-an-ai-be-trusted-with-your-secrets",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-084",
+      "number": 84,
+      "volume_id": "volume-09",
+      "title": "Sandboxing Intelligence: From Containers to Isolated Execution",
+      "slug": "sandboxing-intelligence-from-containers-to-isolated-execution",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-085",
+      "number": 85,
+      "volume_id": "volume-09",
+      "title": "Deterministic Policy in a Probabilistic World",
+      "slug": "deterministic-policy-in-a-probabilistic-world",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-086",
+      "number": 86,
+      "volume_id": "volume-09",
+      "title": "Cryptographic Receipts for AI-Generated Work",
+      "slug": "cryptographic-receipts-for-ai-generated-work",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-087",
+      "number": 87,
+      "volume_id": "volume-09",
+      "title": "Zero-Knowledge Machine Learning: What Can Actually Be Proven?",
+      "slug": "zero-knowledge-machine-learning-what-can-actually-be-proven",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-088",
+      "number": 88,
+      "volume_id": "volume-09",
+      "title": "The Autonomous Security Operations Center",
+      "slug": "the-autonomous-security-operations-center",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-089",
+      "number": 89,
+      "volume_id": "volume-09",
+      "title": "Privacy by Architecture, Not by Promise",
+      "slug": "privacy-by-architecture-not-by-promise",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-090",
+      "number": 90,
+      "volume_id": "volume-09",
+      "title": "Building an AI System You Can Audit",
+      "slug": "building-an-ai-system-you-can-audit",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-091",
+      "number": 91,
+      "volume_id": "volume-10",
+      "title": "The Autonomous Internet Store",
+      "slug": "the-autonomous-internet-store",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-092",
+      "number": 92,
+      "volume_id": "volume-10",
+      "title": "AI for the Long Tail: Why Every Small Business Can Have Enterprise Intelligence",
+      "slug": "ai-for-the-long-tail-why-every-small-business-can-have-enterprise-intelligence",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-093",
+      "number": 93,
+      "volume_id": "volume-10",
+      "title": "FanOS: The Intelligence Operating System for Sports and Entertainment",
+      "slug": "fanos-the-intelligence-operating-system-for-sports-and-entertainment",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-094",
+      "number": 94,
+      "volume_id": "volume-10",
+      "title": "The Intelligent Game Studio: Agents, Simulations and Persistent Worlds",
+      "slug": "the-intelligent-game-studio-agents-simulations-and-persistent-worlds",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-095",
+      "number": 95,
+      "volume_id": "volume-10",
+      "title": "Decentralized Compute: The Internet as a Supercomputer",
+      "slug": "decentralized-compute-the-internet-as-a-supercomputer",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-096",
+      "number": 96,
+      "volume_id": "volume-10",
+      "title": "Decentralized Intelligence Is Not Just Decentralized Inference",
+      "slug": "decentralized-intelligence-is-not-just-decentralized-inference",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-097",
+      "number": 97,
+      "volume_id": "volume-10",
+      "title": "Why an Intelligence Network Might Need Its Own Economic Protocol",
+      "slug": "why-an-intelligence-network-might-need-its-own-economic-protocol",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-098",
+      "number": 98,
+      "volume_id": "volume-10",
+      "title": "$AI: Designing an Asset Around Real Intelligence Utility",
+      "slug": "ai-designing-an-asset-around-real-intelligence-utility",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-099",
+      "number": 99,
+      "volume_id": "volume-10",
+      "title": "The 99 Applications Thesis: Building Demand Before Building the Network",
+      "slug": "the-99-applications-thesis-building-demand-before-building-the-network",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    },
+    {
+      "id": "article-100",
+      "number": 100,
+      "volume_id": "volume-10",
+      "title": "The Open Intelligence Economy: One Operating System for People, Organizations and Agents",
+      "slug": "the-open-intelligence-economy-one-operating-system-for-people-organizations-and-agents",
+      "status": "evidence-required",
+      "source": "user-provided-manifesto",
+      "manuscript_status": "not-written"
+    }
+  ],
+  "evidence_plans": [
+    {
+      "id": "plan-01",
+      "sequence": 1,
+      "subject": "The Open Intelligence Manifesto",
+      "hips": [],
+      "article_number": 10,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-02",
+      "sequence": 2,
+      "subject": "The AI Operating System: What Comes After Windows, macOS and Linux?",
+      "hips": [],
+      "article_number": 2,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-03",
+      "sequence": 3,
+      "subject": "Personal OS vs. Business OS: One Intelligence, Many Worlds",
+      "hips": [],
+      "article_number": 3,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-04",
+      "sequence": 4,
+      "subject": "Run Your Entire AI Stack at Home",
+      "hips": [],
+      "article_number": 61,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-05",
+      "sequence": 5,
+      "subject": "Running an AI Operating System on an 8 GB Mac",
+      "hips": [],
+      "article_number": 62,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-06",
+      "sequence": 6,
+      "subject": "The End of the AI Coding Assistant",
+      "hips": [],
+      "article_number": 52,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-07",
+      "sequence": 7,
+      "subject": "Kai: Intelligence That Decides Instead of Generates",
+      "hips": [],
+      "article_number": 43,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-08",
+      "sequence": 8,
+      "subject": "Enso: Why One Model Is Never Enough",
+      "hips": [],
+      "article_number": 44,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-09",
+      "sequence": 9,
+      "subject": "Zen: Building an Open-Weight Model Family for Everything",
+      "hips": [],
+      "article_number": 42,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-10",
+      "sequence": 10,
+      "subject": "The Economics of Inference: What Does a Unit of Intelligence Actually Cost?",
+      "hips": [],
+      "article_number": 50,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-11",
+      "sequence": 11,
+      "subject": "Beyond Agent Frameworks: The Persistent Agent Operating System",
+      "hips": [],
+      "article_number": 31,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    },
+    {
+      "id": "plan-12",
+      "sequence": 12,
+      "subject": "Build Your Own Personal AI Operating System",
+      "hips": [],
+      "article_number": 11,
+      "owner": "Doc",
+      "status": "evidence-required",
+      "required_evidence": [
+        "technical sources",
+        "tested artifact or demonstration",
+        "claim review",
+        "publication approval"
+      ]
+    }
+  ],
+  "launch_priority": [
+    {
+      "rank": 1,
+      "article_number": 10,
+      "purpose": "Establish the philosophy"
+    },
+    {
+      "rank": 2,
+      "article_number": 2,
+      "purpose": "Define the category"
+    },
+    {
+      "rank": 3,
+      "article_number": 3,
+      "purpose": "Explain the product"
+    },
+    {
+      "rank": 4,
+      "article_number": 61,
+      "purpose": "Reach self-hosters"
+    },
+    {
+      "rank": 5,
+      "article_number": 62,
+      "purpose": "Reach consumer hardware enthusiasts"
+    },
+    {
+      "rank": 6,
+      "article_number": 52,
+      "purpose": "Reach developers"
+    },
+    {
+      "rank": 7,
+      "article_number": 43,
+      "purpose": "Establish model differentiation"
+    },
+    {
+      "rank": 8,
+      "article_number": 44,
+      "purpose": "Explain orchestration"
+    },
+    {
+      "rank": 9,
+      "article_number": 42,
+      "purpose": "Reach open-model communities"
+    },
+    {
+      "rank": 10,
+      "article_number": 50,
+      "purpose": "Demonstrate infrastructure economics"
+    },
+    {
+      "rank": 11,
+      "article_number": 31,
+      "purpose": "Reach agent developers"
+    },
+    {
+      "rank": 12,
+      "article_number": 11,
+      "purpose": "Acquire personal users"
+    },
+    {
+      "rank": 13,
+      "article_number": 21,
+      "purpose": "Acquire business customers"
+    },
+    {
+      "rank": 14,
+      "article_number": 22,
+      "purpose": "Establish enterprise architecture"
+    },
+    {
+      "rank": 15,
+      "article_number": 64,
+      "purpose": "Reach institutional buyers"
+    },
+    {
+      "rank": 16,
+      "article_number": 66,
+      "purpose": "Reach infrastructure developers"
+    },
+    {
+      "rank": 17,
+      "article_number": 56,
+      "purpose": "Demonstrate developer experience"
+    },
+    {
+      "rank": 18,
+      "article_number": 36,
+      "purpose": "Demonstrate architectural differentiation"
+    },
+    {
+      "rank": 19,
+      "article_number": 99,
+      "purpose": "Explain the economic strategy"
+    },
+    {
+      "rank": 20,
+      "article_number": 100,
+      "purpose": "Present the long-term vision"
+    }
+  ],
+  "media_targets": {
+    "status": "planning-target",
+    "total": 2100,
+    "assets": [
+      {
+        "id": "flagship",
+        "name": "Flagship articles",
+        "target": 100
+      },
+      {
+        "id": "demos",
+        "name": "Technical demos",
+        "target": 100
+      },
+      {
+        "id": "videos",
+        "name": "Video explainers",
+        "target": 100
+      },
+      {
+        "id": "newsletters",
+        "name": "Newsletter editions",
+        "target": 100
+      },
+      {
+        "id": "documentation-guides",
+        "name": "Documentation guides",
+        "target": 100
+      },
+      {
+        "id": "community-posts",
+        "name": "Community-native posts",
+        "target": 300
+      },
+      {
+        "id": "clips",
+        "name": "Short-form clips",
+        "target": 500
+      },
+      {
+        "id": "social-posts",
+        "name": "Social posts",
+        "target": 500
+      },
+      {
+        "id": "diagrams",
+        "name": "Diagrams and infographics",
+        "target": 100
+      },
+      {
+        "id": "walkthroughs",
+        "name": "Application walkthroughs",
+        "target": 100
+      },
+      {
+        "id": "tutorials",
+        "name": "Developer tutorials",
+        "target": 100
+      }
+    ]
+  },
+  "agent_roles": [
+    {
+      "id": "Editor-in-Chief",
+      "status": "proposed"
+    },
+    {
+      "id": "Research",
+      "status": "proposed"
+    },
+    {
+      "id": "Engineering",
+      "status": "proposed"
+    },
+    {
+      "id": "Benchmark",
+      "status": "proposed"
+    },
+    {
+      "id": "Writing",
+      "status": "proposed"
+    },
+    {
+      "id": "Creative",
+      "status": "proposed"
+    },
+    {
+      "id": "SEO",
+      "status": "proposed"
+    },
+    {
+      "id": "Review",
+      "status": "proposed"
+    },
+    {
+      "id": "Community",
+      "status": "proposed"
+    },
+    {
+      "id": "Publishing",
+      "status": "proposed"
+    },
+    {
+      "id": "Analytics",
+      "status": "proposed"
+    }
+  ],
+  "conversion_paths": [
+    {
+      "reader": "Open-source developer",
+      "conversion": "Clone a repository and contribute"
+    },
+    {
+      "reader": "Local AI enthusiast",
+      "conversion": "Download and run a model"
+    },
+    {
+      "reader": "Terminal user",
+      "conversion": "Install the CLI"
+    },
+    {
+      "reader": "Homelab operator",
+      "conversion": "Deploy hanzo locally"
+    },
+    {
+      "reader": "Productivity enthusiast",
+      "conversion": "Create a personal space"
+    },
+    {
+      "reader": "Founder",
+      "conversion": "Activate Business OS"
+    },
+    {
+      "reader": "Engineering team",
+      "conversion": "Adopt hanzo Dev"
+    },
+    {
+      "reader": "Agent developer",
+      "conversion": "Deploy a persistent bot"
+    },
+    {
+      "reader": "Researcher",
+      "conversion": "Use hanzo Science"
+    },
+    {
+      "reader": "Security engineer",
+      "conversion": "Inspect the security architecture"
+    },
+    {
+      "reader": "Merchant",
+      "conversion": "Launch a commerce workflow"
+    },
+    {
+      "reader": "Enterprise buyer",
+      "conversion": "Request a technical evaluation"
+    },
+    {
+      "reader": "Infrastructure provider",
+      "conversion": "Explore network integration"
+    },
+    {
+      "reader": "Investor",
+      "conversion": "Review verified business and technical performance"
+    }
+  ],
+  "discovery_clusters": [
+    {
+      "id": "ai-operating-systems",
+      "terms": [
+        "AI OS",
+        "agentic OS",
+        "personal AI operating system"
+      ]
+    },
+    {
+      "id": "business-intelligence",
+      "terms": [
+        "autonomous company",
+        "Business OS",
+        "AI workforce"
+      ]
+    },
+    {
+      "id": "local-ai",
+      "terms": [
+        "self-hosted AI",
+        "offline AI",
+        "private AI"
+      ]
+    },
+    {
+      "id": "open-models",
+      "terms": [
+        "open-weight LLMs",
+        "small language models",
+        "local inference"
+      ]
+    },
+    {
+      "id": "developer-agents",
+      "terms": [
+        "open-source coding agent",
+        "terminal AI",
+        "autonomous coding"
+      ]
+    },
+    {
+      "id": "ai-infrastructure",
+      "terms": [
+        "AI cloud",
+        "inference engine",
+        "distributed GPU compute"
+      ]
+    },
+    {
+      "id": "autonomous-agents",
+      "terms": [
+        "persistent AI agents",
+        "multi-agent systems",
+        "agent memory"
+      ]
+    },
+    {
+      "id": "knowledge-graphs",
+      "terms": [
+        "personal knowledge graph",
+        "business graph",
+        "AI ontology"
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "terms": [
+        "AI agent security",
+        "zero-trust agents",
+        "prompt-injection defense"
+      ]
+    },
+    {
+      "id": "scientific-discovery",
+      "terms": [
+        "AI research agent",
+        "autonomous research lab",
+        "AI for science"
+      ]
+    },
+    {
+      "id": "ai-commerce",
+      "terms": [
+        "agentic ecommerce",
+        "autonomous marketing",
+        "AI-native CRM"
+      ]
+    },
+    {
+      "id": "sovereign-ai",
+      "terms": [
+        "air-gapped AI",
+        "European AI infrastructure",
+        "on-premises intelligence"
+      ]
+    },
+    {
+      "id": "decentralized-ai",
+      "terms": [
+        "distributed inference",
+        "decentralized compute",
+        "verifiable AI"
+      ]
+    }
+  ]
+}

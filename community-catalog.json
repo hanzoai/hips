@@ -1,0 +1,1119 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-11-29",
+  "owner": "Mark",
+  "policy": "Targets are research domains, not contacted communities or partnerships. No agent may flood communities with promotion; every contribution must be useful, reproducible, transparent, and policy-compliant.",
+  "domains": [
+    {
+      "id": "operating-systems",
+      "name": "Operating systems",
+      "communities": [
+        "Linux",
+        "BSD",
+        "Nix",
+        "Guix",
+        "Arch",
+        "Gentoo",
+        "Debian",
+        "Fedora",
+        "embedded Linux",
+        "operating-system developers"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "terminal-computing",
+      "name": "Terminal computing",
+      "communities": [
+        "Vim",
+        "Neovim",
+        "Emacs",
+        "tmux",
+        "Zellij",
+        "shell scripting",
+        "terminal UI developers"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "programming-languages",
+      "name": "Programming languages",
+      "communities": [
+        "Rust",
+        "Go",
+        "Python",
+        "TypeScript",
+        "C",
+        "C++",
+        "Zig",
+        "Swift",
+        "Kotlin",
+        "Java",
+        "Lua",
+        "Julia",
+        "Haskell",
+        "OCaml",
+        "Erlang",
+        "Elixir"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "compilers",
+      "name": "Compilers",
+      "communities": [
+        "LLVM",
+        "MLIR",
+        "GCC",
+        "language runtimes",
+        "compiler optimization",
+        "JIT compilation"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "web-runtimes",
+      "name": "Web runtimes",
+      "communities": [
+        "WebAssembly",
+        "WASI",
+        "V8",
+        "WebGPU",
+        "browser engines",
+        "edge runtimes"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "graphics",
+      "name": "Graphics",
+      "communities": [
+        "Metal",
+        "Vulkan",
+        "OpenGL",
+        "DirectX",
+        "shader programming",
+        "rendering engines"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "gpu-computing",
+      "name": "GPU computing",
+      "communities": [
+        "CUDA",
+        "ROCm",
+        "Triton",
+        "kernel optimization",
+        "GPU scheduling",
+        "accelerator architecture"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "local-ai",
+      "name": "Local AI",
+      "communities": [
+        "LocalLLaMA",
+        "self-hosted inference",
+        "quantization enthusiasts",
+        "offline AI",
+        "edge intelligence"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "model-research",
+      "name": "Model research",
+      "communities": [
+        "Transformer researchers",
+        "MoE researchers",
+        "reasoning research",
+        "multimodal learning",
+        "model compression"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "inference-research",
+      "name": "Inference research",
+      "communities": [
+        "KV caching",
+        "speculative decoding",
+        "continuous batching",
+        "attention optimization"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "ml-operations",
+      "name": "ML operations",
+      "communities": [
+        "model serving",
+        "experiment tracking",
+        "distributed training",
+        "evaluation",
+        "model registries"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "distributed-systems",
+      "name": "Distributed systems",
+      "communities": [
+        "consensus",
+        "actor systems",
+        "message queues",
+        "replication",
+        "scheduling",
+        "service discovery"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "databases",
+      "name": "Databases",
+      "communities": [
+        "PostgreSQL",
+        "graph databases",
+        "vector databases",
+        "embedded databases",
+        "analytical databases"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "storage",
+      "name": "Storage",
+      "communities": [
+        "filesystems",
+        "object storage",
+        "distributed storage",
+        "caching",
+        "NVMe",
+        "storage networking"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "cloud-native",
+      "name": "Cloud native",
+      "communities": [
+        "Kubernetes",
+        "k3s",
+        "containerd",
+        "orchestration",
+        "infrastructure-as-code",
+        "platform engineering"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "homelabs",
+      "name": "Homelabs",
+      "communities": [
+        "mini PCs",
+        "NAS systems",
+        "refurbished servers",
+        "Apple Silicon",
+        "private clusters"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware",
+      "communities": [
+        "ARM",
+        "RISC-V",
+        "x86",
+        "embedded systems",
+        "accelerators",
+        "robotics hardware"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "security",
+      "name": "Security",
+      "communities": [
+        "AppSec",
+        "DevSecOps",
+        "red teams",
+        "blue teams",
+        "IAM",
+        "PKI",
+        "malware defense",
+        "zero trust"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "cryptography",
+      "name": "Cryptography",
+      "communities": [
+        "post-quantum crypto",
+        "zero-knowledge proofs",
+        "MPC",
+        "threshold cryptography",
+        "attestations"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "formal-methods",
+      "name": "Formal methods",
+      "communities": [
+        "Lean",
+        "Coq",
+        "Isabelle",
+        "TLA+",
+        "SMT solvers",
+        "model checking",
+        "type theory"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "knowledge-systems",
+      "name": "Knowledge systems",
+      "communities": [
+        "RDF",
+        "OWL",
+        "semantic web",
+        "ontologies",
+        "knowledge graphs",
+        "information retrieval"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "agent-systems",
+      "name": "Agent systems",
+      "communities": [
+        "multi-agent systems",
+        "MCP",
+        "tool protocols",
+        "durable workflows",
+        "agent memory"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics",
+      "communities": [
+        "ROS",
+        "control theory",
+        "SLAM",
+        "autonomous systems",
+        "multimodal perception"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "communities": [
+        "probability",
+        "optimization",
+        "numerical methods",
+        "theorem proving",
+        "discrete mathematics"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "scientific-computing",
+      "name": "Scientific computing",
+      "communities": [
+        "simulation",
+        "computational physics",
+        "chemistry",
+        "materials science",
+        "climate modeling"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "creative-technology",
+      "name": "Creative technology",
+      "communities": [
+        "generative art",
+        "digital audio",
+        "video editing",
+        "procedural graphics",
+        "animation"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "game-development",
+      "name": "Game development",
+      "communities": [
+        "game engines",
+        "procedural generation",
+        "asset pipelines",
+        "intelligent NPCs"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "human-computer-interaction",
+      "name": "Human–computer interaction",
+      "communities": [
+        "accessibility",
+        "interaction design",
+        "interface research",
+        "human–AI collaboration"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "economics",
+      "name": "Economics",
+      "communities": [
+        "industrial organization",
+        "computational economics",
+        "market design",
+        "mechanism design"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "business-technology",
+      "name": "Business technology",
+      "communities": [
+        "ERP",
+        "CRM",
+        "commerce",
+        "business intelligence",
+        "workflow automation"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "entrepreneurship",
+      "name": "Entrepreneurship",
+      "communities": [
+        "indie hackers",
+        "bootstrappers",
+        "startup studios",
+        "open-source founders"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "decentralized-systems",
+      "name": "Decentralized systems",
+      "communities": [
+        "distributed compute",
+        "decentralized storage",
+        "blockchain infrastructure",
+        "DePIN"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "digital-sovereignty",
+      "name": "Digital sovereignty",
+      "communities": [
+        "privacy engineering",
+        "self-hosting",
+        "open standards",
+        "regional infrastructure"
+      ],
+      "status": "target-only"
+    },
+    {
+      "id": "intellectual-communities",
+      "name": "Intellectual communities",
+      "communities": [
+        "philosophy",
+        "semiotics",
+        "cognitive science",
+        "systems theory",
+        "cybernetics"
+      ],
+      "status": "target-only"
+    }
+  ],
+  "entry_points": [
+    {
+      "id": "community-01",
+      "community": "Hacker News",
+      "cares_about": "Technical depth, independence, contrarian ideas",
+      "article_numbers": [
+        1,
+        2,
+        49,
+        57
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-02",
+      "community": "LocalLLaMA",
+      "cares_about": "Open weights, inference, local models",
+      "article_numbers": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-03",
+      "community": "r/selfhosted",
+      "cares_about": "Ownership, privacy, eliminating subscriptions",
+      "article_numbers": [
+        11,
+        61,
+        65,
+        70
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-04",
+      "community": "r/homelab",
+      "cares_about": "Hardware, clusters, infrastructure",
+      "article_numbers": [
+        57,
+        61,
+        68,
+        69
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-05",
+      "community": "Linux enthusiasts",
+      "cares_about": "Open systems, control, efficiency",
+      "article_numbers": [
+        2,
+        54,
+        66
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-06",
+      "community": "NixOS enthusiasts",
+      "cares_about": "Reproducibility, declarative infrastructure",
+      "article_numbers": [
+        56,
+        59,
+        70
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-07",
+      "community": "Rustaceans",
+      "cares_about": "Safety, performance, systems engineering",
+      "article_numbers": [
+        32,
+        55,
+        68,
+        84
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-08",
+      "community": "Gophers",
+      "cares_about": "Concurrency, simplicity, cloud infrastructure",
+      "article_numbers": [
+        33,
+        55,
+        56
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-09",
+      "community": "TypeScript developers",
+      "cares_about": "Developer experience, applications, MCP",
+      "article_numbers": [
+        55,
+        58,
+        60
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-10",
+      "community": "Vim and Emacs users",
+      "cares_about": "Keyboard-first intelligence",
+      "article_numbers": [
+        51,
+        52,
+        54
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-11",
+      "community": "Apple Silicon enthusiasts",
+      "cares_about": "Efficient on-device intelligence",
+      "article_numbers": [
+        45,
+        46,
+        62
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-12",
+      "community": "NVIDIA and CUDA developers",
+      "cares_about": "GPU utilization and inference",
+      "article_numbers": [
+        47,
+        48,
+        50,
+        69
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-13",
+      "community": "AMD and ROCm enthusiasts",
+      "cares_about": "Hardware independence",
+      "article_numbers": [
+        41,
+        46,
+        69
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-14",
+      "community": "Raspberry Pi makers",
+      "cares_about": "Affordable edge intelligence",
+      "article_numbers": [
+        45,
+        63,
+        77
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-15",
+      "community": "Home Assistant users",
+      "cares_about": "Local automation and privacy",
+      "article_numbers": [
+        16,
+        19,
+        67
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-16",
+      "community": "Robotics developers",
+      "cares_about": "Embodied intelligence and control",
+      "article_numbers": [
+        36,
+        63,
+        77
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-17",
+      "community": "Obsidian and Logseq users",
+      "cares_about": "Personal knowledge and memory",
+      "article_numbers": [
+        11,
+        12,
+        37
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-18",
+      "community": "Quantified-self enthusiasts",
+      "cares_about": "Longitudinal personal intelligence",
+      "article_numbers": [
+        14,
+        19
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-19",
+      "community": "FIRE and financial enthusiasts",
+      "cares_about": "Financial autonomy and efficiency",
+      "article_numbers": [
+        15,
+        25
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-20",
+      "community": "Indie hackers",
+      "cares_about": "Building businesses with minimal overhead",
+      "article_numbers": [
+        29,
+        52,
+        60,
+        92
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-21",
+      "community": "Bootstrap founders",
+      "cares_about": "Revenue, automation, independence",
+      "article_numbers": [
+        21,
+        24,
+        29,
+        91
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-22",
+      "community": "Y Combinator ecosystem",
+      "cares_about": "Startup leverage and new markets",
+      "article_numbers": [
+        21,
+        29,
+        30
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-23",
+      "community": "Enterprise CTOs",
+      "cares_about": "Security, portability, integration",
+      "article_numbers": [
+        22,
+        41,
+        64,
+        70
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-24",
+      "community": "Platform engineers",
+      "cares_about": "Deployment, reliability, developer experience",
+      "article_numbers": [
+        53,
+        56,
+        59
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-25",
+      "community": "SRE and DevOps",
+      "cares_about": "Durable execution and failure recovery",
+      "article_numbers": [
+        31,
+        32,
+        33,
+        68
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-26",
+      "community": "Cybersecurity researchers",
+      "cares_about": "Threat models, isolation, verification",
+      "article_numbers": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-27",
+      "community": "Cryptographers",
+      "cares_about": "Proofs, signatures, trust boundaries",
+      "article_numbers": [
+        86,
+        87,
+        97
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-28",
+      "community": "Rationalists",
+      "cares_about": "Epistemology, decision theory, intelligence",
+      "article_numbers": [
+        8,
+        36,
+        38,
+        80
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-29",
+      "community": "Effective altruism",
+      "cares_about": "Scientific progress, governance, AI risk",
+      "article_numbers": [
+        10,
+        38,
+        80,
+        90
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-30",
+      "community": "Accelerationists",
+      "cares_about": "Technological abundance and autonomy",
+      "article_numbers": [
+        7,
+        29,
+        95,
+        100
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-31",
+      "community": "Open-science advocates",
+      "cares_about": "Reproducibility and democratized research",
+      "article_numbers": [
+        71,
+        72,
+        79
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-32",
+      "community": "Mathematicians",
+      "cares_about": "Formal proofs and verified reasoning",
+      "article_numbers": [
+        36,
+        74,
+        85
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-33",
+      "community": "Physics enthusiasts",
+      "cares_about": "Simulation, numerical methods, HPC",
+      "article_numbers": [
+        69,
+        76
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-34",
+      "community": "Bioinformatics",
+      "cares_about": "Research automation and data integration",
+      "article_numbers": [
+        73,
+        75
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-35",
+      "community": "Climate-tech developers",
+      "cares_about": "Optimization and scientific computing",
+      "article_numbers": [
+        78,
+        95
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-36",
+      "community": "Game developers",
+      "cares_about": "Simulations, persistent worlds and agents",
+      "article_numbers": [
+        34,
+        94
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-37",
+      "community": "D&D and worldbuilding communities",
+      "cares_about": "Persistent fictional worlds and memory",
+      "article_numbers": [
+        12,
+        37,
+        94
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-38",
+      "community": "Musicians and audio engineers",
+      "cares_about": "Intelligent creative production",
+      "article_numbers": [
+        18,
+        45
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-39",
+      "community": "Filmmakers",
+      "cares_about": "End-to-end multimodal production",
+      "article_numbers": [
+        18,
+        39
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-40",
+      "community": "Digital artists",
+      "cares_about": "Creative freedom and local models",
+      "article_numbers": [
+        18,
+        42,
+        61
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-41",
+      "community": "Teachers and homeschoolers",
+      "cares_about": "Personalized education",
+      "article_numbers": [
+        16,
+        17
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-42",
+      "community": "Digital nomads",
+      "cares_about": "Offline tools and personal productivity",
+      "article_numbers": [
+        11,
+        67
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-43",
+      "community": "Digital privacy advocates",
+      "cares_about": "Data ownership and local execution",
+      "article_numbers": [
+        64,
+        65,
+        89
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-44",
+      "community": "European sovereign-tech communities",
+      "cares_about": "Infrastructure and data sovereignty",
+      "article_numbers": [
+        64,
+        65,
+        70
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-45",
+      "community": "Government technologists",
+      "cares_about": "Governed, auditable intelligence",
+      "article_numbers": [
+        65,
+        81,
+        90
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-46",
+      "community": "Ethereum developers",
+      "cares_about": "Verifiable execution and settlement",
+      "article_numbers": [
+        86,
+        87,
+        97
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-47",
+      "community": "Cosmos ecosystem",
+      "cares_about": "Interoperability and distributed coordination",
+      "article_numbers": [
+        6,
+        95,
+        96
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-48",
+      "community": "Solana ecosystem",
+      "cares_about": "High-throughput economic infrastructure",
+      "article_numbers": [
+        95,
+        97,
+        98
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-49",
+      "community": "Bitcoin enthusiasts",
+      "cares_about": "Monetary and computational sovereignty",
+      "article_numbers": [
+        64,
+        95,
+        97
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-50",
+      "community": "DePIN communities",
+      "cares_about": "Physical infrastructure incentives",
+      "article_numbers": [
+        95,
+        96,
+        97
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-51",
+      "community": "Decentralized AI communities",
+      "cares_about": "Open intelligence markets",
+      "article_numbers": [
+        40,
+        96,
+        99
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-52",
+      "community": "DAO developers",
+      "cares_about": "Governance and agent coordination",
+      "article_numbers": [
+        26,
+        40,
+        85
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-53",
+      "community": "Ecommerce merchants",
+      "cares_about": "Revenue, efficiency and automation",
+      "article_numbers": [
+        28,
+        91,
+        92
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-54",
+      "community": "Sports analytics enthusiasts",
+      "cares_about": "Optimization and fan intelligence",
+      "article_numbers": [
+        25,
+        93
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    },
+    {
+      "id": "community-55",
+      "community": "Venture capitalists",
+      "cares_about": "Market structure and platform economics",
+      "article_numbers": [
+        7,
+        30,
+        50,
+        99,
+        100
+      ],
+      "status": "target-only",
+      "outreach": "not-started"
+    }
+  ]
+}

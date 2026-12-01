@@ -10,7 +10,7 @@ on:
 
 jobs:
   lint:
-    runs-on: [linux-amd64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
@@ -75,6 +75,18 @@ jobs:
 
       - name: the 16 P0 ecosystem campaigns are pinned and evidence-bounded
         run: python3 scripts/check_ecosystem_campaigns.py
+
+      - name: the HIP reconciliation inventory matches the corpus
+        run: python3 scripts/project_hip_reconciliation.py --check
+
+      - name: the terminology migration catalog matches application ownership
+        run: python3 scripts/project_migration_catalog.py --check
+
+      - name: the editorial and evidence gates fail when they should
+        run: python3 scripts/test_editorial_registries.py
+
+      - name: the specification-to-publication traceability graph is valid
+        run: python3 scripts/check_editorial_registries.py
 
       - name: the capability registry drift gate fails when it should
         env:

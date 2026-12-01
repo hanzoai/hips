@@ -91,6 +91,43 @@ belongs to the AI plane that serves it. Its stage is `beta`: a vertical
 application. It derives from no upstream; the document engine is our own
 framework module.
 
+### §6 Editorial event extension (proposed)
+
+The editorial program MAY extend this capability with durable editorial events.
+This section is a proposed contract, not an implementation claim: the current
+content capability still publishes no platform-bus events. The extension MUST
+reuse the lifecycle in `lifecycle.go`, the framework document store, IAM, the
+event authority and Tasks; it MUST NOT create a second editorial backend or
+publish directly from a storage hook.
+
+The existing states map to the editorial lifecycle without new states:
+opportunity and evidence collection accompany a `draft`; technical and
+specialist review use `in_review`; leadership approval uses `approved`;
+authorized distribution uses `queued` and then `published`; monitoring attaches
+to the published revision; correction creates a new `draft` revision or moves
+the old revision to `archived`. Historical revisions remain immutable records.
+
+Proposed event names are `hip.created`, `hip.updated`, `hip.superseded`,
+`release.published`, `benchmark.completed`, `benchmark.superseded`,
+`claim.proposed`, `claim.approved`, `claim.revoked`, `editorial.assigned`,
+`editorial.drafted`, `editorial.evidence_missing`,
+`editorial.technical_approved`, `editorial.legal_approved`,
+`editorial.leadership_approved`, `editorial.published`,
+`editorial.correction_required`, and `editorial.performance_measured`. Final
+names and delivery semantics MUST conform to the platform event contract before
+implementation.
+
+Each event MUST bind an event ID, type, occurrence time, organization,
+principal, content reference, revision, relevant claim and evidence IDs, and an
+idempotency key. Events MUST NOT carry credentials, private tenant records or
+unapproved claims. Delivery is at-least-once from a durable outbox committed
+with the authorized transition; consumers deduplicate by event ID. A failed
+consumer or compatibility check creates idempotent remediation work in Tasks.
+`editorial.published` is emitted only after confirmed external publication, and
+`editorial.leadership_approved` never substitutes for the publication receipt.
+Law review is required for licensing, regulatory, security, customer, revenue,
+network and token claims; human leadership retains final publication approval.
+
 ## Rationale
 
 Enforcing the lifecycle in `before_save` hooks rather than in the handlers is

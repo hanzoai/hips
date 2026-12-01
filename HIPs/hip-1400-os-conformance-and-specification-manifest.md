@@ -37,9 +37,9 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
 
 ```json
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "name": "Hanzo OS Specification",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "hips": ["0000", "1400", "1401", "1402", "1403"],
   "layers": {
     "specification": {
@@ -66,6 +66,22 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
       "repository": "hanzoai/research",
       "hips": ["1145", "1334", "1401", "1403"]
     }
+  },
+  "architecture": {
+    "master_hip": "0000",
+    "status": "living-map",
+    "layers": [
+      {"id": "hanzo", "name": "hanzo — Open Intelligence", "owns": "Customer-facing intelligence ecosystem and economic architecture", "hips": ["0000", "1418", "1472", "1473", "1474"]},
+      {"id": "hanzo-os", "name": "hanzo os", "owns": "One runtime environment with PersonalOS and BusinessOS profiles", "hips": ["1414", "1400", "0528", "0504", "1415"]},
+      {"id": "application-environment", "name": "Application environment", "owns": "hanzo app, hanzo bot, hanzo team and the 99-application catalog", "hips": ["1418", "1107", "1048", "1419", "0528"]},
+      {"id": "economic-production", "name": "Economic production", "owns": "hanzo dev, hanzo science, hanzo cyber and hanzo commerce", "hips": ["1330", "1404", "1403", "0054", "0210", "1343", "1220", "0018"]},
+      {"id": "knowledge", "name": "Knowledge", "owns": "hanzo business graph, typed schemas, memory and permissioned context", "hips": ["0522", "1198", "1260", "0526", "0026", "0527"]},
+      {"id": "intelligence", "name": "Intelligence", "owns": "Enso, Kai, Zen, agents, tools and events", "hips": ["0039", "0510", "1332", "0009", "0010", "0300", "1213", "0132", "1190", "1347"]},
+      {"id": "execution", "name": "Execution", "owns": "hanzo cloud, inference, compute, storage and sandboxes", "hips": ["0117", "1230", "0043", "0121", "1342", "1343", "1325", "1104", "1165", "1337", "1146"]},
+      {"id": "coordination", "name": "Coordination", "owns": "hanzo network, verification and proposed settlement", "hips": ["0024", "0001", "0096", "0901", "0097", "1173"]}
+    ],
+    "dependency_direction": ["Identity, tenancy, authorization, secrets and audit apply at every boundary."],
+    "maturity_rule": "HIP status, runtime implementation fields, conformance tests, release artifacts and deployment receipts are separate evidence classes."
   }
 }
 ```
@@ -75,6 +91,22 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
 - `version` (string): SemVer version of the Hanzo OS specification release.
 - `hips` (array of strings): Zero-padded 4-digit HIP identifiers belonging to this specification release. Every entry MUST resolve to an existing file in `HIPs/`.
 - `layers` (object): Map of canonical Hanzo OS architectural layers to their public repository (`hanzoai/*` per HIP-0135) and governing HIP identifiers.
+
+#### 1.2 Master architecture and reconciliation projections
+
+`standard.json.architecture` MUST identify HIP-0000 as the living master map and
+MUST preserve the eight canonical layers: hanzo, hanzo os, application
+environment, economic production, knowledge, intelligence, execution and
+coordination. The existing `layers` object remains the OS component-conformance
+map; the architecture projection does not claim that every layer is implemented.
+
+`hip-reconciliation.json` MUST inventory every HIP, its recorded runtime status,
+architecture assignment and outstanding applicability-aware review issue.
+`traceability-catalog.json` MUST link invariants to owning HIPs, implementations,
+contracts, tests, releases, documentation, publications and measurement. These
+inventories are specification-health projections, not conformance receipts.
+Promotion still requires the component manifests and structured evidence defined
+below.
 
 ### 2. Component Conformance Manifest
 
