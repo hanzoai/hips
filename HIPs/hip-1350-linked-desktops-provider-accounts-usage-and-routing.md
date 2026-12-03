@@ -114,10 +114,15 @@ Sign-in and billing live at `https://hanzo.ai`. A client sends the person to
 `https://hanzo.ai/login` and nothing else names an identity host. Neither the login host
 nor the issuer is hard-coded: a client reads `https://hanzo.ai/.well-known/openid-configuration`
 and takes the `issuer`, `authorization_endpoint`, `token_endpoint` and `jwks_uri` from it
-(the issuer is `https://hanzo.id` today and may change). Cloud verifies a bearer against
+(the unified issuer is `https://hanzo.ai`). Cloud verifies a bearer against
 the issuer and JWKS from that same discovery document (cached with a TTL, last good copy kept), through the identity boundary every
 `/v1` app already uses; `source.v1` adds no verifier of its own. The Hanzo IAM remains the
 only identity.
+
+Linking a desktop or browser under `/v1/sources` is strictly for the owner's own private visibility
+and single-user routing and MUST NOT enroll the machine in shared compute pools. Voluntary opt-in
+compute sharing across public-goods, open-source, free-network, and idle-resale pools is governed
+separately by [HIP-1475](./hip-1475-opt-in-compute-sharing.md) and remains disabled by default.
 
 ### Link
 
