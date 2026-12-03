@@ -309,6 +309,18 @@ const HIP_CATEGORIES: CategoryMeta[] = [
     learnMore: 'One capability, one HIP (HIP-0139). HIP-1211 is the model API; HIP-1330 the agent loop; HIP-1332 Kai, the decision model, at POST /v1/decisions.',
     keyTopics: ['Capabilities', 'AI', 'Agents', 'Decisions', 'Commerce', 'Platform'],
   },
+  // Hanzo OS & Evolutionary Protocols (1400-1499)
+  {
+    slug: 'hanzo-os',
+    name: 'Hanzo OS & Autonomy',
+    shortDesc: 'Conformance, evolution, XP & autonomous science',
+    description: 'Cross-repository conformance (HIP-1400), evolutionary candidate protocols (HIP-1401), verified contribution reputation (HIP-1402), autonomous scientific research (HIP-1403), and closed-loop remediation (HIP-1404).',
+    range: [1400, 1499],
+    icon: 'cpu',
+    color: 'sky',
+    learnMore: 'The Hanzo OS protocol suite governs machine-readable conformance manifests (standard.json), evolutionary optimization loops, evidence-backed Hanzo XP, autonomous research, and error-to-fix automation.',
+    keyTopics: ['Hanzo OS', 'standard.json', 'Evolution', 'XP', 'Autonomous Science', 'Remediation'],
+  },
 ];
 
 function getAllHIPFiles(): string[] {

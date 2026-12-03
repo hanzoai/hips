@@ -62,6 +62,13 @@ function main() {
 
   fs.writeFileSync(OUTPUT, JSON.stringify(index, null, 2));
   console.log(`[search-index] Generated ${index.length} entries → public/search-index.json`);
+
+  const standardSrc = path.join(process.cwd(), '../standard.json');
+  const standardOut = path.join(publicDir, 'standard.json');
+  if (fs.existsSync(standardSrc)) {
+    fs.copyFileSync(standardSrc, standardOut);
+    console.log('[standard] Synced ../standard.json → public/standard.json');
+  }
 }
 
 main();
