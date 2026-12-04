@@ -174,6 +174,10 @@ Separating mutation surfaces from immutable qualification and sandbox boundaries
 - **Supply-Chain Integrity**: All candidate artifacts MUST be verified by content digest (`artifact_digest`) before execution to prevent time-of-check-to-time-of-use tampering between qualification and deployment.
 - **Runaway Compute**: Harness policies MUST enforce strict per-generation and per-experiment compute budgets so evolutionary loops cannot exhaust cluster resources.
 
+## Related research vision (non-normative)
+
+[Von Neumann Intelligence Networks: Time to Go Interplanetary](https://zeekay.blog/blog/2026-12-02-von-neumann-intelligence-networks) proposes a federated research agenda for durable intelligence. HIP-1401 provides a bounded candidate-evaluation vocabulary for that agenda; HIP-1400, HIP-1402 and HIP-1403 supply complementary conformance, contribution and research context. This reference neither changes the protocol nor asserts that the proposed network is implemented. Candidate qualification does not grant deployment authority. Interplanetary applications remain speculative and outside this HIP's conformance scope. Cross-ecosystem context: [Zoo ZIPs](https://zips.zoo.ngo) and [Lux LPs](https://lps.lux.network).
+
 ## References
 
 - HIP-0000 — Hanzo AI Architecture & Framework
