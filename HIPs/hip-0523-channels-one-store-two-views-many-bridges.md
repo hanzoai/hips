@@ -48,7 +48,7 @@ them.
 What stands in the way is that four things in this estate already hold a
 conversation and none of them can see the others. `apps/transport` holds an inbox
 of messages that arrived from Slack, Discord, Teams and Telegram.
-`apps/team` holds Chunter channels and chat messages, one SQLite per (org,
+`apps/team` holds channels and chat messages, one SQLite per (org,
 workspace). `apps/agents` delegates its threads to an external module.
 `apps/help` holds a support thread as a framework document. A question asked in
 Slack, answered by a person in the team workspace, escalated to a ticket and
@@ -73,7 +73,7 @@ as in RFC 2119.
 
 A channel is the conversation a message lives in. It is the word people already
 say for it, the word `hanzo.team` draws above it, and the class the team store
-keeps it under (`chunter:class:Channel`). One word, from the screen to the store.
+keeps it under (`team:class:Channel`). One word, from the screen to the store.
 
 The network a message travels over has been called a channel too. It is a
 transport, and in this HIP channel never means it:
@@ -127,17 +127,13 @@ typed (HIP-0106) and reads the one store of §6.
 
 Every body and answer says channel. A list is `{"channels": […]}`, one is
 `{"channel": {…}}`, and a message names the channel it is in as `channel`. A
-channel's `kind` on this surface is `public`, `private` or `dm`. The work facet
-stored on a channel's document is `hanzo:mixin:Channel`. The SDK carries the same
-nouns — `Channel`, `useChannels`, `useMessages`, `open` (HIP-0528) — and so does
-every projection of the served document: the tool, the CLI, the generated
-clients.
+channel's `kind` on this surface is `public`, `private` or `dm`. The work
+properties (`life` and `bindings`) are stored directly as top-level attributes
+on the channel document. The SDK carries the same nouns — `Channel`,
+`useChannels`, `useMessages`, `open` (HIP-0528) — and so does every projection
+of the served document: the tool, the CLI, the generated clients.
 
-There is no second spelling. These operations were served as `/v1/team/rooms`
-until the wave that renamed them, not aliased: the server's routes and bodies, a
-one-time rewrite of the stored facet from `hanzo:mixin:Room` (`renameFacet`,
-`apps/team/store.go`, the first time a process opens a space), and the SDK's
-switch shipped together, and `/v1/team/rooms` answers 404 like any address
+There is no second spelling. `/v1/team/rooms` answers 404 like any address
 nothing serves.
 
 ### §3 Members: human, agent, bot
@@ -413,7 +409,7 @@ mechanism this HIP names carries its state and the symbol that proves it.
 
 | Mechanism | State | Evidence |
 |---|---|---|
-| The channel addresses, `/v1/team/channels` (§2.1) | **shipped** | `apps/team/channel.go` `register`, `channel_members.go` `registerChannelMembers`, `message.go` `registerMessages`; answers `{channels}` and `{channel}`, kind `public`/`private`/`dm`, the facet stored as `hanzo:mixin:Channel`; `/v1/team/rooms` is served by nothing |
+| The channel addresses, `/v1/team/channels` (§2.1) | **shipped** | `apps/team/channel.go` `register`, `channel_members.go` `registerChannelMembers`, `message.go` `registerMessages`; answers `{channels}` and `{channel}`, kind `public`/`private`/`dm`, with `life` and `bindings` stored directly on the channel document; `/v1/team/rooms` is served by nothing |
 | Session tree — `rootSessionId`, `children`, the tree endpoint, `project`, `target` | **shipped** | `apps/agents/sessions.go:112,141,151,164`; `GET /v1/agents/sessions/:id/tree` (`sessions.go:329`), `sessions_store.go:331 ListTree` |
 | Agents as channel participants, mention detection, run-on-behalf | **off by default** | `apps/team/team.go:119` `TEAM_AGENTS_ENABLED`; `apps/team/chat.go:371 mentionsBot`; `apps/agents/onbehalf.go:34 RunOnBehalf`. The dial is necessary, not sufficient — the roster must also resolve (`apps/team/bots.go:152`) |
 | Bot as a WORKSPACE member | **shipped** | `apps/team/bots.go:65 botMember`; reconciled on every transactor connect (`apps/team/transactor.go:150`) and by `POST /v1/team/bots/sync` |
@@ -428,7 +424,7 @@ mechanism this HIP names carries its state and the symbol that proves it.
 | Call transcription, summary posted to a channel | **gap** | no transcription anywhere in `apps/*`; no agent participant in a call |
 | Correspondent channel auto-created from an inbound message | **gap** | ingest writes rows, never a channel; `team-go/pkg/slack/slack.go:242` returns when no mapping exists |
 | Channel creation bridged both directions | **gap** | only a hand-made mapping of two channels that both already exist (`team-go/pkg/slack/slack.go:801 mapChannel`); neither leg creates one. Cloud has no equivalent |
-| One channel-creation choke point | **gap** | three unrelated paths — a REST create in `team-go`, the transactor `applyTx` (cloud's only path), and a mirror projection. Cloud has no server-side create at all. The nearest hook is where `apps/team/seed.go:70` already reacts to a channel create |
+| One channel-creation choke point | **gap** | three unrelated paths — a REST create in `team-go`, the transactor `applyTx` (cloud's only path), and a mirror projection |
 | The ambient agent added at creation | **gap** | follows from the line above. A mirrored channel inherits bots incidentally, as workspace roster members, not by rule |
 | Transports beyond the four | **gap in cloud, shipped in the bot** | `apps/transport/registry.go:76` is exactly four; `@hanzo/bot` speaks ~28 including whatsapp, imessage and signal |
 | One responder | **gap** | two exist: `apps/transport/turn.go` and `apps/team`'s `runAgent` |
