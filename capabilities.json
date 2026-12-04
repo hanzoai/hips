@@ -2407,7 +2407,7 @@
     {
       "id": "books",
       "name": "Books",
-      "description": "`/v1/ledger` (and `/v1/books`) is double-entry accounting for an org: a chart of accounts, an append-only general ledger, bank feeds with reconciliation, receipt capture, and the reports that prove the ledger balances.",
+      "description": "`/v1/finance` is unified double-entry accounting, general ledger, and AI bookkeeping for an org: chart of accounts, append-only GL, bank feeds with reconciliation, receipt capture, and audit-grade financial statements.",
       "layer": "L09",
       "system": "S05",
       "openapi_domain": "commerce",
@@ -4026,7 +4026,7 @@
     {
       "id": "ledger",
       "name": "Ledger",
-      "description": "`/v1/ledger` (and `/v1/books`) is double-entry accounting for an org: a chart of accounts, an append-only general ledger, bank feeds with reconciliation, receipt capture, and the reports that prove the ledger balances.",
+      "description": "`/v1/finance` is unified double-entry accounting, general ledger, and AI bookkeeping for an org: chart of accounts, append-only GL, bank feeds with reconciliation, receipt capture, and audit-grade financial statements.",
       "layer": "L09",
       "system": "S05",
       "openapi_domain": null,
