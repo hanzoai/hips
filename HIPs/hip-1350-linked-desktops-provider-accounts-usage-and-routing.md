@@ -421,3 +421,53 @@ session's bytes for a source: it names the endpoint and the relay carries them, 
 person's machine is never routed through a cloud cell and a cloud cell is never given a
 machine's credentials.
 
+## Amendment: opt-in team intelligence sharing for linked devices, local private AI, and paid plans (2026-12-04)
+
+A linked device or provider account may be explicitly shared by its owner within their
+connected organization (`share_scope`), enabling teammates in the same validated org to
+discover and select shared local private AI models, org-connected API keys, linked Hanzo
+paid plans, and owner-consented desktop provider routes directly from the Composer model
+picker.
+
+### Sharing scopes (default-off, fail-closed)
+
+Every linked device (`/v1/devices`, `/v1/sources`) and provider account (`/v1/machines/accounts`,
+`/v1/link`) carries an explicit `share_scope`:
+
+| Scope | Who can see & dispatch | Default |
+|-------|------------------------|---------|
+| `private` | Only the device itself (owner's local surface) | **Default** on link/create |
+| `devices` | Owner's own other linked surfaces (web, mobile, desktop) | Opt-in |
+| `team` | Validated members of the owner's active org/team | Opt-in (owner-only toggle) |
+| `org` | All validated members of the owner's organization | Opt-in (owner-only toggle) |
+
+Normative invariants:
+
+1. **Default-off & owner-only consent.** No org admin or SuperAdmin may widen another
+   user's `share_scope`. Only the owning principal may change `share_scope` via
+   `PATCH /v1/devices/{id}/share`, `PATCH /v1/machines/accounts/{id}/share`, or
+   `PATCH /v1/link/{id}/share`, and may revoke or narrow back to `private` immediately.
+2. **Credentials never move.** Even under `share_scope: "team"` or `"org"`, device-local
+   logins and local private AI runtimes stay on the owner's machine; inference dispatches
+   over the encrypted ZAP endpoint (`POST /v1/devices/{id}/dispatch`) under a bounded
+   15-minute lease and is audited with both caller and owner subjects. KMS-sealed API keys
+   remain sealed in KMS and are resolved only by the gateway at call time.
+3. **Strict tenant boundary.** Cross-organization reads and dispatches remain impossible:
+   `GET /v1/devices?scope=team`, `GET /v1/machines`, `GET /v1/machines/accounts`, and
+   `GET /v1/link?scope=team` are always bound to the caller's validated `org`.
+4. **Local private AI engines.** Local inference engines reported on a linked desktop or
+   workstation (`hanzod`, `hanzo-engine`, `ollama`, `zen`, `zen-local`, `vllm`, `lmstudio`,
+   `llama-cpp`, `mlx`) advertise their served `models[]` in the device heartbeat and carry
+   route classes `["local", "desktop", "local_ai"]`. Prompts sent to a local private AI
+   model MUST route only to the target device's local engine and MUST NOT silently fall
+   back to external cloud providers.
+5. **Desktop CLI logins under team opt-in.** Where an owner explicitly sets `share_scope`
+   to `team` or `org` on a routable desktop provider (`claude`, `codex`, `copilot`),
+   members of the same org may acquire an exclusive lease via `POST /v1/devices/{id}/dispatch`
+   to execute on that desktop's unmodified official client; the login credential still
+   never leaves the device.
+6. **Paid plans and org connections.** Org-linked Hanzo paid plans (`/v1/billing/link`)
+   and org-scoped provider connections (`/v1/ai/connections`) are automatically surfaced
+   in the Composer model picker for members of that org.
+
+
