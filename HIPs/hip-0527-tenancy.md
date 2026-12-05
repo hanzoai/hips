@@ -323,7 +323,7 @@ reads who was in it. `orgs` is unchanged. `POST /v1/iam/release` re-mints with
 
 **Pay.** Every metered request debits `billing_account`. A top-up credits the
 acting org's ledger. There is one ledger kind, `org:<slug>`; no person ledger, no
-signup-org rule. Hanzo's books (`/v1/books`) derive the platform ledger — paid,
+signup-org rule. Hanzo Finance (`/v1/finance`) derives the platform ledger — paid,
 owed, spent per org, and customer prepaid as a liability — from every org's
 transactions; it is a view, never an org's wallet.
 
