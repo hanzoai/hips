@@ -154,7 +154,7 @@ An accounting defect can fail in two catastrophic ways: a posting path with auth
 
 - [HIP-0026](./hip-0026-identity-access-management-standard.md) — Identity & Access Management (IAM)
 - [HIP-0135](./hip-0135-what-is-public.md) — What Is Public
-- [HIP-0139](./hip-0139-capability-manifest.md) — Capability Manifest
+- [HIP-0139](./hip-0139-capability.md) — Capability Manifest
 - [HIP-1103](./hip-1103-audit-tamper-evident-trail.md) — Audit Tamper-Evident Trail
 - [HIP-1220](./hip-1220-commerce-the-merchant-half.md) — Commerce — The Merchant Half
 - [HIP-1221](./hip-1221-treasury-the-reserve-fund.md) — Treasury — The Reserve Fund
