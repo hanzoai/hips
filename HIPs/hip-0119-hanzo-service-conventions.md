@@ -65,29 +65,51 @@ and are out of scope here.
 ### §2 API surface — `/v1/` and only `/v1/`
 
 Every product endpoint MUST live under `/v1/`. A service MUST NOT serve a product
-endpoint at the root, under `/api/`, or under any other version prefix. The API
+endpoint at the root, under `/api/`, under backend-specific proxy prefixes
+(`/__local/*`, `/__cloud/*`), or under any other version prefix. The API
 evolves **forward only**: changes are additive, and `/v2` MUST NOT be introduced —
 breaking changes are made by adding fields/endpoints under `/v1`, never by
 versioning the namespace. (`api.<brand>` is already the host; an `/api/` path
 prefix on top of it is redundant and is forbidden.)
 
-### §3 Health and readiness — on the ops listener, unversioned
+Unknown `/v1/*` routes MUST return structured JSON API errors (`404`,
+`application/json`), never SPA HTML with HTTP `200`.
 
-Health is infrastructure, not API, so it is not versioned and it is not on the app
-listener.
+### §3 Health, readiness, and capabilities — ops vs app listener
 
-- **`GET /healthz`** (liveness) — MUST return `200` while the process is running
-  and not wedged. It MUST NOT check downstream dependencies. A failing `/healthz`
-  means "restart me."
-- **`GET /readyz`** (readiness) — MUST return `200` only when the service can serve
-  product traffic (migrations applied, required deps reachable, caches warm). It
-  MUST return `503` otherwise. A failing `/readyz` means "take me out of rotation,"
-  not "restart me."
+Infrastructure probes and application diagnostics are distinct concerns and live
+on their respective listeners:
 
-Both MUST be on the **ops** listener (`:9090`), unauthenticated, and respond in
-under one second. Per-subsystem detail (e.g. `/v1/<sub>/health` inside a composed
-binary per HIP-0106) MAY exist on the app listener for diagnostics, but MUST NOT be
-what Kubernetes probes; probes target the ops listener.
+| Endpoint | Listener | Auth | Purpose |
+|----------|----------|------|---------|
+| `GET /healthz` | **ops** (`:9090`) | none (cluster-internal) | Process liveness — MUST return `200` while running and not wedged; MUST NOT check downstream deps |
+| `GET /readyz` | **ops** (`:9090`) | none (cluster-internal) | Infrastructure readiness — MUST return `200` only when able to serve traffic, `503` otherwise |
+| `GET /metrics` | **ops** (`:9090`) | none (cluster-internal) | Prometheus operational metrics |
+| `GET /v1/health` | **app** (`:8080`) | per HIP-0111 / local policy | Application-visible runtime health (MUST NOT expose internal ports, URLs, or credentials) |
+| `GET /v1/capabilities` | **app** (`:8080`) | per HIP-0111 / local policy | Discoverable product capabilities & active placement policy (no internal topology) |
+| `GET /v1/{service}/health` | **app** (`:8080`) | authorized | Authorized per-subsystem diagnostics inside a composed binary (HIP-0106) |
+
+Operational probes (`GET /healthz`, `GET /readyz`) MUST be on the **ops**
+listener (`:9090`), unauthenticated, and respond in under one second. Kubernetes
+liveness and readiness probes MUST target the ops listener and MUST NOT target
+`/v1/health` or any product route.
+
+### §3a Deployment-invariant routing & placement policy
+
+Clients submit requests to one canonical `/v1/*` surface regardless of whether
+execution is local, self-hosted, or hosted cloud. The native runtime (`hanzod`
+or `cloud`) resolves the execution target under the active placement policy
+(`private`, `sovereign`, `hybrid`, or `cloud`, per HIP-0510):
+
+- Authentication (such as the presence of a `Bearer` token) MUST NOT implicitly
+  authorize or select remote/cloud execution.
+- Local execution failure under `private` or `sovereign` placement MUST fail
+  closed with a structured JSON error (`503`), never silently fall back to a
+  remote cloud endpoint.
+- Streaming operations (including `POST /v1/chat/completions`) MUST honor the
+  same streaming contract across local and remote execution.
+- Runtime routers MUST dispatch only registered operations; arbitrary upstream
+  path proxying is forbidden.
 
 ### §4 Observability — `/metrics` on the ops listener
 
@@ -135,10 +157,16 @@ state.
 
 ### §9 Forbidden — the anti-patterns this HIP exists to kill
 
-- An `/api/` path prefix on any endpoint.
-- A versioned health path (`/v1/health`, `/v2/healthz`).
-- Health, readiness, or metrics on the **app** listener.
-- Kubernetes probes pointed at the app listener or at a product/API path.
+- An `/api/` path prefix on any endpoint, or `/v2` versioned namespaces.
+- Backend-specific client proxy namespaces (`/__local/*`, `/__cloud/*`) or
+  client-side multi-backend URL fallback.
+- Infrastructure liveness/readiness (`/healthz`, `/readyz`) or `/metrics` on the
+  **app** listener, or Kubernetes probes pointed at `/v1/health` / product routes.
+- Internal service URLs, ports, or topology leaked in `/v1/health` or
+  `/v1/capabilities` responses.
+- Implicit remote/cloud selection based on `Bearer` token presence, or silent
+  remote fallback when `private`/`sovereign` local execution fails.
+- Arbitrary upstream path proxying or returning HTML `200` for unknown `/v1/*` routes.
 - A single listener serving both product and operational traffic.
 - Per-service bespoke ports for the same role (everyone's app is `:8080`, ops is
   `:9090`).
