@@ -7,7 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-06-25
-requires: HIP-0027, HIP-0068, HIP-0111, HIP-0400
+requires: HIP-0027, HIP-0068, HIP-0111, HIP-0400, HIP-0510
 ---
 
 
@@ -71,23 +71,51 @@ breaking changes are made by adding fields/endpoints under `/v1`, never by
 versioning the namespace. (`api.<brand>` is already the host; an `/api/` path
 prefix on top of it is redundant and is forbidden.)
 
-### §3 Health and readiness — on the ops listener, unversioned
+#### §2.1 Deployment-invariant routing, capabilities, and placement
 
-Health is infrastructure, not API, so it is not versioned and it is not on the app
-listener.
+Applications MUST address a single deployment-invariant `/v1/*` surface (e.g.
+`/v1/chat/completions`, `/v1/embeddings`, `/v1/models`, `/v1/capabilities`,
+`/v1/health`). Browsers and clients MUST NOT construct backend-specific proxy
+namespaces (such as `/__local/*` or `/__cloud/*`) or perform client-side fallback
+across internal topologies.
 
-- **`GET /healthz`** (liveness) — MUST return `200` while the process is running
-  and not wedged. It MUST NOT check downstream dependencies. A failing `/healthz`
-  means "restart me."
-- **`GET /readyz`** (readiness) — MUST return `200` only when the service can serve
-  product traffic (migrations applied, required deps reachable, caches warm). It
-  MUST return `503` otherwise. A failing `/readyz` means "take me out of rotation,"
-  not "restart me."
+1. **Discoverable capabilities (`GET /v1/capabilities`)** — Runtime surfaces MUST
+   expose `GET /v1/capabilities` returning `api_version`, active `placement`, and
+   per-capability availability/reason states. Internal ports, backend URLs,
+   hostnames, and credentials MUST NOT appear in capability responses.
+2. **Explicit placement enforcement (HIP-0510)** — Dispatch MUST obey the active
+   placement policy (`private`, `sovereign`, `hybrid`, or `cloud`) across every
+   transport and subsystem (inference, embeddings, memory, telemetry, tools,
+   agents). The presence of a `Bearer` token or IAM session MUST NEVER implicitly
+   authorize remote cloud execution, and local connection failure MUST NEVER
+   silently fall back to cloud without an explicit placement grant.
+3. **Registered operations & structured API errors** — Gateways and local runners
+   MUST dispatch only registered operations with explicit method, mutability,
+   streaming, and authorization contracts (never arbitrary path proxying and never
+   re-piping a consumed request stream across retries). Unknown `/v1/*` routes
+   MUST return a structured JSON API error (`404`, `application/problem+json` or
+   structured JSON) — NEVER an SPA `index.html` with HTTP `200`.
 
-Both MUST be on the **ops** listener (`:9090`), unauthenticated, and respond in
-under one second. Per-subsystem detail (e.g. `/v1/<sub>/health` inside a composed
-binary per HIP-0106) MAY exist on the app listener for diagnostics, but MUST NOT be
-what Kubernetes probes; probes target the ops listener.
+### §3 Operational vs. application health & diagnostics
+
+Operational probes and application diagnostics are distinct concerns and live on
+their respective listeners:
+
+| Endpoint | Listener | Purpose |
+|----------|----------|---------|
+| `/healthz` | **ops** (`:9090`) | Process liveness — MUST return `200` while running and not wedged; MUST NOT check downstream dependencies. |
+| `/readyz` | **ops** (`:9090`) | Infrastructure readiness — MUST return `200` only when ready for product traffic; `503` otherwise. |
+| `/metrics` | **ops** (`:9090`) | Operational Prometheus metrics. |
+| `/v1/health` | **app** (`:8080`) | Application-visible runtime health summary (no internal secrets or topology). |
+| `/v1/capabilities` | **app** (`:8080`) | Available product capabilities and active placement policy. |
+| `/v1/{service}/health` | **app** (`:8080`) | Authorized subsystem diagnostics inside a composed binary (HIP-0106). |
+
+`/healthz`, `/readyz`, and `/metrics` MUST be served exclusively on the **ops**
+listener (`:9090`), unauthenticated, and respond in under one second. Kubernetes
+probes MUST target `/healthz` and `/readyz` on the ops listener — never `/v1/health`
+or any app-listener route. Application diagnostics (`/v1/health`, `/v1/capabilities`,
+`/v1/{service}/health`) live on the **app** listener (`:8080`) and MUST NOT leak
+internal ports, credentials, or infrastructure topology.
 
 ### §4 Observability — `/metrics` on the ops listener
 
@@ -135,10 +163,15 @@ state.
 
 ### §9 Forbidden — the anti-patterns this HIP exists to kill
 
-- An `/api/` path prefix on any endpoint.
-- A versioned health path (`/v1/health`, `/v2/healthz`).
-- Health, readiness, or metrics on the **app** listener.
-- Kubernetes probes pointed at the app listener or at a product/API path.
+- An `/api/` path prefix or `/v2/` version prefix on any product endpoint.
+- Operational probe endpoints (`/healthz`, `/readyz`, `/metrics`) on the **app**
+  listener, or versioned operational probe paths (`/v1/healthz`, `/v2/healthz`).
+- Kubernetes probes pointed at the app listener or at `/v1/health`.
+- Topology-leaking browser proxy namespaces (`/__local/*`, `/__cloud/*`) or
+  internal port/URL exposure in `/v1/capabilities` or `/v1/health`.
+- Implicit cloud execution triggered by `Bearer` token presence or silent cloud
+  fallback on local backend failure.
+- Unknown `/v1/*` routes returning SPA HTML with HTTP `200`.
 - A single listener serving both product and operational traffic.
 - Per-service bespoke ports for the same role (everyone's app is `:8080`, ops is
   `:9090`).
