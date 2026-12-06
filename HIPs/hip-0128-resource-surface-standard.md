@@ -7,7 +7,7 @@ category: Core
 status: Final
 implementation-go: shipped
 created: 2026-07-27
-updated: 2026-09-08
+updated: 2026-12-06
 requires: HIP-0106, HIP-0127
 ---
 
@@ -45,34 +45,50 @@ The correction is not "write the spec more carefully." It is to make the spec a
 
 ## Specification
 
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted
+as in RFC 2119.
+
 ### 1. Route grammar
 
 ```
-/v1/<service>/<resource>                      collection
-/v1/<service>/<resource>/{owner}/{name}       member
-/v1/<service>/<resource>/<action>             collection action
-/v1/<service>/<resource>/{owner}/{name}/<action>   member action
+/v1/<svc>                                       service root (when explicitly registered)
+/v1/<svc>/<resource>                            collection
+/v1/<svc>/<resource>/<id>                       single-key member (or /{owner}/{name} per §2)
+/v1/<svc>/<resource>/{owner}/{name}             composite-key member
+/v1/<svc>/<resource>/<action>                   collection action
+/v1/<svc>/<resource>/{owner}/{name}/<action>    member action
 ```
 
-- `<service>` (the `<svc>` of HIP-0119) is the authoritative registered owning
-  subsystem: `iam`, `ai`, `commerce`, `kms`, `eval`, etc. The registry MUST
-  reject unknown service names and routes registered outside their owner's
-  namespace. A service root `/v1/<service>` MAY be an explicitly declared
-  operation; registered product diagnostics such as `/v1/platform/health` and
-  `/v1/platform/capabilities` are not CRUD resource names. All deployment
-  profiles use the same canonical operation.
+- `<svc>` (`<service>` in HIP-0119) is the authoritative registered owning
+  subsystem in the native service registry: `iam`, `ai`, `kms`, `node`,
+  `platform`, `bridge`, `commerce`, `eval`, etc. The registry MUST reject
+  unknown service names and routes registered outside their owner's namespace.
+  A service root `/v1/<svc>` MAY be an explicitly declared operation; registered
+  product diagnostics such as `/v1/platform/health` and
+  `/v1/platform/capabilities` are not CRUD resource names. Local, desktop,
+  browser, self-hosted, air-gapped, and hosted deployment profiles MUST expose
+  the exact same canonical `/v1/<svc>` operation contract.
 - `<resource>` is a **plural noun**. Never a verb. Never singular.
 - Methods carry the verb: `GET` list, `POST` create, `GET` read,
   `PATCH`/`PUT` update, `DELETE` delete. Actions are `POST`.
 - There is no `v2`, ever. A breaking change ships as a new resource.
-- Canonical first-party API paths start at `/v1/<service>`; no flat operations,
-  `/api/` path segment, `/1/`, `/__local/`, or `/__cloud/` proxy namespace.
-  An explicitly documented external protocol adapter is allowed only as
-  specified by HIP-0119. It is not a second canonical route or SDK contract.
+- Canonical first-party API paths start at `/v1/<svc>`; no flat operations
+  (`/v1/health`, `/v1/capabilities`, `/v1/decisions`), no alias namespaces
+  (`/v1/identity/*`, `/v1/secrets/*`), no `/api/` path segment, and no `/1/`,
+  `/__local/`, or `/__cloud/` proxy namespace. An explicitly documented external
+  protocol adapter (e.g. OpenAI SDK `/v1/models`, `/v1/chat/completions`,
+  `/v1/embeddings`) is allowed only as specified by HIP-0119. It is not a
+  competing canonical route or first-party SDK contract.
+- Operational listener endpoints (`/healthz`, `/readyz`, `/metrics`) MUST remain
+  on the operational listener per HIP-0119 and MUST NOT be mounted under
+  `/v1/<svc>`.
 
-MUST NOT: `/v1/iam/get-users`, `/v1/iam/user`, `/v1/iam/users/get`,
-`/api/get-users`, `/v1/health`, `/v1/capabilities`, `/__local/engine/*`.
-MUST: `GET /v1/iam/users`, `GET /v1/iam/users/{owner}/{name}`.
+MUST NOT: `/__local/health`, `/__local/hanzod/*`, `/__local/engine/*`,
+`/__cloud/*`, `/api/quote`, `/api/get-users`, `/v1/health`, `/v1/capabilities`,
+`/v1/decisions`, `/v1/identity/*`, `/v1/secrets/*`, `/v1/iam/get-users`,
+`/v1/iam/user`, `/v1/iam/users/get`.
+MUST: `GET /v1/iam/users`, `GET /v1/iam/users/{owner}/{name}`,
+`GET /v1/platform/health`, `POST /v1/ai/decisions`, `POST /v1/bridge/quote`.
 
 ### 2. Identity is two path segments
 
@@ -92,8 +108,11 @@ extend this HIP first. (`iam`'s `sessions`, keyed by
 
 ### 3. Declare once, generate everything
 
-A service declares its resources in ONE table. Routes and the OpenAPI document
-are both derived from it. Neither is hand-written.
+A service MUST declare its resources in ONE native service registry table. REST
+routes and the OpenAPI document MUST both be generated directly from that
+registry. Neither is hand-written. Arbitrary proxying and duplicated route
+definitions across gateways, desktop shells, local daemons, and backend binaries
+MUST be removed.
 
 ```go
 // routers/resources.go — the ONE table
@@ -194,10 +213,34 @@ not a code change.
 
 ## Migration
 
-1. Add the resource table; generate routes and spec from it.
-2. Repoint callers. Fix the **prefix** first (`/api/x` → `/v1/<service>/x`),
-   then the **spelling** — one variable at a time, verifying each repointed
-   path answers rather than 404s.
+### Canonical namespace migration table
+
+Every deployment profile (local, desktop, browser, self-hosted, air-gapped, and
+hosted) MUST remove or migrate legacy, proxy, alias, and flat first-party routes
+to their canonical `/v1/<svc>` target:
+
+| Remove / migrate       | Canonical target          |
+| ---------------------- | ------------------------- |
+| `/__local/health`      | `/v1/platform/health`     |
+| `/__local/hanzod/*`    | `/v1/node/*`              |
+| `/__local/engine/*`    | `/v1/ai/*` for inference  |
+| `/__cloud/*`           | `/v1/<svc>/*`             |
+| `/api/quote`           | `/v1/bridge/quote`        |
+| `/v1/models`           | `/v1/ai/models`           |
+| `/v1/chat/completions` | `/v1/ai/chat/completions` |
+| `/v1/embeddings`       | `/v1/ai/embeddings`       |
+| `/v1/decisions`        | `/v1/ai/decisions`        |
+| `/v1/identity/*`       | `/v1/iam/*`               |
+| `/v1/secrets/*`        | `/v1/kms/*`               |
+
+### Migration steps
+
+1. Add the resource table to the native service registry; generate REST routes
+   and spec directly from it.
+2. Repoint callers. Fix the **prefix** first (`/__local/*`, `/__cloud/*`,
+   `/api/*`, `/v1/identity/*`, `/v1/secrets/*`, `/v1/decisions` →
+   `/v1/<svc>/*`), then the **spelling** — one variable at a time, verifying
+   each repointed path answers rather than 404s.
 
 There is no first-party alias layer, and no window in which two canonical
 spellings both answer. One coordinated release; the old spelling stops resolving
@@ -252,13 +295,16 @@ in the public group (`/healthz`), not under the guarded `/v1/<service>/` tree.
 
 ### Enforce at the narrowest gate
 
-The strongest guard is the one every artifact must pass. For the published
-surface that is `hanzoai/openapi`'s `merge.py`: every service spec passes through
-it to reach `hanzo.yaml`, from which every SDK is generated. A rule enforced
-there cannot be bypassed by a repo that forgets to add its own check. Validate
-canonical paths against the registered owning service, not merely a `/v1/`
-prefix or a syntactically valid first segment. Check the serving registry as
-well as the generated spec, and classify any protocol adapters separately.
+CI MUST reject nonconforming first-party API routes before merge. The strongest
+guard is the one every artifact must pass: service router registries,
+`hanzoai/openapi`'s `merge.py` (every service spec passes through it to reach
+`hanzo.yaml`, from which every SDK is generated), and `hanzoai/hips`'s
+route-conformance check over `capabilities.json` and HIP-0119/HIP-0128. Validate
+canonical paths structurally against the registered owning service in
+registered route tables, `capabilities.json`, and generated operations — not
+merely a `/v1/` prefix or a syntactically valid first segment, and never by
+blindly grepping prose, historical docs, or migration tests. Classify explicit
+external protocol adapters separately.
 
 Guards MUST parse code, not lines. A grep-based guard flags its own explanatory
 comment, which teaches contributors to word around the guard rather than obey it.
@@ -314,9 +360,12 @@ A service conforms when all hold:
   operations are not CRUD resources.
 - Routes and spec are generated from one table; the drift test passes.
 - The public-route guard test exists and has been observed to fail.
-- Operational health/liveness/readiness endpoints are on the ops listener
-  (`/healthz`, `/readyz`); product diagnostics use registered service namespaces
-  and their declared authorization, never substitute for infrastructure probes.
+- Operational health/liveness/readiness and metrics endpoints are on the ops
+  listener (`/healthz`, `/readyz`, `/metrics`); product diagnostics use
+  registered service namespaces and their declared authorization, never
+  substitute for infrastructure probes.
+- CI rejects nonconforming first-party API routes by inspecting registered
+  routes, `capabilities.json`, and generated operations.
 - Generated clients and runtime dispatch use the same canonical operations in
   every supported deployment profile. Verify policy, identity, streaming and
   mutation semantics; remote execution requires applicable placement permission.
@@ -381,6 +430,7 @@ change to a route surface:
 ## References
 
 - HIP-0106 — Unified Hanzo Cloud Binary
+- HIP-0119 — Hanzo Service Conventions
 - HIP-0127 — V8 Architecture: Distribution & Language Seam
 - `hanzoai/openapi` `README.md` — the canonical routing rule;
   `merge.py` — the gate every spec passes before SDK generation

@@ -7,6 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-06-25
+updated: 2026-12-06
 requires: HIP-0027, HIP-0068, HIP-0111, HIP-0400
 ---
 
@@ -64,14 +65,25 @@ and are out of scope here.
 
 ### §2 API surface — `/v1/<svc>` and only `/v1/<svc>`
 
+`/v1/<svc>` is the **only canonical first-party service namespace**:
+
+```
+/v1/<svc>
+/v1/<svc>/<resource>
+/v1/<svc>/<resource>/<id>
+```
+
 Every first-party product operation MUST be registered under its owning service's
 canonical namespace: `/v1/<svc>` or `/v1/<svc>/<resource-or-operation>`. `<svc>`
-MUST be an existing, authoritative registered service identifier, not an execution
-location, a proxy target or an arbitrary path segment. The resource grammar and
-structural authorization rules of HIP-0128 apply within that namespace. For example,
-IAM owns `/v1/iam/*`, AI owns `/v1/ai/*`, KMS owns `/v1/kms/*`, and Eval owns
-`/v1/eval/*`. A service root MAY be served only if it is an explicitly registered
-operation of that service.
+MUST be an existing, authoritative registered service identifier from the native
+service registry, not an execution location, a proxy target or an arbitrary path
+segment. REST routes MUST be generated directly from the native service registry
+(per HIP-0128); arbitrary proxying and duplicated hand-maintained route
+definitions MUST be removed. The resource grammar and structural authorization
+rules of HIP-0128 apply within that namespace. For example, IAM owns `/v1/iam/*`,
+AI owns `/v1/ai/*`, KMS owns `/v1/kms/*`, and Eval owns `/v1/eval/*`. A service
+root MAY be served only if it is an explicitly registered operation of that
+service.
 
 The same canonical operation, schema and authorization semantics MUST hold across
 local, desktop, browser, self-hosted, air-gapped and hosted execution. The native
@@ -80,23 +92,47 @@ backend-specific proxy paths or infer permission to send data remotely from the
 presence of a bearer token. Local-only and air-gapped execution MUST fail closed on
 disallowed egress. Remote fallback requires explicit applicable placement permission.
 
-Flat product paths such as `/v1/health`, `/v1/capabilities` and `/v1/models`,
-`/__local/*`, `/__cloud/*`, `/1/*`, `/api/*`, and other API version prefixes MUST
-NOT be canonical first-party routes. The API evolves **forward only**: add fields
-or operations under the owning `/v1/<svc>` namespace rather than introducing `/v2`.
-A documented external protocol adapter MAY retain a protocol-mandated path (e.g.
-OpenAI-compatible inference, OAuth discovery or a well-known endpoint), provided it
-maps to the same canonical operation and enforces equivalent authorization and
-placement controls. Such adapters are explicitly classified and never used as a
-second first-party client contract. UI and static asset paths are outside this API
-grammar.
+Flat product paths such as `/v1/health`, `/v1/capabilities`, `/v1/models`,
+`/v1/chat/completions`, `/v1/embeddings`, and `/v1/decisions`, alias namespaces
+such as `/v1/identity/*` and `/v1/secrets/*`, `/__local/*`, `/__cloud/*`, `/1/*`,
+`/api/*`, and other API version prefixes MUST NOT be canonical first-party routes.
+The API evolves **forward only**: add fields or operations under the owning
+`/v1/<svc>` namespace rather than introducing `/v2`. A documented external
+protocol adapter MAY retain a protocol-mandated path (e.g. OpenAI-compatible
+inference on `/v1/models`, `/v1/chat/completions`, `/v1/embeddings`, OAuth
+discovery or a well-known endpoint), provided it maps to the same canonical
+operation and enforces equivalent authorization and placement controls. Such
+adapters are explicitly classified and MUST NOT be used as a competing canonical
+first-party contract. UI and static asset paths are outside this API grammar.
+
+#### §2.1 Canonical namespace migration table
+
+Legacy, proxy, alias, and flat first-party routes MUST be removed or migrated to
+their canonical `/v1/<svc>` target:
+
+| Remove / migrate       | Canonical target          |
+| ---------------------- | ------------------------- |
+| `/__local/health`      | `/v1/platform/health`     |
+| `/__local/hanzod/*`    | `/v1/node/*`              |
+| `/__local/engine/*`    | `/v1/ai/*` for inference  |
+| `/__cloud/*`           | `/v1/<svc>/*`             |
+| `/api/quote`           | `/v1/bridge/quote`        |
+| `/v1/models`           | `/v1/ai/models`           |
+| `/v1/chat/completions` | `/v1/ai/chat/completions` |
+| `/v1/embeddings`       | `/v1/ai/embeddings`       |
+| `/v1/decisions`        | `/v1/ai/decisions`        |
+| `/v1/identity/*`       | `/v1/iam/*`               |
+| `/v1/secrets/*`        | `/v1/kms/*`               |
 
 Migration follows HIP-0128: retire obsolete first-party addresses with a structured
 410 and verified successor where appropriate; unknown API operations return a
 structured API error, never a successful HTML fallback. Do not remove a documented
 external protocol adapter as part of an internal route rename. The route registry
 and generated API specification MUST reject an unknown or mismatched service owner;
-release conformance MUST verify registered operations, authorization, and callers.
+CI MUST reject nonconforming first-party API routes by inspecting registered
+routes, capability registries (`capabilities.json`), and generated specifications
+(rather than blindly grepping prose or migration tests); release conformance MUST
+verify registered operations, authorization, and callers.
 
 ### §3 Health and readiness — on the ops listener, unversioned
 
@@ -166,7 +202,11 @@ state.
 ### §9 Forbidden — the anti-patterns this HIP exists to kill
 
 - A first-party API path outside its registered `/v1/<svc>` namespace (including
-  flat `/v1/health`, `/v1/capabilities`, `/api/*`, `/1/*`, `/__local/*`, `/__cloud/*`).
+  flat `/v1/health`, `/v1/capabilities`, `/v1/decisions`, alias namespaces
+  `/v1/identity/*` and `/v1/secrets/*`, `/api/*`, `/1/*`, `/__local/*`,
+  `/__cloud/*`).
+- Arbitrary proxying or duplicated hand-maintained route definitions diverging
+  from the native service registry.
 - A versioned operational probe (e.g. `/v2/healthz`).
 - Operational liveness, readiness, or metrics on the **app** listener.
 - Client-side topology routing or implicit remote fallback based on credentials.
@@ -217,4 +257,4 @@ migration work and MUST NOT be counted as conforming merely because this text la
 
 - HIP-0027 Secrets Management · HIP-0519 One Identity Boundary
 - HIP-0068 Ingress · HIP-0106 Unified Cloud Binary · HIP-0111 IAM Authentication
-- HIP-0132 One Telemetry Plane · HIP-0400 Service CRD
+- HIP-0128 Resource Surface Standard · HIP-0132 One Telemetry Plane · HIP-0400 Service CRD
