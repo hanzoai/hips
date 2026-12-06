@@ -71,6 +71,43 @@ merge personal and business memory, files, secrets, billing or automations
 by default. HIP-0528 owns shell and personalization behavior; tenancy and
 identity standards remain authoritative.
 
+### 1.1 Native backend composition and release invariant
+
+The first-party application backend MUST be the native Cloud composition
+(HIP-0117, HIP-0106), including embedded Base (HIP-1104), supervised locally
+by the single per-user Rust daemon `hanzod` in `hanzoai/node`. Hosted and
+sovereign installations run the same registered service implementations.
+A desktop or mobile app is a client, not another backend owner. Mobile
+profiles unable to host the daemon MUST report that limitation and use
+explicitly authorized placement, never a silent remote fallback.
+
+No first-party release may require a Node.js/Next.js server, Python daemon,
+standalone Base server, or application-specific JavaScript gateway or worker
+as its backend. TypeScript/JavaScript frontend assets, build-time tools,
+optional research tools and user-selected workloads remain allowed; none may
+be a hidden first-party service dependency. A native backend may supervise
+pinned native children where isolation or resource lifecycle requires it.
+This is one native composition, not a requirement to link Go and Rust into
+one process.
+
+Gen (`hanzoai/gen`) owns the shared agent execution harness; Dev (HIP-1330)
+owns coding-session semantics and adapters over that harness. MCP is an
+interoperability boundary, not a second agent loop or a security boundary.
+Visor (HIP-1343) or an explicitly qualified equivalent on supported
+platforms enforces isolation independently of the harness. IAM, KMS,
+placement and service authorization are enforced by their existing owners.
+A shell-first or progressively disclosed tool surface MUST NOT widen
+filesystem, process, network or credential grants. Unsupported isolation
+profiles MUST fail closed for untrusted execution.
+
+All first-party operations use the registered `/v1/<svc>` contract
+(HIP-0119/0128) and corresponding stable ZAP operation identity. No
+application-specific proxy prefix, topology-dependent public path or
+credential-driven placement escalation. Local-only execution remains
+available for declared local capabilities without a hosted account, chain,
+or network. Legacy processes may persist during controlled migration only;
+they do not qualify as native-conformant releases.
+
 ### 2. First-party web execution
 
 The first-party shell MUST render and open supported applications without
