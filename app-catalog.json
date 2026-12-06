@@ -6,7 +6,10 @@
   "ownership": {
     "schema_version": "1.0.0",
     "status": "canonical-mapping-overlay",
-    "additional_canonical_ids": ["library", "esign"],
+    "additional_canonical_ids": [
+      "library",
+      "esign"
+    ],
     "rules": {
       "tasks": "Tasks is the sole durable execution plane.",
       "flow": "Flow owns workflow composition and automation.",
@@ -18,29 +21,80 @@
       "esign": "eSign replaces Sign while preserving compatibility."
     },
     "aliases": {
-      "agents": {"canonical_id": "bot", "disposition": "runtime-primitive"},
-      "jobs": {"canonical_id": "tasks", "disposition": "execution-plane"},
-      "auto": {"canonical_id": "flow", "disposition": "workflow"},
-      "assets": {"canonical_id": "library", "disposition": "rename"},
-      "scheduler": {"canonical_id": "flow", "disposition": "scheduled-workflow"},
-      "pos": {"canonical_id": "commerce", "disposition": "capability"},
-      "ecommerce": {"canonical_id": "commerce", "disposition": "capability"},
-      "billing": {"canonical_id": "commerce", "disposition": "capability"},
-      "campaigns": {"canonical_id": "marketing", "disposition": "product-consolidation"},
-      "recruit": {"canonical_id": "hr", "disposition": "product-consolidation"},
-      "sales": {"canonical_id": "crm", "disposition": "product-consolidation"},
-      "fundraise": {"canonical_id": "crm", "disposition": "product-consolidation"},
-      "sign": {"canonical_id": "esign", "disposition": "rename"}
+      "agents": {
+        "canonical_id": "bot",
+        "disposition": "runtime-primitive"
+      },
+      "jobs": {
+        "canonical_id": "tasks",
+        "disposition": "execution-plane"
+      },
+      "auto": {
+        "canonical_id": "flow",
+        "disposition": "workflow"
+      },
+      "assets": {
+        "canonical_id": "library",
+        "disposition": "rename"
+      },
+      "scheduler": {
+        "canonical_id": "flow",
+        "disposition": "scheduled-workflow"
+      },
+      "pos": {
+        "canonical_id": "commerce",
+        "disposition": "capability"
+      },
+      "ecommerce": {
+        "canonical_id": "commerce",
+        "disposition": "capability"
+      },
+      "billing": {
+        "canonical_id": "commerce",
+        "disposition": "capability"
+      },
+      "campaigns": {
+        "canonical_id": "marketing",
+        "disposition": "product-consolidation"
+      },
+      "recruit": {
+        "canonical_id": "hr",
+        "disposition": "product-consolidation"
+      },
+      "sales": {
+        "canonical_id": "crm",
+        "disposition": "product-consolidation"
+      },
+      "fundraise": {
+        "canonical_id": "crm",
+        "disposition": "product-consolidation"
+      },
+      "sign": {
+        "canonical_id": "esign",
+        "disposition": "rename"
+      }
     },
     "compatibility": "Legacy catalog IDs and routes remain valid until a separately reviewed catalog migration. New ecosystem mappings MUST use canonical IDs."
   },
   "availability": {
-    "verified_at": "2026-11-30",
-    "live_count": 10,
-    "beta_count": 89,
+    "verified_at": "2026-12-06",
+    "live_count": 28,
+    "beta_count": 71,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
-      "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d"
+      "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d",
+      "hanzo_console": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+      "hanzo_cloud": "f4bb62600de4a633d8f3209facef70d34b880176",
+      "hanzo_git": "42ddef93637963c24cc3bf2e1685607c5fcab4fb",
+      "hanzo_kms": "e492beefaafdb956902f36d5841ef548f4e53ae2",
+      "hanzo_base": "77dd08c1d842c1ac53cf4aaac9709c0b2cbd1fb3",
+      "hanzo_commerce": "5b8a6f129a96513277b72e9bb4671194fc219d6e",
+      "hanzo_pay": "629bbeeb567a3821cd8300393cc1aa1f6efcf6c6",
+      "hanzo_marketing": "1c869f616a0e8153887ee6d7821ec66061ebd977",
+      "hanzo_ads": "31a3912f6aa70e1641e2ddc69beaa012cb9aa070",
+      "hanzo_ide": "cedea890dd0e08b04cca1fd9aa720b5998e692ba",
+      "hanzo_o11y": "dbb6e93f53457f89d81c09cbb1e81a26349adc52",
+      "hanzo_help": "5197b0c2ef6cde822d82c8e815f987ef3906a73d"
     }
   },
   "founders": {
@@ -228,12 +282,17 @@
         "huggingface/candle"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://console.hanzo.ai/models",
       "beta": {
-        "eligible": true,
-        "flag": "beta.models",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "console.hanzo.ai",
+        "source_repo": "hanzoai/console",
+        "source_commit": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+        "entry_point": "https://console.hanzo.ai/models (ModelCatalogModule) & https://api.hanzo.ai/v1/models (HTTP 200 JSON, 545 live models; also https://platform.hanzo.ai/models)"
       },
       "presentation": {
         "tagline": "A world of intelligence.",
@@ -319,13 +378,17 @@
         "quickwit-oss/tantivy"
       ],
       "license": "MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "free",
+      "live_route": "https://console.hanzo.ai/search",
       "beta": {
-        "eligible": true,
-        "flag": "beta.search",
-        "request_route": "/beta",
-        "preview_href": "https://platform.hanzo.ai/search"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "console.hanzo.ai",
+        "source_repo": "hanzoai/console",
+        "source_commit": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+        "entry_point": "https://console.hanzo.ai/search (SearchModule over /v1/websearch & /v1/search stage=ga, health 200 ok; also https://platform.hanzo.ai/search)"
       },
       "presentation": {
         "tagline": "Find what matters.",
@@ -1175,12 +1238,17 @@
         "hanzoai/app"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://kms.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.passwords",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "kms.hanzo.ai",
+        "source_repo": "hanzoai/kms",
+        "source_commit": "e492beefaafdb956902f36d5841ef548f4e53ae2",
+        "entry_point": "https://kms.hanzo.ai (Hanzo KMS SPA managing Secrets & Environments over /v1/kms stage=ga; /v1/kms/health 200 enforcing=true ready=true)"
       },
       "presentation": {
         "tagline": "Your digital life. Protected.",
@@ -2184,12 +2252,17 @@
         "lapce/lapce"
       ],
       "license": "Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "free",
+      "live_route": "https://ide.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.editor",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "ide.hanzo.ai",
+        "source_repo": "hanzoai/ide",
+        "source_commit": "cedea890dd0e08b04cca1fd9aa720b5998e692ba",
+        "entry_point": "https://ide.hanzo.ai (Hanzo IDE workbench SPA with Monaco editor, LSP, git, terminal, and file explorer)"
       },
       "presentation": {
         "tagline": "Where great code begins.",
@@ -2281,12 +2354,17 @@
         "hanzoai/git"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "free",
+      "live_route": "https://forge.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.git",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "forge.hanzo.ai",
+        "source_repo": "hanzoai/git",
+        "source_commit": "42ddef93637963c24cc3bf2e1685607c5fcab4fb",
+        "entry_point": "https://forge.hanzo.ai (Hanzo Forge SSR git hosting, code review, packages, and CI/CD; /explore/repos 200; /v1/git/health 200 ok; also https://git.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Every change. Every possibility.",
@@ -2325,12 +2403,17 @@
         "hanzoai/app"
       ],
       "license": "Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://api.hanzo.ai/docs",
       "beta": {
-        "eligible": true,
-        "flag": "beta.api",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "api.hanzo.ai",
+        "source_repo": "hanzoai/cloud",
+        "source_commit": "f4bb62600de4a633d8f3209facef70d34b880176",
+        "entry_point": "https://api.hanzo.ai/docs (interactive Swagger UI backed by /.well-known/openapi.json OpenAPI 3.1.0; /v1 lists 139 GA capabilities; /health 200 ok)"
       },
       "presentation": {
         "tagline": "Everything connects.",
@@ -2370,12 +2453,17 @@
         "hanzoai/base"
       ],
       "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://base.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.database",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "base.hanzo.ai",
+        "source_repo": "hanzoai/base",
+        "source_commit": "77dd08c1d842c1ac53cf4aaac9709c0b2cbd1fb3",
+        "entry_point": "https://base.hanzo.ai (Hanzo Base Dashboard SPA for database management over /v1/base stage=ga, health 200 ok; also console BaseModule)"
       },
       "presentation": {
         "tagline": "Give your data a foundation.",
@@ -2462,12 +2550,17 @@
         "kubernetes/client-go"
       ],
       "license": "Apache-2.0; Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://platform.hanzo.ai/deploy/cd/",
       "beta": {
-        "eligible": true,
-        "flag": "beta.deploy",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "platform.hanzo.ai",
+        "source_repo": "hanzoai/console",
+        "source_commit": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+        "entry_point": "https://platform.hanzo.ai/deploy/cd/ (DeployModule & GitOpsModule over /v1/deploy/applications & /v1/platform/fleet; also https://cd.hanzo.ai and https://ci.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Ready for the world.",
@@ -2507,12 +2600,17 @@
         "hanzoai/cloud"
       ],
       "license": "Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://platform.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.cloud",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "platform.hanzo.ai",
+        "source_repo": "hanzoai/cloud",
+        "source_commit": "f4bb62600de4a633d8f3209facef70d34b880176",
+        "entry_point": "https://platform.hanzo.ai (Cloud Console SPA) & https://console.hanzo.ai backed by https://api.hanzo.ai/v1 (139 GA capabilities; also https://cloud.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Intelligence. At any scale.",
@@ -2604,12 +2702,17 @@
         "hanzoai/tasks"
       ],
       "license": "MIT; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://platform.hanzo.ai/automations/",
       "beta": {
-        "eligible": true,
-        "flag": "beta.auto",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "platform.hanzo.ai",
+        "source_repo": "hanzoai/console",
+        "source_commit": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+        "entry_point": "https://platform.hanzo.ai/automations/ (AutomationsModule over /v1/auto stage=ga, health 200 ok; also https://auto.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Let intelligence handle the routine.",
@@ -2830,12 +2933,17 @@
         "hanzoai/visor"
       ],
       "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://platform.hanzo.ai/o11y/",
       "beta": {
-        "eligible": true,
-        "flag": "beta.monitor",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "platform.hanzo.ai",
+        "source_repo": "hanzoai/o11y",
+        "source_commit": "dbb6e93f53457f89d81c09cbb1e81a26349adc52",
+        "entry_point": "https://platform.hanzo.ai/o11y/ (Logs/Metrics/Traces/Sentry over /v1/o11y stage=ga, health 200 ok) & https://status.hanzo.ai (59 live monitored endpoints; also https://o11y.hanzo.ai)"
       },
       "presentation": {
         "tagline": "See everything that matters.",
@@ -2966,14 +3074,17 @@
         "hanzoai/tasks"
       ],
       "license": "MIT; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://crm.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.crm",
-        "request_route": "/beta",
-        "preview_href": "https://crm.hanzo.ai/",
-        "embed": "frame"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "crm.hanzo.ai",
+        "source_repo": "hanzoai/console",
+        "source_commit": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+        "entry_point": "https://crm.hanzo.ai (CrmModule over /v1/crm stage=ga, 17+ operations, health 200 ok; also https://console.hanzo.ai/crm)"
       },
       "presentation": {
         "tagline": "Every relationship matters.",
@@ -3012,14 +3123,17 @@
         "hanzoai/commerce"
       ],
       "license": "MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://commerce-admin.hanzo.ai/admin/",
       "beta": {
-        "eligible": true,
-        "flag": "beta.commerce",
-        "request_route": "/beta",
-        "preview_href": "https://commerce-admin.hanzo.ai/admin/",
-        "embed": "frame"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "commerce-admin.hanzo.ai",
+        "source_repo": "hanzoai/commerce",
+        "source_commit": "5b8a6f129a96513277b72e9bb4671194fc219d6e",
+        "entry_point": "https://commerce-admin.hanzo.ai/admin/ (Hanzo Commerce admin SPA over /v1/commerce stage=ga, 25+ operations, health 200 ok; also https://store.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Make business beautiful.",
@@ -3104,13 +3218,17 @@
         "hanzoai/flow"
       ],
       "license": "MIT; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://marketing.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.marketing",
-        "request_route": "/beta",
-        "preview_href": "https://marketing.hanzo.ai"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "marketing.hanzo.ai",
+        "source_repo": "hanzoai/marketing",
+        "source_commit": "1c869f616a0e8153887ee6d7821ec66061ebd977",
+        "entry_point": "https://marketing.hanzo.ai (Hanzo Marketing SPA with Audiences, Campaigns, and Sequences over /v1/marketing stage=ga, 17+ operations, health 200 ok)"
       },
       "presentation": {
         "tagline": "Make your message matter.",
@@ -3151,12 +3269,17 @@
         "hanzoai/tasks"
       ],
       "license": "MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://ads.hanzo.ai",
       "beta": {
-        "eligible": true,
-        "flag": "beta.campaigns",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "ads.hanzo.ai",
+        "source_repo": "hanzoai/ads",
+        "source_commit": "31a3912f6aa70e1641e2ddc69beaa012cb9aa070",
+        "entry_point": "https://ads.hanzo.ai (Hanzo Ads SPA with Campaigns, Budget, and Spend controls over /v1/ad stage=ga, 7 operations, health 200 ok)"
       },
       "presentation": {
         "tagline": "Turn attention into action.",
@@ -3243,14 +3366,17 @@
         "hanzoai/team"
       ],
       "license": "Apache-2.0",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://hanzo.help",
       "beta": {
-        "eligible": true,
-        "flag": "beta.support",
-        "request_route": "/beta",
-        "preview_href": "https://hanzo.help",
-        "cloud_flag": "beta.helpdesk"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.help",
+        "source_repo": "hanzoai/help",
+        "source_commit": "5197b0c2ef6cde822d82c8e815f987ef3906a73d",
+        "entry_point": "https://hanzo.help (Hanzo Help SSR support portal) & https://console.hanzo.ai/helpdesk (HelpModule over /v1/help & /v1/framework stage=ga, health 200 ok; also https://help.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Be there when it matters.",
@@ -3663,13 +3789,17 @@
         "hanzoai/base"
       ],
       "license": "MIT; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://console.hanzo.ai/company",
       "beta": {
-        "eligible": true,
-        "flag": "beta.company",
-        "request_route": "/beta",
-        "preview_href": "https://platform.hanzo.ai/company"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "console.hanzo.ai",
+        "source_repo": "hanzoai/console",
+        "source_commit": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+        "entry_point": "https://console.hanzo.ai/company (CompanyModule entity formation & filings workflow over /v1/company stage=ga, health 200 ok; also https://platform.hanzo.ai/company)"
       },
       "presentation": {
         "tagline": "Build something that lasts.",
@@ -3893,12 +4023,17 @@
         "hanzoai/tasks"
       ],
       "license": "MIT; MIT",
-      "status": "beta",
+      "status": "live",
       "tier": "founders",
+      "live_route": "https://hanzo.ai/pay",
       "beta": {
-        "eligible": true,
-        "flag": "beta.billing",
-        "request_route": "/beta"
+        "eligible": false
+      },
+      "verification": {
+        "surface": "hanzo.ai/pay",
+        "source_repo": "hanzoai/pay",
+        "source_commit": "629bbeeb567a3821cd8300393cc1aa1f6efcf6c6",
+        "entry_point": "https://hanzo.ai/pay/ (Hanzo Pay & Billing SPA for invoices, subscriptions, balance, alerts, and crypto deposits over /v1/billing stage=ga, 18+ operations, health 200 ok; also https://billing.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Get paid. Simply.",

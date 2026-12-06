@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T00:36:57Z",
+  "generated_at": "2026-12-05T15:53:51-08:00",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "source_catalog": "app-catalog.json",
@@ -8,15 +8,27 @@
   "suite_count": 11,
   "apps_per_suite": 9,
   "availability": {
-    "verified_at": "2026-11-30",
-    "live_count": 10,
-    "beta_count": 89,
+    "verified_at": "2026-12-06",
+    "live_count": 28,
+    "beta_count": 71,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
-      "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d"
+      "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d",
+      "hanzo_console": "c30702032416fc1b8fd9aa2b49a00c982ebeedd5",
+      "hanzo_cloud": "f4bb62600de4a633d8f3209facef70d34b880176",
+      "hanzo_git": "42ddef93637963c24cc3bf2e1685607c5fcab4fb",
+      "hanzo_kms": "e492beefaafdb956902f36d5841ef548f4e53ae2",
+      "hanzo_base": "77dd08c1d842c1ac53cf4aaac9709c0b2cbd1fb3",
+      "hanzo_commerce": "5b8a6f129a96513277b72e9bb4671194fc219d6e",
+      "hanzo_pay": "629bbeeb567a3821cd8300393cc1aa1f6efcf6c6",
+      "hanzo_marketing": "1c869f616a0e8153887ee6d7821ec66061ebd977",
+      "hanzo_ads": "31a3912f6aa70e1641e2ddc69beaa012cb9aa070",
+      "hanzo_ide": "cedea890dd0e08b04cca1fd9aa720b5998e692ba",
+      "hanzo_o11y": "dbb6e93f53457f89d81c09cbb1e81a26349adc52",
+      "hanzo_help": "5197b0c2ef6cde822d82c8e815f987ef3906a73d"
     },
-    "revealed_count": 10,
-    "mystery_count": 89
+    "revealed_count": 28,
+    "mystery_count": 71
   },
   "disclosures": {
     "familiar_alternatives": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
@@ -587,9 +599,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -762,9 +774,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -2418,9 +2430,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4319,9 +4331,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4498,9 +4510,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "free",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4585,9 +4597,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4672,9 +4684,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4857,9 +4869,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -4955,9 +4967,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5129,9 +5141,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5575,9 +5587,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5841,9 +5853,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -5933,9 +5945,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6107,9 +6119,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6189,9 +6201,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -6363,9 +6375,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7152,9 +7164,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
@@ -7572,9 +7584,9 @@
           "affiliation": "interoperable_target_only"
         }
       ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
+      "status": "live",
+      "reveal_state": "revealed",
+      "coming_soon": false,
       "tier": "founders",
       "co_creation": {
         "tagline": "Made for you. Built with you.",
