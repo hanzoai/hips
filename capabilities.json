@@ -1,12 +1,12 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-01T00:36:57Z",
+  "generated_at": "2026-12-05T15:53:51-08:00",
   "snapshot_commits": {
-    "hips": "aa26af5e89217d04e19c9879d681b4a2acf46eaa",
+    "hips": "444631c60b1362636c62c30d9a534c1f383b80dc",
     "openapi": "b9b362bb662ce9b84551dce33bf2c37d644679cd",
-    "cloud": "31a78f5c60e750b5a326746217efbcfbea4229f4",
-    "cli": "81cb32f3b26a534091f1634e085189704c5ae29b",
-    "mcp": "5086828c417aa7d6dde70f5a92743da42729fd04"
+    "cloud": "41a455209c396015b3c5347d2bcc20081f778457",
+    "cli": "891c21335acd876ec945c710de01715bcd6843c2",
+    "mcp": "6b8f079bb6a4f7cb31da2ded70d7d886e0a67f39"
   },
   "layers": [
     {
@@ -359,7 +359,6 @@
         "captable",
         "commerce",
         "finance",
-        "ledger",
         "licensing",
         "marketing",
         "marketplace",
@@ -840,7 +839,6 @@
         "esign",
         "finance",
         "help",
-        "ledger",
         "legal",
         "licensing",
         "marketing",
@@ -1361,7 +1359,6 @@
         "form",
         "guide",
         "help",
-        "ledger",
         "legal",
         "library",
         "licensing",
@@ -1992,7 +1989,7 @@
       "api_prefixes": [
         "/v1/agent"
       ],
-      "api_operation_count": 86,
+      "api_operation_count": 89,
       "cli_commands": [
         "hanzo agent",
         "hanzo dev"
@@ -2407,7 +2404,7 @@
     {
       "id": "books",
       "name": "Books",
-      "description": "`/v1/finance` is unified double-entry accounting, general ledger, and AI bookkeeping for an org: chart of accounts, append-only GL, bank feeds with reconciliation, receipt capture, and audit-grade financial statements.",
+      "description": "`/v1/finance` (formerly `/v1/books` and `/v1/ledger`, now unified under the `finance` capability) is the canonical accounting, double-entry general ledger, and AI bookkeeping standard across the Hanzo application.",
       "layer": "L09",
       "system": "S05",
       "openapi_domain": "commerce",
@@ -2858,11 +2855,11 @@
       "hips": [
         "HIP-1120"
       ],
-      "status": "beta",
+      "status": "production",
       "api_prefixes": [
         "/v1/crm"
       ],
-      "api_operation_count": 13,
+      "api_operation_count": 17,
       "cli_commands": [
         "hanzo crm"
       ],
@@ -3452,24 +3449,26 @@
     {
       "id": "finance",
       "name": "Finance",
-      "description": "Hanzo Finance is the Hanzo AI application for Financial planning, scenario models, variance and read-only ledger projections. This draft defines the application experience, not a second backend capability or a claim of.",
+      "description": "`/v1/finance` (formerly `/v1/books` and `/v1/ledger`, now unified under the `finance` capability) is the canonical accounting, double-entry general ledger, and AI bookkeeping standard across the Hanzo application.",
       "layer": "L09",
       "system": "S05",
       "openapi_domain": null,
       "owning_repo": "hanzoai/cloud",
       "hips": [
+        "HIP-1001",
         "HIP-1461"
       ],
-      "status": "beta",
+      "status": "production",
       "api_prefixes": [
         "/v1/finance"
       ],
-      "api_operation_count": 23,
+      "api_operation_count": 24,
       "cli_commands": [
         "hanzo finance"
       ],
       "mcp_tools": [],
       "related_apps": [
+        "accounting",
         "budget",
         "finance",
         "sheets"
@@ -4020,29 +4019,6 @@
       ],
       "related_apps": [],
       "docs_url": "https://docs.hanzo.ai/leaderboard",
-      "marketing_url": "https://hanzo.ai",
-      "cross_cutting": false
-    },
-    {
-      "id": "ledger",
-      "name": "Ledger",
-      "description": "`/v1/finance` is unified double-entry accounting, general ledger, and AI bookkeeping for an org: chart of accounts, append-only GL, bank feeds with reconciliation, receipt capture, and audit-grade financial statements.",
-      "layer": "L09",
-      "system": "S05",
-      "openapi_domain": null,
-      "owning_repo": "hanzoai/cloud",
-      "hips": [
-        "HIP-1001"
-      ],
-      "status": "production",
-      "api_prefixes": [],
-      "api_operation_count": 0,
-      "cli_commands": [],
-      "mcp_tools": [],
-      "related_apps": [
-        "accounting"
-      ],
-      "docs_url": "https://docs.hanzo.ai/ledger",
       "marketing_url": "https://hanzo.ai",
       "cross_cutting": false
     },
@@ -4885,7 +4861,7 @@
       "api_prefixes": [
         "/v1/project"
       ],
-      "api_operation_count": 30,
+      "api_operation_count": 31,
       "cli_commands": [
         "hanzo init",
         "hanzo project"
@@ -6318,9 +6294,9 @@
   ],
   "surfaces": {
     "api": {
-      "public_paths": 2142,
-      "public_v1_paths": 2141,
-      "public_operations": 2944,
+      "public_paths": 2149,
+      "public_v1_paths": 2148,
+      "public_operations": 2953,
       "excluded_internal_paths": 0,
       "distinct_tags": 138,
       "by_tag": {
@@ -6346,8 +6322,8 @@
           ]
         },
         "agent": {
-          "paths": 66,
-          "operations": 86,
+          "paths": 69,
+          "operations": 89,
           "prefixes": [
             "/v1/agent"
           ]
@@ -6544,8 +6520,8 @@
           ]
         },
         "crm": {
-          "paths": 10,
-          "operations": 13,
+          "paths": 12,
+          "operations": 17,
           "prefixes": [
             "/v1/crm"
           ]
@@ -6677,8 +6653,8 @@
           ]
         },
         "finance": {
-          "paths": 20,
-          "operations": 23,
+          "paths": 21,
+          "operations": 24,
           "prefixes": [
             "/v1/finance"
           ]
@@ -6991,8 +6967,8 @@
           ]
         },
         "project": {
-          "paths": 22,
-          "operations": 30,
+          "paths": 23,
+          "operations": 31,
           "prefixes": [
             "/v1/project"
           ]
@@ -7318,10 +7294,10 @@
           ]
         }
       },
-      "source": "hanzoai/cloud@31a78f5c60e7:openapi.yaml"
+      "source": "hanzoai/cloud@41a455209c39:openapi.yaml"
     },
     "cli": {
-      "source": "hanzoai/cli@81cb32f3b26a:src/",
+      "source": "hanzoai/cli@891c21335acd:src/",
       "top_level_commands": [
         "app",
         "auth",
@@ -7452,8 +7428,11 @@
         ],
         "network": [
           "add",
+          "computer",
           "current",
           "list",
+          "sessions",
+          "status",
           "use"
         ],
         "runner": [
@@ -7480,6 +7459,7 @@
           "stop"
         ],
         "up": [
+          "ca",
           "console",
           "down",
           "plan",
@@ -7621,6 +7601,7 @@
         "rerank",
         "research",
         "responses",
+        "review",
         "reward",
         "risk",
         "runner",
@@ -7662,10 +7643,10 @@
         "world",
         "x402"
       ],
-      "generated_product_operations": 2911
+      "generated_product_operations": 2944
     },
     "mcp": {
-      "source": "hanzoai/mcp@5086828c417a:src/tools/",
+      "source": "hanzoai/mcp@6b8f079bb6a4:src/tools/",
       "canonical_tools": [
         "fs",
         "exec",
@@ -8326,8 +8307,8 @@
     "app_catalog": {
       "file": "app-catalog.json",
       "total_apps": 99,
-      "live_apps": 10,
-      "beta_apps": 89,
+      "live_apps": 28,
+      "beta_apps": 71,
       "suites": 11,
       "mapped_apps": 99,
       "unmapped_apps": []
@@ -8342,31 +8323,31 @@
     }
   },
   "coverage_metrics": {
-    "total_hips": 373,
+    "total_hips": 374,
     "hips_by_status": {
-      "Draft": 118,
+      "Draft": 119,
       "Final": 238,
       "Living": 17
     },
     "total_apps": 99,
-    "live_apps": 10,
-    "beta_apps": 89,
+    "live_apps": 28,
+    "beta_apps": 71,
     "total_layers": 11,
     "total_systems": 6,
     "total_core_systems": 6,
-    "total_capabilities": 152,
+    "total_capabilities": 151,
     "capabilities_by_status": {
-      "beta": 12,
+      "beta": 10,
       "planned": 1,
-      "production": 139
+      "production": 140
     },
     "cross_cutting_capabilities": 27,
     "external_standards_mapped": 9,
-    "public_api_paths": 2142,
-    "public_api_operations": 2944,
+    "public_api_paths": 2149,
+    "public_api_operations": 2953,
     "cli_commands": 55,
-    "cli_product_groups": 163,
-    "cli_product_operations": 2911,
+    "cli_product_groups": 164,
+    "cli_product_operations": 2944,
     "mcp_canonical_tools": 19,
     "mcp_catalog_services": 128,
     "public_repos_classified": 77

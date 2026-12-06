@@ -66,7 +66,7 @@
       "observed_at": "2026-11-30",
       "methodology": "Reconcile catalog IDs, owning HIPs, recorded live/beta status, permissive licenses, mystery reveal states, and release receipts; independently test deployments separately.",
       "required_artifacts": ["catalog validation", "per-application deployment receipts", "functional acceptance tests"],
-      "limitations": ["The registry records 10 live (revealed) and 89 beta (mystery/coming-soon) applications with zero AGPL foundations; beta entries are not independently reproduced deployment tests."],
+      "limitations": ["The registry records 28 live (revealed) and 71 beta (mystery/coming-soon) applications with zero AGPL foundations; beta entries are not independently reproduced deployment tests."],
       "claim_ids": ["claim.application-count"]
     },
     {

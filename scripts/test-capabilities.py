@@ -274,11 +274,11 @@ def verify_live_policy_invariants() -> list[str]:
     if "AGPL" in cap_raw.upper():
         failures.append("capabilities.json still references an AGPL repository")
 
-    # 1b. Exact 10 revealed / 89 mystery projection in app-marketing-catalog.json
+    # 1b. Exact 28 revealed / 71 mystery projection in app-marketing-catalog.json
     revealed = sum(1 for a in mkt_doc.get("apps", []) if a.get("reveal_state") == "revealed")
     mystery = sum(1 for a in mkt_doc.get("apps", []) if a.get("reveal_state") == "mystery")
-    if (revealed, mystery) != (10, 89):
-        failures.append(f"expected (10 revealed, 89 mystery), got ({revealed}, {mystery})")
+    if (revealed, mystery) != (28, 71):
+        failures.append(f"expected (28 revealed, 71 mystery), got ({revealed}, {mystery})")
 
     # 2. All 9 required external standards present & interoperable_target_only
     required_stds = {"mcp", "openapi", "w3c", "ietf", "openssf", "oci", "cncf", "onnx", "webassembly"}
