@@ -170,6 +170,35 @@ Validate recovery after caller and worker restart, idempotent effects,
 revoked grants and durable artifact readback. A mock session is not
 proof of a running agent.
 
+### §10 Native Bot product and gateway retirement (target)
+
+`hanzo-inc/bot` is the sole authoritative first-party Bot application
+(web, desktop and mobile); the service capability remains `/v1/bot`
+in Cloud. The local native executor runs under `hanzod` and uses the shared
+Gen harness, Tasks, IAM, KMS and sandbox contracts. Cloud MUST route to an
+authorized executor over the existing transport/ZAP and node lease rather
+than maintain another run registry. Preserve run IDs, tenant scoping, honest
+list/stop/launch results and durable recovery. Any additional operation
+requires a registered typed contract and a real implementation.
+
+Port gateway lifecycle and channel adapters to native code with replay,
+delivery/idempotency, session continuity, revocation and credential isolation
+tests. Integrate the shared IAM, KMS and billing boundaries from the start;
+no new Bot-specific identity or treasury. Section 5 remains the existing
+free surface contract until a separately approved metering change.
+
+Desktop MUST NOT launch a Node server, standalone Base or legacy Node
+gateway as a required backend; it consumes the native runtime composition
+in HIP-1414. Sandbox image ownership moves to the existing canonical image
+build owner (or a dedicated owner if none exists), preserving provenance,
+image references and verified isolation. Legacy executor relay and gateway
+remain explicitly transitional, with dependency inventory, compatibility
+tests and a rollback path. `hanzoai/bot` is preserved under legal hold:
+no deletion, history rewrite, destructive pruning or archive before written
+legal clearance and verified zero production dependencies. No historical
+code is copied without license/provenance review. This subsection specifies
+target migration requirements, not a claim the native gateway has shipped.
+
 ## Rationale
 
 The alternative to asking the executor is mirroring its registry here, which
