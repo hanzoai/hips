@@ -69,6 +69,24 @@ writable layer is a file on the host and not memory held by the sandbox. Another
 platform, or `directfs` disabled, is not supported; both measured slower on every
 file metadata operation.
 
+### §1.1 Harness-independent confinement
+
+Gen and other agent harnesses request effects; they do not grant their own
+authority. A shell command, native browser/computer action, MCP call or
+generated program MUST pass the same independently enforced capability
+boundary. Visor enforces its supported Linux/OCI isolation profile; other
+native platforms MUST declare and test an equivalent enforcement profile
+before running untrusted effects, or refuse them. Do not claim native macOS
+or Windows Visor support from Linux tests.
+
+Enforce scoped mounts, process/syscall/resource limits, explicit egress,
+credential grants, revocation and audit outside model-controlled code.
+Secret scrubbing and policy instructions are defense in depth, not
+isolation. Test direct shell escape attempts, inherited descriptors,
+subprocesses, cross-tenant access, denied network/credential use and
+fail-closed behavior if the confinement runtime is unavailable. Native
+first-party backend supervision does not make a backend process a sandbox.
+
 ### §2 Serving a host-mounted directory
 
 A Disk is mounted on the host by its own daemon, `vfs mount` (HIP-1342, §11). The runtime
