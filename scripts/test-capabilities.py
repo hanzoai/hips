@@ -134,6 +134,18 @@ def m_cap009_internal_route_leak(root: Path) -> None:
     save_json(root, "capabilities.json", doc)
 
 
+def m_cap009_noncanonical_route_prefix(root: Path) -> None:
+    doc = load_json(root, "capabilities.json")
+    doc["capabilities"][0]["api_prefixes"].append("/__local/health")
+    save_json(root, "capabilities.json", doc)
+
+
+def m_cap009_flat_decisions_prefix(root: Path) -> None:
+    doc = load_json(root, "capabilities.json")
+    doc["capabilities"][0]["api_prefixes"].append("/v1/decisions")
+    save_json(root, "capabilities.json", doc)
+
+
 def m_cap010_stale_hip_count(root: Path) -> None:
     doc = load_json(root, "capabilities.json")
     doc["coverage_metrics"]["total_hips"] = 999
@@ -240,6 +252,8 @@ CASES: list[tuple[str, str, Callable[[Path], None], list[str]]] = [
     ),
     ("CAP009", "private-org repository slug leaked into owning_repo", m_cap009_private_repo_leak, []),
     ("CAP009", "internal /v1/admin prefix leaked into api_prefixes", m_cap009_internal_route_leak, []),
+    ("CAP009", "noncanonical /__local/health prefix leaked into api_prefixes", m_cap009_noncanonical_route_prefix, []),
+    ("CAP009", "flat first-party /v1/decisions prefix leaked into api_prefixes", m_cap009_flat_decisions_prefix, []),
     ("CAP010", "hardcoded stale total_hips count in coverage_metrics", m_cap010_stale_hip_count, []),
     ("CAP011", "layer capability list disagrees with capability.layer", m_cap011_layer_mismatch, []),
     ("CAP012", "invalid commit SHA in snapshot_commits", m_cap012_invalid_commit_sha, []),

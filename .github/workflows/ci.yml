@@ -104,6 +104,9 @@ jobs:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
         run: python3 scripts/discover-capabilities.py --check
 
+      - name: canonical /v1/<svc> route conformance holds (HIP-0119, HIP-0128, capabilities.json)
+        run: python3 scripts/test-route-conformance.py
+
       # HIP-1471: every fixture gives the answer it records, and a second runtime
       # reproduces every canonical form and digest byte for byte.
       - name: the workspace blueprint contract holds
