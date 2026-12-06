@@ -62,15 +62,42 @@ never carries a JWT. A service MAY bind additional protocol listeners (e.g. a ZA
 transport per HIP-0114, gRPC); those are declared the same way, on their own ports,
 and are out of scope here.
 
-### §2 API surface — `/v1/` and only `/v1/`
+### §2 API surface — `/v1/<svc>` and only `/v1/<svc>`
 
-Every product endpoint MUST live under `/v1/`. A service MUST NOT serve a product
-endpoint at the root, under `/api/`, under backend-specific proxy prefixes
-(`/__local/*`, `/__cloud/*`), or under any other version prefix. The API
-evolves **forward only**: changes are additive, and `/v2` MUST NOT be introduced —
-breaking changes are made by adding fields/endpoints under `/v1`, never by
-versioning the namespace. (`api.<brand>` is already the host; an `/api/` path
-prefix on top of it is redundant and is forbidden.)
+Every first-party product endpoint MUST live under `/v1/<svc>`:
+
+```
+/v1/<svc>
+/v1/<svc>/<resource>
+/v1/<svc>/<resource>/<id>
+```
+
+Every registered service owns its namespace across local, desktop, self-hosted,
+and hosted deployments. Flat top-level `/v1/*` product routes, private proxy
+prefixes (`/__local/*`, `/__cloud/*`), `/api/*`, and alternative API versions
+(`/v2/*`) are forbidden on first-party surfaces.
+
+| Legacy / forbidden | Canonical `/v1/<svc>` target |
+|---|---|
+| `/__local/health` | `/v1/platform/health` |
+| `/__local/hanzod/*` | `/v1/node/*` |
+| `/__local/engine/*` | `/v1/ai/*` |
+| `/__cloud/*` | `/v1/<svc>/*` |
+| `/api/quote` | `/v1/bridge/quote` |
+| `/v1/models` | `/v1/ai/models` |
+| `/v1/chat/completions` | `/v1/ai/chat/completions` |
+| `/v1/embeddings` | `/v1/ai/embeddings` |
+| `/v1/decisions` | `/v1/ai/decisions` |
+| `/v1/identity/*` | `/v1/iam/*` |
+| `/v1/secrets/*` | `/v1/kms/*` |
+
+External protocol compatibility (such as OpenAI-wire `/v1/chat/completions` for
+third-party clients) MUST be provided only through explicit protocol adapters,
+never as competing canonical first-party routes.
+
+The API evolves **forward only**: changes are additive, and `/v2` MUST NOT be
+introduced — breaking changes are made by adding fields/resources under
+`/v1/<svc>`, never by versioning the namespace.
 
 Unknown `/v1/*` routes MUST return structured JSON API errors (`404`,
 `application/json`), never SPA HTML with HTTP `200`.
@@ -85,31 +112,32 @@ on their respective listeners:
 | `GET /healthz` | **ops** (`:9090`) | none (cluster-internal) | Process liveness — MUST return `200` while running and not wedged; MUST NOT check downstream deps |
 | `GET /readyz` | **ops** (`:9090`) | none (cluster-internal) | Infrastructure readiness — MUST return `200` only when able to serve traffic, `503` otherwise |
 | `GET /metrics` | **ops** (`:9090`) | none (cluster-internal) | Prometheus operational metrics |
-| `GET /v1/health` | **app** (`:8080`) | per HIP-0111 / local policy | Application-visible runtime health (MUST NOT expose internal ports, URLs, or credentials) |
-| `GET /v1/capabilities` | **app** (`:8080`) | per HIP-0111 / local policy | Discoverable product capabilities & active placement policy (no internal topology) |
+| `GET /v1/platform/health` | **app** (`:8080`) | per HIP-0111 / local policy | Application-visible runtime health (MUST NOT expose internal ports, URLs, or credentials) |
+| `GET /v1/platform/capabilities` | **app** (`:8080`) | per HIP-0111 / local policy | Discoverable product capabilities & active placement policy (no internal topology) |
 | `GET /v1/{service}/health` | **app** (`:8080`) | authorized | Authorized per-subsystem diagnostics inside a composed binary (HIP-0106) |
 
 Operational probes (`GET /healthz`, `GET /readyz`) MUST be on the **ops**
 listener (`:9090`), unauthenticated, and respond in under one second. Kubernetes
 liveness and readiness probes MUST target the ops listener and MUST NOT target
-`/v1/health` or any product route.
+`/v1/platform/health` or any product route.
 
 ### §3a Deployment-invariant routing & placement policy
 
-Clients submit requests to one canonical `/v1/*` surface regardless of whether
-execution is local, self-hosted, or hosted cloud. The native runtime (`hanzod`
-or `cloud`) resolves the execution target under the active placement policy
-(`private`, `sovereign`, `hybrid`, or `cloud`, per HIP-0510):
+Clients submit requests to one canonical `/v1/<svc>/*` surface regardless of
+whether execution is local, self-hosted, or hosted cloud. The native runtime
+(`hanzod` or `cloud`) resolves the execution target under the active placement
+policy (`private`, `sovereign`, `hybrid`, or `cloud`, per HIP-0510):
 
 - Authentication (such as the presence of a `Bearer` token) MUST NOT implicitly
   authorize or select remote/cloud execution.
 - Local execution failure under `private` or `sovereign` placement MUST fail
   closed with a structured JSON error (`503`), never silently fall back to a
   remote cloud endpoint.
-- Streaming operations (including `POST /v1/chat/completions`) MUST honor the
+- Streaming operations (including `POST /v1/ai/chat/completions`) MUST honor the
   same streaming contract across local and remote execution.
 - Runtime routers MUST dispatch only registered operations; arbitrary upstream
   path proxying is forbidden.
+- CI MUST reject nonconforming first-party API routes outside `/v1/<svc>`.
 
 ### §4 Observability — `/metrics` on the ops listener
 
@@ -158,12 +186,16 @@ state.
 ### §9 Forbidden — the anti-patterns this HIP exists to kill
 
 - An `/api/` path prefix on any endpoint, or `/v2` versioned namespaces.
+- Flat top-level `/v1/*` first-party routes (`/v1/health`, `/v1/models`,
+  `/v1/chat/completions`, `/v1/embeddings`, `/v1/decisions`) or alias namespaces
+  (`/v1/identity/*`, `/v1/secrets/*`) — every service MUST use `/v1/<svc>`.
 - Backend-specific client proxy namespaces (`/__local/*`, `/__cloud/*`) or
   client-side multi-backend URL fallback.
 - Infrastructure liveness/readiness (`/healthz`, `/readyz`) or `/metrics` on the
-  **app** listener, or Kubernetes probes pointed at `/v1/health` / product routes.
-- Internal service URLs, ports, or topology leaked in `/v1/health` or
-  `/v1/capabilities` responses.
+  **app** listener, or Kubernetes probes pointed at `/v1/platform/health` or any
+  product route.
+- Internal service URLs, ports, or topology leaked in `/v1/platform/health` or
+  `/v1/platform/capabilities` responses.
 - Implicit remote/cloud selection based on `Bearer` token presence, or silent
   remote fallback when `private`/`sovereign` local execution fails.
 - Arbitrary upstream path proxying or returning HTML `200` for unknown `/v1/*` routes.

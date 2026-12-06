@@ -45,26 +45,48 @@ The correction is not "write the spec more carefully." It is to make the spec a
 
 ## Specification
 
-### 1. Route grammar
+### 1. Route grammar — `/v1/<svc>` only
 
 ```
-/v1/<service>/<resource>                      collection
-/v1/<service>/<resource>/{owner}/{name}       member
-/v1/<service>/<resource>/<action>             collection action
-/v1/<service>/<resource>/{owner}/{name}/<action>   member action
+/v1/<svc>
+/v1/<svc>/<resource>
+/v1/<svc>/<resource>/<id>
+/v1/<svc>/<resource>/{owner}/{name}
+/v1/<svc>/<resource>/<action>
+/v1/<svc>/<resource>/{owner}/{name}/<action>
 ```
 
-- `<service>` is the owning subsystem: `iam`, `ai`, `commerce`, `kms`.
-- `<resource>` is a **plural noun**. Never a verb. Never singular.
-- Methods carry the verb: `GET` list, `POST` create, `GET` read,
-  `PATCH`/`PUT` update, `DELETE` delete. Actions are `POST`.
-- There is no `v2`, ever. A breaking change ships as a new resource.
-- There is no `/api/` path segment. The hostname is `api.hanzo.ai`; the path
-  starts at `/v1/`. `/api/`, `/iam/api/` and `/org/iam/` are all violations.
+**`/v1/<svc>` is the ONLY canonical first-party service namespace** across local,
+desktop, self-hosted, and hosted deployments:
 
-MUST NOT: `/v1/iam/get-users`, `/v1/iam/user`, `/v1/iam/users/get`,
-`/api/get-users`.
-MUST: `GET /v1/iam/users`, `GET /v1/iam/users/{owner}/{name}`.
+- `<svc>` is an existing registered owning service: `platform`, `node`, `ai`,
+  `iam`, `kms`, `bridge`, `commerce`, `base`, `s3`, etc. Do not invent competing
+  namespaces (`/v1/identity/*` → `/v1/iam/*`, `/v1/secrets/*` → `/v1/kms/*`).
+- Flat `/v1/*` product routes (`/v1/models`, `/v1/chat/completions`,
+  `/v1/embeddings`, `/v1/decisions`, `/v1/health`) and private proxy prefixes
+  (`/__local/*`, `/__cloud/*`) are forbidden on first-party surfaces. Use
+  `/v1/ai/{models,chat/completions,embeddings,decisions}`, `/v1/platform/health`,
+  `/v1/platform/capabilities`, `/v1/node/*`, and `/v1/bridge/quote`.
+- External protocol compatibility (such as OpenAI wire `/v1/chat/completions`)
+  MUST be exposed only through explicit protocol adapters, never as competing
+  canonical first-party routes.
+- `<resource>` is a **plural noun** (except singular operational sub-resources
+  like `health` or `capabilities`). Methods carry the verb: `GET` list/read,
+  `POST` create/action, `PATCH`/`PUT` update, `DELETE` delete.
+- There is no `v2`, ever. A breaking change ships as a new resource under
+  `/v1/<svc>`.
+- There is no `/api/` path segment. Operational endpoints (`/healthz`, `/readyz`,
+  `/metrics`) belong on the operational listener per HIP-0119.
+- CI MUST reject nonconforming first-party API routes outside `/v1/<svc>`.
+
+MUST NOT: `/__local/health`, `/__local/hanzod/*`, `/__local/engine/*`,
+`/__cloud/*`, `/api/quote`, `/v1/models`, `/v1/chat/completions`,
+`/v1/embeddings`, `/v1/decisions`, `/v1/identity/*`, `/v1/secrets/*`,
+`/v1/iam/get-users`, `/v1/iam/user`.
+MUST: `GET /v1/platform/health`, `GET /v1/platform/capabilities`,
+`GET /v1/ai/models`, `POST /v1/ai/chat/completions`, `POST /v1/ai/embeddings`,
+`POST /v1/ai/decisions`, `GET /v1/node/*`, `GET /v1/iam/users`,
+`GET /v1/iam/users/{owner}/{name}`, `GET /v1/kms/*`, `GET /v1/bridge/quote`.
 
 ### 2. Identity is two path segments
 
