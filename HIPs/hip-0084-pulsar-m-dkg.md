@@ -6,7 +6,7 @@ category: Cryptography
 status: Final
 implementation-go: partial
 author: Hanzo AI
-requires: HIP-0005, HIP-0077, HIP-0078, HIP-0079
+requires: HIP-0005, LP-7130, LP-8030, LP-2300
 created: 2026-05-10
 ---
 
@@ -16,7 +16,7 @@ created: 2026-05-10
 ## Abstract
 
 Pulsar-M is the **threshold ML-DSA primitive** consumed by Q-Chain
-finality (HIP-0079). It produces signatures byte-equal to single-party
+finality (Lux `LP-2300`). It produces signatures byte-equal to single-party
 FIPS 204 ML-DSA — the threshold-aggregated output verifies under the
 unmodified FIPS 204 ML-DSA.Verify routine. Targeting NIST MPTC Class
 N1 (signing) + N4 (ML keygen / DKG) per IR 8214C.
@@ -190,8 +190,8 @@ Baseline references:
    gains a Pulsar-M producer that satisfies the QWitnessProducer
    interface.
 6. Z-Chain integration: DKG transcripts post to Z-Chain via the
-   identity-registry path (HIP-0078 §"Z-Chain proof obligations").
-7. Q-Chain integration: Q-Block envelope (HIP-0079) consumes
+   identity-registry path (Lux `LP-8030`).
+7. Q-Chain integration: Q-Block envelope (Lux `LP-2300`) consumes
    Pulsar-M-65 signatures.
 
 ## References
@@ -204,6 +204,6 @@ Baseline references:
 - Olingo — ePrint 2025/1789 (robustness reference).
 - Boschini, Kaviani, Lai, Malavolta, Takahashi, Tibouchi — *Corona* — ePrint 2024/1113 (R-LWE protocol skeleton).
 - Pulsar-M technical specification — `~/work/lux/pulsar-m/spec/pulsar-m.tex`.
-- HIP-0077 — Mesh Identity (parent).
-- HIP-0078 — Z-Chain (identity rollup that anchors DKG transcripts + group keys).
-- HIP-0079 — Q-Chain (consumer of Pulsar-M signatures).
+- Lux `LP-7130` — Mesh Identity, Gossip & Payments (PQ).
+- Lux `LP-8030` — Z-Chain (identity rollup that anchors DKG transcripts + group keys).
+- Lux `LP-2300` — Q-Chain (consumer of Pulsar-M signatures).

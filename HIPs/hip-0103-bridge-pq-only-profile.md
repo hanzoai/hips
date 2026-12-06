@@ -6,7 +6,7 @@ category: Infrastructure
 status: Final
 author: Hanzo AI
 created: 2026-05-11
-requires: HIP-0005, HIP-0077, HIP-0078, HIP-0079, HIP-0084, HIP-0085, HIP-0086, HIP-0098, HIP-0101, HIP-0102
+requires: HIP-0005, LP-7130, LP-8030, LP-2300, HIP-0084, HIP-0085, HIP-0086, HIP-0098, HIP-0101, HIP-0102
 ---
 
 
@@ -20,7 +20,7 @@ refuses any inbound state root that is not finalised under a
 strict-PQ profile (`LUX_STRICT_PQ` 0x01, `ZooStrictPQ` 0x04,
 `HanzoStrictPQ` 0x05). Counterparty finality is verified by checking
 a Pulsar-M-65 (FIPS 204 ML-DSA-65 verifier) signature over a Q-Chain
-block transcript (HIP-0079); high-value transfers above a configurable
+block transcript (Lux `LP-2300`); high-value transfers above a configurable
 cap require Pulsar-M-87 (HIP-0084 high-value mode) and a HIP-0098
 governance authorisation. Classical bridge programs (LP-017 FROST /
 CGGMP21) are refused.
@@ -35,7 +35,7 @@ BridgeInbound {
     profile_id            uint8   // local chain's profile
     counterparty_profile  uint8   // remote chain's claimed profile
     counterparty_chain_id uint64
-    qchain_block_root     [48]byte // remote Q-Chain block root (HIP-0079)
+    qchain_block_root     [48]byte // remote Q-Chain block root (LP-2300)
     qchain_transcript     [48]byte // remote transcript hash
     pulsar_m_signature    []byte   // remote Pulsar-M cert
     pulsar_m_group_key    []byte   // remote group pubkey (committed on remote Z-Chain)
@@ -103,7 +103,7 @@ value is permissive-grade, hence the strict refusal.
 
 ## References
 
-- HIP-0079 — Q-Chain block transcript verified by Pulsar-M.
+- Lux `LP-2300` — Q-Chain block transcript verified by Pulsar-M.
 - HIP-0084 — Pulsar-M-65 (normal) and Pulsar-M-87 (high-value).
 - HIP-0098 — governance-auth path for high-value transfers.
 - HIP-0101, HIP-0102 — Hanzo↔Lux bridge baseline.

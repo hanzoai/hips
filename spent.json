@@ -10,9 +10,14 @@
   "42": "Vector Search Standard",
   "46": "Embeddings Standard",
   "47": "Analytics Datastore Standard",
+  "77": "Mesh Identity, Gossip & Payments (PQ) — moved to Lux LP-7130",
+  "78": "Z-Chain — Post-Quantum Identity & Attestation Rollup — moved to Lux LP-8030",
+  "79": "Q-Chain — Quasar Finality Block Standard — moved to Lux LP-2300",
   "116": "Hanzo Plugin & VM Model",
   "138": "Cloud \u2014 Unified Hanzo Binary",
+  "901": "Proof of AI (PoAI) — verification moved to Lux LP-5220; PoUI execution in HIP-1472",
   "1002": "Cart \u2014 The Basket a Sale Begins In",
   "1005": "Payments \u2014 Taking a Card",
-  "1006": "Store \u2014 Storefronts, Listings and Checkout"
+  "1006": "Store \u2014 Storefronts, Listings and Checkout",
+  "1328": "Forge — The Meta Code Host — consolidated into HIP-1472 (Hanzo Software Factory)"
 }

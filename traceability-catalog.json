@@ -216,7 +216,7 @@
       "id": "trace.network-verification",
       "invariant": "Network verification and proposed settlement require protocol, deployment, and legal evidence; $AI is not an established financial fact.",
       "layer": "coordination",
-      "hips": ["HIP-0000", "HIP-0001", "HIP-0024", "HIP-0096", "HIP-0901"],
+      "hips": ["HIP-0000", "HIP-0001", "HIP-0024", "HIP-0096", "HIP-1472"],
       "claim_ids": [],
       "implementations": [],
       "contracts": [],

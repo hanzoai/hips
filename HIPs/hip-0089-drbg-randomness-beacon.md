@@ -6,7 +6,7 @@ category: Cryptography
 status: Final
 author: Hanzo AI
 created: 2026-05-11
-requires: HIP-0005, HIP-0077, HIP-0078, HIP-0079, HIP-0084
+requires: HIP-0005, LP-7130, LP-8030, LP-2300, HIP-0084
 ---
 
 
@@ -23,7 +23,7 @@ beacon emits per-block randomness derived from a `Hash-DRBG` (NIST SP
 from a quantum-random entropy source supplemented with
 beacon participants' ML-DSA-65 contributions threshold-aggregated via
 Pulsar-M (HIP-0084). The beacon output is bound into Q-Chain blocks
-via the existing TupleHash256 transcript (HIP-0079). LP-131's
+via the existing TupleHash256 transcript (Lux `LP-2300`). LP-131's
 ECVRF-Ed25519 randomness is classical and explicitly NOT used under
 strict-PQ.
 
@@ -71,7 +71,7 @@ beacon_commit(H) = TupleHash256(
 )
 ```
 
-`beacon_commit(H)` is included in the Q-Block transcript (HIP-0079
+`beacon_commit(H)` is included in the Q-Block transcript (Lux `LP-2300`
 clause 7) and signed by Pulsar-M-65. Subsequent randomness consumers
 (committee selection, leader election, on-chain RNG opcode) derive
 their values via TupleHash256 with consumer-specific cust strings
@@ -189,7 +189,7 @@ invalidating Pulsar-M-65 finality.
 - NIST SP 800-90A Rev. 1 — DRBG constructions.
 - NIST SP 800-90B — entropy sources.
 - NIST FIPS 202 + SP 800-185 — SHA-3 family.
-- HIP-0079, HIP-0084 — Q-Chain transcript and Pulsar-M.
+- `LP-2300`, HIP-0084 — Q-Chain transcript and Pulsar-M.
 - LP-131 — ECVRF (classical, explicitly NOT used under strict-PQ).
 - `luxfi/consensus/protocol/auth/beacon.go`.
 

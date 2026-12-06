@@ -7,7 +7,7 @@ status: Final
 implementation-go: shipped
 author: Hanzo AI
 created: 2026-05-11
-requires: HIP-0005, HIP-0077, HIP-0078, HIP-0079, HIP-0084, HIP-0085
+requires: HIP-0005, LP-7130, LP-8030, LP-2300, HIP-0084, HIP-0085
 ---
 
 
@@ -96,7 +96,7 @@ is prevented by the profile_id binding. ML-DSA-65 signatures are
 ## References
 
 - HIP-0085 — AccountID derivation.
-- HIP-0079 — sibling transcript pattern (Q-Block).
+- Lux `LP-2300` — sibling transcript pattern (Q-Block).
 - NIST FIPS 204 — verifier target.
 - NIST SP 800-185 — TupleHash256.
 - NIST SP 800-57 — key management.

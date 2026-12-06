@@ -13,7 +13,7 @@
       {"id": "knowledge", "name": "Knowledge", "owns": "hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context; a dedicated ontology owner remains outstanding", "hips": ["0522", "1198", "1260", "0526", "0026", "0527"]},
       {"id": "intelligence", "name": "Intelligence", "owns": "Enso routing, Kai decisions, Zen generation, agents, tools and events", "hips": ["0039", "0510", "1332", "0009", "0010", "0300", "1213", "0132", "1190", "1347"]},
       {"id": "execution", "name": "Execution", "owns": "hanzo cloud, inference, compute, storage and sandboxes", "hips": ["0117", "1230", "0043", "0121", "1342", "1343", "1325", "1104", "1165", "1337", "1146"]},
-      {"id": "coordination", "name": "Coordination", "owns": "hanzo network, verification and proposed settlement; $AI remains subject to technical and legal evidence", "hips": ["0024", "0001", "0096", "0901", "0097", "1173"]}
+      {"id": "coordination", "name": "Coordination", "owns": "hanzo network, verification and proposed settlement; $AI remains subject to technical and legal evidence", "hips": ["0024", "0001", "0096", "1472", "0097", "1173"]}
     ],
     "dependency_direction": [
       "Identity, tenancy, authorization, secrets and audit apply at every boundary.",

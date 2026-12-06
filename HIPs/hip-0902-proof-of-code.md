@@ -6,7 +6,7 @@ type: Standards Track
 category: Core
 status: Final
 created: 2026-07-26
-requires: HIP-0005, HIP-0901
+requires: HIP-0005, HIP-1472, LP-5220
 ---
 
 
@@ -426,7 +426,7 @@ want it. Reject-only from the first commit — never as a later hardening.
 
 ## References
 
-- HIP-0901 — Proof of AI, native execution proofs
+- `LP-5220` / [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) — Proof of AI verification and PoUI execution
 - HIP-0005 — Post-quantum security
 - `luxfi/consensus` — `NewDAG`, `NewBlock`, `pkg/c`
 - `76ba365e128` — QuasarKeeperConsensus on consensus2

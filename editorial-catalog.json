@@ -14,7 +14,7 @@
     "status": "long-term-target",
     "total": 10000,
     "policy": "Targets are not a production quota. Quality, evidence, product maturity, original utility, community demand, and approval determine readiness.",
-    "allocation_note": "HIP explainers follow the current 373-entry corpus; cross-HIP synthesis absorbs the one-entry delta to preserve the 10,000 total.",
+    "allocation_note": "HIP explainers follow the canonical 369-entry corpus; cross-HIP synthesis absorbs the delta to preserve the 10,000 total.",
     "categories": [
       {
         "id": "flagship",
@@ -124,12 +124,12 @@
       {
         "id": "hip-explainers",
         "name": "HIP explainers",
-        "target": 373
+        "target": 369
       },
       {
         "id": "cross-hip-synthesis",
         "name": "Cross-HIP architectural synthesis",
-        "target": 87
+        "target": 91
       },
       {
         "id": "conformance-reports",

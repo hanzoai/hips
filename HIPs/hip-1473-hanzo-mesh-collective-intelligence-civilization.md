@@ -6,7 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-11-29
-requires: HIP-0014, HIP-0077, HIP-0142, HIP-0903, HIP-1173, HIP-1312, HIP-1325, HIP-1343, HIP-1401, HIP-1403, HIP-1418, HIP-1471, HIP-1472
+requires: HIP-0014, HIP-0142, HIP-0903, HIP-1173, HIP-1312, HIP-1325, HIP-1343, HIP-1401, HIP-1403, HIP-1418, HIP-1471, HIP-1472, LP-7130
 ---
 
 # HIP-1473: Hanzo Mesh — Collective Intelligence Civilization, Universal Decentralized Deployment & DAO Operating Architecture
@@ -48,7 +48,7 @@ Hanzo's collective intelligence architecture is organized around one mission —
 |---|---|---|
 | **Hanzo AI** | Customer-facing brand for the unified adaptive intelligence and 99-application ecosystem | [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) |
 | **Hanzo OS** | Adaptive native, desktop, mobile, and web application runtime across local and remote targets | [HIP-1414](./hip-1414-hanzo-os-runtime.md) |
-| **Hanzo Network** | Zero-trust encrypted overlay, post-quantum identity, peer discovery, and settlement substrate | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md) |
+| **Hanzo Network** | Zero-trust encrypted overlay, post-quantum identity, peer discovery, and settlement substrate | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), Lux `LP-7130` |
 | **Hanzo Mesh** | Decentralized placement, content-addressed replication, health-aware routing, and collective compute/storage fabric | This HIP |
 | **Hanzo Science** | Pre-registered, sandboxed, independently replicated autonomous scientific discovery | [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) |
 | **Hanzo Dev** | Isolated, verifiable autonomous software engineering, review, and co-creation runtime | [HIP-1330](./hip-1330-dev-the-agent-loop.md) |
@@ -69,7 +69,7 @@ Hanzo Mesh MUST NOT fork Hanzo Cloud's application contracts, IAM tenancy model 
 Hanzo Mesh composes strictly onto existing canonical HIPs and MUST NOT introduce a competing manifest format, deployment pipeline, node daemon, workspace policy engine, or useful-work proof system:
 
 - **Build & Application Deployment** ([HIP-0142](./hip-0142-one-manifest-five-kinds.md), [HIP-0014](./hip-0014-application-deployment-standard.md)): `hanzo.yml` (`HIP-0142`) remains the single repository build-fabric manifest and `hanzoai/platform` (`HIP-0014`) remains the canonical build, deploy, health-check, and rollback pipeline. `MeshApplicationManifest` (§5) binds to signed artifacts produced by those contracts for decentralized placement.
-- **Owned-Machine Enrollment & PQ Overlay** ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md), [HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md), [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md)): Personal laptops, home computers, and workstations attach through `/v1/node` (`HIP-1325`, `hanzod`) over post-quantum peer identities and gossip (`HIP-0077`) projected into `/v1/network` (`HIP-1173`).
+- **Owned-Machine Enrollment & PQ Overlay** ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md), Lux `LP-7130`, [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md)): Personal laptops, home computers, and workstations attach through `/v1/node` (`HIP-1325`, `hanzod`) over post-quantum peer identities and gossip (`LP-7130`) projected into `/v1/network` (`HIP-1173`).
 - **Workspace & Deployment Policy** ([HIP-1471](./hip-1471-workspace-blueprint.md)): `HIP-1471` owns the versioned `WorkspaceBlueprint` contract, its four workspace deployment modes (`local`, `hybrid`, `sovereign`, `cloud`), monotonic policy-layer narrowing, and `WB006` credential-shape rejection. **Publish with Hanzo** (§4) and `MeshApplicationManifest` (§5) project an admitted `WorkspaceBlueprint` onto Mesh placement and MUST NEVER widen egress, data visibility, or credential rules beyond `HIP-1471`.
 - **Decentralized Intelligence Factory & PoUI** ([HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md), [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §9–§15): `HIP-1472` owns the eight classes of intelligence mining, `PoUIReceipt` schemas, independent verification gates, and gated `$AI` settlement policy. `HIP-1473` supplies the Mesh placement substrate and autonomous DAO operating runtime ([HIP-1312](./hip-1312-company-the-formation-machine.md), [HIP-0903](./hip-0903-agentic-company.md)) over which Factory contributions execute.
 
@@ -254,7 +254,7 @@ contributions:
 
 signature:
   signer: "did:hanzo:principal:..."
-  algorithm: "ml-dsa-65"               # Post-quantum signature (HIP-0077)
+  algorithm: "ml-dsa-65"               # Post-quantum signature (HIP-0005 / LP-7130)
   value: "ml-dsa-65:..."
 ```
 
@@ -285,13 +285,13 @@ Hanzo Mesh composes ten orthogonal layers without duplicating authority across l
 | 4 | **Visor** | [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) | User-space kernel OCI/WASM sandbox isolation, exclusive Disk mounts, checkpoint/restore |
 | 3 | **Cloud** | [HIP-1230](./hip-1230-platform-the-container-plane.md), [HIP-1122](./hip-1122-deploy-gitops-plane.md), [HIP-0014](./hip-0014-application-deployment-standard.md), [HIP-0142](./hip-0142-one-manifest-five-kinds.md) | Managed and self-hosted server computing environment, `hanzo.yml` build fabric, GitOps releases, hybrid burst pools |
 | 2 | **Mesh** | This HIP, [HIP-1471](./hip-1471-workspace-blueprint.md), [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) | Signed service manifests, workspace deployment policy narrowing, `/v1/node` owned-machine attachment, failure-independent placement, health-aware routing, capability gossip, metering |
-| 1 | **Network** | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md) | Post-quantum encrypted peer links, zero-trust overlay, NAT traversal, relays, peer discovery |
+| 1 | **Network** | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) (`LP-7130`) | Post-quantum encrypted peer links, zero-trust overlay, NAT traversal, relays, peer discovery |
 
 #### 6.1 Required Mesh Substrate Primitives
 
 Layer 1 (`Network`) and Layer 2 (`Mesh`) together MUST provide six core operational primitives:
 
-1. **Encrypted Peer Links**: Mutual authentication bound to post-quantum node identities (`ML-DSA-65`, [HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md)) over authenticated encrypted transport; cleartext peer links MUST be rejected.
+1. **Encrypted Peer Links**: Mutual authentication bound to post-quantum node identities (`ML-DSA-65`, [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) / `LP-7130`) over authenticated encrypted transport; cleartext peer links MUST be rejected.
 2. **NAT Traversal & Relays**: Direct peer-to-peer hole-punching (ICE/QUIC/ZAP) with automatic fallback to authenticated encrypted relay nodes (`community-mesh` or `Hanzo Cloud` relays) that cannot inspect end-to-end encrypted payloads.
 3. **Signed Service Manifests**: Every advertised service endpoint, replica, and capability descriptor MUST be signed by its publishing principal and verified against its `MeshApplicationManifest` digest before routing traffic.
 4. **Health-Aware Routing**: Routers MUST continuously track liveness, latency (p50/p95), error rates, thermal/quota backpressure, and replica digest freshness, draining unhealthy peers automatically without breaking active durable leases ([HIP-1062](./hip-1062-tasks-the-durable-run.md)).
@@ -422,7 +422,7 @@ Implementation proceeds in three gated priority phases covering 11 workstreams:
 
 #### 10.1 P0 — Core Foundation (Must Ship First)
 
-1. **`P0.1` Unified Mesh Node Protocol**: End-to-end PQ-authenticated peer links ([HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md)), `/v1/node` owned-machine enrollment ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), zero-trust overlay projection ([HIP-1173](./hip-1173-network-the-zero-trust-overlay.md)), NAT traversal with encrypted relay fallback, signed `MeshApplicationManifest` validation, and health-aware routing.
+1. **`P0.1` Unified Mesh Node Protocol**: End-to-end PQ-authenticated peer links (`LP-7130` / [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md)), `/v1/node` owned-machine enrollment ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), zero-trust overlay projection ([HIP-1173](./hip-1173-network-the-zero-trust-overlay.md)), NAT traversal with encrypted relay fallback, signed `MeshApplicationManifest` validation, and health-aware routing.
 2. **`P0.2` Public Application Deployment (`Publish with Hanzo`)**: Uniform CLI/UI workflow over [HIP-0142](./hip-0142-one-manifest-five-kinds.md) / [HIP-0014](./hip-0014-application-deployment-standard.md) build artifacts enforcing `local-only` default, all 5 deployment modes monotonically narrowed against [HIP-1471](./hip-1471-workspace-blueprint.md), the 4 orthogonal permissions, and `3`/`5`/`9` failure-independent placement.
 3. **`P0.3` Distributed State & Recovery**: Content-addressed public artifact replication, encrypted `authorized-nodes-only` private state sync, `Visor` checkpoint/restore to object storage ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)), and automated re-replication on node loss.
 4. **`P0.4` Workload Authorization & Isolation**: Short-lived IAM delegated capability tokens, `Visor` / WASM sandbox enforcement, mandatory `credentials: never-replicate` and [HIP-1471](./hip-1471-workspace-blueprint.md) `WB006` credential-shape admission gates, and negative cross-tenant and secret-exfiltration test suites.
@@ -449,7 +449,7 @@ Before declaring P0 complete, the implementation MUST pass one reproducible, end
 
 1. Select one existing catalog application from [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) and package it with a signed `MeshApplicationManifest` (§5) defaulting to `local-only`.
 2. Verify local execution with real durable records and zero outbound mesh publication in `local-only` mode.
-3. Explicitly authorize promotion to `private-mesh` across 3 failure-independent nodes (`replication_factor: 3`) over PQ-authenticated links ([HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md)), verifying authenticated access and negative rejection of unauthenticated peers.
+3. Explicitly authorize promotion to `private-mesh` across 3 failure-independent nodes (`replication_factor: 3`) over PQ-authenticated links ([HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) / `LP-7130`), verifying authenticated access and negative rejection of unauthenticated peers.
 4. Explicitly authorize `public-decentralized` publication with `public_accessibility: true` and `public_data: false`, and execute an automated negative security test proving that:
    - Private tenant records remain strictly on `authorized-nodes-only`,
    - KMS credentials are never serialized or replicated (`credentials: never-replicate`), and
@@ -472,7 +472,7 @@ Before declaring P0 complete, the implementation MUST pass one reproducible, end
 - [HIP-0026](./hip-0026-identity-access-management-standard.md) — Identity & Access Management Standard
 - [HIP-0039](./hip-0039-zen-model-architecture.md) — Zen Model Architecture
 - [HIP-0074](./hip-0074-software-bill-of-materials-standard.md) — Software Bill of Materials Standard
-- [HIP-0077](./hip-0077-mesh-identity-gossip-and-payments.md) — Mesh Identity, Gossip & Payments (PQ)
+- Lux `LP-7130` — Mesh Identity, Gossip & Payments (PQ)
 - [HIP-0098](./hip-0098-governance-upgrade-keys.md) — Governance Upgrade Keys
 - [HIP-0137](./hip-0137-one-license.md) — One License
 - [HIP-0139](./hip-0139-capability.md) — Capability
