@@ -168,6 +168,24 @@ effective work throughput and failure rate, separately from total
 registered operators. Large enrollment goals are not capacity claims.
 Use HIP-0121 for fleet and billing and HIP-0901 for verified AI work.
 
+### Native device runtime integration
+
+`hanzoai/node` owns the user-level native daemon `hanzod`, as specified
+by the OS profile (HIP-1414). It supervises the pinned native Cloud backend
+(HIP-0117), local model runtime and native agent execution, and exposes
+the registered operations through the authenticated local socket/loopback
+boundary. Cloud's `/v1/node` remains the authorized connected-device
+registry; no second device or bot registry is implied. A node is not a
+validator by default. Reuse device identity, IAM, KMS, leases and placement
+policy; no implicit remote execution or provider credential sharing.
+
+The legacy gateway wire described above is a compatibility contract, not
+permission to require a Node.js backend. Cut over only after identity,
+scope, list/stop, reconnect, revoke and recovery parity. A connected device
+does not grant arbitrary host access: agent effects must be authorized and
+confined by an independent runtime boundary (HIP-1343). Native-only
+conformance is measured per released profile.
+
 ## Rationale
 
 The alternative rendezvous is the presence store's own pub/sub, publishing
