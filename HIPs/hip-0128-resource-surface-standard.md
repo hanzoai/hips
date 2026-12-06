@@ -54,16 +54,24 @@ The correction is not "write the spec more carefully." It is to make the spec a
 /v1/<service>/<resource>/{owner}/{name}/<action>   member action
 ```
 
-- `<service>` is the owning subsystem: `iam`, `ai`, `commerce`, `kms`.
+- `<service>` (the `<svc>` of HIP-0119) is the authoritative registered owning
+  subsystem: `iam`, `ai`, `commerce`, `kms`, `eval`, etc. The registry MUST
+  reject unknown service names and routes registered outside their owner's
+  namespace. A service root `/v1/<service>` MAY be an explicitly declared
+  operation; registered product diagnostics such as `/v1/platform/health` and
+  `/v1/platform/capabilities` are not CRUD resource names. All deployment
+  profiles use the same canonical operation.
 - `<resource>` is a **plural noun**. Never a verb. Never singular.
 - Methods carry the verb: `GET` list, `POST` create, `GET` read,
   `PATCH`/`PUT` update, `DELETE` delete. Actions are `POST`.
 - There is no `v2`, ever. A breaking change ships as a new resource.
-- There is no `/api/` path segment. The hostname is `api.hanzo.ai`; the path
-  starts at `/v1/`. `/api/`, `/iam/api/` and `/org/iam/` are all violations.
+- Canonical first-party API paths start at `/v1/<service>`; no flat operations,
+  `/api/` path segment, `/1/`, `/__local/`, or `/__cloud/` proxy namespace.
+  An explicitly documented external protocol adapter is allowed only as
+  specified by HIP-0119. It is not a second canonical route or SDK contract.
 
 MUST NOT: `/v1/iam/get-users`, `/v1/iam/user`, `/v1/iam/users/get`,
-`/api/get-users`.
+`/api/get-users`, `/v1/health`, `/v1/capabilities`, `/__local/engine/*`.
 MUST: `GET /v1/iam/users`, `GET /v1/iam/users/{owner}/{name}`.
 
 ### 2. Identity is two path segments
@@ -191,8 +199,11 @@ not a code change.
    then the **spelling** — one variable at a time, verifying each repointed
    path answers rather than 404s.
 
-There is no alias layer, and no window in which two spellings both answer.
-One release; the old spelling stops resolving when the new one starts.
+There is no first-party alias layer, and no window in which two canonical
+spellings both answer. One coordinated release; the old spelling stops resolving
+when the new one starts. Inventory and preserve explicitly documented external
+protocol adapters under HIP-0119; they map to the same operation and do not
+create a competing first-party contract.
 
 ### A retired address names its replacement
 
@@ -244,7 +255,10 @@ in the public group (`/healthz`), not under the guarded `/v1/<service>/` tree.
 The strongest guard is the one every artifact must pass. For the published
 surface that is `hanzoai/openapi`'s `merge.py`: every service spec passes through
 it to reach `hanzo.yaml`, from which every SDK is generated. A rule enforced
-there cannot be bypassed by a repo that forgets to add its own check.
+there cannot be bypassed by a repo that forgets to add its own check. Validate
+canonical paths against the registered owning service, not merely a `/v1/`
+prefix or a syntactically valid first segment. Check the serving registry as
+well as the generated spec, and classify any protocol adapters separately.
 
 Guards MUST parse code, not lines. A grep-based guard flags its own explanatory
 comment, which teaches contributors to word around the guard rather than obey it.
@@ -291,12 +305,21 @@ the surface a contract rather than a convention.
 A service conforms when all hold:
 
 - No route literal matches `/v1/<service>/<verb>-<noun>` outside `compat`.
-- No route literal contains an `/api/` path segment.
-- Every resource is a plural noun; every member is `{owner}/{name}`.
+- Every canonical first-party operation belongs to its registered `/v1/<service>`
+  namespace. No flat paths or private proxy namespaces; any external protocol
+  adapters are explicitly classified under HIP-0119.
+- No canonical first-party route contains an `/api/` path segment.
+- Every CRUD resource is a plural noun; every composite-key member is `{owner}/{name}`.
+  Explicitly registered service roots, product diagnostics and non-CRUD protocol
+  operations are not CRUD resources.
 - Routes and spec are generated from one table; the drift test passes.
 - The public-route guard test exists and has been observed to fail.
-- Health/liveness endpoints are public (`/healthz`), never under the guarded
-  `/v1/<service>/` tree.
+- Operational health/liveness/readiness endpoints are on the ops listener
+  (`/healthz`, `/readyz`); product diagnostics use registered service namespaces
+  and their declared authorization, never substitute for infrastructure probes.
+- Generated clients and runtime dispatch use the same canonical operations in
+  every supported deployment profile. Verify policy, identity, streaming and
+  mutation semantics; remote execution requires applicable placement permission.
 
 Current status (measured 2026-09-08; verb-noun literals outside `compat`):
 
