@@ -108,6 +108,14 @@ PRIVATE_HANZOAI_REPOS = {
     "hanzoai/studio-next",
 }
 INTERNAL_PATH_PREFIXES = ("/v1/admin", "/internal", "/_internal", "/debug")
+FORBIDDEN_NONCANONICAL_PREFIXES = (
+    "/__local",
+    "/__cloud",
+    "/api",
+    "/v1/identity",
+    "/v1/secrets",
+    "/v1/decisions",
+)
 VALID_STATUSES = {"production", "beta", "research", "planned"}
 HTTP_METHODS = {"get", "post", "put", "patch", "delete", "head", "options"}
 
@@ -1170,7 +1178,7 @@ def parse_cloud_openapi(text: str) -> dict[str, Any]:
                 tags = cur_tags or ([cur_x_app] if cur_x_app else ["untagged"])
                 segs = [s for s in cur_path.split("/") if s]
                 if len(segs) >= 2 and segs[0] == "v1":
-                    prefix = f"/v1/{segs[1]}"
+                    prefix = "/v1/ai" if segs[1] == "decisions" else f"/v1/{segs[1]}"
                 elif segs:
                     prefix = f"/{segs[0]}"
                 else:
@@ -2426,6 +2434,12 @@ def validate_registry(
         for prefix in c.get("api_prefixes", []):
             if any(prefix == p or prefix.startswith(p + "/") for p in INTERNAL_PATH_PREFIXES) or "/internal/" in prefix:
                 err("CAP009", f"capability:{cid}", f"api_prefix {prefix!r} exposes internal/admin route")
+            if any(prefix == p or prefix.startswith(p + "/") for p in FORBIDDEN_NONCANONICAL_PREFIXES):
+                err(
+                    "CAP009",
+                    f"capability:{cid}",
+                    f"api_prefix {prefix!r} violates HIP-0119/HIP-0128 canonical /v1/<svc> namespace",
+                )
 
     # CAP005 on layers and systems; CAP006 on systems; CAP011 cross-link consistency
     for l in layers:
