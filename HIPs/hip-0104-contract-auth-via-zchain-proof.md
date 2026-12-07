@@ -7,7 +7,7 @@ status: Final
 implementation-go: partial
 author: Hanzo AI
 created: 2026-05-11
-requires: HIP-0005, HIP-0077, HIP-0078, HIP-0079, HIP-0084, HIP-0085, HIP-0086, HIP-0087
+requires: HIP-0005, LP-7130, LP-8030, LP-2300, HIP-0084, HIP-0085, HIP-0086, HIP-0087
 ---
 
 
@@ -71,7 +71,7 @@ hash-based backstop for account recovery / breakglass operations.
 ```
 input: bytes
     format_byte           uint8    = 0x10  // STARK_FRI_SHA3_PQ
-    proof_blob            []byte   // STARK proof bytes per HIP-0078
+    proof_blob            []byte   // STARK proof bytes per Lux LP-8030
     public_inputs {
         zchain_root           [48]byte
         account_id            [48]byte
@@ -133,7 +133,7 @@ addresses that would otherwise cause auth-skirting.
 
 ## References
 
-- HIP-0078 — Z-Chain proof system (format byte 0x10).
+- Lux `LP-8030` — Z-Chain proof system (format byte 0x10).
 - HIP-0085 — AccountID format.
 - HIP-0086 — TxAuthEnvelope (transcript convention).
 - HIP-0087 — PQ Permit (direct verify consumer).

@@ -7,7 +7,7 @@ status: Final
 implementation-go: shipped
 author: Hanzo AI
 created: 2026-05-11
-requires: HIP-0005, HIP-0077, HIP-0078, HIP-0079, HIP-0084
+requires: HIP-0005, LP-7130, LP-8030, LP-2300, HIP-0084
 ---
 
 
@@ -44,7 +44,7 @@ ProfileID       0x05 HanzoStrictPQ (HIPs canonical reservation)
 ```
 
 `AccountID` is the canonical wire identifier in TxAuthEnvelope
-(HIP-0086) and the Z-Chain identity rollup (HIP-0078). EVMAddress is
+(HIP-0086) and the Z-Chain identity rollup (Lux `LP-8030`). EVMAddress is
 emitted only by the EVM-compatibility adapter for read-side RPC and
 event log indexing; settlement is keyed by AccountID. The 48-byte
 length is chosen to match the `MinHashOutputBits = 384` profile pin
@@ -81,7 +81,7 @@ the single primitive.
 
 ## References
 
-- HIP-0077, HIP-0078, HIP-0079, HIP-0084 — strict-PQ stack.
+- `LP-7130`, `LP-8030`, `LP-2300`, HIP-0084 — strict-PQ stack.
 - NIST FIPS 204 — ML-DSA primitive.
 - NIST FIPS 202 + SP 800-185 — SHA-3 / cSHAKE / KMAC / TupleHash.
 - NIST SP 800-57 — Key Management.

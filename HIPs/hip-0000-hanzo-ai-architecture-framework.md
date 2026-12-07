@@ -62,7 +62,7 @@ map. Existing HIP numbers remain stable.
 | **Knowledge** | hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context accumulate organizational knowledge without creating application silos; a dedicated ontology owner remains outstanding | HIP-0522, HIP-1198, HIP-1260, HIP-0526, HIP-0026, HIP-0527 |
 | **Intelligence** | Enso routes, Kai returns structured decisions, Zen generates, and agents, tools and events execute under policy | HIP-0039, HIP-0510, HIP-1332, HIP-0009, HIP-0010, HIP-0300, HIP-1213, HIP-0132, HIP-1190, HIP-1347 |
 | **Execution** | hanzo cloud, inference, compute, storage and sandboxes provide durable and isolated execution | HIP-0117, HIP-1230, HIP-0043, HIP-0121, HIP-1342, HIP-1343, HIP-1325, HIP-1104, HIP-1165, HIP-1337, HIP-1146 |
-| **Coordination** | hanzo network owns authorized coordination, verification and proposed settlement; `$AI` remains subject to its protocol specification, deployment evidence and legal review | HIP-0024, HIP-0001, HIP-0096, HIP-0901, HIP-0097, HIP-1173 |
+| **Coordination** | hanzo network owns authorized coordination, verification (referencing `LP-5220`) and proposed settlement; `$AI` remains subject to its protocol specification, deployment evidence and legal review | HIP-0024, HIP-0001, HIP-0096, HIP-0097, HIP-1173 |
 
 ### Terminology and ownership
 
@@ -144,7 +144,7 @@ addresses, not a curriculum or release sequence.
 | Creative applications | [HIP-1406](./hip-1406-hanzo-creative-standard-library.md) · [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md) · [HIP-1416](./hip-1416-hanzo-design.md) · [HIP-1413](./hip-1413-hanzo-audio.md) | Shared editable resources, catalog, design and real-time processing; editor HIPs own their semantics. |
 | Business applications | [HIP-1048](./hip-1048-team.md) · [HIP-1107](./hip-1107-bot-runs-on-a-surface.md) · [HIP-1120](./hip-1120-crm-sales-pipeline.md) · [HIP-1220](./hip-1220-commerce-the-merchant-half.md) · [HIP-0903](./hip-0903-agentic-company.md) | Collaboration, durable agents, customer records, commerce and autonomous company policy. |
 | Infrastructure | [HIP-0117](./hip-0117-cloud-in-a-box.md) · [HIP-1104](./hip-1104-base-hosted-backend.md) · [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) · [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) · [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md) · [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) | Cloud, records, files, isolated execution and authorized fleet. |
-| Research and proof | [HIP-1333](./hip-1333-train-one-endpoint-for-training.md) · [HIP-1334](./hip-1334-research-unified-runtime.md) · [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) · [HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) · [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) · [HIP-1105](./hip-1105-benchmark-measurement-arena.md) | Training, reproducible experiments, evolution, scoped proof and measured performance. |
+| Research and proof | [HIP-1333](./hip-1333-train-one-endpoint-for-training.md) · [HIP-1334](./hip-1334-research-unified-runtime.md) · [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) · [HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) · [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) · [HIP-1105](./hip-1105-benchmark-measurement-arena.md) | Training, reproducible experiments, evolution, scoped proof and measured performance. |
 
 ## Ownership and decomplection
 
@@ -200,7 +200,7 @@ is not shipped because an adjacent component or its specification is ready.
 ## Research and network context
 
 The decentralized compute and settlement architecture is defined by
-[HIP-0024](./hip-0024-hanzo-sovereign-l1-chain-architecture.md), [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md), [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) and [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md). The current chain or token
+[HIP-0024](./hip-0024-hanzo-sovereign-l1-chain-architecture.md), [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md), [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) (`LP-5220`) and [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md). The current chain or token
 parameters and settlement status belong in their owning standards and actual
 release evidence, not this map. Registered devices are not equivalent to
 usable accelerator capacity. Research progression and evolutionary fitness

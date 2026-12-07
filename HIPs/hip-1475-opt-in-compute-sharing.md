@@ -6,7 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-12-03
-requires: HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, HIP-0135, HIP-0901, HIP-1000, HIP-1146, HIP-1325, HIP-1330, HIP-1343, HIP-1350, HIP-1403, HIP-1472, HIP-1473
+requires: HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, HIP-0135, HIP-1000, HIP-1146, HIP-1325, HIP-1330, HIP-1343, HIP-1350, HIP-1403, HIP-1472, HIP-1473, LP-5220
 ---
 
 # HIP-1475: Opt-In Compute Sharing — Voluntary Pools, Confidential TEE Tier, and Multi-Chain AI Capture
@@ -25,7 +25,7 @@ This document is a `Draft` specification. Section 3 separates existing shipped c
 
 Millions of personal workstations, laptops, homelabs, and developer GPU machines sit idle for most of every day, while open scientific research, open-source maintainers, students, and builders face persistent compute bottlenecks — and enterprises require verifiable hardware confidentiality before trusting decentralized infrastructure with private prompts or weights. Prior volunteer compute networks routinely broke user trust through silent background enrollment, opaque resource consumption, weak sandbox isolation, or blurred boundaries between personal credentials and third-party jobs.
 
-The Hanzo corpus already specifies the underlying building blocks: owned-machine sockets ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), linked desktops and credential boundaries ([HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)), BYO compute fleets ([HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md)), compute contribution rewards ([HIP-0096](./hip-0096-ai-compute-contribution-rewards.md)), omnichain Teleport bridging ([HIP-0102](./hip-0102-omnichain-bridge.md)), isolated sandboxes ([HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)), repository-bound author royalties ([HIP-1000](./hip-1000-author-royalty.md)), verified execution proofs ([HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md), [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and Mesh placement safety ([HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md)). What is needed is one normative user-consent, pool-routing, TEE-tier, isolation, and omnichain-capture contract that:
+The Hanzo corpus already specifies the underlying building blocks: owned-machine sockets ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), linked desktops and credential boundaries ([HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)), BYO compute fleets ([HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md)), compute contribution rewards ([HIP-0096](./hip-0096-ai-compute-contribution-rewards.md)), omnichain Teleport bridging ([HIP-0102](./hip-0102-omnichain-bridge.md)), isolated sandboxes ([HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)), repository-bound author royalties ([HIP-1000](./hip-1000-author-royalty.md)), verified execution proofs (`LP-5220`, [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and Mesh placement safety ([HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md)). What is needed is one normative user-consent, pool-routing, TEE-tier, isolation, and omnichain-capture contract that:
 
 1. Guarantees **default-off opt-in** with auditable consent, hard resource caps, and one-step pause/resume/revocation on every surface.
 2. Separates **four distinct contribution destinations** so a contributor who donates idle cycles to open science or open-source CI never accidentally opts into commercial resale, and vice versa.
@@ -242,7 +242,7 @@ Schedulers MUST enforce a hard, fail-closed separation between private/confident
 #### 6.1 Founding Core Provider, Not a Walled Garden
 
 1. **Hanzo org's internal compute and infrastructure** — backing `hanzo.ai`, `hanzo.app`, Zen, Kai, and Enso — operates as a **founding core provider and reference operator** inside the open Hanzo Network protocol, NOT a closed or exclusive walled garden.
-2. **Permissionless Hardware Participation**: Any individual, lab, organization, or datacenter operator can participate and mine useful AI using their own hardware — consumer GPUs, Apple Silicon, NVIDIA Blackwell `RTX PRO 6000`+ TEE-I/O workstations, or multi-node GPU clusters — under the same open protocol, verification gates ([HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md), [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and transparent metering rules as Hanzo's own fleet.
+2. **Permissionless Hardware Participation**: Any individual, lab, organization, or datacenter operator can participate and mine useful AI using their own hardware — consumer GPUs, Apple Silicon, NVIDIA Blackwell `RTX PRO 6000`+ TEE-I/O workstations, or multi-node GPU clusters — under the same open protocol, verification gates (Lux `LP-5220`, [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and transparent metering rules as Hanzo's own fleet.
 
 #### 6.2 Multi-Chain AI Capture and Omnichain Settlement
 
@@ -261,7 +261,7 @@ Live MPC/Teleport bridge entry points serving cross-chain AI capture and settlem
 - `https://bridge.zoo.network`
 - `https://bridge.pars.network`
 
-Settlement receipts MUST bind the verified execution proof digest ([HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) / [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), the contributor's chosen payout mode (`account_credit`, `direct_payout`, or `omnichain_bridge`), and the destination chain identifier before bridge release.
+Settlement receipts MUST bind the verified execution proof digest (`LP-5220` / [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), the contributor's chosen payout mode (`account_credit`, `direct_payout`, or `omnichain_bridge`), and the destination chain identifier before bridge release.
 
 ### 7. Open-Core & Sovereign Edition Boundary
 
@@ -276,7 +276,7 @@ No OSS binary in `hanzoai` may require commercial cloud connectivity to run priv
 
 ### 8. Verification, Honest Capacity Reporting, and Settlement
 
-1. **Verified Useful Work Only**: Contribution metrics, PoUI attribution ([HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), Confidential Compute multipliers, and `idle-resale` credits MUST bind to independently verified execution — PoAI proofs (`PoI`, `PoE`, `PoT` per [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md)), periodic QoS challenges ([HIP-0095](./hip-0095-qos-challenge-system.md)), remote TEE attestation quotes (§5), or deterministic sandbox completion receipts — never to self-reported idle uptime or unverified hardware claims.
+1. **Verified Useful Work Only**: Contribution metrics, PoUI attribution ([HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), Confidential Compute multipliers, and `idle-resale` credits MUST bind to independently verified execution — PoAI proofs (`PoI`, `PoE`, `PoT` per Lux `LP-5220`), periodic QoS challenges ([HIP-0095](./hip-0095-qos-challenge-system.md)), remote TEE attestation quotes (§5), or deterministic sandbox completion receipts — never to self-reported idle uptime or unverified hardware claims.
 2. **Honest Capacity Reporting**: Consistent with [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) and [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md), pool telemetry MUST report registered, online, eligible (`public` vs `confidential-tee-io`), leased, and actively executing worker counts separately from total installed clients. Testnet participation MUST NOT imply mainnet or fiat settlement.
 3. **Immutable Latch Ledger for `idle-resale` and Mining Settlement**: Following [HIP-1000](./hip-1000-author-royalty.md), every accrued earning MUST be recorded as an immutable ledger latch (`share_bps` up to `2000` bps / 20% base idle-resale share plus applicable attested TEE tier multiplier, metered basis, accrued amount) separately from disbursement (`account_credit`, `direct_payout`, or `omnichain_bridge`). Self-dealing (an org routing paid workloads to its own enrolled node to extract resale margin) MUST be excluded from resale accrual.
 
@@ -309,7 +309,7 @@ No OSS binary in `hanzoai` may require commercial cloud connectivity to run priv
 - [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md) — BYO Compute Fleet & Metered Billing
 - [HIP-0130](./hip-0130-open-core-split.md) — Open-Core Split — the Tenancy Line, the Composition Root, and Lazy Subsystems
 - [HIP-0135](./hip-0135-what-is-public.md) — What Is Public
-- [HIP-0901](./hip-0901-proof-of-ai-native-execution-proofs.md) — Proof of AI: Native Execution Proofs
+- Lux `LP-5220` — Proof of AI: Native Execution Proofs
 - [HIP-1000](./hip-1000-author-royalty.md) — Author — A Royalty Bound to a Repository
 - [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox — A Lease on Isolated Compute
 - [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) — Node — A Machine an Org Owns

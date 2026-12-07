@@ -4,31 +4,31 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:21ff3c99d6585b7d1eabeb31d9a00bd01d2de42520fc03af6c25df6b690c04e3",
+    "digest": "sha256:35bfdbed7f60cb118ceb7d5533e6010ddbf070fdf897075bc04c8aad87ed8e97",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 374,
+    "hip_count": 369,
     "status": {
-      "Draft": 119,
-      "Final": 238,
+      "Draft": 116,
+      "Final": 236,
       "Living": 17
     },
     "type": {
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 354
+      "Standards Track": 349
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 57,
+      "Core": 56,
       "Cryptography": 7,
       "Governance": 14,
-      "Infrastructure": 110,
+      "Infrastructure": 106,
       "Interface": 56,
       "Meta": 4,
       "Operator": 17,
@@ -36,15 +36,15 @@
       "Security": 16
     },
     "architecture_assignment": {
-      "category-inference": 276,
+      "category-inference": 272,
       "domain-mapping": 45,
-      "master-anchor": 53
+      "master-anchor": 52
     },
     "architecture_layers": {
       "application-environment": 90,
       "coordination": 18,
       "economic-production": 39,
-      "execution": 135,
+      "execution": 131,
       "hanzo": 60,
       "hanzo-os": 10,
       "intelligence": 16,
@@ -55,27 +55,27 @@
         "none": 4,
         "partial": 52,
         "shipped": 148,
-        "unassessed": 170
+        "unassessed": 165
       },
       "cpp": {
         "partial": 2,
         "shipped": 1,
-        "unassessed": 371
+        "unassessed": 366
       },
       "rust": {
         "none": 1,
-        "partial": 32,
+        "partial": 31,
         "shipped": 10,
-        "unassessed": 331
+        "unassessed": 327
       }
     },
-    "outstanding_review_hips": 374,
+    "outstanding_review_hips": 369,
     "targeted_review_issues": 49,
     "material_discrepancy_count": 15,
-    "dangling_reference_ids": 11,
-    "dangling_reference_occurrences": 20,
-    "dependency_cycle_count": 3,
-    "dependency_cycle_hips": 38,
+    "dangling_reference_ids": 15,
+    "dangling_reference_occurrences": 29,
+    "dependency_cycle_count": 2,
+    "dependency_cycle_hips": 35,
     "legacy_term_candidate_hips": 7
   },
   "mechanical_findings": {
@@ -85,12 +85,16 @@
       "HIP-0032": 1,
       "HIP-0055": 3,
       "HIP-0064": 1,
+      "HIP-0077": 1,
+      "HIP-0079": 2,
       "HIP-0112": 6,
       "HIP-1003": 1,
       "HIP-1068": 3,
       "HIP-1070": 1,
       "HIP-1071": 1,
-      "HIP-1300": 1
+      "HIP-1300": 1,
+      "HIP-1328": 4,
+      "HIP-1478": 2
     },
     "dependency_cycles": [
       {
@@ -137,14 +141,6 @@
           "0136",
           "0144"
         ]
-      },
-      {
-        "id": "cycle-03",
-        "hips": [
-          "0078",
-          "0079",
-          "0084"
-        ]
       }
     ]
   },
@@ -153,12 +149,12 @@
       "id": "tokenomics-supply-conflict",
       "severity": "P0",
       "owner": "Law",
-      "title": "Reconcile HIP-0001 2T supply with HIP-0901 1B subsidy before any settlement claim.",
+      "title": "Reconcile HIP-0001 2T supply with LP-5220 / HIP-1472 1B subsidy before any settlement claim.",
       "status": "todo",
       "task_plane": "tasks",
       "evidence": [
         "HIPs/hip-0001-ai-coin-hanzos-native-currency.md",
-        "HIPs/hip-0901-proof-of-ai-native-execution-proofs.md",
+        "HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md",
         "HIPs/hip-1418-hanzo-ai-application-catalog.md"
       ]
     },
@@ -3500,261 +3496,6 @@
       }
     },
     {
-      "hip": "HIP-0077",
-      "file": "HIPs/hip-0077-mesh-identity-gossip-and-payments.md",
-      "title": "Mesh Identity, Gossip & Payments (PQ)",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Infrastructure",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "unassessed"
-      },
-      "dependencies": [
-        "HIP-0001",
-        "HIP-0005",
-        "HIP-0007",
-        "HIP-0018",
-        "HIP-0069"
-      ],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": true,
-          "terminology": false,
-          "motivation": true,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": true,
-          "permissions": false,
-          "security": true,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": true,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "terminology",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "permissions",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0078",
-      "file": "HIPs/hip-0078-z-chain-pq-identity-rollup.md",
-      "title": "Z-Chain — Post-Quantum Identity & Attestation Rollup",
-      "status": "Draft",
-      "type": "Standards Track",
-      "category": "Infrastructure",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "unassessed"
-      },
-      "dependencies": [
-        "HIP-0005",
-        "HIP-0077",
-        "HIP-0079",
-        "HIP-0084"
-      ],
-      "dependency_cycle": "cycle-03",
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": true,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": true,
-          "semantics": false,
-          "state": true,
-          "events": false,
-          "identity": true,
-          "permissions": false,
-          "security": true,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": true,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "scope",
-          "ownership",
-          "dependencies",
-          "semantics",
-          "events",
-          "permissions",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": [
-          {
-            "id": "hip-0078-dependency-cycle",
-            "title": "Review dependency cycle semantics and ordering.",
-            "status": "todo",
-            "owner": "Doc",
-            "task_plane": "tasks",
-            "cycle_id": "cycle-03"
-          }
-        ]
-      }
-    },
-    {
-      "hip": "HIP-0079",
-      "file": "HIPs/hip-0079-q-chain-finality-blocks.md",
-      "title": "Q-Chain — Quasar Finality Block Standard",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Infrastructure",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "unassessed"
-      },
-      "dependencies": [
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0084"
-      ],
-      "dependency_cycle": "cycle-03",
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": true,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": true,
-          "implementation": false,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "implementation",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": [
-          {
-            "id": "hip-0079-dependency-cycle",
-            "title": "Review dependency cycle semantics and ordering.",
-            "status": "todo",
-            "owner": "Doc",
-            "task_plane": "tasks",
-            "cycle_id": "cycle-03"
-          }
-        ]
-      }
-    },
-    {
       "hip": "HIP-0084",
       "file": "HIPs/hip-0084-pulsar-m-dkg.md",
       "title": "Pulsar-M — Threshold ML-DSA DKG & Signing",
@@ -3772,13 +3513,13 @@
         "rust": "unassessed"
       },
       "dependencies": [
-        "HIP-0005",
+        "HIP-0005"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [
         "HIP-0077",
-        "HIP-0078",
         "HIP-0079"
       ],
-      "dependency_cycle": "cycle-03",
-      "dangling_references": [],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -3834,12 +3575,15 @@
         "terminology_candidates": [],
         "issues": [
           {
-            "id": "hip-0084-dependency-cycle",
-            "title": "Review dependency cycle semantics and ordering.",
+            "id": "hip-0084-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
             "status": "todo",
             "owner": "Doc",
             "task_plane": "tasks",
-            "cycle_id": "cycle-03"
+            "references": [
+              "HIP-0077",
+              "HIP-0079"
+            ]
           }
         ]
       }
@@ -3863,9 +3607,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0079",
         "HIP-0084"
       ],
       "dependency_cycle": null,
@@ -3945,9 +3686,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0079",
         "HIP-0084",
         "HIP-0085"
       ],
@@ -4028,7 +3766,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
         "HIP-0085",
         "HIP-0086"
       ],
@@ -4109,7 +3846,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
         "HIP-0084"
       ],
       "dependency_cycle": null,
@@ -4188,9 +3924,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0079",
         "HIP-0084"
       ],
       "dependency_cycle": null,
@@ -4497,9 +4230,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0079",
         "HIP-0084",
         "HIP-0085",
         "HIP-0086"
@@ -4735,9 +4465,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0079",
         "HIP-0084",
         "HIP-0085",
         "HIP-0086",
@@ -4822,9 +4549,6 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0077",
-        "HIP-0078",
-        "HIP-0079",
         "HIP-0084",
         "HIP-0085",
         "HIP-0086",
@@ -7775,7 +7499,8 @@
       "dangling_references": [
         "HIP-0028",
         "HIP-0029",
-        "HIP-0032"
+        "HIP-0032",
+        "HIP-1328"
       ],
       "review": {
         "status": "unassessed",
@@ -7838,7 +7563,8 @@
             "references": [
               "HIP-0028",
               "HIP-0029",
-              "HIP-0032"
+              "HIP-0032",
+              "HIP-1328"
             ]
           },
           {
@@ -12072,80 +11798,6 @@
       }
     },
     {
-      "hip": "HIP-0901",
-      "file": "HIPs/hip-0901-proof-of-ai-native-execution-proofs.md",
-      "title": "Proof of AI (PoAI) — Native Execution Proofs, Canonical Contract & Operator-LLM Governance",
-      "status": "Draft",
-      "type": "Standards Track",
-      "category": "Core",
-      "architecture_layers": [
-        "coordination"
-      ],
-      "architecture_assignment": "master-anchor",
-      "architecture_confidence": "high",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [
-        "HIP-0001",
-        "HIP-0005"
-      ],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": true,
-          "terminology": false,
-          "motivation": false,
-          "scope": true,
-          "ownership": true,
-          "dependencies": true,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": true,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": true,
-          "governance": true
-        },
-        "missing_section_candidates": [
-          "terminology",
-          "motivation",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
       "hip": "HIP-0902",
       "file": "HIPs/hip-0902-proof-of-code.md",
       "title": "Proof of Code — Consensus over Git Refs",
@@ -12164,7 +11816,7 @@
       },
       "dependencies": [
         "HIP-0005",
-        "HIP-0901"
+        "HIP-1472"
       ],
       "dependency_cycle": null,
       "dangling_references": [],
@@ -22293,87 +21945,6 @@
       }
     },
     {
-      "hip": "HIP-1328",
-      "file": "HIPs/hip-1328-forge-the-meta-code-host.md",
-      "title": "Forge — The Meta Code Host",
-      "status": "Draft",
-      "type": "Standards Track",
-      "category": "Infrastructure",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "unassessed"
-      },
-      "dependencies": [
-        "HIP-0106",
-        "HIP-0139",
-        "HIP-1114",
-        "HIP-1122",
-        "HIP-1232"
-      ],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": true,
-          "scope": false,
-          "ownership": true,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": true,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "scope",
-          "dependencies",
-          "interfaces",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
       "hip": "HIP-1330",
       "file": "HIPs/hip-1330-dev-the-agent-loop.md",
       "title": "Dev — The Agent Loop",
@@ -23847,12 +23418,15 @@
       "dependencies": [
         "HIP-0119",
         "HIP-1201",
-        "HIP-1328",
+        "HIP-1232",
         "HIP-1334",
-        "HIP-1342"
+        "HIP-1342",
+        "HIP-1472"
       ],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-1328"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -23904,7 +23478,18 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-1348-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-1328"
+            ]
+          }
+        ]
       }
     },
     {
@@ -29794,12 +29379,13 @@
     {
       "hip": "HIP-1472",
       "file": "HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md",
-      "title": "Decentralized Intelligence Factory and Proof of Useful Intelligence (PoUI)",
+      "title": "Hanzo Software Factory, Decentralized Intelligence Factory & PoUI",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core",
       "architecture_layers": [
-        "hanzo"
+        "hanzo",
+        "coordination"
       ],
       "architecture_assignment": "master-anchor",
       "architecture_confidence": "high",
@@ -29810,10 +29396,13 @@
       },
       "dependencies": [
         "HIP-0000",
+        "HIP-0036",
         "HIP-0096",
         "HIP-0097",
-        "HIP-0901",
+        "HIP-1000",
         "HIP-1103",
+        "HIP-1122",
+        "HIP-1232",
         "HIP-1400",
         "HIP-1401",
         "HIP-1402",
@@ -29822,7 +29411,10 @@
         "HIP-1418"
       ],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-1328",
+        "HIP-1478"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -29873,7 +29465,19 @@
           "licensing"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-1472-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-1328",
+              "HIP-1478"
+            ]
+          }
+        ]
       }
     },
     {
@@ -29895,7 +29499,6 @@
       },
       "dependencies": [
         "HIP-0014",
-        "HIP-0077",
         "HIP-0142",
         "HIP-0903",
         "HIP-1173",
@@ -30068,7 +29671,6 @@
         "HIP-0121",
         "HIP-0130",
         "HIP-0135",
-        "HIP-0901",
         "HIP-1000",
         "HIP-1146",
         "HIP-1325",

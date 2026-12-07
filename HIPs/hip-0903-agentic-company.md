@@ -455,7 +455,7 @@ mechanical fraction should run without people, so the human fraction is judgment
 
 - HIP-1312 — Company — The Formation Machine, the capability this argues for
 - HIP-0902 — Proof of Code, consensus over git refs
-- HIP-0901 — Proof of AI, native execution proofs
+- `LP-5220` / [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) — Proof of AI verification and PoUI execution
 - `apps/company/machine.go` — the formation machine, single source of truth
 - `apps/company/genesis.go` — equity genesis anchor, Hanzo L1 `36963`
 - `apps/captable`, `apps/legal`, `apps/treasury`, `apps/x402`

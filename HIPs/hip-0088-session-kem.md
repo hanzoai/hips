@@ -8,7 +8,7 @@ implementation-rust: none
 implementation-go: shipped
 author: Hanzo AI
 created: 2026-05-11
-requires: HIP-0005, HIP-0077, HIP-0084
+requires: HIP-0005, LP-7130, HIP-0084
 ---
 
 
@@ -18,7 +18,7 @@ requires: HIP-0005, HIP-0077, HIP-0084
 ## Abstract
 
 HIP-0088 locks the post-quantum session KEM under the strict-PQ
-profile. The ZAP wire handshake (HIP-0077) negotiates an `ML-KEM-768`
+profile. The ZAP wire handshake (`LP-7130`) negotiates an `ML-KEM-768`
 (FIPS 203, NIST PQ Cat 3) shared secret by default and `ML-KEM-1024`
 (Cat 5) for high-value sessions. One KEM family is admitted and it is
 ML-KEM; there is no hybrid mode to fall back to. The derived shared
@@ -31,7 +31,7 @@ keyed by `KMAC256` (SP 800-185) and produces the AEAD key for
 Path 12 of the LUX_STRICT_E2E_PQ coverage matrix is partial: LP-022
 (ZAP) is the wire protocol and LP-072 specifies ML-KEM as a primitive,
 but no spec mandates ML-KEM under strict-PQ at the handshake boundary.
-HIP-0077 references ML-KEM-768 informationally but does not lock the
+`LP-7130` references ML-KEM-768 informationally but does not lock the
 KEM-derived transport key path. Without HIP-0088, P2P session
 encryption can silently fall back to classical X25519, defeating the
 end-to-end PQ posture.

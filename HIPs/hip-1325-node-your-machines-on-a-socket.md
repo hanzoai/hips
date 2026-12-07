@@ -166,7 +166,7 @@ and heartbeat processing with bounded resource consumption and
 tenant isolation. Publish measured active/eligible worker counts,
 effective work throughput and failure rate, separately from total
 registered operators. Large enrollment goals are not capacity claims.
-Use HIP-0121 for fleet and billing and HIP-0901 for verified AI work.
+Use HIP-0121 for fleet and billing and HIP-1472 (`LP-5220`) for verified AI work.
 
 ## Rationale
 
