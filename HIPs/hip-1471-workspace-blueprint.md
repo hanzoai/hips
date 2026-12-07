@@ -792,6 +792,21 @@ change the schema or permit unknown fields in v1. A future machine-readable
 extension requires versioned schemas, validators and fixtures under §12–14;
 this profile does not establish new accepted v1 fields or served endpoints.
 
+#### 15.1 Full-stack estate references
+
+The workspace's approved revision may reference an authorized engineering
+estate from firmware and drivers through kernels, native runtime, cloud,
+intelligence and every relevant application, as profiled in HIP-1472.
+Use existing project, dependency/SBOM and artifact identities and explicitly
+declare target hardware, ownership, placement, allowed mutations and
+recovery constraints. Derive transitive qualification from the affected
+dependency graph. No workspace policy grants firmware flashing, host
+privilege, signing-key access or modification of the running verifier by
+implication. The local profile may propose candidates for unavailable
+hardware but must report qualification blocked until the required hardware
+and independent approval are available. This is a proposed composition
+profile, not an extension of the accepted v1 schema.
+
 ## Rationale
 
 **One document, not a set of per-component manifests.** Each component could
