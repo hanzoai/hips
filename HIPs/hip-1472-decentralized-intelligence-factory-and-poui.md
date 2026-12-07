@@ -294,6 +294,94 @@ Level 1 Product Fitness and Level 2 Evolutionary Fitness independently.
 A local test does not establish hosted or cross-platform conformance. This
 section is a target profile, not a claim of shipped end-to-end autonomy.
 
+#### 6.4 Full-stack evolutionary engineering — firmware to applications
+
+Factory MUST represent the complete authorized software dependency graph as
+an engineering and research estate, not only application repositories.
+Each component is mapped to its upstream source, license, version/digest,
+maintainer, owning repository, supported hardware/platforms, build inputs,
+dependents, qualification gates and recovery procedure. Reuse existing
+platform, repository, SBOM, Evidence, Research and catalog authorities;
+a component inventory is a projection over those records, not a second
+source of truth. The scope includes:
+
+- Open firmware, bootloaders and hardware initialization where source,
+  device authorization and recovery tooling are available.
+- Open-source device drivers, kernel modules, GPU compute kernels and
+  supported vendor interfaces.
+- Operating system kernels, schedulers, memory, filesystems, networking
+  and system libraries.
+- Toolchains, package/build systems, virtualization, containers and
+  independently enforced sandbox runtimes.
+- Native OS services, hanzod, Cloud, Base, storage, networking, IAM, KMS
+  and distributed infrastructure.
+- Engine, ML, Enso, Kai, Zen, Gen, training, inference and scientific tooling.
+- Every application in the canonical HIP-1418 catalog (99 applications),
+  shared frontend/SDK components and authorized customer projects.
+
+Continuously discover upstream changes, regressions, vulnerabilities,
+performance opportunities and compatibility drift. Generate bounded
+candidates, reproduce defects, build and test in isolated environments,
+evaluate cross-layer impact, qualify independently, and promote through
+the owner's existing release process. Track upstream contributions and
+rebase/retire downstream patches when accepted; preserve license notices,
+provenance and maintainer disclosure policies. Closed firmware, proprietary
+drivers and operating system components are external dependencies unless
+their owners authorize changes; optimize through supported interfaces.
+No permission to modify a third-party repository or device is implied.
+
+The dependency graph drives impact analysis: changes to a shared runtime,
+kernel, ABI or library MUST trigger qualification of affected consumers,
+rather than testing only the originating repository. Pin a known-good
+stack revision and record a complete build and dependency closure.
+Cross-layer candidates use the same immutable candidate and evidence
+contracts; coordinated release bundles bind compatible artifact versions,
+order, qualification and rollback. The application catalog remains the
+single owner of application identity and declared readiness. Report actual
+coverage per component and target, including unsupported and untested
+states; do not infer 99-app conformance from one smoke test.
+
+#### 6.5 Independent trust, recovery and self-hosting
+
+The operating Factory may develop candidate versions of itself, including
+Gen, Engine, hanzod, Cloud, toolchains and authorized system components,
+but MUST NOT let the candidate rewrite the running evaluator, sandbox
+enforcement, credentials, boot trust, release policy or recovery mechanism
+that judges it. Candidate changes to those components are evaluated in a
+separate trust domain and require independent owner authorization under
+the applicable policy. Preserve a pinned known-good evaluator, artifact
+store and recovery path outside candidate control; enforce least privilege,
+resource budgets, stop controls and signed, digest-bound release provenance.
+
+For kernel/driver/firmware work, start with static/build tests, emulation
+or disposable VMs; require authorized dedicated hardware-in-the-loop
+qualification for hardware-specific behavior. No production host flashing,
+kernel replacement or trust-root change from a research executor.
+Promotion to hardware requires owner-authorized maintenance, verified
+platform compatibility, signed artifacts, independently exercised recovery
+and rollback (or an explicit non-promotable state where safe recovery is
+unavailable). Respect vendor anti-rollback and secure-boot requirements;
+do not weaken them to enable experimentation. Staged rollout and fault
+testing precede broad deployment. A sole offline machine may propose and
+test candidates where isolation is adequate, but cannot certify missing
+hardware or independent failure domains.
+
+Qualification covers firmware boot/recovery, driver conformance and device
+stability, kernel ABI and resource/safety regression, native service and
+offline operation, model/tool correctness, application journeys and
+end-to-end interoperability. Measure task success, cost, performance,
+energy, reliability and security under matched conditions. Track research
+yield and successor research lift across layers without equating activity,
+test volume or benchmark optimization with useful improvement.
+
+A full-stack release claim requires evidence for every declared supported
+component/target and all affected dependency paths. A local Zen 7 + Gen
+installation may drive discovery, builds and experiments across the entire
+estate using pre-staged authorized source and tools; insufficient memory,
+compute, hardware or permissions MUST be recorded as blocked, not silently
+routed to the network. Optional distributed workers receive narrowly
+scoped jobs and artifacts under explicit placement and contribution grants.
+
 ## Rationale
 
 Defining one verification-first receipt contract (`PoUIReceipt`) across all eight mining classes achieves three design goals:
