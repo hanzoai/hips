@@ -164,6 +164,38 @@ Executable candidates MUST be compiled from an allowlisted typed representation 
 Expose equivalent manifest validation, seed, propose, evaluate-dispatch, observe, archive, checkpoint and resume operations in the shared Python and Rust research SDKs. Representation cache keys bind tenant/authorization, dataset and split digest, sample ID, preprocessing/tokenizer, model weights/layer, precision and runtime version; verify cache content digests, deny cross-split/tenant access and account for build/storage cost. Conformance fixtures MUST prove cache invalidation, deterministic lineage, invalid operator rejection, asynchronous replay, budget enforcement, lockbox noninterference and native artifact qualification. Publish versioned packages and schema compatibility fixtures; no implementation status is asserted by this specification.
 
 
+### 8. Factory infrastructure and organizational strategy profile (proposed)
+
+Extend the admissible mutation registry, subject to explicit organization
+policy, to candidate infrastructure topology/configuration, application
+artifacts, workflow definitions, resource allocation and bounded operating
+strategies. These are candidate artifacts only, not authority to mutate live
+resources. Reference the installed WorkspaceBlueprint revision (HIP-1471),
+project/platform and GitOps contracts, and Factory qualification (HIP-1472).
+Each candidate carries base revision, typed diff, permitted surface,
+dependency/artifact digests, resource and financial budgets, baseline, frozen
+evaluation gate and rollback reference. Reuse the existing candidate identity,
+archive and research records. A new surface requires a versioned registry and
+conformance fixtures before runtime admission.
+
+Infrastructure fitness measures actual availability, latency, cost per
+successful outcome, utilization, restore/failover RPO/RTO, security
+non-regression and policy compliance. Business fitness uses authorized,
+privacy-preserving outcomes; simulations and offline replays MUST be labeled
+as such, never treated as realized revenue or customer conversion.
+Sovereignty, tenant isolation, custody and spending limits are hard constraints,
+not optimization objectives that a higher score may outweigh. Do not mutate
+governance, grants, evaluation gates, verifier, audit or release authority.
+Candidate evaluation and authorized promotion are separate.
+
+A local Zen 7/Gen proposer and a local verifier may run on the same physical
+machine if execution, credentials, mutable state and evaluation custody
+remain independent; record this shared failure domain and do not claim
+independent infrastructure redundancy. An external model is not required.
+Where a gate requires a distinct operator or failure domain, the local runner
+must defer promotion rather than pretend that independence exists.
+Bound recursion and stop when budgets, policy, evidence or safety gates fail.
+
 ## Rationale
 
 Separating mutation surfaces from immutable qualification and sandbox boundaries prevents reward hacking and self-certification. Maintaining a Pareto-optimal population rather than a single champion preserves low-cost and low-latency operating points alongside peak-accuracy configurations. Making external attestations an optional extension keeps the core evolutionary protocol lightweight, deterministic, and deployable in any air-gapped or local environment.
