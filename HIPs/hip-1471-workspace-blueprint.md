@@ -765,6 +765,33 @@ disagreement is then fixed in this HIP.
 | Budget enforcement (§2.9) | specified, not built | hanzoai/commerce#85 |
 | `/v1/schema/<type>` served by the base plane (§2.6) | required here, not yet specified in HIP-1104 | HIP-1104 |
 
+### 15. Factory evolutionary operations profile (proposed extension)
+
+Factory (HIP-1472) composes an installed WorkspaceBlueprint revision with
+existing project/platform and GitOps resource references. The blueprint
+remains the workspace authority; project source and infrastructure remain
+owned by their existing contracts. No new workspace identity or state store.
+The profile MUST bind the approved workspace digest, project source/artifact
+digests, policy, budgets, placement and recovery constraints to every proposed
+change, and use the existing plan/apply/status/rollback lifecycle, stale-plan
+checks and stable resource keys.
+
+Local operation MUST allow a pinned, compatible open-weight generative model
+(e.g. Zen 7) selected directly via the native local AI service and Gen, without
+a hosted model or router dependency. Unsupported runtime capabilities are
+reported; no remote fallback. Provisioning and experimentation do not widen
+grants. Sovereign migration must honor deployment mode, effective policy,
+data residency, custody and verified recovery; moving a workload cannot change
+the identity of its tenant or bypass approval. Export excludes secrets and
+private state unless specifically authorized by the existing export rules.
+
+Evolutionary candidates reference immutable manifests, not editable live
+objects. An approved change becomes a new workspace revision through the
+existing upgrade/merge plan and independent qualification. Do not silently
+change the schema or permit unknown fields in v1. A future machine-readable
+extension requires versioned schemas, validators and fixtures under §12–14;
+this profile does not establish new accepted v1 fields or served endpoints.
+
 ## Rationale
 
 **One document, not a set of per-component manifests.** Each component could
