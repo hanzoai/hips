@@ -196,6 +196,29 @@ Where a gate requires a distinct operator or failure domain, the local runner
 must defer promotion rather than pretend that independence exists.
 Bound recursion and stop when budgets, policy, evidence or safety gates fail.
 
+#### 8.1 Cross-layer candidates and qualification
+
+The Factory mutation registry may include authorized source/configuration
+candidates for open firmware, bootloaders, drivers, compute kernels,
+OS kernels, toolchains, system libraries, isolation runtimes, native OS
+services, infrastructure, model/inference/training systems, shared
+application components and each catalog application. Apply HIP-1472
+sections 6.4–6.5. A candidate may span multiple owning repositories but
+must bind the exact base versions, dependency graph, typed changes,
+compatible artifact digests and rollback order. The immutable lineage
+and frozen gate cover the whole affected closure. Record unavailable
+hardware, platform restrictions and unsupported consumers as blockers.
+No promotion based solely on isolated microbenchmarks.
+
+The immutability boundaries in section 2 apply to the live trust domain.
+Research into better isolation, evaluation or recovery implementations may
+produce source candidates in a separate authorized environment; it MUST
+NOT modify the active enforcement or verifier. Independent governance
+qualifies such a change against a pinned known-good reference and explicit
+recovery evidence. Firmware and kernel changes must use appropriate
+emulation and hardware-in-the-loop gates; no agent-authorized live
+flashing, trust-root replacement or removal of recovery controls.
+
 ## Rationale
 
 Separating mutation surfaces from immutable qualification and sandbox boundaries prevents reward hacking and self-certification. Maintaining a Pareto-optimal population rather than a single champion preserves low-cost and low-latency operating points alongside peak-accuracy configurations. Making external attestations an optional extension keeps the core evolutionary protocol lightweight, deterministic, and deployable in any air-gapped or local environment.
