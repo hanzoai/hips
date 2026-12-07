@@ -200,6 +200,100 @@ Community and local-node participation in any intelligence mining class MUST be 
 
 Public announcements, dashboards, and documentation referencing the Decentralized Intelligence Factory or PoUI MUST cite verifiable `HIP-1103` receipts for any claimed capability or metric and MUST clearly distinguish live verified functionality from `Draft` protocol targets.
 
+### 6. Evolutionary infrastructure and autonomous organization profile (proposed)
+
+Factory (factory.hanzo.ai) is the engineering and science experience for every
+organization and project, including a fully local installation. It composes
+WorkspaceBlueprint (HIP-1471), platform projects (HIP-1230), GitOps (HIP-1122),
+guarded company operations (HIP-0903), Tasks (HIP-1062), evidence (HIP-1103),
+evolutionary candidates (HIP-1401) and scientific qualification (HIP-1403).
+It adds no second scheduler, resource controller, business ledger, identity
+authority or agent loop. Git is source authority; the service owners execute
+their own state transitions. Factory presents the resulting desired state,
+drift, plans, candidates, receipts, approvals, releases and recovery state.
+
+Two loops MUST remain distinct: reconciliation restores approved desired state;
+evolution proposes a new desired state, tests it against a frozen baseline,
+qualifies it independently and promotes it only under authorized policy.
+Continuous operation requires durable Tasks/Flow supervision, event deduplication,
+bounded retries, concurrency and spending limits, leases, checkpoints, pause and
+kill controls. An agent may run autonomously within preapproved bounded policies;
+security, custody, evaluation and release authority are outside the agent's control.
+
+#### 6.1 Native local Factory execution
+
+The local OS profile uses hanzod to supervise the native Cloud composition,
+including embedded Base, native inference (Engine) and the shared Gen harness.
+A pinned, supported Zen 7 checkpoint MAY be selected directly for generation
+through the local registered /v1/ai service. No Enso routing service, hosted
+model, external API key, remote Factory login, blockchain, or mandatory
+Node.js/Python backend is required for the qualified local execution profile.
+Gen consumes native capabilities and independently enforced Visor or a
+qualified platform sandbox. Existing policy and IAM enforce authority even
+when only one local model is present; Kai or Enso may be used when configured,
+but neither is a prerequisite for offline engineering or research. No cloud
+fallback on failure. Unsupported models, tool protocols or isolation profiles
+fail explicitly. The local UI and hosted factory.hanzo.ai consume the same
+registered REST/ZAP operations, with placement and authority explicit; a
+disconnected local installation operates without the public hostname.
+
+Repositories, artifacts, build cache, model weights, dependency packages,
+research records and qualification fixtures needed for offline execution MUST
+be pre-staged and digest-verified. Local Git, CI and deployment use the same
+capability contracts or explicitly report unavailable operations. Synchronizing
+a local branch or research result to a hosted Factory requires an explicit
+grant; private code, logs, datasets and credentials never synchronize by default.
+A reconnect MUST NOT silently switch executor or export historical records.
+
+#### 6.2 Organization and sovereign infrastructure
+
+A workspace binds versioned project manifests, service dependencies,
+data owners, workload identities, placement constraints, SLOs, budgets,
+recovery objectives and business workflows to its approved revision.
+The organization authorizes objectives and admissible mutation surfaces.
+The runtime derives tenant identity from the validated principal.
+Factory supports websites, applications, SaaS and stores as compositions of
+existing capabilities, not special backends.
+
+Sovereign migration inventories data, credentials, DNS, dependencies, contractual
+constraints and recovery behavior. Evaluate only allowed jurisdiction, custody,
+egress and provider placements. Verify encrypted export/import, restore,
+replication, data integrity, independent failure domains, fencing/single-writer
+semantics, traffic cutover, measured RPO/RTO and rollback. Do not release the
+old environment or irreversibly delete data until authorized and the recovery
+window closes. Two replicas on one failure domain do not prove redundancy.
+Third-party dependencies that cannot be migrated remain explicit blockers.
+
+Trials run against isolated synthetic or authorized replayed workloads.
+Security checks require scope and authorization. Production credentials,
+personal data, live payments and customer communications are not experimental
+inputs by default. External publication or contribution settlement is opt-in.
+Retain failed experiments and negative results. Reuse HIP-1403 research objects
+and HIP-1401 candidate lineage; do not invent Factory-specific claim stores.
+
+#### 6.3 Promotion and measurable completion
+
+Promotion binds the exact base revision, candidate artifact, frozen gate,
+approved plan, execution authorization and rollback artifact. Revalidate
+policy, budget, lease and current state before apply. Respect HIP-1122's
+existing deployment authorization; an agent MUST NOT be given SuperAdmin to
+work around it. Low-risk changes may promote under preauthorized guarded
+transitions only after all required checks pass. High-risk changes including
+custody, payment, irreversible data deletion, jurisdiction changes and material
+security policy changes require the governing owner's explicit approval.
+Pause or roll back on adverse SLOs or invalidated evidence.
+
+Release qualification MUST demonstrate on a clean offline local installation:
+a pinned Zen 7 model, native Gen execution with actual multi-turn tool use,
+an isolated code change, test, independent review and local deployment; an
+experiment with pre-registration, candidate evaluation and independent clean
+replication; a failed candidate refused promotion; a crash/restart with
+durable recovery; verified rollback; denied cross-tenant/unauthorized effects;
+and no required remote service or interpreted backend daemon. Measure
+Level 1 Product Fitness and Level 2 Evolutionary Fitness independently.
+A local test does not establish hosted or cross-platform conformance. This
+section is a target profile, not a claim of shipped end-to-end autonomy.
+
 ## Rationale
 
 Defining one verification-first receipt contract (`PoUIReceipt`) across all eight mining classes achieves three design goals:
