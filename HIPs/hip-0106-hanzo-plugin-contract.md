@@ -699,6 +699,14 @@ contract in its manifest and `zip.Module` surfaces the schema; until then a rout
 whose contract IS known belongs in a typed op with the module as an
 implementation detail behind it.
 
+The optional language adaptors in §5 do not authorize mandatory
+Node.js/Python backend servers for first-party apps. The native OS
+composition profile (HIP-1414) requires the native Cloud host and embedded
+Base; interpreted extensions and user workloads are optional, explicitly
+admitted, and subject to their qualified isolation profile. A soft or
+single-tenant adaptor MUST NOT be advertised as a hardened multi-tenant
+sandbox. Preserve the standalone native plugin contract in §10.
+
 ### §6 Identity and tenancy — non-negotiable
 
 1. A plugin MUST NOT read a tenant from caller-supplied input. There MUST be no

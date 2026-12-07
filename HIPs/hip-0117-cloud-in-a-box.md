@@ -155,6 +155,24 @@ edge routing standard of HIP-0068. **Shipped:** the chart exists in-tree at
   stand up the cluster, replicate the SQLite/ZapDB state (HIP-0107 /
   HIP-0302), repoint DNS. No schema rewrite, no "export".
 
+### Native application backend profile
+
+For local native application profiles (HIP-1414), the user-level
+`hanzod` supervisor owns startup, readiness, shutdown, upgrade and recovery
+of the pinned native Cloud binary. Cloud remains the Go service composition;
+it MUST NOT be reimplemented as a parallel Rust service plane. Base is
+embedded per HIP-1104; no standalone Base, Node.js/Next.js or Python backend
+process is a mandatory first-party application dependency. Existing native
+datastore, orchestrator and isolation subprocesses remain governed by the
+mode requirements above. Optional third-party workloads are not backend
+dependencies.
+
+One service registry and the same typed REST/ZAP operation contract apply
+in all placements (HIP-0119/0128). Operational probes and service readiness
+must distinguish healthy processes from unavailable required dependencies.
+No silent remote fallback. Release claims require actual process-tree and
+functional tests under the native profile, not the existence of a binary.
+
 ## References
 
 - HIP-0106 — Cloud — Unified Hanzo Binary (the artifact all three

@@ -156,6 +156,26 @@ conformant by falling back to another profile without consent.
 A component claiming Phase II conformance MUST pin HIP-1401/1403 and HIP-1334 revisions and report test evidence for its specific role: shared SDK parity and canonical genomes; controller recovery and fencing; dataset custody and sealed evaluation; resource accounting; native runtime qualification; typed executable sandbox; or Science evidence projection. Report partial support explicitly. A complete campaign conformance receipt binds all roles, versioned artifacts, test results, and the applicable release gate. The existence of a HIP, manifest entry, pilot result or passing unit tests alone MUST NOT be interpreted as deployed end-to-end conformance. No candidate or meta-controller may rewrite this profile or the verification authority.
 
 
+### 7. Native backend conformance profile
+
+A first-party release claiming native backend conformance (HIP-1414)
+MUST provide evidence for its actual installed artifact and supported
+platform: clean-machine start without Node.js or Python installed; process
+tree and executable identities proving no mandatory Node/Python backend
+or standalone Base server; hanzod lifecycle and embedded Cloud/Base
+functional persistence; registered REST/ZAP parity; local-only no-egress
+execution; denied cross-tenant, filesystem, network and credential access;
+worker crash recovery, upgrade and rollback. For Bot, also prove native
+channel and run lifecycle parity (HIP-1107). Exercise both permitted and
+denied effects from shell-first and structured agent tool profiles; a model
+benchmark cannot substitute for isolation testing.
+
+Report profile-level partial or unavailable states and any transitional
+legacy workers explicitly. A migration build that still requires such a
+worker cannot claim native backend conformance. Link evidence to artifact,
+configuration, platform and test digests. No unsupported profile inherits
+another profile's passing result.
+
 ## Rationale
 
 Centralizing the specification manifest as `standard.json` in `hanzoai/hips` preserves the single-source-of-truth invariant established across the HIP corpus (`vocabulary.json`, `HIPs/*.md`) while giving automated Harness, Engine, and Evolution tooling a stable, parseable contract. Separating the root specification manifest from per-component conformance manifests avoids coupling the specification repository to individual component release cadences.
