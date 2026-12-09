@@ -18,7 +18,7 @@ requires: HIP-0519
 Three tiers, each holding one concern, each horizontally scalable:
 
 ```
-  DO LB ──▶ ingress          TLS termination. Decides nothing.
+  DO LB ──▶ ingress          TLS termination, L4/L7 routing and failover.
         ──▶ gateway          THE EDGE: JWT verify, authz, rate limit.
         ──▶ cloud            Serves ANY request through the plugin framework.
                   └── ZAP over UDS ──▶ plugins (lazy, capabilities)
@@ -35,7 +35,7 @@ writer.
 
 ### The tiers
 
-**Ingress** terminates TLS and forwards. It holds no identity, mints no header,
+**Ingress** terminates TLS, routes L4/L7 traffic, and pins stateful connections to the authorized writer published by Hanzo Consensus (HIP-0125). It holds no identity, mints no header,
 makes no authorization decision. Any replica serves any request.
 
 **Gateway** is the edge (HIP-0519): it strips client-supplied identity, verifies
@@ -52,16 +52,16 @@ A per-org store has one writer, so two replicas must never open one org's store.
 The request therefore goes to the replica that owns the entity:
 
 ```
-  replica = rendezvous(entity, live replicas)
+  candidate = rendezvous(entity, eligible replicas)
+  writer = consensus.owner(entity)
 ```
 
-Highest-Random-Weight (rendezvous) hashing, not modulo: adding or removing a
+Rendezvous hashing proposes placement; the committed ownership epoch is authoritative. Highest-Random-Weight hashing, not modulo: adding or removing a
 replica moves only the keys that must move, rather than reshuffling every key.
 
 The entity is the **owner of the store being written** — the org for per-org
 data, the user or writer where the store is finer. It is read from the identity
-the edge already minted, so pinning costs no lookup and cannot disagree with
-the tenancy decision.
+the edge already minted, so pinning cannot disagree with tenancy; the route uses a watched, valid ownership record. A hash or cached route alone never authorizes a write.
 
 **Pinning is a ROUTING property, never an authorization one.** A request that
 reaches the wrong replica must be forwarded or refused, never served from a
@@ -123,6 +123,8 @@ Every change deploys natively through **cd.hanzo.ai**. No hand-applied
 manifests: a resource applied by hand is one git and the cluster can disagree
 about, with nothing to detect the drift. HIP-0519 records two network policies
 that are inert for exactly that reason.
+
+The standalone HA proxy is a migration component only. Consolidate its protocol-aware routing into Ingress after parity tests; Gateway remains the stateless identity boundary and Cloud owns plugin routes. Follow HIP-0125 for fencing and promotion.
 
 ## Security Considerations
 
