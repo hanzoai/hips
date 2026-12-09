@@ -209,19 +209,27 @@ Community contributors MAY bring permitted local or remote model integrations an
 
 Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for authorized defensive security engineering, with reusable capabilities across the fleet. Its owning HIP and stable ID MUST be established through the catalog review process. Consolidating Transcribe into shared Voice/Sound/Podcast capabilities is a candidate way to retain 99 initial active applications; preserve Transcribe's existing HIP, identifier and compatibility routes. No membership or numbering change is authorized by this draft alone.
 
-### 12. Mission and public language (proposed)
+### 12. Mission, capability composition and public language (proposed)
 
-**Open Intelligence. Own your intelligence. One AI platform. Everything you do.**
+Public campaigns and audience-specific navigation MAY group existing capabilities by user outcomes. Campaign names, slogans and presentation groupings are non-normative and MUST NOT introduce service names, API namespaces, application identities, entitlement tiers or protocol authorities. The canonical catalog and owning HIPs remain authoritative.
 
-Create, Build, Share describes the customer journey across the existing application catalog, not three new products. Create with the creative suite; build applications, agents and software with the developer suite and Software Factory; share authorized outputs and reusable work through existing publication and collaboration surfaces.
+A business journey can compose the following existing capabilities:
 
-Public product reveals and documentation SHOULD connect this journey to vertically integrated intelligence: Enso routing, Kai decisions, Zen open-weight models, and local or hosted execution. API, MCP and SDK examples MUST use existing canonical contracts and scoped credentials. The catalog is a 99-application specification, not proof that all entries are live; product pages MUST derive availability from the release evidence registry, and label preview or proposed workflows accordingly.
+- **Build:** Company formation (HIP-1312), software production (HIP-1472), agentic operations (HIP-0903), creative applications, product design and merchant storefronts (HIP-1220).
+- **Finance:** payments (HIP-0018), double-entry accounting (HIP-1001), Treasury (HIP-1221), CapTable (HIP-1111), Fundraise (HIP-1460), Finance (HIP-1461), and authorized agentic commerce (HIP-1223).
+- **Grow:** CRM (HIP-1120), paid advertising (HIP-1100), campaigns (HIP-1110), content (HIP-1116), lifecycle marketing (HIP-1136), commerce (HIP-1220), marketplace listings (HIP-1137) and existing analytics.
 
-The Software Factory (HIP-1472) builds, tests and deploys software. Physical AI datacenters and compute infrastructure are distinct capabilities. Private deployment claims MUST specify the actual tested environment and whether network access or external inference is required.
+These are illustrative business outcomes, not a new taxonomy or a required marketing slogan. Personal, creative, research and developer journeys continue to use the same catalog and contracts.
 
-The mission is to enable people and authorized agents to co-create and improve intelligence through verifiable contributions. Co-ownership and superintelligence describe the long-term open-network ambition, not attained capabilities, guaranteed rewards or equity rights. Publication and remix MUST respect authorization, asset licenses, attribution, privacy and moderation; no private artifact, credential or customer data may become public by default. Existing contribution, settlement and entitlement authorities remain distinct.
+Digital product offerings, licenses, subscriptions and metered access use existing Commerce, billing, licensing and marketplace authorities. Fundraising, securities or other regulated offerings MUST remain separate from ordinary commerce; permitted issuance, transfer, custody, investor eligibility, disclosure, jurisdiction, compliance and settlement MUST be determined by the relevant authorized provider and owning protocol. Hanzo's compute-resource DEX (HIP-0008) does not authorize arbitrary securities trading. Lux settlement and exchange integrations consume their owning LPs by reference. No public listing, trade, liquidity, reward or financial return is implied by a catalog entry or contribution receipt. Agents propose actions; authorized guarded state machines accept them.
 
-Public positioning SHOULD preserve the existing Founders offer and use hanzo.blog for editorial research and hanzo.university for education; technical references and reproducible examples belong in docs.hanzo.ai. Every tutorial SHOULD identify prerequisites, exact commands or documented UI paths, expected outputs, verification and cleanup; release claims MUST be supported by receipts for the exact revision and environment.
+Public product reveals and documentation SHOULD explain how applications compose with Enso routing, Kai decisions, Zen open-weight models and local or hosted execution. API, MCP and SDK examples MUST use existing canonical contracts and scoped credentials. Product pages MUST derive availability from release evidence and distinguish catalog entries, previews and live workflows.
+
+The Software Factory (HIP-1472) builds, tests and deploys software. Physical AI datacenters and compute infrastructure are distinct capabilities. Private deployment claims MUST specify the actual tested environment and external dependencies.
+
+The mission is to enable people and authorized agents to co-create and improve intelligence through verifiable contributions. Co-ownership and superintelligence are long-term open-network ambitions, not attained capabilities, guaranteed rewards or equity rights. Publication and remix MUST respect authorization, asset licenses, attribution, privacy and moderation. Existing contribution, settlement and entitlement authorities remain distinct.
+
+Technical references and reproducible examples belong in docs.hanzo.ai; editorial and educational material can use hanzo.blog and hanzo.university. Tutorials SHOULD identify prerequisites, documented operations, expected outputs, verification and cleanup; release claims MUST be supported by receipts for the exact revision and environment.
 
 ### 13. Decentralized useful-work coordination (proposed)
 
