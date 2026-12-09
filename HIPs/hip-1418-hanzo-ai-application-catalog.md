@@ -211,13 +211,17 @@ Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for aut
 
 ### 12. Mission and public language (proposed)
 
-**Hanzo — The Factory for Decentralized Intelligence.**
+**Open Intelligence. Own your intelligence. One AI platform. Everything you do.**
 
-**Collective growth towards superintelligence.**
+Create, Build, Share describes the customer journey across the existing application catalog, not three new products. Create with the creative suite; build applications, agents and software with the developer suite and Software Factory; share authorized outputs and reusable work through existing publication and collaboration surfaces.
 
-Open Intelligence is the master-brand philosophy; autonomous intelligence is the execution capability; decentralized intelligence is the architecture of participation; collective intelligence is the shared outcome. Co-imagination, co-creation and co-evolution describe the community process. The mission is to enable humans and authorized autonomous agents to collectively improve useful intelligence, applications, models, infrastructure and scientific methods through verifiable contributions.
+Public product reveals and documentation SHOULD connect this journey to vertically integrated intelligence: Enso routing, Kai decisions, Zen open-weight models, and local or hosted execution. API, MCP and SDK examples MUST use existing canonical contracts and scoped credentials. The catalog is a 99-application specification, not proof that all entries are live; product pages MUST derive availability from the release evidence registry, and label preview or proposed workflows accordingly.
 
-Public positioning SHOULD preserve the customer-facing Open Intelligence brand and the exact Founders offer, while the Factory unifies Hanzo AI, Hanzo OS, Cloud, Network, Dev, Science, Cyber capabilities and all 99 application communities. The public community and DAO experience SHOULD make Use, Build, Govern, Power and Discover accessible without requiring cryptocurrency participation. "Collective growth towards superintelligence" expresses a research ambition, not an attained intelligence level, promised trajectory, guaranteed outcome or unrestricted recursive autonomy. Progress MUST be supported by qualified evidence, independent evaluation, governed resource budgets and human-authorized release policies. Neither software membership nor contribution reputation confers economic or governance rights.
+The Software Factory (HIP-1472) builds, tests and deploys software. Physical AI datacenters and compute infrastructure are distinct capabilities. Private deployment claims MUST specify the actual tested environment and whether network access or external inference is required.
+
+The mission is to enable people and authorized agents to co-create and improve intelligence through verifiable contributions. Co-ownership and superintelligence describe the long-term open-network ambition, not attained capabilities, guaranteed rewards or equity rights. Publication and remix MUST respect authorization, asset licenses, attribution, privacy and moderation; no private artifact, credential or customer data may become public by default. Existing contribution, settlement and entitlement authorities remain distinct.
+
+Public positioning SHOULD preserve the existing Founders offer and use hanzo.blog for editorial research and hanzo.university for education; technical references and reproducible examples belong in docs.hanzo.ai. Every tutorial SHOULD identify prerequisites, exact commands or documented UI paths, expected outputs, verification and cleanup; release claims MUST be supported by receipts for the exact revision and environment.
 
 ### 13. Decentralized useful-work coordination (proposed)
 
