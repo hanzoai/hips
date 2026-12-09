@@ -4,6 +4,10 @@
 
 Hanzo Improvement Proposals (HIPs) are the primary mechanism for proposing new features, gathering community input, and documenting design decisions for the [Hanzo AI](https://hanzo.ai) ecosystem. This process ensures that changes to the Hanzo platform are transparently reviewed and achieve community consensus before implementation.
 
+## Infrastructure coordination
+
+[HIP-0125](HIPs/hip-0125-consensus-plugin-placement-platform.md) defines Hanzo Consensus (native Quasar coordination), Hanzo Kine (Kubernetes compatibility), and Hanzo HA (a system property). [HIP-0520](HIPs/hip-0520-serving-topology.md) defines the separate Ingress, Gateway and Cloud serving planes. The proposed consensus repository extraction is not yet shipped.
+
 ## What is a HIP?
 
 A Hanzo Improvement Proposal (HIP) is a design document that provides information to the Hanzo community about a proposed change to the system. HIPs serve as the formal pathway to introduce improvements and build agreement on their adoption. They are used for:
