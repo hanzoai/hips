@@ -28,7 +28,7 @@ rides on.
 
 ## Coordination contract
 
-Hanzo Consensus (HIP-0125) owns authoritative entity-group placement and writer epochs. Rendezvous hashing may propose placement but cannot grant authority. Promotion requires prior-writer fencing and sufficient replica durability for the declared RPO; routing follows the committed, active owner. This is distinct from data replication.
+Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`, HIP-0125) owns authoritative entity-group placement and writer epochs. Rendezvous hashing in `hanzoai/ha` proposes placement preferences only; Quasar/Kine coordination provides fenced writer ownership. Promotion requires prior-writer fencing and sufficient replica durability for the declared RPO; routing follows the committed, active owner. This is distinct from data replication.
 
 ## Specification
 

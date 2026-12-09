@@ -35,7 +35,7 @@ writer.
 
 ### The tiers
 
-**Ingress** terminates TLS, routes L4/L7 traffic, and pins stateful connections to the authorized writer published by Hanzo Consensus (HIP-0125). It holds no identity, mints no header,
+**Ingress** (`hanzoai/ingress`) terminates TLS, routes L4/L7 traffic, and pins stateful connections to the authorized writer published by Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`, HIP-0125). It holds no identity, mints no header,
 makes no authorization decision. Any replica serves any request.
 
 **Gateway** is the edge (HIP-0519): it strips client-supplied identity, verifies
@@ -52,11 +52,11 @@ A per-org store has one writer, so two replicas must never open one org's store.
 The request therefore goes to the replica that owns the entity:
 
 ```
-  candidate = rendezvous(entity, eligible replicas)
-  writer = consensus.owner(entity)
+  candidate = ha.Owner(entity, eligible replicas)   // HRW placement preference only
+  writer    = quasar.Owner(entity)                  // fenced writer ownership
 ```
 
-Rendezvous hashing proposes placement; the committed ownership epoch is authoritative. Highest-Random-Weight hashing, not modulo: adding or removing a
+Rendezvous (HRW) hashing in `hanzoai/ha` proposes placement preferences only; Quasar/Kine coordination provides the authoritative fenced ownership epoch. Highest-Random-Weight hashing, not modulo: adding or removing a
 replica moves only the keys that must move, rather than reshuffling every key.
 
 The entity is the **owner of the store being written** — the org for per-org
@@ -124,7 +124,7 @@ manifests: a resource applied by hand is one git and the cluster can disagree
 about, with nothing to detect the drift. HIP-0519 records two network policies
 that are inert for exactly that reason.
 
-The standalone HA proxy is a migration component only. Consolidate its protocol-aware routing into Ingress after parity tests; Gateway remains the stateless identity boundary and Cloud owns plugin routes. Follow HIP-0125 for fencing and promotion.
+`hanzo-ha-proxy` is transitional and is being retired and absorbed into `hanzoai/ingress`. Consolidate its protocol-aware routing and consensus-backed writer pinning into `hanzoai/ingress` after parity tests; Gateway remains the stateless identity boundary and Cloud owns plugin routes. Follow HIP-0125 for fencing and promotion.
 
 ## Security Considerations
 

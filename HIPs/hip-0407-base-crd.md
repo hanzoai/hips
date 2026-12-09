@@ -15,7 +15,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `Base` CRD (renamed from `BaseApp` in v0.3.0) models a Hanzo Base distribution app: a stateful, writer-elected, single-leader workload backed by `hanzoai/base`. Base is the embedded-SQLite-with-replication runtime that powers the Hanzo Base PaaS (HIP-038). Each `Base` CR runs as a StatefulSet with a Quasar consensus writer election; Hanzo Consensus grants writer ownership and fencing epochs (HIP-0125); Ingress or the trusted Cloud entity dispatcher routes writes to that writer, while reads follow the declared consistency policy. The storage mutation boundary rejects stale writers. Gateway remains the stateless identity boundary.
+The `Base` CRD (renamed from `BaseApp` in v0.3.0) models a Hanzo Base distribution app: a stateful, writer-elected, single-leader workload backed by `hanzoai/base`. Base is the embedded-SQLite-with-replication runtime that powers the Hanzo Base PaaS (HIP-038). Each `Base` CR runs as a StatefulSet with native Quasar consensus writer election via Hanzo HA (`hanzoai/ha`, `github.com/luxfi/consensus/protocol/quasar`), which grants writer ownership and fencing epochs (HIP-0125); `hanzoai/ingress` or the trusted Cloud entity dispatcher routes writes to that writer, while reads follow the declared consistency policy. The storage mutation boundary rejects stale writers. Gateway remains the stateless identity boundary.
 
 ## Specification
 
