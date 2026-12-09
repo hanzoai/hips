@@ -30,6 +30,10 @@ Specifies how all Hanzo Base-powered services achieve durable state persistence 
 1. **SQLite** (WAL-based) — used by Base services (IAM, KMS, ATS, BD, TA, Tasks)
 2. **ZapDB** (incremental backup) — used by high-throughput KV workloads (Gateway session cache, PubSub durable queues, Insights event buffer)
 
+## Coordination contract
+
+HIP-0125 defines Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`), writer grants and fencing; `hanzoai/kine` is retained as its Kubernetes compatibility adapter. Replication and encrypted mirrors remain the data plane. An asynchronous S3 mirror does not prove zero RPO or fence local acknowledged writes; enforce ownership at the mutation boundary and qualify restore and promotion separately. A live three-node 2/3 CFT deployment does not establish the seven-voter 5/7 BFT profile.
+
 ## Specification
 
 ### Components

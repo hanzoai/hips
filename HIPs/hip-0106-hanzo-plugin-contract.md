@@ -94,6 +94,10 @@ on the same import.
 Both are removed by the same move: state the contract in terms of `zip`, make the
 plugin declare its own routing, and let the host discover instead of transcribe.
 
+## Distributed placement
+
+HIP-0125 governs Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`) ownership, fencing and placement for isolated plugin processes; HIP-0520 governs Ingress/Gateway/Cloud serving topology. Rendezvous hashing in `hanzoai/ha` proposes placement preferences only; Quasar/Kine coordination provides fenced writer ownership. The former in-process `cloud.Register` API is not required. Plugin route discovery is independent of writer grants; a route does not authorize a write. Each stateful plugin must integrate and qualify its own durability and fencing contract before claiming HA.
+
 ## Specification
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted
