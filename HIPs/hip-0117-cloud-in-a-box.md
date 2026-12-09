@@ -101,8 +101,7 @@ For bare metal / VM fleets with no existing Kubernetes:
    verifies its checksum before executing anything. The pin lives in
    the cloud release, so `cloud` version N always bootstraps a known
    orchestrator version — reproducible clusters, no `latest`.
-2. **Bootstrap.** Install/start k3s (server on the first node;
-   `cluster join` adds agents), write the kubeconfig.
+2. **Bootstrap.** Establish independent Hanzo Consensus durable state and authenticated membership for HA profiles (HIP-0125); expose the Kine etcd-compatible adapter before starting dependent k3s servers. For single-node mode use the local substrate. Write the kubeconfig.
 3. **Install the operator.** Apply `hanzoai/operator` and the
    `services.hanzo.ai` CRDs (HIP-0400 family).
 4. **Reconcile.** Apply the deployment's CRs; the operator pulls
@@ -111,9 +110,7 @@ For bare metal / VM fleets with no existing Kubernetes:
    From here on, day-2 is GitOps against CRs — `cluster init` is a
    bootstrapper, not a parallel management plane.
 
-HA and scale-out are properties of this mode: multiple nodes, replica
-counts on CRs, and the durable Quasar/ZapDB substrate shape from
-HIP-0106.
+HA and scale-out follow HIP-0125: native Quasar coordination through Hanzo Consensus, Kine as adapter, storage-native replication, fenced promotion and Operator reconciliation. Replica counts alone do not constitute HA. The standalone HA proxy is transitional; Ingress is the consolidation target. This is the target contract, not a claim of complete implementation.
 
 **Airgapped variant:** an optional **`cloud-fat`** build `go:embed`s
 the pinned k3s binary for networks that cannot fetch. It is a separate
