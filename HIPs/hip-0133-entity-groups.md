@@ -26,6 +26,10 @@ This HIP defines group identity, placement, durability, caching, splitting, prom
 cross-group semantics. HIP-0120 §6 defines the local access plane (ZAP over UDS) this
 rides on.
 
+## Coordination contract
+
+Hanzo Consensus (HIP-0125) owns authoritative entity-group placement and writer epochs. Rendezvous hashing may propose placement but cannot grant authority. Promotion requires prior-writer fencing and sufficient replica durability for the declared RPO; routing follows the committed, active owner. This is distinct from data replication.
+
 ## Specification
 
 ### §1 The physical model
