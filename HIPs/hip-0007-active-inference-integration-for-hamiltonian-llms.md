@@ -611,6 +611,17 @@ The following are primary research inputs, not implementation or performance cla
   are candidate frozen encoders; their model-specific revisions, licenses, memory,
   alignment and end-to-end value must be evaluated rather than assumed [11–13].
 
+### §16 Simulation isolation, credential boundaries, and non-override of policy
+
+1. **Simulation-only isolation.** Simulation-only profiles (`categorical-core-v1`, `native-host-v1`, and unqualified experimental `/v1/worlds` fixtures) MUST return `execution_authorized: false` and MUST NOT dispatch real-world actions or mutate external state.
+2. **Non-override of policy.** Model learning (categorical count updates, parameter adaptation, or latent-world training) MUST NOT override deterministic policy permissions, consent, or admissibility masks (`ALLOW < ASK < DENY`). Consequential or shared world/policy updates require explicit human approval.
+3. **Alpha admission and credential isolation.** Any `alpha` `/v1/worlds` endpoint MUST enforce a server-side signed release manifest, explicit org/project allowlists, tenant credential isolation, revocation, audited feedback, and separate private-by-default collection, training, and publication grants.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Execution boundary | `execution_authorized: false` in native fixture (§8, §13) | Normative ban on real-world dispatch from simulation-only profiles and on learning overriding policy |
+| Alpha worlds | Experimental `/v1/worlds` fixtures | Signed release manifest, org/project allowlist, credential isolation, revocation, audited feedback |
+
 ## Rationale
 
 Exact small categorical factors make the objective independently testable and

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "canonical_golden_vector": {
+    "input_raw": "{\"b\": 1, \"a\": [1.5, -0.0, 1e21, 2.0, 1e-7, true, null, \"é\\\"x\"], \"A\": {\"z\": 0, \"y\": -3}}",
+    "expected_canonical_json": "{\"A\":{\"y\":-3,\"z\":0},\"a\":[1.5,0,1000000000000000000000,2,0.0000001,true,null,\"é\\\"x\"],\"b\":1}",
+    "expected_sha256": "sha256:de589dce225ed22919e1b8f9772640da12415ddb786abdd200ab3bb6894e0e0c"
+  },
+  "valid_admission": {
+    "model_identity": {
+      "registry_id": "kai-triage-v2",
+      "family": "kai",
+      "revision": "rev-2026-12-10-a1",
+      "upstream_lineage": "hanzoai/kai-base@r7",
+      "license": "Apache-2.0",
+      "artifact_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "capability_contract": "/v1/decisions",
+      "runtime_version": "decision-0.9.4",
+      "deployment_stage": "alpha"
+    },
+    "release_manifest": {
+      "model_revision": "rev-2026-12-10-a1",
+      "engine_revision": "engine-0.9.4",
+      "intended_domains": ["support-triage"],
+      "allowed_actions": ["classify"],
+      "org_allowlist": ["org_research_alpha"],
+      "consent": {"collection": false, "training": false, "publication": true},
+      "quota": {"max_rps": 10},
+      "privacy": "private_by_default",
+      "safety_gate_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "rollback_revision": "rev-2026-11-01-stable",
+      "signature": "ed25519:valid_non_sensitive_test_sig",
+      "human_approved": true
+    },
+    "evaluation": {
+      "kind": "matched_complete",
+      "synthetic_smoke_only": false,
+      "gate_passed": true,
+      "replicated": true,
+      "data_purposes_used": ["train", "dev", "sealed_eval"]
+    },
+    "zips_receipt": {
+      "receipt_version": "1.0",
+      "hypothesis_id": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "run_id": "run_01j90000000000000000000001",
+      "artifact_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "gate_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "claim_id": "claim_01j90000000000000000000001",
+      "replication_status": "replicated",
+      "chain_anchor": {
+        "enabled": false,
+        "proves_accuracy": false
+      }
+    }
+  },
+  "rejected_cases": [
+    {
+      "name": "reject_synthetic_smoke_alpha_promotion",
+      "expected_error": "synthetic_smoke_only",
+      "request": {
+        "deployment_stage": "alpha",
+        "org_id": "org_research_alpha",
+        "synthetic_smoke_only": true,
+        "gate_passed": true,
+        "signature": "ed25519:valid_non_sensitive_test_sig"
+      }
+    },
+    {
+      "name": "reject_unsigned_manifest_alpha",
+      "expected_error": "missing_signed_manifest",
+      "request": {
+        "deployment_stage": "alpha",
+        "org_id": "org_research_alpha",
+        "synthetic_smoke_only": false,
+        "gate_passed": true,
+        "signature": ""
+      }
+    },
+    {
+      "name": "reject_unallowlisted_org_alpha",
+      "expected_error": "org_not_allowlisted",
+      "request": {
+        "deployment_stage": "alpha",
+        "org_id": "org_unlisted",
+        "synthetic_smoke_only": false,
+        "gate_passed": true,
+        "signature": "ed25519:valid_non_sensitive_test_sig"
+      }
+    },
+    {
+      "name": "reject_simulation_profile_real_dispatch",
+      "expected_error": "simulation_only_profile",
+      "request": {
+        "profile": "categorical-core-v1",
+        "execution_authorized": false,
+        "action_dispatch": true
+      }
+    },
+    {
+      "name": "reject_blended_benchmark_publication",
+      "expected_error": "blended_evidence_planes",
+      "request": {
+        "publication_grant": true,
+        "blends_reports_and_attempts": true,
+        "omits_failed_runs": true
+      }
+    },
+    {
+      "name": "reject_eval_only_training_derivation",
+      "expected_error": "purpose_refused",
+      "request": {
+        "source_purpose": "eval_only",
+        "target_role": "train"
+      }
+    }
+  ]
+}

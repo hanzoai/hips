@@ -167,6 +167,28 @@ curl https://api.hanzo.ai/v1/decisions \
 - `hanzoai/kai-1*` carry the Kai name and Laya weights.
 - Enso names both the router family and Enso Diffusion, which does not route.
 
+### 9. Research-Bound Model Identity, Revisions, and Deployment Stages
+
+A model family registry entry MUST distinguish:
+
+- `family`: canonical family identifier (`zen`, `enso`, `kai`, `sekai`, or registered reasoning family)
+- `revision`: immutable model/weights revision identifier
+- `upstream_lineage` and `license`: upstream base model and governing license (SPDX or card license)
+- `artifact_digest`: content-addressed SHA-256 digest of the sealed weights/artifact manifest
+- `capability_contract`: declared input/output contract (e.g., `/v1/decisions`, `/v1/worlds`, `/v1/chat/completions`)
+- `runtime_version`: serving engine/runtime version bound to the revision
+- `deployment_stage`: one of `internal`, `alpha`, `preview`, `available`, `retired`
+
+Family boundaries remain strict: **ZenLM** is the open-weight generative family subject to each model card and license; **Sekai** owns world belief, rollout, and planning under `/v1/worlds`; **Kai** owns typed decisions under `/v1/decisions`; native proprietary reasoning families use ordinary registered reasoning/model APIs rather than inventing separate transport paths.
+
+Existing historical registry IDs are immutable. Reusing a product name MUST allocate a distinct versioned registry ID with an explicit deprecation mapping from the superseded ID. Maintainers MUST review stale `HIP-0511` rows before changing any status and MUST publish only verified availability.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Registry fields | Family, API prefix, informal status words | Immutable historical IDs, `revision`, `upstream_lineage`, `license`, `artifact_digest`, `capability_contract`, `runtime_version`, `deployment_stage` |
+| Name reuse | Informal notes in §8 | Distinct versioned registry ID + explicit deprecation mapping |
+| Status publication | Manual table updates | Verified availability only after stale-row review |
+
 ## Rationale
 
 Families are split by job, not by architecture or vendor, because the job decides

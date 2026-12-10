@@ -582,6 +582,19 @@ are met. No parameter target is a trained model or a cost guarantee.
 HIP-1401/1403 campaigns submit training as existing jobs/activities, not a second train service. Pin genome, parent checkpoint, training split, teacher mixture, objective, backbone, optimizer and seed. Checkpoint inheritance requires verified compatibility and permitted lineage; a frozen-backbone run proves weights unchanged. Reject disallowed data purposes and cache reuse; independent validation and sealed qualification cannot provide gradient, teacher, calibration or adaptive feedback. Capture preprocessing, teacher, cache, failed and resumed work in HIP-1334 and usage receipts. Promotion still requires the existing publish gate, native serving qualification when applicable and rollback. No new endpoint or implementation status is asserted.
 
 
+### §17 Signed release manifests, alpha admission, and synthetic-smoke non-promotion
+
+Publishing or promoting a `/v1/train` capability or checkpoint MUST bind the research-bound model identity (`family`, `revision`, `artifact_digest`, `runtime_version`, `deployment_stage`) in a server-verified signed release manifest specifying intended domains, allowed actions, per-org/project access, consent, quota, privacy, safety, and rollback targets.
+
+- **Alpha endpoints.** Serving an `alpha` capability requires an explicit org/project allowlist, verified artifact digest, documented limits, readiness checks, credential isolation, revocation, and audited feedback.
+- **Data barrier.** Datasets marked `eval_only` or `sealed_eval` MUST NOT enter training or teacher derivation; collection, training, and publication grants remain separate and private by default.
+- **Human approval and non-promotion.** Consequential or shared capability updates require explicit human approval, and synthetic smoke runs alone MUST NOT promote any artifact beyond `internal`.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Publish gate | `POST /v1/train/jobs/{id}/publish` (`force: true` option) | Server-enforced signed release manifest, org/project allowlist, human approval for consequential/shared updates |
+| Smoke vs qualification | Regression budget / HIP-1334 gate reference | Explicit prohibition on promoting from synthetic smoke alone; strict `eval_only`/`sealed_eval` firewall |
+
 ## Rationale
 
 One endpoint puts every training call behind the gateway's bearer and org (§9). The

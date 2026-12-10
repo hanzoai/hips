@@ -109,6 +109,18 @@ workflow; product and marketing copy MUST link the evidence it relies on.
 For HIP-1401/1403, a benchmark entry MUST distinguish search-development, independent validation, sealed qualification, fresh OOD and replicated evidence. Search winners and vendor canonical figures measured on different samples are not qualified head-to-head wins. Count a win only once per declared suite, against a pinned baseline, on matched sample IDs and protocol using paired predictions and preregistered effect, uncertainty and multiplicity gates. Publish the numerator, denominator, suite registry version and status of missing, tied, failed or quarantined suites. Keep vendor figures separate even when numerical values are close. Record runtime/native endpoint, hardware, precision, latency, cost and evidence digests; a Python-only reader score is not native Kai release evidence. Retract or qualify entries when contamination, failed replication or gate changes invalidate the comparison. No target or exploratory measurement may increase a qualified tally.
 
 
+### Public /benchmarks readback, retractions, and evidence separation
+
+Only complete matched evaluations and prospectively passed gates (HIP-1334) MAY support public release claims. Public sanitized evidence requires a separate authorized publication grant; `/v1/benchmark/reports` and raw measured attempts MUST NEVER be blended into a single score table.
+
+The public `/benchmarks` readback MUST project only approved research evidence and MUST include exact model revision, dataset and split, sample counts, uncertainty bounds, hardware/runtime profile, evaluation method, and source reference. Failed, incomplete, or unavailable runs MUST NOT be fabricated or silently omitted. Public model cards, paper links, and stated limitations MUST match the signed release manifest, and the arena MUST support explicit retractions and append-only version history.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Evidence separation | Two planes declared in §1 | Strict `/v1/benchmark/reports` vs measured attempts separation + authorized publication grant |
+| Public `/benchmarks` view | Aggregate leaderboard view | Exact revision, dataset/split, sample counts, uncertainty, hardware/runtime, method, source, and non-omission of failures |
+| Corrections | Append-only reports | Manifest-matched cards/papers/limitations + explicit retraction and version history |
+
 ## Rationale
 
 The alternative is one blended number per model, which is what most boards show

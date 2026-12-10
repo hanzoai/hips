@@ -158,6 +158,19 @@ Reported pilot results are exploratory until sealed, paired native qualification
 Acceptance requires end-to-end replay after supervisor/worker failure, a deliberately exposed lockbox rejected from selection and qualification, cross-dataset overlap fixtures, Python/Rust parity, sealed finalist qualification, independent reproduction, matched-budget comparison of all six strategies and isolated typed program tests. Publish versioned SDKs and conformance receipts; this section defines requirements, not evidence of completion.
 
 
+### 11. Alpha admission, evidence-gated publication, and ZIPs receipt coordination
+
+Autonomous research claims MUST satisfy research-bound alpha admission and evidence-gated publication before any model or capability enters `alpha`, `preview`, or `available` deployment stages:
+
+1. **Alpha admission.** An autonomous research output MAY enter `alpha` only with a server-verified signed release manifest, explicit org/project allowlist, verified artifact digest, credential isolation, documented operational limits, readiness checks, revocation support, and audited feedback. Synthetic smoke runs alone MUST be rejected.
+2. **Evidence-gated publication.** Public release claims require complete matched evaluations, prospectively frozen `Gate` passage, and independent replication (§3).
+3. **ZIPs research contribution receipt interface.** When coordinating with Zoo Improvement Proposals (ZIPs) for decentralized research attribution, a replicated `Claim` MAY emit a canonical `ResearchContributionReceipt` binding `hypothesis_id`, `run_id`, `artifact_digest`, `gate_digest`, `claim_id`, and `replication_status`. Optional on-chain anchoring of that receipt records timestamped existence and content integrity only; chain anchoring MUST NOT be treated as proof of scientific accuracy or as a substitute for HIP-1334/HIP-1403 evidence gates.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Alpha & release gating | `HypothesisRecord`, `Gate`, and replication rules (§1–§3) | Signed release manifest, server allowlist, synthetic-smoke rejection, matched-evaluation publication gate |
+| Attribution receipts | Internal Evidence ledger & XP projection | Canonical ZIPs `ResearchContributionReceipt` interface; optional chain anchoring (existence only, not accuracy proof) |
+
 ## Rationale
 
 Separating exploratory runs from pre-registered confirmatory runs prevents silent hypothesis shopping while still allowing agents to explore freely. Requiring full-cost accounting in $C_{\text{total\_research}}$ (including failed experiments and replication overhead) prevents meta-optimizers from inflating apparent yield by hiding search costs.
