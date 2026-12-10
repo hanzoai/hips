@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:35bfdbed7f60cb118ceb7d5533e6010ddbf070fdf897075bc04c8aad87ed8e97",
+    "digest": "sha256:b1d19ef2b196ff4bf35297de3a6b7ee3002c6092582fb0e420c8b43c6b765a75",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -6097,11 +6097,11 @@
         "status": "unassessed",
         "applicability": "unassessed",
         "section_candidates": {
-          "architecture": false,
-          "terminology": false,
+          "architecture": true,
+          "terminology": true,
           "motivation": true,
           "scope": true,
-          "ownership": false,
+          "ownership": true,
           "dependencies": true,
           "interfaces": false,
           "semantics": false,
@@ -6123,9 +6123,6 @@
           "governance": false
         },
         "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "ownership",
           "interfaces",
           "semantics",
           "events",

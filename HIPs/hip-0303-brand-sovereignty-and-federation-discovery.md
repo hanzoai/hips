@@ -23,8 +23,8 @@ This document records Hanzo-specific adoption details and the commit log; the no
 
 ## Hanzo-specific notes
 
-- **Canonical brand package**: `@hanzo/brand@1.3.0` (npm, source at `~/work/hanzo/brand`). Deprecated alias `@hanzoai/brand` 404s on npm — do not use; any remaining references MUST migrate to `@hanzo/brand`.
-- **Hanzo subnet branding**: the Hanzo subnet runs on the Lux primary network (chainId 36963). Hanzo apps that surface chain identity (block explorers, bridges) MAY display the chain name "Hanzo Mainnet" — chain identity is network metadata, not brand identity, and is therefore exempt from LP-0010's cross-brand pollution rule. The inverse also holds: Lux's canonical explorer displaying "Hanzo subnet" or a Hanzo chain logo is network metadata, not cross-brand pollution.
+- **Canonical brand package**: `@hanzo/brand@1.3.0` (npm, source at `hanzoai/brand`). Deprecated alias `@hanzoai/brand` 404s on npm — do not use; any remaining references MUST migrate to `@hanzo/brand`.
+- **Hanzo sovereign L1 branding**: Hanzo Mainnet is a sovereign L1 (`networkId == chainId == 36963`) running Lux Consensus (Quasar algorithms). Hanzo apps that surface chain identity (block explorers, bridges) MAY display the chain name "Hanzo Mainnet" — chain identity is network metadata, not brand identity, and is therefore exempt from LP-0010's cross-brand pollution rule. The inverse also holds: Lux's canonical explorer displaying "Hanzo Mainnet" or a Hanzo chain logo is network metadata, not cross-brand pollution.
 - **Hanzo source-tree scope**: `hanzoai/*` GitHub repos host Hanzo brand data only. No Lux / Zoo / Pars brand presets, k8s manifests, or federation peer URLs in source. Cross-org image references (`ghcr.io/luxfi/node` pulled as an upstream OSS dep) are exempt per LP-0010 §7.
 - **IAM white-labeling**: `hanzoai/iam` is white-labeled by domain at runtime (same code, brand resolved from the JWKS issuer config) rather than by fork.
 

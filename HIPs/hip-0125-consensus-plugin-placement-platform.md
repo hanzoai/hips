@@ -43,10 +43,43 @@ The mechanism is **two planes, decomplected, where consensus orders
   (CAS).
 
 Consensus sits **off the data path**. Losing the control-plane quorum
-freezes placement and failover but **does not stop serving**: every current
-writer keeps its lease and keeps writing. This is the Chubby/etcd shape — a
+freezes placement and failover; serving continues only under the ownership and fencing rules above. This is the Chubby/etcd shape — a
 small, strongly-consistent coordination kernel steering a large, weakly-
 coupled fleet — applied to the Hanzo plugin runtime.
+
+## Canonical architecture and terminology (2026-12-09)
+
+This section governs all deployment profiles and supersedes conflicting historical examples below. Implementation remains partial.
+
+- **Lux Consensus** (`github.com/luxfi/consensus`) provides the Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`).
+- **Hanzo HA** (`hanzoai/ha`) is the canonical infrastructure coordination framework and single coordination authority securing the entire cloud, network/ingress, data planes, and blockchain chains: membership, topology, placement, atomic ownership transitions, writer leases, monotonic fencing epochs and ordered operational decisions. It is backed by Lux Consensus (Quasar algorithms); it is not a new consensus algorithm. Rendezvous (HRW) hashing in `hanzoai/ha` provides placement preferences only; Quasar/Kine coordination provides fenced writer ownership.
+- **Kine** (`hanzoai/kine`) is retained as the Kubernetes etcd-compatible adapter to that Quasar coordination substrate, preserving existing Kine endpoints, persisted logs and deployment compatibility.
+- **Universe** (`hanzoai/universe`) defines desired state; Hanzo CI produces verified artifacts, Hanzo CD reconciles Git to resource specifications, and **Operator** (`hanzoai/operator`) owns lifecycle reconciliation, promotion and repair. Lux Consensus via **Hanzo HA** (`hanzoai/ha`) secures this shared lifecycle across cloud services, network/ingress, data planes, and blockchain validator networks without conflating infrastructure coordination with chain-level block consensus.
+- **Ingress** (`hanzoai/ingress`) is the unified L4/L7 networking plane: service discovery, health, consensus-backed connection pinning and protocol-aware failover. The standalone `hanzo-ha-proxy` is transitional and is being retired and absorbed into `hanzoai/ingress` once equivalent protocol and failure parity tests pass. **Gateway** (`hanzoai/gateway`) is the independently scalable stateless API trust boundary (identity and policy), not a second route map or writer authority. **Cloud** (`hanzoai/cloud`) is the application runtime and owns plugin API routing.
+- **Hanzo SQL** (`hanzoai/sql`, PG 18 in production), **Hanzo KV** (`hanzoai/kv`), **Hanzo S3** (`hanzoai/s3`) and Base own native data replication and enforce fencing at their mutation boundary. Consensus orders decisions, not database transactions, cache commands, object bytes or inference. Per-shard or per-replication-group writer authority applies only where required by the engine; do not impose a global single writer on distributed object storage.
+
+### Coordination profiles
+
+| Profile | Voters | Quorum | Fault model |
+|---|---:|---:|---|
+| Local production HA | 3 | 2 | Crash-fault tolerance (CFT), one voter failure |
+| Byzantine production profile | 7 | 5 | HIP-0125 Quasar BFT target, up to two Byzantine voters, subject to protocol qualification |
+
+The operations team reports native Quasar-backed Kine on evo, dgx and van with a 2/3 CFT quorum and successful survival of evo's outage. This is reported operational evidence, not independent qualification of every service or of BFT. The seven-voter design below is the BFT target, not a requirement for every deployment. Never describe the three-voter profile as equivalent to it.
+
+### Ownership, safety and bootstrap
+
+A writer grant identifies the resource/shard, owner, epoch and validity conditions. A candidate MUST be sufficiently caught up for the declared RPO, the prior writer MUST be fenced at the actual mutation boundary before promotion, and the new route MUST be published only after promotion succeeds. Existing connections to a superseded writer must be drained or terminated. A healthy TCP listener or cached route is not evidence of write authority. Rendezvous hashing in `hanzoai/ha` is a placement preference only, never authority; Quasar/Kine coordination provides fenced writer ownership.
+
+On quorum loss, freeze grants, promotions, membership and upgrades. Reads may continue under their declared consistency policy. Writes may continue only while a still-valid grant and enforceable fence prove exclusive ownership; otherwise stop writes. Asynchronous mirrors do not imply zero RPO; fencing an S3 mirror alone does not fence local acknowledged writes. SQL uses native physical replication and safe promotion; KV and S3 retain their native replication and engine-specific elections until an integrated authority is proven. Do not run two independent authorities for the same writer. A native engine election may remain authoritative for its own internal roles if the coordination contract explicitly delegates that role.
+
+Bootstrap the coordination quorum from independent durable node-local state and authenticated peers, before dependent Kubernetes or application services. No circular dependency on SQL, KV, S3, IAM, KMS, DNS or the operator being bootstrapped; provision minimal trust material securely and reconcile full identity afterward. Verify snapshot/restore and membership changes.
+
+The plugin boundary is the current HIP-0106 isolated-process, declared-route contract, not the historical `cloud.Register` in-process API. The registration snippets below are historical design sketches, not a required API. A plugin inherits only the placement and durability capabilities it actually integrates and qualifies.
+
+### Release gates
+
+Require signed/pinned artifacts and reproducible desired-state revisions; validate single-node loss, network partitions, fencing and stale sessions, quorum loss, restore, engine replication and rolling rollback, plus customer-facing auth, inference and usage accounting. Distinguish live, planned and qualified capabilities in every release. No production migration is authorized by this specification alone.
 
 ## Motivation
 
@@ -99,12 +132,10 @@ The two planes never braid:
 | **Size** | Kilobytes. The whole placement map is small enough to fit in memory on every node. | Terabytes. Per-tenant WAL/delta streams. |
 | **Consistency** | Linearizable (the RSM is the single source of truth for who-owns-what) | Eventually consistent to the mirror; strongly consistent at the single writer |
 | **On the request path?** | **No** | **Yes** (the writer serves; followers proxy) |
-| **Failure if it stops** | Placement frozen; no new failovers or shard moves; **serving continues** | Serving stops for the affected shard until a writer is (re)placed |
+| **Failure if it stops** | Placement frozen; no new failovers or shard moves; reads may continue under declared policy; writes require a valid grant and enforceable fence | Serving stops for the affected shard until a writer is (re)placed |
 
 Because the control plane is off the request path, a control-plane quorum
-loss is a **degradation of agility, not of availability**: existing writers
-hold their leases and keep serving reads and writes; only *rebalancing* and
-*failover* pause until quorum returns. This is deliberately the Chubby lock-
+loss freezes placement. Reads may continue under the declared consistency policy; writes require a still-valid grant and enforceable fence. This is deliberately the Chubby lock-
 service / etcd shape — a small consensus kernel that hands out leases and
 gets out of the way.
 
@@ -549,7 +580,7 @@ Where the design chose one path, and why:
 
 | Failure | Behavior | Why it is safe |
 |---|---|---|
-| **Control-plane quorum loss** (≥3 voters down) | Placement **frozen**: no new failovers, no rebalancing. **Serving continues** — every current writer keeps its lease and keeps writing. | Consensus is off the data path. The placement map is last-known-good and every data node already has it cached. Agility degrades; availability does not. |
+| **Control-plane quorum loss** (≥3 voters down) | Placement **frozen**: no new grants or failovers. Reads may continue; writes require a valid grant and enforceable fence. | Cached placement alone does not authorize writes. |
 | **Split-brain write attempt** (a partitioned old writer thinks it still owns a shard) | The stale writer is fenced. | Two independent fences: (1) the RSM never grants two valid leases for one shard/epoch (linearizable); (2) the S3 epoch-CAS rejects any push whose epoch is behind the mirror's `latest` — the deposed writer physically cannot append. |
 | **Writer node loss** | RSM commits `Assign(shard, follower, epoch+1)`; a warm follower is promoted; pinning re-routes new connections to it. | Followers are HA standbys already replicating the shard; promotion is a placement-map update, not a data copy. |
 | **Rolling image upgrade** | No membership change, no epoch reconfig, no placement churn. | Stable `NodeID`s make the roll invisible to the RSM; `maxUnavailable:1` keeps 6/7 voters live — above the 5-of-7 quorum — throughout. |
@@ -564,8 +595,7 @@ Where the design chose one path, and why:
   deployment's fleet. Geo-failover and multi-region topology are an operator
   concern over the `hanzo/vfs` backend (HIP-0107 non-goal), not this RSM.
 - **Making consensus a dependency of serving.** Explicitly rejected — the
-  whole point is that serving survives quorum loss. Any design that puts the
-  RSM on the request path violates this HIP.
+  goal is to keep consensus off the per-request path while preserving fencing and grant validity; availability must not override safety.
 - **A general scheduler.** This is placement of *plugin write ownership*,
   not a Kubernetes replacement. Node-pool `--enable` sets (HIP-0106) and the
   operator (HIP-0400) still own coarse scheduling.
