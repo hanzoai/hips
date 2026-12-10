@@ -18,11 +18,13 @@ This proposal defines the application deployment standard for the Hanzo ecosyste
 
 Every Hanzo service MUST be deployable through Platform. The deployment flow is: git push to repository, Platform detects the change, builds a container image, pushes it to the registry, deploys it to the target environment, runs health checks, and either promotes the deployment or rolls back. Developers interact with Platform through a web UI at **platform.hanzo.ai** or through the `hanzo` CLI. They never run `kubectl apply` or `docker compose up` on production infrastructure directly.
 
-**Repository**: [github.com/hanzoai/platform](https://github.com/hanzoai/platform)
-**Production**: https://platform.hanzo.ai
+**Repository**: [github.com/hanzoai/platform](https://github.com/hanzoai/platform) (historical PaaS) · [github.com/hanzoai/universe](https://github.com/hanzoai/universe) (canonical desired state)
+**Production**: https://platform.hanzo.ai · https://cd.hanzo.ai
 **Port**: 3000 (Platform UI), 5173 (legacy admin)
-**Docker**: `ghcr.io/hanzoai/platform:latest`
-**Cluster**: hanzo-k8s
+**Image**: digest-pinned via `releases/lockfile.yaml` (never `:latest`)
+
+> **Canonical Architecture & Production Alignment (2026-12-10):**
+> Per [HIP-0125](hip-0125-consensus-plugin-placement-platform.md) and [HIP-1122](hip-1122-deploy-gitops-plane.md), **Universe** (`hanzoai/universe`) is the canonical desired-state repository — built on a single reusable Helm chart (`charts/app`), a single service inventory (`inventory/services.yaml`), an immutable digest lockfile (`releases/lockfile.yaml`), and composable deployment profiles (`local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`). **Operator** (`hanzoai/operator` and Hanzo CD `cd.hanzo.ai`) owns declarative lifecycle reconciliation, promotion, and repair, coordinated by **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms) with **Kine** (`hanzoai/kine`) as the Kubernetes etcd adapter. Historical references below to Dokploy, DigitalOcean Swarm, and retired DOKS clusters (`hanzo-k8s`, `lux-k8s`) are preserved for provenance only.
 
 ## Motivation
 

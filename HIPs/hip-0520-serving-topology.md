@@ -18,10 +18,10 @@ requires: HIP-0519
 Three tiers, each holding one concern, each horizontally scalable:
 
 ```
-  DO LB ──▶ ingress          TLS termination, L4/L7 routing and failover.
-        ──▶ gateway          THE EDGE: JWT verify, authz, rate limit.
-        ──▶ cloud            Serves ANY request through the plugin framework.
-                  └── ZAP over UDS ──▶ plugins (lazy, capabilities)
+  Edge / Tunnel ──▶ ingress  TLS termination, L4/L7 networking, and consensus-backed failover.
+                ──▶ gateway  THE EDGE: stateless API trust boundary (JWT verify, authz, rate limit).
+                ──▶ cloud    Application runtime: serves ANY request through embedded/lazy plugins (IAM, KMS, Commerce, DNS, Skills).
+                      └── ZAP over UDS ──▶ plugins (lazy, capabilities)
 ```
 
 One transport family: ZAP over QUIC between tiers, ZAP over a unix socket

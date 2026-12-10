@@ -21,7 +21,10 @@ The policy engine runs on port 8054 and evaluates every access decision against 
 
 **Repository**: [github.com/hanzoai/zt](https://github.com/hanzoai/zt)
 **Port**: 8054 (policy engine)
-**Docker**: `ghcr.io/hanzoai/zt:latest`
+**Image**: digest-pinned via `hanzoai/universe` (never `:latest`)
+
+> **Canonical Topology Alignment (2026-12-10):**
+> References below to DigitalOcean Kubernetes (`hanzo-k8s` and `lux-k8s`) describe the retired DOKS estate. Production runs on the sovereign 3-node k3s cluster (`dgx`, `evo`, `van`) and provider-agnostic multi-AZ profiles (`profiles/distributed/` in **Universe**), enforcing **Gateway** (`hanzoai/gateway`) as the API trust boundary behind **Ingress** (`hanzoai/ingress`) and in front of **Cloud** (`hanzoai/cloud`).
 
 ## Motivation
 

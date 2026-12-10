@@ -21,9 +21,11 @@ This proposal defines the payment processing standard for the Hanzo ecosystem. H
 
 The system is designed around a single invariant: **IAM is the source of truth for user balances**. Commerce writes credits in; Cloud and Gateway write credits out. No service other than IAM may directly mutate a user's balance. All mutations flow through IAM's transaction API.
 
-**Repository**: [github.com/hanzoai/commerce](https://github.com/hanzoai/commerce)
-**Port**: 8090 (`COMMERCE_HTTP`)
-**Docker**: `ghcr.io/hanzoai/commerce:latest`
+**Repository**: [github.com/hanzoai/commerce](https://github.com/hanzoai/commerce) (mounted in-process inside `hanzoai/cloud` at `apps/commerce`, `/v1/commerce`)
+**Historical standalone port/image (retired)**: port `8090`, `ghcr.io/hanzoai/commerce:latest`
+
+> **Canonical Deployment Alignment (2026-12-10):**
+> Per [HIP-1220](hip-1220-commerce-the-merchant-half.md) and [HIP-0125](hip-0125-consensus-plugin-placement-platform.md), Commerce is **not** deployed as a standalone container in production. It runs as an embedded plugin inside **Cloud** (`hanzoai/cloud`, `/v1/commerce`), with `/v1/billing` owned by the billing boundary and financial durability backed by `FinancialSyncStrict` PostgreSQL 18 (`hanzoai/sql`) under **Hanzo HA** (`hanzoai/ha`) coordination. Standalone `commerce:8090` references below are historical context only.
 
 ## Motivation
 
