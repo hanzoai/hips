@@ -42,7 +42,7 @@ metadata:
   name: hanzo-ingress
   namespace: hanzo
 spec:
-  ingressClassName: nginx
+  ingressClassName: hanzo
   clusterIssuer: letsencrypt-prod
   domains:
     - domain: chat.hanzo.ai
@@ -69,7 +69,7 @@ spec:
 
 ### Operator reconciler
 
-`~/work/hanzo/operator/src/controllers/ingress.rs`.
+`hanzoai/operator` (`src/controllers/ingress.rs`).
 
 ### Related services
 
@@ -77,4 +77,4 @@ spec:
 
 ## Status
 
-Implemented in `hanzoai/operator` v0.3.0+. Used for multi-tenant TLS termination on the cluster's nginx-ingress.
+Implemented in `hanzoai/operator` v0.3.0+. Used for multi-tenant TLS termination on the cluster's Hanzo Ingress (`hanzoai/ingress`).
