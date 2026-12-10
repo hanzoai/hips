@@ -22,9 +22,13 @@ Hanzo Ingress is a maintained fork of **Traefik v3.6**. It watches Kubernetes In
 This HIP is explicitly distinct from **HIP-44 (API Gateway)**, which is the application-level gateway handling authentication, rate limiting, and request transformation for `api.hanzo.ai`. Ingress operates one layer below: it routes `api.hanzo.ai` traffic to the API Gateway, `hanzo.ai` traffic to the marketing site, `platform.hanzo.ai` traffic to Dokploy, and so on. The API Gateway is one of many backends behind Ingress.
 
 **Repository**: [github.com/hanzoai/ingress](https://github.com/hanzoai/ingress)
-**Entrypoints**: web (8080), websecure (8443)
-**Image**: `ghcr.io/hanzoai/ingress:latest`
-**Providers**: KubernetesIngress, KubernetesCRD
+**Entrypoints**: web (8080 / 8787 hostNetwork DaemonSet), websecure (8443)
+**Image**: digest-pinned `ghcr.io/hanzoai/ingress:<semver>@sha256:...` (see `hanzoai/universe` `releases/lockfile.yaml`; never `:latest` in production)
+**Providers**: File, KubernetesIngress, KubernetesCRD
+
+> **Canonical Architecture & Production Alignment (2026-12-10):**
+> Per [HIP-0125](hip-0125-consensus-plugin-placement-platform.md) and [HIP-0520](hip-0520-serving-topology.md), **Ingress** (`hanzoai/ingress`) is the unified L4/L7 networking plane — retiring and absorbing the transitional standalone `hanzo-ha-proxy` into `hanzoai/ingress` and native Rust `hanzo-ha` inside `hanzod`. **Gateway** (`hanzoai/gateway`) is the stateless API trust boundary (identity and policy), and **Cloud** (`hanzoai/cloud`) is the application runtime embedding IAM, KMS, Commerce, DNS, and Skills in-process.
+> The legacy DigitalOcean Kubernetes (`hanzo-k8s`, `lux-k8s`) and DigitalOcean LoadBalancer topology referenced in historical sections below is retired. Production runs on the sovereign 3-node k3s estate (`dgx`, `evo`, `van`) via consolidated `hanzo-ingress` and `hanzo-edge-tunnel` DaemonSets (or provider-agnostic multi-AZ profiles under `profiles/distributed/` in **Universe**).
 
 ## Motivation
 

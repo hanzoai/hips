@@ -99,4 +99,4 @@ Every facade Kind (`IAM`, `KMS`, `LLM`, `Indexer`, `Explorer`) delegates to the 
 
 ## Status
 
-Implemented in `hanzoai/operator` v0.3.0+. Active in cluster `do-sfo3-hanzo-k8s` for 40+ workloads.
+Implemented in `hanzoai/operator` v0.3.0+ (originally deployed on the now-retired `do-sfo3-hanzo-k8s` DOKS cluster). Per [HIP-0125](hip-0125-consensus-plugin-placement-platform.md), **Universe** (`hanzoai/universe`, via `charts/app`, `inventory/services.yaml`, `profiles/`, and `releases/lockfile.yaml`) declares desired state and **Operator** (`hanzoai/operator` / Hanzo CD) reconciles workload lifecycle across sovereign and distributed clusters.

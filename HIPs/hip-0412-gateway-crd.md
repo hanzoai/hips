@@ -82,8 +82,10 @@ spec:
 
 ### Related services
 
-- HIP-0519 (One Identity Boundary) — the edge role this gateway holds: strip, verify, mint.
+- [HIP-0125](hip-0125-consensus-plugin-placement-platform.md) — Canonical infrastructure roles (**Lux Consensus**, **Hanzo HA**, **Kine**, **Universe**, **Operator**, **Ingress**, **Gateway**, **Cloud**).
+- [HIP-0519](hip-0519-one-identity-boundary.md) (One Identity Boundary) — the edge trust boundary role **Gateway** holds: strip, verify, mint.
+- [HIP-0520](hip-0520-serving-topology.md) — Three-tier serving topology separating **Ingress** (L4/L7 networking), **Gateway** (stateless API trust boundary), and **Cloud** (application runtime).
 
 ## Status
 
-Implemented in `hanzoai/operator` v0.3.0+. Backs `api.hanzo.ai`.
+Implemented in `hanzoai/operator` v0.3.0+. **Gateway** (`hanzoai/gateway`) is the stateless API trust boundary (identity verification, policy, rate limiting) — distinct from **Ingress** (`hanzoai/ingress`, L4/L7 networking) and **Cloud** (`hanzoai/cloud`, application runtime). Desired state is declared in **Universe** (`hanzoai/universe`).
