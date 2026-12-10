@@ -181,6 +181,20 @@ external is forked, embedded or mirrored.
 For HIP-1401/1403 campaigns, the experiment record MUST retain all trial attempts, including invalid genomes, failed evaluations, budget interruption, negative results and resumed attempts. Associate immutable genome, strategy, parent, manifest and checkpoint artifact references with the HIP-1334 Run; bind the HIP-1062 execution reference and resource receipts. Corrections append evidence; a successful retry cannot erase the failed attempt. Search scores and sealed qualification records have different access and admissibility; exposed evidence is quarantined with reason, never overwritten. Research dashboards and exports MUST preserve this distinction. No additional capability or database is introduced.
 
 
+### Research-bound lifecycle, canonical fixtures, and migration to HIP-1334
+
+Each experiment record MUST bind a prospectively frozen hypothesis and gate reference, dataset/split/purpose/provenance, model/checkpoint hash, engine/harness/config/environment/seed, resource budget, and exact comparison conditions. The runtime MUST record attempts, events, outputs, metrics, completion, and failure independently of any scientific verdict, and MUST retain refutations, partial runs, and append-only corrections.
+
+Writes MUST be authenticated per org and project, backed by an idempotent write-ahead log (WAL) or local spool with deterministic replay and readback. Cross-language wire compatibility MUST be verified against shared canonical JSON golden vectors (HIP-1334 §2.1) and versioned migrations rather than ad-hoc serializer behavior. `eval_only` and `sealed_eval` datasets MUST NOT enter training or teacher derivation.
+
+While migrating to HIP-1334's unified objects (`Dataset`, `Artifact`, `Run`, `Evaluation`, `Gate`, `Comparison`, `Claim`), producers MUST continue using live HIP-1145 paths (`/v1/research/runs`, `/v1/research/artifacts`) and MUST NOT advertise unimplemented routes or server gate enforcement as live.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Record path | `POST /v1/research/runs`, `POST /v1/research/artifacts` (append-only, `Stage: Alpha`) | Retain live HIP-1145 paths during migration to HIP-1334 `Dataset`/`Artifact`/`Run`/`Evaluation`/`Gate`/`Comparison`/`Claim` |
+| Encoding & spool | Best-effort roll-up; reconciliation unbuilt | Shared Go/Python/Rust canonical JSON golden vectors, versioned migration, idempotent WAL/spool replay |
+| Data isolation | File-per-org read isolation | Strict `eval_only`/`sealed_eval` barrier preventing training or teacher derivation |
+
 ## Rationale
 
 Versioned-retained, rather than mutate-in-place with an audit log, is the load

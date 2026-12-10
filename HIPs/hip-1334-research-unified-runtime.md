@@ -1328,6 +1328,18 @@ Each research run binds the campaign manifest, genome, parent/strategy/operator 
 Conformance extends §17 with lockbox noninterference, invalid cross-split cache reuse, replay of archive/checkpoint receipts, single settlement across retries, contaminated claim retraction, paired prediction qualification and parity of shared SDK fixtures. No change to live implementation attestations is implied.
 
 
+### §19 Research-bound identity, alpha admission, and evidence-gated publication
+
+1. **Identity binding.** Every `Run`, `Evaluation`, `Comparison`, and `Claim` MUST bind the research-bound model identity (`family`, `revision`, `upstream_lineage`, `license`, `artifact_digest`, `capability_contract`, `runtime_version`, `deployment_stage`) alongside the prospectively frozen `Gate` digest, environment, seed, and budget.
+2. **Signed release manifest and server-enforced alpha admission.** Model/engine revision, intended domains, allowed actions, per-org/project access allowlists, consent, quota, privacy, safety, and rollback targets MUST be bound in a signed release manifest and enforced by the server (never client flags). Collection, training, and publication grants are separate and private by default. Synthetic smoke runs alone MUST NOT promote any artifact or endpoint to `alpha`, `preview`, or `available`.
+3. **Canonical encoding parity and replay.** Go, Python, and Rust producers MUST match the §2.1 canonical JSON golden vector (`sha256:de589dce225ed22919e1b8f9772640da12415ddb786abdd200ab3bb6894e0e0c`) byte for byte, enforce idempotent WAL/spool replay and public readback consistency, and reject unqualified alpha or publication payloads before admission.
+
+| Aspect | Current Implementation | Proposed Amendment |
+|---|---|---|
+| Gate & admission | `apps/research` snapshot/report store; `Stage: Alpha` | Server-enforced signed release manifest, separate collection/training/publication grants, private by default |
+| Cross-language parity | §2.1 vector live in Rust `hanzoai/decision` `program::canon` | Verified Go/Python/Rust golden vector fixtures and versioned migration |
+| Promotion boundary | Manual/partial checks | Prospectively passed `Gate` + matched complete evaluation; synthetic smoke rejected |
+
 ## Rationale
 
 **Events rather than records.** A run recorded after it ends can say anything about how it got
