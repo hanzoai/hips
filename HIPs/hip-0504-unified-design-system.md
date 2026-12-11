@@ -44,6 +44,7 @@ Design-system concerns separate along two independent axes. Brand is one axis; i
 4. **MUST — one import per app.** An app depends only on its brand `ui` (`@hanzo/ui` for Hanzo). Importing `@hanzo/gui` directly from an app is non-conformant; the substrate is internal.
 5. **MUST — stable public API.** Re-basing `@hanzo/ui` onto `@hanzo/gui` preserves its import surface; consuming apps upgrade without source changes.
 6. **MUST — visual-regression gate.** Each migration phase is gated by a Playwright visual-regression suite: rendered output MUST match the pre-migration baseline within tolerance before the phase merges. Decomplecting the implementation MUST NOT change the user-visible pixels.
+7. **MUST — native web compilation (`hanzoai/spa`).** Web builds of `@hanzo/gui`, `@hanzo/ui`, `@hanzo/design`, `Zen Mono` (`@hanzo/font`), and brand overlays (`@luxfi/ui`, `@zooai/ui`) MUST compile through `hanzoai/spa` (`spa build` / `hanzo build`) per [HIP-0115](./hip-0115-hanzo-frontend-delivery.md), which enforces `.web.*` platform resolution and single-instance `react` and `@hanzo/gui` context deduping. Native mobile targets (Expo, React Native Metro, Xcode, Gradle) remain documented platform-tooling exceptions under HIP-0115 §6.
 
 ### Dependency spine
 
@@ -117,6 +118,7 @@ The web3 substrate (`@hanzo/gui-web3`) is the single place key-handling primitiv
 ## References
 
 - [HIP-0036 — CI/CD Build System Standard](./hip-0036-ci-cd-build-system-standard.md)
+- [HIP-0115 — Hanzo Frontend Delivery](./hip-0115-hanzo-frontend-delivery.md)
 - [HIP-0528 — Mods: The App SDK](./hip-0528-mods-the-app-sdk.md)
 - [HIP-1413 — Hanzo Audio — Real-Time DSP and Synchronization](./hip-1413-hanzo-audio.md)
 - [HIP-1414 — Hanzo OS — Native and Web Runtime](./hip-1414-hanzo-os-runtime.md)

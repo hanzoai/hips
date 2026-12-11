@@ -346,6 +346,14 @@ internal dialect: a client written by the org that ships the service and one
 written by a customer paying for it address it identically, which is what makes
 the surface a contract rather than a convention.
 
+Browser frontends compiled and served with `hanzoai/spa` per
+[HIP-0115](./hip-0115-hanzo-frontend-delivery.md) MUST address the same
+canonical `/v1/<svc>` surface — reading runtime `apiHost` from `/config.json` in
+production and forwarding `/v1/*` via `spa dev -api` during development —
+without introducing `/api/*`, `/__local/*`, or `/__cloud/*` proxy dialects.
+Unknown `/v1/*` paths MUST reach the API and return structured JSON errors,
+never an SPA `200 text/html` fallback.
+
 ## Conformance
 
 A service conforms when all hold:
@@ -430,6 +438,7 @@ change to a route surface:
 ## References
 
 - HIP-0106 — Unified Hanzo Cloud Binary
+- [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) — Hanzo Frontend Delivery
 - HIP-0119 — Hanzo Service Conventions
 - HIP-0127 — V8 Architecture: Distribution & Language Seam
 - `hanzoai/openapi` `README.md` — the canonical routing rule;

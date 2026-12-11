@@ -103,7 +103,10 @@ inference on `/v1/models`, `/v1/chat/completions`, `/v1/embeddings`, OAuth
 discovery or a well-known endpoint), provided it maps to the same canonical
 operation and enforces equivalent authorization and placement controls. Such
 adapters are explicitly classified and MUST NOT be used as a competing canonical
-first-party contract. UI and static asset paths are outside this API grammar.
+first-party contract. UI and static asset paths are outside this API grammar and
+are governed by [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) (`hanzoai/spa`
+native compilation, static serving, and dev proxying of `/v1/*` to `:8080` or
+`hanzod`); SPA HTML fallbacks MUST NEVER intercept `/v1/<svc>` API errors.
 
 #### §2.1 Canonical namespace migration table
 
@@ -256,5 +259,5 @@ migration work and MUST NOT be counted as conforming merely because this text la
 ## References
 
 - HIP-0027 Secrets Management · HIP-0519 One Identity Boundary
-- HIP-0068 Ingress · HIP-0106 Unified Cloud Binary · HIP-0111 IAM Authentication
+- HIP-0068 Ingress · HIP-0106 Unified Cloud Binary · HIP-0111 IAM Authentication · [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) Frontend Delivery (the frontend peer)
 - HIP-0128 Resource Surface Standard · HIP-0132 One Telemetry Plane · HIP-0400 Service CRD

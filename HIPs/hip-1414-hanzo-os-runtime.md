@@ -74,7 +74,12 @@ identity standards remain authoritative.
 ### 2. First-party web execution
 
 The first-party shell MUST render and open supported applications without
-booting a Linux guest. Reusable Rust engines SHOULD target native and
+booting a Linux guest. First-party web and desktop-webview application bundles
+MUST be compiled and served using `hanzoai/spa` (`spa build` / `hanzo build`)
+per [HIP-0115](./hip-0115-hanzo-frontend-delivery.md), leveraging ESM
+route-level code splitting, hashed `.wasm` and Web Worker bundling, `.gz`/`.br`
+precompression, and digest-pinned reproducible releases to satisfy the §9 shell
+transfer and reproducibility gates. Reusable Rust engines SHOULD target native and
 WebAssembly with the same typed SDK and conformance fixtures. Use web
 workers for compute, WebGPU for supported acceleration, AudioWorklet for
 real-time audio, and browser-native storage/graphics/codec APIs when
@@ -325,6 +330,7 @@ backends do not become production isolation boundaries solely by inclusion.
 ## References
 
 - HIP-1400 — OS conformance and specification manifest
+- [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) — Hanzo Frontend Delivery
 - HIP-0504 — Unified design system
 - HIP-0528 — Mods and app SDK
 - HIP-0527 — Tenancy

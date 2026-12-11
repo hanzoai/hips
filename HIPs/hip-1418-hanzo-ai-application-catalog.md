@@ -151,7 +151,7 @@ This mapping overlay does not renumber, remove, or reroute the initial 99 catalo
 
 ### 2. Shared contracts
 
-Every app MUST use HIP-0528 manifests, HIP-0504 components and HIP-1415 declarative UI, HIP-1337 workspace/files, HIP-0118 tenant isolation, HIP-0300 typed MCP, HIP-1064 Flow and HIP-1062 durable workflow execution where applicable. Browser execution MUST prefer portable native WASM with WebGPU capability detection; native-only features MUST be labeled and optionally delegated to authorized execution. No mandatory VM for direct web apps. Apps MUST reuse canonical backend records, enforce authorization on commands, preserve import/export and support versioned modifications and rollback. Personal and organization data MUST be isolated on scope changes. The app shell is not a second operating system distribution.
+Every app MUST use HIP-0528 manifests, HIP-0504 components and HIP-1415 declarative UI, [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) (`hanzoai/spa`) native frontend compilation and digest-pinned static delivery for web and desktop-webview surfaces, HIP-1337 workspace/files, HIP-0118 tenant isolation, HIP-0300 typed MCP, HIP-1064 Flow and HIP-1062 durable workflow execution where applicable. Browser execution MUST prefer portable native WASM with WebGPU capability detection; native-only features MUST be labeled and optionally delegated to authorized execution. No mandatory VM for direct web apps. Apps MUST reuse canonical backend records, enforce authorization on commands, preserve import/export and support versioned modifications and rollback. Personal and organization data MUST be isolated on scope changes. The app shell is not a second operating system distribution.
 
 ### 3. Release and license gates
 
@@ -255,13 +255,38 @@ The public experience MUST allow a visitor to Use, Build, Govern, Power and Disc
 
 Launch acceptance: demonstrate a real public opportunity → authorized isolated contribution → independent qualification → reviewed integration → attribution, with source/test/run receipts. Separately verify member identity and a read-only governance projection from genuine records before enabling governance actions. Public copy MUST distinguish the Factory for Decentralized Intelligence vision from available capabilities and keep the $99 named-user software offer separate from financial participation.
 
+### 16. Frontend build convergence status (HIP-0115)
+
+All 99 applications in `app-catalog.json` (currently **28 live** and **71 beta** verified in `app-catalog.json`) and adjacent platform web surfaces converge onto `hanzoai/spa` per [HIP-0115](./hip-0115-hanzo-frontend-delivery.md). Status classifications below reflect direct repository inspection rather than aspirational targets; beta entries MUST adopt `hanzoai/spa` before graduating from beta to live.
+
+#### 16.1 Active workspace surface convergence
+
+| Category | Surfaces / repositories | Count | Audited state |
+|---|---|---:|---|
+| **Migrated to `hanzoai/spa`** | `spa`, `markets` (`web`), `studio` (#28), `commerce/admin` (#65), `token` (`apps/token`), `app/desktop`, `bot/www` | 7 | `spa` ships the canonical Go compiler and runtime (multi-arch OCI digest `ghcr.io/hanzoai/spa:sha-957ce25@sha256:ab55798661b204872b84f679ffe6ef85d2840b4bf04151fa121b87f33de0aec9`). `markets`, `studio`, `commerce/admin`, `token`, and `app/desktop` compile with `spa build` / `spa dev` and pin the immutable `hanzoai/spa` digest; `bot/www` targets static `hanzoai/spa` delivery (transitional local Astro scripts queued for cleanup). |
+| **In-progress / partial convergence** | `commerce/site`, `commerce/store`, `bot/web`, `build`, `app/web` | 5 | All five already consume `@hanzo/gui`; `build` and `app/web` already serve behind `ghcr.io/hanzoai/spa` in production while their build scripts (Vite / custom esbuild) cut over to `spa build`. `commerce/site`, `commerce/store` (Next.js), and `bot/web` (Vite) are queued for `spa build` migration. |
+| **Native-mobile & desktop-shell exceptions (HIP-0115 §6)** | `app/mobile` (plus `bot/mobile`, `dev/mobile`); native Tauri wrappers on `app/desktop`, `studio`, `bot/desktop`, `dev/desktop` | — | Authorized platform-tooling exceptions: Expo / React Native Metro / Xcode / Gradle for iOS and Android binaries, and Cargo / Tauri for native desktop shells. Shared UI stays on `@hanzo/gui` + `@hanzo/ui` with `.native.*` / `.web.*` resolution. |
+
+#### 16.2 99-application catalog convergence accounting (`app-catalog.json`)
+
+Every entry in the 99-application catalog falls into one disjoint bucket:
+
+| Catalog bucket | Count | Catalog entries and audited frontend status |
+|---|---:|---|
+| **Live — migrated to `spa build`** | 2 | `studio` (#28, standalone Studio webview/site migrated to `spa build` + pinned digest) and `commerce` (#65, `commerce/admin` migrated to `spa build -base-path /admin` + pinned digest). |
+| **Live — served by `ghcr.io/hanzoai/spa` runtime, build converging** | 11 | 9 remaining `hanzo.app` / `hanzo.team` shell routes (`chat` #1, `bot` #2, `design` #29, `dev` #46, `terminal` #48, `flow` #55, `team` #73, `research` #91, `science` #92 — served via `ghcr.io/hanzoai/spa` on `app/web` and `spa build` on `app/desktop`), plus 2 dedicated `@hanzo/gui` apps already served by `ghcr.io/hanzoai/spa` with Vite compilation pending cutover (`marketing` #67, `campaigns` #68). |
+| **Live — legacy Vite / Next.js / platform console pending `spa build`** | 15 | 6 `console.hanzo.ai` routes (`models` #4, `search` #6, `deploy` #53, `auto` #56, `crm` #64, `company` #79), `api` (#50), `cloud` (#54), and 7 dedicated surfaces (`passwords` #25 `kms` Vite, `editor` #47 `ide` Vite, `git` #49 Vite, `database` #51 `base` Vite + `@hanzo/gui`, `monitor` #61 `o11y` Vite + `@hanzo/gui`, `support` #70 `help` Next.js + `@hanzo/gui`, `billing` #84 `pay` Vite + `@hanzo/gui`). |
+| **Beta — first-party `hanzoai/*` foundations (pre-launch)** | 38 | Catalog beta entries referencing `hanzoai/*` foundations (`base`, `tasks`, `commerce`, `app`, `ledger`, `engine`, `s3`, `vfs`, `calendar`, `integrations`, `mail`, `ml`, `semantic`, `gui`, `ui`, `gen`, `flow`, `o11y`, `visor`, `bot`) without a dedicated shipped `spa` frontend yet. MUST adopt `spa build` upon graduation. |
+| **Beta — upstream-only Apache-2.0 / MIT foundations (pre-launch)** | 33 | Catalog beta entries referencing upstream-only foundations (Office, Creative/Design/Film/Music, 3D/CAD/Games/Simulate/Maps) not yet built as first-party web surfaces. MUST ship web/WASM bundles through `hanzoai/spa` (with Rust/Cargo WASM engines per HIP-0115 §6) upon adoption. |
+| **Total initial catalog** | **99** | **28 live** (`2 + 11 + 15`) + **71 beta** (`38 + 33`) = **99** distinct canonical HIPs. |
+
 ## Security Considerations
 
 Entitlements never grant data access, payment authority, arbitrary code execution or cross-tenant access. AI-proposed modifications require scoped capabilities and reversible audit records. Use existing authority and billing paths, not a new app-specific account system.
 
 ## References
 
-HIP-1414, HIP-1415, HIP-0528, HIP-0504, HIP-1202, HIP-1222, HIP-1400, HIP-1405, HIP-0137, HIP-0074.
+[HIP-0115](./hip-0115-hanzo-frontend-delivery.md), HIP-1414, HIP-1415, HIP-0528, HIP-0504, HIP-1202, HIP-1222, HIP-1400, HIP-1405, HIP-0137, HIP-0074.
 
 ## Copyright
 

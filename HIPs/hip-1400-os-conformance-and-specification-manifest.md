@@ -146,10 +146,13 @@ and conformance evidence. A partially implemented profile MUST report
 partial support and MUST NOT inherit another profile's status.
 
 The app shell and personalization contract remains HIP-0528, the rendering
-contract HIP-0504, and each product owns its own HIP. Profile-specific
-acceptance includes local-only execution, recovery, security, reproducible
-build and truthful placement; an unsupported profile never becomes
-conformant by falling back to another profile without consent.
+contract HIP-0504, the web frontend compiler and static delivery contract
+[HIP-0115](./hip-0115-hanzo-frontend-delivery.md) (`hanzoai/spa` deterministic
+builds and digest-pinned release artifacts), and each product owns its own HIP.
+Profile-specific acceptance includes local-only execution, recovery, security,
+reproducible build and truthful placement; an unsupported profile never becomes
+conformant by falling back to another profile without consent. Native mobile
+and OS-image toolchains remain documented exceptions under HIP-0115 §6.
 
 ### 6. Evolutionary scientific research conformance profile
 
@@ -168,6 +171,7 @@ Centralizing the specification manifest as `standard.json` in `hanzoai/hips` pre
 ## References
 
 - HIP-0000 — Hanzo AI Architecture & Framework
+- [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) — Hanzo Frontend Delivery
 - HIP-0119 — Hanzo Service Conventions
 - HIP-0135 — What Is Public
 - HIP-0139 — Capability
