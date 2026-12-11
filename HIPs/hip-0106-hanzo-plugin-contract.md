@@ -788,6 +788,11 @@ jobs:
   each artifact's `<name>.plugin.json` declaration (§3.3).
 - Builds are `CGO_ENABLED=0 -trimpath`: the digest must be a function of the
   source, not of the checkout path.
+- Any plugin or host shipping a browser console or web frontend surface builds
+  and serves those static assets per [HIP-0115](./hip-0115-hanzo-frontend-delivery.md)
+  (`hanzoai/spa` native compilation and digest-pinned runtime, zero Node.js
+  production servers), keeping frontend bundling decoupled from the Go plugin
+  binary floor (§1.2) while calling the plugin's canonical `/v1/<svc>` routes.
 
 #### §7.1 A tag is a RECEIPT
 
@@ -1434,6 +1439,7 @@ vault or payments operator.
 - HIP-0132 — One Telemetry Plane: what §1.3(e)'s sink reports to
 - HIP-0036 — CI/CD: the `hanzo.yml` + `hanzoai/ci` lanes §7 uses
 - HIP-0114 — ZAP: envelope, framing and authentication of the call plane
+- [HIP-0115](./hip-0115-hanzo-frontend-delivery.md) — Hanzo Frontend Delivery: canonical native frontend compiler (`hanzoai/spa`) and static delivery contract for plugin consoles and web surfaces
 - HIP-0122 — zip: the application server core every shape mounts on
 - HIP-0130 / HIP-0135 — the OSS/private line, and what is public: consumers of
   this contract, not restatements of it
