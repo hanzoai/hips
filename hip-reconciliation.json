@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:9d7009ab365dbc8fa0f3db16ef4542fe141c71206e7bf25ec3e1064539b5f3b1",
+    "digest": "sha256:b26bf8f7db1d39b10386cdd1f07b433699458f5c3267479ea9dc3bae42670cf6",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -26110,7 +26110,7 @@
           "economics": false,
           "compatibility": false,
           "testing": true,
-          "implementation": false,
+          "implementation": true,
           "documentation": false,
           "editorial": false,
           "licensing": false,
@@ -26133,7 +26133,6 @@
           "performance",
           "economics",
           "compatibility",
-          "implementation",
           "documentation",
           "editorial",
           "licensing",
@@ -27831,7 +27830,7 @@
           "economics": false,
           "compatibility": false,
           "testing": true,
-          "implementation": false,
+          "implementation": true,
           "documentation": false,
           "editorial": false,
           "licensing": false,
@@ -27854,7 +27853,6 @@
           "performance",
           "economics",
           "compatibility",
-          "implementation",
           "documentation",
           "editorial",
           "licensing"

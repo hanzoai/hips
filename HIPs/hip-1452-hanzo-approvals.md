@@ -41,13 +41,25 @@ Use the universal shell and Mods (HIP-0528), design system (HIP-0504), generativ
 - Errors, cancellation and retry are exercised with durable evidence, not simulated success.
 - Release receipt records source commit, artifact digest, dependency and license audit, target support, test results, and user-facing limitations per HIP-1418.
 
+### 5. Implementation alignment
+
+- **Single authoritative approval store (`apps/auto`):** All approval records, Unified Inbox cards, and durable post-decision continuations MUST persist in one authoritative store in `apps/auto` across `automations_approvals`, `automations_inbox_cards`, and `automations_task_continuations`. Domain services MUST NOT introduce parallel approval tables or shadow decision stores.
+- **Canonical `/v1/auto/inbox` and `/v1/inbox/*` projection:** `/v1/auto/inbox` is the canonical write/read contract for typed `read`, `todo`, and `decision` cards with deterministic `Idempotency-Key` deduplication. `/v1/inbox/*` provides the unified triage projection (filters, unread/pending counts, snooze, resolve, and idempotent decision delegation) over the same authoritative `apps/auto` store per HIP-0119 and HIP-0128.
+- **Scoped non-wildcard decision allowlist:** Every `decision` card MUST carry an explicit, non-wildcard `scope` from a closed allowlist, a `policy_version`, and a canonical SHA-256 `params_digest` binding exact target parameters and ACL-checked recipients/workspaces:
+  - `factory.build.sandbox` — scoped sandbox Factory builds (invokes the Factory build executor only for this scope).
+  - `mail.send` — policy-gated outbound email delivery from `/v1/mail/*` (HIP-1430).
+  - `markets.packet.publish_external` — scoped external distribution of immutable research packets from `/v1/markets/*`.
+  For non-Factory scopes (`mail.send`, `markets.packet.publish_external`), approval records the signed receipt `read` card and marks the durable continuation `dispatched` so the owning service executes once-only against the signed receipt without invoking the Factory build executor.
+- **Edit-creates-new-revision invariant:** Editing an approval-gated payload MUST produce a new immutable revision with a new canonical `params_digest` and invalidate prior pending approvals. Decisions against a superseded or expired revision MUST fail closed (`409 Conflict`), and downstream execution MUST verify byte-for-byte digest agreement between the signed receipt and the immutable artifact revision.
+- **Financial surface namespace boundary:** Institutional financial intelligence, deterministic valuations, and immutable research packets live exclusively under `/v1/markets/*` (emitting internal `read` + verification `todo` cards via transactional outbox and external `markets.packet.publish_external` `decision` cards to `/v1/auto/inbox`), strictly separate from `/v1/market` (on-chain read plane) and the root `finance` platform ledger (`/v1/finance`, HIP-1461).
+
 ## Security Considerations
 
 Enforce tenant scope server-side, least-privilege grants and explicit approval for irreversible actions; do not expose secrets in agent context, exports or logs. Generated UI and plugins must not bypass authorization.
 
 ## References
 
-HIP-1418, HIP-0528, HIP-0504, HIP-1414, HIP-1415, HIP-1062, HIP-1064, HIP-1337, HIP-0139.
+HIP-1418, HIP-1430, HIP-1461, HIP-0528, HIP-0504, HIP-1414, HIP-1415, HIP-1062, HIP-1064, HIP-1337, HIP-0139, HIP-0119, HIP-0128.
 
 ## Copyright
 
