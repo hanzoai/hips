@@ -41,13 +41,20 @@ Use the universal shell and Mods (HIP-0528), design system (HIP-0504), generativ
 - Errors, cancellation and retry are exercised with durable evidence, not simulated success.
 - Release receipt records source commit, artifact digest, dependency and license audit, target support, test results, and user-facing limitations per HIP-1418.
 
+### 5. Implementation alignment
+
+- **Canonical `/v1/mail/*` namespace:** First-party mail operations mount under `/v1/mail/*` per HIP-0119 and HIP-0128 (accounts, mailboxes, agent addresses, threads, drafts, idempotent message send, attachments, and HMAC-SHA256 verified Mox webhooks). Commercial relay fallback domains (default `send.hanzo.ai`) MUST remain distinct from sovereign `mail.hanzo.ai` MX/DKIM/SPF records.
+- **Single authoritative approval store (`apps/auto`):** Policy-gated outbound mail (`outbound_policy = require_approval`, including finance agent presets) MUST NOT maintain a second approval database. It MUST emit a scoped `decision` card to the single authoritative approval store in `apps/auto` (`automations_approvals`, `automations_inbox_cards`, `automations_task_continuations`) served at `/v1/auto/inbox` and projected via `/v1/inbox/*` (HIP-1452), using the explicit non-wildcard scope `mail.send`, `policy_version`, and canonical `params_digest`.
+- **Edit-creates-new-revision invariant:** Editing an approval-gated draft or message payload MUST create a new immutable revision with a new canonical `params_digest` and invalidate pending approvals on the superseded revision. A signed `mail.send` approval receipt authorizes only the exact approved revision digest and MUST NOT authorize mutated recipients, body, or attachments.
+- **Credentials, revocation, and idempotency:** Per-org mail storage (`mail.db`) MUST persist KMS path references (`credential_kms_ref`) only, never raw secrets. Account revocation (`DELETE /v1/mail/accounts/{id}`) MUST record `revoked_at` and fail closed (`403`) on all subsequent reads and sends. Outbound sends MUST enforce `Idempotency-Key` replay safety and RFC 3834 loop-prevention headers (`Auto-Submitted`, `X-Hanzo-Agent-Ref`).
+
 ## Security Considerations
 
 Enforce tenant scope server-side, least-privilege grants and explicit approval for irreversible actions; do not expose secrets in agent context, exports or logs. Generated UI and plugins must not bypass authorization.
 
 ## References
 
-HIP-1418, HIP-0528, HIP-0504, HIP-1414, HIP-1415, HIP-1062, HIP-1064, HIP-1337, HIP-0139.
+HIP-1418, HIP-1452, HIP-0528, HIP-0504, HIP-1414, HIP-1415, HIP-1062, HIP-1064, HIP-1337, HIP-0139, HIP-0119, HIP-0128.
 
 ## Copyright
 
