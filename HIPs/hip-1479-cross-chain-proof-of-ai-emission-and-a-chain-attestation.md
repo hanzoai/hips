@@ -162,7 +162,7 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 1. refuse when called read-only or when the chain's `aiMiningConfig` is disabled or its A-chain pin is unset (`Config.Verify` refuses a configuration that disables the module once enabled);
 2. verify the envelope under the strict post-quantum profile against the pinned A-chain;
 3. decode the payload as a record (strict) and require `destChain` to equal the executing chain id;
-4. require `block.timestamp <= expiry`, `block.timestamp >= EarliestEpochEnd(era, epoch)`, `seq >= seqFloor`, and that this chain holds an accepted anchor. `EarliestEpochEnd` is a lower bound on when the epoch can have closed, computed from `GenesisStart` and the parameter bounds; it is only a lower bound because era lengths are forward-only and may be longer, so it does not prove the epoch closed;
+4. require `block.timestamp <= expiry`, `block.timestamp >= EarliestEpochEnd(era, epoch)`, `seq >= seqFloor`, and that this chain holds an accepted anchor. `EarliestEpochEnd` is a lower bound on when the epoch can have closed, `EarliestEpochEnd(genesisStart, era, epoch, eraEpochs) = genesisStart + era * MinEraSeconds + (epoch + 1) * MinEraSeconds / eraEpochs`, with `MinEraSeconds` the 1-year lower bound of `EraSeconds`; it is only a lower bound because era lengths are forward-only and may be longer, so it does not prove the epoch closed;
 5. load the parameters of `paramsEpoch` (stored by `applyParams`) and require `Check` to pass;
 6. require `claimId` unspent, then mark it spent;
 7. compute `user` and `provider` with `Split`, credit them as the asset mode requires, and add `gross` to `eraMinted(era)`.
@@ -199,14 +199,14 @@ Genesis state of every network carries the HIP-0001 default proposals as epoch 1
 
 ### Conformance
 
-An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 36 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.24 (sha256 `ed084cdfeac9e0dc1a0fc4610569fbc6fadb58b0b07a564ac317d9a60d0f2da5`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 38 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.26 (sha256 `b32632a0cf6b44a3a3941719aa72c33b73e24ea55fe8cdb8fbf359acdf3d88ec`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
 
 ### Residual risks of attestation
 
 - M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
 - Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
 - `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch.
-- The 36 vectors cited under Conformance will change with the precompile lane's next tag, which adds these rules; the hash cited here is that of v0.19.24 and is superseded by it when it lands.
+- The vectors cited under Conformance are those of v0.19.26; a later tag that changes them supersedes the citation.
 
 ## Rationale
 
