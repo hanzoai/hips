@@ -6,8 +6,8 @@ the site at https://hips.hanzo.ai built from `docs/`.
 ## How this ships
 
     push  ->  github.com/hanzoai/hips   main
-      ->  .github/workflows/ci.yml       the lint, on every push
-      ->  .github/workflows/deploy.yml   builds docs/out, publishes it
+      ->  .hanzo/workflows/ci.yml       the lint, on every push
+      ->  .hanzo/workflows/deploy.yml   builds docs/out, publishes it
       ->  api.hanzo.ai/v1/projects/hips/deploy   the Sites plane
       ->  hips.hanzo.ai
 

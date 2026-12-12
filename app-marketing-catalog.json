@@ -4,13 +4,12 @@
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "source_catalog": "app-catalog.json",
-  "initial_count": 99,
+  "initial_count": 97,
   "suite_count": 11,
-  "apps_per_suite": 9,
   "availability": {
     "verified_at": "2026-12-06",
     "live_count": 28,
-    "beta_count": 71,
+    "beta_count": 69,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
       "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d",
@@ -28,7 +27,7 @@
       "hanzo_help": "5197b0c2ef6cde822d82c8e815f987ef3906a73d"
     },
     "revealed_count": 28,
-    "mystery_count": 71
+    "mystery_count": 69
   },
   "disclosures": {
     "familiar_alternatives": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
@@ -214,9 +213,7 @@
         "hr",
         "recruit",
         "legal",
-        "sign",
         "company",
-        "captable",
         "fundraise"
       ]
     },
@@ -7018,98 +7015,6 @@
       }
     },
     {
-      "number": 78,
-      "id": "sign",
-      "name": "Hanzo Sign",
-      "suite": "Business Operations",
-      "suite_display": "Business Operations",
-      "suite_tagline": "Great minds. Working together.",
-      "tagline": "Make it official.",
-      "description": "Cryptographically verifiable electronic signatures with full document audit trails.",
-      "extended_description": "Hanzo Sign provides legally auditable electronic signatures, template envelopes, and cryptographic completion certificates (HIP-1125). Send agreements, verify signer identities, and archive tamper-evident signed PDFs with zero per-seat friction.",
-      "customer_outcomes": [
-        "Prepare, send, and counter-sign documents with guided fields and signing order",
-        "Produce tamper-evident audit certificates recording signer timestamps and hashes",
-        "Embed signing flows into onboarding, HR, Legal, and Fundraise workflows via API"
-      ],
-      "target_audiences": [
-        "Sales, legal, HR, and finance teams",
-        "Founders closing customer and investor agreements",
-        "Developers embedding e-signature workflows"
-      ],
-      "alternative_categories": [
-        "Electronic Signature Platforms",
-        "Document Execution"
-      ],
-      "familiar_alternatives": [
-        "DocuSign",
-        "Adobe Sign",
-        "Dropbox Sign"
-      ],
-      "familiar_alternatives_note": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
-      "verified_migration_capabilities": [],
-      "icon_id": "hanzo-app-sign",
-      "icon_concept": "Handwritten signature stroke",
-      "marketing_route": "https://hanzo.ai/sign",
-      "app_route": "https://hanzo.app/sign",
-      "docs_route": "https://hips.hanzo.ai/docs/hip-1125-esign-signatures",
-      "contribute_route": "https://hanzo.app/sign?contribute=1",
-      "research_objectives": [
-        "Post-quantum hybrid PDF/PAdES cryptographic sealing and verifiable timestamp authorities",
-        "Zero-knowledge signer identity verification with optional passkey/WebAuthn attestation",
-        "Isolated tenant-safe document storage and deterministic completion-certificate rendering"
-      ],
-      "hip": "HIP-1125",
-      "external_standards": [
-        {
-          "id": "w3c",
-          "name": "W3C Web, Identity & Graphics Standards",
-          "affiliation": "interoperable_target_only"
-        },
-        {
-          "id": "ietf",
-          "name": "IETF Internet, Auth & Messaging Standards",
-          "affiliation": "interoperable_target_only"
-        },
-        {
-          "id": "openssf",
-          "name": "OpenSSF Supply-Chain & Security Standards",
-          "affiliation": "interoperable_target_only"
-        },
-        {
-          "id": "openapi",
-          "name": "OpenAPI Specification (OAS 3.1)",
-          "affiliation": "interoperable_target_only"
-        }
-      ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
-      "tier": "founders",
-      "co_creation": {
-        "tagline": "Made for you. Built with you.",
-        "role": "Co-scientist",
-        "contribute_route": "https://hanzo.app/sign?contribute=1",
-        "contribution_types": [
-          "product idea",
-          "bug report",
-          "HIP improvement",
-          "code contribution",
-          "model improvement",
-          "research discovery",
-          "compute contribution",
-          "security improvement",
-          "translation",
-          "documentation",
-          "application improvement"
-        ],
-        "participation_optional": true,
-        "arbitrary_write_access": false,
-        "guaranteed_compensation": false,
-        "disclosure": "Participation is optional, does not grant arbitrary repository write access, and carries no guaranteed compensation without an approved funded program and an accepted deliverable."
-      }
-    },
-    {
       "number": 79,
       "id": "company",
       "name": "Hanzo Company",
@@ -7172,88 +7077,6 @@
         "tagline": "Made for you. Built with you.",
         "role": "Co-scientist",
         "contribute_route": "https://hanzo.app/company?contribute=1",
-        "contribution_types": [
-          "product idea",
-          "bug report",
-          "HIP improvement",
-          "code contribution",
-          "model improvement",
-          "research discovery",
-          "compute contribution",
-          "security improvement",
-          "translation",
-          "documentation",
-          "application improvement"
-        ],
-        "participation_optional": true,
-        "arbitrary_write_access": false,
-        "guaranteed_compensation": false,
-        "disclosure": "Participation is optional, does not grant arbitrary repository write access, and carries no guaranteed compensation without an approved funded program and an accepted deliverable."
-      }
-    },
-    {
-      "number": 80,
-      "id": "captable",
-      "name": "Hanzo CapTable",
-      "suite": "Business Operations",
-      "suite_display": "Business Operations",
-      "suite_tagline": "Great minds. Working together.",
-      "tagline": "Know what you own.",
-      "description": "Equity ledger for cap tables, SAFEs, option grants, and dilution modeling.",
-      "extended_description": "Hanzo CapTable is an equity ledger and ownership modeling platform (HIP-1111) for shares, SAFEs, convertible notes, option pools, vesting schedules, and 409A records. Give founders, employees, and investors clear, auditable equity visibility.",
-      "customer_outcomes": [
-        "Maintain a single reconciled ledger of shares, SAFEs, options, and vesting milestones",
-        "Model dilution, priced rounds, and waterfall scenarios transparently before signing terms",
-        "Provide employees and stakeholders clean, self-serve equity statements"
-      ],
-      "target_audiences": [
-        "Startup founders and CFOs",
-        "Corporate legal teams managing equity grants",
-        "Investors and employees tracking ownership"
-      ],
-      "alternative_categories": [
-        "Cap Table Management",
-        "Equity Ledger Software"
-      ],
-      "familiar_alternatives": [
-        "Carta",
-        "Pulley",
-        "Ledgy"
-      ],
-      "familiar_alternatives_note": "Category positioning targets only; not a claim of verified feature parity, drop-in replacement, or third-party endorsement.",
-      "verified_migration_capabilities": [],
-      "icon_id": "hanzo-app-captable",
-      "icon_concept": "Segmented ownership ring",
-      "marketing_route": "https://hanzo.ai/captable",
-      "app_route": "https://hanzo.app/captable",
-      "docs_route": "https://hips.hanzo.ai/docs/hip-1111-captable",
-      "contribute_route": "https://hanzo.app/captable?contribute=1",
-      "research_objectives": [
-        "Open Cap Table Format (OCF)-aligned deterministic dilution and liquidation waterfall engine",
-        "Double-entry cryptographic share-certificate ledger preventing rounding and issuance drift",
-        "Automated vesting-schedule and exercise-window audit verification"
-      ],
-      "hip": "HIP-1111",
-      "external_standards": [
-        {
-          "id": "openapi",
-          "name": "OpenAPI Specification (OAS 3.1)",
-          "affiliation": "interoperable_target_only"
-        },
-        {
-          "id": "openssf",
-          "name": "OpenSSF Supply-Chain & Security Standards",
-          "affiliation": "interoperable_target_only"
-        }
-      ],
-      "status": "beta",
-      "reveal_state": "mystery",
-      "coming_soon": true,
-      "tier": "founders",
-      "co_creation": {
-        "tagline": "Made for you. Built with you.",
-        "role": "Co-scientist",
-        "contribute_route": "https://hanzo.app/captable?contribute=1",
         "contribution_types": [
           "product idea",
           "bug report",

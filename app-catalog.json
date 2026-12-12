@@ -4698,20 +4698,6 @@
       "license": "MIT",
       "upstream_sha": "47cfa734dbc4",
       "head_sha": "c22085bdf5a869dabd03602e23e325054c2066f1"
-    },
-    {
-      "repo": "hanzoai/opensign",
-      "upstream": "Rafail-Vasilakis/opensign",
-      "license": "MIT",
-      "upstream_sha": "8c5e9fda39c72f499461f932ceac3b2a98110d0d",
-      "head_sha": "8c5e9fda39c72f499461f932ceac3b2a98110d0d"
-    },
-    {
-      "repo": "hanzoai/opencap",
-      "upstream": "Open-Cap-Stack/opencap",
-      "license": "Apache-2.0",
-      "upstream_sha": "d6623ba919fa85b51ffb7f96a9c2d4c4ba236b55",
-      "head_sha": "d6623ba919fa85b51ffb7f96a9c2d4c4ba236b55"
     }
   ]
 }

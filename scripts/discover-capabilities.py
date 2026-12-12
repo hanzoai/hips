@@ -3,7 +3,7 @@
 
 Reconciles Hanzo's 11 technical layers (L01..L11), 6 customer-facing systems
 (S01..S06), public /v1/* OpenAPI surface, CLI command tree, 19 canonical MCP
-tools + catalog services, 99-app catalog (app-catalog.json), verified public
+tools + catalog services, 97-app catalog (app-catalog.json), verified public
 hanzoai/* repositories, and the full HIP corpus (HIPs/*.md) into one canonical
 public projection: `capabilities.json`.
 
@@ -247,7 +247,7 @@ LAYER_DEFS: list[dict[str, Any]] = [
         "description": (
             "User-facing personal, creative, productivity, CRM, legal, operations, "
             "and analytics application surfaces built on the Hanzo OS runtime and "
-            "99-app catalog."
+            "97-app catalog."
         ),
         "systems": ["S03", "S05", "S01"],
         "core_hips": ["HIP-1048", "HIP-1120", "HIP-1125", "HIP-1135", "HIP-1160", "HIP-1312", "HIP-1405", "HIP-1418", "HIP-1419"],
@@ -764,7 +764,7 @@ SUPPLEMENTAL_CAPABILITY_HIPS: dict[str, list[str]] = {
 }
 
 # Explicit app-id -> capability-ids mapping to complement automatic HIP matching
-# so all 99 apps in app-catalog.json resolve cleanly to their owning capabilities.
+# so all 97 apps in app-catalog.json resolve cleanly to their owning capabilities.
 APP_TO_CAPABILITIES: dict[str, list[str]] = {
     "chat": ["ai", "engine"],
     "bot": ["bot"],
@@ -1827,7 +1827,7 @@ def build_registry(
             }
         )
 
-    # 10. Compute MCP 99-app coverage audit
+    # 10. Compute MCP 97-app coverage audit
     mcp_out = dict(mcp_surface)
     mcp_out["app_catalog_coverage"] = compute_mcp_app_coverage(
         apps, {c["id"]: c["related_apps"] for c in capabilities_list}, mcp_surface
@@ -1913,7 +1913,7 @@ def build_registry(
 
 
 # ---------------------------------------------------------------------------
-# 99-App Marketing, Iconography & Co-Creation Projection
+# 97-App Marketing, Iconography & Co-Creation Projection
 # ---------------------------------------------------------------------------
 def build_marketing_catalog(root: Path, generated_at: str) -> dict[str, Any]:
     """Generate `app-marketing-catalog.json` deterministically from app-catalog.json and HIPs/."""
@@ -2029,7 +2029,6 @@ def build_marketing_catalog(root: Path, generated_at: str) -> dict[str, Any]:
         "source_catalog": "app-catalog.json",
         "initial_count": len(apps_out),
         "suite_count": len(suites_out),
-        "apps_per_suite": 9,
         "availability": availability,
         "disclosures": {
             "familiar_alternatives": FAMILIAR_ALTERNATIVES_NOTE,
@@ -2086,8 +2085,8 @@ def validate_marketing_catalog(root: Path, doc: Any) -> list[tuple[str, str, str
 
     if doc.get("brand") != "Hanzo AI":
         err("brand", f"expected 'Hanzo AI', got {doc.get('brand')!r}")
-    if doc.get("initial_count") != 99:
-        err("initial_count", f"expected 99, got {doc.get('initial_count')!r}")
+    if doc.get("initial_count") != 97:
+        err("initial_count", f"expected 97, got {doc.get('initial_count')!r}")
     if doc.get("suite_count") != 11:
         err("suite_count", f"expected 11, got {doc.get('suite_count')!r}")
 
@@ -2112,13 +2111,13 @@ def validate_marketing_catalog(root: Path, doc: Any) -> list[tuple[str, str, str
         err("suites", f"expected 11 suites, got {len(suites) if isinstance(suites, list) else type(suites).__name__}")
     else:
         for s in suites:
-            if not isinstance(s, dict) or len(s.get("app_ids", [])) != 9:
-                err(f"suite:{s.get('id', '?') if isinstance(s, dict) else '?'}", "each suite must contain exactly 9 app_ids")
+            if not isinstance(s, dict) or not s.get("app_ids"):
+                err(f"suite:{s.get('id', '?') if isinstance(s, dict) else '?'}", "each suite must contain app_ids")
 
-    # Validate all 99 apps
+    # Validate all 97 apps
     apps = doc.get("apps", [])
-    if not isinstance(apps, list) or len(apps) != len(src_apps) or len(apps) != 99:
-        err("apps", f"expected 99 apps matching app-catalog.json, got {len(apps) if isinstance(apps, list) else 0}")
+    if not isinstance(apps, list) or len(apps) != len(src_apps) or len(apps) != 97:
+        err("apps", f"expected 97 apps matching app-catalog.json, got {len(apps) if isinstance(apps, list) else 0}")
         return errors
 
     seen_ids: set[str] = set()
@@ -2139,7 +2138,7 @@ def validate_marketing_catalog(root: Path, doc: Any) -> list[tuple[str, str, str
             err(f"app:{aid}", "app id does not exist in app-catalog.json")
             continue
 
-        if entry.get("number") != src["number"] or entry.get("number") != idx:
+        if entry.get("number") != src["number"]:
             err(f"app:{aid}", f"number mismatch: {entry.get('number')} vs {src['number']}")
         if entry.get("name") != src["name"]:
             err(f"app:{aid}", f"name mismatch: {entry.get('name')!r} vs {src['name']!r}")

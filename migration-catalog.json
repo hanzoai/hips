@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "source": {
     "path": "app-catalog.json",
-    "digest": "sha256:68d604e29bcbbd46fc07e806051cf21511ccfdac0d81bca9b5a4b80600e15fbd"
+    "digest": "sha256:65fe88d0e2c99a85cf463c8f0bc0af9051e14180d42902d7c47ef4ca32f04f03"
   },
   "policy": "Compatibility aliases preserve existing IDs and routes. They are not evidence of a completed catalog migration.",
   "records": [
@@ -177,11 +177,7 @@
       "canonical": "esign",
       "disposition": "rename",
       "status": "compatibility-alias",
-      "routes": {
-        "legacy": "/sign",
-        "canonical": "/esign",
-        "policy": "legacy-route-remains-valid"
-      },
+      "routes": null,
       "source": "app-catalog.json.ownership"
     },
     {
