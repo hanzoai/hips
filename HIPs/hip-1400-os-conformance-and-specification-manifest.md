@@ -73,7 +73,7 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
     "layers": [
       {"id": "hanzo", "name": "hanzo — Open Intelligence", "owns": "Customer-facing intelligence ecosystem and economic architecture", "hips": ["0000", "1418", "1472", "1473", "1474"]},
       {"id": "hanzo-os", "name": "hanzo os", "owns": "One runtime environment with PersonalOS and BusinessOS profiles", "hips": ["1414", "1400", "0528", "0504", "1415"]},
-      {"id": "application-environment", "name": "Application environment", "owns": "hanzo app, hanzo bot, hanzo team and the 99-application catalog", "hips": ["1418", "1107", "1048", "1419", "0528"]},
+      {"id": "application-environment", "name": "Application environment", "owns": "hanzo app, hanzo bot, hanzo team and the 97-application catalog", "hips": ["1418", "1107", "1048", "1419", "0528"]},
       {"id": "economic-production", "name": "Economic production", "owns": "hanzo dev, hanzo science, hanzo cyber and hanzo commerce", "hips": ["1330", "1404", "1403", "0054", "0210", "1343", "1220", "0018"]},
       {"id": "knowledge", "name": "Knowledge", "owns": "hanzo business graph, typed schemas, memory and permissioned context", "hips": ["0522", "1198", "1260", "0526", "0026", "0527"]},
       {"id": "intelligence", "name": "Intelligence", "owns": "Enso, Kai, Zen, agents, tools and events", "hips": ["0039", "0510", "1332", "0009", "0010", "0300", "1213", "0132", "1190", "1347"]},

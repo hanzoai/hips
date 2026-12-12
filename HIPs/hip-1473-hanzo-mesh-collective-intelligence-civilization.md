@@ -22,7 +22,7 @@ This proposal specifies **Hanzo Mesh** — the decentralized placement, replicat
 3. **Publish with Hanzo** — a universal 5-mode deployment policy defaulting to `local-only`, failure-independent replication (`3`, `5`, `9`), and a strictly orthogonal 4-permission data safety boundary.
 4. The normative `MeshApplicationManifest` YAML schema governing application metadata, specification bindings, deployment, execution, 3-tier data classification (`public_artifacts`, `private_records: authorized-nodes-only`, `credentials: never-replicate`), intelligence (`enso`, `zen`, `kai`), governance, and opt-in contributions.
 5. The 10-layer Collective Infrastructure Stack and an explicitly non-forecast illustrative capacity model.
-6. The **Hanzo DAO Operating Architecture**, mapping all 11 organizational functions across the 99-application catalog ([HIP-1418](./hip-1418-hanzo-ai-application-catalog.md)) under strict constitutional and delegated-authority bounds.
+6. The **Hanzo DAO Operating Architecture**, mapping all 11 organizational functions across the 97-application catalog ([HIP-1418](./hip-1418-hanzo-ai-application-catalog.md)) under strict constitutional and delegated-authority bounds.
 7. The 4-stage **Co-Imagination → Co-Creation → Co-Operation → Co-Evolution** lifecycle, the 5-scope permissioned federated **Collective Intelligence Graph**, and P0–P2 implementation priorities with a concrete First Proof acceptance target.
 
 This document is a `Draft` architectural and protocol specification; it records normative requirements and staged milestones, not a claim that all P0–P2 capabilities are currently deployed in production.
@@ -46,7 +46,7 @@ Hanzo's collective intelligence architecture is organized around one mission —
 
 | Surface | Normative Role | Canonical Anchor |
 |---|---|---|
-| **Hanzo AI** | Customer-facing brand for the unified adaptive intelligence and 99-application ecosystem | [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) |
+| **Hanzo AI** | Customer-facing brand for the unified adaptive intelligence and 97-application ecosystem | [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) |
 | **Hanzo OS** | Adaptive native, desktop, mobile, and web application runtime across local and remote targets | [HIP-1414](./hip-1414-hanzo-os-runtime.md) |
 | **Hanzo Network** | Zero-trust encrypted overlay, post-quantum identity, peer discovery, and settlement substrate | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), Lux `LP-7130` |
 | **Hanzo Mesh** | Decentralized placement, content-addressed replication, health-aware routing, and collective compute/storage fabric | This HIP |
@@ -358,7 +358,7 @@ Community Constitution + Governance + Treasury + Intelligence
 - **Science** ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md)) — Pre-registered experiments, frozen evaluation gates, and independent replication.
 - **Flow** ([HIP-1064](./hip-1064-flow-the-canvas-plane.md)) & **Auto** ([HIP-1063](./hip-1063-auto-flows-that-run-themselves.md)) — Durable, inspectable DAG orchestration and event-driven automation over [HIP-1062](./hip-1062-tasks-the-durable-run.md) leases.
 
-#### 8.2 Mapping All 11 Organizational Functions Across the 99-App Catalog
+#### 8.2 Mapping All 11 Organizational Functions Across the 97-App Catalog
 
 Every organizational function of a Hanzo DAO maps cleanly onto one of the 11 canonical suites of 9 applications defined in [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) (`app-catalog.json`):
 
@@ -431,7 +431,7 @@ Implementation proceeds in three gated priority phases covering 11 workstreams:
 
 5. **`P1.1` Collective Resource Scheduling**: Heterogeneous 6-execution-class placement engine integrated with `Enso` ([HIP-0510](./hip-0510-enso-learned-router.md)) and `Kai` ([HIP-1332](./hip-1332-kai-the-decision-model.md)), enforcing thermal, quota, and fault-domain constraints.
 6. **`P1.2` Mobile Participation**: Store-compliant iOS and Android clients supporting local personal inference, human review/approval workflows, and foreground/OS-authorized lightweight sync — verified compliant with §3 (zero mining, zero background relaying).
-7. **`P1.3` Contribution Marketplace**: Opt-in scoped contribution tasks across the 99-app catalog ([HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §9–§15), isolated `Dev`/`Science` runs, independent clean-room PoUI qualification and `PoUIReceipt` emission ([HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and non-transferable XP attribution ([HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md)).
+7. **`P1.3` Contribution Marketplace**: Opt-in scoped contribution tasks across the 97-app catalog ([HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §9–§15), isolated `Dev`/`Science` runs, independent clean-room PoUI qualification and `PoUIReceipt` emission ([HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and non-transferable XP attribution ([HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md)).
 8. **`P1.4` Collective Intelligence Graph**: 5-scope permissioned federated query views with strict IAM tenant ACLs, cryptographic provenance, version pins, and signed retraction propagation.
 9. **`P1.5` Autonomous DAO Runtime**: Constitutional state machine binding `Company` ([HIP-1312](./hip-1312-company-the-formation-machine.md), [HIP-0903](./hip-0903-agentic-company.md)), `Approvals`, `Treasury` ([HIP-1221](./hip-1221-treasury-the-reserve-fund.md)), and `Team`/`Bot`/`Dev`/`Science`/`Flow`/`Auto` under hard spending caps and immutable constitutional guards.
 
