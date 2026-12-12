@@ -92,6 +92,17 @@ self-service core. Its upstream is `github.com/hanzoai/base` v1.5.65
 LICENSE; the engine survives whole — this app adds the pool, the tenancy
 resolution and the mount, not a fork of the engine's internals.
 
+### §7 Native application embedding
+
+For the native OS/application profile in HIP-1414, the existing per-org
+Base embed is the required first-party backend integration. The local
+`hanzod` supervisor starts the native Cloud composition; applications MUST
+NOT spawn a separate Base server or maintain a second record store. Preserve
+activation, migration, single-writer ownership, IAM/JWKS validation and
+tenant isolation. A disabled or unavailable embed must report its actual
+availability, not fall back to a hosted store. Standalone Base remains a
+library/service option outside this first-party composition contract.
+
 ## Rationale
 
 The alternative to per-org files is one engine with a tenant column, which

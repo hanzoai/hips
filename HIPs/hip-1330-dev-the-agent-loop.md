@@ -276,7 +276,7 @@ API host cannot carry WebTransport).
 
 ## Amendment: one daemon per machine, one engine everywhere (2026-11-21)
 
-Status: proposed. Nothing below is built.
+Status: proposed migration architecture as of 2026-11-21. Historical inventory and phase descriptions below are not current deployment evidence. The native-only target and release gate in the 2026-12-06 clarification govern any remaining transitional workers.
 
 Every Hanzo desktop install becomes a node: one Rust process per machine, `hanzod`,
 that holds the identity, owns the one local ZAP socket, serves the local cloud, runs
@@ -341,7 +341,7 @@ engine then moves into it piece by piece.
       subsystems  started on first frame to their prefix, stopped when idle
         /v1/dev     the Dev engine: in-process (Rust) + the TS worker for what has not moved
         /v1/*       hanzo-cloud host, spawned lazily (moved from cli host.rs)
-        /v1/engine  Hanzo Engine, the default local inference engine: a child on a private port, OpenAI-compatible
+        /v1/ai      canonical inference service, using Hanzo Engine on a private native child transport
         /v1/chain   `hanzo-chain`, a child fetched on opt-in; OFF until then
         sources     linked-source registration for runtime `source` (HIP-1350)
 
@@ -363,30 +363,27 @@ engine then moves into it piece by piece.
 
 ### Local inference
 
-Hanzo Engine (`hanzoai/engine`) is the default local inference engine. It is the
-`/v1/engine` subsystem: a child of `hanzod` on a private loopback port that `hanzod`
-picks, started on the first request and stopped when idle, so there is no listener of
-its own (the old `:36900` goes away). The surface is OpenAI-compatible and has one
-spelling, on both the socket and `:3690`:
+Hanzo Engine (`hanzoai/engine`) is the default local inference implementation.
+Its child transport is private to the supervisor. The first-party service
+contract is the registered `/v1/ai` namespace, not an engine-specific or
+topology-dependent address (HIP-0119/0128):
 
-    GET  /v1/engine/models
-    POST /v1/engine/chat/completions
-    POST /v1/engine/embeddings
+    GET  /v1/ai/models
+    POST /v1/ai/chat/completions
+    POST /v1/ai/embeddings
 
-An OpenAI client's base URL is `http://127.0.0.1:3690/v1/engine`. The loopback view
-proxies this prefix byte for byte, so streamed replies stay streams; it checks `Host`
-and `Origin` instead of demanding a bearer, because it is local inference. Other
-engines (Ollama, LM Studio, any OpenAI-compatible server) are not routed through
-`hanzod`: a caller treats each as an endpoint of its own.
+An OpenAI-compatible client targeting the local canonical service may use
+`http://127.0.0.1:3690/v1/ai` as its base URL when supported. Internal operation
+identity remains stable across REST and ZAP. External provider compatibility
+is an explicit adapter, not an alternate first-party contract. Streaming,
+cancellation, local principal/capability verification, Host/Origin checks,
+and placement policy apply at the boundary. Loopback alone is not authority.
+No remote fallback based on the presence of credentials.
 
-**LAN discovery (specified, not built).** An install that has the engine enabled and
-has opted in to LAN serving advertises it over mDNS/DNS-SD as service type
-`_hanzo-engine._tcp`, with TXT keys `path=/v1/engine` and `v=<hanzod version>`. A client
-discovers LAN engines by browsing `_hanzo-engine._tcp` (and may also browse the generic
-`_openai._tcp`, which `hanzod` does not publish). LAN serving is off by default and is
-the one case in which `hanzod` listens beyond loopback for inference; it must require a
-verified IAM bearer on every request before it can be turned on, so it is not offered
-until that gate exists.
+LAN inference serving remains off by default; an opted-in deployment MUST
+advertise the canonical service path, verify the caller and enforce scoped
+permissions before serving another device. Preserve existing discovery
+compatibility through an explicit migration.
 
 ### Chain participation is opt-in
 
@@ -462,6 +459,34 @@ The consolidation keeps history (`git subtree` into
 `hanzoai/dev` `crates/`) and keeps the 0.x version line. The Go host moves to
 `hanzoai/dev` `go/` in the same way, and cloud imports
 the host from the open repo.
+
+### Native-only release clarification (2026-12-06)
+
+Gen (`hanzoai/gen`) owns the shared native agent execution harness. Dev
+owns coding-session semantics, provider adapters and the Dev protocol;
+consume Gen instead of creating a second general-purpose agent loop.
+The older phase plan below describes migration dependencies, not permission
+to ship mandatory Node workers in a native-conformant release.
+
+Use the native backend composition in HIP-1414, with Cloud supervised by
+`hanzod`, and independent sandbox enforcement per HIP-1343/HIP-1146.
+A shell-first, progressive or structured tool profile changes the interface
+seen by a model, not its permissions. Use reproducible matched-task
+evaluations to select tool exposure; do not infer a universal winner
+from small deterministic smoke suites. MCP remains an external
+interoperability protocol; it must not bypass the same native capability
+grants. Existing event, outbox, session, checkpoint and provider parity
+requirements remain in force.
+
+A first-party release MUST run its supported native coding workflows
+without Node.js or Python installed and without a bundled mandatory
+JavaScript server. Legacy migration workers may only run in explicitly
+classified transitional builds and cannot satisfy native backend
+conformance. User-selected external tools and workloads remain optional
+and confined. Verify the installed process tree as well as the functional
+workflow. The phase-5 exit condition applies to all first-party adapters;
+unsupported adapters are explicitly unavailable, not silently routed
+through a legacy backend.
 
 ### What stays TypeScript, and for how long
 
