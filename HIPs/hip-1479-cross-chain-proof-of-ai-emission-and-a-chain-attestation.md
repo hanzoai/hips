@@ -73,7 +73,7 @@ A parameter record is 74 bytes: `version (1) || epoch (8) || ceiling (32) || qua
 
 ### Genesis emission anchor
 
-Each chain's genesis emission, the replay supply, is fixed on the A-chain before any later mint on that chain is honoured. The anchor is 205 bytes:
+Each chain's genesis emission, the replay supply, is fixed on the A-chain before any later mint on that chain is honoured. The anchor is 209 bytes:
 
 | Field | Bytes |
 | --- | --- |
@@ -85,21 +85,22 @@ Each chain's genesis emission, the replay supply, is fixed on the A-chain before
 | `replayLedgerSha256` | 32 |
 | `supplyTableHash` | 32 |
 | `eraId` | 4 |
+| `replayEpochs` | 4 |
 | `cumulativeEmitted` | 32 |
 
 `claimsRoot` is a keccak256 Merkle root with sorted-pair hashing and leaves `keccak256(abi.encodePacked(bytes32 key, uint256 amount))`. The A-chain signs `SHA3-256("lux/poai/anchor/v1" || anchor)`.
 
-- An anchor is admissible when `chainId` is nonzero and `cumulativeEmitted <= EraCap(eraId)`. On acceptance the A-chain charges `cumulativeEmitted` to `eraId`; the anchor is refused if the era total, anchors plus emission, would exceed `EraCap(eraId)`. A chain's later mints extend from its anchor.
+- An anchor is admissible when `chainId` is nonzero, `replayEpochs` is at most the era's epoch count, and `cumulativeEmitted <= replayEpochs * EpochBudget(eraId)`. The replay is the emission of epochs `0..replayEpochs-1` of `eraId`, back-dated from `GenesisStart`. It consumes those epochs' budgets and is never charged on top of them; replay summed over all chains is bounded by `replayEpochs * EpochBudget(eraId)`. Era accounting is derived from per-epoch totals, each epoch counted once, so the epoch budgets still sum to at most `EraCap` and later epochs stay fully issuable. A chain's later mints extend from its anchor.
 - Each of mainnet, testnet and devnet has its own independent A-chain ledger, and operations signed for the A-chain use the network id, which equals the chain id (Hanzo mainnet 36963, testnet 36962). An anchor is valid only on the A-chain of its own network class.
 - There is one anchor per `chainId` per A-chain, tracked with a per-`chainId` `generation` counter held in A-chain state, not in the anchor.
 - On non-mainnet A-chains, the governed source MAY replace an anchor through `poai.supersedeAnchor`. Superseding re-accounts the era total (subtract the old `cumulativeEmitted`, add the new one, still bounded by the cap), increments `generation`, and voids that chain's earlier records.
 - On mainnet, anchors are immutable and `poai.supersedeAnchor` is refused.
 
-The A-chain attests an accepted anchor to the chain with a 52-byte `AnchorAttestation` = `chainId (8) || generation (4) || anchorDigest (32) || seqFloor (8)`. `seqFloor` is the first record `seq` valid under that generation. A chain MUST reject any record whose `seq` is below its stored `seqFloor`, which is how a superseded generation's records are voided on a destination chain.
+The A-chain attests an accepted anchor to the chain with a 60-byte `AnchorAttestation` = `chainId (8) || generation (4) || anchorDigest (32) || seqFloor (8) || era (4) || replayEpochs (4)`. `seqFloor` is the first record `seq` valid under that generation. A chain MUST reject any record whose `seq` is below its stored `seqFloor`, which is how a superseded generation's records are voided on a destination chain. A chain also refuses `mint` for a record with `era` equal to the attestation's `era` and `epoch < replayEpochs` (`ErrScheduleViolation`), because those epochs are the replay. `applyAnchor` refuses an attestation with a smaller `replayEpochs` within the same era (`ErrVoidedGeneration`). The chain stores the attested era and replay count in the state slots `anchor.era` and `anchor.replay`.
 
 ### Fair-launch invariant and back-dated epochs
 
-**Invariant.** Total `$AI` supply at genesis equals the replay-minted amount only. The genesis Governor and Timelock own zero `$AI`. For every era `k`, `anchors(k) + emission(k) <= EraCap(k)`, so `replay + sum(all future emission) <= 1T`, with the sum of all era caps below 1T.
+**Invariant.** Total `$AI` supply at genesis equals the replay-minted amount only. The genesis Governor and Timelock own zero `$AI`. The replay is the emission of the replayed epochs, so the era total is the sum of per-epoch totals, each epoch counted once, and it is at most `EraCap(k)`. Hence `replay + sum(all future emission) <= 1T`, with the sum of all era caps below 1T.
 
 **Genesis time.** `Params.GenesisStart` is the start of era 0. The proposal for the owner, and the value the Hanzo mainnet genesis uses, is `2026-09-19T00:00:00Z`, unix `1789776000`. With the default `EraSeconds` 126,230,400 and `EraEpochs` 48, one epoch lasts 2,629,800 seconds and epoch `e` of era 0 begins at `GenesisStart + e * 2,629,800`.
 
@@ -108,9 +109,11 @@ The A-chain attests an accepted anchor to the chain with a 52-byte `AnchorAttest
 1. Before the anchor for a `chainId` exists, the A-chain accepts back-dated epoch attestations for epochs of era 0 that closed before genesis. Each epoch is accepted exactly once, in increasing epoch order from epoch 0, with no gaps.
 2. Each back-dated epoch obeys the same budget, pro-rata and ceiling rules as a live epoch, and is charged to era 0.
 3. Once the anchor exists, back-dated attestation for that `chainId` is rejected.
-4. The anchor is refused unless `cumulativeEmitted` equals the sum of the accepted back-dated payouts exactly and `eraId` is 0. The `claimsRoot` commits the per-account amounts and `replayLedgerSha256` the ledger of claim ids.
+4. The anchor is refused unless `cumulativeEmitted` equals the sum of the accepted back-dated payouts exactly and `replayEpochs` equals the number of accepted back-dated epochs. The `claimsRoot` commits the per-account amounts and `replayLedgerSha256` the ledger of claim ids.
 5. The claim ids of back-dated work are spent from genesis: the destination chain records them as claimed, and their balances exist in genesis state, so they are not redeemable through `mint`.
 6. Back-dated payouts are charged to era 0 once, through the anchor, and not again as live emission.
+
+**Residual.** The anchor commits a count (`replayEpochs`) and a total (`cumulativeEmitted`), not per-epoch cumulatives. A chain therefore bounds the replay total by `replayEpochs * EpochBudget(era)`, but trusts the A-chain for each replayed epoch staying within its own budget.
 
 ### A-chain network identity
 
@@ -118,7 +121,7 @@ Every signed emission operation is bound to the A-chain's own network id, which 
 
 ### Implementation notes
 
-1. The anchor `cumulativeEmitted` is charged to era 0 and shares the era cap with live emission: `anchors(0) + emission(0) <= EraCap(0)`.
+1. The anchor `cumulativeEmitted` is the emission of the replayed epochs and is bounded by `replayEpochs * EpochBudget(eraId)`; era totals are derived from per-epoch totals.
 2. Replayed epochs are era-0 epochs back-dated from `GenesisStart`. The anchor consumes exactly those epochs' budgets; it is not charged on top. The epoch budgets therefore still sum to the era cap and the later era-0 epochs stay issuable. Replayed epochs are marked spent by the anchor and counted once.
 3. A supersede (`supersedeAnchor`, non-mainnet only) cannot change genesis supply.
 4. The A-chain RPC set is served under `/v1/chain/<A-chain>`:
@@ -173,7 +176,7 @@ On chains where `$AI` also arrives by the bridge of [HIP-0101](./hip-0101-hanzo-
 
 ### Global cap and double-mint prevention
 
-The A-chain keeps, per era, `anchors(era)` and `emission(era)`, per epoch the amount paid, and a gapless `seq`. It signs a record only when the epoch total stays within `EpochBudget` and `anchors(era) + emission(era) + gross <= EraCap(era)`. Therefore the sum of every payout across every chain and every era is bounded by the sum of the era caps, which is below 1T, and total supply is below 1T.
+The A-chain keeps, per epoch, the amount paid (replayed epochs included, each counted once), the era total derived from them, and a gapless `seq`. It signs a record only when the epoch total stays within `EpochBudget` and the era total stays within `EraCap(era)`, and never for an epoch below the era's `replayEpochs`. Therefore the sum of every payout across every chain and every era is bounded by the sum of the era caps, which is below 1T, and total supply is below 1T.
 
 Double minting is closed by three independent controls: one record per `claimId` on the A-chain, one `destChain` inside the signed record, and a per-chain spent set. Their failure is independent: a destination chain with a corrupt spent set can overpay only records addressed to it; a faulty attester set is still bounded by `Check` and the chain's `eraMinted`.
 
@@ -192,7 +195,7 @@ Genesis state of every network carries the HIP-0001 default proposals as epoch 1
 
 ### Conformance
 
-An implementation conforms when it reproduces the test vectors of the reference `poai` package, including record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 36 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.24 (sha256 `ed084cdfeac9e0dc1a0fc4610569fbc6fadb58b0b07a564ac317d9a60d0f2da5`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
 
 ## Rationale
 
