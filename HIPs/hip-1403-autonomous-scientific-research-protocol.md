@@ -157,6 +157,41 @@ Reported pilot results are exploratory until sealed, paired native qualification
 
 Acceptance requires end-to-end replay after supervisor/worker failure, a deliberately exposed lockbox rejected from selection and qualification, cross-dataset overlap fixtures, Python/Rust parity, sealed finalist qualification, independent reproduction, matched-budget comparison of all six strategies and isolated typed program tests. Publish versioned SDKs and conformance receipts; this section defines requirements, not evidence of completion.
 
+### 11. Research-bound model release and publication (proposed)
+
+An autonomous campaign may discover a candidate; promotion is a separate
+authorized transition under the existing train, serving and model-release gates.
+A candidate is identified by the HIP-0511 revision record — family, revision,
+upstream lineage and license, artifact digest, capability/output contract,
+runtime version and deployment stage — not by a campaign label or a mutable name.
+
+Before an `internal`, `alpha` or `preview` candidate receives access, it MUST be
+bound to a signed release manifest stating intended domains, allowed actions,
+per-org/project access, consent, quota, privacy and safety policy, documented
+limits, readiness checks, credential isolation, revocation and a rollback target.
+The server enforces the manifest and allowlist; a campaign controller, client
+flag or model-learned policy MUST NOT widen them. A simulation-only profile MUST
+NOT dispatch a real-world action. Collection, training and publication remain
+separate grants and private by default. A synthetic smoke run is not promotion
+evidence.
+
+Publication of a campaign result follows HIP-1105 and HIP-1334 §19: only complete
+matched evaluations and prospectively passed gates may support a release claim,
+with exact model revision, dataset and split, sample counts, uncertainty,
+hardware and runtime, method and source. Public sanitized evidence is a separate
+authorized grant. Failed, unavailable and retracted results are retained and
+visible, and a public card or paper matches the release manifest's limitations
+and version history.
+
+A Zoo/ZIPs research-contribution receipt MAY reference the existing Run,
+Evaluation and Claim ids as an external receipt interface. Chain anchoring of that
+receipt is optional and does not prove accuracy, replication or a passed gate.
+
+Conformance extends §10: unqualified alpha access is refused, an unqualified or
+partial publication is refused, a simulation-only action is refused, and public
+readback agrees with the model registry, the arena and the release manifest.
+Fixtures MUST be non-sensitive.
+
 
 ## Rationale
 
@@ -171,7 +206,9 @@ Separating exploratory runs from pre-registered confirmatory runs prevents silen
 ## References
 
 - HIP-0000 — Hanzo AI Architecture & Framework
+- HIP-0511 — Model Families
 - HIP-1103 — Audit Tamper-Evident Trail
+- HIP-1105 — Benchmark — The Measurement Arena
 - HIP-1145 — Research Experiment Record
 - HIP-1172 — Visor: Compute You Rent
 - HIP-1334 — Research: The Unified Research Runtime

@@ -581,6 +581,26 @@ are met. No parameter target is a trained model or a cost guarantee.
 
 HIP-1401/1403 campaigns submit training as existing jobs/activities, not a second train service. Pin genome, parent checkpoint, training split, teacher mixture, objective, backbone, optimizer and seed. Checkpoint inheritance requires verified compatibility and permitted lineage; a frozen-backbone run proves weights unchanged. Reject disallowed data purposes and cache reuse; independent validation and sealed qualification cannot provide gradient, teacher, calibration or adaptive feedback. Capture preprocessing, teacher, cache, failed and resumed work in HIP-1334 and usage receipts. Promotion still requires the existing publish gate, native serving qualification when applicable and rollback. No new endpoint or implementation status is asserted.
 
+### §17 Research-bound admission and release (proposed)
+
+A training job that can back a release MUST name, before it runs, the exact base
+model or checkpoint hash; the dataset, split and purpose; the engine, harness,
+configuration, environment and seed; the budget; and the prospectively frozen
+gate it will be judged by (HIP-1334 §7 and §9). The job's run and artifacts carry
+the HIP-0511 revision identity. A job that cannot name them is exploratory and
+MUST NOT publish.
+
+Publication through `/v1/train/jobs/{id}/publish` requires a passed claim on the
+job's run (HIP-1334 §11), not a synthetic smoke, an exploratory score or a
+locally evaluated gate. An `alpha` or `preview` serving stage requires the signed
+release manifest of HIP-1334 §19 and server-enforced allowlist, quota, rollback
+and credential isolation; a client flag cannot promote a job's output. Training
+on evaluation-only or sealed data remains refused, including through caches and
+teacher derivation.
+
+A retracted or failed job stays retained as evidence. A correction appends; it
+does not overwrite the prior verdict, artifact or metric.
+
 
 ## Rationale
 
@@ -650,6 +670,7 @@ before it is made, and nothing published or in use is ever taken.
 - HIP-0106 — The Hanzo Plugin Contract
 - HIP-0118 — SuperAdmin & Tenant Isolation Model
 - HIP-0139 — Capability
+- HIP-0511 — Model Families
 - HIP-1145 — Research — The Experiment Record
 - HIP-1313 — Usage — The Metered Record
 - HIP-1332 — Kai — The Decision Model and the Decision Plane

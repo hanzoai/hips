@@ -1327,6 +1327,71 @@ Each research run binds the campaign manifest, genome, parent/strategy/operator 
 
 Conformance extends §17 with lockbox noninterference, invalid cross-split cache reuse, replay of archive/checkpoint receipts, single settlement across retries, contaminated claim retraction, paired prediction qualification and parity of shared SDK fixtures. No change to live implementation attestations is implied.
 
+### §19 Model identity, alpha admission and publication evidence
+
+**Current:** §15 enforces tenancy and §11 defines claims, but no signed release
+manifest, alpha allowlist or separate public-evidence grant is built. **Proposed:**
+this section binds the existing objects and routes to a model revision and to an
+admitted release. It adds no route and no second registry.
+
+#### §19.1 A subject is a revision, not a name
+
+A model or engine `Subject` (§8.1) MUST name the registry revision of HIP-0511:
+`family`, `revision`, `artifact_sha256`, the served `contract` digest and
+`runtime` version, plus the deployment `stage`. A measured `/v1/benchmark` row, a
+claim and a public card MUST resolve that revision from the record; a bare `zen6`
+or `kai` string is not a subject. A third-party report names the reported model
+identity and its citation instead, and stays on its own plane. Historical IDs are
+immutable, and a reused product name resolves to a new revision through its
+deprecation mapping.
+
+#### §19.2 Alpha admission is server-enforced
+
+An `internal`, `alpha` or `preview` revision MUST be bound to a signed release
+manifest, an existing `config` artifact whose digest the run, claim and public
+card name. The manifest states the exact revision and verified artifact digest,
+intended domains, allowed actions, per-org/project access, consent, quota,
+privacy and safety policy, documented limits, readiness checks and a rollback
+target. The server enforces the manifest, the allowlist and the artifact digest;
+a client flag or header MUST NOT widen access, and an endpoint denied by the
+manifest answers as unknown. Credentials are isolated per org and project,
+revocation is effective at the next request, and feedback is audited.
+
+A simulation-only profile MUST NOT dispatch a real-world action. Model learning
+cannot override permissions, and a consequential or shared update requires human
+approval. Collection, training and publication grants are separate, all private
+by default. No promotion follows from a synthetic smoke fixture alone.
+
+#### §19.3 Publication requires complete, matched evidence
+
+A release claim, public card, paper link or measured leaderboard row is supported
+only by complete evaluations that passed a prospectively frozen gate (§9.3),
+compared under §10's `matched` conditions. `partial`, `inconsistent`, `unknown`,
+unmatched or post-hoc runs MUST NOT support a release claim; they remain visible
+as retained evidence rather than being fabricated, silently omitted or blended.
+
+Public sanitized evidence is a separate authorized grant on the existing
+`/v1/research/grants` surface. Publication of a claim does not imply permission
+to publish its training data, artifacts or underlying items, and visibility of
+one object does not widen another. `/v1/benchmark` remains a view of approved
+research evidence and `/v1/benchmark/reports` the separate cited third-party
+plane; reported attempts and measured attempts are never blended. A public row
+names the exact model revision, dataset and split, sample counts, uncertainty,
+hardware and runtime, method and source, and links a public card or paper whose
+limitations match the manifest. Retractions append and remain visible; version
+history is preserved.
+
+#### §19.4 Conformance
+
+Extend §17 and validate Go, Python and Rust wire fixtures, schema compatibility,
+server authorization and replays, public readback and site/arena consistency: an
+`alpha` revision without a signed manifest or outside its allowlist is refused; a
+simulation-only profile's action dispatch is refused; a claim backed by `partial`,
+unmatched or post-gate evidence is refused; a public read answers the same
+revision, dataset, split, sample count and limitation as the manifest; and the
+measured `/v1/benchmark` row, the claim and the public card agree on one revision.
+Fixtures MUST be non-sensitive.
+
 
 ## Rationale
 
@@ -1376,6 +1441,7 @@ copy it read.
 - HIP-0118 — SuperAdmin & Tenant Isolation Model
 - HIP-0129 — Eval — A Score Over Model Output
 - HIP-0139 — Capability
+- HIP-0511 — Model Families
 - HIP-1105 — Benchmark — The Measurement Arena
 - HIP-1145 — Research — The Experiment Record
 - HIP-1332 — Kai — The Decision Model and the Decision Plane

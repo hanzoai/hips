@@ -180,6 +180,37 @@ external is forked, embedded or mirrored.
 
 For HIP-1401/1403 campaigns, the experiment record MUST retain all trial attempts, including invalid genomes, failed evaluations, budget interruption, negative results and resumed attempts. Associate immutable genome, strategy, parent, manifest and checkpoint artifact references with the HIP-1334 Run; bind the HIP-1062 execution reference and resource receipts. Corrections append evidence; a successful retry cannot erase the failed attempt. Search scores and sealed qualification records have different access and admissibility; exposed evidence is quarantined with reason, never overwritten. Research dashboards and exports MUST preserve this distinction. No additional capability or database is introduced.
 
+### Research binding and replay (proposed)
+
+**Current:** the routes above are live and record an execution after or while it
+runs. **Proposed:** every confirmatory experiment MUST bind, prospectively and
+before execution, a frozen hypothesis or gate; the dataset, split, purpose and
+provenance; the exact model or checkpoint hash; the engine, harness,
+configuration, environment and seed; the budget; and the exact comparison
+conditions. These bindings are required on the run or its evaluation, not
+inferred at read time. An experiment that does not carry them is `unknown`, never
+`complete`.
+
+The runtime records attempts, events, outputs, metrics, completion and failure as
+execution facts, independently of scientific verdict. Refutations, partial runs
+and corrections are retained; a later successful retry does not erase the failed
+attempt, and a verdict is an append, not an edit. Writes are authenticated per
+org and project, idempotent in the WAL/spool, and readable by replay/readback with
+the same canonical encoding. Cross-language canonical fixtures exercised by the
+Go, Python and Rust implementations MUST agree.
+
+Until HIP-1334's `Dataset`, `Artifact`, `Run`, `Evaluation`, `Gate`, `Comparison`
+and `Claim` objects replace them, the routes and records in this HIP remain the
+current HIP-1145 paths. A not-yet-built route MUST NOT be advertised as available,
+and this HIP MUST NOT claim server gate enforcement before the server evaluates
+the gate. The canonical-encoding discrepancy between this record and HIP-1334 §2
+is resolved using shared golden vectors and a versioned migration, not by leaving
+two encoders in production.
+
+Evaluation-only and sealed data MUST NOT enter training, teacher derivation,
+selection or any cache used by either. Purpose is checked on write and on attach;
+a run whose lineage reaches protected data is refused, not filtered.
+
 
 ## Rationale
 

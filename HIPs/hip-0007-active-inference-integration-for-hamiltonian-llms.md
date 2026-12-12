@@ -572,6 +572,18 @@ scope. Native core, HTTP mounting, artifact publication and domain authorization
 are separately verifiable release gates. Publishing a math crate does not mount a
 service, and deploying a service does not qualify an application.
 
+The proposed release-identity rule is that a Sekai release declares its exact
+model revision under HIP-0511: family, revision, world-model checkpoint digest,
+runtime version and deployment stage (`internal`, `alpha`, `preview`, `available`
+or `retired`). A world, rollout or
+comparison result, public card or paper link names that revision, the dataset and
+split it was measured on, and the prospectively frozen gate it passed (HIP-1334
+§9 and §19). A simulation-only profile, supplied fixture or synthetic smoke MUST
+NOT dispatch a real-world action or support a release claim. Public sanitized
+evidence is a separate authorized grant; failed, partial and retracted results
+remain visible. Sekai remains `/v1/worlds`; a native reasoning family uses the
+registered model APIs rather than a parallel transport.
+
 The native release order is canonical ML math crate, then engine consumer against
 the published dependency, then host/schema integration and its profile tests.
 A coordinated local Cargo source patch is valid source-review evidence but MUST
@@ -671,7 +683,7 @@ locations. Numerical reproducibility does not grant permission to publish data.
 14. IEEE [2874-2025: Standard for Spatial Web Protocol, Architecture and Governance](https://standards.ieee.org/ieee/2874/11717/).
 15. [Hanzo ML mathematical reference](https://github.com/hanzoai/ml/pull/20) and [native world host boundary](https://github.com/hanzoai/engine/pull/41).
 16. HIP-0019 — Tensor Operations Standard; HIP-0043 — Native Inference Engine.
-17. HIP-0510 — Enso; HIP-0522 — Context Graph; HIP-0526 — Semantic Memory.
+17. HIP-0510 — Enso; HIP-0511 — Model Families; HIP-0522 — Context Graph; HIP-0526 — Semantic Memory.
 18. HIP-1332 — Kai; HIP-1333 — Train; HIP-1334 — Research.
 
 ## Copyright
