@@ -112,6 +112,19 @@ The A-chain attests an accepted anchor to the chain with a 52-byte `AnchorAttest
 5. The claim ids of back-dated work are spent from genesis: the destination chain records them as claimed, and their balances exist in genesis state, so they are not redeemable through `mint`.
 6. Back-dated payouts are charged to era 0 once, through the anchor, and not again as live emission.
 
+### A-chain network identity
+
+Every signed emission operation is bound to the A-chain's own network id, which equals its chain id. Anchors carry the sovereign chain id of the chain they anchor. An A-chain whose network id is 36963 (Hanzo mainnet) therefore operates unchanged. An operation signed for one network id MUST be refused by an A-chain with another.
+
+### Implementation notes
+
+1. The anchor `cumulativeEmitted` is charged to era 0 and shares the era cap with live emission: `anchors(0) + emission(0) <= EraCap(0)`.
+2. Epoch budgets are not reduced by the anchor. Every era-0 epoch keeps `EpochBudget = EraCap(0) / EraEpochs`, and the epoch budgets sum to the whole era cap. A large replay anchor can therefore leave late era-0 epochs unable to issue their full budget, because the era total reaches the cap first. The cap holds; this is a liveness property, not a safety one. Unissued budget stays in the pool.
+3. A supersede (`supersedeAnchor`, non-mainnet only) cannot change genesis supply.
+4. The A-chain RPC set is served under `/v1/chain/<A-chain>`:
+   - reads under `/poai/`: `getParams`, `getEra`, `getAnchor`, `getRecord`, `getNonce`;
+   - writes: `submitAnchor`, `supersedeAnchor`, `updateParams`, `attest`, `issue`, `allowChain`, `setRole`.
+
 ### Post-quantum attestation
 
 A record, an anchor attestation and a parameter record are each the payload of a `luxfi/warp` `Message` carried in a warp `Envelope` whose source chain is the A-chain. The signed subject is the keccak256 digest `D` over the message, as warp defines it. The chain config sets the warp profile to strict post-quantum. Under that profile a chain MUST refuse an envelope that has no post-quantum lane, and MUST NOT accept the classical BLS lane alone. The post-quantum lanes warp provides are:
