@@ -22,7 +22,7 @@ The service distinguishes between transactional notifications (auth codes, recei
 
 **Repository**: [github.com/hanzoai/notify](https://github.com/hanzoai/notify)
 **Port**: 8061
-**Docker**: `ghcr.io/hanzoai/notify:latest`
+**Docker**: `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **Cluster**: `hanzo-k8s`
 
 ## Motivation
@@ -605,11 +605,11 @@ Notify runs on `hanzo-k8s` as a Go service with dedicated delivery workers per c
 
 | Component | Image | Replicas | CPU | Memory | Purpose |
 |-----------|-------|----------|-----|--------|---------|
-| `notify-api` | `ghcr.io/hanzoai/notify:latest` | 2 | 250m | 256Mi | REST API, WebSocket, preference management |
-| `notify-email-worker` | `ghcr.io/hanzoai/notify:latest` | 2 | 250m | 128Mi | Email delivery via SendGrid/SES |
-| `notify-sms-worker` | `ghcr.io/hanzoai/notify:latest` | 1 | 100m | 64Mi | SMS delivery via Twilio |
-| `notify-push-worker` | `ghcr.io/hanzoai/notify:latest` | 1 | 100m | 64Mi | Push via FCM/APNs |
-| `notify-webhook-worker` | `ghcr.io/hanzoai/notify:latest` | 1 | 100m | 64Mi | Outbound webhook delivery |
+| `notify-api` | `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` | 2 | 250m | 256Mi | REST API, WebSocket, preference management |
+| `notify-email-worker` | `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` | 2 | 250m | 128Mi | Email delivery via SendGrid/SES |
+| `notify-sms-worker` | `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` | 1 | 100m | 64Mi | SMS delivery via Twilio |
+| `notify-push-worker` | `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` | 1 | 100m | 64Mi | Push via FCM/APNs |
+| `notify-webhook-worker` | `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` | 1 | 100m | 64Mi | Outbound webhook delivery |
 
 All workers consume from the Hanzo MQ (HIP-1061) NATS queue `mq.notify.>`, filtered by channel-specific subjects:
 

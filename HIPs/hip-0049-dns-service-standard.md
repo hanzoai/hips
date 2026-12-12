@@ -21,7 +21,7 @@ The system is built on **CoreDNS**, a Go-based, plugin-chained DNS server origin
 
 **Repository**: [github.com/hanzoai/dns](https://github.com/hanzoai/dns)
 **Ports**: 53 (DNS), 8053 (Management API)
-**Docker**: `ghcr.io/hanzoai/dns:latest`
+**Docker**: `ghcr.io/hanzoai/dns:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **Authoritative NS**: `ns1.hanzo.ai`, `ns2.hanzo.ai`
 
 ## Motivation

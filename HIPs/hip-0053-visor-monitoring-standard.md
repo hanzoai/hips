@@ -30,7 +30,7 @@ Visor is the presentation and intelligence layer that sits on top of the observa
 > Final on the strength of a service that happens to share its name.
 
 **Repository**: [github.com/hanzoai/visor](https://github.com/hanzoai/visor) — now Hanzo Compute, see above
-**Docker**: `ghcr.io/hanzoai/visor:latest`
+**Docker**: `ghcr.io/hanzoai/visor:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **API Port**: 8053
 **Grafana Port**: 3053
 **Production**: `visor.hanzo.ai` on the `hanzo-k8s` cluster
@@ -655,7 +655,7 @@ Visor runs three containers on the `hanzo-k8s` cluster:
 
 | Component | Image | Port | CPU | Memory | Purpose |
 |-----------|-------|------|-----|--------|---------|
-| `visor-api` | `ghcr.io/hanzoai/visor:latest` | 8053 | 250m | 256Mi | Cost engine, SLA tracker, anomaly detector, alert router |
+| `visor-api` | `ghcr.io/hanzoai/visor:<semver>@sha256:<digest>` | 8053 | 250m | 256Mi | Cost engine, SLA tracker, anomaly detector, alert router |
 | `visor-grafana` | `grafana/grafana-oss:11.x` | 3053 | 250m | 512Mi | Dashboards, custom plugins |
 | `visor-alertmanager` | `prom/alertmanager:0.27` | 9093 | 100m | 128Mi | Alert deduplication, routing, silencing |
 
@@ -684,7 +684,7 @@ spec:
     spec:
       containers:
       - name: visor-api
-        image: ghcr.io/hanzoai/visor:latest
+        image: ghcr.io/hanzoai/visor:<semver>@sha256:<digest>
         ports:
         - containerPort: 8053
           name: api

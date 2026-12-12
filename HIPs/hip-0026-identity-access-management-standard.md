@@ -498,7 +498,7 @@ fail-closed: an unrecognised algorithm is a refusal, not a fallback.
 
 ### Custom Login UI
 
-The `hanzo/id` repository provides a forkable, white-label Next.js login UI that serves as the frontend for all identity domains. It includes:
+The `hanzoai/id` repository provides a forkable, white-label login SPA compiled with `hanzoai/spa` over `@hanzo/gui` and `@hanzo/ui` ([HIP-0115](./hip-0115-hanzo-frontend-delivery.md)) that serves as the frontend for all identity domains. It includes:
 
 - **OIDC discovery rewriting**: serves `.well-known` host-relative to the tenant domain
 - **Multi-tenant detection**: hostname-based tenant resolution (per-brand origin)
