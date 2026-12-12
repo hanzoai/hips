@@ -77,7 +77,7 @@ def complete_campaign(campaign: dict, complete_tasks: bool = True) -> None:
     )
     campaign["compatibility_monitor"].update(
         status="active",
-        workflow=".github/workflows/ci.yml",
+        workflow=".hanzo/workflows/ci.yml",
         last_receipt=receipt,
     )
     for event in campaign["events"].values():
