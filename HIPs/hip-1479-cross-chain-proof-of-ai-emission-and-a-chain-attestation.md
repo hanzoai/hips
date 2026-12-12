@@ -108,7 +108,7 @@ Each chain's genesis emission, the replay supply, is fixed on the A-chain before
 - On non-mainnet A-chains, the governed source MAY replace an anchor through `poai.supersedeAnchor`. Superseding re-accounts the era total (subtract the old `cumulativeEmitted`, add the new one, still bounded by the cap), increments `generation`, and voids that chain's earlier records.
 - On mainnet, anchors are immutable and `poai.supersedeAnchor` is refused.
 
-The A-chain attests an accepted anchor to the chain with a 60-byte `AnchorAttestation` = `chainId (8) || generation (4) || anchorDigest (32) || seqFloor (8) || era (4) || replayEpochs (4)`. `seqFloor` is the first record `seq` valid under that generation. A chain MUST reject any record whose `seq` is below its stored `seqFloor`, which is how a superseded generation's records are voided on a destination chain. A chain also refuses `mint` for a record with `era` equal to the attestation's `era` and `epoch < replayEpochs` (`ErrScheduleViolation`), because those epochs are the replay. `applyAnchor` refuses an attestation with a smaller `replayEpochs` within the same era (`ErrVoidedGeneration`). The chain stores the attested era and replay count in the state slots `anchor.era` and `anchor.replay`.
+The A-chain attests an accepted anchor to the chain with a 124-byte `AnchorAttestation` = `chainId (8) || generation (4) || anchorDigest (32) || seqFloor (8) || era (4) || replayEpochs (4) || claimsRoot (32) || cumulative (32)`, big-endian, fixed width. `seqFloor` is the first record `seq` valid under that generation. A chain MUST reject any record whose `seq` is below its stored `seqFloor`, which is how a superseded generation's records are voided on a destination chain. A chain also refuses `mint` for a record with `era` equal to the attestation's `era` and `epoch < replayEpochs` (`ErrScheduleViolation`), because those epochs are the replay. `applyAnchor` refuses an attestation with a smaller `replayEpochs` within the same era (`ErrVoidedGeneration`). The chain stores the attested era and replay count in the state slots `anchor.era` and `anchor.replay`.
 
 ### Fair-launch invariant and back-dated epochs
 
@@ -125,7 +125,9 @@ The A-chain attests an accepted anchor to the chain with a 60-byte `AnchorAttest
 5. The claim ids of back-dated work are spent from genesis: the destination chain records them as claimed, and their balances exist in genesis state, so they are not redeemable through `mint`.
 6. Back-dated payouts are charged to era 0 once, through the anchor, and not again as live emission.
 
-**Residual.** The anchor commits a count (`replayEpochs`) and a total (`cumulativeEmitted`), not per-epoch cumulatives. A chain therefore bounds the replay total by `replayEpochs * EpochBudget(era)`, but trusts the A-chain for each replayed epoch staying within its own budget.
+`applyAnchor` also requires `replayEpochs` to be at most the first params' `eraEpochs`, and `cumulative` to be at most `ReplayRoom(era, eraEpochs, replayEpochs)` = `replayEpochs * EpochBudget(era)`, to be no lower than the total already credited, and to be no lower than the previous generation's `cumulative` (`poai.ErrAnchor`). A later generation may replace the `claimsRoot` but never lowers the credit bound. The chain stores `claimsRoot` and `cumulative` in the slots `anchor.root` and `anchor.cum`.
+
+**Residual.** The anchor commits a count (`replayEpochs`) and a total (`cumulative`), not per-epoch cumulatives. A chain bounds the replay total by `replayEpochs * EpochBudget(era)`, but trusts the A-chain that each claim in the `claimsRoot` is a true replayed payout.
 
 ### A-chain network identity
 
@@ -163,6 +165,7 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 | `0x0c000000` | `applyAnchor` | warp envelope bytes | empty |
 | `0x0d000000` | `eraMinted` | `uint32 era` | 32-byte amount minted on this chain in that era |
 | `0x0e000000` | `applyAttesters` | warp envelope bytes carrying an `AttesterHandoff` | empty |
+| `0x0f000000` | `claimReplay` | `bytes32 key \|\| uint256 amount \|\| bytes32[m] proof`, `m <= 64` | the credited `amount` (32 bytes) |
 
 `0x02000000` (`calculateReward`), `0x03000000` (`verifyTEE`), `0x04000000` (`isSpent`), `0x05000000` (`markSpent`), `0x06000000` (`computeWorkId`) and `0x08000000` (`verifyAndMintData`) are removed. There is no externally callable mutator of the spent set. No amount, chain id, key, or signature other than the envelope appears in calldata.
 
@@ -171,7 +174,7 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 1. refuse when called read-only or when the chain's `aiMiningConfig` is disabled or its A-chain pin is unset (`Config.Verify` refuses a configuration that disables the module once enabled);
 2. verify the envelope under the strict post-quantum profile against the pinned A-chain;
 3. decode the payload as a record (strict) and require `destChain` to equal the executing chain id;
-4. require `block.timestamp <= expiry`, `block.timestamp >= EarliestEpochEnd(era, epoch)`, `seq >= seqFloor`, and that this chain holds an accepted anchor. `EarliestEpochEnd` is a lower bound on when the epoch can have closed, `EarliestEpochEnd(genesisStart, era, epoch, eraEpochs) = genesisStart + era * MinEraSeconds + (epoch + 1) * MinEraSeconds / eraEpochs`, with `MinEraSeconds` the 1-year lower bound of `EraSeconds`; it is only a lower bound because era lengths are forward-only and may be longer, so it does not prove the epoch closed;
+4. require `block.timestamp <= expiry`, `block.timestamp >= EarliestEpochEnd(era, epoch)`, `seq >= seqFloor`, and that this chain holds an accepted anchor. `EarliestEpochEnd` is a lower bound on when the epoch can have closed. Era `k` starts at `GenesisStart` plus the pinned lengths of eras `0..k-1`; an era never yet seen counts as `MinEraSeconds` (1 year). An epoch `e` of an era of length `L` and `n` epochs ends no earlier than `start + (e+1) * L / n`. The era's `n` and `L` are fixed on first sight of a mint in that era (slots `era.epochs`, `era.secs`) and must be voted values: era 0 takes the first params' `eraEpochs` and `eraSeconds`; a later era takes `eraSeconds` from the params its record was issued under, and `eraEpochs` from those params, the first params, or the previous era. A mint for an era above 63 is refused. The rule is only a lower bound, and does not prove the epoch closed;
 5. load the parameters of `paramsEpoch` (stored by `applyParams`) and require `Check` to pass;
 6. require `claimId` unspent, then mark it spent;
 7. compute `user` and `provider` with `Split`, credit them as the asset mode requires, and add `gross` to `eraMinted(era)`.
@@ -218,14 +221,22 @@ Genesis state of every network carries the HIP-0001 default proposals as epoch 1
 
 ### Conformance
 
-An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 43 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.28, merge `45774b2` (sha256 `2437bad353f58505605cef20176cbcb4887266b203ca2ccecc7ef4f25cb86942`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 46 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.29, merge `cf8d725` (sha256 `3ddb3d154a894b3a1db29791b8f5cf5838adf44be53b704227c79fea9cfeff55`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+
+### Replay claims and the task fee
+
+`claimReplay(key, amount, proof)` credits one genesis replay claim. `key` is twelve zero bytes then the 20-byte recipient (`ErrRecipient` otherwise, and for a zero `amount`); the leaf is `keccak256(key || amount)` and `proof` is an OpenZeppelin sorted-pair keccak256 path of at most 64 hashes, checked against the `claimsRoot` of the anchor this chain accepted, so a claim is bound to this chain through the anchor. The credit goes to the key's address whoever submits. A claim is one-shot: the spent mark `rspent` is keyed by `key` alone, so a superseding anchor cannot reopen it (`ErrAlreadyClaimed`). The total credited, slot `replay.claimed`, never exceeds the anchor's `cumulative` (`ErrReplayCap`). Other errors: `ErrReplayProof`, `ErrNoAnchor`, `ErrShort`. The call costs 200,000 gas, is refused in a read-only context, and touches no era or epoch counter, because the anchor consumed the replayed epochs' budgets.
+
+**Minimum task fee.** `MinTaskFee(params) = ceil(Ceiling * UserBps / 10000)`, 0.7 `$AI` at the defaults. A fee contract MUST require a task fee of at least `MinTaskFee(params(0))` in `$AI`, so a request never earns more than it paid. It is derived from governed parameters, adds no wire field or vote, and is a value-layer function, not a precompile selector. The precompile does not enforce it. Until such a fee contract exists the rule is unenforced, and is listed as a residual below.
 
 ### Residual risks of attestation
 
+- No fee contract yet enforces `MinTaskFee`. Until one does, a request can earn up to `Ceiling` while paying less, and emission subsidises it. The epoch budget and the 1T cap still hold.
+
 - M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
 - Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
-- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound uses the minimum era length (`MinEraSeconds` = 31,536,000, one year), not the voted lengths. A captured quorum can therefore mint era 1's epochs after year 2 rather than at the real 4-year boundary, and so run ahead of the real schedule by up to roughly 4x for the early eras. It can never exceed the era caps, the epoch budgets or the 1T cap.
-- The vectors cited under Conformance are those of v0.19.28; a later tag that changes them supersedes the citation.
+- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound is as tight as the votes: an era's length is fixed to a voted value on first sight, and a later era's length is the issuing params' `eraSeconds`, so a captured quorum can pick the lowest voted length and run ahead of a longer intended schedule, never below the voted minimum. It can never exceed the era caps, the epoch budgets or the 1T cap.
+- The vectors cited under Conformance are those of v0.19.29; a later tag that changes them supersedes the citation.
 
 ## Rationale
 
