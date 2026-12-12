@@ -302,7 +302,7 @@ Level 1 Product Fitness and Level 2 Evolutionary Fitness independently.
 A local test does not establish hosted or cross-platform conformance. This
 section is a target profile, not a claim of shipped end-to-end autonomy.
 
-#### 6.4 Full-stack evolutionary engineering — firmware to applications
+#### 7.4 Full-stack evolutionary engineering — firmware to applications
 
 Factory MUST represent the complete authorized software dependency graph as
 an engineering and research estate, not only application repositories.
@@ -349,7 +349,7 @@ single owner of application identity and declared readiness. Report actual
 coverage per component and target, including unsupported and untested
 states; do not infer 99-app conformance from one smoke test.
 
-#### 6.5 Independent trust, recovery and self-hosting
+#### 7.5 Independent trust, recovery and self-hosting
 
 The operating Factory may develop candidate versions of itself, including
 Gen, Engine, hanzod, Cloud, toolchains and authorized system components,

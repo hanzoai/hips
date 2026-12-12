@@ -203,7 +203,7 @@ candidates for open firmware, bootloaders, drivers, compute kernels,
 OS kernels, toolchains, system libraries, isolation runtimes, native OS
 services, infrastructure, model/inference/training systems, shared
 application components and each catalog application. Apply HIP-1472
-sections 6.4–6.5. A candidate may span multiple owning repositories but
+sections 7.4–7.5. A candidate may span multiple owning repositories but
 must bind the exact base versions, dependency graph, typed changes,
 compatible artifact digests and rollback order. The immutable lineage
 and frozen gate cover the whole affected closure. Record unavailable
