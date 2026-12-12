@@ -110,7 +110,7 @@ For bare metal / VM fleets with no existing Kubernetes:
    From here on, day-2 is GitOps against CRs — `cluster init` is a
    bootstrapper, not a parallel management plane.
 
-HA and scale-out follow HIP-0125: native Quasar coordination through Hanzo HA (`hanzoai/ha`, `github.com/luxfi/consensus/protocol/quasar`), `hanzoai/kine` as the Kubernetes compatibility adapter, storage-native replication, fenced promotion and Operator reconciliation. Replica counts alone do not constitute HA. `hanzo-ha-proxy` is transitional and is being retired and absorbed into `hanzoai/ingress` once parity tests pass. This is the target contract, not a claim of complete implementation.
+HA and scale-out follow HIP-0125: native Quasar coordination through Hanzo HA (`hanzoai/ha`, `github.com/luxfi/consensus/protocol/quasar`), `hanzoai/kine` as the Kubernetes compatibility adapter, storage-native replication, fenced promotion and Operator reconciliation. Replica counts alone do not constitute HA. Canonical `hanzoai/ingress` (`quasarHA` provider) owns all L4/L7 HA listeners and failover routing; the legacy `hanzo-ha-proxy` and embedded Rust HA proxy are retired. Profiles are composable (`local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`).
 
 **Airgapped variant:** an optional **`cloud-fat`** build `go:embed`s
 the pinned k3s binary for networks that cannot fetch. It is a separate

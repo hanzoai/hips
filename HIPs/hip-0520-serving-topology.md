@@ -124,7 +124,7 @@ manifests: a resource applied by hand is one git and the cluster can disagree
 about, with nothing to detect the drift. HIP-0519 records two network policies
 that are inert for exactly that reason.
 
-`hanzo-ha-proxy` is transitional and is being retired and absorbed into `hanzoai/ingress`. Consolidate its protocol-aware routing and consensus-backed writer pinning into `hanzoai/ingress` after parity tests; Gateway remains the stateless identity boundary and Cloud owns plugin routes. Follow HIP-0125 for fencing and promotion.
+`hanzoai/ingress` is the sole canonical L4/L7 networking and consensus-backed failover plane; both legacy standalone `hanzo-ha-proxy` and the transitional embedded Rust HA proxy in `hanzod` are retired. Ingress owns protocol-aware routing, multi-endpoint Kine lease observation, monotonic epoch fencing, and service-specific policies (fenced writers for SQL RW and KV, qualified replica pools for SQL RO, distributed storage pools for S3, and health/capacity-aware pools for Enso, Kai, and Zen). Gateway remains the stateless identity boundary and Cloud owns plugin routes. Follow HIP-0125 for fencing, coordination-client semantics, and promotion.
 
 ## Security Considerations
 

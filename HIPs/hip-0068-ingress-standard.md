@@ -26,9 +26,9 @@ This HIP is explicitly distinct from **HIP-44 (API Gateway)**, which is the appl
 **Image**: digest-pinned `ghcr.io/hanzoai/ingress:<semver>@sha256:...` (see `hanzoai/universe` `releases/lockfile.yaml`; never `:latest` in production)
 **Providers**: File, KubernetesIngress, KubernetesCRD
 
-> **Canonical Architecture & Production Alignment (2026-12-10):**
-> Per [HIP-0125](hip-0125-consensus-plugin-placement-platform.md) and [HIP-0520](hip-0520-serving-topology.md), **Ingress** (`hanzoai/ingress`) is the unified L4/L7 networking plane — retiring and absorbing the transitional standalone `hanzo-ha-proxy` into `hanzoai/ingress` and native Rust `hanzo-ha` inside `hanzod`. **Gateway** (`hanzoai/gateway`) is the stateless API trust boundary (identity and policy), and **Cloud** (`hanzoai/cloud`) is the application runtime embedding IAM, KMS, Commerce, DNS, and Skills in-process.
-> The legacy DigitalOcean Kubernetes (`hanzo-k8s`, `lux-k8s`) and DigitalOcean LoadBalancer topology referenced in historical sections below is retired. Production runs on the sovereign 3-node k3s estate (`dgx`, `evo`, `van`) via consolidated `hanzo-ingress` and `hanzo-edge-tunnel` DaemonSets (or provider-agnostic multi-AZ profiles under `profiles/distributed/` in **Universe**).
+> **Canonical Architecture Alignment (2026-12-11):**
+> Per [HIP-0125](hip-0125-consensus-plugin-placement-platform.md) and [HIP-0520](hip-0520-serving-topology.md), **Ingress** (`hanzoai/ingress`) is the sole canonical L4/L7 networking and consensus-backed failover plane. Both the legacy standalone `hanzo-ha-proxy` and the transitional embedded Rust HA proxy inside `hanzod` are retired; `hanzod` retains pure Quasar+ZAP coordination and lease publication (`hanzoai/ha` wire format), while `hanzoai/ingress` (`quasarHA` provider + fenced TCP proxy) owns all eight HA listeners (SQL RW, SQL ZAP, SQL RO, KV, S3, Enso, Zen, Kai) with multi-endpoint Kine discovery, monotonic epoch fencing, and active stale-connection draining. **Gateway** (`hanzoai/gateway`) is the stateless API trust boundary (identity and policy), and **Cloud** (`hanzoai/cloud`) is the application runtime embedding IAM, KMS, Commerce, DNS, and Skills in-process.
+> Legacy cloud-provider-specific LoadBalancer topologies referenced in historical sections below are retired. Deployments run on provider-agnostic sovereign clusters or multi-AZ profiles under `profiles/` in **Universe** via consolidated `hanzo-ingress` and `hanzo-edge-tunnel`.
 
 ## Motivation
 

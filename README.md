@@ -6,7 +6,7 @@ Hanzo Improvement Proposals (HIPs) are the primary mechanism for proposing new f
 
 ## Infrastructure coordination
 
-[HIP-0125](HIPs/hip-0125-consensus-plugin-placement-platform.md) defines **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms from `github.com/luxfi/consensus/protocol/quasar`) as the single coordination authority securing the cloud, network/ingress, data planes, and blockchain chains, with **Kine** (`hanzoai/kine`) retained as the Kubernetes compatibility adapter. [HIP-0520](HIPs/hip-0520-serving-topology.md) defines the separate **Ingress** (retiring and absorbing `hanzo-ha-proxy`), **Gateway**, and **Cloud** serving planes.
+[HIP-0125](HIPs/hip-0125-consensus-plugin-placement-platform.md) defines **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms from `github.com/luxfi/consensus/protocol/quasar`) as the single coordination authority securing the cloud, network/ingress, data planes, and blockchain chains, with **Kine** (`hanzoai/kine`) retained as the Kubernetes compatibility adapter. [HIP-0520](HIPs/hip-0520-serving-topology.md) defines the separate **Ingress** (canonical L4/L7 networking and consensus-backed failover plane; legacy `hanzo-ha-proxy` and embedded Rust HA proxy retired), **Gateway**, and **Cloud** serving planes.
 
 | Canonical Term | Repository / Module | Authoritative Role |
 |---|---|---|
