@@ -67,6 +67,10 @@ The reference codec is the `poai` package of `github.com/luxfi/precompile`; its 
 
 Per-chain, the user and provider are credited `user = gross * UserBps / 10000` and `provider = gross - user`. There is no emission burn.
 
+### Attestation of a record
+
+A record is signed only after M distinct attester operators, of N, sign the same tuple. The A-chain refuses a record with fewer than M distinct operators over an identical tuple. The `user`, `provider` and `requests` of a record are derived from the settled task on the A-chain, never taken from the attester payload, so an attester cannot choose a recipient or inflate a request count.
+
 ### Parameter record
 
 A parameter record is 74 bytes: `version (1) || epoch (8) || ceiling (32) || qualityMin (1) || userBps (2) || providerBps (2) || eraSeconds (8) || eraEpochs (4) || claimTTL (8) || genesisStart (8)`. It carries only the HIP-0001 emission parameters. The fee-burn share and the DAO fee share live in the fee contracts, not here.
@@ -102,7 +106,7 @@ The A-chain attests an accepted anchor to the chain with a 60-byte `AnchorAttest
 
 **Invariant.** Total `$AI` supply at genesis equals the replay-minted amount only. The genesis Governor and Timelock own zero `$AI`. The replay is the emission of the replayed epochs, so the era total is the sum of per-epoch totals, each epoch counted once, and it is at most `EraCap(k)`. Hence `replay + sum(all future emission) <= 1T`, with the sum of all era caps below 1T.
 
-**Genesis time.** `Params.GenesisStart` is the start of era 0. The proposal for the owner, and the value the Hanzo mainnet genesis uses, is `2026-09-19T00:00:00Z`, unix `1789776000`. With the default `EraSeconds` 126,230,400 and `EraEpochs` 48, one epoch lasts 2,629,800 seconds and epoch `e` of era 0 begins at `GenesisStart + e * 2,629,800`.
+**Genesis time.** `Params.GenesisStart` is the start of era 0. The proposal for the owner, and the value the Hanzo mainnet genesis uses, is `2026-09-19T00:00:00Z`, unix `1789776000`. With the default `EraSeconds` 126,230,400 and `EraEpochs` 1461 (daily epochs), one epoch lasts 86,400 seconds and epoch `e` of era 0 begins at `GenesisStart + e * 86,400`.
 
 **Back-dated epochs.** Historic Hanzo-provided compute is mined work. It is attested per epoch on the A-chain through the A-chain's attestation RPC, and its payouts sum to the anchor's `cumulativeEmitted`, which equals the genesis replay supply. The rules:
 
@@ -155,10 +159,10 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 
 `mint` MUST, in this order and all-or-nothing:
 
-1. refuse when called read-only or when the chain's `aiMiningConfig` is disabled or its A-chain pin is unset;
+1. refuse when called read-only or when the chain's `aiMiningConfig` is disabled or its A-chain pin is unset (`Config.Verify` refuses a configuration that disables the module once enabled);
 2. verify the envelope under the strict post-quantum profile against the pinned A-chain;
 3. decode the payload as a record (strict) and require `destChain` to equal the executing chain id;
-4. require `block.timestamp <= expiry`, `seq >= seqFloor`, and that this chain holds an accepted anchor;
+4. require `block.timestamp <= expiry`, `block.timestamp >= EarliestEpochEnd(era, epoch)`, `seq >= seqFloor`, and that this chain holds an accepted anchor. `EarliestEpochEnd` is a lower bound on when the epoch can have closed, computed from `GenesisStart` and the parameter bounds; it is only a lower bound because era lengths are forward-only and may be longer, so it does not prove the epoch closed;
 5. load the parameters of `paramsEpoch` (stored by `applyParams`) and require `Check` to pass;
 6. require `claimId` unspent, then mark it spent;
 7. compute `user` and `provider` with `Split`, credit them as the asset mode requires, and add `gross` to `eraMinted(era)`.
@@ -188,7 +192,7 @@ Every governed parameter of the table in HIP-0001 is set by an on-chain DAO vote
 
 1. A proposal changes the parameter set in `AIParams`; the vote uses the Governor and Timelock, with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md). The Timelock is the only writer. No parameter has an owner key or an operator override.
 2. After the timelock, the contract emits the new set with the next `epoch`. The A-chain imports it through the governance bridge (`AIGovernanceBridge`) and validates it against the bounds in HIP-0001. A set outside the bounds is ignored, whatever the vote result.
-3. The A-chain signs the 74-byte parameter record as a warp message. Each chain applies it with `applyParams`; epochs MUST strictly increase.
+3. The A-chain signs the 74-byte parameter record as a warp message. Each chain applies it with `applyParams`. Parameter epochs step by exactly +1, and the A-chain can sign every historic epoch, so a chain that missed one catches up in order.
 4. Every record names the `paramsEpoch` it was computed under, so amounts are reproducible and a late-applied epoch cannot reprice earlier records.
 
 Genesis state of every network carries the HIP-0001 default proposals as epoch 1. The constitutional parameters (1T cap, era formula, no premine) are code constants, not state, and no vote can reach them.
@@ -196,6 +200,13 @@ Genesis state of every network carries the HIP-0001 default proposals as epoch 1
 ### Conformance
 
 An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 36 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.24 (sha256 `ed084cdfeac9e0dc1a0fc4610569fbc6fadb58b0b07a564ac317d9a60d0f2da5`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+
+### Residual risks of attestation
+
+- M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
+- Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
+- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch.
+- The 36 vectors cited under Conformance will change with the precompile lane's next tag, which adds these rules; the hash cited here is that of v0.19.24 and is superseded by it when it lands.
 
 ## Rationale
 
