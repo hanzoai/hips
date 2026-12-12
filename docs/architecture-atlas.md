@@ -13,7 +13,7 @@ A person or organization owns a workspace. Hanzo OS presents apps and agents ove
 ```text
 People / organizations
   Hanzo OS: PersonalOS | BusinessOS
-    App / Bot / Team / 99 historical catalog entries
+    App / Bot / Team / 97 historical catalog entries
       Factory / Dev / Science / Cyber / Commerce / Capital
         Enso (routes) | Kai (decides) | Zen (generates)
         Gen (agent loop) | Tools / Skills / MCP (interop)
@@ -471,9 +471,9 @@ Opt-in network resources and evidence; Lux-owned cryptographic and settlement pr
 | [HIP-1022](../HIPs/hip-1022-native-balance-reads.md) | Native Balance Reads | Final | S / — / — | HIP-1020 |
 | [HIP-1173](../HIPs/hip-1173-network-the-zero-trust-overlay.md) | Network — An Org-Scoped Overlay | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 
-## Application catalog (99 historical entries)
+## Application catalog (97 historical entries)
 
-Catalog snapshot: 28 labeled live, 71 beta; every runtime verification field in this snapshot is unverified. These are catalog declarations, not launch claims. Ownership overlay consolidates Jobs into Tasks, Agents into Bot, Auto/Scheduler into Flow, Assets into Library, Sales/Fundraise into CRM, POS/Billing into Commerce, Recruit into HR, Campaigns into Marketing and Sign into eSign. Preserve compatibility IDs and distinguish product composition from backend ownership (work-item board vs durable run, for example).
+Catalog snapshot: 28 labeled live, 69 beta; every runtime verification field in this snapshot is unverified. These are catalog declarations, not launch claims. Ownership overlay consolidates Jobs into Tasks, Agents into Bot, Auto/Scheduler into Flow, Assets into Library, Sales/Fundraise into CRM, POS/Billing into Commerce, Recruit into HR, Campaigns into Marketing and Sign into eSign (catalog entries #78 Sign and #80 CapTable are retired; their HIPs remain). Preserve compatibility IDs and distinguish product composition from backend ownership (work-item board vs durable run, for example).
 
 | Catalog ID | Product | Owning HIP | Catalog status | Runtime evidence |
 |---|---|---|---|---|
@@ -554,9 +554,7 @@ Catalog snapshot: 28 labeled live, 71 beta; every runtime verification field in 
 | hr | Hanzo HR | HIP-1458 | beta | unverified |
 | recruit | Hanzo Recruit | HIP-1459 | beta | unverified |
 | legal | Hanzo Legal | HIP-1135 | beta | unverified |
-| sign | Hanzo Sign | HIP-1125 | beta | unverified |
 | company | Hanzo Company | HIP-1312 | live | unverified |
-| captable | Hanzo CapTable | HIP-1111 | beta | unverified |
 | fundraise | Hanzo Fundraise | HIP-1460 | beta | unverified |
 | accounting | Hanzo Accounting | HIP-1001 | beta | unverified |
 | finance | Hanzo Finance | HIP-1461 | beta | unverified |
