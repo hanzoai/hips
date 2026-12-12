@@ -26,7 +26,7 @@ There is no premine of `AI` or `SI`, no sale, and no DAO vesting or stream. The 
 | `AI` | Native gas and base asset. Emitted only by Proof of AI under HIP-0001 and HIP-1479; fair-mined, 1T cap. | `LUX` |
 | `WAI` | Wrapped native `AI` (ERC-20), 1:1. | `WLUX` |
 | `sAI` | Liquid staking for validators and miners. Exchange-rate, not rebasing. Backed by staked `AI` in the miner stake registry. | `sLUX` (LP-3062, LP-3063) plus `MinerStakeRegistry` |
-| `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. Emitted only to stakers of `AI` or of approved collateral; no premine. | the retired `DLUX` role |
+| `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. The `DLUX` rebase is retired: nothing in this stack rebases a balance. Emitted only to stakers of `AI` or of approved collateral; no premine. | the retired `DLUX` role |
 | `xSI` | Staked `SI`. ERC-4626 fee-vault shares, liquid. Earns the DAO-set staker share of protocol fees. Carries no Governor votes and cannot be locked into `veSI`. | `LiquidLUX` (`xLUX`) |
 | `veSI` | `SI` locked up to 4 years. Duration-weighted, snapshotted, delegable votes. The Governor's only votes token. Earns no fees. | `VeVotes` (`veLUX`) |
 | `K` | Karma. Soul-bound reputation bound to a DID. One registry shared by Lux, Hanzo and Zoo, attested on the A-chain. | `Karma` |
