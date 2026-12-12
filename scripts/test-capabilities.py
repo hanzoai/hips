@@ -288,11 +288,11 @@ def verify_live_policy_invariants() -> list[str]:
     if "AGPL" in cap_raw.upper():
         failures.append("capabilities.json still references an AGPL repository")
 
-    # 1b. Exact 28 revealed / 71 mystery projection in app-marketing-catalog.json
+    # 1b. Exact 28 revealed / 69 mystery projection in app-marketing-catalog.json
     revealed = sum(1 for a in mkt_doc.get("apps", []) if a.get("reveal_state") == "revealed")
     mystery = sum(1 for a in mkt_doc.get("apps", []) if a.get("reveal_state") == "mystery")
-    if (revealed, mystery) != (28, 71):
-        failures.append(f"expected (28 revealed, 71 mystery), got ({revealed}, {mystery})")
+    if (revealed, mystery) != (28, 69):
+        failures.append(f"expected (28 revealed, 69 mystery), got ({revealed}, {mystery})")
 
     # 2. All 9 required external standards present & interoperable_target_only
     required_stds = {"mcp", "openapi", "w3c", "ietf", "openssf", "oci", "cncf", "onnx", "webassembly"}
@@ -321,18 +321,18 @@ def verify_live_policy_invariants() -> list[str]:
     # 5. Exact 99-app reconciliation and zero fabricated live statuses
     src_apps = app_doc["apps"]
     mkt_apps = mkt_doc["apps"]
-    if len(src_apps) != 99 or len(mkt_apps) != 99:
-        failures.append(f"expected 99 apps, got catalog={len(src_apps)} marketing={len(mkt_apps)}")
+    if len(src_apps) != 97 or len(mkt_apps) != 97:
+        failures.append(f"expected 97 apps, got catalog={len(src_apps)} marketing={len(mkt_apps)}")
     if [a["id"] for a in src_apps] != [a["id"] for a in mkt_apps]:
         failures.append("app ordering or IDs differ between app-catalog.json and app-marketing-catalog.json")
     if [a["status"] for a in src_apps] != [a["status"] for a in mkt_apps]:
         failures.append("app live/beta status differs between app-catalog.json and app-marketing-catalog.json")
 
     # 6. 99 distinct icon_id and 99 distinct icon_concept, and every docs_route exists on disk
-    if len({a["icon_id"] for a in mkt_apps}) != 99:
-        failures.append("icon_id values are not all unique across 99 apps")
-    if len({a["icon_concept"] for a in mkt_apps}) != 99:
-        failures.append("icon_concept values are not all unique across 99 apps")
+    if len({a["icon_id"] for a in mkt_apps}) != 97:
+        failures.append("icon_id values are not all unique across 97 apps")
+    if len({a["icon_concept"] for a in mkt_apps}) != 97:
+        failures.append("icon_concept values are not all unique across 97 apps")
     for a in mkt_apps:
         slug = a["docs_route"].removeprefix("https://hips.hanzo.ai/docs/")
         if not (ROOT / "HIPs" / f"{slug}.md").is_file():
@@ -392,7 +392,7 @@ def main() -> int:
             print(f"  FAIL  policy invariant: {pf}")
             failed += 1
     else:
-        print("  PASS  live policy & honesty invariants verified (11 layers, 6 systems, 6 core systems, 9 standards, 99 apps)")
+        print("  PASS  live policy & honesty invariants verified (11 layers, 6 systems, 6 core systems, 9 standards, 97 apps)")
 
     # 5. Deterministic regeneration + idempotency check (when capabilities.yaml is resolvable)
     cap_yaml = os.environ.get("HANZO_CAPABILITIES")

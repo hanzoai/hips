@@ -23,7 +23,7 @@ A numbered, stable catalog prevents duplicate concepts, incompatible application
 
 ### 1. Catalog
 
-Exactly 99 initial applications in eleven suites of nine. IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/products/<id>` (legacy `https://hanzo.ai/<id>` redirects or aliases during migration), application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 89 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
+Exactly 97 initial applications in eleven suites (ten of nine; Business Operations of seven, after the 2026-11-30 retirement of #78 and #80 — see the retirement note below the table). IDs remain stable; application source foundations may change without changing the ID. Each entry carries a canonical slug route `/<id>`, public product address `https://hanzo.ai/products/<id>` (legacy `https://hanzo.ai/<id>` redirects or aliases during migration), application launch address `https://hanzo.app/<id>`, tier (`free` or `founders`), status (`live` or `beta`), and release verification metadata in `app-catalog.json` at the repository root. Only applications backed by verified live routes on `hanzo.app` or `hanzo.team` are marked `live` (currently 10 live: `chat`, `bot`, `studio`, `design`, `dev`, `terminal`, `flow`, `team`, `research`, `science`); the remaining 87 entries are marked `beta` and enrolled in the controlled `/beta` progressive unlock program.
 
 | # | App | Canonical HIP | Source foundation | License evidence |
 |---:|---|---|---|---|
@@ -104,9 +104,7 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | 75 | Hanzo HR | [HIP-1458](./hip-1458-hanzo-hr.md) | hanzoai/base; hanzoai/app | MIT; Apache-2.0 |
 | 76 | Hanzo Recruit | [HIP-1459](./hip-1459-hanzo-recruit.md) | hanzoai/base; hanzoai/flow | MIT; MIT |
 | 77 | Hanzo Legal | [HIP-1135](./hip-1135-legal-documents.md) | typst/typst; openooxml/betteroffice | Apache-2.0 |
-| 78 | Hanzo Sign | [HIP-1125](./hip-1125-esign-signatures.md) | apache/pdfbox; storytold/pdfcraft; hanzoai/app | Apache-2.0; Apache-2.0; Apache-2.0 |
 | 79 | Hanzo Company | [HIP-1312](./hip-1312-company-the-formation-machine.md) | hanzoai/tasks; hanzoai/base | MIT; MIT |
-| 80 | Hanzo CapTable | [HIP-1111](./hip-1111-captable.md) | hanzoai/ledger; hanzoai/app | MIT; Apache-2.0 |
 | 81 | Hanzo Fundraise | [HIP-1460](./hip-1460-hanzo-fundraise.md) | hanzoai/app; hanzoai/ledger; hanzoai/s3 | Apache-2.0; MIT; Apache-2.0 |
 | 82 | Hanzo Accounting | [HIP-1001](./hip-1001-ledger-double-entry-ledger.md) | pola-rs/polars; hanzoai/ledger | MIT; MIT |
 | 83 | Hanzo Finance | [HIP-1461](./hip-1461-hanzo-finance.md) | ironcalc/IronCalc; pola-rs/polars | Apache-2.0; MIT |
@@ -126,6 +124,8 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | 97 | Hanzo Games | [HIP-1468](./hip-1468-hanzo-games.md) | bevyengine/bevy; dimforge/rapier | Apache-2.0 |
 | 98 | Hanzo Simulate | [HIP-1469](./hip-1469-hanzo-simulate.md) | dimforge/rapier; bevyengine/bevy | Apache-2.0 |
 | 99 | Hanzo Maps | [HIP-1470](./hip-1470-hanzo-maps.md) | maplibre/maplibre-rs | Apache-2.0 |
+
+**Retired numbers (2026-11-30):** #78 Hanzo Sign (HIP-1125) and #80 Hanzo CapTable (HIP-1111) were removed from the catalog pending replacement foundations that pass the §3 licence review. Retired numbers are never reused.
 
 #### 1.1 Canonical application ownership
 
@@ -147,7 +147,7 @@ Exactly 99 initial applications in eleven suites of nine. IDs remain stable; app
 | Sales | CRM | Product consolidation |
 | Fundraise | CRM | Product consolidation |
 
-This mapping overlay does not renumber, remove, or reroute the initial 99 catalog entries. Legacy IDs and routes remain compatibility surfaces until a separately reviewed catalog migration. New upstream mappings, campaigns, and product projections MUST use canonical IDs and MUST NOT duplicate a canonical owner. `library` and `esign` identify canonical product concepts; their use in an ecosystem mapping is not an availability claim.
+This mapping overlay does not renumber or reroute catalog entries. The initial 99 entries were reduced to 97 by the separately reviewed 2026-11-30 removal of #78 and #80 (see the retirement note in §1); no other removal is authorized by this HIP alone. Legacy IDs and routes remain compatibility surfaces until a separately reviewed catalog migration. New upstream mappings, campaigns, and product projections MUST use canonical IDs and MUST NOT duplicate a canonical owner. `library` and `esign` identify canonical product concepts; their use in an ecosystem mapping is not an availability claim.
 
 ### 2. Shared contracts
 
@@ -159,11 +159,11 @@ A catalog entry MUST NOT be marked available without a real launch target, execu
 
 ### 4. Founders launch and progressive beta unlock
 
-Founders Edition (`status: active`): USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Unshipped applications in the initial 99 are admitted through the `/beta` progressive unlock program (`initial_picks: 3`, `daily_unlock_rate: 1`, `controlled_admission: true`), keyed by per-principal feature flags (`beta.<id>`). Do not advertise 99 live apps until all 99 qualify; the catalog and checkout MUST surface the verified live vs. beta count from `app-catalog.json` (`10 live / 89 beta`) and clearly label remaining applications as beta / as released.
+Founders Edition (`status: active`): USD 99 one-time for a named user's perpetual first-party application software access, personal and commercial use, updates and future first-party applications as released. Hosted inference, GPUs, storage, third-party fees and additional organization seats are separately priced. HIP-1202 owns entitlement projection, HIP-1222 pricing and HIP-1220 commerce. Unshipped applications in the initial 97 are admitted through the `/beta` progressive unlock program (`initial_picks: 3`, `daily_unlock_rate: 1`, `controlled_admission: true`), keyed by per-principal feature flags (`beta.<id>`). Do not advertise 97 live apps until all 97 qualify; the catalog and checkout MUST surface the verified live vs. beta count from `app-catalog.json` (`10 live / 87 beta`) and clearly label remaining applications as beta / as released.
 
 ### 5. Acquisition and conformance
 
-One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-99 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 99.
+One homepage (Open Intelligence), contextual personal/business/cloud and application landing pages, preserved acquisition intent, signup-to-first-value routes and measurable activation through HIP-1405. Every public announcement MUST cite release evidence and label research aspirations separately. Never imply access to unlimited metered services. A product page, launcher tile, or library alone is not a release. Each app MUST pass an end-to-end task using real durable records. Catalog CI MUST reject non-97 initial counts, duplicate IDs or canonical HIP assignments, missing HIP links and availability without receipts. Changes to the initial catalog require review; future applications receive additional IDs and are not counted in the initial 97.
 
 #### 5.1 Open-source ecosystem acquisition
 
@@ -207,7 +207,7 @@ Community contributors MAY bring permitted local or remote model integrations an
 
 ### 11. Catalog membership proposal: Hanzo Cyber
 
-Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for authorized defensive security engineering, with reusable capabilities across the fleet. Its owning HIP and stable ID MUST be established through the catalog review process. Consolidating Transcribe into shared Voice/Sound/Podcast capabilities is a candidate way to retain 99 initial active applications; preserve Transcribe's existing HIP, identifier and compatibility routes. No membership or numbering change is authorized by this draft alone.
+Hanzo Science remains #92. Hanzo Cyber is a proposed first-class product for authorized defensive security engineering, with reusable capabilities across the fleet. Its owning HIP and stable ID MUST be established through the catalog review process. Consolidating Transcribe into shared Voice/Sound/Podcast capabilities is a candidate way to retain 97 initial active applications; preserve Transcribe's existing HIP, identifier and compatibility routes. No membership or numbering change is authorized by this draft alone.
 
 ### 12. Mission, capability composition and public language (proposed)
 
@@ -216,7 +216,7 @@ Public campaigns and audience-specific navigation MAY group existing capabilitie
 A business journey can compose the following existing capabilities:
 
 - **Build:** Company formation (HIP-1312), software production (HIP-1472), agentic operations (HIP-0903), creative applications, product design and merchant storefronts (HIP-1220).
-- **Finance:** payments (HIP-0018), double-entry accounting (HIP-1001), Treasury (HIP-1221), CapTable (HIP-1111), Fundraise (HIP-1460), Finance (HIP-1461), and authorized agentic commerce (HIP-1223).
+- **Finance:** payments (HIP-0018), double-entry accounting (HIP-1001), Treasury (HIP-1221), Fundraise (HIP-1460), Finance (HIP-1461), and authorized agentic commerce (HIP-1223).
 - **Grow:** CRM (HIP-1120), paid advertising (HIP-1100), campaigns (HIP-1110), content (HIP-1116), lifecycle marketing (HIP-1136), commerce (HIP-1220), marketplace listings (HIP-1137) and existing analytics.
 
 These are illustrative business outcomes, not a new taxonomy or a required marketing slogan. Personal, creative, research and developer journeys continue to use the same catalog and contracts.
@@ -257,7 +257,7 @@ Launch acceptance: demonstrate a real public opportunity → authorized isolated
 
 ### 16. Frontend build convergence status (HIP-0115)
 
-All 99 applications in `app-catalog.json` (currently **28 live** and **71 beta** verified in `app-catalog.json`) and adjacent platform web surfaces converge onto `hanzoai/spa` per [HIP-0115](./hip-0115-hanzo-frontend-delivery.md). Status classifications below reflect direct repository inspection rather than aspirational targets; beta entries MUST adopt `hanzoai/spa` before graduating from beta to live.
+All 97 applications in `app-catalog.json` (currently **28 live** and **69 beta** verified in `app-catalog.json`) and adjacent platform web surfaces converge onto `hanzoai/spa` per [HIP-0115](./hip-0115-hanzo-frontend-delivery.md). Status classifications below reflect direct repository inspection rather than aspirational targets; beta entries MUST adopt `hanzoai/spa` before graduating from beta to live.
 
 #### 16.1 Active workspace surface convergence
 
@@ -267,18 +267,18 @@ All 99 applications in `app-catalog.json` (currently **28 live** and **71 beta**
 | **In-progress / partial convergence** | `commerce/site`, `commerce/store`, `bot/web`, `build`, `app/web` | 5 | All five already consume `@hanzo/gui`; `build` and `app/web` already serve behind `ghcr.io/hanzoai/spa` in production while their build scripts (Vite / custom esbuild) cut over to `spa build`. `commerce/site`, `commerce/store` (Next.js), and `bot/web` (Vite) are queued for `spa build` migration. |
 | **Native-mobile & desktop-shell exceptions (HIP-0115 §6)** | `app/mobile` (plus `bot/mobile`, `dev/mobile`); native Tauri wrappers on `app/desktop`, `studio`, `bot/desktop`, `dev/desktop` | — | Authorized platform-tooling exceptions: Expo / React Native Metro / Xcode / Gradle for iOS and Android binaries, and Cargo / Tauri for native desktop shells. Shared UI stays on `@hanzo/gui` + `@hanzo/ui` with `.native.*` / `.web.*` resolution. |
 
-#### 16.2 99-application catalog convergence accounting (`app-catalog.json`)
+#### 16.2 97-application catalog convergence accounting (`app-catalog.json`)
 
-Every entry in the 99-application catalog falls into one disjoint bucket:
+Every entry in the 97-application catalog falls into one disjoint bucket:
 
 | Catalog bucket | Count | Catalog entries and audited frontend status |
 |---|---:|---|
 | **Live — migrated to `spa build`** | 2 | `studio` (#28, standalone Studio webview/site migrated to `spa build` + pinned digest) and `commerce` (#65, `commerce/admin` migrated to `spa build -base-path /admin` + pinned digest). |
 | **Live — served by `ghcr.io/hanzoai/spa` runtime, build converging** | 11 | 9 remaining `hanzo.app` / `hanzo.team` shell routes (`chat` #1, `bot` #2, `design` #29, `dev` #46, `terminal` #48, `flow` #55, `team` #73, `research` #91, `science` #92 — served via `ghcr.io/hanzoai/spa` on `app/web` and `spa build` on `app/desktop`), plus 2 dedicated `@hanzo/gui` apps already served by `ghcr.io/hanzoai/spa` with Vite compilation pending cutover (`marketing` #67, `campaigns` #68). |
 | **Live — legacy Vite / Next.js / platform console pending `spa build`** | 15 | 6 `console.hanzo.ai` routes (`models` #4, `search` #6, `deploy` #53, `auto` #56, `crm` #64, `company` #79), `api` (#50), `cloud` (#54), and 7 dedicated surfaces (`passwords` #25 `kms` Vite, `editor` #47 `ide` Vite, `git` #49 Vite, `database` #51 `base` Vite + `@hanzo/gui`, `monitor` #61 `o11y` Vite + `@hanzo/gui`, `support` #70 `help` Next.js + `@hanzo/gui`, `billing` #84 `pay` Vite + `@hanzo/gui`). |
-| **Beta — first-party `hanzoai/*` foundations (pre-launch)** | 38 | Catalog beta entries referencing `hanzoai/*` foundations (`base`, `tasks`, `commerce`, `app`, `ledger`, `engine`, `s3`, `vfs`, `calendar`, `integrations`, `mail`, `ml`, `semantic`, `gui`, `ui`, `gen`, `flow`, `o11y`, `visor`, `bot`) without a dedicated shipped `spa` frontend yet. MUST adopt `spa build` upon graduation. |
+| **Beta — first-party `hanzoai/*` foundations (pre-launch)** | 36 | Catalog beta entries referencing `hanzoai/*` foundations (`base`, `tasks`, `commerce`, `app`, `ledger`, `engine`, `s3`, `vfs`, `calendar`, `integrations`, `mail`, `ml`, `semantic`, `gui`, `ui`, `gen`, `flow`, `o11y`, `visor`, `bot`) without a dedicated shipped `spa` frontend yet. MUST adopt `spa build` upon graduation. |
 | **Beta — upstream-only Apache-2.0 / MIT foundations (pre-launch)** | 33 | Catalog beta entries referencing upstream-only foundations (Office, Creative/Design/Film/Music, 3D/CAD/Games/Simulate/Maps) not yet built as first-party web surfaces. MUST ship web/WASM bundles through `hanzoai/spa` (with Rust/Cargo WASM engines per HIP-0115 §6) upon adoption. |
-| **Total initial catalog** | **99** | **28 live** (`2 + 11 + 15`) + **71 beta** (`38 + 33`) = **99** distinct canonical HIPs. |
+| **Total initial catalog** | **97** | **28 live** (`2 + 11 + 15`) + **69 beta** (`36 + 33`) = **97** distinct canonical HIPs. |
 
 ## Security Considerations
 

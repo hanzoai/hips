@@ -901,7 +901,6 @@
         "brand",
         "budget",
         "campaigns",
-        "captable",
         "commerce",
         "company",
         "contacts",
@@ -919,7 +918,6 @@
         "recruit",
         "sales",
         "sheets",
-        "sign",
         "social",
         "supply",
         "support",
@@ -2506,7 +2504,6 @@
         "hanzo"
       ],
       "related_apps": [
-        "captable",
         "fundraise"
       ],
       "docs_url": "https://docs.hanzo.ai/captable",
@@ -3290,9 +3287,7 @@
       "mcp_tools": [
         "hanzo"
       ],
-      "related_apps": [
-        "sign"
-      ],
+      "related_apps": [],
       "docs_url": "https://docs.hanzo.ai/esign",
       "marketing_url": "https://hanzo.ai",
       "cross_cutting": false
@@ -8327,9 +8322,9 @@
       "Final": 236,
       "Living": 17
     },
-    "total_apps": 99,
+    "total_apps": 97,
     "live_apps": 28,
-    "beta_apps": 71,
+    "beta_apps": 69,
     "total_layers": 11,
     "total_systems": 6,
     "total_core_systems": 6,

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Canonical 99-app marketing, iconography, external standards, and co-creation specifications.
+"""Canonical 97-app marketing, iconography, external standards, and co-creation specifications.
 
 Imported by `scripts/discover-capabilities.py` to generate and validate
 `app-marketing-catalog.json` alongside `capabilities.json` and `app-catalog.json`.
 
 Design invariants:
-  * Exact 11 suites x 9 applications = 99 applications matching `app-catalog.json`.
+  * Exact 11 suites, 97 applications matching `app-catalog.json`.
   * Exact user-approved taglines, familiar alternatives, and unique icon concepts.
   * Honest positioning: familiar alternatives are category positioning targets only,
     never claims of verified feature parity or third-party endorsement.
@@ -431,7 +431,7 @@ SUITE_SPECS: list[dict[str, Any]] = [
 ]
 
 # ---------------------------------------------------------------------------
-# All 99 Application Marketing, Iconography & Research Specifications
+# All 97 Application Marketing, Iconography & Research Specifications
 # ---------------------------------------------------------------------------
 APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
     # =========================================================================
@@ -2549,33 +2549,6 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         ],
         "external_standards": ["openapi", "openssf", "w3c"],
     },
-    "sign": {
-        "tagline": "Make it official.",
-        "extended_description": (
-            "Hanzo Sign provides legally auditable electronic signatures, template envelopes, and "
-            "cryptographic completion certificates (HIP-1125). Send agreements, verify signer "
-            "identities, and archive tamper-evident signed PDFs with zero per-seat friction."
-        ),
-        "customer_outcomes": [
-            "Prepare, send, and counter-sign documents with guided fields and signing order",
-            "Produce tamper-evident audit certificates recording signer timestamps and hashes",
-            "Embed signing flows into onboarding, HR, Legal, and Fundraise workflows via API",
-        ],
-        "target_audiences": [
-            "Sales, legal, HR, and finance teams",
-            "Founders closing customer and investor agreements",
-            "Developers embedding e-signature workflows",
-        ],
-        "alternative_categories": ["Electronic Signature Platforms", "Document Execution"],
-        "familiar_alternatives": ["DocuSign", "Adobe Sign", "Dropbox Sign"],
-        "icon_concept": "Handwritten signature stroke",
-        "research_objectives": [
-            "Post-quantum hybrid PDF/PAdES cryptographic sealing and verifiable timestamp authorities",
-            "Zero-knowledge signer identity verification with optional passkey/WebAuthn attestation",
-            "Isolated tenant-safe document storage and deterministic completion-certificate rendering",
-        ],
-        "external_standards": ["w3c", "ietf", "openssf", "openapi"],
-    },
     "company": {
         "tagline": "Build something that lasts.",
         "extended_description": (
@@ -2600,33 +2573,6 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
             "Declarative jurisdiction-aware corporate governance and filing-deadline state machines",
             "Tamper-evident corporate minute-book and resolution provenance ledger",
             "Structured data interchange across formation, cap table, and tax-filing schemas",
-        ],
-        "external_standards": ["openapi", "openssf"],
-    },
-    "captable": {
-        "tagline": "Know what you own.",
-        "extended_description": (
-            "Hanzo CapTable is an equity ledger and ownership modeling platform (HIP-1111) for "
-            "shares, SAFEs, convertible notes, option pools, vesting schedules, and 409A records. "
-            "Give founders, employees, and investors clear, auditable equity visibility."
-        ),
-        "customer_outcomes": [
-            "Maintain a single reconciled ledger of shares, SAFEs, options, and vesting milestones",
-            "Model dilution, priced rounds, and waterfall scenarios transparently before signing terms",
-            "Provide employees and stakeholders clean, self-serve equity statements",
-        ],
-        "target_audiences": [
-            "Startup founders and CFOs",
-            "Corporate legal teams managing equity grants",
-            "Investors and employees tracking ownership",
-        ],
-        "alternative_categories": ["Cap Table Management", "Equity Ledger Software"],
-        "familiar_alternatives": ["Carta", "Pulley", "Ledgy"],
-        "icon_concept": "Segmented ownership ring",
-        "research_objectives": [
-            "Open Cap Table Format (OCF)-aligned deterministic dilution and liquidation waterfall engine",
-            "Double-entry cryptographic share-certificate ledger preventing rounding and issuance drift",
-            "Automated vesting-schedule and exercise-window audit verification",
         ],
         "external_standards": ["openapi", "openssf"],
     },
