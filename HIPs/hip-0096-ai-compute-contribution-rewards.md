@@ -16,6 +16,8 @@ requires: HIP-0004, HIP-0006, HIP-0002
 
 This HIP specifies the economic design for AI coin rewards distributed to contributors of compute resources in the Hanzo decentralized compute marketplace. The system builds upon existing Hanzo infrastructure (HMM, PoAI, NVTrust attestation) to create a fair, sustainable, and Sybil-resistant reward mechanism that incentivizes high-quality compute contributions.
 
+> **SUPERSEDED by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).** This repository's lint forbids a `Superseded` status and a `superseded-by` field, so the supersession is recorded here and in HIP-0001; the front-matter status is unchanged. HIP-0096's fixed pool shared pro-rata by verified weight is the origin of the epoch-budget mechanism, and is credited as such.
+>
 > **Normative scope.** Emission, supply and the reward split are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and the cross-chain mechanism by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). Where this document states an emission schedule, pool size, daily emission, inflation cap, or reward split, HIP-0001 governs and the statement here is void. This document remains normative only for compute-contribution tracking (section 3), anti-gaming (section 6), integration (section 7) and the per-provider weights of section 4.3, which feed the 0-100 quality score that HIP-0001 multiplies; they never set an amount.
 
 ---
@@ -222,7 +224,7 @@ Rewards are distributed in **epochs** (24 hours) to:
 
 #### 4.2 Reward Pool Composition
 
-Superseded by HIP-0001. A request earns `Rate * quality / 100` with `Rate` = 0.01 $AI by default, charged to the era cap `POOL * 2^-(k+1)` of the 1T $AI Proof-of-AI pool, in 4-year halving eras. There is no daily base emission, no 1,000,000 $AI/day pool and no inflation tail; total supply is hard-capped at 2T $AI. HMM fee recycling (20% of trading fees) is a fee flow, not emission, and is unchanged.
+Superseded by HIP-0001. Each epoch emits `EpochBudget = EraCap(k) / EraEpochs`, shared pro-rata by verified work and capped per request by a governed `Ceiling` (default proposal 0.01 $AI), where `EraCap(k) = 1T * 2^-(k+1)` in 4-year halving eras. There is no daily base emission, no 1,000,000 $AI/day pool and no inflation tail; total supply is hard-capped at 1T $AI, all fair-mined. HMM fee recycling (20% of trading fees) is a fee flow, not emission, and is unchanged.
 
 #### 4.3 Provider Reward Formula
 
@@ -360,11 +362,10 @@ To receive rewards, providers must meet:
 
 | Allocation       | Percentage | Purpose                                 |
 | ---------------- | ---------- | --------------------------------------- |
-| Burn             | 10% of gross | Taken first; counted against the era cap (HIP-0001) |
-| User             | 70% of net   | Net = gross - burn (HIP-0001)                       |
-| Provider         | 30% of net   | Remainder of net (HIP-0001)                         |
+| User             | 70% of payout | HIP-0001 default proposal                           |
+| Provider         | 30% of payout | Remainder of the payout (HIP-0001)                  |
 
-The 70/20/10 provider/treasury/burn split of earlier drafts is void. Treasury funding comes from the DAO allocation, never from emission.
+The 70/20/10 provider/treasury/burn split of earlier drafts is void. Emission is never burned and never funds the treasury. The treasury is funded only by a DAO-set share of protocol fees, and a DAO-set share of fees is burned.
 
 #### 5.3 Vesting and Claiming
 
@@ -585,7 +586,7 @@ impl RewardDistributor {
 
 #### 8.1 Supply Dynamics
 
-Superseded by HIP-0001: era 0 emits at most 500B $AI over its 4 years, era 1 at most 250B, and so on, summing to less than the 1T pool. The daily-emission projections of earlier drafts are void.
+Superseded by HIP-0001: era 0 emits at most 500B $AI over its 4 years, era 1 at most 250B, and so on, summing to less than the 1T cap. The daily-emission projections of earlier drafts are void.
 
 #### 8.2 Provider Economics
 

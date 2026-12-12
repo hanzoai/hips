@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 166 |
-| C++ | 1 | 2 | 0 | 367 |
-| Rust | 10 | 31 | 1 | 328 |
+| Go | 148 | 52 | 4 | 167 |
+| C++ | 1 | 2 | 0 | 368 |
+| Rust | 10 | 31 | 1 | 329 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -416,6 +416,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1474](./HIPs/hip-1474-canonical-ecosystem-architecture-product-status-map.md) | Canonical Ecosystem Architecture and Product-Status Map | Standards Track | Core | Draft | - | - | - |
 | [HIP-1475](./HIPs/hip-1475-opt-in-compute-sharing.md) | Opt-In Compute Sharing — Voluntary Pools, Confidenti... | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | Cross-Chain Proof-of-AI Emission and A-Chain Attesta... | Standards Track | Core | Draft | - | - | - |
+| [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veS... | Standards Track | Core | Draft | - | - | - |
 
 ## HIP Process
 
@@ -542,7 +543,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 16 | Hanzo IAM Authentication Standard |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 15 | What Is Public |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 13 | AI Coin - Hanzo Network's Native Currency |
+| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 14 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
