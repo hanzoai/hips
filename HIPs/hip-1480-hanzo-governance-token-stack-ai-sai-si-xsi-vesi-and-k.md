@@ -1,0 +1,163 @@
+---
+hip: 1480
+title: Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K
+author: Hanzo AI
+type: Standards Track
+category: Core
+status: Draft
+created: 2026-12-12
+requires: HIP-0001, HIP-1479
+---
+
+# HIP-1480: Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K
+
+## Abstract
+
+This HIP instantiates for hanzo.network the governance token stack of Lux LP-3002, as superseded for naming and the rebasing token by the Lux prefix-convention LP that accompanies this HIP, together with the liquid-staking pattern of LP-3062 and LP-3063 and the `luxfi/standard` contracts `Karma`, `LiquidLUX`, `VeVotes`, `Governor`, `Timelock`, `GaugeController` and `Bond`. It restates none of their mechanics. The prefix convention is `w` wrapped native, `s` liquid stake (exchange-rate, not rebasing), `x` ERC-4626 fee-vault share, and `ve` vote-escrow lock. It fixes the Hanzo names, the roles, the collateral list, the voting-power rule, and the wiring from votes to the Proof-of-AI parameters of [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). HIP-1479 specifies emission and its attestation; this HIP specifies who votes on it. Neither depends on the other's internals.
+
+There is no premine of `AI` or `SI`, no sale, and no DAO vesting or stream. The DAO and the treasury are funded only by a DAO-set share of protocol fees. Every numeric default below is a **proposal for the owner**, not a decision. Where LP-3002 or a `luxfi/standard` contract supplies a value, the value is cited. Where none exists, this HIP gives none.
+
+## Specification
+
+### Roles and names
+
+| Token | Role | Lux analogue |
+| --- | --- | --- |
+| `AI` | Native gas and base asset. Emitted only by Proof of AI under HIP-0001 and HIP-1479; fair-mined, 1T cap. | `LUX` |
+| `WAI` | Wrapped native `AI` (ERC-20), 1:1. | `WLUX` |
+| `sAI` | Liquid staking for validators and miners. Exchange-rate, not rebasing. Backed by staked `AI` in the miner stake registry. | `sLUX` (LP-3062, LP-3063) plus `MinerStakeRegistry` |
+| `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. Emitted only to stakers of `AI` or of approved collateral; no premine. | the retired `DLUX` role |
+| `xSI` | Staked `SI`. ERC-4626 fee-vault shares, liquid. Earns the DAO-set staker share of protocol fees. Carries no Governor votes. | `LiquidLUX` (`xLUX`) |
+| `veSI` | `SI` locked up to 4 years. Duration-weighted, snapshotted, delegable votes. The Governor's only votes token. | `VeVotes` (`veLUX`) |
+| `K` | Karma. Soul-bound reputation bound to a DID. One registry shared by Lux, Hanzo and Zoo, attested on the A-chain. | `Karma` |
+
+The full-word expansion of `SI` is for the owner to supply; this HIP uses the symbol only. Network IDs equal chain IDs: Hanzo mainnet `36963`, testnet `36962`.
+
+### Staking flow
+
+`AI` -> stake -> `SI`. `SI` -> deposit -> `xSI` (fees, liquid) or `SI` -> lock -> `veSI` (votes, locked). `sAI` is a separate lane that secures validators and miners; it is not a governance token and confers no votes.
+
+### xSI and veSI stay separate
+
+One position cannot receive both protocol fees and full votes without paying for it with a lock.
+
+- `xSI` earns fees and has no Governor votes. `veSI` carries votes.
+- Locking `SI` into `veSI` yields votes.
+- Locking `xSI` into `veSI` is allowed. The `xSI` shares move into the `veSI` escrow; from then on the fees accrue to the `veSI` position and the shares no longer earn fees as `xSI`. The position is then a `veSI` lock, illiquid for its term, and votes are `veSI` power only. It never holds fee-earning `xSI` and the same `SI` as a lock at once.
+- A `xSI` share counted in a lock MUST NOT be counted again as a liquid `xSI` fee claim.
+
+### Collateral list and weights
+
+`SI` is minted against accepted collateral. The accepted list and each asset's weight are DAO parameters.
+
+- `AI` is first and is accepted at weight 1.0. It cannot be removed by vote.
+- Other assets are added, re-weighted or removed only by a vote, with the oracle conditions below.
+- Proposal: no non-`AI` weight may exceed 1.0, so no other collateral can outweigh `AI`. Proposal for the owner.
+- Bonding of non-`AI` collateral goes through `Bond`. Redemption returns the collateral according to LP-3002's backing rule.
+
+### Voting power
+
+```
+votes(account, t) = veSI_power(account, t) * sqrt(K(account, t) / 100)
+```
+
+- `veSI_power` is the `VeVotes` (`veLUX`) value: linear in the lock amount and in the remaining lock time, maximum at a 4-year lock, snapshotted and delegable. The lock multiplier is therefore already inside `veSI_power`.
+- `sqrt(K/100)` is the LP-3002 karma scaling function.
+- LP-3002's separate `1 + 0.1 * lock_months` multiplier (maximum 4x at 30 months) is **not** applied on top, because it would count lock duration twice. Which of the two lock weightings governs is an **owner decision**; this HIP adopts the `VeVotes` weighting because it is the audited contract.
+- `K` is read at the proposal snapshot, never live. A proposal's power cannot change after its snapshot.
+
+### Governance
+
+```
+ AI --stake--> SI --lock--> veSI
+                \--deposit--> xSI (fees only, no votes)
+                                              |  (votes: veSI_power * sqrt(K/100))
+                                              v
+                                          Governor ---> Timelock --+--> AIParams  (HIP-0001 emission parameters)
+                                              ^                     +--> SI setters (collateral list/weights,
+                                              |                     |      emission per staked unit, unbonding,
+                                       K registry (A-chain)         |      supply cap, fee share, slashing)
+                                                                    +--> GaugeController (gauge weights)
+```
+
+- The `Governor` is the sole proposer-of-record to the `Timelock`. The `Timelock` is the sole writer of the HIP-0001 parameters in `AIParams` and of every `SI` parameter setter. No parameter has an owner key, multisig bypass, or operator override.
+- `AIParams` holds the HIP-0001 parameter set (`Rate`, `QualityMin`, `UserBps`, `ProviderBps`, `BurnBps`, `EraSeconds`, `ClaimTTL`) with an `epoch`, and rejects any set outside the bounds of HIP-0001. The constitutional parameters of HIP-0001 (2T cap, 1T pool, era formula) are not in `AIParams` and cannot be written.
+- The `AIParams` of `luxfi/standard` today decides a value by the median of operator-model proposals. That path MUST NOT be able to write any HIP-0001 parameter. A change to a HIP-0001 parameter is a Governor proposal executed through the Timelock only.
+- After the timelock, the new `AIParams` epoch reaches the A-chain through the governance bridge and is attested to every chain as a parameter record, as HIP-1479 specifies.
+- `GaugeController` allocates gauge weights by `veSI` votes, as in LP-3002.
+
+Proposal thresholds, quorum, voting period and timelock follow LP-3002 and are proposals for the owner, with the LP-3002 `VLUX` figure read as `votes` above, under the `veLUX` naming:
+
+| Item | Proposal (from LP-3002) |
+| --- | --- |
+| Create proposal | 10,000 votes |
+| Fast-track | 100,000 votes |
+| Quorum, parameter change | 4% of circulating votes |
+| Quorum, treasury | 10% |
+| Quorum, protocol upgrade | 20% |
+| Voting period / timelock, standard | 7 days / 2 days |
+| Voting period / timelock, fast-track | 3 days / 1 day |
+
+Emergency action under LP-3002 bypasses the timelock. For `AIParams` and for the `SI` setters, emergency action MAY only pause (stop new claims or new `SI` mints) and MUST NOT change a value.
+
+### Parameters
+
+| Parameter | Governed by | Proposal default | Bound |
+| --- | --- | --- | --- |
+| Accepted collateral and weights | vote | `AI` at 1.0 | `AI` fixed; others at most 1.0 (proposal) |
+| `SI` emission per staked unit | vote | none given; owner to set | LP-3002 emission registry bounds, owner to confirm |
+| Unbonding period | vote | none given; owner to set | owner to set |
+| `SI` to `xSI` conversion | contract, not governed | ERC-4626 exchange rate | not governed |
+| Staker share of protocol fees (`xSI` and `veSI`) | vote, in the fee contracts | owner to set | bounded by the fee contracts |
+| DAO and treasury fee share | vote, in the fee contracts | owner to set | bounded by the fee contracts |
+| Fee-burn share | vote, in the fee contracts | owner to set | bounded by the fee contracts |
+| Slashing | vote | `K` slash of 25% (LP-3002); stake slashing as in `CanonicalParams` (`STAKE_SLASH_AMOUNT`, 7-day `STAKE_COOLDOWN`) | owner to confirm |
+| `SI` supply cap | vote | none beyond collateral backing; no premine | owner to decide |
+| Max lock | not governed | 4 years (`VeVotes.MAX_LOCK`) | constant |
+| `K` scaling | not governed | `sqrt(K/100)` | constant |
+| HIP-0001 emission parameters | vote through `AIParams` | HIP-0001 defaults | HIP-0001 bounds |
+
+### Oracle risk for non-AI collateral
+
+A non-`AI` asset MAY be accepted only if its price is read from a named oracle with: a maximum staleness, a deviation circuit breaker against a second source, and a pause that stops new bonding of that asset when either trips. A price outage or manipulation MUST NOT mint `SI` and MUST NOT block redemption of existing `SI`. Redemption uses the collateral, not a price. The oracle address, staleness bound and breaker threshold are per-asset parameters set by the same vote that lists the asset. Oracle failure on one asset affects only that asset's bonding.
+
+### Multi-chain attestation on the A-chain
+
+- `SI` and `xSI` are issued only on their home chain against collateral held there. Another chain holds them only as a bridged claim under the lock-and-mint rules of HIP-0101.
+- The A-chain records, per chain, the `SI` supply as a warp-envelope-attested value, under the strict post-quantum profile of HIP-1479. The invariant is that the sum of supply on other chains does not exceed `SI` locked on the home chain.
+- The `K` registry is attested the same way: the A-chain attests `(did, K, nonce)`, so one DID has one `K` on every chain. A chain reads `K` only from a record that carries A-chain post-quantum finality.
+- The wire formats of the supply and `K` records are not defined here. They are reserved for a follow-up, to be specified with the same strict decoding and the same warp envelope rules as the HIP-1479 record.
+
+### Conformance
+
+A deployment conforms when: the Timelock is the only account able to write `AIParams` and the `SI` setters; a vote-passed `AIParams` set outside the HIP-0001 bounds is rejected; votes at a snapshot match `veSI_power * sqrt(K/100)` at that snapshot; and no HIP-0001 constitutional value is reachable by any proposal.
+
+## Rationale
+
+Reuse of LP-3002 and its contracts avoids a second governance design and a second audit surface. Separating `AI` emission (HIP-1479) from governance (this HIP) means a change to the token stack cannot alter how a claim is credited, and a change to emission needs only the `AIParams` write path. `xSI` is the fee-accruing form and `veSI` the voting form so that earning a yield and holding votes are distinct choices, as `LiquidLUX` and `VeVotes` already separate them.
+
+## Security Considerations
+
+**Vote capture.** A majority of `veSI` power can change HIP-0001 parameters within their bounds, not beyond. It cannot reach the 2T cap, the 1T pool or the era formula. Locking to 4 years, the snapshot rule and the timelock make short-lived capture expensive and visible. Residual: a long-lived majority can raise `Rate` within bounds and drain eras faster, or collect fees through `xSI`.
+
+**Flash voting.** `getPastVotes` is read at a snapshot strictly in the past, and delegated power created after it does not count. Flash-loaned `AI` cannot gain votes in the same snapshot.
+
+**Sybil and karma farming.** `K` is DID-bound and soul-bound, so splitting stake across accounts gains nothing unless each holds a verified DID. Residual risk is the integrity of the attestation providers that mint `K`; compromise of one inflates `K` for chosen DIDs, bounded by the 1000 K soft cap and the square-root scaling.
+
+**Collateral and oracle.** A mis-weighted or manipulable asset can mint `SI` below its true value. Controls: weight at most 1.0 (proposal), oracle breaker, per-asset pause, redemption by collateral. Residual: a captured vote can list a bad asset; the timelock gives holders time to exit.
+
+**Parameter write path.** The operator-median path of `AIParams` is the main structural risk: if it can write a HIP-0001 parameter, the DAO vote is bypassed. This HIP forbids it and the conformance test checks it.
+
+**Cross-chain supply and `K`.** A forged supply or `K` record requires forging the A-chain post-quantum attestation, the same assumption as HIP-1479. Replay is closed by the envelope's strictly increasing sequence on each record type once those formats are defined.
+
+## Backwards Compatibility
+
+None. HIP-1479 named a generic governance parameters contract; this HIP names it `AIParams` and requires the Governor and Timelock as its only writers.
+
+## Reference Implementation
+
+`github.com/luxfi/standard` (`contracts/governance`, `contracts/staking`, `contracts/liquid`, `contracts/treasury`, `contracts/ai/governance`, `contracts/ai/mining`). Lux LP-3002, LP-3062 and LP-3063.
+
+## Copyright
+
+Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

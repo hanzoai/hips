@@ -13,11 +13,11 @@ requires: HIP-0001, HIP-0024, HIP-0096, HIP-0101, HIP-0102
 
 ## Abstract
 
-This HIP specifies how `$AI` emitted by Proof of AI under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) is credited on any EVM chain while one global schedule bounds the total. The Lux A-chain is the single ledger of work and emission: it attests each claim once, to one destination chain, in a post-quantum-signed record. A precompile at `0x0300000000000000000000000000000000000000`, configured per chain and identical on all of them, verifies that record, enforces the era cap and replay protection, and credits balances. Every emission parameter is set by an on-chain DAO vote.
+This HIP specifies how `$AI` emitted by Proof of AI under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) is credited on any EVM chain while one global schedule bounds the total. `$AI` is hard-capped at 1T and 100% fair-mined: there is no premine, no DAO genesis allocation, no sale, and no auction. The Lux A-chain is the single ledger of work and emission: it attests each claim once, to one destination chain, in a post-quantum-signed record. A precompile at `0x0300000000000000000000000000000000000000`, configured per chain and identical on all of them, verifies that record, enforces the era cap and replay protection, and credits balances. Every emission parameter is set by an on-chain DAO vote, with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md).
 
 ## Motivation
 
-The previous precompile returned a reward and credited nothing. Its reward unit (1 `$AI` per compute-minute with a privacy multiplier) contradicted HIP-0001, and the chain id that scoped replay protection was taken from calldata, outside the signed message. A signed claim could therefore be presented again with any other chain id and mint again, on the same chain or another. No chain could see what the others had minted, so the 2T cap was unenforceable. This HIP removes each of those defects by construction: the claim id is chain-independent, the destination is inside the signed record, and a single ledger orders all emission.
+The previous precompile returned a reward and credited nothing. Its reward unit (1 `$AI` per compute-minute with a privacy multiplier) contradicted HIP-0001, and the chain id that scoped replay protection was taken from calldata, outside the signed message. A signed claim could therefore be presented again with any other chain id and mint again, on the same chain or another. No chain could see what the others had minted, so the cap was unenforceable. This HIP removes each of those defects by construction: the claim id is chain-independent, the destination is inside the signed record, and a single ledger orders all emission.
 
 ## Specification
 
@@ -33,31 +33,47 @@ The key words MUST, MUST NOT and MAY are used as in RFC 2119. Amounts are `uint2
 
 `claimId = SHA3-256("lux/poai/claim/v1" || deviceId || nonce)`. It contains no chain id. The A-chain MUST accept at most one record per `claimId`, ever, and a record names exactly one `destChain`. A claim cannot be redeemed on a second chain because no second record exists, and cannot be redeemed twice on one chain because the chain keeps a spent set keyed by `claimId`.
 
-### Attestation record
+### Epochs and the attestation record
 
-A record is 182 bytes, canonical and strict (exact length, version 1, no trailing bytes):
+Emission is epoch-budgeted and pro-rata (HIP-0001). Era `k` has `EraEpochs` epochs, each with `EpochBudget = EraCap(k) / EraEpochs`. The A-chain signs a record for a claim only after its epoch has closed, because the payout needs `epochWork`, the total verified work of the epoch. Unpaid budget is not minted and not carried: it stays in the pool.
+
+`payout = min(EpochBudget * work / epochWork, Ceiling * requests)`, rounded down, where `work = requests * quality`.
+
+A record is 242 bytes, canonical and strict (exact length, version 1, no trailing bytes), all integers big-endian:
 
 | Field | Bytes | Notes |
 | --- | --- | --- |
 | `version` | 1 | `0x01` |
 | `claimId` | 32 | as above |
-| `destChain` | 8 | EVM chain id allowed to credit this claim |
+| `destChain` | 8 | EVM chain id (equal to the network id) allowed to credit this claim |
 | `user` | 20 | receives the user share |
 | `provider` | 20 | receives the provider share |
 | `quality` | 1 | 0 to 100 |
-| `era` | 4 | era the emission is charged to |
-| `gross` | 32 | `Rate * quality / 100`; equals burn + user + provider |
-| `cumulativeAfter` | 32 | A-chain era total after this record |
+| `requests` | 4 | at least 1 |
+| `era` | 4 | era this emission is charged to |
+| `epoch` | 4 | epoch within the era |
+| `eraEpochs` | 4 | epochs in this era, fixed when the era began |
+| `work` | 8 | `requests * quality` |
+| `epochWork` | 8 | total verified work of the epoch |
+| `epochBudget` | 32 | `EraCap(era) / eraEpochs` |
+| `gross` | 32 | the payout; equals `user + provider` |
+| `cumulativeAfter` | 32 | epoch total emitted after this record, on the A-chain |
 | `paramsEpoch` | 8 | parameter set the amounts were computed under |
 | `seq` | 8 | A-chain emission sequence, gapless from 1 |
 | `issued` | 8 | unix seconds |
 | `expiry` | 8 | unix seconds; `issued + ClaimTTL` |
 
-The reference codec is the `poai` package of `github.com/luxfi/precompile`. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches, `quality` is within `QualityMin..100`, `gross` equals `Rate * quality / 100` and is nonzero, `gross <= cumulativeAfter <= EraCap(era)`, and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past the schedule.
+The reference codec is the `poai` package of `github.com/luxfi/precompile`; its test vectors govern. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches; `quality` is within `QualityMin..100`; `requests` is at least 1; `epoch < eraEpochs` and `eraEpochs` is within 1 to 4096; `work` equals `requests * quality`, is nonzero and at most `epochWork`; `epochBudget` equals the recomputed budget; `gross` equals the payout formula and is nonzero; `gross <= cumulativeAfter <= epochBudget`; and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past an epoch budget, the per-request ceiling, or a pro-rata share.
+
+Per-chain, the user and provider are credited `user = gross * UserBps / 10000` and `provider = gross - user`. There is no emission burn.
+
+### Parameter record
+
+A parameter record is 74 bytes: `version (1) || epoch (8) || ceiling (32) || qualityMin (1) || userBps (2) || providerBps (2) || eraSeconds (8) || eraEpochs (4) || claimTTL (8) || genesisStart (8)`. It carries only the HIP-0001 emission parameters. The fee-burn share and the DAO fee share live in the fee contracts, not here.
 
 ### Genesis emission anchor
 
-Each chain's genesis emission is fixed on the A-chain before any later mint on that chain is honoured. The anchor is 237 bytes:
+Each chain's genesis emission, the replay supply, is fixed on the A-chain before any later mint on that chain is honoured. The anchor is 237 bytes:
 
 | Field | Bytes |
 | --- | --- |
@@ -73,13 +89,28 @@ Each chain's genesis emission is fixed on the A-chain before any later mint on t
 
 `claimsRoot` is a keccak256 Merkle root with sorted-pair hashing and leaves `keccak256(abi.encodePacked(bytes32 key, uint256 amount))`. The A-chain signs `SHA3-256("lux/poai/anchor/v1" || anchor)`.
 
-- An anchor is admissible when `chainId` is nonzero and `cumulativeEmitted <= EraCap(eraId)`. On acceptance the A-chain adds `cumulativeEmitted` to the global total of `eraId`; the anchor is refused if the sum would exceed the cap. A chain's later mints extend from its anchor.
-- Each of mainnet, testnet and devnet has its own independent A-chain ledger. An anchor is valid only on the A-chain of its own network class.
+- An anchor is admissible when `chainId` is nonzero and `cumulativeEmitted <= EraCap(eraId)`. On acceptance the A-chain charges `cumulativeEmitted` to `eraId`; the anchor is refused if the era total, anchors plus emission, would exceed `EraCap(eraId)`. A chain's later mints extend from its anchor.
+- Each of mainnet, testnet and devnet has its own independent A-chain ledger, and operations signed for the A-chain use the network id, which equals the chain id (Hanzo mainnet 36963, testnet 36962). An anchor is valid only on the A-chain of its own network class.
 - There is one anchor per `chainId` per A-chain, tracked with a per-`chainId` `generation` counter held in A-chain state, not in the anchor.
 - On non-mainnet A-chains, the governed source MAY replace an anchor through `poai.supersedeAnchor`. Superseding re-accounts the era total (subtract the old `cumulativeEmitted`, add the new one, still bounded by the cap), increments `generation`, and voids that chain's earlier records.
 - On mainnet, anchors are immutable and `poai.supersedeAnchor` is refused.
 
 The A-chain attests an accepted anchor to the chain with a 52-byte `AnchorAttestation` = `chainId (8) || generation (4) || anchorDigest (32) || seqFloor (8)`. `seqFloor` is the first record `seq` valid under that generation. A chain MUST reject any record whose `seq` is below its stored `seqFloor`, which is how a superseded generation's records are voided on a destination chain.
+
+### Fair-launch invariant and back-dated epochs
+
+**Invariant.** Total `$AI` supply at genesis equals the replay-minted amount only. The genesis Governor and Timelock own zero `$AI`. For every era `k`, `anchors(k) + emission(k) <= EraCap(k)`, so `replay + sum(all future emission) <= 1T`, with the sum of all era caps below 1T.
+
+**Genesis time.** `Params.GenesisStart` is the start of era 0. The proposal for the owner, and the value the Hanzo mainnet genesis uses, is `2026-09-19T00:00:00Z`, unix `1789776000`. With the default `EraSeconds` 126,230,400 and `EraEpochs` 48, one epoch lasts 2,629,800 seconds and epoch `e` of era 0 begins at `GenesisStart + e * 2,629,800`.
+
+**Back-dated epochs.** Historic Hanzo-provided compute is mined work. It is attested per epoch on the A-chain through the A-chain's attestation RPC, and its payouts sum to the anchor's `cumulativeEmitted`, which equals the genesis replay supply. The rules:
+
+1. Before the anchor for a `chainId` exists, the A-chain accepts back-dated epoch attestations for epochs of era 0 that closed before genesis. Each epoch is accepted exactly once, in increasing epoch order from epoch 0, with no gaps.
+2. Each back-dated epoch obeys the same budget, pro-rata and ceiling rules as a live epoch, and is charged to era 0.
+3. Once the anchor exists, back-dated attestation for that `chainId` is rejected.
+4. The anchor is refused unless `cumulativeEmitted` equals the sum of the accepted back-dated payouts exactly and `eraId` is 0. The `claimsRoot` commits the per-account amounts and `replayLedgerSha256` the ledger of claim ids.
+5. The claim ids of back-dated work are spent from genesis: the destination chain records them as claimed, and their balances exist in genesis state, so they are not redeemable through `mint`.
+6. Back-dated payouts are charged to era 0 once, through the anchor, and not again as live emission.
 
 ### Post-quantum attestation
 
@@ -97,12 +128,12 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 | Selector | Method | Input | Output |
 | --- | --- | --- | --- |
 | `0x01000000` | `verifyMLDSA` | length-prefixed pubkey, message, signature | 32-byte boolean |
-| `0x07000000` | `mint` | warp envelope bytes | 96 bytes: `burn`, `user`, `provider` |
+| `0x07000000` | `mint` | warp envelope bytes | 64 bytes: `user`, `provider` |
 | `0x09000000` | `claimed` | `bytes32 claimId` | 32-byte boolean |
 | `0x0a000000` | `params` | `uint64 epoch`, 0 for current | encoded parameter set |
 | `0x0b000000` | `applyParams` | warp envelope bytes | empty |
 | `0x0c000000` | `applyAnchor` | warp envelope bytes | empty |
-| `0x0d000000` | `eraMinted` | `uint32 era` | 32-byte amount minted on this chain |
+| `0x0d000000` | `eraMinted` | `uint32 era` | 32-byte amount minted on this chain in that era |
 
 `0x02000000` (`calculateReward`), `0x03000000` (`verifyTEE`), `0x04000000` (`isSpent`), `0x05000000` (`markSpent`), `0x06000000` (`computeWorkId`) and `0x08000000` (`verifyAndMintData`) are removed. There is no externally callable mutator of the spent set. No amount, chain id, key, or signature other than the envelope appears in calldata.
 
@@ -114,7 +145,7 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 4. require `block.timestamp <= expiry`, `seq >= seqFloor`, and that this chain holds an accepted anchor;
 5. load the parameters of `paramsEpoch` (stored by `applyParams`) and require `Check` to pass;
 6. require `claimId` unspent, then mark it spent;
-7. compute `burn`, `user`, `provider` with `Split`, credit the user and provider as the asset mode requires, and add `burn` to the burn counter and `gross` to `eraMinted(era)`.
+7. compute `user` and `provider` with `Split`, credit them as the asset mode requires, and add `gross` to `eraMinted(era)`.
 
 Errors are distinct and revert the call: `ErrReadOnly`, `ErrNotConfigured`, `ErrBadEnvelope`, `ErrNotStrictPQ`, `ErrWrongChain`, `ErrExpired`, `ErrVoidedGeneration`, `ErrNoAnchor`, `ErrUnknownParams`, `ErrScheduleViolation`, `ErrAlreadyClaimed`.
 
@@ -129,26 +160,26 @@ On chains where `$AI` also arrives by the bridge of [HIP-0101](./hip-0101-hanzo-
 
 ### Global cap and double-mint prevention
 
-The A-chain keeps, per era, `cumulative(era)` and a gapless `seq`. It signs a record only when `cumulative(era) + gross <= EraCap(era)`, and then sets `cumulativeAfter = cumulative(era) + gross`. Anchors add to the same total. Therefore the sum of every `gross` across every chain and every era is bounded by the sum of the era caps, which is below 1T, and total supply is below 2T.
+The A-chain keeps, per era, `anchors(era)` and `emission(era)`, per epoch the amount paid, and a gapless `seq`. It signs a record only when the epoch total stays within `EpochBudget` and `anchors(era) + emission(era) + gross <= EraCap(era)`. Therefore the sum of every payout across every chain and every era is bounded by the sum of the era caps, which is below 1T, and total supply is below 1T.
 
 Double minting is closed by three independent controls: one record per `claimId` on the A-chain, one `destChain` inside the signed record, and a per-chain spent set. Their failure is independent: a destination chain with a corrupt spent set can overpay only records addressed to it; a faulty attester set is still bounded by `Check` and the chain's `eraMinted`.
 
-Era boundaries are decided by the A-chain from its own block time. Era `k+1` begins when the `EraSeconds` snapshotted at the start of era `k` have elapsed. A change to `EraSeconds` takes effect from the next era to begin, so a vote cannot move an era boundary that has already been fixed.
+Era and epoch boundaries are decided by the A-chain from its own block time. Era `k+1` begins when the `EraSeconds` snapshotted at the start of era `k` have elapsed, with the `EraEpochs` snapshotted at the same time. A change to either takes effect from the next era to begin, so a vote cannot move a boundary or a budget that has already been fixed.
 
 ### Governance
 
-Every parameter of the table in HIP-0001 other than the constitutional ones is set by an on-chain DAO vote:
+Every governed parameter of the table in HIP-0001 is set by an on-chain DAO vote. The emission parameters travel as parameter records; the fee-burn share and DAO fee share are set in the fee contracts by the same vote path:
 
-1. A proposal changes the parameter set in the governance parameters contract; the vote uses the Lux or Hanzo governor with a timelock. No parameter has an owner key or an operator override.
+1. A proposal changes the parameter set in `AIParams`; the vote uses the Governor and Timelock, with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md). The Timelock is the only writer. No parameter has an owner key or an operator override.
 2. After the timelock, the contract emits the new set with the next `epoch`. The A-chain imports it through the governance bridge (`AIGovernanceBridge`) and validates it against the bounds in HIP-0001. A set outside the bounds is ignored, whatever the vote result.
-3. The A-chain signs a parameter record `epoch || rate || qualityMin || userBps || providerBps || burnBps || eraSeconds || claimTTL || genesisStart` as a warp message. Each chain applies it with `applyParams`; epochs MUST strictly increase.
+3. The A-chain signs the 74-byte parameter record as a warp message. Each chain applies it with `applyParams`; epochs MUST strictly increase.
 4. Every record names the `paramsEpoch` it was computed under, so amounts are reproducible and a late-applied epoch cannot reprice earlier records.
 
-Genesis state of every network carries the HIP-0001 defaults as epoch 1. The constitutional parameters (2T supply, 1T pool, era formula) are code constants, not state, and no vote can reach them.
+Genesis state of every network carries the HIP-0001 default proposals as epoch 1. The constitutional parameters (1T cap, era formula, no premine) are code constants, not state, and no vote can reach them.
 
 ### Conformance
 
-An implementation conforms when it reproduces the test vectors of the reference `poai` package, including record and anchor round trips, era cap sums, and the split of 0.01 `$AI` at quality 100 into burn 0.001, user 0.0063 and provider 0.0027.
+An implementation conforms when it reproduces the test vectors of the reference `poai` package, including record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
 
 ## Rationale
 
@@ -158,23 +189,25 @@ Binding the destination chain inside the signed record, rather than passing it i
 
 **Threat model.** The adversary may submit arbitrary calldata on every chain, replay any observed envelope, control a minority of A-chain validators, control a governance voting majority for a bounded period, and run many identities.
 
-**Double mint.** Closed as above. Residual: a bug in the A-chain's one-record-per-claim index re-opens it up to the era cap, which still holds because `cumulative` is a single counter updated in the same transaction as the index.
+**Double mint.** Closed as above. Residual: a bug in the A-chain's one-record-per-claim index re-opens it up to the epoch budget, which still holds because the epoch and era counters are updated in the same transaction as the index.
 
 **Replay.** Envelopes are not bound to a transaction, so replay of the same `mint` is stopped by the spent set, and replay on another chain by `destChain`. Parameter and anchor envelopes are idempotent or refused by their strictly increasing `epoch` and `generation`.
 
-**Forged attestation.** Requires forging the Corona threshold or a quorum of ML-DSA-65 signatures, or compromising a pinned validator-set root. Strict post-quantum refuses classical-only forgery. Residual: if the A-chain's validator threshold is captured, the attacker can mint anything `Check` allows, bounded by the era cap and by `eraMinted`, but cannot exceed the cap. A destination chain should additionally rate-limit per-block mint in its config; this HIP does not mandate it.
+**Forged attestation.** Requires forging the Corona threshold or a quorum of ML-DSA-65 signatures, or compromising a pinned validator-set root. Strict post-quantum refuses classical-only forgery. Residual: if the A-chain's validator threshold is captured, the attacker can mint anything `Check` allows, bounded by the epoch budget, the era cap and `eraMinted`, but cannot exceed the epoch budget or the era cap. A destination chain should additionally rate-limit per-block mint in its config; this HIP does not mandate it.
 
-**Governance capture.** Bounds make the damaging moves inexpressible: `Rate` at most 1 `$AI` and at least 0.001, burn at most 50%, era length 1 to 8 years and forward-only, claim lifetime 1 hour to 30 days, split summing to 100%. A captured vote can still raise `Rate` a thousandfold within an era or lower `QualityMin` to 0, which drains the era cap faster, and can set `Rate` low to starve providers. The timelock is the defence; the supply cap holds regardless. Residual risk is faster early emission, not over-emission.
+**Governance capture.** Bounds make the damaging moves inexpressible: `Ceiling` from 0.001 to 1 `$AI`, era length 1 to 8 years and epoch count 1 to 4096 and both forward-only, claim lifetime 1 hour to 30 days, split summing to 100%. Because payout is pro-rata inside a fixed epoch budget, a captured vote cannot raise total emission above the schedule: raising `Ceiling` only lets fewer claimants take the same budget, and lowering `QualityMin` only widens who shares it. The timelock is the defence against skewing who is paid; the 1T cap holds regardless. Residual risk is misallocation within the budget, not over-emission.
 
-**Quality-score gaming.** `quality` is chosen by the work verifiers, so a colluding user and provider can farm a high score. Controls: the A-chain validates evidence, `QualityMin`, a fixed `Rate` per request, and the cap. They do not prevent wash requests between colluding identities that pay for compute they run themselves; the cost of inference is the only economic barrier. This is the principal residual risk and is not eliminated by this HIP.
+**Quality-score gaming.** `quality` is chosen by the work verifiers, so a colluding user and provider can farm a high score, and pro-rata sharing lets a farmer dilute honest claimants by inflating `requests * quality`. Controls: the A-chain validates evidence, `QualityMin`, the per-request `Ceiling` (which bounds what any farmed request earns), and the epoch budget (which bounds the total). They do not prevent wash requests between colluding identities that pay for compute they run themselves; the cost of inference is the only economic barrier, and a low ceiling is the lever. This is the principal residual risk and is not eliminated by this HIP.
 
-**Era-edge.** A claim is charged to the era in its record. Redemption after the era ends is valid until `expiry`, and does not change `cumulativeAfter`, so late redemption cannot overrun a later era.
+**Era-edge.** A claim is charged to the era and epoch in its record. Redemption after they end is valid until `expiry`, and does not change `cumulativeAfter`, so late redemption cannot overrun a later epoch or era.
+
+**Back-dated epochs.** Replay attestation is a trusted-history path: whoever controls the attested epoch inputs controls the genesis supply. The controls are single acceptance per epoch, in order, closure when the anchor exists, the exact-sum rule, and the era 0 budget bounds, so the replay cannot exceed era 0's cap. The inputs themselves (the historic work evidence) are only as honest as the Hanzo attestation; this is a residual risk that no on-chain check removes.
 
 **Unrecoverable states.** Superseding anchors is refused on mainnet. A wrong mainnet anchor cannot be corrected except by a new HIP and a coordinated upgrade.
 
 ## Backwards Compatibility
 
-None. The selectors and reward unit of the earlier precompile are removed and nothing else is accepted in their place. The stated emission in HIP-0096 is superseded by HIP-0001.
+None. The selectors and reward unit of the earlier precompile are removed and nothing else is accepted in their place. HIP-0096 is superseded by HIP-0001, and the earlier 2T supply with a 1T DAO genesis allocation is void.
 
 ## Reference Implementation
 

@@ -64,7 +64,7 @@ class EditorialRegistryTests(unittest.TestCase):
 
     def test_hip_inventory_drift_is_rejected(self) -> None:
         docs = deepcopy(self.docs)
-        docs["hips"]["summary"]["hip_count"] = 371
+        docs["hips"]["summary"]["hip_count"] = 9999
         with self.assertRaises(AssertionError):
             validate(docs)
 

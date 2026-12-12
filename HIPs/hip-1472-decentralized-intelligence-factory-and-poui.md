@@ -184,7 +184,7 @@ Every Factory contribution — including co-development across the 97 applicatio
 
 #### 5.1 Non-Promissory Token and Incentive Boundary
 
-`$AI` supply, emission, split and burn are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and enforced across chains by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md); compute contribution scoring is in [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md). Issuance on any network remains subject to technical qualification, DAO governance, and applicable legal and regulatory compliance. Nothing in this HIP constitutes an offer, solicitation, investment contract, or guarantee of token issuance, market liquidity, yield, or financial return.
+`$AI` supply (1T, 100% fair-mined, no premine or DAO allocation), emission and split are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and enforced across chains by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md); compute contribution scoring is in [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md). Issuance on any network remains subject to technical qualification, DAO governance, and applicable legal and regulatory compliance. Nothing in this HIP constitutes an offer, solicitation, investment contract, or guarantee of token issuance, market liquidity, yield, or financial return.
 
 #### 5.2 Strict Separation of Commercial Entitlement, Reputation, and Governance
 

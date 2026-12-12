@@ -16,7 +16,7 @@ updated: 2026-12-12
 
 This proposal defines the `$AI` coin, Hanzo Network's native Layer-1 cryptocurrency that powers the open AI compute economy. `$AI` serves as native gas and settlement currency on Hanzo Network (`Chain ID 36963` mainnet / `36962` testnet), incentivizes compute providers and validators via Proof of AI (PoAI), enables AI service payments, and governs the Hanzo Network protocol.
 
-The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`1T` fixed genesis DAO allocation + `1T` Proof of AI mining and validator pool), superseding the earlier 1B L2 ERC-20 draft.
+The canonical native L1 supply is hard-capped at `1,000,000,000,000 $AI` (1T), and 100% of it is fair-mined through Proof of AI. There is no premine, no DAO or treasury allocation at genesis, no ICO, and no auction. This supersedes the earlier 1B L2 ERC-20 draft and the earlier 2T draft that reserved half the supply for a genesis DAO allocation.
 
 ## Specification
 
@@ -26,74 +26,67 @@ The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`1T` f
 | --- | --- |
 | Symbol | `$AI` |
 | Asset type | Native Hanzo Network L1 coin (18 decimals) |
-| Maximum protocol supply | `2,000,000,000,000` (2T `$AI`, hard-capped) |
-| DAO allocation | `1,000,000,000,000` (1T `$AI`, fixed at genesis; never mined) |
-| Proof of AI mining & validator allocation | `1,000,000,000,000` (1T `$AI`, earned strictly by proved work) |
-| Mainnet Chain ID | `36963` |
-| Testnet Chain ID | `36962` |
+| Maximum protocol supply | `1,000,000,000,000` (1T `$AI`, hard-capped) |
+| Premine / DAO allocation / sale | none |
+| Emission | 100% by Proof of AI, fair-mined |
+| Mainnet network ID = chain ID | `36963` |
+| Testnet network ID = chain ID | `36962` |
 
-### Genesis Reference-Price & Daily Supply Schedule (`$AI Genesis`)
+The network ID equals the chain ID on every Hanzo network. Operations signed for the A-chain use that network ID, so Hanzo mainnet is `36963` and Hanzo testnet is `36962`.
 
-The public-sale pool is drawn from the `1,000,000,000,000 $AI` (`1T`) DAO allocation (distinct from the protocol's `2T` hard supply cap). Unsold daily supply never rolls over into subsequent windows.
+### Fair Launch
 
-| Parameter | Canonical Value |
-| --- | --- |
-| Public-sale pool ceiling | `1,000,000,000,000 $AI` (`1T` DAO allocation) |
-| Initial reference price (Day 0) | `$0.00001` per `$AI` (`1e13` USD18) |
-| Initial allocation per USD | `100,000 $AI` |
-| Initial implied FDV (arithmetic) | `$20M` |
-| Daily price increment | `+$0.0000001` (`+1%` of initial reference price per day, simple) |
-| Pricing windows | `369` (Day `0` through Day `368`) |
-| Final reference price (Day 368) | `$0.0000468` per `$AI` (`468e11` USD18) |
-| Final implied FDV (arithmetic) | `$93.6M` |
-| Day 0 supply cap | `10%` of sale pool (`100B $AI`; `$1,000,000` USD cap at Day 0 price) |
-| Days 1–368 supply curve | Remaining `90%` (`900B $AI`) via inverse-price taper (`~5.79B` on Day 1 → `~1.25B` on Day 368; steady `~$58,465/day` USD cap; zero rollover) |
-| Resale restriction / lockup | Fixed `182` days (`26` weeks) per independent delivery tranche; locked `$AI` may be spent directly on allowlisted Hanzo compute billing contracts while peer transfers remain blocked |
+There is no genesis sale. The `$AI` Genesis reference-price and daily-supply schedule of earlier drafts is void. The DAO and the treasury own zero `$AI` at genesis and are funded only by their DAO-set share of protocol fees. The genesis Governor and Timelock hold no `$AI` and receive fee flows only.
 
-*Note: Implied FDV figures are arithmetic products of the scheduled reference price and the 2T hard supply cap; they are not independently established market valuations or projected returns. Secondary markets trade independently in parallel.*
+**Genesis invariant.** Total supply at genesis equals the replay-minted amount `R` only: the balances reproduced from verified earlier mining, and nothing else. For all later time, `R + sum(all future emission) <= 1T`. The A-chain counts `R` against the eras that the replayed work belongs to, so the invariant follows from the era caps below and is enforced by the ledger of [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
 
 ### Protocol Issuance & Distribution
 
 ```yaml
-Protocol Supply (Hard Cap: 2,000,000,000,000 $AI):
-  DAO Allocation: 50% (1,000,000,000,000 $AI)
-    - Fixed at genesis; can never be mined
-    - Funds public genesis distribution (sub-allocation ceiling distinct from 2T max supply),
-      ecosystem grants, liquidity, and protocol treasury under Hanzo DAO governance
-
-  Proof of AI Mining & Validator Pool: 50% (1,000,000,000,000 $AI)
+Protocol Supply (Hard Cap: 1,000,000,000,000 $AI):
+  Proof of AI emission: 100%
     - Earned strictly via verifiable compute, training, and validator work
-    - Halving eras (4-year nominal era length; Era k cap = POOL * 2^-(k+1))
+    - Halving eras (4-year nominal era length; Era k cap = 1T * 2^-(k+1))
+  DAO and treasury: funded only by a DAO-set share of protocol fees
 ```
 
 ### Normative Emission Rules
 
-This section is normative. It governs every `$AI` emitted by Proof of AI on every network; no other HIP, contract, or deployment may define a different pool, rate, split, burn, or era schedule. Mechanism, record formats and cross-chain enforcement are specified by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
+This section is normative. It governs every `$AI` emitted by Proof of AI on every network; no other HIP, contract, or deployment may define a different pool, rate, split, or era schedule. Mechanism, record formats and cross-chain enforcement are specified by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
 
-**Reward.** A verified request with quality `q` in `0..100` earns `gross = Rate * q / 100`, rounded down, with `Rate` = 0.01 `$AI` by default. A claim with `q` below `QualityMin` earns nothing.
+**Eras and epochs.** Era `k` (from 0) may emit at most `EraCap(k) = 1T * 2^-(k+1)`, rounded down (era 0 is 500B). Each era is divided into `EraEpochs` epochs. An epoch may emit at most `EpochBudget = EraCap(k) / EraEpochs`, rounded down. Unspent cap never rolls over. Era 0 begins at the network's `GenesisStart`. Each era keeps the `EraSeconds` and `EraEpochs` in force when that era began; a change applies from the next era only. The caps sum to less than 1T.
 
-**Split.** `burn = gross * BurnBps / 10000` is taken first, rounded down. `net = gross - burn`. `user = net * UserBps / 10000`, rounded down. `provider = net - user`, so `burn + user + provider = gross` exactly. Defaults: `BurnBps` 1000, `UserBps` 7000, `ProviderBps` 3000. The burned amount is never credited to anyone, and it counts against the era cap as emission.
+**Pro-rata payout.** A verified claim covers `requests` requests at quality `q` in `0..100`, and has `work = requests * q`. When an epoch closes, with `epochWork` the sum of verified work in it:
 
-**Eras.** Era `k` (from 0) may emit at most `POOL * 2^-(k+1)` where `POOL` = 1T `$AI`, rounded down. Unspent cap never rolls over. Era 0 begins at the network's `GenesisStart`. Each era's length is the `EraSeconds` in force when that era began; a change applies from the next era only. The sum of all era caps is below `POOL`, so total supply never exceeds 2T.
+```
+payout = min( EpochBudget * work / epochWork , Ceiling * requests )
+```
 
-**Parameters.**
+rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid out in an epoch is not minted and is not carried: it stays in the pool and is never emitted. The earlier fixed 0.01 `$AI` per request is not the rule. 0.01 `$AI` survives only as the default proposal for `Ceiling`.
+
+**Split.** `user = payout * UserBps / 10000`, rounded down. `provider = payout - user`, so `user + provider = payout` exactly. Default proposal: 70% user, 30% provider.
+
+**No emission burn.** Emission is never burned. Protocol fees are burned: a DAO-set share of protocol fees is burned, and a DAO-set share funds the DAO and treasury. Both shares are bounded and held in the fee contracts, not in the emission mechanism.
+
+**Parameters.** Defaults marked proposal are proposals for the owner.
 
 | Parameter | Default | Class | Bounds |
 | --- | --- | --- | --- |
-| Maximum supply | 2T `$AI` | Constitutional | none; changes only by a new HIP and release |
-| DAO allocation | 1T `$AI`, fixed at genesis, never mined | Constitutional | none |
-| Proof-of-AI pool | 1T `$AI` | Constitutional | none |
-| Era cap formula | `POOL * 2^-(k+1)` | Constitutional | none |
-| `Rate` | 0.01 `$AI` | Governed | 0.001 to 1 `$AI` |
+| Maximum supply | 1T `$AI` | Constitutional | none; changes only by a new HIP and release |
+| Premine, DAO allocation, sale | none | Constitutional | none |
+| Era cap formula | `1T * 2^-(k+1)` | Constitutional | none |
+| `Ceiling` (per request, per epoch) | 0.01 `$AI` (proposal) | Governed | 0.001 to 1 `$AI` |
 | `QualityMin` | 0 | Governed | 0 to 100 |
 | `UserBps` / `ProviderBps` | 7000 / 3000 | Governed | sum is exactly 10000 |
-| `BurnBps` | 1000 | Governed | 0 to 5000 |
 | `EraSeconds` | 126,230,400 (4 years) | Governed, forward-only | 1 to 8 years |
+| `EraEpochs` | 48 (proposal) | Governed, forward-only | 1 to 4096 |
 | `ClaimTTL` | 7 days | Governed | 1 hour to 30 days |
+| Fee-burn share | owner to set | Governed, in the fee contracts | bounded by those contracts |
+| DAO fee share | owner to set | Governed, in the fee contracts | bounded by those contracts |
 
 Every governed parameter MUST be changed only by an on-chain DAO vote, as HIP-1479 specifies. An implementation MUST reject a parameter set outside the bounds above, even when the vote passed.
 
-**Supersession.** HIP-0096's emission schedule, 1,000,000 `$AI` per day pool, inflation caps, and 70/20/10 split are void. Any 1B-supply, per-receipt, or per-compute-minute reward schedule in a contract or document is void.
+**Supersession.** [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) is superseded. Its idea of a fixed pool divided pro-rata among contributors by verified weight is the basis of the epoch-budget mechanism here, and is credited to it. Its emission schedule, 1,000,000 `$AI` per day pool, inflation caps and 70/20/10 split are void. Any 1B-supply, 2T-supply, per-receipt, or per-compute-minute reward schedule in a contract or document is void, as is any DAO allocation, vesting or stream of `$AI`.
 
 ### Token Utility
 
@@ -118,15 +111,13 @@ contract ComputePayments {
 
 #### 2. Training Rewards
 
-Training and inference rewards follow the Normative Emission Rules above. The reference computation is:
+Training and inference rewards follow the Normative Emission Rules above: they are paid when an epoch closes, pro-rata by verified work, capped per request. The reference computation is:
 
 ```solidity
 // Illustrative; the canonical implementation is the Proof-of-AI precompile (HIP-1479).
-uint256 gross = rate * qualityScore / 100;      // rate = 0.01 ether by default
-uint256 burn  = gross * burnBps / 10000;        // 10%, taken first, counts against the era cap
-uint256 net   = gross - burn;
-uint256 user  = net * userBps / 10000;          // 70% of net to the user providing data
-uint256 prov  = net - user;                     // remainder (30% of net) to the compute provider
+uint256 payout   = min(epochBudget * work / epochWork, ceiling * requests);
+uint256 toUser   = payout * userBps / 10000;    // 70% by default proposal
+uint256 toProv   = payout - toUser;             // remainder to the compute provider
 ```
 
 #### 3. Model Access Fees
@@ -192,13 +183,13 @@ class ProofOfCompute:
 ### Emission Schedule
 
 ```python
-POAI_MINING_POOL = 1_000_000_000_000  # 1T $AI hard-capped mining & validator pool
+POAI_MINING_POOL = 1_000_000_000_000  # 1T $AI hard cap; all of it is mined
 ERA_YEARS = 4
 
 def calculate_era_and_annual_emission(era: int) -> tuple[float, float]:
     """
     4-year halving eras bounded strictly by the 1T $AI PoAI pool:
-    Era k cap = POOL * 2^-(k+1); zero terminal inflation beyond the 2T hard cap.
+    Era k cap = POOL * 2^-(k+1); zero terminal inflation beyond the 1T hard cap.
     """
     era_cap = POAI_MINING_POOL * (2 ** -(era + 1))
     return era_cap, era_cap / ERA_YEARS
@@ -213,30 +204,11 @@ def calculate_era_and_annual_emission(era: int) -> tuple[float, float]:
 
 ### Burn Mechanisms
 
-```solidity
-contract AIBurn {
-    uint256 public totalBurned;
-    
-    // Automatic burns
-    uint256 constant TRAINING_BURN_RATE = 10; // 10% of training rewards
-    uint256 constant COMPUTE_BURN_RATE = 5;   // 5% of compute payments
-    uint256 constant GOVERNANCE_BURN_RATE = 100; // 100% of failed proposals
-    
-    function burnFromTraining(uint256 amount) internal {
-        uint256 burnAmount = amount * TRAINING_BURN_RATE / 100;
-        AI.burn(burnAmount);
-        totalBurned += burnAmount;
-    }
-    
-    function burnFromCompute(uint256 amount) internal {
-        uint256 burnAmount = amount * COMPUTE_BURN_RATE / 100;
-        AI.burn(burnAmount);
-        totalBurned += burnAmount;
-    }
-}
-```
+Emission is never burned. A DAO-set share of protocol fees is burned, held and applied in the fee contracts. The share is bounded and changes only by an on-chain DAO vote. Failed governance proposals burn their deposit, as the governor specifies.
 
 ### Staking Rewards
+
+Staking rewards are paid only from the DAO-set fee share, never from emission. The tier figures below are illustrative and non-normative.
 
 ```yaml
 Staking Tiers:
@@ -273,18 +245,17 @@ Staking Tiers:
 - Speculation and investment
 
 **Supply Controls:**
-- Fixed maximum supply
-- Deflationary emission schedule
-- Multiple burn mechanisms
+- Fixed maximum supply (1T, fair-mined)
+- Halving emission schedule
+- A DAO-set share of protocol fees is burned
 - Staking locks supply
-- Vesting schedules
 
 ### Price Stability Mechanisms
 
 1. **HMM DEX**: Native liquidity pools
-2. **Treasury Reserves**: DAO can provide liquidity
+2. **Treasury**: funded only by the DAO fee share; owns no `$AI` at genesis
 3. **Dynamic Fees**: Adjust based on network usage
-4. **Burn Rate**: Increases with usage
+4. **Fee Burn**: scales with fee volume
 
 ## Copyright
 
