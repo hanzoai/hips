@@ -27,8 +27,8 @@ There is no premine of `AI` or `SI`, no sale, and no DAO vesting or stream. The 
 | `WAI` | Wrapped native `AI` (ERC-20), 1:1. | `WLUX` |
 | `sAI` | Liquid staking for validators and miners. Exchange-rate, not rebasing. Backed by staked `AI` in the miner stake registry. | `sLUX` (LP-3062, LP-3063) plus `MinerStakeRegistry` |
 | `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. Emitted only to stakers of `AI` or of approved collateral; no premine. | the retired `DLUX` role |
-| `xSI` | Staked `SI`. ERC-4626 fee-vault shares, liquid. Earns the DAO-set staker share of protocol fees. Carries no Governor votes. | `LiquidLUX` (`xLUX`) |
-| `veSI` | `SI` locked up to 4 years. Duration-weighted, snapshotted, delegable votes. The Governor's only votes token. | `VeVotes` (`veLUX`) |
+| `xSI` | Staked `SI`. ERC-4626 fee-vault shares, liquid. Earns the DAO-set staker share of protocol fees. Carries no Governor votes and cannot be locked into `veSI`. | `LiquidLUX` (`xLUX`) |
+| `veSI` | `SI` locked up to 4 years. Duration-weighted, snapshotted, delegable votes. The Governor's only votes token. Earns no fees. | `VeVotes` (`veLUX`) |
 | `K` | Karma. Soul-bound reputation bound to a DID. One registry shared by Lux, Hanzo and Zoo, attested on the A-chain. | `Karma` |
 
 The full-word expansion of `SI` is for the owner to supply; this HIP uses the symbol only. Network IDs equal chain IDs: Hanzo mainnet `36963`, testnet `36962`.
@@ -39,12 +39,11 @@ The full-word expansion of `SI` is for the owner to supply; this HIP uses the sy
 
 ### xSI and veSI stay separate
 
-One position cannot receive both protocol fees and full votes without paying for it with a lock.
+`SI` goes to `xSI` for fees and to `veSI` for votes. One position cannot get both without holding `SI` twice.
 
-- `xSI` earns fees and has no Governor votes. `veSI` carries votes.
-- Locking `SI` into `veSI` yields votes.
-- Locking `xSI` into `veSI` is allowed. The `xSI` shares move into the `veSI` escrow; from then on the fees accrue to the `veSI` position and the shares no longer earn fees as `xSI`. The position is then a `veSI` lock, illiquid for its term, and votes are `veSI` power only. It never holds fee-earning `xSI` and the same `SI` as a lock at once.
-- A `xSI` share counted in a lock MUST NOT be counted again as a liquid `xSI` fee claim.
+- `xSI` earns fees and has no Governor votes.
+- `veSI` locks `SI`, carries votes, and earns no fees. No fee distributor sits over `veSI`.
+- `xSI` cannot be locked into `veSI`. There is no path from fee shares to votes except redeeming the `xSI` to `SI` first.
 
 ### Collateral list and weights
 
@@ -108,7 +107,7 @@ Emergency action under LP-3002 bypasses the timelock. For `AIParams` and for the
 | `SI` emission per staked unit | vote | none given; owner to set | LP-3002 emission registry bounds, owner to confirm |
 | Unbonding period | vote | none given; owner to set | owner to set |
 | `SI` to `xSI` conversion | contract, not governed | ERC-4626 exchange rate | not governed |
-| Staker share of protocol fees (`xSI` and `veSI`) | vote, in the fee contracts | owner to set | bounded by the fee contracts |
+| Staker share of protocol fees (`xSI` only) | vote, in the fee contracts | owner to set | bounded by the fee contracts |
 | DAO and treasury fee share | vote, in the fee contracts | owner to set | bounded by the fee contracts |
 | Fee-burn share | vote, in the fee contracts | owner to set | bounded by the fee contracts |
 | Slashing | vote | `K` slash of 25% (LP-3002); stake slashing as in `CanonicalParams` (`STAKE_SLASH_AMOUNT`, 7-day `STAKE_COOLDOWN`) | owner to confirm |

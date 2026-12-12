@@ -62,7 +62,9 @@ This section is normative. It governs every `$AI` emitted by Proof of AI on ever
 payout = min( EpochBudget * work / epochWork , Ceiling * requests )
 ```
 
-rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid out in an epoch is not minted and is not carried: it stays in the pool and is never emitted. The earlier fixed 0.01 `$AI` per request is not the rule. 0.01 `$AI` survives only as the default proposal for `Ceiling`.
+rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid out in an epoch is not minted and is not carried: it stays in the pool and is never emitted. The earlier fixed 0.01 `$AI` per request is not the rule.
+
+**Most of each epoch's budget goes unminted, by design.** `Ceiling` is at most 1 `$AI` per request and cannot be zero. At the current request volume, `Ceiling * requests` is far below `EpochBudget`, so the payout is the ceiling term for nearly every claim and most of each epoch's budget is never minted. Unpaid budget is not minted and is not carried. Supply grows only with verified work, never with the schedule.
 
 **Split.** `user = payout * UserBps / 10000`, rounded down. `provider = payout - user`, so `user + provider = payout` exactly. Default proposal: 70% user, 30% provider.
 
@@ -75,11 +77,11 @@ rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid
 | Maximum supply | 1T `$AI` | Constitutional | none; changes only by a new HIP and release |
 | Premine, DAO allocation, sale | none | Constitutional | none |
 | Era cap formula | `1T * 2^-(k+1)` | Constitutional | none |
-| `Ceiling` (per request, per epoch) | 0.01 `$AI` (proposal) | Governed | 0.001 to 1 `$AI` |
+| `Ceiling` (per request, per epoch) | 1 `$AI` (the upper bound; proposal) | Governed | 0.001 to 1 `$AI`; zero is not allowed |
 | `QualityMin` | 0 | Governed | 0 to 100 |
 | `UserBps` / `ProviderBps` | 7000 / 3000 | Governed | sum is exactly 10000 |
 | `EraSeconds` | 126,230,400 (4 years) | Governed, forward-only | 1 to 8 years |
-| `EraEpochs` | 48 (proposal) | Governed, forward-only | 1 to 4096 |
+| `EraEpochs` | 1461 (daily epochs; proposal) | Governed, forward-only | 1 to 4096 |
 | `ClaimTTL` | 7 days | Governed | 1 hour to 30 days |
 | Fee-burn share | owner to set | Governed, in the fee contracts | bounded by those contracts |
 | DAO fee share | owner to set | Governed, in the fee contracts | bounded by those contracts |
