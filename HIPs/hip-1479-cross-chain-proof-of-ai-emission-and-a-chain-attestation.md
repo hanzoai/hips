@@ -71,6 +71,14 @@ Per-chain, the user and provider are credited `user = gross * UserBps / 10000` a
 
 A record is signed only after M distinct attester operators, of N, sign the same tuple. The A-chain refuses a record with fewer than M distinct operators over an identical tuple. The `user`, `provider` and `requests` of a record are derived from the settled task on the A-chain, never taken from the attester payload, so an attester cannot choose a recipient or inflate a request count.
 
+### Chain configuration
+
+The chain config (`aiMiningConfig`) pins the A-chain id, the signer set (at most 64 distinct ML-DSA-65 keys; a duplicate key is refused) or a Corona key, the asset mode, and `genesisStart`. It carries an optional `params`: the 74-byte epoch-1 parameter record in hex, which MUST be epoch 1 and within the bounds, and consistent with the config's `genesisStart`.
+
+### Era epoch counts
+
+The epoch count of an era is voted and fixed per era on first sight. Era 0 uses the count of epoch 1's parameters. A later era uses one of: the count of the parameters it was issued under, the count of epoch 1, or the count of the previous era. Once fixed, an era's count never changes, which is what makes `EpochBudget` reproducible. The chain keeps it in the state slot `era.epochs`, alongside `anchor.era` and `anchor.replay`.
+
 ### Parameter record
 
 A parameter record is 74 bytes: `version (1) || epoch (8) || ceiling (32) || qualityMin (1) || userBps (2) || providerBps (2) || eraSeconds (8) || eraEpochs (4) || claimTTL (8) || genesisStart (8)`. It carries only the HIP-0001 emission parameters. The fee-burn share and the DAO fee share live in the fee contracts, not here.
@@ -154,6 +162,7 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 | `0x0b000000` | `applyParams` | warp envelope bytes | empty |
 | `0x0c000000` | `applyAnchor` | warp envelope bytes | empty |
 | `0x0d000000` | `eraMinted` | `uint32 era` | 32-byte amount minted on this chain in that era |
+| `0x0e000000` | `applyAttesters` | warp envelope bytes carrying an `AttesterHandoff` | empty |
 
 `0x02000000` (`calculateReward`), `0x03000000` (`verifyTEE`), `0x04000000` (`isSpent`), `0x05000000` (`markSpent`), `0x06000000` (`computeWorkId`) and `0x08000000` (`verifyAndMintData`) are removed. There is no externally callable mutator of the spent set. No amount, chain id, key, or signature other than the envelope appears in calldata.
 
@@ -167,14 +176,24 @@ Address `0x0300000000000000000000000000000000000000`, one implementation, regist
 6. require `claimId` unspent, then mark it spent;
 7. compute `user` and `provider` with `Split`, credit them as the asset mode requires, and add `gross` to `eraMinted(era)`.
 
-Errors are distinct and revert the call: `ErrReadOnly`, `ErrNotConfigured`, `ErrBadEnvelope`, `ErrNotStrictPQ`, `ErrWrongChain`, `ErrExpired`, `ErrVoidedGeneration`, `ErrNoAnchor`, `ErrUnknownParams`, `ErrScheduleViolation`, `ErrAlreadyClaimed`.
+Errors are distinct and revert the call: `ErrReadOnly`, `ErrNotConfigured`, `ErrBadEnvelope`, `ErrNotStrictPQ`, `ErrWrongChain`, `ErrExpired`, `ErrVoidedGeneration`, `ErrNoAnchor`, `ErrUnknownParams`, `ErrScheduleViolation`, `ErrAlreadyClaimed`, `ErrGeneration`, `ErrHandoff`.
+
+### Attester handoff
+
+The module cannot be disabled: `Config.Verify` refuses `upgrade.disable`, because disabling wipes the replay state (spent set, anchor and era slots) and would let every unexpired record be minted again. The A-chain signer set is rotated by handoff instead.
+
+`applyAttesters(envelope)` installs the next signer set. The envelope is signed by the current generation `g`'s set and carries an `AttesterHandoff`, big-endian:
+
+`version (1) = 1 || chainId (8) || generation (8) = g+1 || threshold (4) || keyEra (8) || n (2) || coronaLen (4) || n x ML-DSA-65 key (1952) || coronaKey (coronaLen)`
+
+Total length is `35 + 1952 n + coronaLen`, at least 1024 bytes, so a handoff never shares a length with a fixed-size payload. Rules: `n <= 64`; keys distinct and each 1952 bytes; `threshold > 2n/3` and `<= n`; `n = 0` requires `threshold = 0` and a Corona key; `generation` is exactly the current one plus one; `chainId` equals the chain's. Errors: `ErrGeneration` (wrong generation), `ErrHandoff` (malformed or invalid). Gas is 4,000,000. A rotation can neither skip a generation nor be replayed.
 
 ### Asset modes
 
 The chain config selects one mode and the precompile never mints a host chain's native coin by mistake.
 
 - **`native`**: `$AI` is the chain's native currency (Hanzo, chain 36963). The precompile credits the user and provider with `AddBalance`. This mode MUST NOT be configured on a chain whose native currency is not `$AI`.
-- **`erc20`**: the config names the canonical `$AI` ERC-20 on that chain, and the precompile address is its sole minter. The precompile mints the user and provider amounts to that token. It MUST NOT alter native balances.
+- **`erc20`**: the config names the canonical `$AI` ERC-20 on that chain, and the precompile address is its sole minter. The precompile mints the user and provider amounts to that token. It MUST NOT alter native balances. `balanceSlot` MUST differ from `supplySlot`, and each credit emits `Transfer(0x0, to, amount)` from the token so indexers see the mint.
 
 On chains where `$AI` also arrives by the bridge of [HIP-0101](./hip-0101-hanzo-lux-bridge-protocol-integration.md), emission minted here is counted as emission against the era cap and is excluded from the bridge's locked-versus-minted invariant.
 
@@ -199,14 +218,14 @@ Genesis state of every network carries the HIP-0001 default proposals as epoch 1
 
 ### Conformance
 
-An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 38 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.26 (sha256 `b32632a0cf6b44a3a3941719aa72c33b73e24ea55fe8cdb8fbf359acdf3d88ec`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 40 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.27 (sha256 `60f68a7e83ae63abdbade21f63acbbf7c453fec7a1c8d1248f33f233d62527eb`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
 
 ### Residual risks of attestation
 
 - M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
 - Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
-- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch.
-- The vectors cited under Conformance are those of v0.19.26; a later tag that changes them supersedes the citation.
+- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound uses the minimum era length (`MinEraSeconds` = 31,536,000, one year), not the voted lengths. A captured quorum can therefore mint era 1's epochs after year 2 rather than at the real 4-year boundary, and so run ahead of the real schedule by up to roughly 4x for the early eras. It can never exceed the era caps, the epoch budgets or the 1T cap.
+- The vectors cited under Conformance are those of v0.19.27; a later tag that changes them supersedes the citation.
 
 ## Rationale
 
