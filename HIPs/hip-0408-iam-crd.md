@@ -53,7 +53,7 @@ spec:
     - secretRef:
         name: iam-secrets
   readinessProbe:
-    path: /api/health
+    path: /healthz
     port: 8000
 ```
 

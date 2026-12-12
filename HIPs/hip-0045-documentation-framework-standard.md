@@ -21,7 +21,7 @@ The framework ships as 24 independently versioned packages in a pnpm monorepo. A
 **Repository**: [github.com/hanzoai/docs](https://github.com/hanzoai/docs)
 **Primary Package**: `@hanzo/docs` (unified wrapper)
 **Build Toolchain**: tsdown for packages, Turbo for monorepo orchestration
-**Runtime**: Next.js 15+ with App Router, React 19+, Tailwind CSS 4+
+**Runtime**: `hanzoai/spa` native Go static builder + MDX ([HIP-0115](./hip-0115-hanzo-frontend-delivery.md)) for new first-party docs sites; `@hanzo/docs` Fumadocs/Next.js SSG retained as a documented compatibility exception for existing multi-brand docs apps.
 
 ## Design Philosophy
 
@@ -535,7 +535,7 @@ The `^build` dependency ensures packages build before the apps that consume them
 
 #### Application Building
 
-Documentation apps use Next.js with static export:
+New first-party documentation sites compile statically via `hanzoai/spa` (`spa build`, [HIP-0115](./hip-0115-hanzo-frontend-delivery.md)) with native MDX support, `@hanzo/gui` + `@hanzo/ui`, and `Zen Mono`. Existing `@hanzo/docs` Fumadocs-based static-export sites remain a documented SSG compatibility exception:
 
 ```typescript
 // next.config.ts
@@ -551,65 +551,25 @@ export default withMDX({
 
 ### Deployment
 
-Documentation sites support three deployment targets:
-
-#### Vercel (Recommended for Dynamic Sites)
-
-Sites with server-side features (search API routes, ISR) deploy to Vercel:
-
-```bash
-# Automatic via GitHub integration
-# Or manual:
-vercel deploy --prod
-```
-
-#### Cloudflare Workers (Edge)
-
-For globally distributed static sites with edge functions:
-
-```typescript
-// open-next.config.ts (for Cloudflare adapter)
-export default {
-  default: {
-    override: {
-      wrapper: 'cloudflare-node',
-      converter: 'edge',
-    },
-  },
-};
-```
-
-Deploy via Wrangler:
-
-```bash
-pnpm build && wrangler pages deploy out
-```
-
-#### Static Export (CDN / K8s)
-
-For maximum simplicity, export static HTML and serve from any HTTP server:
-
-```bash
-pnpm build        # Produces ./out/ directory
-# Serve via nginx, Caddy, or S3+CloudFront
-```
-
-The `apps/bot-docs` and `apps/zt-docs` sites use this pattern with nginx in a Docker container:
+Canonical Hanzo documentation sites deploy static bundles through Hanzo Factory / Hanzo CI/CD ([HIP-0036](./hip-0036-ci-cd-build-system-standard.md), [HIP-0115](./hip-0115-hanzo-frontend-delivery.md)) to **`hanzoai/s3` + `hanzoai/ingress`** or as a digest-pinned scratch **`ghcr.io/hanzoai/spa:<semver>@sha256:<digest>`** container:
 
 ```dockerfile
-FROM node:20-alpine AS builder
+ARG SPA_IMAGE=ghcr.io/hanzoai/spa:sha-<short>@sha256:<digest>
+
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY . .
-RUN pnpm install && pnpm build
+RUN pnpm install --frozen-lockfile && pnpm build
 
-FROM nginx:alpine
-COPY --from=builder /app/out /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+FROM ${SPA_IMAGE}
+COPY --from=builder /app/out /public
 ```
 
-### App Structure for New Documentation Sites
+Independent self-hosted operators MAY also serve the exported static directory (`dist/` or `out/`) from any static host (Local FS, `hanzod`, generic S3/object storage, Nginx/Caddy, optional CDN such as Cloudflare, or air-gapped storage) per the Independent Hosting Matrix in [HIP-0115](./hip-0115-hanzo-frontend-delivery.md).
 
-New documentation sites MUST follow this structure:
+### App Structure for Documentation Sites
+
+New first-party documentation sites SHOULD use the canonical `hanzoai/spa` native MDX layout ([HIP-0115](./hip-0115-hanzo-frontend-delivery.md)). Existing Fumadocs SSG apps under `@hanzo/docs` follow this compatibility structure:
 
 ```
 apps/my-docs/

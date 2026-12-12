@@ -24,8 +24,8 @@ Hanzo-native, no upstream.
 
 ## Source
 
-- Repo: derived from the image (`ghcr.io/hanzoai/login:latest`)
-- Image: `ghcr.io/hanzoai/login:latest`
+- Repo: `hanzoai/id` (`ghcr.io/hanzoai/login`)
+- Image: digest-pinned `ghcr.io/hanzoai/login:<semver>@sha256:<digest>` (immutable release pin per HIP-0036 and HIP-0115; historical May 2026 cluster snapshot ran `:latest`)
 - Current replicas in `do-sfo3-hanzo-k8s`: 2
 
 ## CR location

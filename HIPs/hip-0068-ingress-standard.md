@@ -474,7 +474,7 @@ spec:
               topologyKey: kubernetes.io/hostname
       containers:
       - name: ingress
-        image: ghcr.io/hanzoai/ingress:latest
+        image: ghcr.io/hanzoai/ingress:<semver>@sha256:<digest>
         args:
         - --entrypoints.web.address=:8080
         - --entrypoints.websecure.address=:8443
@@ -549,7 +549,7 @@ spec:
 # compose.yml
 services:
   ingress:
-    image: ghcr.io/hanzoai/ingress:latest
+    image: ghcr.io/hanzoai/ingress:<semver>@sha256:<digest>
     command:
     - --entrypoints.web.address=:8080
     - --entrypoints.websecure.address=:8443

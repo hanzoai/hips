@@ -709,7 +709,7 @@ npm i -g hanzo && hanzo mcp  # the native MCP server; carries the computer and b
 For CI/CD and headless environments, Operative runs in a Docker container with a virtual display:
 
 ```dockerfile
-FROM hanzoai/operative:latest
+FROM ghcr.io/hanzoai/operative:<semver>@sha256:<digest>
 
 # Virtual display is pre-configured
 # Playwright browsers are pre-installed
@@ -723,7 +723,7 @@ ENV HANZO_OPERATIVE_BACKEND=x11
 # compose.yml
 services:
   operative:
-    image: hanzoai/operative:latest
+    image: ghcr.io/hanzoai/operative:<semver>@sha256:<digest>
     environment:
       - DISPLAY=:99
     ports:

@@ -383,7 +383,7 @@ Per-organization configuration managed through Console:
                             |
               +-------------+-------------+
               |    Hanzo Console           |
-              |    (Next.js 14)            |
+              |    (hanzoai/spa + @hanzo/gui) |
               |      :3000                 |
               +---+------+------+----+----+
                   |      |      |    |
@@ -403,14 +403,14 @@ Per-organization configuration managed through Console:
 
 | Layer | Technology | Rationale |
 |-------|-----------|-----------|
-| Frontend | Next.js 14 (Pages Router) | SSR for admin dashboards, tRPC for type safety |
-| UI | shadcn/ui (Radix primitives) + Tailwind CSS | Consistent with Hanzo design system |
-| API | tRPC (internal) + REST (public) | Type-safe internal APIs, standard REST for integrations |
+| Frontend | `hanzoai/spa` + `@hanzo/gui` ([HIP-0115](./hip-0115-hanzo-frontend-delivery.md)) | Native Go static SPA bundle and SSE HMR dev server (migrated from upstream Next.js lineage) |
+| UI | `@hanzo/ui` + `@hanzo/gui` + `Zen Mono` ([HIP-0504](./hip-0504-unified-design-system.md)) | Shared cross-platform Hanzo design system without component forks |
+| API | Canonical `/v1/<svc>` REST/ZAP ([HIP-0119](./hip-0119-hanzo-service-conventions.md), [HIP-0128](./hip-0128-resource-surface-standard.md)) | Single resource surface across console, CLI, SDK, and MCP |
 | State | the shared tier at the rank HIP-0144 sets | projects, traces, evaluations |
 | Analytics | ClickHouse | High-volume trace data, fast aggregation queries |
 | Cache/Queue | the one shared KV | session cache, background job processing |
 | Storage | MinIO (S3-compatible) | File attachments, exported reports |
-| Auth | NextAuth.js with IAM provider | Delegates to hanzo.id for OAuth |
+| Auth | `@hanzo/iam` OIDC PKCE ([HIP-0111](./hip-0111-iam-authentication-standard.md)) | Delegates to `hanzo.id` `/v1/iam/oauth/*` |
 
 ### Production Deployment
 
@@ -420,7 +420,7 @@ Console runs on the **hanzo-k8s** cluster:
 # compose.prod.yaml (simplified)
 services:
   console-web:
-    image: ghcr.io/hanzoai/console:latest
+    image: ghcr.io/hanzoai/console:<semver>@sha256:<digest>
     ports:
       - "3000:3000"
     environment:
@@ -445,7 +445,7 @@ services:
       retries: 3
 
   console-worker:
-    image: ghcr.io/hanzoai/console-worker:latest
+    image: ghcr.io/hanzoai/console-worker:<semver>@sha256:<digest>
     environment:
       DATABASE_URL: ${DATABASE_URL}
       CLICKHOUSE_URL: ${CLICKHOUSE_URL}
@@ -635,7 +635,7 @@ pnpm test -- --testPathPatterns="proxy"
 # Fast typecheck across all packages
 pnpm tc
 
-# Full Next.js build (catches runtime type errors)
+# Full production SPA build (catches bundle and type errors)
 pnpm build:check
 ```
 
@@ -656,8 +656,8 @@ pnpm build:check
 3. [HIP-0027: Secrets Management Standard](./hip-0027-secrets-management-standard.md) - secret resolution and rotation
 4. [Langfuse](https://github.com/langfuse/langfuse) - Open-source LLM engineering platform (upstream fork)
 5. [Hanzo Console Repository](https://github.com/hanzoai/console)
-6. [shadcn/ui](https://ui.shadcn.com/) - UI component library (Radix + Tailwind)
-7. [NextAuth.js](https://next-auth.js.org/) - Authentication framework for Next.js
+6. [HIP-0115: Hanzo Frontend Delivery](./hip-0115-hanzo-frontend-delivery.md) - Canonical `hanzoai/spa` compiler and runtime
+7. [HIP-0504: Unified Cross-Platform Design System](./hip-0504-unified-design-system.md) - Shared `@hanzo/gui` + `@hanzo/ui` + `Zen Mono` design system
 8. [HIP-0144: Where State Lives](./hip-0144-where-state-lives.md) - the tier this console is a tenant of
 9. [ClickHouse](https://clickhouse.com/) - Analytics database for trace data
 10. [HIP-0143: Egress — The Outbound Trust Boundary](./hip-0143-egress-outbound-trust-boundary.md) - where an outbound credential lives

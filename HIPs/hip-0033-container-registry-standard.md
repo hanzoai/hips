@@ -133,7 +133,7 @@ Tags convey meaning. Every image MUST be tagged according to this scheme:
 
 | Tag Pattern | Meaning | Mutable | Example |
 |---|---|---|---|
-| `latest` | Most recent build from default branch | Yes | `iam:latest` |
+| `latest` | Most recent build from default branch (local dev pulls only; MUST NOT be deployed to production clusters) | Yes | `iam:latest` |
 | `{semver}` | Semantic version from release | No | `iam:1.584.0` |
 | `{branch}-{sha}` | Branch build with commit SHA | No | `iam:main-a1b2c3d` |
 | `{branch}` | Latest build from named branch | Yes | `iam:main` |
@@ -178,8 +178,8 @@ Some services provide multiple image variants via Dockerfile multi-stage targets
 Example:
 
 ```
-ghcr.io/hanzoai/iam:latest          # STANDARD target
-ghcr.io/hanzoai/iam-allinone:latest # ALLINONE target
+ghcr.io/hanzoai/iam:1.584.0@sha256:<digest>          # STANDARD target (production)
+ghcr.io/hanzoai/iam-allinone:1.584.0@sha256:<digest> # ALLINONE target (production)
 ```
 
 ### Metadata Labels
@@ -240,7 +240,7 @@ notifications drive downstream automation:
 
 Consumers include:
 
-- Kubernetes deployment controllers (trigger rollout on new `:latest`)
+- GitOps / `hanzoai/universe` release pipelines (promote immutable `<semver>@sha256:<digest>` pins per HIP-0036; never trigger production rollouts from mutable `:latest`)
 - Vulnerability scanners (scan new images on push)
 - Audit logging (record who pushed what and when)
 
@@ -286,8 +286,8 @@ spec:
     spec:
       containers:
         - name: iam
-          image: ghcr.io/hanzoai/iam:latest
-          imagePullPolicy: Always
+          image: ghcr.io/hanzoai/iam:1.584.0@sha256:<digest>
+          imagePullPolicy: IfNotPresent
       imagePullSecrets:
         - name: ghcr-pull-secret
 ```

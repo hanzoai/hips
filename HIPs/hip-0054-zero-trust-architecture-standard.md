@@ -452,7 +452,7 @@ spec:
     spec:
       containers:
         - name: zt
-          image: ghcr.io/hanzoai/zt:latest
+          image: ghcr.io/hanzoai/zt:<semver>@sha256:<digest>
           ports:
             - containerPort: 8054
               name: policy

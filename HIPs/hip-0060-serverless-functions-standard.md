@@ -754,7 +754,7 @@ spec:
     spec:
       containers:
       - name: control-plane
-        image: ghcr.io/hanzoai/functions:latest
+        image: ghcr.io/hanzoai/functions:<semver>@sha256:<digest>
         args: ["serve", "--config", "/etc/functions/config.yaml"]
         ports:
         - containerPort: 8060
@@ -836,7 +836,7 @@ spec:
 # compose.yml
 services:
   functions:
-    image: ghcr.io/hanzoai/functions:latest
+    image: ghcr.io/hanzoai/functions:<semver>@sha256:<digest>
     ports:
       - "8060:8060"
       - "8061:8061"

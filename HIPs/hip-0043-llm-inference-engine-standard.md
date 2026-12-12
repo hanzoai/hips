@@ -30,7 +30,7 @@ The engine is built on the Hanzo ML framework (Candle, at `~/work/hanzo/ml`) for
 **Production**: `llm.hanzo.ai` (cloud inference)
 **Port**: 8080
 **Binary**: `hanzo-engine`
-**Container**: `hanzoai/engine:latest`
+**Container**: `ghcr.io/hanzoai/engine:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **APIs**: OpenAI-compatible HTTP, Rust SDK, Python SDK (PyO3), MCP
 
 ## Motivation
@@ -506,7 +506,7 @@ Client → LLM Gateway (4000) → Zen Gateway (8081) → Engine (8080) → GPU
 #### Docker
 
 ```dockerfile
-FROM hanzoai/engine:latest
+FROM ghcr.io/hanzoai/engine:<semver>@sha256:<digest>
 COPY engine.yaml /etc/hanzo-engine/engine.yaml
 EXPOSE 8080 9090
 ENTRYPOINT ["hanzo-engine", "--config", "/etc/hanzo-engine/engine.yaml"]
@@ -515,7 +515,7 @@ ENTRYPOINT ["hanzo-engine", "--config", "/etc/hanzo-engine/engine.yaml"]
 ```bash
 docker run --gpus all -p 8080:8080 -p 9090:9090 \
   -v /models:/models \
-  hanzoai/engine:latest \
+  ghcr.io/hanzoai/engine:<semver>@sha256:<digest> \
   --config /etc/hanzo-engine/engine.yaml
 ```
 
