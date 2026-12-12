@@ -622,7 +622,7 @@ Generated reconciliation reports 15 material discrepancies, 15 dangling IDs (29 
 
 ### Additional reconciliation decisions
 
-- Merge order: resolve #94 vs #95 (one Factory owner), then rebase #96 native runtime amendments and regenerate projections. Do not merge both Factory definitions. Preserve spent IDs and old URL redirects. Review external LP/ZIP adoption independently; moving a document does not itself establish shared governance agreement.
+- Factory ownership is HIP-1472 (#95 merged; #94 closed) and the native runtime amendments (#96) are merged; regenerate projections after any further change. Preserve spent IDs and old URL redirects. Review external LP/ZIP adoption independently; moving a document does not itself establish shared governance agreement.
 - `standard.json` still lists Kata as harness and Gen as engine, while the target is Gen as native harness and hanzoai/engine as inference; clarify Kata's distinct role or remove its duplicate execution authority. Include HIP-1343 in the actual sandbox binding. Keep native platform support qualified, not inferred from Linux.
 - `ecosystem-status.json` was absent on the inspected candidate. Generate real runtime and deploy receipts before making app/product availability claims.
 - Reconcile HIP-0512 Experiment evidence and HIP-1311 Experiment A/B semantics; HIP-1160 Task board and HIP-1062 durable Workflow/Tasks semantics; HIP-1145 research record and HIP-1334 research runtime; no name-based merging.
