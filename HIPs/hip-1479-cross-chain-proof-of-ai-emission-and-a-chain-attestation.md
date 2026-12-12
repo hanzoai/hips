@@ -73,7 +73,7 @@ A parameter record is 74 bytes: `version (1) || epoch (8) || ceiling (32) || qua
 
 ### Genesis emission anchor
 
-Each chain's genesis emission, the replay supply, is fixed on the A-chain before any later mint on that chain is honoured. The anchor is 237 bytes:
+Each chain's genesis emission, the replay supply, is fixed on the A-chain before any later mint on that chain is honoured. The anchor is 205 bytes:
 
 | Field | Bytes |
 | --- | --- |
