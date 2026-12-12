@@ -108,6 +108,26 @@ workflow; product and marketing copy MUST link the evidence it relies on.
 
 For HIP-1401/1403, a benchmark entry MUST distinguish search-development, independent validation, sealed qualification, fresh OOD and replicated evidence. Search winners and vendor canonical figures measured on different samples are not qualified head-to-head wins. Count a win only once per declared suite, against a pinned baseline, on matched sample IDs and protocol using paired predictions and preregistered effect, uncertainty and multiplicity gates. Publish the numerator, denominator, suite registry version and status of missing, tied, failed or quarantined suites. Keep vendor figures separate even when numerical values are close. Record runtime/native endpoint, hardware, precision, latency, cost and evidence digests; a Python-only reader score is not native Kai release evidence. Retract or qualify entries when contamination, failed replication or gate changes invalidate the comparison. No target or exploratory measurement may increase a qualified tally.
 
+### Evidence-gated publication (proposed)
+
+Only complete matched evaluations and prospectively passed gates may support a
+release claim, public card, paper link or leaderboard row (HIP-1334 §9, §10 and
+§11). A `partial`, `inconsistent`, `unknown`, unmatched or post-hoc run, a
+synthetic smoke fixture, a vendor figure or an exploratory search result MUST NOT
+support one. The arena keeps those rows visible with their status rather than
+fabricating, silently omitting or blending them.
+
+`/v1/benchmark` is a view of approved research evidence; `/v1/benchmark/reports`
+is the separate cited third-party plane. Reported attempts and measured attempts
+are never blended. A measured row states the exact model revision from HIP-0511,
+dataset and split, sample counts, uncertainty, hardware and runtime, method and
+source, and links a card or paper whose limitations and retraction history match
+the release manifest. A report row states the reported model identity and its
+citation instead. Public sanitized evidence is a separate authorized grant
+(HIP-1145); publishing a score never grants publication of its data, artifacts or
+underlying items. A corrected or retracted entry appends a version and stays
+visible.
+
 
 ## Rationale
 
@@ -129,6 +149,8 @@ marked, and never mixed into attempts.
 
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0139 — Capability
+- HIP-0511 — Model Families
+- HIP-1145 — Research — The Experiment Record
 - HIP-1334 — Research — The Unified Research Runtime
 
 ## Copyright

@@ -34,7 +34,8 @@ exists.
 
 ## Specification
 
-This HIP requires nothing; it describes. Status words: **shipped** (served, or
+Apart from the proposed normative identity registry in §9, this HIP requires
+nothing; it describes. Status words: **shipped** (served, or
 downloadable, now), **in progress** (code exists, nothing served), **upcoming**
 (named, not built), **retiring**, **baseline** (not ours; used for comparison).
 Every fact is checked with:
@@ -167,6 +168,47 @@ curl https://api.hanzo.ai/v1/decisions \
 - `hanzoai/kai-1*` carry the Kai name and Laya weights.
 - Enso names both the router family and Enso Diffusion, which does not route.
 
+### 9. Model identity and availability (proposed)
+
+**Current:** `/v1/models` and each card report availability, but no single record
+binds a model's family, revision, bytes and served contract. **Proposed:** a model
+family registry MUST distinguish all of the following for every public identity;
+it adds no route, transport or parallel store.
+
+| field | what it binds |
+|---|---|
+| `family` | the stable family id: Zen, Enso, Kai, Sekai, Policy, or a registered proprietary reasoning family |
+| `revision` | the immutable revision of this identity within the family |
+| `lineage` | upstream repository or model and its license; `none` for a native model |
+| `artifact_sha256` | the digest of the exact weights, or the world-model checkpoint for Sekai |
+| `contract` | the digest of the capability and output contract actually served: modalities, tools, context, structured output and refusals |
+| `runtime` | the engine and runtime version that serves it |
+| `stage` | `internal`, `alpha`, `preview`, `available` or `retired` |
+
+Stage is a deployment fact, not a quality claim. `available` means the id answers
+on the public surface for which it is registered. `alpha`, `preview` and
+`internal` are gated by an explicit allowlist and a signed release manifest
+enforced by the server (HIP-1334 §19), not by a client flag. `internal` and
+`retired` MUST NOT be advertised or counted as available.
+
+Existing historical IDs are immutable. An id that has appeared publicly keeps its
+meaning and MUST NOT be reassigned; a reused product name requires a distinct
+versioned registry ID and an explicit deprecation mapping from the old id. A model
+card, leaderboard row or routing decision MUST name the registry revision it
+measured or selected, never resolve one from a mutable name alone.
+
+The record is projected by existing surfaces, not a new one: `GET /v1/models` for a
+served SKU (HIP-1211) and artifact metadata for open weights (HIP-1334 §5). Before
+any row of §2–§4 changes status, re-check it against those surfaces and publish
+only verified availability. A stale row is corrected or marked retired; it is
+never silently relabelled as shipped.
+
+Family boundaries do not move in this registry. ZenLM remains the open-weight
+family subject to each card and license. Sekai remains world belief, rollout and
+planning under `/v1/worlds`; Kai remains typed decisions under `/v1/decisions`; a
+native proprietary reasoning family uses the ordinary registered model and
+reasoning APIs rather than inventing a parallel transport.
+
 ## Rationale
 
 Families are split by job, not by architecture or vendor, because the job decides
@@ -178,8 +220,11 @@ request reach a generative model only when generation is the work.
 
 - HIP-0039 — Zen, the open-weight generative family; HIP-0904 — Zen6
 - HIP-0510 — Enso, the router family
+- HIP-1105 — Benchmark — The Measurement Arena
+- HIP-1145 — Research — The Experiment Record
 - HIP-1211 — AI, the model API
 - HIP-1332 — Kai, the decision model and the decision plane
+- HIP-1334 — Research — The Unified Research Runtime
 - HIP-0002 — HLLM; HIP-0003 — Jin
 
 ## Copyright
