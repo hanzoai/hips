@@ -73,7 +73,7 @@ A record is signed only after M distinct attester operators, of N, sign the same
 
 ### Chain configuration
 
-The chain config (`aiMiningConfig`) pins the A-chain id, the signer set (at most 64 distinct ML-DSA-65 keys; a duplicate key is refused) or a Corona key, the asset mode, and `genesisStart`. It carries an optional `params`: the 74-byte epoch-1 parameter record in hex, which MUST be epoch 1 and within the bounds, and consistent with the config's `genesisStart`.
+The chain config (`aiMiningConfig`) pins the A-chain id, the signer set (1 to 31 distinct ML-DSA-65 keys, with a threshold from `floor(2n/3)+1` to `n`; a duplicate key is refused), a Corona group key, or both, the asset mode, and `genesisStart`. It carries an optional `params`: the 74-byte epoch-1 parameter record in hex, which MUST be epoch 1 and within the bounds, and consistent with the config's `genesisStart`.
 
 ### Era epoch counts
 
@@ -182,11 +182,11 @@ Errors are distinct and revert the call: `ErrReadOnly`, `ErrNotConfigured`, `Err
 
 The module cannot be disabled: `Config.Verify` refuses `upgrade.disable`, because disabling wipes the replay state (spent set, anchor and era slots) and would let every unexpired record be minted again. The A-chain signer set is rotated by handoff instead.
 
-`applyAttesters(envelope)` installs the next signer set. The envelope is signed by the current generation `g`'s set and carries an `AttesterHandoff`, big-endian:
+`applyAttesters(envelope)` installs the next ML-DSA-65 signer set. The envelope is signed by the current generation `g`'s set and carries an `AttesterHandoff`, big-endian:
 
 `version (1) = 1 || chainId (8) || generation (8) = g+1 || threshold (4) || keyEra (8) || n (2) || coronaLen (4) || n x ML-DSA-65 key (1952) || coronaKey (coronaLen)`
 
-Total length is `35 + 1952 n + coronaLen`, at least 1024 bytes, so a handoff never shares a length with a fixed-size payload. Rules: `n <= 64`; keys distinct and each 1952 bytes; `threshold > 2n/3` and `<= n`; `n = 0` requires `threshold = 0` and a Corona key; `generation` is exactly the current one plus one; `chainId` equals the chain's. Errors: `ErrGeneration` (wrong generation), `ErrHandoff` (malformed or invalid). Gas is 4,000,000. A rotation can neither skip a generation nor be replayed.
+Total length is `35 + 1952 n + coronaLen`, at least 1024 bytes, so a handoff never shares a length with a fixed-size payload. Rules: `1 <= n <= 31`; keys distinct and each 1952 bytes; `floor(2n/3)+1 <= threshold <= n`; `coronaLen` is 0 (the Corona group key is never rotated by handoff, and the field is reserved on the wire); `generation` is exactly the current one plus one; `chainId` equals the chain's. Errors: `ErrGeneration` (wrong generation), `ErrHandoff` (malformed or invalid). Gas is 4,000,000. A rotation can neither skip a generation nor be replayed.
 
 ### Asset modes
 
@@ -218,14 +218,14 @@ Genesis state of every network carries the HIP-0001 default proposals as epoch 1
 
 ### Conformance
 
-An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 40 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.27 (sha256 `60f68a7e83ae63abdbade21f63acbbf7c453fec7a1c8d1248f33f233d62527eb`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
+An implementation conforms when it reproduces the test vectors of the reference `poai` package, including the 43 vectors of `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.28, merge `45774b2` (sha256 `2437bad353f58505605cef20176cbcb4887266b203ca2ccecc7ef4f25cb86942`), and the record, parameter and anchor round trips, era cap sums, the pro-rata payout and ceiling, and the 70/30 split with the provider taking the remainder.
 
 ### Residual risks of attestation
 
 - M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
 - Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
 - `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound uses the minimum era length (`MinEraSeconds` = 31,536,000, one year), not the voted lengths. A captured quorum can therefore mint era 1's epochs after year 2 rather than at the real 4-year boundary, and so run ahead of the real schedule by up to roughly 4x for the early eras. It can never exceed the era caps, the epoch budgets or the 1T cap.
-- The vectors cited under Conformance are those of v0.19.27; a later tag that changes them supersedes the citation.
+- The vectors cited under Conformance are those of v0.19.28; a later tag that changes them supersedes the citation.
 
 ## Rationale
 
