@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:7e1e1ca131fafb282cc1dd060125a2501e8e377003b1a42afa82014a62bfd3ae",
+    "digest": "sha256:381b8c01f9c767e946192974c3477a3c8127221eb7ae5cb05fc377126f6bed07",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 369,
+    "hip_count": 370,
     "status": {
-      "Draft": 116,
+      "Draft": 117,
       "Final": 236,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 349
+      "Standards Track": 350
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 56,
+      "Core": 57,
       "Cryptography": 7,
       "Governance": 14,
       "Infrastructure": 106,
@@ -36,7 +36,7 @@
       "Security": 16
     },
     "architecture_assignment": {
-      "category-inference": 272,
+      "category-inference": 273,
       "domain-mapping": 45,
       "master-anchor": 52
     },
@@ -45,7 +45,7 @@
       "coordination": 18,
       "economic-production": 39,
       "execution": 131,
-      "hanzo": 60,
+      "hanzo": 61,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,21 +55,21 @@
         "none": 4,
         "partial": 52,
         "shipped": 148,
-        "unassessed": 165
+        "unassessed": 166
       },
       "cpp": {
         "partial": 2,
         "shipped": 1,
-        "unassessed": 366
+        "unassessed": 367
       },
       "rust": {
         "none": 1,
         "partial": 31,
         "shipped": 10,
-        "unassessed": 327
+        "unassessed": 328
       }
     },
-    "outstanding_review_hips": 369,
+    "outstanding_review_hips": 370,
     "targeted_review_issues": 49,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 15,
@@ -29717,6 +29717,81 @@
           "editorial",
           "licensing",
           "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1479",
+      "file": "HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md",
+      "title": "Cross-Chain Proof-of-AI Emission and A-Chain Attestation",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0024",
+        "HIP-0096",
+        "HIP-0101",
+        "HIP-0102"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": true,
+          "events": true,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "documentation",
+          "editorial",
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []

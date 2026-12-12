@@ -16,6 +16,8 @@ requires: HIP-0004, HIP-0006, HIP-0002
 
 This HIP specifies the economic design for AI coin rewards distributed to contributors of compute resources in the Hanzo decentralized compute marketplace. The system builds upon existing Hanzo infrastructure (HMM, PoAI, NVTrust attestation) to create a fair, sustainable, and Sybil-resistant reward mechanism that incentivizes high-quality compute contributions.
 
+> **Normative scope.** Emission, supply and the reward split are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and the cross-chain mechanism by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). Where this document states an emission schedule, pool size, daily emission, inflation cap, or reward split, HIP-0001 governs and the statement here is void. This document remains normative only for compute-contribution tracking (section 3), anti-gaming (section 6), integration (section 7) and the per-provider weights of section 4.3, which feed the 0-100 quality score that HIP-0001 multiplies; they never set an amount.
+
 ---
 
 ## Table of Contents
@@ -220,25 +222,7 @@ Rewards are distributed in **epochs** (24 hours) to:
 
 #### 4.2 Reward Pool Composition
 
-Each epoch's reward pool consists of:
-
-```
-R_epoch = R_base + R_fees + R_inflation
-
-Where:
-  R_base     = Fixed base emission (decreasing over time)
-  R_fees     = 20% of HMM trading fees (recycled to providers)
-  R_inflation = Controlled inflation (capped at 5% annually)
-```
-
-**Emission Schedule**:
-
-| Year | Daily Base Emission | Annual Inflation Cap |
-| ---- | ------------------- | -------------------- |
-| 1    | 1,000,000 AI        | 10%                  |
-| 2    | 750,000 AI          | 7.5%                 |
-| 3    | 500,000 AI          | 5%                   |
-| 4+   | 250,000 AI          | 3%                   |
+Superseded by HIP-0001. A request earns `Rate * quality / 100` with `Rate` = 0.01 $AI by default, charged to the era cap `POOL * 2^-(k+1)` of the 1T $AI Proof-of-AI pool, in 4-year halving eras. There is no daily base emission, no 1,000,000 $AI/day pool and no inflation tail; total supply is hard-capped at 2T $AI. HMM fee recycling (20% of trading fees) is a fee flow, not emission, and is unchanged.
 
 #### 4.3 Provider Reward Formula
 
@@ -376,9 +360,11 @@ To receive rewards, providers must meet:
 
 | Allocation       | Percentage | Purpose                                 |
 | ---------------- | ---------- | --------------------------------------- |
-| Provider Rewards | 70%        | Direct rewards to compute providers     |
-| Treasury         | 20%        | Protocol development, grants, insurance |
-| Burn             | 10%        | Deflationary pressure                   |
+| Burn             | 10% of gross | Taken first; counted against the era cap (HIP-0001) |
+| User             | 70% of net   | Net = gross - burn (HIP-0001)                       |
+| Provider         | 30% of net   | Remainder of net (HIP-0001)                         |
+
+The 70/20/10 provider/treasury/burn split of earlier drafts is void. Treasury funding comes from the DAO allocation, never from emission.
 
 #### 5.3 Vesting and Claiming
 
@@ -599,25 +585,7 @@ impl RewardDistributor {
 
 #### 8.1 Supply Dynamics
 
-**Year 1 Projection** (assuming 100 providers):
-
-| Metric                   | Value          |
-| ------------------------ | -------------- |
-| Daily Emission           | 1,000,000 AI   |
-| Daily Burn (10%)         | 100,000 AI     |
-| Net Daily Inflation      | 900,000 AI     |
-| Annual Net Inflation     | 328,500,000 AI |
-| Effective Inflation Rate | ~10%           |
-
-**Year 5 Projection** (assuming 1000 providers):
-
-| Metric                    | Value      |
-| ------------------------- | ---------- |
-| Daily Emission            | 250,000 AI |
-| Daily Burn (10%)          | 25,000 AI  |
-| Fee Recycling (estimated) | 50,000 AI  |
-| Net Daily Inflation       | 275,000 AI |
-| Effective Inflation Rate  | ~3%        |
+Superseded by HIP-0001: era 0 emits at most 500B $AI over its 4 years, era 1 at most 250B, and so on, summing to less than the 1T pool. The daily-emission projections of earlier drafts are void.
 
 #### 8.2 Provider Economics
 
@@ -745,12 +713,9 @@ Sustainable when:
 | ------------------- | ------------ | ----------- | ---------- |
 | EPOCH_DURATION      | 86400s (24h) | 3600-604800 | DAO        |
 | MIN_STAKE           | 1000 AI      | 100-10000   | DAO        |
-| PROVIDER_SHARE      | 70%          | 50-80%      | DAO        |
-| TREASURY_SHARE      | 20%          | 10-30%      | DAO        |
-| BURN_SHARE          | 10%          | 5-20%       | DAO        |
+| Reward split, burn, rate | HIP-0001 | HIP-1479 bounds | DAO (HIP-1479) |
 | MIN_QUALITY_SCORE   | 5000         | 3000-7000   | DAO        |
 | MIN_UPTIME_RATIO    | 9000         | 8000-9500   | DAO        |
-| BASE_EMISSION_YEAR1 | 1M AI/day    | Fixed       | N/A        |
 | MAX_STAKE_EFFECT    | 1M AI        | 100K-10M    | DAO        |
 
 ---

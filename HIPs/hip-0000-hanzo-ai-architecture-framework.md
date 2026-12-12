@@ -62,7 +62,7 @@ map. Existing HIP numbers remain stable.
 | **Knowledge** | hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context accumulate organizational knowledge without creating application silos; a dedicated ontology owner remains outstanding | HIP-0522, HIP-1198, HIP-1260, HIP-0526, HIP-0026, HIP-0527 |
 | **Intelligence** | Enso routes, Kai returns structured decisions, Zen generates, and agents, tools and events execute under policy | HIP-0039, HIP-0510, HIP-1332, HIP-0009, HIP-0010, HIP-0300, HIP-1213, HIP-0132, HIP-1190, HIP-1347 |
 | **Execution** | hanzo cloud, inference, compute, storage and sandboxes provide durable and isolated execution | HIP-0117, HIP-1230, HIP-0043, HIP-0121, HIP-1342, HIP-1343, HIP-1325, HIP-1104, HIP-1165, HIP-1337, HIP-1146 |
-| **Coordination** | hanzo network owns authorized coordination, verification (referencing `LP-5220`) and proposed settlement; `$AI` remains subject to its protocol specification, deployment evidence and legal review | HIP-0024, HIP-0001, HIP-0096, HIP-0097, HIP-1173 |
+| **Coordination** | hanzo network owns authorized coordination, verification (referencing `LP-5220`) and settlement; `$AI` emission is fixed by HIP-0001 and HIP-1479, and remains subject to its deployment evidence, deployment evidence and legal review | HIP-0024, HIP-0001, HIP-1479, HIP-0096, HIP-0097, HIP-1173 |
 
 ### Terminology and ownership
 

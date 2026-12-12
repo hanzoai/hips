@@ -842,7 +842,10 @@ Before mainnet deployment, the bridge contracts must undergo:
 
 1. **Formal verification** of lock/mint/burn/unlock invariants. The core
    invariant: `total_locked_hanzo == total_minted_lux` at all times (within
-   0.01% tolerance for in-flight transactions).
+   0.01% tolerance for in-flight transactions). Proof-of-AI emission minted on
+   Lux under [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)
+   is emission against the HIP-0001 era cap, not bridged supply, and is excluded
+   from `total_minted_lux`.
 2. **Third-party security audit** by at least two independent firms.
 3. **Economic audit** of fee structure and rate limits to ensure they do not
    create arbitrage opportunities or denial-of-service vectors.

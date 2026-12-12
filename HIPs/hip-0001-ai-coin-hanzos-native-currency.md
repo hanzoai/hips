@@ -6,7 +6,7 @@ type: Standards Track
 category: Core
 status: Final
 created: 2024-12-20
-updated: 2026-11-27
+updated: 2026-12-12
 ---
 
 
@@ -66,6 +66,35 @@ Protocol Supply (Hard Cap: 2,000,000,000,000 $AI):
     - Halving eras (4-year nominal era length; Era k cap = POOL * 2^-(k+1))
 ```
 
+### Normative Emission Rules
+
+This section is normative. It governs every `$AI` emitted by Proof of AI on every network; no other HIP, contract, or deployment may define a different pool, rate, split, burn, or era schedule. Mechanism, record formats and cross-chain enforcement are specified by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
+
+**Reward.** A verified request with quality `q` in `0..100` earns `gross = Rate * q / 100`, rounded down, with `Rate` = 0.01 `$AI` by default. A claim with `q` below `QualityMin` earns nothing.
+
+**Split.** `burn = gross * BurnBps / 10000` is taken first, rounded down. `net = gross - burn`. `user = net * UserBps / 10000`, rounded down. `provider = net - user`, so `burn + user + provider = gross` exactly. Defaults: `BurnBps` 1000, `UserBps` 7000, `ProviderBps` 3000. The burned amount is never credited to anyone, and it counts against the era cap as emission.
+
+**Eras.** Era `k` (from 0) may emit at most `POOL * 2^-(k+1)` where `POOL` = 1T `$AI`, rounded down. Unspent cap never rolls over. Era 0 begins at the network's `GenesisStart`. Each era's length is the `EraSeconds` in force when that era began; a change applies from the next era only. The sum of all era caps is below `POOL`, so total supply never exceeds 2T.
+
+**Parameters.**
+
+| Parameter | Default | Class | Bounds |
+| --- | --- | --- | --- |
+| Maximum supply | 2T `$AI` | Constitutional | none; changes only by a new HIP and release |
+| DAO allocation | 1T `$AI`, fixed at genesis, never mined | Constitutional | none |
+| Proof-of-AI pool | 1T `$AI` | Constitutional | none |
+| Era cap formula | `POOL * 2^-(k+1)` | Constitutional | none |
+| `Rate` | 0.01 `$AI` | Governed | 0.001 to 1 `$AI` |
+| `QualityMin` | 0 | Governed | 0 to 100 |
+| `UserBps` / `ProviderBps` | 7000 / 3000 | Governed | sum is exactly 10000 |
+| `BurnBps` | 1000 | Governed | 0 to 5000 |
+| `EraSeconds` | 126,230,400 (4 years) | Governed, forward-only | 1 to 8 years |
+| `ClaimTTL` | 7 days | Governed | 1 hour to 30 days |
+
+Every governed parameter MUST be changed only by an on-chain DAO vote, as HIP-1479 specifies. An implementation MUST reject a parameter set outside the bounds above, even when the vote passed.
+
+**Supersession.** HIP-0096's emission schedule, 1,000,000 `$AI` per day pool, inflation caps, and 70/20/10 split are void. Any 1B-supply, per-receipt, or per-compute-minute reward schedule in a contract or document is void.
+
 ### Token Utility
 
 #### 1. Compute Payments
@@ -89,28 +118,15 @@ contract ComputePayments {
 
 #### 2. Training Rewards
 
+Training and inference rewards follow the Normative Emission Rules above. The reference computation is:
+
 ```solidity
-contract TrainingRewards {
-    uint256 constant REWARD_PER_INTERACTION = 0.01 ether; // 0.01 $AI
-    
-    function rewardTraining(
-        address user,
-        bytes32 trainingHash,
-        uint256 qualityScore
-    ) external {
-        require(qualityScore <= 100, "Invalid quality score");
-        
-        uint256 reward = REWARD_PER_INTERACTION * qualityScore / 100;
-        
-        // 70% to user providing data
-        AI.mint(user, reward * 70 / 100);
-        
-        // 30% to compute provider
-        AI.mint(msg.sender, reward * 30 / 100);
-        
-        emit TrainingRewarded(user, trainingHash, reward);
-    }
-}
+// Illustrative; the canonical implementation is the Proof-of-AI precompile (HIP-1479).
+uint256 gross = rate * qualityScore / 100;      // rate = 0.01 ether by default
+uint256 burn  = gross * burnBps / 10000;        // 10%, taken first, counts against the era cap
+uint256 net   = gross - burn;
+uint256 user  = net * userBps / 10000;          // 70% of net to the user providing data
+uint256 prov  = net - user;                     // remainder (30% of net) to the compute provider
 ```
 
 #### 3. Model Access Fees
