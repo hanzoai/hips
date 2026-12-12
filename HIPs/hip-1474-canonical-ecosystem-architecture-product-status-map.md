@@ -29,7 +29,7 @@ are filled only where evidence exists; otherwise they are marked
 
 ## Motivation
 
-The Hanzo ecosystem has grown to 99 applications (HIP-1418), multiple model
+The Hanzo ecosystem has grown to 97 applications (HIP-1418), multiple model
 families (HIP-0511), and layered infrastructure (HIP-1400), but there is no
 single authoritative map that:
 
@@ -277,7 +277,7 @@ would be `unverified` with `proof_url: null`, `last_verified: null`.
 ## Rationale
 
 ### Why a separate HIP instead of extending HIP-1418?
-HIP-1418 is the **application catalog** (99 user-facing apps). This HIP is the
+HIP-1418 is the **application catalog** (97 user-facing apps). This HIP is the
 **architecture map** (15 canonical products including infrastructure, model
 families, and currency). They serve different audiences: HIP-1418 for
 customers/partners browsing apps; this HIP for engineers/integrators needing

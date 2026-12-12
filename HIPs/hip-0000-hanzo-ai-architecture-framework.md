@@ -57,7 +57,7 @@ map. Existing HIP numbers remain stable.
 |---|---|---|
 | **hanzo** | Customer-facing intelligence ecosystem and economic architecture | HIP-0000, HIP-1418, HIP-1472, HIP-1473, HIP-1474 |
 | **hanzo os** | One runtime environment; PersonalOS and BusinessOS are scoped workspace profiles, not competing operating systems | HIP-1414, HIP-1400, HIP-0528, HIP-0504, HIP-1415 |
-| **Application environment** | hanzo app is the interface, hanzo bot the workforce, hanzo team the workplace, and the 99-application catalog is the shared product directory | HIP-1418, HIP-1107, HIP-1048, HIP-1419, HIP-0528 |
+| **Application environment** | hanzo app is the interface, hanzo bot the workforce, hanzo team the workplace, and the 97-application catalog is the shared product directory | HIP-1418, HIP-1107, HIP-1048, HIP-1419, HIP-0528 |
 | **Economic production** | hanzo dev implements, hanzo science evaluates, hanzo cyber composes authorized security capabilities, and hanzo commerce owns commercial records and entitlements | HIP-1330, HIP-1404, HIP-1403, HIP-0054, HIP-0210, HIP-1343, HIP-1220, HIP-0018 |
 | **Knowledge** | hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context accumulate organizational knowledge without creating application silos; a dedicated ontology owner remains outstanding | HIP-0522, HIP-1198, HIP-1260, HIP-0526, HIP-0026, HIP-0527 |
 | **Intelligence** | Enso routes, Kai returns structured decisions, Zen generates, and agents, tools and events execute under policy | HIP-0039, HIP-0510, HIP-1332, HIP-0009, HIP-0010, HIP-0300, HIP-1213, HIP-0132, HIP-1190, HIP-1347 |
@@ -72,7 +72,7 @@ map. Existing HIP numbers remain stable.
 - **hanzo app**, **hanzo bot** and **hanzo team** are the interface, workforce and
   workplace. Launcher and command features belong to the shared application
   environment rather than separate desktop products.
-- The **99 applications** are catalog entries. `app-catalog.json` records verified
+- The **97 applications** are catalog entries. `app-catalog.json` records verified
   live versus beta status; a catalog entry alone is not a release.
 - **Enso** selects intelligence, **Kai** decides, and **Zen** generates. None of
   them grants permission, changes policy or owns billing.

@@ -481,7 +481,7 @@ Reconciliation breakdown by audit dimension:
 1. **Web bundlers & styling (Vite / Next.js / Webpack / Tailwind):**
    - *Amended (3):* `HIP-0026` (`hanzoai/id` login UI aligned to `hanzoai/spa` + `@hanzo/gui`/`@hanzo/ui`), `HIP-0038` (Admin Console stack aligned to `hanzoai/spa` + `@hanzo/gui`/`@hanzo/ui` + `@hanzo/iam`), and `HIP-0045` (new first-party docs sites aligned to `hanzoai/spa` native MDX + `hanzoai/s3`/`hanzoai/ingress` or scratch `ghcr.io/hanzoai/spa`, while preserving existing `@hanzo/docs` Fumadocs SSG apps as a documented compatibility exception).
    - *Documented exceptions (4):* `HIP-0014`, `HIP-0106`, `HIP-0108` (transitional upstream Platform/Dokploy Node.js runtime explicitly scoped as a non-goal/transitional workload) and `HIP-1252` (committed Vite WebRTC UI wrapping `@livekit/components-react`).
-   - *Aligned historical provenance / trackers (4):* `HIP-1111`, `HIP-1121`, `HIP-1125` (predecessor Next.js provenance) and `HIP-1418` (99-app `hanzoai/spa` convergence tracker).
+   - *Aligned historical provenance / trackers (4):* `HIP-1111`, `HIP-1121`, `HIP-1125` (predecessor Next.js provenance) and `HIP-1418` (97-app `hanzoai/spa` convergence tracker).
 2. **Canonical `/v1/<svc>` route boundary (stale `/api/*` mandates):**
    - *Amended (1):* `HIP-0408` (`IAM` CRD `readinessProbe.path` reconciled from `/api/health` to `/healthz` per HIP-0026 and HIP-0119; `HIP-0045` legacy Next.js scaffold also demoted to transitional compatibility).
    - *Aligned (8):* `HIP-0026`, `HIP-0027`, `HIP-0038`, `HIP-0074`, `HIP-0111`, `HIP-0119`, `HIP-0128`, `HIP-0129` reference `/api/*` exclusively to forbid it, document retired revisions, or note third-party OAuth callback paths.
