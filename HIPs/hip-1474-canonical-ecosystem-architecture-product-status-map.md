@@ -73,8 +73,8 @@ families) and exactly one entry in the ecosystem status map.
 - `hanzo-business-graph` maps to the `graph` capability (HIP-1198) and the
   `business-graph` subsystem; no dedicated application entry exists in
   `app-catalog.json` yet.
-- `$AI` supply-cap copy and `ico.hanzo.network` / `hanzo.network` parameters
-  are pending decisions (explicitly NOT changed by this HIP).
+- The `$AI` supply cap and emission are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md); `ico.hanzo.network` / `hanzo.network` sale parameters
+  remain pending decisions (explicitly NOT changed by this HIP).
 
 ### 2. Status Taxonomy
 

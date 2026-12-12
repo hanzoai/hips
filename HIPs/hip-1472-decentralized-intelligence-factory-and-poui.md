@@ -176,7 +176,7 @@ Every Factory contribution — including co-development across the 97 applicatio
 2. **Opt-In Isolated Execution**: A principal explicitly opts in (`default: disabled` per [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §7) and executes work in an isolated worktree or Visor sandbox ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)) using authorized local or linked compute ([HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)).
 3. **Independent Verification**: A distinct verifier executes the class-specific proof or gate (§3) and appends a signed `PoUIReceipt` (§2.4) to [HIP-1103](./hip-1103-audit-tamper-evident-trail.md).
 4. **Reviewed Integration and Rollback**: Production promotion remains an explicit authorized transition with a staged, verified rollback artifact ([HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) §5).
-5. **Attribution and Optional Settlement**: [HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md) projects non-transferable XP from the receipt; optional settlement under [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) or approved bounty/commerce programs ([HIP-1220](./hip-1220-commerce-the-merchant-half.md)) executes only when explicitly configured and authorized.
+5. **Attribution and Optional Settlement**: [HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md) projects non-transferable XP from the receipt; optional settlement of `$AI` under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) or approved bounty/commerce programs ([HIP-1220](./hip-1220-commerce-the-merchant-half.md)) executes only when explicitly configured and authorized.
 
 **Catalog Reconciliation ([HIP-1418](./hip-1418-hanzo-ai-application-catalog.md))**: Continuous Factory campaigns against the 97-app catalog MUST NOT inflate application availability claims. An application transitions from `beta` to `live` exclusively upon satisfying [HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §3–§5 release and license gates with a verified release receipt in `app-catalog.json`.
 
@@ -184,7 +184,7 @@ Every Factory contribution — including co-development across the 97 applicatio
 
 #### 5.1 Non-Promissory Token and Incentive Boundary
 
-References in this specification to `$AI` ([HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md)) and compute contribution rewards ([HIP-0096](./hip-0096-ai-compute-contribution-rewards.md)) describe a **proposed** network settlement and incentive design subject to technical qualification, governance review, and applicable legal and regulatory compliance. Nothing in this HIP constitutes an offer, solicitation, investment contract, or guarantee of token issuance, market liquidity, yield, or financial return.
+`$AI` supply, emission, split and burn are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and enforced across chains by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md); compute contribution scoring is in [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md). Issuance on any network remains subject to technical qualification, DAO governance, and applicable legal and regulatory compliance. Nothing in this HIP constitutes an offer, solicitation, investment contract, or guarantee of token issuance, market liquidity, yield, or financial return.
 
 #### 5.2 Strict Separation of Commercial Entitlement, Reputation, and Governance
 
