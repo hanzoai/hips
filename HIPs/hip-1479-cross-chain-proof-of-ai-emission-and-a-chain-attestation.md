@@ -119,7 +119,7 @@ Every signed emission operation is bound to the A-chain's own network id, which 
 ### Implementation notes
 
 1. The anchor `cumulativeEmitted` is charged to era 0 and shares the era cap with live emission: `anchors(0) + emission(0) <= EraCap(0)`.
-2. Epoch budgets are not reduced by the anchor. Every era-0 epoch keeps `EpochBudget = EraCap(0) / EraEpochs`, and the epoch budgets sum to the whole era cap. A large replay anchor can therefore leave late era-0 epochs unable to issue their full budget, because the era total reaches the cap first. The cap holds; this is a liveness property, not a safety one. Unissued budget stays in the pool.
+2. Replayed epochs are era-0 epochs back-dated from `GenesisStart`. The anchor consumes exactly those epochs' budgets; it is not charged on top. The epoch budgets therefore still sum to the era cap and the later era-0 epochs stay issuable. Replayed epochs are marked spent by the anchor and counted once.
 3. A supersede (`supersedeAnchor`, non-mainnet only) cannot change genesis supply.
 4. The A-chain RPC set is served under `/v1/chain/<A-chain>`:
    - reads under `/poai/`: `getParams`, `getEra`, `getAnchor`, `getRecord`, `getNonce`;

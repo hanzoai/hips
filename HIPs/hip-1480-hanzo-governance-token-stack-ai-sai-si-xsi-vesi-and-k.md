@@ -81,7 +81,7 @@ votes(account, t) = veSI_power(account, t) * sqrt(K(account, t) / 100)
 ```
 
 - The `Governor` is the sole proposer-of-record to the `Timelock`. The `Timelock` is the sole writer of the HIP-0001 parameters in `AIParams` and of every `SI` parameter setter. No parameter has an owner key, multisig bypass, or operator override.
-- `AIParams` holds the HIP-0001 parameter set (`Rate`, `QualityMin`, `UserBps`, `ProviderBps`, `BurnBps`, `EraSeconds`, `ClaimTTL`) with an `epoch`, and rejects any set outside the bounds of HIP-0001. The constitutional parameters of HIP-0001 (2T cap, 1T pool, era formula) are not in `AIParams` and cannot be written.
+- `AIParams` holds the HIP-0001 parameter set (`Ceiling`, `QualityMin`, `UserBps`, `ProviderBps`, `EraSeconds`, `EraEpochs`, `ClaimTTL`) with an `epoch`, and rejects any set outside the bounds of HIP-0001. The constitutional parameters of HIP-0001 (1T cap, era formula, no premine) are not in `AIParams` and cannot be written.
 - The `AIParams` of `luxfi/standard` today decides a value by the median of operator-model proposals. That path MUST NOT be able to write any HIP-0001 parameter. A change to a HIP-0001 parameter is a Governor proposal executed through the Timelock only.
 - After the timelock, the new `AIParams` epoch reaches the A-chain through the governance bridge and is attested to every chain as a parameter record, as HIP-1479 specifies.
 - `GaugeController` allocates gauge weights by `veSI` votes, as in LP-3002.
@@ -138,7 +138,7 @@ Reuse of LP-3002 and its contracts avoids a second governance design and a secon
 
 ## Security Considerations
 
-**Vote capture.** A majority of `veSI` power can change HIP-0001 parameters within their bounds, not beyond. It cannot reach the 2T cap, the 1T pool or the era formula. Locking to 4 years, the snapshot rule and the timelock make short-lived capture expensive and visible. Residual: a long-lived majority can raise `Rate` within bounds and drain eras faster, or collect fees through `xSI`.
+**Vote capture.** A majority of `veSI` power can change HIP-0001 parameters within their bounds, not beyond. It cannot reach the 1T cap, the era formula or the no-premine rule. Locking to 4 years, the snapshot rule and the timelock make short-lived capture expensive and visible. Residual: a long-lived majority can skew who is paid inside a fixed epoch budget (through `Ceiling`, `QualityMin` and the split) or collect fees through `xSI`; it cannot raise total emission.
 
 **Flash voting.** `getPastVotes` is read at a snapshot strictly in the past, and delegated power created after it does not count. Flash-loaned `AI` cannot gain votes in the same snapshot.
 
