@@ -97,6 +97,10 @@ Proposal thresholds, quorum, voting period and timelock follow LP-3002 and are p
 | Voting period / timelock, standard | 7 days / 2 days |
 | Voting period / timelock, fast-track | 3 days / 1 day |
 
+**Quorum floor and bootstrap guardian** (`luxfi/standard` v1.15.1, `contracts/governance/Governor.sol`, unchanged since v1.15.0 at `4ebe4c1b`). The Governor takes three immutable constructor inputs. `quorumFloor` is an absolute minimum quorum in vote units, applied as `max(fraction, quorumFloor)`, and MUST be above zero; the genesis proposal is 1,000,000 `veSI`. It binds while the vote supply is small and retires on its own once the fraction exceeds it. `guardian` and `guardianTerm` set a veto-only bootstrap role: the guardian may cancel a proposal that has not executed, between Pending and Queued, until `guardianUntil`, a term of at most 180 days that cannot be renewed, transferred or extended (genesis proposal 90 days). The guardian holds no `Timelock` role and cannot propose, vote, queue or execute. `guardian` is zero if and only if the term is zero. The guardian is a multisig, and its signer keys live in the Hanzo KMS. The KMS path is owner-provided and not yet created, so none is recorded here, and no key value ever appears in a HIP. Locking `SI` into `veSI` earns no fees.
+
+**Collateral withdrawal burns.** At `luxfi/standard` v1.15.1 `GovToken` has a fixed balance, and `GovMinter.withdrawCollateral` burns the caller's `SI` (`burnFrom`, after approval) before returning the proportional collateral. Nothing rebases a balance.
+
 Emergency action under LP-3002 bypasses the timelock. For `AIParams` and for the `SI` setters, emergency action MAY only pause (stop new claims or new `SI` mints) and MUST NOT change a value.
 
 ### Parameters
