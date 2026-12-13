@@ -240,7 +240,7 @@ The replay of the proposed Hanzo genesis (`hanzoai/emission-replay`, branch `fea
 
 The anchor attests one one-leaf `claimsRoot`: `0x388a77f71d914121d2179aa9890f741f9d137a4852ac08f41301ded6c14c89f4` = `keccak256(pad32(0xA9936CB5a71838a2F1f4291434Be2d088E7aBD02) || CAP)` with `CAP` = 64,353.8 `$AI` in wei. The leaf is the same on every chain, and a chain accepts it only through that chain's attestation, which binds the chain id. `GenesisClaim` (`hanzoai/contracts`, `src/genesis/GenesisClaim.sol`, `main` at commit `900e24c`; consumers pin by commit, not by tag) is that key: `fund(proof)` calls `claimReplay` once for the full cap, with 300,000 gas forwarded, and `claim()` then pays each account from the funded balance. Its 1,254-leaf tree of identity-registry accounts has a tagged, chain-bound leaf and lives inside the contract, not in the anchor. An unclaimed entry stays locked: the contract has no sweep and no owner, and no claim expires.
 
-The contract uses `PUSH0` and `MCOPY`, so the chain config MUST enable `durangoTimestamp` and `quasarTimestamp` at or before genesis.
+The contract uses `PUSH0` and `MCOPY`, so the chain config MUST enable `durangoTimestamp` and `quasarTimestamp` at or before genesis. Chains 36962, 36963 and 36964 MUST carry both at 0. The chain config MUST also carry `"mldsaConfig":{"blockTimestamp":0}` so the ML-DSA precompile at `0x0000000000000000000000000000000000012202` exists for the Guardian of HIP-1480; without it every Guardian verify reads invalid.
 
 ### Residual risks of attestation
 
