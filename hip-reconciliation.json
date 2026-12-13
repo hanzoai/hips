@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:9fc912392b109b205525bdead3c2fcaaa445c0f384bc829d4afb29c0c5b7b328",
+    "digest": "sha256:a316a67020fce9dd51193706c9e7e743ba9a273543cafc0e92781828c0cc3698",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
