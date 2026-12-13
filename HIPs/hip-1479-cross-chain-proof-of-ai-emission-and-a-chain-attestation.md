@@ -102,6 +102,11 @@ Each chain's genesis emission, the replay supply, is fixed on the A-chain before
 
 `claimsRoot` is a keccak256 Merkle root with sorted-pair hashing and leaves `keccak256(abi.encodePacked(bytes32 key, uint256 amount))`. The A-chain signs `SHA3-256("lux/poai/anchor/v1" || anchor)`.
 
+The two ledger commitments are SHA-256 digests of exact bytes, so anyone holding the published ledger can recompute them:
+
+- `replayLedgerSha256` = `SHA-256` of the replay ledger's `SHA256SUMS` file, byte for byte. That file lists the `SHA-256` of every ledger file (the per-account claims, the per-epoch attestations, the genesis fragment and the summary), so one digest commits the whole ledger.
+- `supplyTableHash` = `SHA-256` of the chain's genesis supply table serialized as canonical JSON: object keys sorted, no insignificant whitespace (separators `,` and `:`), UTF-8, every amount a decimal string in wei. The table is the one the genesis builder records for that network: `hardCapWei`, `genesisSupplyWei`, `testOnlyWei`, `replayMintedWei`, `remainingMineableWei`, the era-0 cap and usage, `claimsRoot`, `epochsRoot`, `genesisEmissionRoot`, `replayEpochs`, and the Proof-of-AI configuration it pins.
+
 - An anchor is admissible when `chainId` is nonzero, `replayEpochs` is at most the era's epoch count, and `cumulativeEmitted <= replayEpochs * EpochBudget(eraId)`. The replay is the emission of epochs `0..replayEpochs-1` of `eraId`, back-dated from `GenesisStart`. It consumes those epochs' budgets and is never charged on top of them; replay summed over all chains is bounded by `replayEpochs * EpochBudget(eraId)`. Era accounting is derived from per-epoch totals, each epoch counted once, so the epoch budgets still sum to at most `EraCap` and later epochs stay fully issuable. A chain's later mints extend from its anchor.
 - Each of mainnet, testnet and devnet has its own independent A-chain ledger, and operations signed for the A-chain use the network id, which equals the chain id (Hanzo mainnet 36963, testnet 36962). An anchor is valid only on the A-chain of its own network class.
 - There is one anchor per `chainId` per A-chain, tracked with a per-`chainId` `generation` counter held in A-chain state, not in the anchor.
