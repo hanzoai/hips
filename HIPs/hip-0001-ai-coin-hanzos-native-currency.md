@@ -64,7 +64,7 @@ payout = min( EpochBudget * work / epochWork , Ceiling * requests )
 
 rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid out in an epoch is not minted and is not carried: it stays in the pool and is never emitted. The earlier fixed 0.01 `$AI` per request is not the rule.
 
-**Minimum task fee.** A task fee contract MUST require a fee of at least `ceil(Ceiling * UserBps / 10000)` in `$AI` (0.7 `$AI` at the defaults), so a request never earns more than it paid. It is derived from the governed parameters, with no parameter of its own. The emission precompile does not enforce it; the fee contract does.
+**Fee rule.** A claim mints only if the fee burned for it covers its gross emission, user and provider together (`fee >= gross`), so emission is a rebate on paid compute and never a subsidy. The burn is recorded on the A-chain task ledger and attested in the record, as HIP-1479 specifies. There is no minimum task fee and no parameter for one.
 
 **Most of each epoch's budget goes unminted, by design.** `Ceiling` is at most 1 `$AI` per request and cannot be zero. At the current request volume, `Ceiling * requests` is far below `EpochBudget`, so the payout is the ceiling term for nearly every claim and most of each epoch's budget is never minted. Unpaid budget is not minted and is not carried. Supply grows only with verified work, never with the schedule.
 
