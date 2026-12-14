@@ -26,7 +26,7 @@ There is no premine of `AI` or `SI`, no sale, and no DAO vesting or stream. The 
 | `AI` | Native gas and base asset. Emitted only by Proof of AI under HIP-0001 and HIP-1479; fair-mined, 1T cap. | `LUX` |
 | `WAI` | Wrapped native `AI` (ERC-20), 1:1. | `WLUX` |
 | `sAI` | Liquid staking for validators and miners. Exchange-rate, not rebasing. Backed by staked `AI` in the miner stake registry. | `sLUX` (LP-3062, LP-3063) plus `MinerStakeRegistry` |
-| `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. The `DLUX` rebase is retired: nothing in this stack rebases a balance. Emitted only to stakers of `AI` or of approved collateral; no premine. | the retired `DLUX` role |
+| `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. The `DLUX` rebase is retired: nothing in this stack rebases a balance. Minted only on deposit of `AI` or other accepted collateral to the DAO; no premine, no emission. | the retired `DLUX` role |
 | `xSI` | Staked `SI`. ERC-4626 fee-vault shares, liquid. Earns the DAO-set staker share of protocol fees. Carries no Governor votes and cannot be locked into `veSI`. | `LiquidLUX` (`xLUX`) |
 | `veSI` | `SI` locked up to 4 years. Duration-weighted, snapshotted, delegable votes. The Governor's only votes token. Earns no fees. | `VeVotes` (`veLUX`) |
 | `K` | Karma. Soul-bound reputation bound to a DID. One registry shared by Lux, Hanzo and Zoo, attested on the A-chain. | `Karma` |
@@ -35,7 +35,7 @@ The full-word expansion of `SI` is for the owner to supply; this HIP uses the sy
 
 ### Staking flow
 
-`AI` -> stake -> `SI`. `SI` -> deposit -> `xSI` (fees, liquid) or `SI` -> lock -> `veSI` (votes, locked). `sAI` is a separate lane that secures validators and miners; it is not a governance token and confers no votes.
+`AI` -> deposit -> `SI`. `SI` -> deposit -> `xSI` (fees, liquid) or `SI` -> lock -> `veSI` (votes, locked). `sAI` is a separate lane that secures validators and miners; it is not a governance token and confers no votes.
 
 ### xSI and veSI stay separate
 
@@ -47,12 +47,13 @@ The full-word expansion of `SI` is for the owner to supply; this HIP uses the sy
 
 ### Collateral list and weights
 
-`SI` is minted against accepted collateral. The accepted list and each asset's weight are DAO parameters.
+`SI` is minted only on deposit of `AI` or other accepted collateral to the DAO, and those deposits are the DAO's liquidity. No reward, grant, airdrop, fee or emission path mints it, and nothing is allocated to the DAO. The accepted list and each asset's weight are DAO parameters.
 
 - `AI` is first and is accepted at weight 1.0. It cannot be removed by vote.
 - Other assets are added, re-weighted or removed only by a vote, with the oracle conditions below.
 - Proposal: no non-`AI` weight may exceed 1.0, so no other collateral can outweigh `AI`. Proposal for the owner.
-- Bonding of non-`AI` collateral goes through `Bond`. Redemption returns the collateral according to LP-3002's backing rule.
+- `AI` is deposited through `GovMinter`: it stays there and the depositor takes it back by burning the `SI`.
+- Other collateral goes through `Bond` (`contracts/treasury`): the asset goes to the DAO treasury and the buyer claims vested `SI`. There is no redemption. The DAO sets the price of each offering.
 
 ### Voting power
 
@@ -68,13 +69,13 @@ votes(account, t) = veSI_power(account, t) * sqrt(K(account, t) / 100)
 ### Governance
 
 ```
- AI --stake--> SI --lock--> veSI
+ AI --deposit--> SI --lock--> veSI
                 \--deposit--> xSI (fees only, no votes)
                                               |  (votes: veSI_power * sqrt(K/100))
                                               v
                                           Governor ---> Timelock --+--> AIParams  (HIP-0001 emission parameters)
                                               ^                     +--> SI setters (collateral list/weights,
-                                              |                     |      emission per staked unit, unbonding,
+                                              |                     |      mint cap, unbonding,
                                        K registry (A-chain)         |      supply cap, fee share, slashing)
                                                                     +--> GaugeController (gauge weights)
 ```
@@ -111,7 +112,7 @@ The five signers' keys are not yet generated. Their Hanzo KMS paths are `/hanzo-
 
 **Chain configuration.** The chain config MUST carry `"mldsaConfig":{"blockTimestamp":0}`. Without it the precompile at `0x0000000000000000000000000000000000012202` is absent and every verify reads invalid, so the Guardian could never act. Genesis for chains 36962, 36963 and 36964 MUST carry it, together with the `durangoTimestamp` and `quasarTimestamp` that HIP-1479 requires for `GenesisClaim`.
 
-**Daily mint cap** (`GovMinter`). New `SI` per UTC day is at most `max(minDailyMint, mintCapBps * supply / 10000)`, with the supply read at the day's first mint. The defaults are 5% and 10,000 `SI`. `setMintCap(capBps, minDaily)` is callable only by `GOVERNOR_ROLE`, the Timelock, with `capBps` from 1% to 20% and `minDaily` from 1,000 to 1,000,000 `SI`; anything outside reverts (`CapOutOfBounds`). Every mint path counts against the cap, so splitting a deposit changes nothing (`MintCapExceeded`). A burn frees its own room the same day, so the cap bounds net issuance, and collateral cannot be withdrawn until `MIN_COLLATERAL_HOLD` (1 day) after the account's last deposit. Caveat: `emitGov`, `batchEmitGov` and fee emission mint `SI` that no `AI` backs, so "`SI` is 1:1 against `AI`" holds only while those paths stay unused in the Hanzo genesis.
+**Daily mint cap** (`GovMinter`). New `SI` per UTC day is at most `max(minDailyMint, mintCapBps * supply / 10000)`, with the supply read at the day's first mint. The defaults are 5% and 10,000 `SI`. `setMintCap(capBps, minDaily)` is callable only by `GOVERNOR_ROLE`, the Timelock, with `capBps` from 1% to 20% and `minDaily` from 1,000 to 1,000,000 `SI`; anything outside reverts (`CapOutOfBounds`). Every `GovMinter` mint counts against the cap, so splitting a deposit changes nothing (`MintCapExceeded`). `Bond` claims are outside this cap and outside the guardian pause. A burn frees its own room the same day, so the cap bounds net issuance, and collateral cannot be withdrawn until `MIN_COLLATERAL_HOLD` (1 day) after the account's last deposit.
 
 **Collateral withdrawal burns.** At `luxfi/standard` v1.16.7 `GovToken` has a fixed balance, and `GovMinter.withdrawCollateral` burns the caller's `SI` (`burnFrom`, after approval) before returning the proportional collateral. Nothing rebases a balance.
 
@@ -122,7 +123,6 @@ Emergency action under LP-3002 bypasses the timelock. For `AIParams` and for the
 | Parameter | Governed by | Proposal default | Bound |
 | --- | --- | --- | --- |
 | Accepted collateral and weights | vote | `AI` at 1.0 | `AI` fixed; others at most 1.0 (proposal) |
-| `SI` emission per staked unit | vote | none given; owner to set | LP-3002 emission registry bounds, owner to confirm |
 | Unbonding period | vote | none given; owner to set | owner to set |
 | `SI` to `xSI` conversion | contract, not governed | ERC-4626 exchange rate | not governed |
 | Staker share of protocol fees (`xSI` only) | vote, in the fee contracts | owner to set | bounded by the fee contracts |
