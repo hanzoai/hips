@@ -1031,18 +1031,24 @@ LLM Gateway (port 4000)
 Client Response (streaming)
 ```
 
-#### HMM Market Maker (HIP-0008)
+#### Compute Scarcity Pricing and HMM (HIP-0008)
 
-Compute pricing is determined by the Hamiltonian Market Maker. Providers set base fee rates, but actual prices are adjusted by HMM based on real-time supply and demand across the GPU inventory.
+Token exchange and compute pricing are separated per [HIP-0008](./hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md):
+
+- **HMM (`xy = k`)** provides pure constant-product spot liquidity and 30-minute TWAP price discovery in Lux (`luxfi/standard`). It never mints `$AI` and never directly adjusts compute schedules.
+- **Compute Market Scarcity Potential** ($V(u) = -\ln(1 - u)$) adjusts real-time compute prices against cluster utilization $u$ relative to target utilization $u_* = 80\%$ with a hard admission ceiling $u_{\max} = 95\%$ and provider minimum floor $P_{\min}$:
 
 ```
-Provider fee_per_tflop: 100 $AI
-Network utilization:     85%
-HMM price adjustment:   1.4x
-Effective price:         140 $AI per TFLOP
+P(u)     = P_0 * (1 - u_*) / (1 - u)
+P_eff(u) = max(P(u), P_min)
+
+Base rate P_0:          100 $AI per TFLOP (at u_* = 80%)
+Network utilization u:   85%
+Scarcity multiplier:     (1 - 0.80) / (1 - 0.85) = 1.333x
+Effective price:        133.33 $AI per TFLOP (clamped below by P_min)
 ```
 
-When network utilization is low, HMM reduces effective prices to attract demand. When utilization is high, prices increase to incentivize new providers to join.
+Reservations exceeding `u_max = 95%` are rejected, and large reservations shifting utilization from $u_1$ to $u_2$ are priced via the exact scarcity integral over $[u_1, u_2]$ defined normatively in HIP-0008.
 
 #### Candle Tensor Engine (HIP-0019)
 
