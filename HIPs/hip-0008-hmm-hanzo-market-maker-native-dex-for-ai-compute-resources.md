@@ -1,6 +1,6 @@
 ---
 hip: "0008"
-title: HMM (Hanzo Market Maker) - Native DEX for AI Compute Resources
+title: HMM (Hamiltonian Market Maker) - Constant-Product Exchange and Compute Scarcity Pricing
 author: Hanzo AI Team
 type: Standards Track
 category: Core
@@ -9,298 +9,233 @@ created: 2025-01-09
 requires: HIP-0000, HIP-0001
 ---
 
-
-# HIP-0008: HMM (Hanzo Market Maker) - Native DEX for AI Compute Resources
+# HIP-0008: HMM (Hamiltonian Market Maker) - Constant-Product Exchange and Compute Scarcity Pricing
 
 ## Abstract
 
-This proposal specifies the HMM (Hanzo Market Maker), a native decentralized exchange built on Hanzo's sovereign L1 blockchain (launching as L2 on Lux) for trading AI compute resources. HMM enables a liquid marketplace for GPU time, model inference, training slots, and other AI resources with dynamic pricing, instant settlement, and cross-chain accessibility.
+This proposal specifies the **Hamiltonian Market Maker (HMM)** and the companion **Decentralized Compute Scarcity Potential** across the Lux and Hanzo stack. HMM is a minimal, integer-only, constant-product automated market maker governed by the logarithmic Hamiltonian $H(x, y) = \ln x + \ln y$ ($xy = k$) with symmetric 50/50 two-asset pools at genesis. Compute utilization pricing is strictly decoupled from token exchange and governed by a separate logarithmic scarcity potential $V(u) = -\ln(1 - u)$ in the Compute Market. HMM discovers prices and exchanges assets; it never mints `AI` or `SI`, never sets compute schedules, and never embeds order books, dynamic fees, leverage, or algorithmic price stabilization.
+
+## Motivation
+
+Decentralized AI networks fail when a single contract conflates spot token liquidity, compute scheduling, verification rewards, and discretionary governance overrides. Combining an automated market maker with order books, quality-score fee multipliers, volume rebates, or algorithmic token issuance creates hidden feedback loops, attack surfaces for oracle manipulation, and non-conservation of value.
+
+Separating the economic layer into four orthogonal primitives yields a minimal, auditable, and mathematically sound foundation:
+
+1. **Pure Spot Exchange (HMM)**: A single-invariant constant-product market maker ($xy = k$) providing continuous price discovery and permissionless liquidity in Lux (`luxfi/standard`).
+2. **Decentralized Compute Scarcity Pricing (Compute Market)**: A bounded, monotone utilization curve $V(u) = -\ln(1 - u)$ with a hard admission cap ($u_{\max} = 95\%$) and provider minimum price floors.
+3. **Verification and Rewards (Proof of AI)**: Cryptographic, optimistic, and TEE-attested work verification and emission settlement, completely isolated from swap pools.
+4. **Parameter Governance (DAO)**: Timelocked global parameter governance with zero ad-hoc price overrides.
 
 ## Specification
 
-### Core Architecture
+### 1. Four-Primitive Architectural Separation
 
-```python
-class HMMExchange:
-    """
-    Hanzo Market Maker - DEX for AI compute resources
-    """
-    def __init__(self):
-        self.resource_pools = {}  # Liquidity pools for compute types
-        self.order_book = OrderBook()
-        self.pricing_engine = DynamicPricingEngine()
-        self.quality_oracle = QualityMetricsOracle()
-        self.settlement_layer = InstantSettlement()
+Every concern in the compute economy belongs to exactly one primitive:
+
+| Primitive | Responsibility | Explicit Boundary |
+|---|---|---|
+| **HMM** | Constant-product liquidity (`xy = k`), spot swaps, LP accounting, TWAP observation | **NEVER mints `AI` or `SI`**; never enforces compute allocation or quality scores |
+| **Compute Market** | Cluster/resource allocation, scarcity pricing $V(u)$, provider price floors, reservation integrals | Never holds or swaps LP reserves; settles in assets priced by HMM |
+| **Proof of AI (PoAI)** | Work verification, fraud challenges, slashing, and epoch emission rewards | Sole authorized subsidy path; never reads swap fees or alters pool invariants |
+| **DAO** | Timelocked (`48h`) governance of global protocol parameters | Never overrides spot prices, never mints synthetic liquidity, never bypasses timelock |
+
+### 2. Unified Lux + Hanzo Layering
+
+The generic exchange primitive lives in Lux and is consumed natively across the Hanzo stack:
+
+```text
++-------------------------------------------------------------------+
+|  DAO Governance (48h timelock; global parameter bounds only)      |
++-------------------------------------------------------------------+
+|  Proof of AI (verification, fraud proofs, slashing, emissions)    |
++-------------------------------------------------------------------+
+|  Hanzo Tasks (execution)  |  Hanzo Cloud (demand & routing)       |
++-------------------------------------------------------------------+
+|  Hanzo Network — Compute Market (allocation + V(u) scarcity)      |
++-------------------------------------------------------------------+
+|  Lux Standard — HMM Core (xy = k constant-product exchange)       |
++-------------------------------------------------------------------+
 ```
 
-### Resource Types
+- **Lux (`luxfi/standard`)**: Implements the canonical constant-product AMM (`AMMV2Factory`, `AMMV2Pair`, `AMMV2Router`, `HMMMath`) and checked compute scarcity math (`ComputeScarcityPricing`).
+- **Hanzo Network**: Runs the Compute Market using `ComputeScarcityPricing` over real-time cluster utilization and settles payments against HMM-quoted assets.
+- **Hanzo Cloud**: Routes user inference and training demand to available clusters using scarcity quotes and provider floors.
+- **Hanzo Tasks**: Executes metered compute jobs and emits verifiable receipts.
+- **Proof of AI**: Verifies execution receipts and distributes protocol rewards independently of HMM pools.
+- **DAO**: Governs protocol-wide parameters behind a 48-hour timelock.
 
-#### Tradeable Compute Resources
+### 3. Pure Hamiltonian Market Maker (HMM)
 
-```yaml
-GPU Compute:
-  - Inference: Real-time model inference (tokens/second)
-  - Training: Batch training slots (GPU-hours)
-  - Fine-tuning: Dedicated fine-tuning resources
-  - Memory: VRAM allocation (GB-hours)
+#### 3.1 Logarithmic Hamiltonian Invariant
 
-Model Access:
-  - HLLM Inference: Access to Hamiltonian models
-  - Custom Models: User-deployed model endpoints
-  - Embeddings: Vector generation services
-  - Agents: Autonomous agent runtime
+A two-asset HMM pool holding reserves $(x, y) \in \mathbb{Z}_{>0}^2$ conserves the logarithmic Hamiltonian:
 
-Storage & Data:
-  - Model Storage: Persistent model hosting
-  - Dataset Storage: Training data repositories
-  - Vector DBs: Embedding storage and retrieval
-  - Checkpoints: Training state persistence
-```
+$$H(x, y) = \ln x + \ln y = \text{const} \iff x \cdot y = k$$
 
-### Market Mechanisms
+The marginal spot price of asset $X$ denominated in asset $Y$ is the ratio of partial derivatives:
 
-#### Automated Market Making (AMM)
+$$P = \frac{\partial H / \partial x}{\partial H / \partial y} = \frac{1/x}{1/y} = \frac{y}{x}$$
 
-```python
-class ComputeAMM:
-    """
-    Constant product AMM for compute resources
-    """
-    def get_price(self, pool, amount_in, resource_type):
-        """
-        x * y = k pricing formula adapted for compute
-        """
-        reserve_compute = pool.compute_reserves[resource_type]
-        reserve_hanzo = pool.hanzo_reserves
-        
-        # Apply constant product formula
-        k = reserve_compute * reserve_hanzo
-        new_compute = reserve_compute - amount_in
-        new_hanzo = k / new_compute
-        
-        price = new_hanzo - reserve_hanzo
-        
-        # Apply quality multiplier
-        quality_score = self.oracle.get_quality(resource_type)
-        adjusted_price = price * quality_score
-        
-        return adjusted_price
-```
+At genesis, every pool is strictly a symmetric 50/50 two-asset pool.
 
-#### Order Book Model
+*Post-genesis generalization (explicitly excluded from genesis)*: The invariant generalizes to $n$-asset weighted pools via $H(\mathbf{x}) = \sum_{i=1}^{n} w_i \ln x_i = \text{const} \iff \prod_{i=1}^{n} x_i^{w_i} = k$ with $\sum_i w_i = 1$. Genesis deploys only symmetric two-asset pools ($w_1 = w_2 = \tfrac{1}{2}$).
 
-```python
-class OrderBook:
-    """
-    Traditional order book for limit orders
-    """
-    def __init__(self):
-        self.bids = PriorityQueue()  # Buy orders
-        self.asks = PriorityQueue()  # Sell orders
-        
-    def place_order(self, order_type, resource, amount, price):
-        order = Order(
-            type=order_type,
-            resource=resource,
-            amount=amount,
-            price=price,
-            timestamp=now()
-        )
-        
-        if order_type == "BID":
-            self.bids.add(order)
-        else:
-            self.asks.add(order)
-            
-        self.match_orders()
-```
+#### 3.2 Integer-Only On-Chain Swap Execution
 
-### Liquidity Provision
+All on-chain HMM calculations use checked wide-integer arithmetic (`uint256` / 512-bit `mulDiv`) with zero floating-point operations and conservative rounding (favoring the pool invariant on every transition):
 
-#### Resource Pools
+Given swap fee $f$ in basis points ($0 \le f < 10{,}000$, genesis $f = 30$), input amount $\Delta x > 0$, and reserves $(x, y)$:
 
-```python
-class ResourcePool:
-    """
-    Liquidity pool for specific compute resource
-    """
-    def __init__(self, resource_type):
-        self.resource_type = resource_type
-        self.compute_reserves = 0  # Available compute units
-        self.hanzo_reserves = 0    # HANZO tokens in pool
-        self.lp_tokens = {}        # Liquidity provider shares
-        
-    def add_liquidity(self, provider, compute_amount, hanzo_amount):
-        # Calculate LP tokens based on pool share
-        if self.total_lp_tokens == 0:
-            lp_tokens = sqrt(compute_amount * hanzo_amount)
-        else:
-            lp_tokens = min(
-                compute_amount * self.total_lp_tokens / self.compute_reserves,
-                hanzo_amount * self.total_lp_tokens / self.hanzo_reserves
-            )
-        
-        self.lp_tokens[provider] += lp_tokens
-        self.compute_reserves += compute_amount
-        self.hanzo_reserves += hanzo_amount
-        
-        return lp_tokens
-```
+$$\Delta x_{\text{net}} = \Delta x \cdot (10{,}000 - f)$$
 
-### Quality Metrics & Pricing
+$$\Delta y = \left\lfloor \frac{\Delta x_{\text{net}} \cdot y}{x \cdot 10{,}000 + \Delta x_{\text{net}}} \right\rfloor$$
 
-#### Performance Oracle
+For exact-output quotes ($\Delta y < y$), required input rounds up:
 
-```python
-class QualityMetricsOracle:
-    """
-    Tracks and reports compute quality metrics
-    """
-    def __init__(self):
-        self.metrics = {
-            "latency": {},      # Response time
-            "throughput": {},   # Tokens/second
-            "availability": {}, # Uptime percentage
-            "accuracy": {}      # Model performance
-        }
-        
-    def update_metrics(self, provider, metrics):
-        # Rolling average of performance metrics
-        for metric, value in metrics.items():
-            self.metrics[metric][provider] = (
-                0.7 * self.metrics[metric].get(provider, value) +
-                0.3 * value
-            )
-    
-    def calculate_quality_score(self, provider):
-        # Weighted quality score 0-1
-        weights = {
-            "latency": 0.3,
-            "throughput": 0.3,
-            "availability": 0.2,
-            "accuracy": 0.2
-        }
-        
-        score = sum(
-            self.metrics[metric].get(provider, 0.5) * weight
-            for metric, weight in weights.items()
-        )
-        
-        return score
-```
+$$\Delta x = \left\lceil \frac{x \cdot \Delta y \cdot 10{,}000}{(y - \Delta y) \cdot (10{,}000 - f)} \right\rceil$$
 
-### Settlement & Execution
+Every state transition MUST enforce:
 
-#### Instant Settlement Layer
+1. **Non-zero positive reserves and input**: $x > 0$, $y > 0$, $\Delta x > 0$, $0 < \Delta y < y$.
+2. **Slippage bound**: $\Delta y \ge \text{minAmountOut}$ (for exact-in) or $\Delta x \le \text{maxAmountIn}$ (for exact-out).
+3. **Invariant conservation**:
+   $$\bigl((x + \Delta x) \cdot 10{,}000 - \Delta x \cdot f\bigr) \cdot (y - \Delta y) \ge x \cdot y \cdot 10{,}000$$
+   which implies the full post-swap reserve product strictly satisfies $x' \cdot y' \ge x \cdot y$, with retained fees accruing directly to LP reserves.
+4. **Zero token minting**: The pool only transfers pre-existing ERC-20 reserves and mints/burns its own LP share token against deposited reserves. It MUST NEVER hold mint authority over `AI`, `SI`, or any quote asset.
 
-```python
-class InstantSettlement:
-    """
-    Sub-second settlement for compute trades
-    """
-    def settle_trade(self, buyer, seller, resource, amount, price):
-        # Atomic swap
-        with atomic_transaction():
-            # Transfer HANZO from buyer to seller
-            self.transfer_hanzo(buyer, seller, price)
-            
-            # Allocate compute resource
-            allocation = self.allocate_compute(
-                provider=seller,
-                consumer=buyer,
-                resource=resource,
-                amount=amount
-            )
-            
-            # Create access token
-            access_token = self.create_access_token(
-                allocation=allocation,
-                expires=now() + duration(amount)
-            )
-            
-            return access_token
-```
+#### 3.3 Reference Swap Calculation
 
-### Cross-Chain Bridge
+Consider an `AI / USD` pool with reserves $x = 1{,}000{,}000\text{ AI}$, $y = 10{,}000\text{ USD}$ (spot price $\$0.01/\text{AI}$), and genesis swap fee $f = 30\text{ bps}$ ($0.30\%$). A trader swaps $\Delta x = 10{,}000\text{ AI}$:
 
-```solidity
-contract HMMBridge {
-    mapping(address => uint256) public pendingCompute;
-    
-    function bridgeFromEthereum(
-        uint256 amount,
-        bytes32 resourceType
-    ) external payable {
-        // Lock ETH/tokens
-        require(msg.value >= getPrice(amount, resourceType));
-        
-        // Emit event for Hanzo L2
-        emit ComputeRequested(
-            msg.sender,
-            amount,
-            resourceType,
-            block.timestamp
-        );
-        
-        // Hanzo L2 monitors and allocates compute
-        pendingCompute[msg.sender] = amount;
-    }
-}
-```
+- Effective net input: $\Delta x_{\text{net}} = 10{,}000 \times 0.997 = 9{,}970\text{ AI}$
+- Output:
+  $$\Delta y = \frac{9{,}970 \times 10{,}000}{1{,}000{,}000 + 9{,}970} = \frac{99{,}700{,}000}{1{,}009{,}970} = 98.715803\ldots\text{ USD} \approx \$98.72$$
+- Post-swap reserves: $x' = 1{,}010{,}000\text{ AI}$, $y' = 9{,}901.284197\text{ USD}$
+- Invariant check: $x' y' \approx 10{,}000{,}297{,}039 > x y = 10{,}000{,}000{,}000$ (strictly conserved).
 
-## Economic Model
+#### 3.4 Liquidity Provision and TWAP Oracle
 
-### Fee Structure
+- **Initial deposit**: Mints $\lfloor\sqrt{x_0 y_0}\rfloor - \text{MINIMUM\_LIQUIDITY}$ LP shares, permanently stranding $\text{MINIMUM\_LIQUIDITY} = 1000$ shares at a dead address to prevent empty-pool price re-initialization.
+- **Subsequent deposits**: Mints $\min\bigl(\lfloor \Delta x \cdot S / x \rfloor, \lfloor \Delta y \cdot S / y \rfloor\bigr)$ LP shares for total supply $S$.
+- **Withdrawals**: Burns $L$ LP shares and transfers $(\lfloor L \cdot x / S \rfloor, \lfloor L \cdot y / S \rfloor)$ to the recipient.
+- **TWAP Oracle**: Consumers requiring on-chain reference prices read a time-weighted average price over a **30-minute (`1800 s`) window** rather than single-block spot reserves.
 
-```yaml
-Trading Fees:
-  - Taker: 0.3% of trade value
-  - Maker: 0.1% of trade value
-  - LP Rewards: 0.2% to liquidity providers
+### 4. Decentralized Compute Scarcity Potential
 
-Quality Incentives:
-  - Performance Bonus: +50% fees for top 10% quality
-  - Penalty: -50% fees for bottom 10% quality
-  - Slashing: Remove from pools for consistent poor performance
+Compute capacity is non-fungible across time and exhibits nonlinear queueing congestion as utilization approaches saturation. Compute pricing therefore uses a dedicated **scarcity potential** in the Compute Market rather than modifying the HMM exchange invariant.
 
-Volume Discounts:
-  - Tier 1 (>1000 HANZO/month): 10% discount
-  - Tier 2 (>10000 HANZO/month): 20% discount
-  - Tier 3 (>100000 HANZO/month): 30% discount
-```
+#### 4.1 Potential and Marginal Price
 
-### Token Utility
+For cluster utilization $u \in [0, u_{\max}]$ with target utilization $u_* = 80\%$ and maximum admission utilization $u_{\max} = 95\%$, define the logarithmic scarcity potential:
 
-HANZO token uses in HMM:
-1. **Trading**: Buy/sell compute resources
-2. **Liquidity**: Provide liquidity to pools
-3. **Governance**: Vote on pool parameters
-4. **Staking**: Stake for fee discounts
-5. **Quality**: Stake as quality collateral
+$$V(u) = -\ln(1 - u)$$
+
+Its derivative $V'(u) = \frac{1}{1 - u}$ normalized to unity at $u = u_*$ gives the marginal compute price relative to base rate $P_0$:
+
+$$P(u) = P_0 \cdot \frac{1 - u_*}{1 - u}$$
+
+With $u_* = 80\%$ ($1 - u_* = 0.20$) and $u_{\max} = 95\%$:
+
+| Utilization $u$ | $1 - u$ | Multiplier $\frac{1 - u_*}{1 - u}$ | Status |
+|---|---|---|---|
+| `0%` (`0 bps`) | `1.00` | `0.20x` | Idle discount (subject to $P_{\min}$) |
+| `50%` (`5000 bps`) | `0.50` | `0.40x` | Below target |
+| `75%` (`7500 bps`) | `0.25` | `0.80x` | Approaching target |
+| `80%` (`8000 bps`) | `0.20` | `1.00x` | Target utilization ($u_*$) |
+| `90%` (`9000 bps`) | `0.10` | `2.00x` | High demand |
+| `95%` (`9500 bps`) | `0.05` | `4.00x` | Admission ceiling ($u_{\max}$) |
+| `> 95%` | `< 0.05` | **Rejected** | Admission refused |
+
+#### 4.2 Admission Ceiling and Provider Price Floor
+
+1. **Hard Admission Ceiling**: Any reservation whose resulting utilization exceeds $u_{\max} = 95\%$ MUST be rejected. Reserving a 5% headroom buffer prevents runaway queueing latency and preserves capacity for critical system tasks.
+2. **Provider Minimum Acceptable Price Floor**: Each compute provider declares a minimum acceptable unit price $P_{\min} \ge 0$. The effective marginal rate is:
+   $$P_{\text{eff}}(u) = \max\bigl(P(u), P_{\min}\bigr)$$
+   Providers are never forced to execute jobs below their operating cost when cluster utilization is low.
+
+#### 4.3 Integral Pricing for Large Reservations
+
+A reservation that shifts utilization continuously from $u_1$ to $u_2$ ($0 \le u_1 < u_2 \le u_{\max}$) over a cluster of total capacity $C$ (consuming $\Delta c = C(u_2 - u_1)$ units) cannot be priced at the starting spot rate $P(u_1)$ without enabling split-order arbitrage. Instead, the exact scarcity cost integrates $P_{\text{eff}}(u)$ across the interval $[u_1, u_2]$:
+
+$$\text{Cost}(u_1 \to u_2) = C \int_{u_1}^{u_2} \max\bigl(P(u), P_{\min}\bigr)\,du$$
+
+When $P(u) \ge P_{\min}$ across $[u_1, u_2]$, the integral has a closed form:
+
+$$\text{Cost}(u_1 \to u_2) = C \cdot P_0 (1 - u_*) \ln\!\left(\frac{1 - u_1}{1 - u_2}\right)$$
+
+When $P_{\min}$ binds on $[u_1, u_f]$ where $P(u_f) = P_{\min}$ (i.e., $1 - u_f = (1 - u_*) P_0 / P_{\min}$):
+
+- If $u_f \ge u_2$: $\text{Cost}(u_1 \to u_2) = C (u_2 - u_1) P_{\min}$.
+- If $u_1 < u_f < u_2$: $\text{Cost}(u_1 \to u_2) = C (u_f - u_1) P_{\min} + C \cdot P_0 (1 - u_*) \ln\!\left(\frac{1 - u_f}{1 - u_2}\right)$.
+
+On-chain implementations evaluate $\ln\bigl(\frac{1 - u_1}{1 - u_2}\bigr)$ deterministically using checked fixed-point integer arithmetic (e.g., WAD $10^{18}$ Taylor/Padé/binary-logarithm series) rounding up so splitting a large reservation into smaller sequential reservations is never cheaper than submitting it atomically.
+
+### 5. Minimal Genesis Parameter Table
+
+| Parameter | Genesis Value | Governed By |
+|---|---|---|
+| HMM Invariant | Constant product ($xy = k$) | Immutable at genesis |
+| Pool Asset Weights | Symmetric `50/50` (two-asset pools only) | Immutable at genesis |
+| Swap Fee ($f$) | `30 bps` (`0.30%`) | DAO (48h timelock) |
+| Fee Split (Protocol / LP) | `0 bps` protocol / `30 bps` LP | DAO (48h timelock) |
+| Target Utilization ($u_*$) | `80%` (`8000 bps`) | DAO (48h timelock) |
+| Max Admission Utilization ($u_{\max}$) | `95%` (`9500 bps`) | DAO (48h timelock) |
+| DAO Governance Timelock | `48 hours` (`172,800 s`) | DAO constitutional floor |
+| TWAP Oracle Window | `30 minutes` (`1,800 s`) | DAO (48h timelock) |
+| Leverage / Margin | `None` (disabled) | Excluded from genesis |
+| Virtual / Synthetic Liquidity | `None` (disabled) | Excluded from genesis |
+| Algorithmic Token Issuance / Stabilization | `None` (disabled) | Permanently forbidden in HMM |
+
+### 6. Explicit Genesis Exclusions
+
+The following mechanisms are explicitly **excluded** from HIP-0008 genesis:
+
+- **Order-book integration**: No on-chain central limit order book or hybrid matching engine inside HMM.
+- **Volume fee discounts**: No tiered trader rebates or staked fee-discount schedules.
+- **Arbitrary quality pricing bonuses**: No subjective oracle multipliers applied to swap prices or LP fees (execution quality and slashing belong strictly to Proof of AI).
+- **Concentrated liquidity**: No tick-range position management in the genesis HMM primitive.
+- **Dynamic swap fees**: Swap fee is a fixed governance-bounded parameter (`30 bps` at genesis), never adjusted per block by volatility heuristics.
+- **Artificial token price stabilization**: No algorithmic pegging, protocol-minted buybacks, or bonding-curve floors inside HMM.
+- **Admin price overrides**: No privileged key may set, clamp, or override pool prices or scarcity quotes.
+- **Virtual or synthetic liquidity**: Every unit of liquidity in an HMM pool is backed 1:1 by real deposited token reserves.
+
+### 7. Canonical On-Chain Interface (`luxfi/standard`)
+
+The reference Solidity primitives live in `luxfi/standard`:
+
+- **`contracts/amm/AMMV2Pair.sol` / `AMMV2Factory.sol` / `AMMV2Router.sol`**: Canonical symmetric 50/50 constant-product two-asset pool (`xy = k`, `30 bps` LP fee, `MINIMUM_LIQUIDITY = 1000`, zero token minting).
+- **`contracts/amm/libraries/HMMMath.sol`**: Checked wide-integer (`Math.mulDiv`) swap quotes (`amountOut`, `amountIn`, `spotPrice`, `checkInvariant`) supporting parameterized `feeBps` and enforcing conservative rounding and `minAmountOut`.
+- **`contracts/ai/compute/ComputeScarcityPricing.sol`**: Checked integer implementation of $V(u) = -\ln(1 - u)$ providing `multiplierBps`, `spotPrice`, `effectivePrice` (with provider floor $P_{\min}$), hard rejection above `u_max = 95%`, and `reservationCost` exact integral pricing over $[u_1, u_2]$.
 
 ## Security Considerations
 
-### Resource Verification
-- Cryptographic proof of compute completion
-- Trusted Execution Environment (TEE) attestation
-- Slashing for false resource claims
+### Invariant and Arithmetic Safety
 
-### Price Manipulation Protection
-- Time-weighted average prices (TWAP)
-- Maximum price impact limits
-- Flash loan protection
+- All multiplication-division operations MUST use checked wide arithmetic (e.g., 512-bit `mulDiv`) to prevent intermediate overflow on large 18-decimal token reserves.
+- Swap output rounds down (`floor`) and required input rounds up (`ceil`), guaranteeing $(x + \Delta x_{\text{net}})(y - \Delta y) \ge xy$ across all valid inputs.
+- Swaps MUST enforce caller-supplied `minAmountOut` (or `maxAmountIn`) and transaction `deadline`.
 
-### Quality Assurance
-- Continuous performance monitoring
-- Automated quality scoring
-- Community reporting system
+### Minting Isolation and Solvency
+
+- HMM pools hold zero minting roles over `AI`, `SI`, or any reserve asset. Even a compromised router or pool integration cannot inflate token supply.
+- Stranding `MINIMUM_LIQUIDITY` shares on first deposit prevents inflation/donation attacks that manipulate initial share pricing.
+
+### Oracle and Congestion Resistance
+
+- Downstream pricing consumers MUST use the 30-minute TWAP window rather than instantaneous spot reserves, preventing single-block flash-loan price manipulation.
+- Enforcing `u_max = 95%` prevents unbounded price divergence near the pole $u \to 1$ and reserves capacity headroom against congestion denial-of-service.
+- Integral pricing over $[u_1, u_2]$ makes reservation cost additive under partitioning ($\text{Cost}(u_1 \to u_m) + \text{Cost}(u_m \to u_2) = \text{Cost}(u_1 \to u_2)$ up to 1-wei upward rounding), eliminating split-order arbitrage.
+
+### Governance Safety
+
+- All governable parameters (swap fee, protocol fee split, $u_*$, $u_{\max}$, TWAP window) sit behind a mandatory 48-hour DAO timelock so LPs and compute providers can inspect changes and exit before activation.
 
 ## References
 
-1. Uniswap v3 Whitepaper (Concentrated Liquidity)
-2. Render Network (Distributed GPU Compute)
-3. Akash Network (Decentralized Cloud)
-4. Ocean Protocol (Data Markets)
+1. [HIP-0000: Hanzo AI Architecture Framework](./hip-0000-hanzo-ai-architecture-framework.md)
+2. [HIP-0001: AI Coin - Hanzo's Native Currency](./hip-0001-ai-coin-hanzos-native-currency.md)
+3. [HIP-0020: Blockchain Node Standard](./hip-0020-blockchain-node-standard.md)
+4. Lux Standard Smart Contracts (`luxfi/standard`): `contracts/amm/AMMV2Pair.sol`, `contracts/amm/libraries/HMMMath.sol`, `contracts/ai/compute/ComputeScarcityPricing.sol`
 
 ## Copyright
 
