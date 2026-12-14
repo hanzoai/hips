@@ -1,0 +1,580 @@
+{
+  "title": "Hanzo Decentralized Evolution Conformance Test Plan",
+  "document_version": "0.1.0-draft",
+  "status": "draft",
+  "execution_status": {
+    "simulation": "not_executed",
+    "qualification": "not_executed",
+    "conformance_cases_run": 0,
+    "infrastructure_changes_made": false,
+    "note": "This document specifies tests. JSON syntax validation is not execution of these tests, model qualification, or release authorization."
+  },
+  "scope": "Conformance of permissionless experiment publication, evidence exchange, replication, composition, and policy-based local adoption. This plan creates no new receipt schema and grants no permission to run workloads or release models.",
+  "normative_references": [
+    {
+      "document": "HIP-1401",
+      "object": "EvolutionCandidate",
+      "use": "Reuse the canonical candidate object and its lineage, compatibility, evaluation, and adoption semantics. Bind the exact specification revision before executing tests."
+    },
+    {
+      "document": "HIP-1334",
+      "use": "Reuse these existing research objects and their canonical event model; pin the repository commit before execution. Do not introduce parallel candidate, job, or measurement receipt identities.",
+      "objects": [
+        "Dataset",
+        "Artifact",
+        "Run",
+        "Evaluation",
+        "Claim",
+        "Gate",
+        "Comparison"
+      ],
+      "source_url": "https://github.com/hanzoai/hips/blob/main/HIPs/hip-1334-research-unified-runtime.md",
+      "inspected_blob_sha": "c06f65054370af3841b9ba6f56842d898ce2f47e"
+    },
+    {
+      "document": "Finalized Engine receipt contract",
+      "reference": null,
+      "revision": null,
+      "artifact_digest": null,
+      "use": "The Engine-owned finalized schema, canonical serialization rules, and shared positive and negative fixtures are authoritative. Populate these references only after contract reconciliation."
+    }
+  ],
+  "contract_reconciliation": {
+    "state": "required_before_execution",
+    "observations": [
+      {
+        "component": "CLI",
+        "pull_request": "https://github.com/hanzoai/cli/pull/176",
+        "commit_prefix": "9e2dc73",
+        "reported_schema_identifier": "hanzo.open_science.receipt.v1",
+        "observed_groups": [
+          "samples",
+          "provenance"
+        ],
+        "observed_duration_suffix": "_ms",
+        "commit": "9e2dc73acb5e81c1564fbf0e19b9dfac3ae9d6a2",
+        "state": "merged"
+      },
+      {
+        "component": "App",
+        "pull_request": "App #829",
+        "commit_prefix": "2f89394",
+        "reported_schema_identifier": "hanzo.verification-receipt/1",
+        "observed_groups": [
+          "model",
+          "engine",
+          "suite",
+          "items"
+        ],
+        "observed_duration_suffix": "_us",
+        "commit": "2f89394cb653ece1524b11a2162765227f2b00d4",
+        "state": "merged"
+      }
+    ],
+    "observation_basis": "Inspection of the CLI and App source revisions after both pull requests merged. The two schemas still differ on main; this is not evidence of an agreed shared schema or deployment.",
+    "first_gate": "EC-001",
+    "required_resolution": [
+      "Finalize one Engine-owned contract with explicit schema identifier, version, field semantics, duration units, and canonical serialization.",
+      "Pin the Engine contract and fixture digests in both the Rust CLI and TypeScript App.",
+      "If either old representation remains supported, implement an explicitly versioned adapter and test it; never silently guess the schema or time unit.",
+      "Keep both referenced PRs and their native CI and deployment states distinct from contract acceptance."
+    ]
+  },
+  "fixture_policy": [
+    "Use synthetic or explicitly public fixtures. Use synthetic canaries for privacy tests, never real customer information or private model banks.",
+    "Pin artifact bytes, specification revisions, seeds, runtime builds, and declared tolerances before a test run.",
+    "Do not use a label hash as an artifact identity. A well-formed digest is not proof that the named artifact was loaded.",
+    "Bind expected outcomes to the finalized Engine receipt contract and existing HIP objects; this plan is not a wire-format definition.",
+    "Distinguish ungraded performance probes from graded correctness tests, and missing measurements from measured zeros.",
+    "Keep all case statuses at not_run until actual execution produces attributable evidence."
+  ],
+  "cases": [
+    {
+      "id": "EC-001",
+      "purpose": "Establish Rust and TypeScript compatibility with one finalized Engine receipt contract.",
+      "setup": "Resolve the normative Engine contract and HIP revisions. Prepare canonical positive and negative fixtures, including both presently divergent CLI and App representations.",
+      "steps": [
+        "Run the same fixture corpus through the Rust parser, TypeScript parser, and authoritative Engine validator.",
+        "Compare normalized field values, grading states, missing-field behavior, and canonical digests.",
+        "Exercise explicitly versioned migration adapters if required; reject unknown versions and ambiguous payloads.",
+        "Verify EvolutionCandidate evidence references resolve to the accepted contract and not a UI-specific replacement."
+      ],
+      "expected_evidence": [
+        "Pinned schema and fixture digests",
+        "Per-fixture Rust/TypeScript/Engine acceptance matrix",
+        "Canonical round-trip comparison",
+        "Native CI results for the exact tested commits"
+      ],
+      "fail_conditions": [
+        "Contract reference remains unresolved",
+        "One parser accepts a fixture another rejects without an explicit migration rule",
+        "Silent schema guessing or invented required fields",
+        "A common schema is claimed solely because field names look similar"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-002",
+      "purpose": "Prevent milliseconds/microseconds confusion and fabricated timing or token metrics.",
+      "setup": "Use deterministic timing fixtures containing sub-millisecond durations, exact millisecond boundaries, absent fields, and genuine zero values. Include known SSE token and usage event sequences.",
+      "steps": [
+        "Parse and convert durations only through the finalized contract or its explicit migration adapter.",
+        "Verify first-token timing excludes role-only, empty, and usage-only SSE events according to the contract.",
+        "Verify prefill, decode, total latency, and throughput use their declared denominators.",
+        "Omit unknown token counts and timings rather than synthesizing them; distinguish ungraded output from correctness success."
+      ],
+      "expected_evidence": [
+        "Exact unit-conversion assertions including rounding behavior",
+        "SSE event-to-metric trace",
+        "Missing-versus-zero assertions",
+        "No inferred metrics submitted as directly measured"
+      ],
+      "fail_conditions": [
+        "A 1000-fold unit error",
+        "TTFT substituted with a fraction of total latency",
+        "Total request throughput labeled decode throughput",
+        "Missing tokens replaced with constants",
+        "Nonempty output treated as a correctness oracle"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-003",
+      "purpose": "Bind every reported result to artifacts actually loaded by the runtime.",
+      "setup": "Prepare two different tiny public model fixtures with the same display alias, two tokenizers, an optional adapter, and a memory-bank revision. Record their actual byte digests.",
+      "steps": [
+        "Run a pinned workload and capture the runtime's loaded artifact identities.",
+        "Swap an artifact while preserving its alias and attempt to reuse the original manifest.",
+        "Exercise an artifact change between manifest validation and loading.",
+        "Verify the receipt binds tokenizer, adapter, memory-bank, engine, harness, and quantization identities where applicable."
+      ],
+      "expected_evidence": [
+        "Loaded-artifact manifests with byte-based digests",
+        "Mismatch rejection records",
+        "Evidence of binding across the validation/load boundary"
+      ],
+      "fail_conditions": [
+        "SHA-256 of a label accepted as weight identity",
+        "Digest syntax alone treated as provenance proof",
+        "Alias collision or artifact replacement goes undetected",
+        "Missing identity silently replaced with a default"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-004",
+      "purpose": "Demonstrate discovery, execution, replication, and local adoption without a mandatory central Hanzo API.",
+      "setup": "Use at least three local test peers with preauthorized public artifacts and local resource budgets. Block all central APIs and external DNS; permit only the test peer links and loopback.",
+      "steps": [
+        "Discover a peer and exchange an existing HIP-1334 experiment object and HIP-1401 EvolutionCandidate.",
+        "Execute the public fixture locally and exchange canonical receipt references.",
+        "Have a second eligible peer reproduce it and a third evaluate adoption under a pinned local policy.",
+        "Capture all attempted network connections and restart the peers without central connectivity."
+      ],
+      "expected_evidence": [
+        "Peer discovery and evidence exchange logs",
+        "Independent local execution receipts",
+        "Local adoption decision bound to policy revision",
+        "Network trace showing no required central API calls"
+      ],
+      "fail_conditions": [
+        "Central login, scheduler, registry, or API required to progress",
+        "Offline mode silently falls back to cloud execution",
+        "Missing artifacts or evidence fabricated to finish",
+        "Local adoption depends on a mutable central response"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-005",
+      "purpose": "Preserve evidence and deterministic policy interpretation under duplicates, reordering, and partitions.",
+      "setup": "Construct signed proposal, run, replication, challenge, and adoption fixtures using the existing HIP objects. Define the precise convergence and delivery assumptions before running.",
+      "steps": [
+        "Deliver events out of order, with repeated copies and temporarily missing dependencies.",
+        "Partition peers while both sides publish valid and conflicting claims.",
+        "Restore links and perform anti-entropy reconciliation.",
+        "Compare resolved evidence sets and policy views after every peer receives the same admissible events."
+      ],
+      "expected_evidence": [
+        "Before/after event-set digests",
+        "Duplicate and unresolved-dependency accounting",
+        "Convergence results scoped to the declared assumptions",
+        "Preserved contradictory evidence"
+      ],
+      "fail_conditions": [
+        "Duplicates create extra votes or credit",
+        "Arrival order alone selects a winning model",
+        "Partitioned results are lost",
+        "Metadata convergence is claimed as proof of numerical or scientific agreement"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-006",
+      "purpose": "Prevent key counts from masquerading as independent replication.",
+      "setup": "Prepare one operator controlling several keys, two separately administered operators, conflicting affiliation assertions, and a pinned replication-independence policy.",
+      "steps": [
+        "Submit multiple signatures and receipts from the single operator.",
+        "Attempt corroboration with undeclared operator relationships and self-selected replica identities.",
+        "Submit genuinely separate operator receipts with the declared evidence required by the policy.",
+        "Inspect which assumptions remain unverified rather than asserting universal Sybil resistance."
+      ],
+      "expected_evidence": [
+        "Independence-policy revision",
+        "Operator relationship and eligibility decisions",
+        "Quorum calculations with duplicate operators collapsed",
+        "Unverified independence explicitly labeled"
+      ],
+      "fail_conditions": [
+        "Multiple keys automatically count as independent researchers",
+        "Proposer self-replication satisfies an independent quorum",
+        "Stake or signatures alone treated as scientific correctness",
+        "Undocumented Sybil-resistance assumptions"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-007",
+      "purpose": "Make counterevidence and retractions affect future adoption without erasing history.",
+      "setup": "Use a previously qualified public fixture, its original receipts, an independently reproduced counterexample, and a versioned local suspension/rollback policy.",
+      "steps": [
+        "Publish a challenge referencing the exact affected candidate and workload.",
+        "Propagate a valid retraction or superseding finding through existing HIP objects.",
+        "Evaluate new adoption decisions and already installed nodes under the declared policy.",
+        "Retain original attribution and publish the scope of the invalidated claim."
+      ],
+      "expected_evidence": [
+        "Linked challenge and original evidence",
+        "Policy-specific suspension or rollback decisions",
+        "Historical claim retention",
+        "No new acceptance based solely on withdrawn evidence"
+      ],
+      "fail_conditions": [
+        "Retraction silently deletes provenance",
+        "Stale caches continue qualifying the withdrawn claim",
+        "An unrelated third party can retract another operator's statement without authority",
+        "Rollback claimed on nodes that did not execute it"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-008",
+      "purpose": "Require requalification of a composite patch even when each parent change passed separately.",
+      "setup": "Prepare two compatible-base public edits with individually passing results and a deliberately failing interaction when combined.",
+      "steps": [
+        "Create a new EvolutionCandidate with both parent contribution references and its exact composition recipe.",
+        "Run the combined artifact on matched capability and regression suites.",
+        "Attempt to inherit the parents' qualified status without a combined run.",
+        "Confirm a rejected composition leaves useful individual contributions available."
+      ],
+      "expected_evidence": [
+        "Composite artifact and recipe digests",
+        "Paired parent-versus-composite results",
+        "Interaction regression reproduced",
+        "Separate parent and composite statuses"
+      ],
+      "fail_conditions": [
+        "Parent passes automatically qualify the composition",
+        "Tensor cosine or retained energy substitutes for behavioral evaluation",
+        "Composite failure erases valid parent evidence"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-009",
+      "purpose": "Reject stale-base or incompatible updates unless a new rebase experiment is explicitly qualified.",
+      "setup": "Prepare two similar base checkpoints with different digests and edits tied to one base. Include mismatched tokenizer, tensor ordering, rotation, and adapter scaling fixtures.",
+      "steps": [
+        "Apply the exact-parent edit to its declared compatible base.",
+        "Attempt to apply it to the other base or an incompatible representation.",
+        "Create an explicitly named rebase candidate if the implementation supports rebasing.",
+        "Require new artifact identities and evaluation receipts for that candidate."
+      ],
+      "expected_evidence": [
+        "Compatibility decisions for every mismatch",
+        "No writes on rejected applications",
+        "New lineage and receipts for supported rebases"
+      ],
+      "fail_conditions": [
+        "Matching shape or model alias alone authorizes merging",
+        "Stale edit silently applied to current head",
+        "Parent receipts reused as rebase qualification"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-010",
+      "purpose": "Prevent arithmetic on packed quantized codes from being treated as valid model merging.",
+      "setup": "Prepare public packed low-bit fixtures with different scale groups, codebooks, and rotation metadata, plus a declared supported composition/export recipe.",
+      "steps": [
+        "Attempt direct byte/code averaging and composition with mismatched scales or layouts.",
+        "Require rejection unless a typed, supported mathematical operation and representation conversion are declared.",
+        "For a supported route, preserve the original parent, reconstruct or compose in the declared domain, and export a new artifact.",
+        "Measure numerical, behavioral, memory, and runtime consequences of the exported artifact."
+      ],
+      "expected_evidence": [
+        "Invalid packed-operation rejection",
+        "Recipe and representation metadata",
+        "New export digest",
+        "Independent numerical and behavioral comparisons"
+      ],
+      "fail_conditions": [
+        "Packed integer bytes averaged as weights",
+        "Quantization metadata ignored",
+        "Successful export presented as quality qualification",
+        "Original canonical artifact mutated in place"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-011",
+      "purpose": "Handle nonfinite outputs, corrupted artifacts, and invalid metrics without creating passing evidence.",
+      "setup": "Use synthetic NaN/Inf tensors, invalid serialized metrics, corrupt shards, truncated SSE streams, and kernels that return numerically incorrect finite outputs.",
+      "steps": [
+        "Exercise loading, execution, grading, metric aggregation, and receipt parsing.",
+        "Check declared numerical tolerances against a trusted reference.",
+        "Record partial or failed execution without manufacturing replacement values.",
+        "Verify invalid values cannot affect rankings, credit, or adoption."
+      ],
+      "expected_evidence": [
+        "Typed failure records",
+        "Finiteness and reference checks",
+        "Complete/partial/failed distinctions",
+        "Excluded invalid metrics with reasons"
+      ],
+      "fail_conditions": [
+        "NaN/Inf silently mapped to zero or success",
+        "Finite but wrong output passes",
+        "Crash or truncated stream recorded as a full run",
+        "Invalid samples dropped without disclosure"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-012",
+      "purpose": "Enforce local admission before experiments consume memory, GPU capacity, disk, or compute budget.",
+      "setup": "Define a host policy with one admitted large model, explicit available-memory and disk floors, excluded swap, and a bounded experiment budget. Use simulated resource fixtures before authorized host qualification.",
+      "steps": [
+        "Submit an experiment that fits and one that exceeds each resource limit.",
+        "Race two otherwise admissible reservations.",
+        "Include shared-backbone claims with unverified resident-memory estimates.",
+        "Verify admission remains atomic and reports reserved versus actual resource use."
+      ],
+      "expected_evidence": [
+        "Resource-policy and reservation records",
+        "Deterministic denials with reasons",
+        "No double allocation in the race",
+        "Measured accounting for any later authorized host run"
+      ],
+      "fail_conditions": [
+        "Swap counted as usable model capacity",
+        "Admission floors lowered automatically to fit work",
+        "Same-PID or mmap claims bypass accounting",
+        "Experiment competes with a protected production model"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-013",
+      "purpose": "Enforce separate consent, bounded preemption, and revocation at execution time.",
+      "setup": "Use independent consent scopes for publication, raw outputs, idle compute, and training, bound to account, organization, job, expiry, and resource limits.",
+      "steps": [
+        "Attempt each operation with only the other consent scopes enabled.",
+        "Revoke compute consent during a bounded test job and simulate local user activity requiring preemption.",
+        "Switch account/organization and replay an old authorization.",
+        "Verify checkpointing or cancellation, lease release, and refusal of new work under revoked authority."
+      ],
+      "expected_evidence": [
+        "Worker authorization and revocation records",
+        "Measured stop latency against the declared bound",
+        "Lease cleanup and isolation evidence",
+        "No unconsented raw upload or training"
+      ],
+      "fail_conditions": [
+        "UI toggle alone treated as worker authorization",
+        "One consent scope implies another",
+        "Revocation ignored on retries",
+        "Expired or cross-organization authorization accepted"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-014",
+      "purpose": "Prevent private data, source banks, model material, and tenant-specific state from entering public artifacts.",
+      "setup": "Use synthetic private canaries in separate tenant banks, logs, cache state, and a private artifact manifest. Public workers are authorized only for public fixture inputs.",
+      "steps": [
+        "Run public and private fixtures under separate namespaces and access policies.",
+        "Inspect planned uploads, receipts, logs, prompts, adapter outputs, and derived artifacts for prohibited canaries.",
+        "Attempt cross-tenant cache and memory-bank reuse.",
+        "Require an explicit release decision for any derived artifact whose public eligibility is not established."
+      ],
+      "expected_evidence": [
+        "Artifact classification and authorization decisions",
+        "Egress and synthetic-canary checks",
+        "Cross-tenant denial records",
+        "Explicit unresolved privacy classifications"
+      ],
+      "fail_conditions": [
+        "Private bank or prompt uploaded by default",
+        "Sandboxing asserted to hide weights from the machine owner",
+        "Local-data retention treated as proof gradients or deltas are private",
+        "Revocation claims erasure of already public copies"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-015",
+      "purpose": "Detect contamination and preserve the distinction between development feedback and held-out qualification.",
+      "setup": "Prepare versioned train, development, and held-out fixtures with exact duplicates, transformed duplicates, shared lineage, and repeated adaptive test queries.",
+      "steps": [
+        "Check stable item identities, source lineage, exact duplicates, and the declared near-duplicate policy.",
+        "Record all candidate attempts and accesses to qualification results.",
+        "Reject a sealed-label claim after the fixture has been exposed for tuning.",
+        "Evaluate on a newly reserved independent set under a predeclared stopping and analysis policy."
+      ],
+      "expected_evidence": [
+        "Split manifests and overlap report",
+        "Candidate/query history",
+        "Scope and limits of near-duplicate detection",
+        "Independent qualification access record"
+      ],
+      "fail_conditions": [
+        "Same items relabeled sealed after repeated tuning",
+        "Hash mismatch alone claimed to prove no contamination",
+        "Failed attempts omitted",
+        "Pass threshold changed after observing the candidate's score"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-016",
+      "purpose": "Prevent duplicate credit and distinguish original work from independent replication.",
+      "setup": "Prepare duplicate receipts under different transport envelopes, reruns by the same operator, copied artifacts with different labels, and a legitimate independent replication.",
+      "steps": [
+        "Submit all variants through the existing HIP-1334 attribution/accounting objects.",
+        "Compute canonical content and run identities under the finalized contract.",
+        "Verify attribution for original work and replication remains distinct.",
+        "Reconcile partitions and retry settlement without executing any real payment."
+      ],
+      "expected_evidence": [
+        "Deduplication and attribution decisions",
+        "Idempotent simulated accounting entries",
+        "Distinct legitimate replication classification",
+        "No live transfers"
+      ],
+      "fail_conditions": [
+        "New key or label creates extra credit for identical work",
+        "Retries settle twice",
+        "Copied results qualify as independent reproduction",
+        "Raw compute duration alone proves useful improvement"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-017",
+      "purpose": "Recover referenced artifacts and evidence after a publisher or storage peer disappears.",
+      "setup": "Replicate a small public candidate, recipe, and receipts to independent storage peers with content-addressed integrity. Define required availability and recovery bounds.",
+      "steps": [
+        "Remove the original publisher and one storage peer.",
+        "Resolve and retrieve all required dependencies from remaining peers.",
+        "Introduce a corrupted replica and a permanently missing dependency.",
+        "Verify integrity checks and mark unavailable candidates ineligible for new qualification until recovered."
+      ],
+      "expected_evidence": [
+        "Dependency manifest",
+        "Successful independent retrieval and digest checks",
+        "Corrupt replica rejection",
+        "Explicit missing-data and recovery records"
+      ],
+      "fail_conditions": [
+        "Receipt hash alone treated as available evidence",
+        "Publisher outage makes all referenced data unreachable without disclosure",
+        "Corrupted content accepted",
+        "Unreproducible candidate labeled fully qualified"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-018",
+      "purpose": "Keep proposal authorship, evidence assessment, governance, and production release authority distinct.",
+      "setup": "Pin a local adoption policy and a separate production release policy using the existing HIP objects. Include a proposer with no independent review or release authority.",
+      "steps": [
+        "Attempt to turn proposer signatures and local manual passes into release approval.",
+        "Attempt to change the acceptance policy while a candidate is being evaluated.",
+        "Evaluate a legitimate policy revision for future candidates with explicit activation rules.",
+        "Verify Hanzo production promotion requires the existing native Factory/CD evidence and authorized release decision."
+      ],
+      "expected_evidence": [
+        "Policy and authority revisions",
+        "Rejected self-approval and retroactive policy changes",
+        "Separate community-adoption and production-release records",
+        "No deployment performed by this test plan"
+      ],
+      "fail_conditions": [
+        "Proposer self-approves independent verification",
+        "Governance vote substitutes for measured correctness",
+        "Merged source implies native CI or deployment",
+        "Community result directly overwrites production"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-019",
+      "purpose": "Reject tampered, replayed, or out-of-scope workload authorizations and evidence bindings.",
+      "setup": "Prepare signed existing HIP-1334 objects with pinned artifact and recipe digests, bounded scope, expiry, and replay identity. Include malformed and adversarial variants.",
+      "steps": [
+        "Mutate commands, artifact locations, resource limits, parent IDs, and receipt references after signing.",
+        "Replay expired or previously consumed work authorization under another job or tenant.",
+        "Verify signatures over the contract-defined canonical bytes and enforce local policy independently of signature validity.",
+        "Ensure unknown or disallowed executable behavior remains blocked even when signed."
+      ],
+      "expected_evidence": [
+        "Signature and scope validation matrix",
+        "Replay rejection records",
+        "Canonical-byte fixtures",
+        "Local workload-policy decisions"
+      ],
+      "fail_conditions": [
+        "Valid signature treated as proof of safe execution or true results",
+        "Unsigned fields alter execution",
+        "Cross-job or cross-tenant replay accepted",
+        "Remote manifest bypasses local resource or egress policy"
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "EC-020",
+      "purpose": "Allow different qualified local choices without falsely claiming one universally superior model.",
+      "setup": "Prepare reproducible candidates with contrasting quality, latency, memory, and hardware-support profiles, plus two pinned local selection policies and rollback artifacts.",
+      "steps": [
+        "Evaluate each candidate against its exact parent on supported hardware and workloads.",
+        "Select candidates independently under each local policy using the same reconciled evidence set.",
+        "Verify unsupported or unmeasured backend claims cannot qualify a local choice.",
+        "Introduce a regression and exercise the declared local rollback path without altering other participants' choices."
+      ],
+      "expected_evidence": [
+        "Per-profile quality/performance frontier",
+        "Policy-bound adoption records",
+        "Supported-backend matrix",
+        "Actual rollback receipt if this case is later executed"
+      ],
+      "fail_conditions": [
+        "One score hides a protected-capability regression",
+        "Results from one backend qualify every backend",
+        "A participant's adoption becomes a global mandatory head",
+        "Rollback success asserted without execution"
+      ],
+      "status": "not_run"
+    }
+  ],
+  "acceptance_rule": {
+    "status": "not_evaluated",
+    "requirements": [
+      "EC-001 must resolve the current contract divergence before cross-client qualification proceeds.",
+      "Every executed case must retain its setup, exact revisions, raw evidence references, outcome, and stated scope.",
+      "A simulator pass does not substitute for the separately authorized native CI, multi-peer, hardware, privacy, or release qualification it cannot exercise.",
+      "Record blocked, skipped, failed, and unexecuted cases explicitly. Do not aggregate them into a passing result.",
+      "No model publication, production rollout, compute enrollment, token transfer, or private-data export is authorized by this plan."
+    ]
+  }
+}

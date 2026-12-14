@@ -321,6 +321,11 @@ No OSS binary in `hanzoai` may require commercial cloud connectivity to run priv
 - [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) — Hanzo Mesh — Collective Intelligence Civilization, Universal Decentralized Deployment & DAO Operating Architecture
 - Canonical pricing policy (`hanzoai/plans`, `pricing-policy.json`) — 20% idle resource resale share and 20% Hanzo Open Source Fund
 
+## Extended by HIP-1478
+
+[HIP-1478](./hip-1478-federated-leaderless-model-evolution.md) adds a locally authorized public peer mode for open research that does not require a live `api.hanzo.ai` request. It is separate from the IAM-managed commercial enrollment specified here, which is unchanged. Consent, quotas, pause and revocation in this HIP apply to both modes.
+
+
 ## Copyright
 
 Released under CC0 1.0 Universal Public Domain Dedication.

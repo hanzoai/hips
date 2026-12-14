@@ -179,6 +179,11 @@ Separating exploratory runs from pre-registered confirmatory runs prevents silen
 - HIP-1401 — Evolutionary Candidate & Population Protocol
 - HIP-1402 — Hanzo XP — Verified Contribution Protocol
 
+## Extended by HIP-1478
+
+[HIP-1478](./hip-1478-federated-leaderless-model-evolution.md) allows multiple independent research controllers and evaluators for public campaigns, and requires that a campaign survive the loss of any single controller or central service. A controller cannot replace the evaluator or permissions judging its own experiment.
+
+
 ## Copyright
 
 Released under CC0 1.0 Universal Public Domain Dedication.
