@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 167 |
-| C++ | 1 | 2 | 0 | 368 |
-| Rust | 10 | 31 | 1 | 329 |
+| Go | 148 | 52 | 4 | 168 |
+| C++ | 1 | 2 | 0 | 369 |
+| Rust | 10 | 31 | 1 | 330 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -415,6 +415,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1473](./HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, U... | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1474](./HIPs/hip-1474-canonical-ecosystem-architecture-product-status-map.md) | Canonical Ecosystem Architecture and Product-Status Map | Standards Track | Core | Draft | - | - | - |
 | [HIP-1475](./HIPs/hip-1475-opt-in-compute-sharing.md) | Opt-In Compute Sharing — Voluntary Pools, Confidenti... | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1478](./HIPs/hip-1478-federated-leaderless-model-evolution.md) | Federated, Leaderless Model Evolution | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | Cross-Chain Proof-of-AI Emission and A-Chain Attesta... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veS... | Standards Track | Core | Draft | - | - | - |
 
