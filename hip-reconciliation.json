@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:fbb5e2808e4c9563e060e6420e98602bf7167782e3b27a12cb40acee84696e5a",
+    "digest": "sha256:17415be45eb4ea03000ab830ec138ef34f7cea9ebb6eccbe9aae96dbe5926320",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 371,
+    "hip_count": 376,
     "status": {
-      "Draft": 118,
+      "Draft": 123,
       "Final": 236,
       "Living": 17
     },
@@ -20,15 +20,15 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 351
+      "Standards Track": 356
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 58,
+      "Core": 59,
       "Cryptography": 7,
       "Governance": 14,
-      "Infrastructure": 106,
+      "Infrastructure": 110,
       "Interface": 56,
       "Meta": 4,
       "Operator": 17,
@@ -36,7 +36,7 @@
       "Security": 16
     },
     "architecture_assignment": {
-      "category-inference": 274,
+      "category-inference": 279,
       "domain-mapping": 45,
       "master-anchor": 52
     },
@@ -44,8 +44,8 @@
       "application-environment": 90,
       "coordination": 18,
       "economic-production": 39,
-      "execution": 131,
-      "hanzo": 62,
+      "execution": 135,
+      "hanzo": 63,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -53,27 +53,27 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 52,
+        "partial": 53,
         "shipped": 148,
-        "unassessed": 167
+        "unassessed": 171
       },
       "cpp": {
         "partial": 2,
         "shipped": 1,
-        "unassessed": 368
+        "unassessed": 373
       },
       "rust": {
         "none": 1,
-        "partial": 31,
+        "partial": 32,
         "shipped": 10,
-        "unassessed": 329
+        "unassessed": 333
       }
     },
-    "outstanding_review_hips": 371,
+    "outstanding_review_hips": 376,
     "targeted_review_issues": 49,
     "material_discrepancy_count": 15,
-    "dangling_reference_ids": 15,
-    "dangling_reference_occurrences": 29,
+    "dangling_reference_ids": 14,
+    "dangling_reference_occurrences": 27,
     "dependency_cycle_count": 2,
     "dependency_cycle_hips": 35,
     "legacy_term_candidate_hips": 7
@@ -93,8 +93,7 @@
       "HIP-1070": 1,
       "HIP-1071": 1,
       "HIP-1300": 1,
-      "HIP-1328": 4,
-      "HIP-1478": 2
+      "HIP-1328": 4
     },
     "dependency_cycles": [
       {
@@ -955,7 +954,7 @@
     {
       "hip": "HIP-0008",
       "file": "HIPs/hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md",
-      "title": "HMM (Hanzo Market Maker) - Native DEX for AI Compute Resources",
+      "title": "HMM (Hamiltonian Market Maker) - Constant-Product Exchange and Compute Scarcity Pricing",
       "status": "Final",
       "type": "Standards Track",
       "category": "Core",
@@ -979,13 +978,13 @@
         "status": "unassessed",
         "applicability": "unassessed",
         "section_candidates": {
-          "architecture": true,
+          "architecture": false,
           "terminology": false,
-          "motivation": false,
+          "motivation": true,
           "scope": false,
           "ownership": false,
           "dependencies": false,
-          "interfaces": false,
+          "interfaces": true,
           "semantics": false,
           "state": false,
           "events": false,
@@ -994,23 +993,22 @@
           "security": true,
           "privacy": false,
           "reliability": false,
-          "performance": true,
-          "economics": true,
+          "performance": false,
+          "economics": false,
           "compatibility": false,
           "testing": false,
           "implementation": false,
           "documentation": false,
           "editorial": false,
           "licensing": false,
-          "governance": false
+          "governance": true
         },
         "missing_section_candidates": [
+          "architecture",
           "terminology",
-          "motivation",
           "scope",
           "ownership",
           "dependencies",
-          "interfaces",
           "semantics",
           "state",
           "events",
@@ -1018,13 +1016,14 @@
           "permissions",
           "privacy",
           "reliability",
+          "performance",
+          "economics",
           "compatibility",
           "testing",
           "implementation",
           "documentation",
           "editorial",
-          "licensing",
-          "governance"
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []
@@ -29400,8 +29399,7 @@
       ],
       "dependency_cycle": null,
       "dangling_references": [
-        "HIP-1328",
-        "HIP-1478"
+        "HIP-1328"
       ],
       "review": {
         "status": "unassessed",
@@ -29460,8 +29458,7 @@
             "owner": "Doc",
             "task_plane": "tasks",
             "references": [
-              "HIP-1328",
-              "HIP-1478"
+              "HIP-1328"
             ]
           }
         ]
@@ -29723,6 +29720,255 @@
       }
     },
     {
+      "hip": "HIP-1476",
+      "file": "HIPs/hip-1476-unified-rust-agent-runtime-and-zen7-native-execution.md",
+      "title": "Unified Rust Agent Runtime, Shell-First Execution, and Zen 7 Native Weights",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0015",
+        "HIP-0300",
+        "HIP-1343",
+        "HIP-1414",
+        "HIP-1474"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": true,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": false,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1477",
+      "file": "HIPs/hip-1477-mcp-mesh-device-agent-onboarding-and-earning.md",
+      "title": "MCP Mesh Onboarding — Unified Device & Agent Linking, Zero-Trust Fabric, and Opt-In Earning",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0026",
+        "HIP-0041",
+        "HIP-0095",
+        "HIP-0096",
+        "HIP-0102",
+        "HIP-0135",
+        "HIP-0300",
+        "HIP-1000",
+        "HIP-1146",
+        "HIP-1173",
+        "HIP-1325",
+        "HIP-1343",
+        "HIP-1350",
+        "HIP-1472",
+        "HIP-1473",
+        "HIP-1475",
+        "HIP-1476",
+        "HIP-1479"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1478",
+      "file": "HIPs/hip-1478-federated-leaderless-model-evolution.md",
+      "title": "Federated, Leaderless Model Evolution",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-1334",
+        "HIP-1401",
+        "HIP-1403",
+        "HIP-1472",
+        "HIP-1473",
+        "HIP-1475"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": true,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": true,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": true,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "dependencies",
+          "interfaces",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "documentation",
+          "editorial",
+          "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
       "hip": "HIP-1479",
       "file": "HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md",
       "title": "Cross-Chain Proof-of-AI Emission and A-Chain Attestation",
@@ -29868,6 +30114,181 @@
           "documentation",
           "editorial",
           "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1481",
+      "file": "HIPs/hip-1481-factory-coordination-plane.md",
+      "title": "Factory Coordination Plane — One Queue, Supersession, Cancel and Human Gates",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0036",
+        "HIP-0119",
+        "HIP-1452",
+        "HIP-1472",
+        "HIP-1478"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1482",
+      "file": "HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md",
+      "title": "Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0020",
+        "HIP-0068",
+        "HIP-0117",
+        "HIP-0119",
+        "HIP-0120",
+        "HIP-0125",
+        "HIP-0128",
+        "HIP-0132",
+        "HIP-0135",
+        "HIP-0401",
+        "HIP-0402",
+        "HIP-0403",
+        "HIP-0405",
+        "HIP-0520",
+        "HIP-1165",
+        "HIP-1232",
+        "HIP-1240",
+        "HIP-1324",
+        "HIP-1341",
+        "HIP-1479"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": true,
+          "state": true,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": true,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "performance",
+          "economics",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
         ],
         "terminology_candidates": [],
         "issues": []
