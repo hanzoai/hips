@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:91daf26b74cc59cd3d706ddc7b53c22a6eeb6ab1e54ce18de5b3af5f40c563c6",
+    "digest": "sha256:ce061f22a3ba5c991bd1aae7d954fd37b323e16543df33c49257c54a9df56ead",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 377,
+    "hip_count": 378,
     "status": {
-      "Draft": 124,
+      "Draft": 125,
       "Final": 236,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 357
+      "Standards Track": 358
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 60,
+      "Core": 61,
       "Cryptography": 7,
       "Governance": 14,
       "Infrastructure": 110,
@@ -36,7 +36,7 @@
       "Security": 16
     },
     "architecture_assignment": {
-      "category-inference": 280,
+      "category-inference": 281,
       "domain-mapping": 45,
       "master-anchor": 52
     },
@@ -45,7 +45,7 @@
       "coordination": 18,
       "economic-production": 39,
       "execution": 135,
-      "hanzo": 64,
+      "hanzo": 65,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -53,23 +53,23 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 54,
+        "partial": 55,
         "shipped": 148,
         "unassessed": 171
       },
       "cpp": {
-        "partial": 3,
+        "partial": 4,
         "shipped": 1,
         "unassessed": 373
       },
       "rust": {
         "none": 1,
-        "partial": 33,
+        "partial": 34,
         "shipped": 10,
         "unassessed": 333
       }
     },
-    "outstanding_review_hips": 377,
+    "outstanding_review_hips": 378,
     "targeted_review_issues": 49,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -30366,6 +30366,90 @@
           "performance",
           "economics",
           "compatibility",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1484",
+      "file": "HIPs/hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md",
+      "title": "Joint Multi-Client Protocol Interoperability, VM ABI, and Conformance",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "partial",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0020",
+        "HIP-0024",
+        "HIP-0114",
+        "HIP-0119",
+        "HIP-0120",
+        "HIP-0125",
+        "HIP-1020",
+        "HIP-1479",
+        "HIP-1482"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
           "documentation",
           "editorial",
           "licensing",
