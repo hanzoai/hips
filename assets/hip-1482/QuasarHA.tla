@@ -23,6 +23,7 @@ CONSTANTS ReadMode      \* "ReadIndex" | "Lease" | "Unsafe" (Unsafe = negative c
 CONSTANTS AllowDrop     \* BOOLEAN
 CONSTANTS SessionDedupe \* BOOLEAN (FALSE = negative control)
 CONSTANTS Skew, LeaseDur, Margin, MaxNow
+CONSTANTS Reads        \* BOOLEAN: clients issue the read after their write (FALSE = slice without reads)
 CONSTANTS Candidates   \* servers whose election timer may fire (a slice bound; Server = unrestricted)
 
 Follower == "F"
@@ -327,7 +328,7 @@ ClientRecvAck(c) ==
 
 \* ------------------------------------------------------------- clients (reads)
 ClientInvokeRead(c) ==
-  /\ cphase[c] = 1
+  /\ Reads /\ cphase[c] = 1
   /\ cphase' = [cphase EXCEPT ![c] = 2]
   /\ cunk' = [cunk EXCEPT ![c] = FALSE]
   /\ floorW' = [floorW EXCEPT ![c] = ackedW]

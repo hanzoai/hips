@@ -108,6 +108,47 @@ The pair `lease_margin0` / `lease_margin4` differs only in `Margin`, and the scr
 - Loss is off in the exhaustive runs, by the argument above, and on in `QuasarHA_drop.cfg`.
 - Not modeled: snapshots, membership change, real clock rates (a bounded offset `Skew` stands in), TLS, storage faults, liveness.
 
+## 5a. Compositional checking: which slice discharges what, and when composition is sound
+
+The full model is too large to check exhaustively at the requested bounds (attempts on evo, dgx and a 64 GB workstation, below), so it is split into slices. **None of the slices completed**; the slice bounds are the ones the checks were aimed at, and the table in 5a-results records how far each run got. Runs used a user-local JDK 21 (Temurin 21.0.13), `-Xmx24g` (12-16 GB when two ran together), 3-6 workers, normal I/O class; the workstation was shared with heavy builds (load above 240), so throughput varied by a factor of five.
+
+| Slice | Config | Bounds | Discharges (invariant / property) |
+|---|---|---|---|
+| A. Log and election core | `QuasarHA_core.cfg` | 3 servers, 1 client, terms <= 3, log <= 3, appends <= 5, 1 restart, sessions on, reads and leases off, message loss ON, duplication and reordering inherent | I1 `ElectionSafety`, `AuthenticatedLeader`, `VoteOncePerTerm`; I2 `TermMonotone`; I3 `LeaderAppendOnly`; I4 `LogMatching`; I5 `LeaderCompleteness`; I6 `StateMachineSafety`; I7 `CommitCurrentTermByCount`; I8 `MatchIndexSound`; I9 `NoOverwriteCommitted`; I10 `ExactlyOnce` and `ClientAckStable` for one client across three terms; I13 `DeposalOnlyByTerm`, `DropIsInert` |
+| B. Client sessions | `QuasarHA_session.cfg` | 3 servers, 2 clients, terms <= 2, log <= 3, appends <= 4, 1 restart, reads and leases off, loss ON | I10 `ExactlyOnce` and `ClientAckStable` with two clients interleaved; the log invariants again at two clients |
+| C. Reads | `QuasarHA_readpath.cfg`, `QuasarHAReach_*.cfg` | unchanged (section 5) | I12 `ReadLinearizable` for ReadIndex; I15 for lease reads; the directed controls |
+| D. Fencing | `QuasarHA_fence.cfg` | unchanged (section 5) | I14 `FencingSafe` |
+
+**Why composing A, B, C and D is sound, and where it is not.**
+
+1. *The log layer is data independent.* No action of election, replication or commit reads an entry's payload: `HandleAE`, `HandleAER` and `AdvanceCommitIndex` compare entries only as whole values for equality and read only `.term`; `Propose` only constructs entries. So the log invariants (I1-I9, I13) are properties of opaque values, and slice A, with the payloads `noop` and `put(c1,1)` (two distinct values, hence both equality and inequality are exercised), stands for every payload alphabet. This is an argument by inspection plus data independence, not a mechanised cutoff theorem; the alphabet size needed by the equality checks (at most a handful of distinct entries per index) is covered by `noop`, `put` and, in slice B, `put(c2,1)`.
+2. *The state machine is a function of one sequence.* `SMOf(s)` and `CommittedSM` apply the committed prefix, and State Machine Safety (slice A) says every member's committed prefix is a prefix of the single ghost sequence `committed`. So the session, exactly-once and lease properties are properties of `ApplyLog` over sequences that the log layer can produce, and need not be re-proved with every leader-change schedule: they need the log layer only through "the committed sequence is the same everywhere and only grows". Slices B and D check these properties over the sequences the real protocol generates within their bounds.
+3. *Clients are independent in the session table.* `sess[c]` and `at[c]` are per-client; clients interact only through their positions in the log. Slice B (two clients) therefore covers the interaction; a third client adds no new pairwise interaction beyond symmetry. This is by symmetry, not by a larger run.
+4. *Loss is inert.* A behaviour with a dropped message is matched by the same behaviour in which the message is never delivered (delivery does not consume messages), so loss adds no reachable non-message state; slices A and B still run with loss on, and `DropIsInert` is a checked property.
+
+### 5a-results. Slice runs on the workstation (2026-12-15)
+
+All: no violation of any invariant or action property, none completed. "Through depth d" means every behaviour of at most d actions was checked.
+
+| Slice | Config | Distinct states at stop | Through depth | Notes |
+|---|---|---|---|---|
+| A, as specified (loss ON, no message cap) | `QuasarHA_core.cfg` | 4,167,378 | 14 | queue still growing; stopped for the cap run below |
+| A, message-set cap 8, loss off | `QuasarHA_core_cap8.cfg` | 8,388,691 (48,102,599 generated) | 16 | queue 5.06M and growing |
+| A, appends <= 3, cap 8, loss off | `QuasarHA_core_a3.cfg` | 3,400,151 (18,894,429 generated) | 14 | queue 2.07M and growing |
+| B sessions, 2 clients, terms <= 2, cap 8, loss off | `QuasarHA_session.cfg` | 5,436,332 (34,453,315 generated) | 16 | queue 3.39M and growing |
+| C reads, unchanged | `QuasarHA_readpath.cfg` | 3,594,067 (29,367,219 generated) | 23 | queue 1.28M and growing |
+| D fencing, unchanged | `QuasarHA_fence.cfg` | 5,734,288 (36,271,238 generated) | 16 | queue 3.30M and growing |
+
+The only exhaustive results remain the reduced configurations of section 5 (terms <= 2, log <= 2: 13,431,917 distinct states) and the ReadIndex slice after the scripted failover (68,064). Consequently the compositional argument of 5a rests on exhaustive evidence for the reduced bounds, bounded evidence for the stated bounds, and the structural arguments (data independence, state machine as a function of one sequence); it should be read that way. To finish a slice exhaustively the model itself must be reduced (for example abstracting the AE batch to one entry and the commit index out of the message, or fixing the election order), which changes what is checked and is a decision for the reviewer.
+
+Where composition is **not** established by a run, stated exactly:
+
+- **Cross-client sessions over three terms.** Slice B is limited to terms <= 2 and slice A to one client. Two clients retrying across three leaders is covered only by the argument in 3 above.
+- **Reads across leader changes at three terms.** Slice C is exhaustive only for the scripted failover (ReadIndex) and the bounded BFS; it is not exhaustive over all three-term schedules with restarts. I12 at full bounds is therefore discharged by the bounded runs, the directed controls and the proof structure (ReadIndex needs a current-term commit, a quorum round and a fresh ctx), not by one exhaustive run.
+- **Fencing across a leader change.** Slice D lets only s1 time out, so no failover occurs inside it. Epoch uniqueness and monotonicity across a failover follow from item 2 (the lease table is a function of the committed sequence, which slice A shows is agreed on); resource-side fencing is a guard on `WriterWrite`, independent of leadership. Not checked together.
+- **Lease reads and restarts** are checked only through the scripted state (`QuasarHAReach_lease_*`), with `Restart` disabled there.
+- The data-independence claim in item 1 is an inspection argument; a change that makes any log-layer action read a payload invalidates it and requires re-running slice A with that payload alphabet.
+
 ## 6. What the model does not show
 
 It is finite: terms <= 3, logs <= 3, 3 members, 2 clients, one write plus one read each, a single lease name, a cap on the number of in-flight messages. A pass is a proof for those bounds, not an unbounded proof; the unbounded argument is the Raft paper's, extended per SPEC 12. It abstracts TLS, real clock rates (replaced by a bounded offset), snapshots and membership change, storage corruption, and liveness. The conformance tests of section 2 carry the abstracted parts.
