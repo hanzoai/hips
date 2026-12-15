@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 169 |
-| C++ | 1 | 2 | 0 | 370 |
-| Rust | 10 | 31 | 1 | 331 |
+| Go | 148 | 52 | 4 | 170 |
+| C++ | 1 | 2 | 0 | 371 |
+| Rust | 10 | 31 | 1 | 332 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -419,6 +419,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | Cross-Chain Proof-of-AI Emission and A-Chain Attesta... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veS... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1481](./HIPs/hip-1481-factory-coordination-plane.md) | Factory Coordination Plane — One Queue, Supersession... | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1483](./HIPs/hip-1483-proof-of-ai-compute-receipts.md) | Proof-of-AI Compute Receipts, Verification and Epoch... | Standards Track | Core | Draft | - | - | - |
 
 ## HIP Process
 
