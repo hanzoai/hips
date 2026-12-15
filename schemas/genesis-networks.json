@@ -1,0 +1,485 @@
+{
+  "schemaVersion": "1.0.0",
+  "spec": {
+    "hip": "HIP-1484",
+    "lp": "LP-0180",
+    "zip": "ZIP-0821"
+  },
+  "families": [
+    "lux",
+    "hanzo",
+    "zoo"
+  ],
+  "environments": [
+    "mainnet",
+    "testnet",
+    "devnet"
+  ],
+  "networks": [
+    {
+      "id": "lux-mainnet",
+      "family": "lux",
+      "environment": "mainnet",
+      "topology": "primary-l0",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 1,
+      "evmChainId": 96369,
+      "caip2": "eip155:96369",
+      "nativeToken": "LUX",
+      "securityProfile": {
+        "id": 1,
+        "name": "LUX_STRICT_PQ"
+      },
+      "certProfile": "aurora",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9630,
+        "p2pStaking": 9631,
+        "zapControl": 9632,
+        "metrics": 9633
+      },
+      "storageNamespace": "lux/mainnet",
+      "genesis": {
+        "sourceRepo": "luxfi/genesis",
+        "artifactPath": "configs/mainnet/cchain.json",
+        "primaryNetworkArtifactPath": "configs/mainnet/network.json",
+        "primaryNetworkSha256": "0xf58fd1424440edf083871af50ca7df54d9dbbcc11d138f69977e25ce99594cf4",
+        "primaryNetworkSha3_256": "0xb319735171bf99e9a406c552da5516f96093ee4e1e7f30826c35ac9b9f52fd84",
+        "sha256": "0xb7c239daf72f62cf6b0d50f5fda2e056a91ec3309a35fb5e3f3cc62b89b94f28",
+        "sha3_256": "0xf13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf"
+      },
+      "chainIdDigest": "0x4ac1db2d7499666ccaa91f6e70cab8e4484b914cd5000e8146599bc416eddcbd",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0xa5593c359669c561a143f1d44061ec2ef50e70fa6d1a177f5744c224e3850f18",
+        "p2pHandshake": "0x59eda0b9e5ddbb8ccdb4ef87a678d909f5237b1e5290213eecef759237ff0cd4",
+        "warpMessage": "0xc193ffba9775feb324c0bb0e74a47b59746c6ec24c0fb70c9e3af1e21bd9f7f5",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0xdc907b6f77239719467cf85803fabf5b50e064a08b000b65ba2c4c9de524f547",
+        "validatorMigration": "0x4f1d3026546127955031e4c10a38dfbc54b045f78b49e8e1d7929e499b7c0b6f",
+        "snapshotManifest": "0xe6d9ec898fff61e607b749d9ba59d695ba0c76b3de115a7c785cf8970b8411d5",
+        "vmAbiEnvelope": "0x7f71fce92c708becad0c1210e70e5d2fcb28ba31e6fbd9d33f64ce6e6ca0a3ef"
+      },
+      "publicRpcUrl": "https://api.lux.network/v1/bc/C/rpc",
+      "authoritativeSpecs": [
+        "LP-0110",
+        "LP-0117",
+        "LP-0130",
+        "LP-0180",
+        "HIP-1484"
+      ]
+    },
+    {
+      "id": "lux-testnet",
+      "family": "lux",
+      "environment": "testnet",
+      "topology": "primary-l0",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 2,
+      "evmChainId": 96368,
+      "caip2": "eip155:96368",
+      "nativeToken": "LUX",
+      "securityProfile": {
+        "id": 1,
+        "name": "LUX_STRICT_PQ"
+      },
+      "certProfile": "aurora",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9640,
+        "p2pStaking": 9641,
+        "zapControl": 9642,
+        "metrics": 9643
+      },
+      "storageNamespace": "lux/testnet",
+      "genesis": {
+        "sourceRepo": "luxfi/genesis",
+        "artifactPath": "configs/testnet/cchain.json",
+        "primaryNetworkArtifactPath": "configs/testnet/network.json",
+        "primaryNetworkSha256": "0xc5322400e49acce0aff316b87649dc2666e3bf590530623c3f6b1d17e7cc78a8",
+        "primaryNetworkSha3_256": "0x70a9b2fbfe2916400c05a73f6b025c0cca310100a57d4b3326f0fb2a747d63c4",
+        "sha256": "0x5354b763a09a18dad685520837ddb5c65c9d7f37415565250a0b768da9607af8",
+        "sha3_256": "0x63fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e"
+      },
+      "chainIdDigest": "0x788f49dde5423163532f76be0fd26cd3efc2da62f7abd56ec72d859a79681ac5",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0xbe0fbe3e84d4f864131cb875ff46dc80f87f8aef96b75e26cc98a1efebfd8c5f",
+        "p2pHandshake": "0x882f944243b296476a7ba980760f37d05fe575c1da791c2fcbb2e434c4bfde58",
+        "warpMessage": "0x6a79a2cf69c7a7b666e3aaabae8c5a94bd10a5d20cc3f55ace45072b2f6360b3",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0xe6c3b2733074e94f198eab2b28748a8e74d76985c879f35019e1db6dfe9aa5d8",
+        "validatorMigration": "0x5d923b85353d9e6a9f6c7fc476d584d4d90a2121553fd96345ad0de35ab49e88",
+        "snapshotManifest": "0x3a8d14a0de157b5ca4f5874e35df8bd747ed65ff885612ce2425a263529d9fb6",
+        "vmAbiEnvelope": "0x584b96932761afc3c6d4ced21d3654190fb8d341a3c8bb65d38b42738395e98c"
+      },
+      "publicRpcUrl": "https://api.lux-test.network/v1/bc/C/rpc",
+      "authoritativeSpecs": [
+        "LP-0110",
+        "LP-0117",
+        "LP-0130",
+        "LP-0180",
+        "HIP-1484"
+      ]
+    },
+    {
+      "id": "lux-devnet",
+      "family": "lux",
+      "environment": "devnet",
+      "topology": "primary-l0",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 3,
+      "evmChainId": 96367,
+      "caip2": "eip155:96367",
+      "nativeToken": "LUX",
+      "securityProfile": {
+        "id": 1,
+        "name": "LUX_STRICT_PQ"
+      },
+      "certProfile": "pulsar",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9650,
+        "p2pStaking": 9651,
+        "zapControl": 9652,
+        "metrics": 9653
+      },
+      "storageNamespace": "lux/devnet",
+      "genesis": {
+        "sourceRepo": "luxfi/genesis",
+        "artifactPath": "configs/devnet/cchain.json",
+        "primaryNetworkArtifactPath": "configs/devnet/network.json",
+        "primaryNetworkSha256": "0x9cc9e8e203221352f6063a031ec325ba3fbe387028dfc88633f6f2deab04f943",
+        "primaryNetworkSha3_256": "0x13daeac29e9a791cd60461b00c3cc80cd999f38f14b5b3eb8b610fe026d5efbc",
+        "sha256": "0xe3ee496f653323506dde6428b9dd1b3bbb5f216fe0543b61430f85d0a96062d4",
+        "sha3_256": "0xd7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e"
+      },
+      "chainIdDigest": "0x1c431f24d5f77cb7ed4cd29bb89c56ab4db0c095de9611bf4cfb713bdc243f30",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0x2c749081c779f9b17aa375376149beec848a430088a4deea279dab13204c3f03",
+        "p2pHandshake": "0xbc83257e8b2ebb3bcccfd365d8f9f2d6bff2526a5eecbffcc7a540c036e7d79b",
+        "warpMessage": "0xf5f1d96f2de94748829a88716807c74fe8701ba426ad51a23b30c44e0462ea90",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0x6eff823c3b502a577191efaa4ab6a32084ebc938d9243be9de4efdd421354fd6",
+        "validatorMigration": "0xf4fafb95eb3a206d5afe52ac692e1c178465425ebc3fdc6face5c2d1e2a4d969",
+        "snapshotManifest": "0xa5609d7e1bf2bbb55145a8c5d0a85432a53779e296de9074e2fade0745475185",
+        "vmAbiEnvelope": "0x49a1edd3343417512c49fd739281f7d8b91ede9ff4b6851a7902db3a704fbb40"
+      },
+      "publicRpcUrl": "https://api.lux-dev.network/v1/bc/C/rpc",
+      "authoritativeSpecs": [
+        "LP-0110",
+        "LP-0117",
+        "LP-0130",
+        "LP-0180",
+        "HIP-1484"
+      ]
+    },
+    {
+      "id": "hanzo-mainnet",
+      "family": "hanzo",
+      "environment": "mainnet",
+      "topology": "sovereign-l1",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 36963,
+      "evmChainId": 36963,
+      "caip2": "eip155:36963",
+      "nativeToken": "AI",
+      "securityProfile": {
+        "id": 2,
+        "name": "HANZO_STRICT_PQ"
+      },
+      "certProfile": "aurora",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9730,
+        "p2pStaking": 9731,
+        "zapControl": 9732,
+        "metrics": 9733
+      },
+      "storageNamespace": "hanzo/mainnet",
+      "genesis": {
+        "sourceRepo": "hanzoai/node",
+        "artifactPath": "chain/genesis/mainnet.json",
+        "sha256": "0xe36ff09a2d1805f183ab6e059b1a19e31eef2c13d96307edabb8a51147d4c826",
+        "sha3_256": "0x430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c"
+      },
+      "chainIdDigest": "0xf292c4106c3a86906fe9e237183863d6fd2022251f38fdff4ed6ac5891e0269e",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0x3183eae171d634c4f6c33a6c17b28cb4da6a3b542da0d1f8f660a0e5d794f577",
+        "p2pHandshake": "0xf3dd044b6940a9719036e03987207d9a245995cf2a0f22e8acce4c485f483fa1",
+        "warpMessage": "0x56cb15e27610e0d137516b822acf306d8def0543c3e4474c036efd206fbdd275",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0xc3de06c0ac2edbbab500dcb4f0b2fa5167de2dace5dfbdf50b064a80b7442970",
+        "validatorMigration": "0xdc00bf23d3d7056a72470526d676931e7a15f9fdeccfd74ef779eba3a385a992",
+        "snapshotManifest": "0xd05e68666829d6910d6766f38ead4163c359511a689c90437b85971767b9bf59",
+        "vmAbiEnvelope": "0xaa8009f0cf7ac4426020e7d88a34136e7261f95ef899f08a1a64a92b1601ff9e"
+      },
+      "publicRpcUrl": "https://api.hanzo.network/v1/bc/hanzo/rpc",
+      "authoritativeSpecs": [
+        "HIP-0001",
+        "HIP-0020",
+        "HIP-0024",
+        "HIP-1479",
+        "HIP-1484",
+        "LP-0180"
+      ]
+    },
+    {
+      "id": "hanzo-testnet",
+      "family": "hanzo",
+      "environment": "testnet",
+      "topology": "sovereign-l1",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 36962,
+      "evmChainId": 36962,
+      "caip2": "eip155:36962",
+      "nativeToken": "AI",
+      "securityProfile": {
+        "id": 2,
+        "name": "HANZO_STRICT_PQ"
+      },
+      "certProfile": "aurora",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9740,
+        "p2pStaking": 9741,
+        "zapControl": 9742,
+        "metrics": 9743
+      },
+      "storageNamespace": "hanzo/testnet",
+      "genesis": {
+        "sourceRepo": "hanzoai/node",
+        "artifactPath": "chain/genesis/testnet.json",
+        "sha256": "0x9d8dd7a16edcc896251c135f4dcab248f7041389e1a8e8e818a434a77b682cfa",
+        "sha3_256": "0x039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e"
+      },
+      "chainIdDigest": "0x9ed40c68c3f1923fe5e39248e9fdd140961146bcdad0cb09ffa8a0550507becd",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0xcf7e0630319488d7d62e55faf7dc3f3eb64eeb5dae87b77aeef6a1fdafa0e56e",
+        "p2pHandshake": "0x4f78f657c8f7293288ba80101a2e4ff0e9a96e60b26054070573494584fa2783",
+        "warpMessage": "0x7a752da464a348f4c1e43f5167f292f9f2214eb0d5fb26d66380589d4ba59750",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0xb598358f190fad47391f8645efb0f5769ec3e4407a26578a5b005daf5909960a",
+        "validatorMigration": "0xb8e62ce80359dcfc11243b02c485973170dc575a3adcd6bae609374cd9d37f7f",
+        "snapshotManifest": "0x0180050a6ec5b08435b5cfd557bb18c89c580a71c5baed2c0921264c86c6b617",
+        "vmAbiEnvelope": "0x778eec1cca12a4fd393bdd7d9020e46c664c05ea0135aaa6aea5a9a9e62c65cb"
+      },
+      "publicRpcUrl": "https://testnet.hanzo.network/v1/bc/hanzotest/rpc",
+      "authoritativeSpecs": [
+        "HIP-0001",
+        "HIP-0020",
+        "HIP-0024",
+        "HIP-1479",
+        "HIP-1484",
+        "LP-0180"
+      ]
+    },
+    {
+      "id": "hanzo-devnet",
+      "family": "hanzo",
+      "environment": "devnet",
+      "topology": "sovereign-l1",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 36964,
+      "evmChainId": 36964,
+      "caip2": "eip155:36964",
+      "nativeToken": "AI",
+      "securityProfile": {
+        "id": 2,
+        "name": "HANZO_STRICT_PQ"
+      },
+      "certProfile": "pulsar",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9750,
+        "p2pStaking": 9751,
+        "zapControl": 9752,
+        "metrics": 9753
+      },
+      "storageNamespace": "hanzo/devnet",
+      "genesis": {
+        "sourceRepo": "hanzoai/node",
+        "artifactPath": "chain/genesis/devnet.json",
+        "sha256": "0x46f94d035fd235d62f636b929700fa2812c352087285e39f4c7a311f31f83ae0",
+        "sha3_256": "0xee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297"
+      },
+      "chainIdDigest": "0xe3555da61c18145776f532b405532170149dc85bca4662b1b9e195718700ec90",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0x13cf9197b4e15327f4d39e6454a83f8d8a5215fc642acc8b795976f298789574",
+        "p2pHandshake": "0x43ce454eb5bc6a65317959079524b2600c7471d2c2cd122d7b690dd53072cb85",
+        "warpMessage": "0xe5e429176cd527fc1a71820f8193728ddc4d9b2dd7f33b0e90c3a613add1d86c",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0xe8edd4ca11e68579cb3ee36319322cca86a6f7ecd88c53f8b921b373d720a8ea",
+        "validatorMigration": "0xed6c02648b0fbdc02e8b43dfd855954ebbb546c2ce2bd22af0e6d530d8ea5a66",
+        "snapshotManifest": "0xf48a12e167b3b1c4e6b7aefb257ebfaf086be4c9b7c22cee035ed77c793651df",
+        "vmAbiEnvelope": "0x69b7e03dacc1223237766b2aa45909e4fa8a58d1c1709d402003f5652fccae4d"
+      },
+      "publicRpcUrl": "https://devnet.hanzo.network/v1/bc/hanzodev/rpc",
+      "authoritativeSpecs": [
+        "HIP-0001",
+        "HIP-0020",
+        "HIP-0024",
+        "HIP-1479",
+        "HIP-1484",
+        "LP-0180"
+      ]
+    },
+    {
+      "id": "zoo-mainnet",
+      "family": "zoo",
+      "environment": "mainnet",
+      "topology": "anchored-l2",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 200200,
+      "evmChainId": 200200,
+      "caip2": "eip155:200200",
+      "nativeToken": "ZOO",
+      "securityProfile": {
+        "id": 4,
+        "name": "ZOO_STRICT_PQ"
+      },
+      "certProfile": "aurora",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9830,
+        "p2pStaking": 9831,
+        "zapControl": 9832,
+        "metrics": 9833
+      },
+      "storageNamespace": "zoo/mainnet",
+      "genesis": {
+        "sourceRepo": "zooai/universe",
+        "artifactPath": "configs/genesis/mainnet/genesis.json",
+        "sha256": "0x320c10d1388307bd4b9b146a8a6d6b1f9be89e8510e6e9c17af4d110a0185f8a",
+        "sha3_256": "0xda437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09"
+      },
+      "chainIdDigest": "0x48bce6d1333e6749914aa187b9f4346818e7fbf45daf8e09f78441e4b01273bf",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0x2d8b26e612a2fd4bb6e9c2aa9064ed398de4b657e283601d69e49dd1aea29375",
+        "p2pHandshake": "0x23e562d8737cd450b5ef1f2142ba2522c3165ea4720bac34187dc87e64462b27",
+        "warpMessage": "0x57de0a7766563dde2daa84bfa56bd0288017a97f32daeca94e89abc266e51272",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0x34395479b87f07f543fe6b3e42b0f3f6efcad3067a34062517b09544a0d82e8d",
+        "validatorMigration": "0x48fa3ce4af80ecb1410c2a2b3795154da0dbaf73367c27cbf2f0d214617528d2",
+        "snapshotManifest": "0x83220084c33beb8f65838873cc3239554e07b08cee2e96f842729ef5aea68a4a",
+        "vmAbiEnvelope": "0x79b0e3ccf9efa502374abe254f607182c301d02a73dab30e4d0c46bed48fc1be"
+      },
+      "publicRpcUrl": "https://api.zoo.network/v1/bc/zoo/rpc",
+      "authoritativeSpecs": [
+        "ZIP-0015",
+        "ZIP-0804",
+        "ZIP-0820",
+        "ZIP-0821",
+        "HIP-1484",
+        "LP-0180"
+      ]
+    },
+    {
+      "id": "zoo-testnet",
+      "family": "zoo",
+      "environment": "testnet",
+      "topology": "anchored-l2",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 200201,
+      "evmChainId": 200201,
+      "caip2": "eip155:200201",
+      "nativeToken": "ZOO",
+      "securityProfile": {
+        "id": 4,
+        "name": "ZOO_STRICT_PQ"
+      },
+      "certProfile": "aurora",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9840,
+        "p2pStaking": 9841,
+        "zapControl": 9842,
+        "metrics": 9843
+      },
+      "storageNamespace": "zoo/testnet",
+      "genesis": {
+        "sourceRepo": "zooai/universe",
+        "artifactPath": "configs/genesis/testnet/genesis.json",
+        "sha256": "0x7ca40982549f82522e016137808098aa9cb3a840c0c2df146989111632e410de",
+        "sha3_256": "0x183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1"
+      },
+      "chainIdDigest": "0x6ecc0b2679713bfc14c2906ff8801cbe7a55d5e7a320c3d64c4578f57680245e",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0x270f276e870a688408d71932249ba96877e76c08d89cd6c1780d45f26f24efa5",
+        "p2pHandshake": "0xcbe2d5be8da35ee73ba2e1b604a9420f68ada3c6cfd7ffc17310df350c8c67bd",
+        "warpMessage": "0x90d8e8259bb64e9c4dc17c735fc16361028f913e88cf0dd1ad0306f06ae9e328",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0x7e2684d80855bee8e044b4f3c31a9552da700575d0cb9483d3b6a561ded124c5",
+        "validatorMigration": "0xe6a439f8446835f4d236c9c03ba1e92c55c7b4bd23d3c0f94bc063620d0ff698",
+        "snapshotManifest": "0xfa7bb74407488c0362200aa8e25c3a7edaffc3ad25c2a13d95c50c7f3fc575db",
+        "vmAbiEnvelope": "0x7446119e4cba7d3f54c60c9fa9ae754ddf86cb1de3df770212ff4f9897c222fb"
+      },
+      "publicRpcUrl": "https://testnet.zoo.network/v1/bc/zootest/rpc",
+      "authoritativeSpecs": [
+        "ZIP-0015",
+        "ZIP-0804",
+        "ZIP-0820",
+        "ZIP-0821",
+        "HIP-1484",
+        "LP-0180"
+      ]
+    },
+    {
+      "id": "zoo-devnet",
+      "family": "zoo",
+      "environment": "devnet",
+      "topology": "anchored-l2",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 200202,
+      "evmChainId": 200202,
+      "caip2": "eip155:200202",
+      "nativeToken": "ZOO",
+      "securityProfile": {
+        "id": 4,
+        "name": "ZOO_STRICT_PQ"
+      },
+      "certProfile": "pulsar",
+      "consensusEngine": "quasar",
+      "ports": {
+        "httpRpc": 9850,
+        "p2pStaking": 9851,
+        "zapControl": 9852,
+        "metrics": 9853
+      },
+      "storageNamespace": "zoo/devnet",
+      "genesis": {
+        "sourceRepo": "zooai/universe",
+        "artifactPath": "configs/genesis/devnet/genesis.json",
+        "sha256": "0x30d46c0f69ef116ab32ddc13155b7373995bf8ffaf380f00a826d7a668cfdf34",
+        "sha3_256": "0x9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f"
+      },
+      "chainIdDigest": "0xe4fc3e3ed0fe0c6cc05967c5aeb4ec85b86f8fa7559e1f442f3c054d4b268aa8",
+      "domainSeparators": {
+        "consensusVoteTag": "LUX/chain/vote/v2",
+        "genesisBinding": "0x7de88560ebd0f0ae376c5a40e4223c8a8251038a9a7ddf070899e31f1958eb8f",
+        "p2pHandshake": "0x3985d926ca3faf69fd6118fc81b2274c53659cdd6a8d0c6720fea2994e6ca427",
+        "warpMessage": "0x323c2f60a11796acbe082ca165c3de785f0fcbcd4ab19c25e954cbafe7832847",
+        "poaiClaimTag": "lux/poai/claim/v1",
+        "poaiRecordBinding": "0xed84a9f7500be6374eafe74d99c30b305da20cd569ab6bd9edf8b4356c913a5e",
+        "validatorMigration": "0xf93e11420769dcbc825b9097080d556ca1712509168a14aed67f520384212913",
+        "snapshotManifest": "0x7026fb7cdf541d018f802034cd2179971d0a9bd3d53ab8334a33ee70df56d4b4",
+        "vmAbiEnvelope": "0x9ec0d34edcfb129617ae11001ac8421bb894f615a1ec8a59a815452db0d19774"
+      },
+      "publicRpcUrl": "https://devnet.zoo.network/v1/bc/zoodev/rpc",
+      "authoritativeSpecs": [
+        "ZIP-0015",
+        "ZIP-0804",
+        "ZIP-0820",
+        "ZIP-0821",
+        "HIP-1484",
+        "LP-0180"
+      ]
+    }
+  ]
+}

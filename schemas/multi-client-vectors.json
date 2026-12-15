@@ -1,0 +1,1141 @@
+{
+  "schemaVersion": "1.0.0",
+  "spec": {
+    "hip": "HIP-1484",
+    "lp": "LP-0180",
+    "zip": "ZIP-0821"
+  },
+  "hashAlgorithm": "SHA3-256",
+  "domainSeparationVectors": [
+    {
+      "networkIdKey": "lux-mainnet",
+      "family": "lux",
+      "environment": "mainnet",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 1,
+      "evmChainId": 96369,
+      "genesisSha3_256": "0xf13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f7631006c7578006d61696e6e6574000000000100000000000000010000000000017871f13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf",
+      "genesisBindingDigest": "0xa5593c359669c561a143f1d44061ec2ef50e70fa6d1a177f5744c224e3850f18",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f7631006c7578006d61696e6e657400000000010000000000000001f13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf",
+      "p2pHandshakeDigest": "0x59eda0b9e5ddbb8ccdb4ef87a678d909f5237b1e5290213eecef759237ff0cd4",
+      "warpMessagePreimageHex": "0x6c75782f776172702f7632000000000100000000000000010000000000017871f13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf",
+      "warpMessageDigest": "0xc193ffba9775feb324c0bb0e74a47b59746c6ec24c0fb70c9e3af1e21bd9f7f5",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000017871f13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf",
+      "poaiRecordBindingDigest": "0xdc907b6f77239719467cf85803fabf5b50e064a08b000b65ba2c4c9de524f547",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f7631006c7578006d61696e6e6574000000000000000001f13c90847997939106edac92c80981b1f4ce1e93f22025828c001f09b8b49bdf",
+      "validatorMigrationDigest": "0x4f1d3026546127955031e4c10a38dfbc54b045f78b49e8e1d7929e499b7c0b6f"
+    },
+    {
+      "networkIdKey": "lux-testnet",
+      "family": "lux",
+      "environment": "testnet",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 2,
+      "evmChainId": 96368,
+      "genesisSha3_256": "0x63fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f7631006c757800746573746e657400000000020000000000000002000000000001787063fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
+      "genesisBindingDigest": "0xbe0fbe3e84d4f864131cb875ff46dc80f87f8aef96b75e26cc98a1efebfd8c5f",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f7631006c757800746573746e65740000000002000000000000000263fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
+      "p2pHandshakeDigest": "0x882f944243b296476a7ba980760f37d05fe575c1da791c2fcbb2e434c4bfde58",
+      "warpMessagePreimageHex": "0x6c75782f776172702f763200000000020000000000000002000000000001787063fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
+      "warpMessageDigest": "0x6a79a2cf69c7a7b666e3aaabae8c5a94bd10a5d20cc3f55ace45072b2f6360b3",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f763200000000000001787063fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
+      "poaiRecordBindingDigest": "0xe6c3b2733074e94f198eab2b28748a8e74d76985c879f35019e1db6dfe9aa5d8",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f7631006c757800746573746e657400000000000000000263fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
+      "validatorMigrationDigest": "0x5d923b85353d9e6a9f6c7fc476d584d4d90a2121553fd96345ad0de35ab49e88"
+    },
+    {
+      "networkIdKey": "lux-devnet",
+      "family": "lux",
+      "environment": "devnet",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 3,
+      "evmChainId": 96367,
+      "genesisSha3_256": "0xd7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f7631006c7578006465766e657400000000030000000000000003000000000001786fd7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e",
+      "genesisBindingDigest": "0x2c749081c779f9b17aa375376149beec848a430088a4deea279dab13204c3f03",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f7631006c7578006465766e657400000000030000000000000003d7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e",
+      "p2pHandshakeDigest": "0xbc83257e8b2ebb3bcccfd365d8f9f2d6bff2526a5eecbffcc7a540c036e7d79b",
+      "warpMessagePreimageHex": "0x6c75782f776172702f763200000000030000000000000003000000000001786fd7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e",
+      "warpMessageDigest": "0xf5f1d96f2de94748829a88716807c74fe8701ba426ad51a23b30c44e0462ea90",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f763200000000000001786fd7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e",
+      "poaiRecordBindingDigest": "0x6eff823c3b502a577191efaa4ab6a32084ebc938d9243be9de4efdd421354fd6",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f7631006c7578006465766e6574000000000000000003d7399195c11e24acb38851da887ad173ffdec24394810ddc8420018794b11e0e",
+      "validatorMigrationDigest": "0xf4fafb95eb3a206d5afe52ac692e1c178465425ebc3fdc6face5c2d1e2a4d969"
+    },
+    {
+      "networkIdKey": "hanzo-mainnet",
+      "family": "hanzo",
+      "environment": "mainnet",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 36963,
+      "evmChainId": 36963,
+      "genesisSha3_256": "0x430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f76310068616e7a6f006d61696e6e6574000000000100000000000090630000000000009063430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
+      "genesisBindingDigest": "0x3183eae171d634c4f6c33a6c17b28cb4da6a3b542da0d1f8f660a0e5d794f577",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f76310068616e7a6f006d61696e6e657400000000010000000000009063430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
+      "p2pHandshakeDigest": "0xf3dd044b6940a9719036e03987207d9a245995cf2a0f22e8acce4c485f483fa1",
+      "warpMessagePreimageHex": "0x6c75782f776172702f7632000000000100000000000090630000000000009063430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
+      "warpMessageDigest": "0x56cb15e27610e0d137516b822acf306d8def0543c3e4474c036efd206fbdd275",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000009063430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
+      "poaiRecordBindingDigest": "0xc3de06c0ac2edbbab500dcb4f0b2fa5167de2dace5dfbdf50b064a80b7442970",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f76310068616e7a6f006d61696e6e6574000000000000009063430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
+      "validatorMigrationDigest": "0xdc00bf23d3d7056a72470526d676931e7a15f9fdeccfd74ef779eba3a385a992"
+    },
+    {
+      "networkIdKey": "hanzo-testnet",
+      "family": "hanzo",
+      "environment": "testnet",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 36962,
+      "evmChainId": 36962,
+      "genesisSha3_256": "0x039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f76310068616e7a6f00746573746e6574000000000200000000000090620000000000009062039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e",
+      "genesisBindingDigest": "0xcf7e0630319488d7d62e55faf7dc3f3eb64eeb5dae87b77aeef6a1fdafa0e56e",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f76310068616e7a6f00746573746e657400000000020000000000009062039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e",
+      "p2pHandshakeDigest": "0x4f78f657c8f7293288ba80101a2e4ff0e9a96e60b26054070573494584fa2783",
+      "warpMessagePreimageHex": "0x6c75782f776172702f7632000000000200000000000090620000000000009062039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e",
+      "warpMessageDigest": "0x7a752da464a348f4c1e43f5167f292f9f2214eb0d5fb26d66380589d4ba59750",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000009062039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e",
+      "poaiRecordBindingDigest": "0xb598358f190fad47391f8645efb0f5769ec3e4407a26578a5b005daf5909960a",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f76310068616e7a6f00746573746e6574000000000000009062039e2f91f10367aa6a91883face5901ed1fe60273a70bd0b1931c8205187701e",
+      "validatorMigrationDigest": "0xb8e62ce80359dcfc11243b02c485973170dc575a3adcd6bae609374cd9d37f7f"
+    },
+    {
+      "networkIdKey": "hanzo-devnet",
+      "family": "hanzo",
+      "environment": "devnet",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 36964,
+      "evmChainId": 36964,
+      "genesisSha3_256": "0xee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f76310068616e7a6f006465766e6574000000000300000000000090640000000000009064ee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297",
+      "genesisBindingDigest": "0x13cf9197b4e15327f4d39e6454a83f8d8a5215fc642acc8b795976f298789574",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f76310068616e7a6f006465766e657400000000030000000000009064ee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297",
+      "p2pHandshakeDigest": "0x43ce454eb5bc6a65317959079524b2600c7471d2c2cd122d7b690dd53072cb85",
+      "warpMessagePreimageHex": "0x6c75782f776172702f7632000000000300000000000090640000000000009064ee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297",
+      "warpMessageDigest": "0xe5e429176cd527fc1a71820f8193728ddc4d9b2dd7f33b0e90c3a613add1d86c",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000009064ee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297",
+      "poaiRecordBindingDigest": "0xe8edd4ca11e68579cb3ee36319322cca86a6f7ecd88c53f8b921b373d720a8ea",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f76310068616e7a6f006465766e6574000000000000009064ee089dd4da82cb7a799516a1112f3f93d26f90ac96f34a885c05fe95c0f5e297",
+      "validatorMigrationDigest": "0xed6c02648b0fbdc02e8b43dfd855954ebbb546c2ce2bd22af0e6d530d8ea5a66"
+    },
+    {
+      "networkIdKey": "zoo-mainnet",
+      "family": "zoo",
+      "environment": "mainnet",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 200200,
+      "evmChainId": 200200,
+      "genesisSha3_256": "0xda437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f7631007a6f6f006d61696e6e657400000000010000000000030e080000000000030e08da437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
+      "genesisBindingDigest": "0x2d8b26e612a2fd4bb6e9c2aa9064ed398de4b657e283601d69e49dd1aea29375",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f7631007a6f6f006d61696e6e657400000000010000000000030e08da437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
+      "p2pHandshakeDigest": "0x23e562d8737cd450b5ef1f2142ba2522c3165ea4720bac34187dc87e64462b27",
+      "warpMessagePreimageHex": "0x6c75782f776172702f763200000000010000000000030e080000000000030e08da437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
+      "warpMessageDigest": "0x57de0a7766563dde2daa84bfa56bd0288017a97f32daeca94e89abc266e51272",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000030e08da437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
+      "poaiRecordBindingDigest": "0x34395479b87f07f543fe6b3e42b0f3f6efcad3067a34062517b09544a0d82e8d",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f7631007a6f6f006d61696e6e6574000000000000030e08da437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
+      "validatorMigrationDigest": "0x48fa3ce4af80ecb1410c2a2b3795154da0dbaf73367c27cbf2f0d214617528d2"
+    },
+    {
+      "networkIdKey": "zoo-testnet",
+      "family": "zoo",
+      "environment": "testnet",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 200201,
+      "evmChainId": 200201,
+      "genesisSha3_256": "0x183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f7631007a6f6f00746573746e657400000000020000000000030e090000000000030e09183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1",
+      "genesisBindingDigest": "0x270f276e870a688408d71932249ba96877e76c08d89cd6c1780d45f26f24efa5",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f7631007a6f6f00746573746e657400000000020000000000030e09183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1",
+      "p2pHandshakeDigest": "0xcbe2d5be8da35ee73ba2e1b604a9420f68ada3c6cfd7ffc17310df350c8c67bd",
+      "warpMessagePreimageHex": "0x6c75782f776172702f763200000000020000000000030e090000000000030e09183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1",
+      "warpMessageDigest": "0x90d8e8259bb64e9c4dc17c735fc16361028f913e88cf0dd1ad0306f06ae9e328",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000030e09183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1",
+      "poaiRecordBindingDigest": "0x7e2684d80855bee8e044b4f3c31a9552da700575d0cb9483d3b6a561ded124c5",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f7631007a6f6f00746573746e6574000000000000030e09183ea0332bb4eb8534dc17363eb394b0173e2b90d107b449e5bc9cc916fdb5b1",
+      "validatorMigrationDigest": "0xe6a439f8446835f4d236c9c03ba1e92c55c7b4bd23d3c0f94bc063620d0ff698"
+    },
+    {
+      "networkIdKey": "zoo-devnet",
+      "family": "zoo",
+      "environment": "devnet",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 200202,
+      "evmChainId": 200202,
+      "genesisSha3_256": "0x9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f",
+      "genesisBindingPreimageHex": "0x68616e7a6f2f67656e657369732f62696e642f7631007a6f6f006465766e657400000000030000000000030e0a0000000000030e0a9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f",
+      "genesisBindingDigest": "0x7de88560ebd0f0ae376c5a40e4223c8a8251038a9a7ddf070899e31f1958eb8f",
+      "p2pHandshakePreimageHex": "0x68616e7a6f2f7032702f68616e647368616b652f7631007a6f6f006465766e657400000000030000000000030e0a9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f",
+      "p2pHandshakeDigest": "0x3985d926ca3faf69fd6118fc81b2274c53659cdd6a8d0c6720fea2994e6ca427",
+      "warpMessagePreimageHex": "0x6c75782f776172702f763200000000030000000000030e0a0000000000030e0a9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f",
+      "warpMessageDigest": "0x323c2f60a11796acbe082ca165c3de785f0fcbcd4ab19c25e954cbafe7832847",
+      "poaiRecordPreimageHex": "0x6c75782f706f61692f7265636f72642f7632000000000000030e0a9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f",
+      "poaiRecordBindingDigest": "0xed84a9f7500be6374eafe74d99c30b305da20cd569ab6bd9edf8b4356c913a5e",
+      "validatorMigrationPreimageHex": "0x68616e7a6f2f76616c696461746f722f6d6967726174652f7631007a6f6f006465766e6574000000000000030e0a9713b5659000643c4cfcf42bf6db5b10d0de5820418726fb68c541975ef7368f",
+      "validatorMigrationDigest": "0xf93e11420769dcbc825b9097080d556ca1712509168a14aed67f520384212913"
+    }
+  ],
+  "crossDomainReplayRejectionVectors": [
+    {
+      "id": "replay-lux-testnet-to-lux-mainnet-vote",
+      "sourceNetwork": "lux-testnet",
+      "targetNetwork": "lux-mainnet",
+      "surface": "consensus-vote",
+      "expectedError": "ERR_CHAIN_ID_MISMATCH",
+      "reason": "LP-0117 LUX/chain/vote/v2 binds 32-byte chainIdDigest derived from environment and genesisSha3_256; lux-testnet votes MUST fail signature verification on lux-mainnet."
+    },
+    {
+      "id": "replay-hanzo-mainnet-to-lux-mainnet-p2p",
+      "sourceNetwork": "hanzo-mainnet",
+      "targetNetwork": "lux-mainnet",
+      "surface": "p2p-handshake",
+      "expectedError": "ERR_NETWORK_DOMAIN_MISMATCH",
+      "reason": "Peers presenting logicalNetworkId=36963 and hanzo-mainnet p2pHandshake digest MUST be disconnected immediately by lux-mainnet listeners."
+    },
+    {
+      "id": "replay-hanzo-mainnet-to-zoo-mainnet-poai",
+      "sourceNetwork": "hanzo-mainnet",
+      "targetNetwork": "zoo-mainnet",
+      "surface": "poai-record",
+      "expectedError": "ERR_DEST_CHAIN_MISMATCH",
+      "reason": "HIP-1479 lux/poai/record/v2 binds destChain=36963 inside the signed attestation; presenting the record on zoo-mainnet (200200) MUST revert."
+    },
+    {
+      "id": "replay-zoo-devnet-to-zoo-mainnet-migration",
+      "sourceNetwork": "zoo-devnet",
+      "targetNetwork": "zoo-mainnet",
+      "surface": "validator-migration",
+      "expectedError": "ERR_MIGRATION_DOMAIN_MISMATCH",
+      "reason": "Validator migration leases bind validatorMigrationDigest per (family, environment, logicalNetworkId, genesisSha3_256)."
+    },
+    {
+      "id": "replay-lux-devnet-to-hanzo-devnet-warp",
+      "sourceNetwork": "lux-devnet",
+      "targetNetwork": "hanzo-devnet",
+      "surface": "warp-message",
+      "expectedError": "ERR_WARP_SOURCE_DOMAIN_INVALID",
+      "reason": "Warp domain separator binds primaryNetworkId, logicalNetworkId, evmChainId, and genesisSha3_256 so cross-family devnet messages cannot collide."
+    }
+  ],
+  "networkIdEncodingVectors": [
+    {
+      "networkIdKey": "lux-mainnet",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 1,
+      "evmChainId": 96369,
+      "bigEndianTupleHex": "0x0000000100000000000000010000000000017871",
+      "zapFrameHex": "0x5a415031000100000000000100000000000000010000000000017871",
+      "zapFrameSha3_256": "0x54b493b1ffbbab0cbff31a240b0be9ec361a757ab5a6598690d768540e32af4b"
+    },
+    {
+      "networkIdKey": "lux-testnet",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 2,
+      "evmChainId": 96368,
+      "bigEndianTupleHex": "0x0000000200000000000000020000000000017870",
+      "zapFrameHex": "0x5a415031000100000000000200000000000000020000000000017870",
+      "zapFrameSha3_256": "0x9f5e87f64abc39f2cdcd603c1cee856f686a68a5b7c632ce9c6acf930fdf80b5"
+    },
+    {
+      "networkIdKey": "lux-devnet",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 3,
+      "evmChainId": 96367,
+      "bigEndianTupleHex": "0x000000030000000000000003000000000001786f",
+      "zapFrameHex": "0x5a41503100010000000000030000000000000003000000000001786f",
+      "zapFrameSha3_256": "0x79d497c49afc9fbaa17185fba433df9fc0c5a1784bd94d269d3b0ecc35ff94e8"
+    },
+    {
+      "networkIdKey": "hanzo-mainnet",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 36963,
+      "evmChainId": 36963,
+      "bigEndianTupleHex": "0x0000000100000000000090630000000000009063",
+      "zapFrameHex": "0x5a415031000100000000000100000000000090630000000000009063",
+      "zapFrameSha3_256": "0xe3c869d7f1ce39e8deff04d8f22db0323f3541b3c824493794eb86d9b24d53fc"
+    },
+    {
+      "networkIdKey": "hanzo-testnet",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 36962,
+      "evmChainId": 36962,
+      "bigEndianTupleHex": "0x0000000200000000000090620000000000009062",
+      "zapFrameHex": "0x5a415031000100000000000200000000000090620000000000009062",
+      "zapFrameSha3_256": "0xa38bc3fb3e13229f0e2731cb25ea2fda06842190f94c76a97d76ae336365d9b0"
+    },
+    {
+      "networkIdKey": "hanzo-devnet",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 36964,
+      "evmChainId": 36964,
+      "bigEndianTupleHex": "0x0000000300000000000090640000000000009064",
+      "zapFrameHex": "0x5a415031000100000000000300000000000090640000000000009064",
+      "zapFrameSha3_256": "0x327e4b7dc19c99294177dc5aac3013202635b015b90d30acefd1812845c4cbcf"
+    },
+    {
+      "networkIdKey": "zoo-mainnet",
+      "primaryNetworkId": 1,
+      "logicalNetworkId": 200200,
+      "evmChainId": 200200,
+      "bigEndianTupleHex": "0x000000010000000000030e080000000000030e08",
+      "zapFrameHex": "0x5a41503100010000000000010000000000030e080000000000030e08",
+      "zapFrameSha3_256": "0xe635a6a724b4e94ca81d34170843b8b57d6de0625ac9a5e47dc757a91dc15126"
+    },
+    {
+      "networkIdKey": "zoo-testnet",
+      "primaryNetworkId": 2,
+      "logicalNetworkId": 200201,
+      "evmChainId": 200201,
+      "bigEndianTupleHex": "0x000000020000000000030e090000000000030e09",
+      "zapFrameHex": "0x5a41503100010000000000020000000000030e090000000000030e09",
+      "zapFrameSha3_256": "0xebae3589011f50d8598ef4b3a9c9f9e681fb313731ce351ac56d6dee85aeea44"
+    },
+    {
+      "networkIdKey": "zoo-devnet",
+      "primaryNetworkId": 3,
+      "logicalNetworkId": 200202,
+      "evmChainId": 200202,
+      "bigEndianTupleHex": "0x000000030000000000030e0a0000000000030e0a",
+      "zapFrameHex": "0x5a41503100010000000000030000000000030e0a0000000000030e0a",
+      "zapFrameSha3_256": "0xc29b63263441462ef905ef1228e6724030ea701262659e6d022b68a0d772b9f0"
+    }
+  ],
+  "finalityVoteVectors": [
+    {
+      "networkIdKey": "lux-mainnet",
+      "domainTagAscii": "LUX/chain/vote/v2",
+      "version": 2,
+      "qcType": 1,
+      "chainIdDigest": "0x4ac1db2d7499666ccaa91f6e70cab8e4484b914cd5000e8146599bc416eddcbd",
+      "height": 1000000,
+      "round": 0,
+      "canonicalBlockId": "0xb93c6adf225b45a75e901a7556b97c9b2928f2fac16ebef2a526e92c65f2a69b",
+      "parentCanonicalId": "0xd58498bdea520917e34c1f558fd3fc5118cd2e3881e1cd2a60c1aa63704bb719",
+      "executionStateRoot": "0x47f9391287068a46d8173d4c6e363d7b3900dffd984c987d4008701109149d4a",
+      "payloadRoot": "0xa9b8960d97cf8070252204696562469019a1966f922758f6b736573322c7db0f",
+      "validatorSetRoot": "0xa20a821fb4f77c0094d17ac739178ca33bd1854797f402981d5fcdd2f381933b",
+      "accept": 1,
+      "signedPreimageByteLength": 226,
+      "signedPreimageHex": "0x4c55582f636861696e2f766f74652f7632000002014ac1db2d7499666ccaa91f6e70cab8e4484b914cd5000e8146599bc416eddcbd00000000000f424000000000b93c6adf225b45a75e901a7556b97c9b2928f2fac16ebef2a526e92c65f2a69bd58498bdea520917e34c1f558fd3fc5118cd2e3881e1cd2a60c1aa63704bb71947f9391287068a46d8173d4c6e363d7b3900dffd984c987d4008701109149d4aa9b8960d97cf8070252204696562469019a1966f922758f6b736573322c7db0fa20a821fb4f77c0094d17ac739178ca33bd1854797f402981d5fcdd2f381933b01",
+      "signedPreimageSha3_256": "0x86dd71021a1c422ae525f1cc7ed2f3d91e1c23a04ce2dfbb49f7ef65f9b65f95"
+    },
+    {
+      "networkIdKey": "hanzo-mainnet",
+      "domainTagAscii": "LUX/chain/vote/v2",
+      "version": 2,
+      "qcType": 1,
+      "chainIdDigest": "0xf292c4106c3a86906fe9e237183863d6fd2022251f38fdff4ed6ac5891e0269e",
+      "height": 500000,
+      "round": 1,
+      "canonicalBlockId": "0xefe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc66",
+      "parentCanonicalId": "0x51a703c551bc42ded562f4944005fd1804ba047723b9200b2996cde8a82d27ab",
+      "executionStateRoot": "0xfb1628983692867de2ab814accd07ed7aecb57624b90031f427ef2609969181c",
+      "payloadRoot": "0xb8a7a4c03b3bc405399985fbc453ec669e1106adf31759a18b0853ce2a32ad0b",
+      "validatorSetRoot": "0x3dfdf0c25ed725f9b4e1438dd35d5f4d853ffe7c33d63c8c18ae2a05acd51ff2",
+      "accept": 1,
+      "signedPreimageByteLength": 226,
+      "signedPreimageHex": "0x4c55582f636861696e2f766f74652f763200000201f292c4106c3a86906fe9e237183863d6fd2022251f38fdff4ed6ac5891e0269e000000000007a12000000001efe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc6651a703c551bc42ded562f4944005fd1804ba047723b9200b2996cde8a82d27abfb1628983692867de2ab814accd07ed7aecb57624b90031f427ef2609969181cb8a7a4c03b3bc405399985fbc453ec669e1106adf31759a18b0853ce2a32ad0b3dfdf0c25ed725f9b4e1438dd35d5f4d853ffe7c33d63c8c18ae2a05acd51ff201",
+      "signedPreimageSha3_256": "0xda073d08a3146749e24593759eebb5a8cf703eac59e87026787d064baf67e134"
+    },
+    {
+      "networkIdKey": "zoo-mainnet",
+      "domainTagAscii": "LUX/chain/vote/v2",
+      "version": 2,
+      "qcType": 1,
+      "chainIdDigest": "0x48bce6d1333e6749914aa187b9f4346818e7fbf45daf8e09f78441e4b01273bf",
+      "height": 250000,
+      "round": 0,
+      "canonicalBlockId": "0xb81bc9f8e9bc54be7a6114f45c5ed09020d344fd1f0962b4f5038685c4706dfe",
+      "parentCanonicalId": "0x95fbf6a87ea7d36e7f978072f17ac4e171d339e96cbc3abf199f072f700208e3",
+      "executionStateRoot": "0x6ee54762501ad46507cc4cac2576ff20c38280aef3c5e4bc5999bcecd0ea21be",
+      "payloadRoot": "0x5621d3415c6f834ec2df9c3d2d71f393f0861c9fcfdf8f62ba75b0dfc5ce21ae",
+      "validatorSetRoot": "0xd2dfec75ecfd8c14608b83cb96994cfc5d224087a0258e7fea66b8f0e6df5012",
+      "accept": 1,
+      "signedPreimageByteLength": 226,
+      "signedPreimageHex": "0x4c55582f636861696e2f766f74652f76320000020148bce6d1333e6749914aa187b9f4346818e7fbf45daf8e09f78441e4b01273bf000000000003d09000000000b81bc9f8e9bc54be7a6114f45c5ed09020d344fd1f0962b4f5038685c4706dfe95fbf6a87ea7d36e7f978072f17ac4e171d339e96cbc3abf199f072f700208e36ee54762501ad46507cc4cac2576ff20c38280aef3c5e4bc5999bcecd0ea21be5621d3415c6f834ec2df9c3d2d71f393f0861c9fcfdf8f62ba75b0dfc5ce21aed2dfec75ecfd8c14608b83cb96994cfc5d224087a0258e7fea66b8f0e6df501201",
+      "signedPreimageSha3_256": "0x96450104519478daa2a159d827ebde9bfe9048d7734431a0f181bbc79625ca01"
+    }
+  ],
+  "vmAbiV1Vectors": [
+    {
+      "name": "init-lux-mainnet",
+      "magic": "0x48564d31",
+      "abiVersion": 1,
+      "opcode": 1,
+      "flags": 0,
+      "networkIdKey": "lux-mainnet",
+      "payloadHex": "0x7f71fce92c708becad0c1210e70e5d2fcb28ba31e6fbd9d33f64ce6e6ca0a3ef",
+      "headerHex": "0x48564d310001000100000000000000000001787100000020",
+      "envelopeHex": "0x48564d3100010001000000000000000000017871000000207f71fce92c708becad0c1210e70e5d2fcb28ba31e6fbd9d33f64ce6e6ca0a3ef",
+      "envelopeSha3_256": "0xc15ec31c7e79c8967f513815ff48cf5d703151a5226bf9893d65072975da8da7",
+      "expectedStatusCode": 0
+    },
+    {
+      "name": "verify-block-hanzo-mainnet",
+      "magic": "0x48564d31",
+      "abiVersion": 1,
+      "opcode": 2,
+      "flags": 1,
+      "networkIdKey": "hanzo-mainnet",
+      "payloadHex": "0xefe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc66",
+      "headerHex": "0x48564d310001000200000001000000000000906300000020",
+      "envelopeHex": "0x48564d310001000200000001000000000000906300000020efe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc66",
+      "envelopeSha3_256": "0x893d4d74bd7dbbf47a4b694411ec12fb243cf32e67ac7816699f08944ef10668",
+      "expectedStatusCode": 0
+    },
+    {
+      "name": "state-root-zoo-mainnet",
+      "magic": "0x48564d31",
+      "abiVersion": 1,
+      "opcode": 4,
+      "flags": 0,
+      "networkIdKey": "zoo-mainnet",
+      "payloadHex": "0x",
+      "headerHex": "0x48564d3100010004000000000000000000030e0800000000",
+      "envelopeHex": "0x48564d3100010004000000000000000000030e0800000000",
+      "envelopeSha3_256": "0xe2cc80228232d0d4020686e499a4ba1c0aa9c28756de73f68e3852a36186be3d",
+      "expectedStatusCode": 0
+    },
+    {
+      "name": "reject-wrong-flags-non-deterministic",
+      "magic": "0x48564d31",
+      "abiVersion": 1,
+      "opcode": 2,
+      "flags": 2147483648,
+      "networkIdKey": "lux-devnet",
+      "payloadHex": "0xdeadbeef",
+      "headerHex": "0x48564d310001000280000000000000000001786f00000004",
+      "envelopeHex": "0x48564d310001000280000000000000000001786f00000004deadbeef",
+      "envelopeSha3_256": "0xbce5d8579e28a1470eea7c0db83270c40c3765deff72b9563aa18ddefd6d49a1",
+      "expectedStatusCode": 16
+    }
+  ],
+  "wasmVmManifestVector": {
+    "interfaceVersion": "hanzo_vm_wasm_v1",
+    "wasmSpec": "WebAssembly Core 2.0 Deterministic Subset",
+    "requiredImportsModule": "hanzo_vm_host_v1",
+    "requiredExports": [
+      "memory",
+      "hanzo_vm_alloc",
+      "hanzo_vm_free",
+      "hanzo_vm_init",
+      "hanzo_vm_verify_block",
+      "hanzo_vm_build_block",
+      "hanzo_vm_state_root",
+      "hanzo_vm_snapshot_export",
+      "hanzo_vm_snapshot_import"
+    ],
+    "forbiddenFeatures": [
+      "threads",
+      "shared-memory",
+      "relaxed-simd",
+      "wasi_clock_time_get",
+      "wasi_random_get",
+      "wasi_fd_read",
+      "wasi_sock_recv",
+      "unsealed-nan-float-ops"
+    ],
+    "maxFuelPerBlock": 50000000,
+    "sampleModuleDigest": "0xde322c665caffd6ec1e375699c35813ae8850017fc9276e2a6a733418693b460",
+    "manifestPreimageHex": "0x68616e7a6f2f766d2d7761736d2d6d616e69666573742f7631000000000002faf080de322c665caffd6ec1e375699c35813ae8850017fc9276e2a6a733418693b4606d656d6f72790068616e7a6f5f766d5f616c6c6f630068616e7a6f5f766d5f667265650068616e7a6f5f766d5f696e69740068616e7a6f5f766d5f7665726966795f626c6f636b0068616e7a6f5f766d5f6275696c645f626c6f636b0068616e7a6f5f766d5f73746174655f726f6f740068616e7a6f5f766d5f736e617073686f745f6578706f72740068616e7a6f5f766d5f736e617073686f745f696d706f7274",
+    "manifestSha3_256": "0xa31e8d5d2ebdd22fbcdb0bbaef69197a193f2897c5c31bc6ab8aba68366cd3b5"
+  },
+  "snapshotParityVectors": [
+    {
+      "networkIdKey": "lux-mainnet",
+      "sourceRuntime": "go",
+      "targetRuntimes": [
+        "rust",
+        "cpp"
+      ],
+      "magic": "SNAP1",
+      "formatVersion": 1,
+      "evmChainId": 96369,
+      "blockHeight": 1000000,
+      "canonicalBlockId": "0xb93c6adf225b45a75e901a7556b97c9b2928f2fac16ebef2a526e92c65f2a69b",
+      "executionStateRoot": "0x47f9391287068a46d8173d4c6e363d7b3900dffd984c987d4008701109149d4a",
+      "chunkCount": 64,
+      "chunkMerkleRoot": "0x90f95a07c1bde1ad3b14da031794801c4c03efdb141c723a928e6fa8108711a0",
+      "totalBytes": 134217728,
+      "headerHex": "0x534e415031010000000000000001787100000000000f4240b93c6adf225b45a75e901a7556b97c9b2928f2fac16ebef2a526e92c65f2a69b47f9391287068a46d8173d4c6e363d7b3900dffd984c987d4008701109149d4a0000004090f95a07c1bde1ad3b14da031794801c4c03efdb141c723a928e6fa8108711a00000000008000000",
+      "headerSha3_256": "0xc3abbebc53e8f7ef601db0399f3cc8f3ceac82670b8e2f3e09f2af80b25b9490"
+    },
+    {
+      "networkIdKey": "hanzo-mainnet",
+      "sourceRuntime": "rust",
+      "targetRuntimes": [
+        "go",
+        "cpp"
+      ],
+      "magic": "SNAP1",
+      "formatVersion": 1,
+      "evmChainId": 36963,
+      "blockHeight": 500000,
+      "canonicalBlockId": "0xefe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc66",
+      "executionStateRoot": "0xfb1628983692867de2ab814accd07ed7aecb57624b90031f427ef2609969181c",
+      "chunkCount": 32,
+      "chunkMerkleRoot": "0x382b2c14868dd83b9a09b841fe2fa050d61dfd323b0c93edcaa107a7fa51b9c7",
+      "totalBytes": 67108864,
+      "headerHex": "0x534e4150310100000000000000009063000000000007a120efe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc66fb1628983692867de2ab814accd07ed7aecb57624b90031f427ef2609969181c00000020382b2c14868dd83b9a09b841fe2fa050d61dfd323b0c93edcaa107a7fa51b9c70000000004000000",
+      "headerSha3_256": "0xe31d16d9b5c6c10e51baf871698aaa940fd274767c875c97647dd0cf50796710"
+    },
+    {
+      "networkIdKey": "zoo-mainnet",
+      "sourceRuntime": "cpp",
+      "targetRuntimes": [
+        "go",
+        "rust"
+      ],
+      "magic": "SNAP1",
+      "formatVersion": 1,
+      "evmChainId": 200200,
+      "blockHeight": 250000,
+      "canonicalBlockId": "0xb81bc9f8e9bc54be7a6114f45c5ed09020d344fd1f0962b4f5038685c4706dfe",
+      "executionStateRoot": "0x6ee54762501ad46507cc4cac2576ff20c38280aef3c5e4bc5999bcecd0ea21be",
+      "chunkCount": 16,
+      "chunkMerkleRoot": "0x7f3e0011aacef62bea2c9cc527d5f02ef9a405cbb2f2684b9c0d902ee4703e7c",
+      "totalBytes": 33554432,
+      "headerHex": "0x534e4150310100000000000000030e08000000000003d090b81bc9f8e9bc54be7a6114f45c5ed09020d344fd1f0962b4f5038685c4706dfe6ee54762501ad46507cc4cac2576ff20c38280aef3c5e4bc5999bcecd0ea21be000000107f3e0011aacef62bea2c9cc527d5f02ef9a405cbb2f2684b9c0d902ee4703e7c0000000002000000",
+      "headerSha3_256": "0x394a3bb601c55ed8cb1899503129b3d0e7be7624691bf238a201a9a1382b36fd"
+    }
+  ],
+  "validatorMigrationVectors": {
+    "validHandoffs": [
+      {
+        "id": "migrate-lux-mainnet-go-to-rust",
+        "networkIdKey": "lux-mainnet",
+        "sourceRuntime": "go",
+        "targetRuntime": "rust",
+        "validatorNodeIdHex": "0x331983b54b9ff08433d34f4be44509dfb28d44d8",
+        "previousFencingEpoch": 41,
+        "newFencingEpoch": 42,
+        "lastSignedHeight": 1000000,
+        "lastSignedRound": 0,
+        "lastSignedBlockId": "0xb93c6adf225b45a75e901a7556b97c9b2928f2fac16ebef2a526e92c65f2a69b",
+        "handoffPreimageHex": "0x4f1d3026546127955031e4c10a38dfbc54b045f78b49e8e1d7929e499b7c0b6f331983b54b9ff08433d34f4be44509dfb28d44d80000000000000029000000000000002a00000000000f424000000000b93c6adf225b45a75e901a7556b97c9b2928f2fac16ebef2a526e92c65f2a69b676f0072757374",
+        "handoffSha3_256": "0xf8416329e608448268aea3880eeae27c2ab320b6ddef321f3c538143d7960b6a"
+      },
+      {
+        "id": "migrate-hanzo-mainnet-rust-to-cpp",
+        "networkIdKey": "hanzo-mainnet",
+        "sourceRuntime": "rust",
+        "targetRuntime": "cpp",
+        "validatorNodeIdHex": "0xf0cb589db76321687ddc52e6f785b536a01dec60",
+        "previousFencingEpoch": 11,
+        "newFencingEpoch": 12,
+        "lastSignedHeight": 500000,
+        "lastSignedRound": 1,
+        "lastSignedBlockId": "0xefe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc66",
+        "handoffPreimageHex": "0xdc00bf23d3d7056a72470526d676931e7a15f9fdeccfd74ef779eba3a385a992f0cb589db76321687ddc52e6f785b536a01dec60000000000000000b000000000000000c000000000007a12000000001efe63d397b5dd08da8ee6b0612ce05e518ab476a2bd0dedfa9ff58688b99dc667275737400637070",
+        "handoffSha3_256": "0x7334e6b8ac4da7481f35b51393a7d12b5231785d5afa20ba200fa066dd1aae0a"
+      },
+      {
+        "id": "migrate-zoo-testnet-cpp-to-go",
+        "networkIdKey": "zoo-testnet",
+        "sourceRuntime": "cpp",
+        "targetRuntime": "go",
+        "validatorNodeIdHex": "0x1ac1479ccaa0b039335ea754564df39cab5a78a9",
+        "previousFencingEpoch": 7,
+        "newFencingEpoch": 8,
+        "lastSignedHeight": 120000,
+        "lastSignedRound": 0,
+        "lastSignedBlockId": "0x1fe5aedeea5f37f7b5f675a32b3731a8b0dd608fed324f1f73084b05aa33b352",
+        "handoffPreimageHex": "0xe6a439f8446835f4d236c9c03ba1e92c55c7b4bd23d3c0f94bc063620d0ff6981ac1479ccaa0b039335ea754564df39cab5a78a900000000000000070000000000000008000000000001d4c0000000001fe5aedeea5f37f7b5f675a32b3731a8b0dd608fed324f1f73084b05aa33b35263707000676f",
+        "handoffSha3_256": "0xf0612486fbadd11601c178dfb82e84d2c3e2e5b3cf1a3767266de7e699b2fc35"
+      }
+    ],
+    "rejectedEquivocations": [
+      {
+        "id": "reject-same-height-same-round-conflicting-block",
+        "networkIdKey": "lux-mainnet",
+        "hwmHeight": 1000000,
+        "hwmRound": 0,
+        "hwmFencingEpoch": 42,
+        "attemptedHeight": 1000000,
+        "attemptedRound": 0,
+        "attemptedFencingEpoch": 42,
+        "expectedRejectionCode": "ERR_DOUBLE_SIGN_HWM_VIOLATION",
+        "reason": "Durable WAL high-water mark forbids signing a second vote at (height, round) <= (hwmHeight, hwmRound) for any distinct canonical_block_id."
+      },
+      {
+        "id": "reject-stale-fencing-epoch-from-old-runtime",
+        "networkIdKey": "hanzo-mainnet",
+        "hwmHeight": 500000,
+        "hwmRound": 1,
+        "hwmFencingEpoch": 12,
+        "attemptedHeight": 500001,
+        "attemptedRound": 0,
+        "attemptedFencingEpoch": 11,
+        "expectedRejectionCode": "ERR_STALE_FENCING_EPOCH",
+        "reason": "Old runtime holding previous fencingEpoch=11 MUST be fenced out once epoch 12 lease is durably committed per HIP-1482."
+      },
+      {
+        "id": "reject-height-regression-after-snapshot-restore",
+        "networkIdKey": "zoo-mainnet",
+        "hwmHeight": 250000,
+        "hwmRound": 0,
+        "hwmFencingEpoch": 8,
+        "attemptedHeight": 249999,
+        "attemptedRound": 2,
+        "attemptedFencingEpoch": 8,
+        "expectedRejectionCode": "ERR_HEIGHT_REGRESSION_BLOCKED",
+        "reason": "Target runtime restored from snapshot MUST inherit the exported high-water mark and refuse any vote at height < hwmHeight."
+      }
+    ]
+  },
+  "mixedClientQuorumTopologies": [
+    {
+      "profile": "mixed-bft-4",
+      "validators": 4,
+      "quorum": 3,
+      "byzantineFaultTolerance": 1,
+      "runtimeComposition": {
+        "go": 2,
+        "rust": 1,
+        "cpp": 1
+      },
+      "requiredFaultDrills": [
+        "kill-1-rust-validator-and-verify-quasar-finality-continues",
+        "partition-1-cpp-validator-heal-and-verify-state-root-convergence",
+        "rolling-upgrade-go-to-rust-with-zero-double-signing",
+        "cross-client-snapshot-export-go-restore-rust-and-cpp"
+      ]
+    },
+    {
+      "profile": "mixed-bft-7",
+      "validators": 7,
+      "quorum": 5,
+      "byzantineFaultTolerance": 2,
+      "runtimeComposition": {
+        "go": 3,
+        "rust": 2,
+        "cpp": 2
+      },
+      "requiredFaultDrills": [
+        "kill-2-heterogeneous-validators-rust-and-cpp-verify-finality",
+        "network-split-5-vs-2-verify-minority-stalls-and-reconverges-without-fork",
+        "simultaneous-two-validator-runtime-migration-go-to-cpp-and-cpp-to-rust",
+        "epoch-boundary-validator-set-rotation-under-aurora-pq-certs"
+      ]
+    }
+  ],
+  "conformanceMatrix27Cells": [
+    {
+      "cellId": "cell-01",
+      "runtime": "go",
+      "daemonBinary": "luxd",
+      "family": "lux",
+      "environment": "mainnet",
+      "networkIdKey": "lux-mainnet",
+      "evmChainId": 96369,
+      "cliCommand": "luxd run --network lux --environment mainnet",
+      "isolatedDataDir": "<data-dir>/lux/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-02",
+      "runtime": "go",
+      "daemonBinary": "luxd",
+      "family": "lux",
+      "environment": "testnet",
+      "networkIdKey": "lux-testnet",
+      "evmChainId": 96368,
+      "cliCommand": "luxd run --network lux --environment testnet",
+      "isolatedDataDir": "<data-dir>/lux/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-03",
+      "runtime": "go",
+      "daemonBinary": "luxd",
+      "family": "lux",
+      "environment": "devnet",
+      "networkIdKey": "lux-devnet",
+      "evmChainId": 96367,
+      "cliCommand": "luxd run --network lux --environment devnet",
+      "isolatedDataDir": "<data-dir>/lux/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-04",
+      "runtime": "go",
+      "daemonBinary": "hanzod-go",
+      "family": "hanzo",
+      "environment": "mainnet",
+      "networkIdKey": "hanzo-mainnet",
+      "evmChainId": 36963,
+      "cliCommand": "hanzod-go run --network hanzo --environment mainnet",
+      "isolatedDataDir": "<data-dir>/hanzo/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-05",
+      "runtime": "go",
+      "daemonBinary": "hanzod-go",
+      "family": "hanzo",
+      "environment": "testnet",
+      "networkIdKey": "hanzo-testnet",
+      "evmChainId": 36962,
+      "cliCommand": "hanzod-go run --network hanzo --environment testnet",
+      "isolatedDataDir": "<data-dir>/hanzo/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-06",
+      "runtime": "go",
+      "daemonBinary": "hanzod-go",
+      "family": "hanzo",
+      "environment": "devnet",
+      "networkIdKey": "hanzo-devnet",
+      "evmChainId": 36964,
+      "cliCommand": "hanzod-go run --network hanzo --environment devnet",
+      "isolatedDataDir": "<data-dir>/hanzo/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-07",
+      "runtime": "go",
+      "daemonBinary": "zood",
+      "family": "zoo",
+      "environment": "mainnet",
+      "networkIdKey": "zoo-mainnet",
+      "evmChainId": 200200,
+      "cliCommand": "zood run --network zoo --environment mainnet",
+      "isolatedDataDir": "<data-dir>/zoo/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-08",
+      "runtime": "go",
+      "daemonBinary": "zood",
+      "family": "zoo",
+      "environment": "testnet",
+      "networkIdKey": "zoo-testnet",
+      "evmChainId": 200201,
+      "cliCommand": "zood run --network zoo --environment testnet",
+      "isolatedDataDir": "<data-dir>/zoo/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-09",
+      "runtime": "go",
+      "daemonBinary": "zood",
+      "family": "zoo",
+      "environment": "devnet",
+      "networkIdKey": "zoo-devnet",
+      "evmChainId": 200202,
+      "cliCommand": "zood run --network zoo --environment devnet",
+      "isolatedDataDir": "<data-dir>/zoo/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-10",
+      "runtime": "rust",
+      "daemonBinary": "luxd-rs",
+      "family": "lux",
+      "environment": "mainnet",
+      "networkIdKey": "lux-mainnet",
+      "evmChainId": 96369,
+      "cliCommand": "luxd-rs run --network lux --environment mainnet",
+      "isolatedDataDir": "<data-dir>/lux/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-11",
+      "runtime": "rust",
+      "daemonBinary": "luxd-rs",
+      "family": "lux",
+      "environment": "testnet",
+      "networkIdKey": "lux-testnet",
+      "evmChainId": 96368,
+      "cliCommand": "luxd-rs run --network lux --environment testnet",
+      "isolatedDataDir": "<data-dir>/lux/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-12",
+      "runtime": "rust",
+      "daemonBinary": "luxd-rs",
+      "family": "lux",
+      "environment": "devnet",
+      "networkIdKey": "lux-devnet",
+      "evmChainId": 96367,
+      "cliCommand": "luxd-rs run --network lux --environment devnet",
+      "isolatedDataDir": "<data-dir>/lux/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-13",
+      "runtime": "rust",
+      "daemonBinary": "hanzod",
+      "family": "hanzo",
+      "environment": "mainnet",
+      "networkIdKey": "hanzo-mainnet",
+      "evmChainId": 36963,
+      "cliCommand": "hanzod run --network hanzo --environment mainnet",
+      "isolatedDataDir": "<data-dir>/hanzo/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-14",
+      "runtime": "rust",
+      "daemonBinary": "hanzod",
+      "family": "hanzo",
+      "environment": "testnet",
+      "networkIdKey": "hanzo-testnet",
+      "evmChainId": 36962,
+      "cliCommand": "hanzod run --network hanzo --environment testnet",
+      "isolatedDataDir": "<data-dir>/hanzo/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-15",
+      "runtime": "rust",
+      "daemonBinary": "hanzod",
+      "family": "hanzo",
+      "environment": "devnet",
+      "networkIdKey": "hanzo-devnet",
+      "evmChainId": 36964,
+      "cliCommand": "hanzod run --network hanzo --environment devnet",
+      "isolatedDataDir": "<data-dir>/hanzo/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-16",
+      "runtime": "rust",
+      "daemonBinary": "zood-rs",
+      "family": "zoo",
+      "environment": "mainnet",
+      "networkIdKey": "zoo-mainnet",
+      "evmChainId": 200200,
+      "cliCommand": "zood-rs run --network zoo --environment mainnet",
+      "isolatedDataDir": "<data-dir>/zoo/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-17",
+      "runtime": "rust",
+      "daemonBinary": "zood-rs",
+      "family": "zoo",
+      "environment": "testnet",
+      "networkIdKey": "zoo-testnet",
+      "evmChainId": 200201,
+      "cliCommand": "zood-rs run --network zoo --environment testnet",
+      "isolatedDataDir": "<data-dir>/zoo/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-18",
+      "runtime": "rust",
+      "daemonBinary": "zood-rs",
+      "family": "zoo",
+      "environment": "devnet",
+      "networkIdKey": "zoo-devnet",
+      "evmChainId": 200202,
+      "cliCommand": "zood-rs run --network zoo --environment devnet",
+      "isolatedDataDir": "<data-dir>/zoo/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-19",
+      "runtime": "cpp",
+      "daemonBinary": "luxd-cpp",
+      "family": "lux",
+      "environment": "mainnet",
+      "networkIdKey": "lux-mainnet",
+      "evmChainId": 96369,
+      "cliCommand": "luxd-cpp run --network lux --environment mainnet",
+      "isolatedDataDir": "<data-dir>/lux/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-20",
+      "runtime": "cpp",
+      "daemonBinary": "luxd-cpp",
+      "family": "lux",
+      "environment": "testnet",
+      "networkIdKey": "lux-testnet",
+      "evmChainId": 96368,
+      "cliCommand": "luxd-cpp run --network lux --environment testnet",
+      "isolatedDataDir": "<data-dir>/lux/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-21",
+      "runtime": "cpp",
+      "daemonBinary": "luxd-cpp",
+      "family": "lux",
+      "environment": "devnet",
+      "networkIdKey": "lux-devnet",
+      "evmChainId": 96367,
+      "cliCommand": "luxd-cpp run --network lux --environment devnet",
+      "isolatedDataDir": "<data-dir>/lux/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-22",
+      "runtime": "cpp",
+      "daemonBinary": "hanzod-cpp",
+      "family": "hanzo",
+      "environment": "mainnet",
+      "networkIdKey": "hanzo-mainnet",
+      "evmChainId": 36963,
+      "cliCommand": "hanzod-cpp run --network hanzo --environment mainnet",
+      "isolatedDataDir": "<data-dir>/hanzo/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-23",
+      "runtime": "cpp",
+      "daemonBinary": "hanzod-cpp",
+      "family": "hanzo",
+      "environment": "testnet",
+      "networkIdKey": "hanzo-testnet",
+      "evmChainId": 36962,
+      "cliCommand": "hanzod-cpp run --network hanzo --environment testnet",
+      "isolatedDataDir": "<data-dir>/hanzo/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-24",
+      "runtime": "cpp",
+      "daemonBinary": "hanzod-cpp",
+      "family": "hanzo",
+      "environment": "devnet",
+      "networkIdKey": "hanzo-devnet",
+      "evmChainId": 36964,
+      "cliCommand": "hanzod-cpp run --network hanzo --environment devnet",
+      "isolatedDataDir": "<data-dir>/hanzo/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-25",
+      "runtime": "cpp",
+      "daemonBinary": "zood-cpp",
+      "family": "zoo",
+      "environment": "mainnet",
+      "networkIdKey": "zoo-mainnet",
+      "evmChainId": 200200,
+      "cliCommand": "zood-cpp run --network zoo --environment mainnet",
+      "isolatedDataDir": "<data-dir>/zoo/mainnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-26",
+      "runtime": "cpp",
+      "daemonBinary": "zood-cpp",
+      "family": "zoo",
+      "environment": "testnet",
+      "networkIdKey": "zoo-testnet",
+      "evmChainId": 200201,
+      "cliCommand": "zood-cpp run --network zoo --environment testnet",
+      "isolatedDataDir": "<data-dir>/zoo/testnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    },
+    {
+      "cellId": "cell-27",
+      "runtime": "cpp",
+      "daemonBinary": "zood-cpp",
+      "family": "zoo",
+      "environment": "devnet",
+      "networkIdKey": "zoo-devnet",
+      "evmChainId": 200202,
+      "cliCommand": "zood-cpp run --network zoo --environment devnet",
+      "isolatedDataDir": "<data-dir>/zoo/devnet",
+      "requiredGates": [
+        "genesis-digest-and-block0-state-root",
+        "domain-separation-and-cross-network-replay-rejection",
+        "deterministic-execution-and-lp0117-vote-parity",
+        "vm-abi-v1-and-wasm-determinism-suite",
+        "cross-client-snapshot-export-import-parity",
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+      ]
+    }
+  ]
+}

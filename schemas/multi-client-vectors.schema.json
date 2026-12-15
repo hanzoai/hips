@@ -1,0 +1,428 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hips.hanzo.ai/schemas/multi-client-vectors.schema.json",
+  "title": "Joint Multi-Client Protocol Interoperability Normative Test Vectors",
+  "description": "Deterministic byte-level test vectors for domain separation, network/chain ID encoding, LP-0117 finality votes, hanzo_vm_abi_v1, WASM VM manifests, cross-client snapshots, anti-equivocation validator migration, and the 27-cell conformance matrix.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "spec",
+    "hashAlgorithm",
+    "domainSeparationVectors",
+    "crossDomainReplayRejectionVectors",
+    "networkIdEncodingVectors",
+    "finalityVoteVectors",
+    "vmAbiV1Vectors",
+    "wasmVmManifestVector",
+    "snapshotParityVectors",
+    "validatorMigrationVectors",
+    "mixedClientQuorumTopologies",
+    "conformanceMatrix27Cells"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hip", "lp", "zip"],
+      "properties": {
+        "hip": { "type": "string", "const": "HIP-1484" },
+        "lp": { "type": "string", "const": "LP-0180" },
+        "zip": { "type": "string", "const": "ZIP-0821" }
+      }
+    },
+    "hashAlgorithm": { "type": "string", "const": "SHA3-256" },
+    "domainSeparationVectors": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "networkIdKey",
+          "family",
+          "environment",
+          "primaryNetworkId",
+          "logicalNetworkId",
+          "evmChainId",
+          "genesisSha3_256",
+          "genesisBindingPreimageHex",
+          "genesisBindingDigest",
+          "p2pHandshakePreimageHex",
+          "p2pHandshakeDigest",
+          "warpMessagePreimageHex",
+          "warpMessageDigest",
+          "poaiRecordPreimageHex",
+          "poaiRecordBindingDigest",
+          "validatorMigrationPreimageHex",
+          "validatorMigrationDigest"
+        ],
+        "properties": {
+          "networkIdKey": { "type": "string" },
+          "family": { "type": "string", "enum": ["lux", "hanzo", "zoo"] },
+          "environment": { "type": "string", "enum": ["mainnet", "testnet", "devnet"] },
+          "primaryNetworkId": { "type": "integer", "enum": [1, 2, 3] },
+          "logicalNetworkId": { "type": "integer", "minimum": 1 },
+          "evmChainId": { "type": "integer", "minimum": 1 },
+          "genesisSha3_256": { "$ref": "#/$defs/hex32" },
+          "genesisBindingPreimageHex": { "$ref": "#/$defs/hexBytes" },
+          "genesisBindingDigest": { "$ref": "#/$defs/hex32" },
+          "p2pHandshakePreimageHex": { "$ref": "#/$defs/hexBytes" },
+          "p2pHandshakeDigest": { "$ref": "#/$defs/hex32" },
+          "warpMessagePreimageHex": { "$ref": "#/$defs/hexBytes" },
+          "warpMessageDigest": { "$ref": "#/$defs/hex32" },
+          "poaiRecordPreimageHex": { "$ref": "#/$defs/hexBytes" },
+          "poaiRecordBindingDigest": { "$ref": "#/$defs/hex32" },
+          "validatorMigrationPreimageHex": { "$ref": "#/$defs/hexBytes" },
+          "validatorMigrationDigest": { "$ref": "#/$defs/hex32" }
+        }
+      }
+    },
+    "crossDomainReplayRejectionVectors": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sourceNetwork", "targetNetwork", "surface", "expectedError", "reason"],
+        "properties": {
+          "id": { "type": "string" },
+          "sourceNetwork": { "type": "string" },
+          "targetNetwork": { "type": "string" },
+          "surface": { "type": "string", "enum": ["consensus-vote", "p2p-handshake", "poai-record", "validator-migration", "warp-message"] },
+          "expectedError": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "networkIdEncodingVectors": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "networkIdKey",
+          "primaryNetworkId",
+          "logicalNetworkId",
+          "evmChainId",
+          "bigEndianTupleHex",
+          "zapFrameHex",
+          "zapFrameSha3_256"
+        ],
+        "properties": {
+          "networkIdKey": { "type": "string" },
+          "primaryNetworkId": { "type": "integer" },
+          "logicalNetworkId": { "type": "integer" },
+          "evmChainId": { "type": "integer" },
+          "bigEndianTupleHex": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+          "zapFrameHex": { "type": "string", "pattern": "^0x[0-9a-f]{56}$" },
+          "zapFrameSha3_256": { "$ref": "#/$defs/hex32" }
+        }
+      }
+    },
+    "finalityVoteVectors": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "networkIdKey",
+          "domainTagAscii",
+          "version",
+          "qcType",
+          "chainIdDigest",
+          "height",
+          "round",
+          "canonicalBlockId",
+          "parentCanonicalId",
+          "executionStateRoot",
+          "payloadRoot",
+          "validatorSetRoot",
+          "accept",
+          "signedPreimageByteLength",
+          "signedPreimageHex",
+          "signedPreimageSha3_256"
+        ],
+        "properties": {
+          "networkIdKey": { "type": "string" },
+          "domainTagAscii": { "type": "string", "const": "LUX/chain/vote/v2" },
+          "version": { "type": "integer", "const": 2 },
+          "qcType": { "type": "integer", "const": 1 },
+          "chainIdDigest": { "$ref": "#/$defs/hex32" },
+          "height": { "type": "integer", "minimum": 1 },
+          "round": { "type": "integer", "minimum": 0 },
+          "canonicalBlockId": { "$ref": "#/$defs/hex32" },
+          "parentCanonicalId": { "$ref": "#/$defs/hex32" },
+          "executionStateRoot": { "$ref": "#/$defs/hex32" },
+          "payloadRoot": { "$ref": "#/$defs/hex32" },
+          "validatorSetRoot": { "$ref": "#/$defs/hex32" },
+          "accept": { "type": "integer", "enum": [0, 1] },
+          "signedPreimageByteLength": { "type": "integer", "const": 226 },
+          "signedPreimageHex": { "type": "string", "pattern": "^0x[0-9a-f]{452}$" },
+          "signedPreimageSha3_256": { "$ref": "#/$defs/hex32" }
+        }
+      }
+    },
+    "vmAbiV1Vectors": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "magic",
+          "abiVersion",
+          "opcode",
+          "flags",
+          "networkIdKey",
+          "payloadHex",
+          "headerHex",
+          "envelopeHex",
+          "envelopeSha3_256",
+          "expectedStatusCode"
+        ],
+        "properties": {
+          "name": { "type": "string" },
+          "magic": { "type": "string", "const": "0x48564d31" },
+          "abiVersion": { "type": "integer", "const": 1 },
+          "opcode": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "flags": { "type": "integer", "minimum": 0 },
+          "networkIdKey": { "type": "string" },
+          "payloadHex": { "$ref": "#/$defs/hexBytes" },
+          "headerHex": { "type": "string", "pattern": "^0x[0-9a-f]{48}$" },
+          "envelopeHex": { "$ref": "#/$defs/hexBytes" },
+          "envelopeSha3_256": { "$ref": "#/$defs/hex32" },
+          "expectedStatusCode": { "type": "integer", "minimum": 0, "maximum": 16 }
+        }
+      }
+    },
+    "wasmVmManifestVector": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "interfaceVersion",
+        "wasmSpec",
+        "requiredImportsModule",
+        "requiredExports",
+        "forbiddenFeatures",
+        "maxFuelPerBlock",
+        "sampleModuleDigest",
+        "manifestPreimageHex",
+        "manifestSha3_256"
+      ],
+      "properties": {
+        "interfaceVersion": { "type": "string", "const": "hanzo_vm_wasm_v1" },
+        "wasmSpec": { "type": "string", "const": "WebAssembly Core 2.0 Deterministic Subset" },
+        "requiredImportsModule": { "type": "string", "const": "hanzo_vm_host_v1" },
+        "requiredExports": { "type": "array", "items": { "type": "string" } },
+        "forbiddenFeatures": { "type": "array", "items": { "type": "string" } },
+        "maxFuelPerBlock": { "type": "integer", "minimum": 1 },
+        "sampleModuleDigest": { "$ref": "#/$defs/hex32" },
+        "manifestPreimageHex": { "$ref": "#/$defs/hexBytes" },
+        "manifestSha3_256": { "$ref": "#/$defs/hex32" }
+      }
+    },
+    "snapshotParityVectors": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "networkIdKey",
+          "sourceRuntime",
+          "targetRuntimes",
+          "magic",
+          "formatVersion",
+          "evmChainId",
+          "blockHeight",
+          "canonicalBlockId",
+          "executionStateRoot",
+          "chunkCount",
+          "chunkMerkleRoot",
+          "totalBytes",
+          "headerHex",
+          "headerSha3_256"
+        ],
+        "properties": {
+          "networkIdKey": { "type": "string" },
+          "sourceRuntime": { "type": "string", "enum": ["go", "rust", "cpp"] },
+          "targetRuntimes": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "enum": ["go", "rust", "cpp"] }
+          },
+          "magic": { "type": "string", "const": "SNAP1" },
+          "formatVersion": { "type": "integer", "const": 1 },
+          "evmChainId": { "type": "integer" },
+          "blockHeight": { "type": "integer", "minimum": 1 },
+          "canonicalBlockId": { "$ref": "#/$defs/hex32" },
+          "executionStateRoot": { "$ref": "#/$defs/hex32" },
+          "chunkCount": { "type": "integer", "minimum": 1 },
+          "chunkMerkleRoot": { "$ref": "#/$defs/hex32" },
+          "totalBytes": { "type": "integer", "minimum": 1 },
+          "headerHex": { "$ref": "#/$defs/hexBytes" },
+          "headerSha3_256": { "$ref": "#/$defs/hex32" }
+        }
+      }
+    },
+    "validatorMigrationVectors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validHandoffs", "rejectedEquivocations"],
+      "properties": {
+        "validHandoffs": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "networkIdKey",
+              "sourceRuntime",
+              "targetRuntime",
+              "validatorNodeIdHex",
+              "previousFencingEpoch",
+              "newFencingEpoch",
+              "lastSignedHeight",
+              "lastSignedRound",
+              "lastSignedBlockId",
+              "handoffPreimageHex",
+              "handoffSha3_256"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "networkIdKey": { "type": "string" },
+              "sourceRuntime": { "type": "string", "enum": ["go", "rust", "cpp"] },
+              "targetRuntime": { "type": "string", "enum": ["go", "rust", "cpp"] },
+              "validatorNodeIdHex": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" },
+              "previousFencingEpoch": { "type": "integer", "minimum": 1 },
+              "newFencingEpoch": { "type": "integer", "minimum": 2 },
+              "lastSignedHeight": { "type": "integer", "minimum": 1 },
+              "lastSignedRound": { "type": "integer", "minimum": 0 },
+              "lastSignedBlockId": { "$ref": "#/$defs/hex32" },
+              "handoffPreimageHex": { "$ref": "#/$defs/hexBytes" },
+              "handoffSha3_256": { "$ref": "#/$defs/hex32" }
+            }
+          }
+        },
+        "rejectedEquivocations": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "networkIdKey",
+              "hwmHeight",
+              "hwmRound",
+              "hwmFencingEpoch",
+              "attemptedHeight",
+              "attemptedRound",
+              "attemptedFencingEpoch",
+              "expectedRejectionCode",
+              "reason"
+            ],
+            "properties": {
+              "id": { "type": "string" },
+              "networkIdKey": { "type": "string" },
+              "hwmHeight": { "type": "integer" },
+              "hwmRound": { "type": "integer" },
+              "hwmFencingEpoch": { "type": "integer" },
+              "attemptedHeight": { "type": "integer" },
+              "attemptedRound": { "type": "integer" },
+              "attemptedFencingEpoch": { "type": "integer" },
+              "expectedRejectionCode": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "mixedClientQuorumTopologies": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["profile", "validators", "quorum", "byzantineFaultTolerance", "runtimeComposition", "requiredFaultDrills"],
+        "properties": {
+          "profile": { "type": "string" },
+          "validators": { "type": "integer", "minimum": 4 },
+          "quorum": { "type": "integer", "minimum": 3 },
+          "byzantineFaultTolerance": { "type": "integer", "minimum": 1 },
+          "runtimeComposition": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["go", "rust", "cpp"],
+            "properties": {
+              "go": { "type": "integer", "minimum": 1 },
+              "rust": { "type": "integer", "minimum": 1 },
+              "cpp": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "requiredFaultDrills": {
+            "type": "array",
+            "minItems": 3,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "conformanceMatrix27Cells": {
+      "type": "array",
+      "minItems": 27,
+      "maxItems": 27,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cellId",
+          "runtime",
+          "daemonBinary",
+          "family",
+          "environment",
+          "networkIdKey",
+          "evmChainId",
+          "cliCommand",
+          "isolatedDataDir",
+          "requiredGates"
+        ],
+        "properties": {
+          "cellId": { "type": "string", "pattern": "^cell-(0[1-9]|1[0-9]|2[0-7])$" },
+          "runtime": { "type": "string", "enum": ["go", "rust", "cpp"] },
+          "daemonBinary": { "type": "string" },
+          "family": { "type": "string", "enum": ["lux", "hanzo", "zoo"] },
+          "environment": { "type": "string", "enum": ["mainnet", "testnet", "devnet"] },
+          "networkIdKey": { "type": "string" },
+          "evmChainId": { "type": "integer" },
+          "cliCommand": { "type": "string" },
+          "isolatedDataDir": { "type": "string" },
+          "requiredGates": {
+            "type": "array",
+            "minItems": 5,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hex32": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "hexBytes": {
+      "type": "string",
+      "pattern": "^0x([0-9a-f]{2})*$"
+    }
+  }
+}

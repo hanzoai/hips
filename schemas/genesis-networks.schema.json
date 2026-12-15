@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hips.hanzo.ai/schemas/genesis-networks.schema.json",
+  "title": "Joint Lux/Hanzo/Zoo Multi-Client Genesis Network Registry",
+  "description": "Canonical 9-environment registry for {lux, hanzo, zoo} x {mainnet, testnet, devnet} defined by HIP-1484, LP-0180, and ZIP-0821.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "spec",
+    "families",
+    "environments",
+    "networks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hip", "lp", "zip"],
+      "properties": {
+        "hip": { "type": "string", "pattern": "^HIP-[0-9]{4}$" },
+        "lp": { "type": "string", "pattern": "^LP-[0-9]{4}$" },
+        "zip": { "type": "string", "pattern": "^ZIP-[0-9]{4}$" }
+      }
+    },
+    "families": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["lux", "hanzo", "zoo"]
+      }
+    },
+    "environments": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["mainnet", "testnet", "devnet"]
+      }
+    },
+    "networks": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/$defs/networkEntry"
+      }
+    }
+  },
+  "$defs": {
+    "hex32": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "networkEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "environment",
+        "topology",
+        "primaryNetworkId",
+        "logicalNetworkId",
+        "evmChainId",
+        "caip2",
+        "nativeToken",
+        "securityProfile",
+        "certProfile",
+        "consensusEngine",
+        "ports",
+        "storageNamespace",
+        "genesis",
+        "chainIdDigest",
+        "domainSeparators",
+        "publicRpcUrl",
+        "authoritativeSpecs"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(lux|hanzo|zoo)-(mainnet|testnet|devnet)$"
+        },
+        "family": {
+          "type": "string",
+          "enum": ["lux", "hanzo", "zoo"]
+        },
+        "environment": {
+          "type": "string",
+          "enum": ["mainnet", "testnet", "devnet"]
+        },
+        "topology": {
+          "type": "string",
+          "enum": ["primary-l0", "sovereign-l1", "anchored-l2"]
+        },
+        "primaryNetworkId": {
+          "type": "integer",
+          "enum": [1, 2, 3]
+        },
+        "logicalNetworkId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evmChainId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "caip2": {
+          "type": "string",
+          "pattern": "^eip155:[0-9]+$"
+        },
+        "nativeToken": {
+          "type": "string",
+          "enum": ["LUX", "AI", "ZOO"]
+        },
+        "securityProfile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["id", "name"],
+          "properties": {
+            "id": { "type": "integer", "minimum": 1, "maximum": 255 },
+            "name": { "type": "string", "minLength": 1 }
+          }
+        },
+        "certProfile": {
+          "type": "string",
+          "enum": ["pulsar", "aurora", "polaris"]
+        },
+        "consensusEngine": {
+          "type": "string",
+          "enum": ["quasar"]
+        },
+        "ports": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["httpRpc", "p2pStaking", "zapControl", "metrics"],
+          "properties": {
+            "httpRpc": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+            "p2pStaking": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+            "zapControl": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+            "metrics": { "type": "integer", "minimum": 1024, "maximum": 65535 }
+          }
+        },
+        "storageNamespace": {
+          "type": "string",
+          "pattern": "^(lux|hanzo|zoo)/(mainnet|testnet|devnet)$"
+        },
+        "genesis": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sourceRepo", "artifactPath", "sha256", "sha3_256"],
+          "properties": {
+            "sourceRepo": {
+              "type": "string",
+              "pattern": "^(luxfi|hanzoai|zooai)/[a-z0-9-]+$"
+            },
+            "artifactPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "primaryNetworkArtifactPath": {
+              "type": "string",
+              "minLength": 1
+            },
+            "primaryNetworkSha256": {
+              "$ref": "#/$defs/hex32"
+            },
+            "primaryNetworkSha3_256": {
+              "$ref": "#/$defs/hex32"
+            },
+            "sha256": {
+              "$ref": "#/$defs/hex32"
+            },
+            "sha3_256": {
+              "$ref": "#/$defs/hex32"
+            }
+          }
+        },
+        "chainIdDigest": {
+          "$ref": "#/$defs/hex32"
+        },
+        "domainSeparators": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "consensusVoteTag",
+            "genesisBinding",
+            "p2pHandshake",
+            "warpMessage",
+            "poaiClaimTag",
+            "poaiRecordBinding",
+            "validatorMigration",
+            "snapshotManifest",
+            "vmAbiEnvelope"
+          ],
+          "properties": {
+            "consensusVoteTag": { "type": "string", "const": "LUX/chain/vote/v2" },
+            "genesisBinding": { "$ref": "#/$defs/hex32" },
+            "p2pHandshake": { "$ref": "#/$defs/hex32" },
+            "warpMessage": { "$ref": "#/$defs/hex32" },
+            "poaiClaimTag": { "type": "string", "const": "lux/poai/claim/v1" },
+            "poaiRecordBinding": { "$ref": "#/$defs/hex32" },
+            "validatorMigration": { "$ref": "#/$defs/hex32" },
+            "snapshotManifest": { "$ref": "#/$defs/hex32" },
+            "vmAbiEnvelope": { "$ref": "#/$defs/hex32" }
+          }
+        },
+        "publicRpcUrl": {
+          "type": "string",
+          "pattern": "^https://[a-z0-9.-]+/v1/.+$"
+        },
+        "authoritativeSpecs": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(LP|HIP|ZIP)-[0-9]{4}$"
+          }
+        }
+      }
+    }
+  }
+}
