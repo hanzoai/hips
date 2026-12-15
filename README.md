@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 53 | 4 | 171 |
-| C++ | 1 | 2 | 0 | 373 |
-| Rust | 10 | 32 | 1 | 333 |
+| Go | 148 | 54 | 4 | 171 |
+| C++ | 1 | 3 | 0 | 373 |
+| Rust | 10 | 33 | 1 | 333 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -422,6 +422,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veS... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1481](./HIPs/hip-1481-factory-coordination-plane.md) | Factory Coordination Plane — One Queue, Supersession... | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Quasar Infrastructure HA, Fencing, Dataservice Contr... | Standards Track | Infrastructure | Draft | partial | - | partial |
+| [HIP-1483](./HIPs/hip-1483-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Core | Draft | partial | partial | partial |
 
 ## HIP Process
 
@@ -558,10 +559,10 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 8 | Kai — The Decision Model and the Decision Plane |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 8 | Research — The Unified Research Runtime |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
+| [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 8 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 8 | CI/CD Build System Standard |
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 8 | One Identity Boundary |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
-| [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 7 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 7 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |

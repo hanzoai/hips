@@ -6,6 +6,7 @@ type: Standards Track
 category: Core
 status: Final
 created: 2025-12-27
+updated: 2026-12-15
 requires: LP-0011
 ---
 
@@ -13,6 +14,15 @@ requires: LP-0011
 # HIP-0024: Hanzo Sovereign L1 Chain Architecture
 
 ## Abstract
+
+> **Consensus & Conformance Update (2026-12-15):** The legacy `nova` consensus
+> engine configuration and `/ext/bc/hanzo/rpc` paths below are **superseded**
+> by **Quasar consensus** (`LP-0100`/`LP-0110`), **`lux-rs/node` + ZAP**
+> (`LP-10600..10603`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)),
+> canonical `/v1/chain/<slug>/rpc` endpoints (`LP-0280`), and the 9-environment
+> registry (`LP-1030`, [HIP-1483](./hip-1483-joint-multi-client-conformance.md)).
+> Canonical Hanzo EVM Chain IDs are **`36963` (mainnet), `36962` (testnet),
+> `36964` (devnet)** with `ProfileID = 0x05` (`HANZO_STRICT_PQ`).
 
 Hanzo operates as a sovereign L1 chain on the Lux Network, meaning it maintains its own independent validator set rather than relying on primary network validation. This architecture provides Hanzo with full sovereignty over consensus parameters, validator economics, and network governance - essential for AI compute workloads requiring specialized infrastructure.
 
@@ -25,23 +35,24 @@ chain:
   name: Hanzo
   type: L1
   chainId: 36963
+  profileId: "0x05" # HANZO_STRICT_PQ (LP-1030 / HIP-1483)
   ticker: AI
   
 validation:
   type: independent
-  minValidators: 5
+  minValidators: 4
   stakingToken: AI
   
 consensus:
-  engine: nova
-  parameters:
-    k: 20
-    alpha: 15
-    betaVirtuous: 15
-    betaRogue: 20
+  engine: quasar # supersedes legacy nova (LP-0100 / LP-0110 / LP-10600..10603 / HIP-1482)
+  transport: zap # NODE_PQ_HANDSHAKE_V1 (LP-10602)
+  finalityThreshold: "2/3-stake"
 ```
 
 ### Genesis Configuration
+
+Authoritative Hanzo genesis files live in `hanzoai/node/chain/genesis/{mainnet,testnet,devnet}.json`
+and are pinned via `hanzoai/universe` per `LP-1030` and `registries/networks.v1.json`:
 
 ```json
 {
@@ -50,18 +61,13 @@ consensus:
     "chainType": "L1",
     "validatorSet": {
       "type": "independent",
-      "minValidators": 5,
+      "minValidators": 4,
       "stakingToken": "AI",
       "minStake": "2000000000000000000000"
     },
     "consensus": {
-      "engine": "nova",
-      "parameters": {
-        "k": 20,
-        "alpha": 15,
-        "betaVirtuous": 15,
-        "betaRogue": 20
-      }
+      "engine": "quasar",
+      "profileId": "0x05"
     }
   },
   "timestamp": "0x0",
@@ -72,10 +78,15 @@ consensus:
 
 ### Network Endpoints
 
-| Network | Chain ID | RPC Endpoint |
-|---------|----------|--------------|
-| Mainnet | 36963 | `https://api.hanzo.ai/ext/bc/hanzo/rpc` |
-| Testnet | 36962 | `https://testnet.hanzo.ai/ext/bc/hanzotest/rpc` |
+Canonical endpoints follow `LP-0280` (`/v1/chain/<slug>/rpc`) and `LP-1030`
+(`registries/networks.v1.json`); legacy `/ext/bc/hanzo/rpc` paths are
+superseded compatibility adapters only:
+
+| Network | Lux `networkID` | EVM Chain ID | Canonical RPC Endpoint |
+|---------|---:|---:|---|
+| Mainnet | 1 | 36963 | `https://api.hanzo.network/v1/chain/hanzo/rpc` |
+| Testnet | 2 | 36962 | `https://testnet.hanzo.network/v1/chain/hanzo-testnet/rpc` |
+| Devnet  | 3 | 36964 | `https://devnet.hanzo.network/v1/chain/hanzo-devnet/rpc` |
 
 ### Validator Requirements
 
@@ -238,8 +249,15 @@ Hanzo follows the L1 specification defined in LP-0011:
 ## References
 
 - [LP-0011: Chain Types Specification](https://lps.lux.network/lp-0011)
+- [LP-0045: Joint Multi-Client Conformance Standard](https://lps.lux.network/lp-0045)
+- [LP-0110: Quasar Unified Consensus Protocol](https://lps.lux.network/lp-0110)
+- [LP-0280: Canonical Node RPC Conformance Standard](https://lps.lux.network/lp-0280)
+- [LP-1030: Genesis Canonical Shape](https://lps.lux.network/lp-1030)
 - [HIP-0000: Hanzo AI Architecture](./hip-0000-hanzo-ai-architecture-framework.md)
-- [ZIP-0015: Zoo L2 Architecture](https://zips.zoo.ngo/zip-0015)
+- [HIP-1479: Cross-Chain Proof-of-AI Emission and A-Chain Attestation](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)
+- [HIP-1482: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)
+- [HIP-1483: Joint Multi-Client Conformance](./hip-1483-joint-multi-client-conformance.md)
+- [ZIP-0015: Zoo Chain Architecture (Sovereign L1)](https://zips.zoo.ngo/zip-0015)
 
 ## Copyright
 

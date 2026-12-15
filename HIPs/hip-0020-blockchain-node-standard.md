@@ -7,7 +7,7 @@ category: Core
 status: Final
 implementation-rust: partial
 created: 2025-01-09
-updated: 2026-02-23
+updated: 2026-12-15
 requires: HIP-0000, HIP-0001, HIP-0008, HIP-0019
 ---
 
@@ -16,14 +16,26 @@ requires: HIP-0000, HIP-0001, HIP-0008, HIP-0019
 
 ## Abstract
 
-This proposal defines the standard for Hanzo Node, a Rust-based blockchain node optimized for decentralized AI compute coordination. Hanzo Node uses libp2p for peer-to-peer networking, gossipsub for message propagation, RocksDB for persistent state, Candle (HIP-0019) for on-node tensor operations, and Proof of AI (PoAI) for consensus. It settles periodically to the Lux Network L1 for finality via the luxfi bridge libraries.
+> **Transport & Consensus Supersession Notice (2026-12-15):** The legacy
+> `libp2p` / `gossipsub` peer transport, Noise/Yamux framing, and standalone
+> node consensus sections below are **superseded** by **Quasar consensus +
+> `lux-rs/node` + ZAP native binary transport** per `LP-10600..10603`,
+> `LP-0045`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md),
+> and [HIP-1483](./hip-1483-joint-multi-client-conformance.md). Current
+> `hanzod` deployments use `NODE_PQ_HANDSHAKE_V1` (ML-DSA-65 + ML-KEM-768/1024)
+> over ZAP, Quasar ⅔-stake finality (`LP-0100`/`LP-0110`), canonical
+> `/v1/chain/<slug>/rpc` endpoints (`LP-0280`), and the [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)
+> PoAI precompile. The original compute job scheduling and GPU inventory
+> structures below remain as historical context for compute-plane workloads.
 
-All nodes participating in the Hanzo compute network MUST implement this specification. The protocol defines peer discovery, compute job lifecycle, GPU inventory advertisement, block structure, transaction types, RPC interface, and settlement mechanics.
+This proposal defines the standard for Hanzo Node (`hanzod`), a Rust-based blockchain node optimized for decentralized AI compute coordination. Originally specified with libp2p/gossipsub (now superseded by Quasar + `lux-rs/node` + ZAP per `LP-10600..10603` and [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)), Hanzo Node integrates Candle (HIP-0019) for on-node tensor operations and Proof of AI (PoAI, [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)) attestation while conforming to the 27-target multi-client standard ([HIP-1483](./hip-1483-joint-multi-client-conformance.md), `LP-0045`).
+
+All nodes participating in the Hanzo compute network MUST implement the active normative contracts in `LP-0045`, `LP-10600..10603`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), and [HIP-1483](./hip-1483-joint-multi-client-conformance.md).
 
 **Repository**: [github.com/hanzoai/node](https://github.com/hanzoai/node)
-**Language**: Rust
-**Networking**: libp2p (rust-libp2p)
-**Consensus**: Proof of AI (PoAI), derived from ZIP-002
+**Language**: Rust (`hanzod`, interoperable with Go `luxd` and C++ `zood`)
+**Networking**: ZAP + `NODE_PQ_HANDSHAKE_V1` (`LP-10600`, `LP-10602`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md); supersedes legacy `libp2p`/`gossipsub`)
+**Consensus**: Quasar (`LP-0100`/`LP-0110`, `lux-rs/node`) + PoAI A-chain attestation ([HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md))
 
 ## Motivation
 
@@ -130,9 +142,15 @@ A Hanzo Node consists of four major subsystems, each responsible for a distinct 
    (port 8545)          (luxfi bridge)         (Prometheus)
 ```
 
-#### Networking Subsystem (libp2p)
+#### Networking Subsystem (Legacy libp2p — Superseded by ZAP + `NODE_PQ_HANDSHAKE_V1`)
 
-Handles all peer-to-peer communication. Implemented with rust-libp2p v0.54+.
+> **Superseded:** `rust-libp2p`, `gossipsub`, and Noise/Yamux below are
+> superseded by ZAP + `NODE_PQ_HANDSHAKE_V1` (`LP-10600`, `LP-10602`,
+> `LP-10603`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md),
+> [HIP-1483](./hip-1483-joint-multi-client-conformance.md)). Retained for
+> historical reference only.
+
+Handles all peer-to-peer communication in the v0 prototype. Implemented with rust-libp2p v0.54+.
 
 ```rust
 use libp2p::{
