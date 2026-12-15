@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 52 | 4 | 169 |
-| C++ | 1 | 2 | 0 | 370 |
-| Rust | 10 | 31 | 1 | 331 |
+| Go | 148 | 53 | 4 | 171 |
+| C++ | 1 | 2 | 0 | 373 |
+| Rust | 10 | 32 | 1 | 333 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -415,10 +415,13 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1473](./HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, U... | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1474](./HIPs/hip-1474-canonical-ecosystem-architecture-product-status-map.md) | Canonical Ecosystem Architecture and Product-Status Map | Standards Track | Core | Draft | - | - | - |
 | [HIP-1475](./HIPs/hip-1475-opt-in-compute-sharing.md) | Opt-In Compute Sharing — Voluntary Pools, Confidenti... | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1476](./HIPs/hip-1476-unified-rust-agent-runtime-and-zen7-native-execution.md) | Unified Rust Agent Runtime, Shell-First Execution, a... | Standards Track | Core | Draft | - | - | - |
+| [HIP-1477](./HIPs/hip-1477-mcp-mesh-device-agent-onboarding-and-earning.md) | MCP Mesh Onboarding — Unified Device & Agent Linking... | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1478](./HIPs/hip-1478-federated-leaderless-model-evolution.md) | Federated, Leaderless Model Evolution | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | Cross-Chain Proof-of-AI Emission and A-Chain Attesta... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veS... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1481](./HIPs/hip-1481-factory-coordination-plane.md) | Factory Coordination Plane — One Queue, Supersession... | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Quasar Infrastructure HA, Fencing, Dataservice Contr... | Standards Track | Infrastructure | Draft | partial | - | partial |
 
 ## HIP Process
 
@@ -532,7 +535,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 134 | Identity & Access Management Standard |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 135 | Identity & Access Management Standard |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 133 | The Hanzo Plugin Contract |
 | [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 55 | Hanzo AI — Application Catalog and Launch Contract |
 
@@ -540,12 +543,12 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 
 | | Required by | |
 |:--|--:|:--|
-| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 30 | Hanzo Service Conventions |
+| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 31 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 26 | Secrets Management Standard |
+| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 16 | Hanzo IAM Authentication Standard |
-| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 15 | What Is Public |
+| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 15 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 14 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
@@ -560,25 +563,27 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 7 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
+| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 7 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
+| [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 7 | Hanzo Software Factory, Decentralized Intelligence Factory & PoUI |
+| [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) | 7 | Visor — The Sandbox Runtime |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
-| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 6 | ZAP-Native Transport & gRPC Elimination |
+| [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 6 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
-| [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 6 | Hanzo Software Factory, Decentralized Intelligence Factory & PoUI |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 6 | Sandbox — A Lease on Isolated Compute |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 5 | Payment Processing Standard |
-| [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 5 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |
 | [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) | 5 | Event — The Product Analytics Plane |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 5 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
+| [HIP-0068](./HIPs/hip-0068-ingress-standard.md) | 5 | Ingress Standard |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 5 | Sandbox — A Lease on Isolated Compute |
+| [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 5 | Unified MCP — one endpoint, and local servers that forward to it |
 | [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) | 5 | Dev — The Agent Loop |
-| [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) | 5 | Visor — The Sandbox Runtime |
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 5 | Evolutionary Candidate & Population Protocol |
 
 ### The capabilities
