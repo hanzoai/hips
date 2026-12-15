@@ -98,7 +98,7 @@ WriterLease {
     term            : uint64   // consensus term in which the lease was granted/renewed
     mod_revision    : uint64   // state machine revision for CAS updates
     lease_ttl_ms    : uint64   // bounded validity duration in milliseconds
-    granted_at_ms   : uint64   // leader consensus logical/UTC timestamp (ms)
+    granted_at_ms   : uint64   // timestamp carried in the committed log entry (ms); see item 3
     expires_at_ms   : uint64   // expiry deadline (granted_at_ms + lease_ttl_ms)
 }
 ```
@@ -113,7 +113,7 @@ Self-speaking and non-preemption invariants:
 
 1. **Self-verified primary only**: Each `hanzod` instance MUST speak ONLY for its own local dataservice processes. A node MUST NEVER renew or acquire a lease on behalf of a remote peer.
 2. **Authenticated primary probe**: Before requesting or renewing a lease for `domain`, the local coordinator MUST pass an authenticated, read-only primary-authority probe against the local backend (defined in §3). Completing a TCP or TLS handshake alone MUST NOT be treated as proof of primary authority.
-3. **No preemption of unexpired leases**: The consensus group MUST reject any acquisition request for `domain` while the existing lease is unexpired (`now < expires_at_ms`).
+3. **No preemption of unexpired leases**: The state machine MUST reject any acquisition request for `domain` while the existing lease is unexpired (`entry.ts < expires_at_ms`), where `entry.ts` is the timestamp carried in the acquisition's own log entry. The leader stamps `entry.ts` as `max(its monotonic-derived time, the previous entry's timestamp)`, so timestamps never decrease along the log. A replica MUST NOT read its own clock while applying an entry: two replicas applying the same entry would otherwise reach different results and break State Machine Safety (§1.7.5 I6). Expiry is a deterministic function of the committed log; the clock decides only when a leader proposes an acquisition, never what an applied entry does. Writer exclusion at the resource rests on epoch fencing (§1.4), not on this timestamp (§1.7.10).
 4. **Same-epoch renewal, higher-epoch acquisition**: The active `holder_node_id` renews at the SAME `epoch` while its local primary probe succeeds and `target_addr` matches the configured service address. The instant the local probe fails or the served address changes, the holder MUST stop renewing and allow the lease to expire (or explicitly release it).
 5. **Bounded takeover**: After lease expiry, the former holder MAY reacquire at `epoch + 1` once verified primary. Another node MAY acquire at `epoch + 1` ONLY after (a) confirming expiry through majority quorum, (b) passing local primary verification (or completing an operator-authorized promotion), and (c) having explicit takeover policy enabled (`takeover=true` or operator grant).
 6. **Operator grant**: Manual operator intervention via `POST /v1/ha/grant` MUST still require a verified local primary, MUST NOT preempt an unexpired lease, and MUST append an immutable audit entry to the local action ledger.
@@ -173,6 +173,212 @@ Per [HIP-0119](./hip-0119-hanzo-service-conventions.md) and [HIP-0128](./hip-012
 | `POST /v1/ha/grant` | SuperAdmin / local operator (ledger-audited) | Explicit operator lease grant for `{"domain":"sql"|"kv"|"datastore"|"s3"|"git"}`; enforces verified primary and non-preemption |
 | `POST /v1/ha/step-down` | SuperAdmin / local operator (ledger-audited) | Voluntary immediate lease release and writer demotion for planned maintenance |
 | `GET /healthz`, `GET /readyz` | Operational listener | Process liveness (`/healthz`) vs. quorum-and-dependency readiness (`/readyz`, returns `503` on quorum loss) |
+
+### 1.7 Replicated-Log Safety Profile (Normative)
+
+This subsection is the normative safety profile of the consensus group of §1.1 and §1.2. The replicated log is **Raft as specified by Ongaro and Ousterhout, plus a writer-lease and fencing layer (§1.3, §1.4) and a client-session layer on top of the log**, and nothing else; it tolerates crashes and an unreliable network among authenticated members, not Byzantine members (that is the BFT plane of §2). It is infrastructure HA and shares no code or wire with the blockchain finality engine of the same name. Where this profile and the Raft papers agree, the papers carry the proofs; where it adds anything, §1.7.12 names the difference and gives its safety argument. The machine-checked model and the conformance plan live in [`assets/hip-1482/`](../assets/hip-1482/): `QuasarHA.tla` models every invariant of §1.7.5 (with the lease and session layers), `CONFORMANCE.md` maps each to an executable test and records the model-checking results. Paragraph numbers in §1.7 are written `P<n>.<m>` to keep them distinct from the section numbers of this HIP.
+
+#### 1.7.1 System model and assumptions
+
+P1.1 Members: a fixed set `M` of `n = 3` members, each with a unique member id and a member certificate (§1.7.11). A quorum is any set of more than `n/2` members. Membership is static (§1.7.13).
+
+P1.2 Faults tolerated: crash and restart with persisted state intact; message loss, duplication, reordering and arbitrary delay; network partition. Safety MUST hold under all of these with no timing assumption. Liveness requires a quorum of live, connected members and eventually-bounded delay.
+
+P1.3 Faults not tolerated: Byzantine members, forged messages, storage that acknowledges an `fsync` it did not perform, and silent corruption of persisted state. Detecting the last two is a SHOULD (checksummed log records, section P3.3); tolerating them is out of scope.
+
+P1.4 Clocks: safety of the log, elections, ReadIndex reads, sessions and fencing MUST NOT depend on any clock. Clocks are used for exactly two things: election/heartbeat timers (liveness only) and the optional lease read (section P9.2), whose assumption is stated there.
+
+P1.5 Authentic origin: every message accepted from a peer carries a sender that equals the member id bound to the peer's TLS certificate (§1.7.11). A member MUST discard a message whose sender field differs from the certificate-bound id.
+
+#### 1.7.2 Notation
+
+`term`, `index`, `entry`, `log`, `commitIndex`, `matchIndex`, `nextIndex` have their Raft meanings. An **entry** is `{term, index, kind, payload}`; its **identity** is `(term, index, kind, payload)` with the payload hashed by the log record checksum. A **proposal** is a client write with immutable id `pid = (clientId, requestId)`.
+
+#### 1.7.3 Persisted state
+
+P3.1 Each member MUST persist, and `fsync` before sending any message that depends on it:
+
+| Field | Meaning | Written before |
+|---|---|---|
+| `currentTerm` | latest term seen | any message carrying the new term |
+| `votedFor` | candidate voted for in `currentTerm`, or none | any RequestVote reply that grants |
+| `log[]` | entries | any AppendEntries success reply; any acknowledgement counted by a leader that is itself a replica |
+| `clusterId`, `memberId` | immutable identity | first boot |
+
+P3.2 `currentTerm` and `votedFor` MUST be updated and made durable atomically (one record). `currentTerm` MUST be monotone across restarts. A member that cannot read its persisted term/vote at start MUST NOT participate (it MUST NOT default to term 0 or vote freely).
+
+P3.3 Log records MUST be framed with a length and checksum. A torn tail MUST be truncated at the last valid record at startup; the truncated entries were never acknowledged and are safe to drop. An invalid record before the tail MUST stop the member.
+
+P3.4 A member MAY also persist `commitIndex` (a committed entry is stable, so a persisted value never goes stale); it MUST NOT persist or trust anything else of the volatile set. `commitIndex`, `lastApplied`, `nextIndex`, `matchIndex`, read contexts and lease clocks are volatile and are rebuilt after restart. The state machine (kv store, session table, lease table) is a deterministic function of the committed log prefix; when snapshots exist (§1.7.13) they MUST include all three.
+
+#### 1.7.4 Messages
+
+All fields are mandatory. `src` is authenticated (P1.5); `term` is the sender's `currentTerm`.
+
+| Message | Fields |
+|---|---|
+| `RequestVote` | `term, candidateId, lastLogIndex, lastLogTerm` |
+| `RequestVoteReply` | `term, voteGranted` |
+| `AppendEntries` | `term, leaderId, prevLogIndex, prevLogTerm, entries[], leaderCommit, ctx, sendTime` |
+| `AppendEntriesReply` | `term, success, matchIndex, prevLogIndex, prevLogTerm, matchEntryId, ctx, sendTime` |
+| `ClientRequest` | `clientId, requestId, op` |
+| `ClientResponse` | `clientId, requestId, index, result` (only after commit; §1.7.8) |
+| `ReadRequest` | `clientId, op` |
+| `ReadResponse` | `clientId, state-at-or-after-readIndex` |
+
+P4.1 `ctx` is 0 for ordinary replication. A ReadIndex heartbeat carries a leader-local, monotonically increasing nonzero `ctx`; the reply echoes it. `sendTime` is the leader's monotonic clock at send and is echoed unchanged; it is only read when lease reads are enabled.
+
+P4.2 `matchEntryId` is the identity of the entry at `matchIndex` (absent when `matchIndex = 0`). `prevLogIndex` and `prevLogTerm` echo the request.
+
+P4.3 A reply to a request MAY be produced any number of times, and a request MAY be processed any number of times. Every handler MUST be idempotent under duplication and correct under reordering.
+
+#### 1.7.5 Invariants
+
+Each invariant is stated over all reachable states. The identifier in brackets is the predicate or property of the same meaning in `QuasarHA.tla`.
+
+**I1 Election Safety** [`ElectionSafety`]. At most one leader is elected in any term. Consequently, the set of `(term, leaderId)` pairs is a partial function. A member MUST grant at most one vote per term [`VoteOncePerTerm`], MUST persist the vote before replying, and MUST count itself in a candidate's tally only after persisting its own vote. A leader of term `T` is authenticated: AppendEntries for term `T` is accepted only from the member whose certificate-bound id is the one that won term `T` [`AuthenticatedLeader`].
+
+**I2 Term monotonicity** [`TermMonotone`]. `currentTerm` never decreases, including across restarts. A message with a higher term moves the receiver to that term as follower and clears `votedFor`.
+
+**I3 Leader Append-Only** [`LeaderAppendOnly`]. A leader never overwrites or deletes entries in its own log; it only appends.
+
+**I4 Log Matching** [`LogMatching`]. If two logs hold entries with the same index and term, the logs are identical up to that index.
+
+**I5 Leader Completeness** [`LeaderCompleteness`]. If an entry is committed in term `T`, it is present in the log of every leader of every term greater than `T`. A candidate MUST NOT receive a vote from a member whose log is more up to date than the candidate's (section P6.2).
+
+**I6 State Machine Safety** [`StateMachineSafety`]. If a member applies the entry at index `i`, no member ever applies a different entry at `i`.
+
+**I7 Commit rule** [`CommitCurrentTermByCount`]. A leader advances `commitIndex` to `N` only if a quorum (the leader counted as one) has `matchIndex >= N` **and** `log[N].term = currentTerm`. Entries from earlier terms become committed only indirectly, by Log Matching. A leader MUST NOT count a replica it has not received a bound acknowledgement from (I8).
+
+**I8 Acknowledgements are bound** [`MatchIndexSound`]. A leader MUST count an `AppendEntriesReply` toward `matchIndex` only if all hold: `reply.term = currentTerm`; the leader is still leader; `reply.matchIndex <= len(log)`; the leader's entry at `reply.matchIndex` has identity `reply.matchEntryId`; and the leader's term at `reply.prevLogIndex` equals `reply.prevLogTerm`. `matchIndex` MUST only increase while the leader's term is unchanged. A success reply failing any condition MUST be ignored (it is not evidence of a mismatch and MUST NOT change `nextIndex`). A reply with `success = false` and the leader's term decrements `nextIndex` as in Raft.
+
+**I9 Truncation** [`NoOverwriteCommitted`]. A follower that finds a conflicting entry (same index, different identity) MUST delete that entry and everything after it before appending. A follower MUST NOT delete or modify an entry at an index `<= commitIndex`. A committed entry, once held by a member, is never changed on that member.
+
+**I10 Proposal identity and result** [`ClientAckStable`, `ExactlyOnce`]. Every proposal has an immutable `pid`. A `ClientResponse` names the index at which that `pid`'s effect was applied and is sent only after that entry is committed (I7). A committed result is stable: no later read, leader change or restart can retract it. The effect of a given `pid` is applied at most once in the state machine regardless of how many times, and at how many indexes, the proposal reached the log.
+
+**I11 No definitive failure on doubt** (structural; see §1.7.8). No message exists that tells a client its write definitively failed unless the proposal was refused before reaching any log (validation or authorization failure), or its committed application produced a failure result. A client that loses a response, or sees leadership change, is in state UNKNOWN.
+
+**I12 Linearizable reads** [`ReadLinearizable`]. Every read returns a state that contains every write acknowledged before the read was invoked, is a prefix of the committed history (no dirty read), and is not earlier than the state returned by any read that completed before it was invoked.
+
+**I13 Leadership changes only by term and vote** [`DeposalOnlyByTerm`, `DropIsInert`]. A member ceases to be leader only by (a) receiving a higher term, (b) a same-term step-down that changes no persisted field, or (c) restart. A new leader exists only after a candidate wins a quorum of votes in a strictly higher term (I1). Transport errors (loss, resets, timeouts, TLS failures) MUST NOT change `currentTerm`, `votedFor`, the log, or leadership; they MAY only trigger the election timer, which is the Raft mechanism. No member MAY declare another member dead, fence it, or depose its leader by any path other than a term and a vote.
+
+**I14 Lease fencing** [`FencingSafe`]. Writer-lease epochs are assigned by the state machine at apply time, strictly increase by one per successful acquisition, and have exactly one holder each. A fenced resource accepts a write only if `epoch >= maxEpochSeen` and then sets `maxEpochSeen = epoch`; the accepted writes of a resource therefore have non-decreasing epochs and each epoch's writes come from that epoch's holder. This holds with no clock assumption.
+
+**I15 Lease-read safety** (conditional; `ReadLinearizable` with `ReadMode = "Lease"`). Holds only under the clock assumption of P9.2.
+
+**I16 Transport authenticity** (checked by tests; modeled as `AuthenticatedLeader`). Peer links and client links are mutually authenticated TLS 1.3. There is no plaintext listener and no plaintext fallback.
+
+#### 1.7.6 Elections
+
+P6.1 Terms and roles are Raft's. A member starts as follower. When no valid AppendEntries or granted vote has been seen for a randomized election timeout, it becomes a candidate: increments `currentTerm`, votes for itself (persisted), and sends RequestVote to all members.
+
+P6.2 A member grants a vote iff `msg.term == currentTerm`, `votedFor` is none or the candidate, and the candidate's log is at least as up to date as the member's (`lastLogTerm` greater, or equal with `lastLogIndex >= own`). The vote MUST be persisted before the reply.
+
+P6.3 A candidate becomes leader on a quorum of grants in its current term. On election the leader MUST reset `nextIndex` to `len(log)+1`, `matchIndex` to 0, discard all read contexts and lease clocks, and SHOULD append a no-op entry of the new term immediately; reads and lease acquisitions are served only after an entry of the leader's own term is committed (P9.1).
+
+P6.4 Election timeouts are `base + rank * step + jitter` where `rank` is the member's position in the fixed member order (lowest id first). This is a timer rule only (§1.7.12, D4). The vote rule P6.2 MUST NOT consult rank.
+
+P6.5 A leader MAY step down to follower in its current term (for example when it has not heard from a quorum for an election timeout). It MUST NOT change `currentTerm` or `votedFor` when doing so.
+
+P6.6 A member MAY implement PreVote (dissertation 9.6): before incrementing its term it asks whether it would win. PreVote only restricts when a term increment happens; it MUST NOT grant any vote that P6.2 would refuse.
+
+#### 1.7.7 Log replication and commit
+
+P7.1 The leader sends AppendEntries with `prevLogIndex`/`prevLogTerm` of the entry preceding the batch. A follower rejects (without changing its log) when its entry at `prevLogIndex` is absent or has a different term; the leader then decrements `nextIndex` and retries.
+
+P7.2 On accept a follower applies I9, appends missing entries, sets `commitIndex = max(commitIndex, min(leaderCommit, index of last new entry))`, persists the log, and only then replies success with the bound fields of P4.2.
+
+P7.3 Heartbeats are AppendEntries with empty `entries`; they carry `ctx` and `sendTime`, and a follower replies to them exactly as to any AppendEntries.
+
+P7.4 A member MUST apply entries to the state machine in index order, only up to `commitIndex`, exactly once per restart-replay, and MUST NOT acknowledge a client or serve a read from state beyond `commitIndex`.
+
+P7.5 Catch-up. A lagging member MUST be brought level by P7.1 (or by an InstallSnapshot of a committed prefix, §1.7.13). Entries a follower holds beyond the leader's matching point are an **orphaned suffix**; I9 removes them. A member that restarts MUST NOT retain or re-advertise any log suffix that the leader's AppendEntries has found conflicting.
+
+#### 1.7.8 Client interaction
+
+P8.1 **Request ids.** A client has a durable `clientId` registered through the log (a `register` entry whose index is the session id is RECOMMENDED) and a per-client `requestId` that increases by one per distinct operation. A retry of an operation MUST reuse `(clientId, requestId)`. A client MUST NOT reuse a `requestId` for a different operation. A client MUST persist `requestId` before the first send if it is expected to survive a restart with retry semantics; otherwise it MUST register a new `clientId` after restart.
+
+P8.2 **Session table.** The state machine holds, per `clientId`, the highest applied `requestId` and its stored result (and applied index). Applying a `put`-class entry `(c, r)`: if `r > sess[c].requestId` the effect is performed, the result is stored, and `sess[c]` is updated; if `r == sess[c].requestId` the effect is NOT performed and the stored result stands; if `r < sess[c].requestId` nothing is performed and the answer is STALE (the client has moved on). The session table is part of the state machine: it is changed only by applying committed entries, is rebuilt by replay, and is included in snapshots. Session expiry, if any, MUST itself be a committed log entry with a deterministic trigger (never a local timer); a request for an expired session MUST be refused without execution and MUST be treated by the client as UNKNOWN for any earlier request.
+
+P8.3 **Leader handling.** On a request, a leader MUST: (a) if `(c, r)` is already applied, reply with the stored result without appending; (b) otherwise append the entry (a leader MAY skip appending when an identical uncommitted `pid` is already in its own log, and MUST NOT rely on that for correctness, since a retry may reach another leader and duplicate entries are legal; P8.2 deduplicates at apply). It replies only when the entry holding that `pid`'s effect is committed and applied (I10). A non-leader replies with a leader hint only; the hint is not an outcome.
+
+P8.4 **Result binding.** The result in a `ClientResponse` is the result computed when that `pid`'s entry was applied, read from the session table by `pid`. It MUST NOT be recomputed by re-reading current state (for example, "which caller holds this queue slot now"), because the current state may reflect a later caller.
+
+P8.5 **Outcomes the client may observe.** For a write: OK(index, result) after commit; a committed failure result (deterministic, e.g. compare-and-swap mismatch) which is definitive; a pre-proposal refusal (malformed, unauthorized) which is definitive; and **UNKNOWN** for everything else (timeout, connection loss, leader change, NOT_LEADER, SESSION_EXPIRED, any error after the request left the client). UNKNOWN MUST NOT be reported to the application as failure. An UNKNOWN write MAY be retried with the same `(clientId, requestId)`; the retry returns the stored result if the original committed, or commits once if it did not. There is no `ClientResponse` that asserts "this proposal was rejected" for a proposal that reached any log.
+
+P8.6 **History for checking.** An operation whose response was not observed is recorded as invoked and never returned (indeterminate); a linearizability checker MUST permit it to take effect at any point after invocation, or never.
+
+#### 1.7.9 Read path
+
+P9.1 **ReadIndex (default, MUST be implemented).** On a read, a leader MUST: (1) have committed at least one entry of its own term (else wait; appending a no-op satisfies this); (2) record `readIndex = commitIndex`; (3) allocate a fresh `ctx` (strictly greater than any used before in this leadership) and send heartbeats carrying it **after** step 2; (4) wait for replies with `reply.term = currentTerm` and the same `ctx` from a quorum (the leader counted as one); (5) wait until `lastApplied >= readIndex`; (6) serve the read from the state machine at or after `readIndex`. A reply whose `ctx` pre-dates the read MUST NOT count. If the leader observes a higher term at any point, it MUST abandon the read. Reads MUST NOT be served by followers, nor by a leader that has not completed (1)-(5).
+
+P9.2 **Lease read (optional; default off).** A leader MAY serve a read without a heartbeat round iff all hold:
+- (1) it has committed an entry of its own term;
+- (2) a quorum (the leader counted) has replied `term = currentTerm` to an AppendEntries whose `sendTime` is `>= leaderClock - (L - Margin)`;
+- (3) `Margin` and `L` satisfy the clock assumption below.
+
+*Clock assumption* (stated, and checked by the model as a bounded-offset abstraction). Every member uses a monotonic clock (not wall time, immune to NTP steps and suspend). Over any real interval of length `L`, the local clocks of any two members differ in elapsed time by at most `2 * epsilon * L`, where `epsilon` is the configured relative drift bound. A follower that accepts an AppendEntries from a leader of its current term MUST ignore every RequestVote that would raise its term until `L` of its own monotonic clock has elapsed since that acceptance (it neither bumps its term nor votes); and a member that restarts MUST observe the same wait of `L` after restart before granting any vote or bumping its term, because the volatile wait is lost on crash. The leader measures the lease from the `sendTime` of the heartbeat (never from receipt) and serves while `leaderClock < sendTime + L*(1-epsilon)/(1+epsilon)`. The model's `Margin >= 4*Skew` is a conservative form of this rule. A process pause (garbage collection, VM stall, SIGSTOP) between the check and the reply is outside the assumption; deployments that cannot bound pauses MUST NOT enable lease reads. Lease reads are an optimization of ReadIndex; ReadIndex stays implemented and is the fallback whenever the lease check fails.
+
+P9.3 Both read forms return the state machine value at or after `readIndex`; I12 is the single acceptance criterion.
+
+#### 1.7.10 Writer leases and fencing
+
+P10.1 Writer leases (the Postgres writer and the KV writer, each a distinct lease name) are state in the replicated state machine, written only by committed log entries. They are not a second consensus mechanism and not a transport-level notion.
+
+P10.2 Entry kinds (the lease table is keyed by lease name; the model has one):
+- `acquire(name, holder)`: succeeds iff the lease is vacant; sets `holder`, increments `epoch` by exactly one, records `(epoch, holder)`. Otherwise no effect.
+- `expire(name, epoch)`: succeeds iff the lease is held and its current epoch equals `epoch`; sets vacant. Otherwise no effect.
+- `renew(name, holder, epoch)`: no safety role; it only updates a deterministic log timestamp used by the leader to decide when to propose `expire`.
+
+The `epoch` is the lease's applied-acquisition count, a deterministic function of the committed log. It is the fencing token.
+
+P10.2.1 **Expiry inside the state machine MUST be deterministic.** The rule of §1.3 "reject an acquisition while the lease is unexpired (`now < expires_at_ms`)" is evaluated with `now` = the timestamp carried in the acquisition log entry (stamped by the leader as `max(own monotonic-derived time, previous entry timestamp)`), never a replica's local clock read at apply time; otherwise replicas apply the same entry to different results and I6 fails. With a carried timestamp, "acquire succeeds iff vacant or `entry.ts >= lease.expiresAt`" equals the sequence `expire(epoch)` then `acquire(holder)` in the model, so the model's unconstrained `expire` covers it (D10). Same-epoch renewal by the holder is `renew` and does not change the epoch.
+
+P10.3 Who proposes `expire`: the Raft leader, when its monotonic clock says the holder's last committed `renew` is older than the lease TTL, or when the holder releases. This decision is a liveness heuristic. Safety MUST NOT depend on it: a premature or mistaken `expire` and a skewed clock only cause an unnecessary failover (I14).
+
+P10.4 A holder MUST attach its epoch to every write to the protected resource and MUST stop writing when its local monotonic clock passes `renewDeadline` or on the first rejected write. This is availability hygiene, not the safety mechanism.
+
+P10.5 **Fencing at the resource** (safety mechanism). A protected resource adapter MUST persist `maxEpochSeen` durably, reject any write with `epoch < maxEpochSeen`, and set `maxEpochSeen = epoch` atomically with accepting the write. For the KV writer this is a check in the write path. For Postgres the adapter MUST gate promotion and every WAL-producing session on the epoch (for example a fencing hook that refuses commit from an epoch below the highest the replicas have acknowledged) and MUST promote a standby only after a committed `acquire` with a higher epoch. An adapter that cannot make the check atomic with write acceptance MUST be marked clock-bounded and is **not** covered by I14; the deployment document MUST say so.
+
+P10.6 **Stated safety under clock skew.** With arbitrary clock skew and unbounded pauses, two members may simultaneously believe they hold a lease (the old holder has not noticed expiry). I14 still holds: the old holder's writes carry a stale epoch and are rejected once the resource has seen a higher one; writes accepted in the interval before the resource sees the new epoch are ordered before the new holder's by epoch and are therefore not concurrent writers. Skew can therefore cost availability (spurious failover, rejected writes) but not the single-writer property at a conforming adapter.
+
+#### 1.7.11 Transport and TLS
+
+P11.1 Peer replication links (the Raft port) and client links (`:2379` and the lease/KV client API) use TLS 1.3 only, with mutual authentication, and at least the key exchange and peer-certificate profile that §1.1 requires (hybrid `X25519MLKEM768`, `ML-DSA-65` peer certificates under HIP-1341). A classical-only handshake is a downgrade and MUST be refused. There MUST be no plaintext listener, no `STARTTLS`-style upgrade, and no fallback to plaintext or to an older TLS version on failure. A connection that fails the handshake is closed and counted; it MUST NOT be retried in the clear.
+
+P11.2 **Member certificates bind member ids.** A peer certificate MUST carry the cluster id and the member id in one SAN URI whose scheme is the HIP-1341 workload-identity naming (this spec requires only that the field is single, parseable and issuer-bound), be issued by the cluster's peer CA, and carry the peer EKU. The receiver derives the sender id from the certificate only. A message whose `src`/`leaderId`/`candidateId` differs from the certificate-bound id MUST be discarded and logged.
+
+P11.3 **Roles are separate.** The peer CA and the client CA are different trust roots; the peer listener MUST reject a client-role certificate and the client listener MUST reject a peer-role certificate. A client certificate, however privileged, MUST NOT be able to send RequestVote, AppendEntries or any Raft message. Client authorization (which `clientId` or key prefix a certificate may use) is a separate check applied on the client listener only and is not a Raft concern.
+
+P11.4 A certificate whose member id is not in `M`, whose cluster id differs, or which has expired or been revoked MUST be refused. Certificate rotation MUST not require restarting a quorum at once; rotating a member's certificate replaces the key, not the member id.
+
+P11.5 Transport failures have no protocol meaning (I13). A reset, a refused handshake or a timeout is observed only as "no message arrived".
+
+#### 1.7.12 Differences from standard Raft
+
+Every row is a deliberate difference or addition. The argument column states why safety is preserved; the last column states whether the model contains it. "Strengthens" means the Raft rule's guard is conjoined with an extra condition that holds in every conforming Raft execution, so the set of reachable states is a subset of Raft's.
+
+| # | Difference | Safety argument | In model |
+|---|---|---|---|
+| D1 | Peer identity is certificate-bound (P1.5, P11.2). Raft assumes honest, authenticated senders. | Supplies exactly Raft's assumption. Messages with a mismatching sender are dropped, which is a loss, which Raft tolerates. I1 then holds as in the paper. | Yes: honest-origin messages only; `AuthenticatedLeader` |
+| D2 | Acknowledgements are bound to `(term, index, prevLogTerm, entry id)` (I8). Raft's reply is `(term, success, matchIndex)`. | Strengthens. The extra conditions are true for every reply a correct follower sends in the leader's own term, because of Election Safety and Log Matching. Counting fewer replies delays commit (liveness) but never admits a commit Raft would refuse. Defence in depth against a term shared by two writers. | Yes: `HandleAER`, `MatchIndexSound` |
+| D3 | Followers compare full entry identity when detecting a conflict (I9), not only the term at the index. | Strengthens. Same index and same term imply same entry in Raft (one leader per term, append-only), so the two rules coincide on conforming executions. When they would differ the entry is not the leader's, and deleting it is the safe action. Never reaches an index `<= commitIndex` because committed entries agree (I6). | Yes: `HandleAE` |
+| D4 | Lowest-id election-timeout stagger (P6.4). | Timer only. Raft's safety proof quantifies over arbitrary timeouts, including all that this rule produces; the vote rule is untouched. Affects which of several eligible candidates is likely to win first. | Yes: `Timeout` is enabled for every member at any time (a superset) |
+| D5 | Step-down in the current term without a higher term (P6.5). | Removes the leader from the set of actors and changes no persisted field. Every property is monotone in the set of leader actions, and I3 is unaffected because the log is untouched. A leader that is deposed this way and wins again must win a higher term (I1). | Yes: `StepDown`, `DeposalOnlyByTerm` |
+| D6 | PreVote allowed (P6.6). | Gates term increments only; a refused PreVote is indistinguishable from a delayed timeout. It never grants a vote P6.2 refuses. | Yes (subsumed by D4: `Timeout` always enabled) |
+| D7 | Client sessions and exactly-once apply (P8.2) in the state machine. | This is dissertation 6.3, not a Raft change: the table is a function of the committed prefix, so State Machine Safety (I6) makes it identical on every member. Duplicate entries for one `pid` are legal and deduplicated at apply. | Yes: `ApplyEntry`, `ExactlyOnce` |
+| D8 | ReadIndex with fresh `ctx` (P9.1). | Dissertation 6.4. The fresh `ctx` rules out a reply to an older heartbeat proving leadership at a later time; the no-op rule gives Leader Completeness for the read index; the quorum round proves no higher-term leader was elected before the read began. | Yes: `ReadStart/ReadAck/ReadDone` |
+| D9 | Optional lease read (P9.2). | Dissertation 6.4, conditional on the stated clock assumption. Proof: any new leader needs a vote quorum that intersects the quorum that acknowledged the heartbeat; the intersecting member either is the old leader (it steps down on granting) or ignores vote requests until `L` after accepting the heartbeat, which exceeds the leader's lease window by the margin. Restart re-arms the wait. | Yes, with bounded clock offset; negative control (Margin 0) |
+| D10 | Writer-lease layer (§1.7.10): acquire/expire entries, epoch counter, resource-side fencing. | Lease ownership is state-machine data and inherits I6. Epoch uniqueness follows from apply being deterministic and `acquire` requiring a vacant lease. Mutual exclusion at the resource follows from the fencing check alone, with no clock. Expiry by clock is only a trigger for a proposal (any `expire` is safe). Clocks affect availability only. | Yes: `LeaseAcquire/LeaseExpire/WriterWrite`, `FencingSafe` |
+| D11 | Lease wait re-armed on restart (P9.2). | Needed only because the volatile wait is lost on crash; omitting it breaks D9. It delays voting after a restart, a liveness cost. | Yes: `Restart` sets `nvu` |
+| D12 | Static membership; no joint consensus (13). | Removes a source of unsafety rather than adding one. Replacement of a member is an offline, operator-run procedure. | Not applicable (fixed `Server`) |
+| D13 | Heartbeat replies echo `matchEntryId`/`prevLogTerm` and always carry `term` even on rejection. | Rejections with the leader's term count only as "follower recognised this term" for ReadIndex; they never move `matchIndex`. | Yes |
+
+Non-differences that are easy to mistake for differences: no-op on election (dissertation 6.4), CheckQuorum-style step-down (D5), and "a leader does not commit older-term entries by counting" (I7) are all as in the papers.
+
+#### 1.7.13 Out of scope of this document
+
+Membership change, snapshots/compaction, and log compaction interplay with the session table are not in the model. Requirements that bind implementations now: membership is static (D12); a snapshot MUST be taken only at an applied index `<= commitIndex`, MUST contain the kv state, session table and lease table, and an InstallSnapshot that is not a prefix of the receiver's committed log MUST be refused or MUST replace a log only above its own `commitIndex`; etcd compaction and defragmentation MUST be local to a member and MUST NOT change replicated state.
 
 ### 2. Separation of Infrastructure HA Quorum and Blockchain BFT Validator Consensus
 
@@ -393,12 +599,14 @@ To guarantee clean, vendor-neutral open-source reproducibility ([HIP-0135](./hip
 
 - **One Quasar coordination group over per-service consensus**: Running separate consensus engines for Kubernetes, SQL failover, KV failover, and S3 metadata creates independent split-brain surfaces and excessive disk `fsync` jitter on workstation NVMe drives. Consolidating all writer-lease authority into one Quasar-backed `hanzoai/ha` group reduces operational failure modes while keeping consensus strictly off the high-throughput data plane.
 - **Self-verified primary probing over remote health-check leasing**: Letting node A renew a lease for node B because B accepted a TCP socket conflates network reachability with database primary authority. Requiring each node to authenticate against its own local backend (`pg_is_in_recovery() = false`, `ROLE == master`) and speak only for itself eliminates an entire class of split-brain promotion bugs.
+- **Standard Raft with named differences over a bespoke protocol**: The three properties the system must never violate (no lost acknowledged write, no two writers, no committed write reported failed) are Leader Completeness, Election Safety and the stable-result rule of the Raft dissertation 6.3, all with published proofs. Every difference of §1.7.12 is a restriction, a dissertation chapter 6 mechanism, or the lease layer, which is state-machine data plus an external fencing check and adds nothing to the consensus proof. A reachability monitor that deposes or replaces a leader outside term and vote creates two leaders in one term by construction, which is why §1.7.5 I13 forbids it.
 - **Explicit 3-host vs. 4-domain boundary**: Publishing the Pigeonhole Principle proof normatively prevents operators from deploying fragile 4-validator-on-3-host topologies that silently violate $N - 1$ chain liveness.
 - **O11y as the compute receipt pipeline**: Inference and agent runtimes already emit execution telemetry to `/v1/o11y` ([HIP-1240](./hip-1240-o11y-the-observability-plane.md)). Signing canonical receipts at execution time and committing Merkle roots per epoch reuses the existing observability and S3 archive planes without putting per-request cryptographic settlement on the EVM hot path.
 
 ## Security Considerations
 
 - **Split-brain & zombie writers**: Mitigated by durable `fsync` term persistence, non-preemptive bounded leases, active Ingress connection draining on epoch change, and storage-layer `epoch` CAS / `If-Match` rejection. Residual risk: extreme local monotonic-clock drift exceeding $\Delta_{\text{skew}}$; mitigated by enforcing NTP/PTP drift monitors that trigger voluntary step-down if clock skew exceeds threshold.
+- **Replicated-log profile (§1.7)**: a forged `leaderId` lets an attacker make a follower truncate its log, so the certificate-bound sender is the only defence (§1.7.11); a client certificate accepted on the peer port can win an election, so roles use separate trust roots; a plaintext fallback turns a TLS error into a downgrade; losing `currentTerm` or `votedFor` on restart permits two votes in a term; the session table returns stored results to any retry, so `clientId` MUST be bound to the authenticated client; lease reads are unsafe under unbounded process pauses and MUST stay off unless the operator can bound them; and a resource whose `maxEpochSeen` is not durable re-admits a stale holder after restart.
 - **Quorum compromise**: Voter communication requires mutual post-quantum TLS (`X25519MLKEM768` + `ML-DSA-65`, [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md)). Compromising a minority ($< Q$) of voters cannot forge leases or advance epochs.
 - **Sybil and wash-compute farming on PoAI receipts**: A malicious node with a valid ML-DSA-65 key could attempt to emit fabricated receipts. Mitigated by (a) hardware/node certificate attestation in [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md), (b) A-chain verifier quality scoring and challenge audits ([HIP-0095](./hip-0095-qos-challenge-system.md), [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)), (c) per-request `Ceiling` and fixed `EpochBudget` pro-rata caps preventing over-emission above the 1T hard cap, and (d) fee-burn coupling (`fee >= gross` on the A-chain).
 - **Receipt replay and cross-chain double-mint**: Closed independently by `(node_id, nonce)` uniqueness in O11y, single-record-per-`claimId` indexing on the A-chain, `dest_chain_id` binding inside the signed record, and the permanent `claimId` spent set in the destination precompile.
@@ -415,7 +623,8 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 4. **Fail-closed quorum loss**: Partitioning a writer away from majority quorum MUST cause the writer to halt writes before `expires_at_ms` and Ingress RW listeners to fail closed (`503` / connection close) with zero split-brain commits after partition heal.
 5. **Failure-domain validator lint**: A topology validator MUST reject any configuration claiming $f = 1$ BFT liveness for 4 equal-weight validators mapped onto fewer than 4 distinct failure domains.
 6. **PoAI receipt & Merkle determinism**: Re-encoding and verifying a `hanzo.poai.receipt/v1` test vector with `ML-DSA-65` MUST succeed, flipping any body bit MUST fail verification, duplicate `(node_id, nonce)` MUST be rejected, two independent runs over the same receipt set MUST yield byte-identical `receipts_merkle_root`, and duplicate `mint(envelope)` submission MUST revert with `ErrAlreadyClaimed`.
-7. **OSS hygiene gate**: Automated static scanning of public OSS templates and tests MUST find zero private cluster hostnames, zero RFC 1918 production IP literals, and zero hardcoded secrets.
+7. **Raft safety profile (§1.7)**: the invariants of §1.7.5 hold in the model `assets/hip-1482/QuasarHA.tla` (results and bounds in `assets/hip-1482/CONFORMANCE.md`), and each invariant has the executable test named there, including the six named regression tests and a linearizability check of recorded client histories with indeterminate (UNKNOWN) writes.
+8. **OSS hygiene gate**: Automated static scanning of public OSS templates and tests MUST find zero private cluster hostnames, zero RFC 1918 production IP literals, and zero hardcoded secrets.
 
 ## Backwards Compatibility
 
@@ -451,6 +660,9 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) — Disk: A Filesystem on an Object Store
 - [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation
 - [HIP-1481](./hip-1481-factory-coordination-plane.md) — Factory Coordination Plane
+- D. Ongaro and J. Ousterhout, "In Search of an Understandable Consensus Algorithm", USENIX ATC 2014
+- D. Ongaro, "Consensus: Bridging Theory and Practice", Stanford PhD dissertation, 2014 (chapter 6 client interaction and read-only queries; 9.6 PreVote); and the published `raft.tla`
+- M. Herlihy and J. Wing, "Linearizability: A Correctness Condition for Concurrent Objects", TOPLAS 1990
 - NIST FIPS 203 (ML-KEM) and NIST FIPS 204 (ML-DSA)
 - RFC 5737 — IPv4 Address Blocks Reserved for Documentation
 
