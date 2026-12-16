@@ -164,7 +164,6 @@ Notes on the table:
 - **The `zenlm/zen5` repository.** On GitHub it describes a routed "Mixture of Diverse Experts"
   design. No checkpoint of that design is published. The Zen5 open weights are the
   single-upstream repositories listed in the table.
-- **Host suffixes.** Retired ids carried `-spark` and `-evo`; they named hosts, not models.
 - **Open-only and served-only.** zen5-max is open weights with no served SKU. zen6-max, and
   every zen7 id other than the open repositories above, are served ids with no repository of the
   same name, and zen6-coder's repository is not public.
