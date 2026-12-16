@@ -101,13 +101,13 @@ Zen 7 and Sekai 1.
 | Kai 2 (`kai`, `kai-2`, `hanzo/kai`) | HIP-1332 | `POST /v1/decisions` (§17); `enso.decide` in process (§13) | Hanzo Cloud only (§20) | shipped; $0.021 per million input tokens, output free; code private; no checkpoint published |
 | kai-1 | HIP-1332 §22 | `POST /v1/decisions` | not listed in `/v1/models` | the build HIP-1332 §3 and §18 measure |
 | `hanzoai/kai` (GitHub) | HIP-1332 | none | examples, cards and recipes only | public; not the model |
-| `hanzoai/kai-1`, `kai-1-multilingual`, `kai-1-agent` (Hugging Face) | HIP-1332 §18 | none | private | baseline: Laya weights, byte-identical to upstream; the cards are titled Laya; not a Kai version |
+| `hanzoai/kai-1`, `kai-1-multilingual`, `kai-1-agent` (Hugging Face) | HIP-1332 §18 | none | private | baseline weights; not a Kai version |
 | Laya, Jev | HIP-1332 §18 | none | upstream | baseline; not ours |
 
 ### §5 Zen
 
 Open weights live under `zenlm/` on Hugging Face, licence and base per model card. Hanzo Cloud
-serves the ids in the third column (`GET /v1/models`, `owned_by: zenlm`).
+serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, except `zen-scribe` and `zen-voice-mini`, which are `hanzo`).
 
 | Line | Open weights | Hanzo Cloud | Status |
 |---|---|---|---|
@@ -197,7 +197,7 @@ payload (HIP-0003 §2) offline, and sends them to these operations.
   `zenlm/zen-router`. The alias never calls the model.
 - The Enso Browser tree still carries its upstream's name, "Zen Browser", which is also the
   generative family's name.
-- `hanzoai/kai-1*` carry the Kai name and Laya weights.
+- `hanzoai/kai-1*` carry the Kai name and baseline weights.
 - Enso names both the router family and Enso Diffusion, which does not route.
 - Jin names Jin 2 and, in older papers and in the history of `hanzoai/jin`, Jin 1, a different
   and unrelated codebase.

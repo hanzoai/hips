@@ -68,7 +68,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 | Jin 1 code | the history of `hanzoai/jin` through `9f3d7d0e`; removed from the tree by `3f2c16de` | MIT, © 2023 LumenPallidium (the `jepa/` history is the upstream author's) |
 | Jin weights of any version | Hugging Face `hanzoai/jin`, `zenlm/jin` | none; both answer 401 unauthenticated |
 
-`zenlm/vjepa2` is a public fork of `facebookresearch/vjepa2`. It is not Jin.
+GitHub `zenlm/vjepa2` is a public fork of `facebookresearch/vjepa2`. It is not Jin.
 
 ### §2 Role
 

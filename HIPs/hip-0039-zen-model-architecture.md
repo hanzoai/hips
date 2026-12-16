@@ -130,7 +130,7 @@ curl -s 'https://huggingface.co/api/models?author=zenlm&limit=500' | jq -r '.[].
 
 The unauthenticated listing returns 108 repositories. `zen5-flash-gguf`, `zen5-nano-{0.8B,2B,4B}-gguf`
 and `zen6-coder` are not in it: they are private, or gone. A served id may also be `owned_by: hanzo`
-(`hanzo/zen`, `zen-scribe`, `zen-voice-mini`); those are not Zen weights.
+(`zen-scribe`, `zen-voice-mini`); those are not Zen weights. `hanzo/zen` is `owned_by: zenlm`.
 
 #### §4.1 Generations
 
@@ -149,14 +149,16 @@ Notes on the table:
   - `zenlm/zen7-35b-a3b` is the canonical BF16 checkpoint, Apache-2.0, with `LICENSE` and
     `NOTICE`. Its card describes 35B total and 3B active parameters, 40 layers, 256 routed
     experts with top-8 routing, and a 1,048,576-position context; `config.json` agrees on
-    layers, experts, top-8 and positions. Every other zen7 repository declares it as base.
+    layers, experts, top-8 and positions. Of the other zen7 repositories, seven declare it as base, six (the GGUF and the five MLX builds) declare none, and the three `*-loop-lora` adapters declare `zenlm/zen7-35b-a3b-mlx-3bit` and `Qwen/Qwen4-35B-A3B`.
   - The card reports one aggregate benchmark on a 1,214-question suite. The repository holds a
     bake manifest and a BF16 manifest, and no evaluation receipt, so HIP-0039 §3.6 is not met for
     those numbers. The card does not declare `base_model` (§3.1).
   - A served zen7 id is a different artifact from the repository (§2.3). `/v1/models` reports
     131,072 tokens for them, not the architecture's 1,048,576.
-  - The zen7-mini, zen7-coder and zen7-cyber repositories declare `zenlm/zen7-35b-a3b` as base,
-    so they are quantizations or fine-tunes of it, not separate pretrains.
+  - The zen7-mini GGUF and MLX builds and the zen7-coder and zen7-cyber nvfp4 and MLX builds
+    declare `zenlm/zen7-35b-a3b` as base, so they are quantizations or fine-tunes of it, not
+    separate pretrains. The coder, cyber and ternary `loop-lora` adapters declare the 3-bit MLX
+    build and `Qwen/Qwen4-35B-A3B`.
 - **Satori.** Satori is not a Zen model: it has no served id and no public weights. Its GitHub
   repository `zenlm/satori` is a scaffold over Open-Sora and its README says the model is not
   trained. hanzo.ai/models lists it as a private research alpha. This HIP specifies nothing
@@ -183,7 +185,7 @@ Notes on the table:
 | image, video, 3D | zen3-image family above, zen-image-edit, zen-world, zen-director, zen-video-i2v, zen-3d | zen-image, zen3-image, zen-video, zen-director, zen-3d |
 | speech, music | zen3-tts and zen3-asr families above, zen-dub-live, zen-scribe, zen-translator, zen-musician | zen3-tts, zen-voice, zen-music, zen-musician, zen-foley |
 | router | zen-router | none |
-| served only | none | zen-bolt, zen-coder, zen-ocr, zen-relational, zen-tabular, and `hanzo/zen` (`owned_by: hanzo`, the free lane) |
+| served only | none | zen-bolt, zen-coder, zen-ocr, zen-relational, zen-tabular, and `hanzo/zen` (the free lane) |
 
 **Not served.** zen-rerank, zen-free and zen-guard are not in `/v1/models` (§2.2). The media ids
 above are listed with no context window and no `endpoint` for some (zen-foley, zen-music,
