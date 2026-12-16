@@ -104,7 +104,7 @@ Security MUST NOT rely on system-prompt instructions. Every execution call throu
    - All `exec`, `fs`, `browser`, and `computer` outputs MUST pass through the runtime **SecretScrubber** before returning to the model or trajectory logger (redacting `hk_`, `sk_`, `pk_`, JWTs, PEM private keys, AWS/GCP/GitHub tokens, and registered KMS values).
 4. **IAM/Kai Policy & Audit**: Privileged operations require live IAM capability tokens (`hanzo auth` / `--as <org>`), pass Kai policy enforcement (`enforcing: true`), and emit tamper-evident audit records.
 
-## Implementation Status (Measured 2026-12-05)
+## Implementation Status (Measured 2026-12-05; Zen 7 row 2026-12-16)
 
 | Component | Repo / File | Status |
 |---|---|---|
@@ -115,6 +115,7 @@ Security MUST NOT rely on system-prompt instructions. Every execution call throu
 | Runtime SecretScrubber & policy gate on `exec` | `mcp/rust/src/tools/exec_tool.rs`, `scrub.rs` | In progress (this HIP) |
 | Zen 7 trajectory schema & RLVR harness | `hanzoai/zen-agentic-dataset` | In progress (this HIP) |
 | Expandable parametric neural memory adapters | `hanzoai/zen`, `hanzo-memory` | Proposed |
+| Zen 7 base weights | `zenlm/zen7-35b-a3b` (Apache-2.0); `zen7`, `zen7_adapters` and `zen7_loop` modules in `hanzoai/engine` | Published 2026-12-08 (HIP-0039 §4.1). Its card does not say the post-training used `zen7.trajectory.v1` rollouts, so §5 is a requirement on the next release, not a description of this one |
 
 ## Backwards Compatibility
 
