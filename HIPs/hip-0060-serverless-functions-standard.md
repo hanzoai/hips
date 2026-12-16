@@ -262,7 +262,7 @@ The architecture has three layers:
 
 1. **Control Plane** (port 8060): Manages function definitions, trigger bindings, revision history, and deployment orchestration. Talks to the Knative API server to create/update Knative Services.
 
-2. **Execution Plane**: Knative Serving manages the lifecycle of function instances. CPU functions run on the standard node pool. GPU functions run on GPU-labeled nodes with pre-warmed CUDA containers. Edge-compatible functions are synced to the Edge control plane (HIP-0050) for deployment as V8 isolates.
+2. **Execution Plane**: Knative Serving manages the lifecycle of function instances. CPU functions run on the standard node pool. GPU functions run in microVMs (HIP-1146 §R2) and reach the GPU through a `hanzod` engine on the node (HIP-1146 §R7); no pod holds a GPU. Edge-compatible functions are synced to the Edge control plane (HIP-0050) for deployment as V8 isolates.
 
 3. **Event Plane**: Trigger sources (Stream, MQ, HTTP, Cron) are connected to functions via the Trigger Manager. When an event arrives, the Trigger Manager invokes the function through the Knative invocation proxy (port 8061).
 
@@ -281,7 +281,7 @@ description: Generate embeddings for uploaded documents
 resources:
   cpu: "500m"
   memory: "1Gi"
-  gpu: "nvidia.com/gpu: 1"    # Optional: request a GPU
+  gpu: "1"                    # Optional: GPU work, served by a hanzod engine
   timeout: 300s                # Maximum execution time
   concurrency: 4               # Max concurrent requests per instance
 
@@ -324,7 +324,7 @@ secrets:
 | `description` | string | no | Human-readable description. |
 | `resources.cpu` | string | no | CPU request (Kubernetes format). Default: `250m`. |
 | `resources.memory` | string | no | Memory request. Default: `256Mi`. |
-| `resources.gpu` | string | no | GPU resource request. Omit for CPU-only functions. |
+| `resources.gpu` | string | no | GPU capacity the function needs. It is served by a `hanzod` engine on the node (HIP-1146 §R7), never as a device in the function's pod. Omit for CPU-only functions. |
 | `resources.timeout` | duration | no | Max execution time. Default: `60s`. Max: `900s` (15 minutes). |
 | `resources.concurrency` | int | no | Max concurrent requests per instance. Default: `1` for GPU, `10` for CPU. |
 | `scaling.min_instances` | int | no | Minimum instances. `0` enables scale-to-zero. Default: `0`. |
@@ -549,15 +549,17 @@ triggers:
 
 GPU functions are the distinguishing feature of Hanzo Functions. This section specifies the mechanisms that make GPU cold starts tolerable.
 
+A function pod is a microVM workload and holds no GPU: no resource claim, no device node, no passthrough into the guest, which is unspecified and unbuilt (HIP-1146 §R7). The GPU belongs to a `hanzod` engine on the host, and a GPU function calls it. The warm state below is the engine's and the pool's microVMs', not a CUDA context in a pod.
+
 #### Pre-Warmed GPU Pool
 
-The cluster maintains a pool of GPU-equipped pods that are pre-initialized with the CUDA runtime and a base function container. These pods are idle but warm -- the CUDA context is loaded, the GPU driver is initialized, and the base container is running.
+The cluster maintains a pool of function microVMs that are pre-initialized with the base function container, scheduled on nodes that run a `hanzod` engine. The engine keeps its CUDA context and preloaded models resident, so the pool's pods are idle but warm: the base container is running and the engine is ready.
 
 When a GPU function is invoked:
 1. The scheduler selects a warm pod from the pool (0ms scheduling delay).
-2. The function code and dependencies are injected into the warm pod via a volume mount (200-500ms).
-3. The model is loaded from the model cache (0ms if cached, 1-10s if not).
-4. The function executes.
+2. The function code and dependencies are injected into the warm pod (200-500ms).
+3. The model is loaded by the engine from the model cache (0ms if cached, 1-10s if not).
+4. The function executes, calling the engine for the GPU work.
 5. After execution, the pod returns to the pool for reuse.
 
 Pool sizing:
@@ -565,9 +567,9 @@ Pool sizing:
 ```yaml
 gpu_pool:
   size: 4                    # Pre-warmed GPU pods
-  gpu_type: nvidia-a10g      # GPU type for pool pods
+  gpu_type: nvidia-a10g      # GPU type of the engines the pool calls
   idle_timeout: 600s         # Return to pool after 10 min idle
-  max_model_cache: 8Gi       # Per-pod model cache size
+  max_model_cache: 8Gi       # Per-engine model cache size
   preload_models:            # Models loaded at pool startup
     - bge-large-en-v1.5
     - whisper-small
@@ -580,8 +582,8 @@ Traditional container cold start involves pulling the image, unpacking layers, a
 
 Hanzo Functions uses **container snapshots** (CRIU-based checkpoint/restore) to reduce cold start to <1 second:
 
-1. **Snapshot creation**: When a function is deployed, the platform runs the container, initializes the runtime (imports, CUDA setup, model loading), and creates a CRIU checkpoint of the process state.
-2. **Snapshot restore**: On cold start, instead of starting the container from scratch, the platform restores the checkpoint. All imports are loaded, CUDA is initialized, and models are in memory. The function is ready to execute in <1 second.
+1. **Snapshot creation**: When a function is deployed, the platform runs the container, initializes the runtime (imports, setup), and creates a CRIU checkpoint of the process state.
+2. **Snapshot restore**: On cold start, instead of starting the container from scratch, the platform restores the checkpoint. All imports are loaded and the runtime is initialized; models are in the engine's memory. The function is ready to execute in <1 second.
 
 Snapshots are stored in Object Storage (HIP-0405) and cached on local SSD at each node. They are invalidated when the function code or runtime version changes.
 
@@ -605,7 +607,7 @@ Model requested by function
               --> mmap into GPU memory
 ```
 
-The cache operates at the node level, not the pod level. Multiple function pods on the same node share the cache. Cache eviction uses LRU with a configurable size limit (default: 50GB per node).
+The cache is held by the node's `hanzod` engine, at the node level, not the pod level. Multiple function pods on the same node share it. Cache eviction uses LRU with a configurable size limit (default: 50GB per node).
 
 Cache metrics:
 
@@ -785,50 +787,41 @@ spec:
           name: functions-config
 ```
 
-#### GPU Pool DaemonSet
+#### GPU Pool Deployment
 
 ```yaml
 apiVersion: apps/v1
-kind: DaemonSet
+kind: Deployment
 metadata:
   name: hanzo-fn-gpu-pool
   namespace: hanzo
 spec:
+  replicas: 4
   selector:
     matchLabels:
       app: hanzo-fn-gpu-pool
   template:
+    metadata:
+      labels:
+        app: hanzo-fn-gpu-pool
     spec:
-      nodeSelector:
-        nvidia.com/gpu.present: "true"
+      runtimeClassName: kata-fc
       containers:
       - name: gpu-warm
-        image: ghcr.io/hanzoai/fn-python:3.12-cuda
-        command: ["hanzo-fn-agent", "--mode=pool", "--model-cache=/cache"]
+        image: ghcr.io/hanzoai/fn-python:<semver>@sha256:<digest>
+        command: ["hanzo-fn-agent", "--mode=pool"]
         resources:
           requests:
             cpu: "1000m"
             memory: "4Gi"
-            nvidia.com/gpu: "1"
           limits:
             cpu: "4000m"
             memory: "16Gi"
-            nvidia.com/gpu: "1"
-        volumeMounts:
-        - name: model-cache
-          mountPath: /cache
-        - name: snapshots
-          mountPath: /snapshots
-      volumes:
-      - name: model-cache
-        hostPath:
-          path: /var/hanzo/model-cache
-          type: DirectoryOrCreate
-      - name: snapshots
-        hostPath:
-          path: /var/hanzo/snapshots
-          type: DirectoryOrCreate
 ```
+
+The pod names a microVM class, mounts no host path and requests no GPU. The
+model cache and the snapshots are the engine's and the object store's, not host
+directories of the pod (HIP-1146 §R4).
 
 ### Docker Development
 
@@ -895,7 +888,7 @@ triggers:
 gpu_pool:
   enabled: true
   size: 4
-  gpu_type: nvidia.com/gpu
+  gpu_type: nvidia-a10g
   idle_timeout: 600s
   max_model_cache: 50Gi
   preload_models:

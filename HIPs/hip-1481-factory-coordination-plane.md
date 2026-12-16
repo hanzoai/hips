@@ -25,11 +25,12 @@ Inbox. Nothing here adds a namespace or a second approval store.
 
 ## Motivation
 
-The Factory serves every org from a small set of host runners. A cloud CI run
-fans out to about fifteen jobs, so one runner's slots are taken by a single
-push, and runs for commits that a newer commit has already replaced kept their
-places ahead of it. The API had no cancel route, so clearing them meant the
-signed-in web UI. Benchmarks and evals (the NVFP4 qualification, Zen 7 evals)
+The Factory serves each owner from that owner's own runners, ephemeral microVMs
+(HIP-1146 §R6): no runner runs on a host and no runner pool serves two owners. A
+cloud CI run fans out to about fifteen jobs, so one owner's runner slots are
+taken by a single push, and runs for commits that a newer commit has already
+replaced kept their places ahead of it. The API had no cancel route, so
+clearing them meant the signed-in web UI. Benchmarks and evals (the NVFP4 qualification, Zen 7 evals)
 ran beside the queue, so their capacity and their results were invisible to it.
 And the decisions that need the owner were asked for in chat, where nothing
 binds the answer to what was reviewed, nobody else can see it is pending, and
@@ -49,12 +50,13 @@ as in RFC 2119.
 
 1.1. Builds, tests, benchmarks, evals and experiments MUST be Factory workflow
 jobs declared in `.hanzo/workflows/` of the repository that owns the work. A
-benchmark or eval that runs on a host outside the Factory's runner fleet is not
+benchmark or eval that runs on a host outside the Factory's runner microVMs is not
 on the plane and its results MUST NOT be presented as Factory receipts.
 
 1.2. Placement is by `runs-on` labels. A label names a capability
-(`<org>-<os>-<arch>`, or a hardware class such as `gpu-nvfp4`), never a host
-name, so capacity can move without editing workflows. A job naming no
+(`<org>-<os>-<arch>`, or a hardware class such as `gpu-nvfp4`, which routes a
+job to a `hanzod` engine's GPU and gives its runner none, HIP-1146 §R7), never a
+host name, so capacity can move without editing workflows. A job naming no
 registered label fails unstarted (existing forge behaviour) and MUST stay that
 way: a job that can never run must not hold a queue position.
 

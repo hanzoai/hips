@@ -299,12 +299,14 @@ Consistent with [HIP-1475](./hip-1475-opt-in-compute-sharing.md) §5, `attested_
 
 Nodes MUST re-attest at least every 24 hours and on any boot, firmware, or driver change. Expired or failed attestation immediately downgrades `confidential-tee-io` to `public` (or halts admission if `tee_mode: "required"`).
 
+A GPU in these tiers is served by the node's `hanzod` engine. Attaching a GPU to a guest, including a CVM, is device passthrough, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7); no tier depends on it today.
+
 #### 4.2 Mandatory Sandboxed Execution ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2 & [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md))
 
 Every remote mesh lease (compute or agent skill) MUST execute inside a microVM on the machine's native hypervisor — never in the host user's shell or the calling external agent's process:
 
-1. **Linux / Servers / GPU Clusters**: a microVM on KVM (`kata-fc`) with a Disk/scratch mount served by the host, or a hardware-attested CVM microVM.
-2. **macOS / Windows Desktops**: a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS; Windows has no `hanzo-vm` backend yet, so a Windows host runs no remote lease until one exists, HIP-1146 §R2), with zero host filesystem mounts.
+1. **Linux / Servers / GPU Clusters**: a microVM on KVM: `kata-fc` for a lease with no host-served directory, `kata-clh` for a lease with a Disk or scratch mount served by the host (HIP-1146 §R2, §R3; Firecracker has no virtio-fs), or a hardware-attested CVM microVM. GPU work is served by a `hanzod` engine on the host, not by a device in the microVM (HIP-1146 §R7).
+2. **macOS / Windows Desktops**: a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS), with zero host filesystem mounts. A platform with no conformant class runs no lease (HIP-1146 §R2): `hanzo-vm` has no shim and has not passed the contract test (§R8 item 4) on macOS, and Windows has no `hanzo-vm` backend, so neither runs a remote lease until it does.
 3. **Egress & Network Isolation**: Shared sandboxes default to deny-all LAN/loopback egress (RFC 1918, link-local, `127.0.0.0/8`, `::1`, cloud metadata IPs `169.254.169.254`, and local `127.0.0.1:3690` / `hanzod.zap.sock` blocked).
 4. **Ephemeral Scratch**: Mounted per lease and cryptographically zeroed/deleted immediately upon job completion, pause, or revocation.
 

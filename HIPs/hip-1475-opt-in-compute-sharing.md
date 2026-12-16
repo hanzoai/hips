@@ -195,8 +195,9 @@ Local private AI workloads MUST remain strictly local and structurally unreachab
 
 | Boundary | Normative Requirement |
 |---|---|
-| **Runtime isolation (Linux / servers / GPU hosts)** | Shared workloads MUST run in a microVM on KVM ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2), with no privileged host syscalls and no `runc`. |
-| **Runtime isolation (macOS / Windows desktops)** | Shared workloads MUST run in a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS), with zero host filesystem mounts. Windows has no `hanzo-vm` backend yet, so a Windows host runs no shared workload until one exists ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2). |
+| **Runtime isolation (Linux / servers / GPU hosts)** | Shared workloads MUST run in a microVM on KVM (`kata-fc`, or `kata-clh` where a host-served directory is needed; [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2), with no privileged host syscalls and no `runc`. |
+| **GPU access** | A shared workload reaches a GPU only through a `hanzod` engine on the host ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7): no GPU resource claim, device node or passthrough enters the microVM. Device passthrough into a microVM is unspecified and unbuilt. `quotas.max_gpu_memory_pct` caps the engine's VRAM share. |
+| **Runtime isolation (macOS / Windows desktops)** | Shared workloads MUST run in a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS), with zero host filesystem mounts. A platform with no conformant class runs no shared workload ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2): `hanzo-vm` has no shim and has not passed the contract test on macOS, and Windows has no `hanzo-vm` backend, so neither runs one until it does. |
 | **Host filesystem & personal state** | Shared sandboxes MUST NOT mount `$HOME`, `~/.hanzo`, `~/.config/hanzo`, local SQLite databases, personal chat histories, repositories, or browser profiles. |
 | **Secrets & KMS** | Shared sandboxes MUST receive zero host credentials, zero KMS keys, zero SSH/GPG agent sockets, and zero local `hanzod` admin sockets. Per [HIP-1146](./hip-1146-sandbox-compute-primitive.md), any lease-scoped token is short-lived, unprivileged, and carries no refresh token. |
 | **Credentials do not move** | Consumer subscription logins and personal browser sessions MUST remain strictly local per [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) and MUST NEVER be pooled, relayed, or resold through `idle-resale` or any other shared pool. |
@@ -214,6 +215,8 @@ Hardware-attested Confidential Computing nodes provide cryptographic confidentia
 | **`confidential-tee-io`** (Tier 1 — Full TEE-I/O) | **NVIDIA Blackwell GPUs (`RTX PRO 6000 Blackwell` and above, `B100`, `B200`, `GB200`, `GB10`) with NVIDIA TEE-I/O** paired with **AMD SEV-SNP** or **Intel TDX** host CVM | Hardware-encrypted PCIe + HBM + CVM memory; eliminates host-CPU trust boundary; zero plaintext exposure to node operator | Highest payout tier / Confidential Compute multiplier |
 | **`confidential-tee-io`** (Tier 2 — GPU CC + CVM) | **NVIDIA Hopper `H100` / `H200` Confidential Computing (CC)** paired with **AMD SEV-SNP** or **Intel TDX** | Encrypted GPU HBM + bounce-buffered PCIe inside hardware CVM; zero plaintext exposure to node operator | Confidential Compute multiplier tier |
 | **`public`** (Standard Sandboxed) | Consumer GPUs (e.g., RTX 4090/5090), Apple Silicon, workstations, and non-TEE datacenter GPUs/CPUs | Software sandbox isolation (§4.2); operator controls host kernel/hardware | Base pool / standard idle-resale tier |
+
+A GPU in these tiers is served by the node's `hanzod` engine, and `hanzod` attests it (§5.3). Attaching a GPU to a guest, including a CVM, is device passthrough, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7); no tier depends on it today.
 
 #### 5.2 Strict Private vs. Public Workload Routing Contract
 
