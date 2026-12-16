@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:dc9276eb25e52d4f633ae52ed76d7b072918a1f8bda089fdde2f2c1eff329b74",
+    "digest": "sha256:badc197289711ecb8603b1797828e65188b3dd4f9239cfe00aa51e431c0a900a",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -12,8 +12,8 @@
   "summary": {
     "hip_count": 378,
     "status": {
-      "Draft": 125,
-      "Final": 236,
+      "Draft": 126,
+      "Final": 235,
       "Living": 17
     },
     "type": {
@@ -53,8 +53,8 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 54,
-        "shipped": 148,
+        "partial": 55,
+        "shipped": 147,
         "unassessed": 172
       },
       "cpp": {
@@ -17093,7 +17093,7 @@
       "hip": "HIP-1146",
       "file": "HIPs/hip-1146-sandbox-compute-primitive.md",
       "title": "Sandbox — A Lease on Isolated Compute",
-      "status": "Final",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Infrastructure",
       "architecture_layers": [
@@ -17103,7 +17103,7 @@
       "architecture_assignment": "master-anchor",
       "architecture_confidence": "high",
       "implementation": {
-        "go": "shipped",
+        "go": "partial",
         "cpp": "unassessed",
         "rust": "unassessed"
       },

@@ -40,7 +40,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 54 | 4 | 172 |
+| Go | 147 | 55 | 4 | 172 |
 | C++ | 1 | 4 | 0 | 373 |
 | Rust | 10 | 34 | 1 | 333 |
 
@@ -257,7 +257,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1143](./HIPs/hip-1143-referral-attribution.md) | Referral — An Edge From Referrer to Referee | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-1144](./HIPs/hip-1144-registry-artifact-control-plane.md) | Registry — The Artifact Control Plane | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1145](./HIPs/hip-1145-research-experiment-record.md) | Research — The Experiment Record | Standards Track | Infrastructure | Final | shipped | - | - |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Standards Track | Infrastructure | Final | shipped | - | - |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Standards Track | Infrastructure | Draft | partial | - | - |
 | [HIP-1147](./HIPs/hip-1147-search-hybrid-retrieval.md) | Search — Hybrid Retrieval | Standards Track | Interface | Final | partial | - | - |
 | [HIP-1150](./HIPs/hip-1150-seo-search-visibility.md) | SEO — Search Visibility as Data | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-1151](./HIPs/hip-1151-settings-product-configuration.md) | Settings — Per-Product Org Configuration | Standards Track | Infrastructure | Final | shipped | - | - |
