@@ -17,8 +17,9 @@ capability: ci
 ## Abstract
 
 CI is **Hanzo Git Actions** at `git.hanzo.ai`, executed by **`act_runner`** —
-one runner, capability-routed, serving `hanzoai`, `luxfi`, `zooai`, `parsdao` and
-`zenlm`. Workflows live in **`.hanzo/workflows/`**. GitHub Actions is not part of
+runners that each belong to one owner (`hanzoai`, `luxfi`, `zooai`, `parsdao`,
+`zenlm`, ...) and serve only that owner's repositories, capability-routed
+(HIP-1146 §R6). Workflows live in **`.hanzo/workflows/`**. GitHub Actions is not part of
 this path and has no runners here; a workflow left under `.github/workflows/`
 queues forever while looking like CI.
 
@@ -80,7 +81,7 @@ Hanzo infrastructure runs on two architectures:
 |-------------|-------------|----------|
 | Production K8s | AMD64 | DigitalOcean droplets, Kubernetes cluster  |
 | Developer machines | ARM64 | Apple Silicon MacBooks (M1/M2/M3/M4) |
-| CI runners | AMD64 and ARM64 | the in-cluster `act_runner` pool, plus native arm64 hosts |
+| CI runners | AMD64 and ARM64 | the in-cluster `act_runner` pool in microVMs, plus arm64 microVM runners |
 
 Without multi-arch images, a developer on Apple Silicon pulling a service image gets an amd64 image under emulation -- several times slower, and with behaviour differences that show up as flaky tests rather than as an obvious wrong-architecture error.
 
@@ -223,10 +224,13 @@ consume it. The canonical label for new workflows is the compound
 advertises the compatibility aliases that route to the same capability; author
 against the canonical form and treat the aliases as history.
 
-A `runs-on` value names a **capability**, not a machine. The in-cluster runner
-serves the fungible amd64-Linux bulk with no physical-host dependency; native
-host runners serve only what the cluster cannot — Metal GPU, macOS, Windows, and
-Linux arm64 with CUDA.
+A `runs-on` value names a **capability**, not a machine. Every runner is a
+workload in a microVM on its host's native hypervisor and is owned by exactly one
+user or org (HIP-1146 §R6); no runner runs on a host. The in-cluster runners serve
+the fungible amd64-Linux bulk. Builds that need macOS, Windows, Metal GPU or
+Linux arm64 with CUDA run in a guest of that kind on a native hypervisor, and
+where `hanzo-vm` cannot boot that guest yet the build has no runner, not a host
+runner (HIP-1146 §R6).
 
 ### 4. Secrets
 

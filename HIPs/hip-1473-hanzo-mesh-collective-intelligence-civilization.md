@@ -6,7 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-11-29
-requires: HIP-0014, HIP-0142, HIP-0903, HIP-1173, HIP-1312, HIP-1325, HIP-1343, HIP-1401, HIP-1403, HIP-1418, HIP-1471, HIP-1472, LP-7130
+requires: HIP-0014, HIP-0142, HIP-0903, HIP-1146, HIP-1173, HIP-1312, HIP-1325, HIP-1401, HIP-1403, HIP-1418, HIP-1471, HIP-1472, LP-7130
 ---
 
 # HIP-1473: Hanzo Mesh — Collective Intelligence Civilization, Universal Decentralized Deployment & DAO Operating Architecture
@@ -84,9 +84,9 @@ A collective intelligence network spans heterogeneous hardware, connectivity, an
 | 1 | **Smartphones** | Intermittent, battery/thermal-constrained | Human interface, local personal inference, review/approval, foreground sync | Platform-restricted sandbox; strict store compliance (§3) |
 | 2 | **Laptops** | Session-bound, mobile | Interactive apps, local WASM/native dev, personal inference, opt-in co-creation | User-owned local runtime; OS sandbox / `hanzod` ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)) |
 | 3 | **Home computers** | Periodic / always-on residential | Personal & family private-mesh hosting, encrypted backup replicas, local agents | User-owned `/v1/node` ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)); NAT-traversed encrypted overlay |
-| 4 | **Workstations** | High duty cycle, multi-core/local GPU | Heavy compilation, local model serving, CAD/3D/simulation, isolated `Dev` runs | User/org-owned `/v1/node` ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)); isolated worker / Visor sandbox |
+| 4 | **Workstations** | High duty cycle, multi-core/local GPU | Heavy compilation, local model serving, CAD/3D/simulation, isolated `Dev` runs | User/org-owned `/v1/node` ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)); isolated worker / microVM sandbox ([HIP-1146](./hip-1146-sandbox-compute-primitive.md)) |
 | 5 | **GPU clusters** | High availability, high interconnect | Model training, batch inference, large-scale `Science` experiments, simulation | Dedicated accelerator scheduler; attested execution |
-| 6 | **Community servers** | Always-on, operator-run | Public-decentralized & community-mesh app hosting, content-addressed replicas, relays | Untrusted for private data; Visor/WASM isolated |
+| 6 | **Community servers** | Always-on, operator-run | Public-decentralized & community-mesh app hosting, content-addressed replicas, relays | Untrusted for private data; microVM isolated |
 | 7 | **Enterprise infrastructure** | SLA-governed, audited | Regulated workloads, private-mesh & hybrid-cloud anchors, KMS custody, compliance | Hardware-attested, dedicated org tenancy, audited |
 | 8 | **Humans** | Asynchronous, judgment-bearing | Co-imagination, specification, code/science review, governance quorum, ethical stewardship | First-class principals authenticated via IAM ([HIP-0026](./hip-0026-identity-access-management-standard.md)) |
 
@@ -96,8 +96,8 @@ Every workload manifest (§5) MUST declare its permitted execution classes from 
 
 1. **`browser-wasm-webgpu`** — Portable native WebAssembly with runtime WebGPU capability detection; zero-install, origin-isolated, no mandatory local VM ([HIP-1418](./hip-1418-hanzo-ai-application-catalog.md) §2).
 2. **`mobile-restricted-native`** — OS-sandboxed mobile native execution and on-device local inference (e.g., neural-engine / GPU delegate) strictly constrained by foreground/OS-authorized execution policies (§3).
-3. **`desktop-native-wasm-isolated`** — Local native binaries, Wasmtime modules ([HIP-0528](./hip-0528-mods-the-app-sdk.md)), and OS-isolated worker processes coordinated by local `hanzod` over `/v1/node` ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)) with explicit user consent.
-4. **`server-k3s-containerd-visor`** — Linux server nodes running `k3s`, `containerd`, and the `hanzoai/visor` user-space kernel OCI runtime ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)) with exclusive Disk mounts ([HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md)) and no mandatory Docker daemon.
+3. **`desktop-native-wasm-isolated`** — Local native binaries and Wasmtime modules ([HIP-0528](./hip-0528-mods-the-app-sdk.md)) of the machine owner's own work, coordinated by local `hanzod` over `/v1/node` ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)) with explicit user consent. Work leased from another party runs in a microVM ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2), never in these processes.
+4. **`server-k3s-microvm`** — Linux server nodes running `k3s`, `containerd`, and the microVM runtime classes ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2) with Disk mounts ([HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md)) and no mandatory Docker daemon.
 5. **`gpu-cluster`** — Multi-accelerator server pools scheduled for training ([HIP-1333](./hip-1333-train-one-endpoint-for-training.md)), high-throughput inference, and isolated `Science` evaluations ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md)) inside sandboxed containers.
 6. **`trusted-enterprise`** — Hardware-attested, org-dedicated execution environments backed by KMS custody ([HIP-1134](./hip-1134-kms-secret-custody.md)), strict egress controls, and tamper-evident audit logging ([HIP-1103](./hip-1103-audit-tamper-evident-trail.md)).
 
@@ -209,8 +209,8 @@ execution:
   allowed_classes:
     - "browser-wasm-webgpu"
     - "desktop-native-wasm-isolated"
-    - "server-k3s-containerd-visor"
-  sandbox_runtime: "visor"             # visor | wasm | mobile-restricted | attested-enterprise
+    - "server-k3s-microvm"
+  sandbox_runtime: "microvm"           # microvm | mobile-restricted | attested-enterprise
   mobile_background_compute: false     # MUST remain false (Section 3)
   egress_policy: "deny-by-default"
   resources:
@@ -282,7 +282,7 @@ Hanzo Mesh composes ten orthogonal layers without duplicating authority across l
 | 7 | **Tasks** | [HIP-1062](./hip-1062-tasks-the-durable-run.md), [HIP-1063](./hip-1063-auto-flows-that-run-themselves.md), [HIP-1064](./hip-1064-flow-the-canvas-plane.md), [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) | Durable resumable runs, leases, idempotency, bounded retries, Flow & Auto DAGs, PoUI useful-work qualification |
 | 6 | **IAM** | [HIP-0026](./hip-0026-identity-access-management-standard.md), [HIP-1134](./hip-1134-kms-secret-custody.md) | Identity, org/tenant scoping, delegated short-lived capability tokens, KMS secret custody |
 | 5 | **VFS / S3** | [HIP-1337](./hip-1337-space-workspaces-drives-and-files.md), [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md), [HIP-1165](./hip-1165-s3-buckets-and-objects.md) | Distributed virtual filesystem, Disks, content-addressed object stores, encrypted shard persistence |
-| 4 | **Visor** | [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) | User-space kernel OCI/WASM sandbox isolation, exclusive Disk mounts, checkpoint/restore |
+| 4 | **Sandbox** | [HIP-1146](./hip-1146-sandbox-compute-primitive.md) | microVM isolation on the native hypervisor, Disk mounts, pause/resume and snapshot/restore |
 | 3 | **Cloud** | [HIP-1230](./hip-1230-platform-the-container-plane.md), [HIP-1122](./hip-1122-deploy-gitops-plane.md), [HIP-0014](./hip-0014-application-deployment-standard.md), [HIP-0142](./hip-0142-one-manifest-five-kinds.md) | Managed and self-hosted server computing environment, `hanzo.yml` build fabric, GitOps releases, hybrid burst pools |
 | 2 | **Mesh** | This HIP, [HIP-1471](./hip-1471-workspace-blueprint.md), [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) | Signed service manifests, workspace deployment policy narrowing, `/v1/node` owned-machine attachment, failure-independent placement, health-aware routing, capability gossip, metering |
 | 1 | **Network** | [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) (`LP-7130`) | Post-quantum encrypted peer links, zero-trust overlay, NAT traversal, relays, peer discovery |
@@ -394,7 +394,7 @@ All DAO automation MUST enforce the following non-negotiable invariants:
 Work across Hanzo Mesh progresses through four closed, evidence-backed stages:
 
 1. **Co-Imagination**: Humans and agents formulate problems, specifications (HIPs), scoped work items, and falsifiable `HypothesisRecord` proposals ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) §1).
-2. **Co-Creation**: Opt-in contributors and isolated `Dev` / `Science` / `Mods` runners produce immutable, content-addressed `EvolutionCandidate` artifacts ([HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) §1) inside `Visor` or WASM sandboxes, accompanied by SBOMs and reproducible test runs.
+2. **Co-Creation**: Opt-in contributors and isolated `Dev` / `Science` / `Mods` runners produce immutable, content-addressed `EvolutionCandidate` artifacts ([HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) §1) inside microVM sandboxes, accompanied by SBOMs and reproducible test runs.
 3. **Co-Operation**: Qualified releases are deployed via **Publish with Hanzo** (§4), operated across authorized Mesh and Cloud nodes under health-aware routing (§6), and stewarded by constitutional DAO operations (§8).
 4. **Co-Evolution**: Operational telemetry, independent clean-room replication ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) §3), multi-objective Pareto selection ([HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) §4), and counter-evidence retractions ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) §4) continuously feed verified improvements back into Co-Imagination.
 
@@ -424,8 +424,8 @@ Implementation proceeds in three gated priority phases covering 11 workstreams:
 
 1. **`P0.1` Unified Mesh Node Protocol**: End-to-end PQ-authenticated peer links (`LP-7130` / [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md)), `/v1/node` owned-machine enrollment ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), zero-trust overlay projection ([HIP-1173](./hip-1173-network-the-zero-trust-overlay.md)), NAT traversal with encrypted relay fallback, signed `MeshApplicationManifest` validation, and health-aware routing.
 2. **`P0.2` Public Application Deployment (`Publish with Hanzo`)**: Uniform CLI/UI workflow over [HIP-0142](./hip-0142-one-manifest-five-kinds.md) / [HIP-0014](./hip-0014-application-deployment-standard.md) build artifacts enforcing `local-only` default, all 5 deployment modes monotonically narrowed against [HIP-1471](./hip-1471-workspace-blueprint.md), the 4 orthogonal permissions, and `3`/`5`/`9` failure-independent placement.
-3. **`P0.3` Distributed State & Recovery**: Content-addressed public artifact replication, encrypted `authorized-nodes-only` private state sync, `Visor` checkpoint/restore to object storage ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)), and automated re-replication on node loss.
-4. **`P0.4` Workload Authorization & Isolation**: Short-lived IAM delegated capability tokens, `Visor` / WASM sandbox enforcement, mandatory `credentials: never-replicate` and [HIP-1471](./hip-1471-workspace-blueprint.md) `WB006` credential-shape admission gates, and negative cross-tenant and secret-exfiltration test suites.
+3. **`P0.3` Distributed State & Recovery**: Content-addressed public artifact replication, encrypted `authorized-nodes-only` private state sync, microVM snapshot/restore to object storage ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R3), and automated re-replication on node loss.
+4. **`P0.4` Workload Authorization & Isolation**: Short-lived IAM delegated capability tokens, microVM sandbox enforcement, mandatory `credentials: never-replicate` and [HIP-1471](./hip-1471-workspace-blueprint.md) `WB006` credential-shape admission gates, and negative cross-tenant and secret-exfiltration test suites.
 
 #### 10.2 P1 — Collective Scale & Autonomous Organization
 
@@ -460,7 +460,7 @@ Before declaring P0 complete, the implementation MUST pass one reproducible, end
 
 1. **Blast Radius of Public Publication**: The 4-permission separation (§4.3) and mandatory `local-only` default prevent accidental publication of private databases, source trees, or compute surfaces. Admission controllers MUST fail closed on missing or ambiguous data classifications.
 2. **Credential Isolation**: Classifying credentials as `never-replicate` ensures that compromise of a community or public replica node cannot expose tenant KMS keys, OAuth tokens, or upstream provider credentials ([HIP-1134](./hip-1134-kms-secret-custody.md)).
-3. **Untrusted Execution Isolation**: Community and public compute workloads MUST execute behind `Visor` ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)) or capability-bounded WASM sandboxes with `deny-by-default` egress and deterministic resource ceilings; host kernel syscalls and host filesystem traversal MUST be blocked.
+3. **Untrusted Execution Isolation**: Community and public compute workloads MUST execute inside a microVM ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2) with `deny-by-default` egress and deterministic resource ceilings; host kernel syscalls and host filesystem traversal MUST be blocked.
 4. **Autonomous Agent Governance Capture**: Closed guarded state machines ([HIP-1312](./hip-1312-company-the-formation-machine.md)), hard constitutional treasury caps (§8.3), and immutable evaluation gates ([HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) §2) prevent prompt injection, compromised agents, or colluding proposers from draining funds or rewriting constitutional limits.
 5. **Sybil & Metering Integrity**: Capacity telemetry and metered usage receipts (§6.1) MUST be cryptographically signed and cross-verified by independent challengers before influencing placement trust or future P2.2 settlement; mobile devices are explicitly excluded from background compute incentives (§3).
 6. **Public P2P Irreversibility**: Because P2P replication cannot guarantee physical erasure after publication (§9.2), sensitive, personal, or regulated data MUST be prevented from entering public scopes through pre-publish classification checks and explicit human confirmation.
@@ -503,7 +503,7 @@ Before declaring P0 complete, the implementation MUST pass one reproducible, end
 - [HIP-1333](./hip-1333-train-one-endpoint-for-training.md) — Train: One Endpoint for Training
 - [HIP-1337](./hip-1337-space-workspaces-drives-and-files.md) — Space: Workspaces, Drives and Files
 - [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) — Disk: A Filesystem on an Object Store
-- [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) — Visor: The Sandbox Runtime
+- [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox — A Lease on Isolated Compute
 - [HIP-1401](./hip-1401-evolutionary-candidate-and-population-protocol.md) — Evolutionary Candidate & Population Protocol
 - [HIP-1402](./hip-1402-hanzo-xp-verified-contribution-protocol.md) — Hanzo XP: Verified Contribution Protocol
 - [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) — Autonomous Scientific Research Protocol

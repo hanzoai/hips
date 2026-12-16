@@ -51,7 +51,6 @@
         "HIP-1253",
         "HIP-1321",
         "HIP-1325",
-        "HIP-1343",
         "HIP-1350"
       ]
     },
@@ -1045,7 +1044,6 @@
         "HIP-1321",
         "HIP-1325",
         "HIP-1331",
-        "HIP-1343",
         "HIP-1350"
       ],
       "apps": [
@@ -1568,7 +1566,6 @@
         "HIP-1313",
         "HIP-1321",
         "HIP-1325",
-        "HIP-1343",
         "HIP-1350"
       ]
     }
@@ -5199,8 +5196,7 @@
       "owning_repo": "hanzoai/visor",
       "hips": [
         "HIP-0053",
-        "HIP-1146",
-        "HIP-1343"
+        "HIP-1146"
       ],
       "status": "production",
       "api_prefixes": [
@@ -8316,9 +8312,9 @@
     }
   },
   "coverage_metrics": {
-    "total_hips": 380,
+    "total_hips": 378,
     "hips_by_status": {
-      "Draft": 127,
+      "Draft": 125,
       "Final": 236,
       "Living": 17
     },

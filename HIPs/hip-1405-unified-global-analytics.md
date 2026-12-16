@@ -310,7 +310,7 @@ Hanzo Unified Global Analytics MUST govern metrics across all **20 Hanzo Domains
 | 9 | `storage` | S3 / Disk / SQL / Datastore / KV | `rollup_storage_1h/1d` | Stored GB-months, IOPS, throughput, backup success rate, snapshot age, growth velocity |
 | 10 | `networking` | Edge / DNS / Gateway / Tunnels | `rollup_networking_1m/1h` | Ingress/egress bytes, POP latency p95, DNS QPS, WAF/rate-limit blocks, tunnel uptime |
 | 11 | `bots` | Agent Workforce Runtime | `fact_bot_runs`, `state_bots`, `rollup_bots_1h/1d` | Runs completed/failed, task success rate, tool-call mix, tokens & cost per task, autonomous throughput |
-| 12 | `sandboxes` | Visor Runtime (`hanzoai/visor`) | `state_sandboxes`, `rollup_sandboxes_1m/1h` | Concurrent sandboxes, cold-start p95, warm-pool hit rate, OOM/timeout kills, isolation faults |
+| 12 | `sandboxes` | Sandbox (`/v1/sandbox`, HIP-1146) | `state_sandboxes`, `rollup_sandboxes_1m/1h` | Concurrent sandboxes, cold-start p95, warm-pool hit rate, OOM/timeout kills, isolation faults |
 | 13 | `research` | Research Runtime (`hanzoai/research`) | `fact_research_runs`, `rollup_research_1d` | Pre-registered hypotheses, runs executed, replication rate, Research Yield ($Y_R$), research compute cost |
 | 14 | `product` | Event Plane (`event.*`, HIP-1190) | `rollup_events_1h/1d`, `product_performance` | DAU/WAU/MAU, activation funnels, D1/D7/D30 retention cohorts, feature adoption |
 | 15 | `marketing` | Attribution & Campaign Events | `rollup_marketing_1d` | Acquisition by channel, signup-to-active conversion, campaign spend, CAC, payback period |

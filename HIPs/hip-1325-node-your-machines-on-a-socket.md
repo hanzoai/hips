@@ -183,7 +183,7 @@ The legacy gateway wire described above is a compatibility contract, not
 permission to require a Node.js backend. Cut over only after identity,
 scope, list/stop, reconnect, revoke and recovery parity. A connected device
 does not grant arbitrary host access: agent effects must be authorized and
-confined by an independent runtime boundary (HIP-1343). Native-only
+confined by an independent runtime boundary (HIP-1146 §R3). Native-only
 conformance is measured per released profile.
 
 ## Rationale

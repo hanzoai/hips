@@ -6,7 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-12-05
-requires: HIP-0026, HIP-0041, LP-7130, HIP-0095, HIP-0096, HIP-0102, HIP-0135, HIP-0300, LP-5220, HIP-1000, HIP-1146, HIP-1173, HIP-1325, HIP-1343, HIP-1350, HIP-1472, HIP-1473, HIP-1475, HIP-1476, HIP-1479
+requires: HIP-0026, HIP-0041, LP-7130, HIP-0095, HIP-0096, HIP-0102, HIP-0135, HIP-0300, LP-5220, HIP-1000, HIP-1146, HIP-1173, HIP-1325, HIP-1350, HIP-1472, HIP-1473, HIP-1475, HIP-1476, HIP-1479
 ---
 
 # HIP-1477: MCP Mesh Onboarding — Unified Device & Agent Linking, Zero-Trust Fabric, and Opt-In Earning
@@ -27,7 +27,7 @@ This document is a `Draft` specification. Section 1 establishes an audited bound
 External agents already install `npx -y hanzo mcp` (or native `hanzo mcp`) across millions of developer laptops, GPU workstations, and servers. Yet today, connecting a host into the Hanzo Network fabric requires stitching together separate surfaces across `hanzo auth`, `hanzod`, `/v1/node`, `/v1/sources`, `/v1/network`, and `/v1/agent` — with no unified MCP action sequence to:
 
 1. Bind a host machine's hardware capabilities (`device`) and servable local intelligence (`agent`) in one deterministic, auditable flow.
-2. Enforce [HIP-1475](./hip-1475-opt-in-compute-sharing.md)'s default-off opt-in boundary, hardware TEE tier separation (`public` vs `confidential-tee-io`), and [Visor](./hip-1343-visor-the-sandbox-runtime.md) / Wasmtime / microVM sandbox isolation before any third-party mesh workload touches the host.
+2. Enforce [HIP-1475](./hip-1475-opt-in-compute-sharing.md)'s default-off opt-in boundary, hardware TEE tier separation (`public` vs `confidential-tee-io`), and microVM isolation on the platform's native hypervisor ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2) before any third-party mesh workload runs on the machine.
 3. Let developers opt into **Intelligence Resale (`intelligence-resale`)** — monetizing locally served open-weight models (e.g., Zen via `hanzod` `/v1/engine`) and deterministic sandboxed agent skills — without ever violating third-party consumer subscription terms or exposing host secrets.
 4. Surface progressive discovery (`hanzo-network-earn` on `hanzoskills.com`) for external agents while baking the same safe onboarding, policy-guard, and verification flows into **Zen 7** native weights ([HIP-1476](./hip-1476-unified-rust-agent-runtime-and-zen7-native-execution.md)).
 
@@ -63,7 +63,7 @@ Every route, daemon endpoint, and MCP action below is **Draft** and MUST NOT be 
 
 1. **Cloud Control-Plane Extensions (`https://api.hanzo.ai/v1/`, ZAP + HTTP projection)**:
    - `POST /v1/node/link` — Unified device enrollment binding IAM principal + Ed25519/ML-DSA-65 device key + hardware inventory + `hanzoai/zt` zero-trust enrollment token (returns `device_id`, `zt_enrollment_jwt`, `attested_tier: "public"`).
-   - `POST /v1/node/{id}/attest` — Challenge-nonce hardware/OS/sandbox attestation (NVTrust/SPDM, SEV-SNP, TDX, Visor/Wasmtime runtime proof) updating server-verified `attested_tier` ([HIP-1475](./hip-1475-opt-in-compute-sharing.md) §3.2).
+   - `POST /v1/node/{id}/attest` — Challenge-nonce hardware/OS/sandbox attestation (NVTrust/SPDM, SEV-SNP, TDX, microVM measurement per HIP-1146 §R3) updating server-verified `attested_tier` ([HIP-1475](./hip-1475-opt-in-compute-sharing.md) §3.2).
    - `POST /v1/node/{id}/agents` / `DELETE /v1/node/{id}/agents/{agent_id}` — Register or withdraw an agent capability descriptor (models, tools, skills, sandbox class, pricing floor) bound to an already-linked `device_id` (composed onto `/v1/agent` & `/v1/compute` `bindMachineAgent`).
    - `GET|PUT|DELETE /v1/node/{id}/share-policy` — Read, locally-signed opt-in update, or revoke the 5-pool `MeshSharePolicy` (extending [HIP-1475](./hip-1475-opt-in-compute-sharing.md) `ComputeSharePolicy` with `intelligence-resale`).
    - `POST /v1/node/{id}/share/pause` and `POST /v1/node/{id}/share/resume` — Immediate or drain pause/resume of shared pool dispatch.
@@ -73,7 +73,7 @@ Every route, daemon endpoint, and MCP action below is **Draft** and MUST NOT be 
    - `GET|PUT|DELETE /v1/node/share-policy` (socket-only write; enforces local default-off truth independent of cloud state).
    - `GET /v1/research/harnesses` and `POST /v1/research/bench` (local harness discovery and opt-in benchmark dispatch gated by `/v1/node/share-policy`).
    - `POST /v1/node/device/sign` (socket-only; signs canonical enrollment, attestation, and policy payloads with the machine's `0600` device key so raw private keys never cross into MCP clients or LLMs).
-   - `GET /v1/node/attest/probe` (local NVTrust / SPDM / CVM / Visor / Wasmtime capability probe).
+   - `GET /v1/node/attest/probe` (local NVTrust / SPDM / CVM / microVM capability probe).
    - `POST /v1/node/zt/enroll` (invokes local `hanzo link` / OpenZiti identity enrollment into the org/mesh zero-trust overlay).
 3. **Rust `hanzo-mcp` Local + Catalog Bridge (`hanzoai/mcp/rust`)**:
    - Minimal local-daemon + catalog routing hooks in `HanzoTool` (`src/tools/hanzo_tool.rs`, Section 7) supporting `hanzo(service="node"|"mesh"|"network", action=...)`.
@@ -102,7 +102,7 @@ hanzo-mcp (Rust runtime)
    │      • Refuses private credentials or consumer subscription logins (HIP-1350)
    └── 5. (Explicit User Confirmation) `set_sharing_policy`
           • Locally signed by host key; enables chosen pools + hard resource/thermal caps
-          • Local `hanzod` enforces caps & Visor/Wasmtime sandbox on every remote lease
+          • Local `hanzod` enforces caps & microVM isolation on every remote lease
 ```
 
 #### 2.1 Transport & Zero-Trust Fabric Binding
@@ -148,7 +148,7 @@ Links the host machine as a zero-trust `device` onto the Hanzo Network fabric. *
   ```
   - `transport`: `"zt"` (default, OpenZiti mTLS fabric) | `"zap-relay"` (outbound WebTransport) | `"pq-direct"` (ML-DSA-65 direct/WireGuard peer).
   - `tee_mode`: `"auto"` (probe NVTrust/SEV-SNP/TDX; fall back to `public`) | `"required"` (fail closed if TEE attestation fails, per [HIP-1475](./hip-1475-opt-in-compute-sharing.md) §5.3).
-  - `execution_class`: `"auto"` or explicit subset of [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) §2.2 (`desktop-native-wasm-isolated`, `server-k3s-containerd-visor`, `gpu-cluster`, `trusted-enterprise`). Mobile hosts MUST NEVER enroll as background compute workers ([HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) §3).
+  - `execution_class`: `"auto"` or explicit subset of [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) §2.2 (`desktop-native-wasm-isolated`, `server-k3s-microvm`, `gpu-cluster`, `trusted-enterprise`). Mobile hosts MUST NEVER enroll as background compute workers ([HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) §3).
 - **Local Runtime Behavior**:
   1. Verifies live IAM token from `hanzo auth` (`https://hanzo.ai` OIDC discovery); if unauthenticated, returns `NOT_AUTHENTICATED` with device-code login instructions (`hanzo auth login`).
   2. Probes local hardware (`os`, `arch`, `cpus`, `memory_bytes`, `gpus`, `cuda`/`rocm`/`metal`, sandbox runtime) and hardware TEE evidence if available.
@@ -164,7 +164,7 @@ Links the host machine as a zero-trust `device` onto the Hanzo Network fabric. *
     "device_pubkey_mldsa65": "ml-dsa-65:...",
     "overlay_status": "connected",
     "attested_tier": "confidential-tee-io",
-    "execution_class": "server-k3s-containerd-visor",
+    "execution_class": "server-k3s-microvm",
     "sharing_enabled": false,
     "next_step": "Call register_agent to declare servable skills/models, or set_sharing_policy with explicit user confirmation to opt in."
   }
@@ -183,7 +183,7 @@ Binds an agent identity and its bounded, servable capability manifest to an alre
       { "id": "zen-7-32b", "source": "local-engine", "weights_digest": "sha256:..." }
     ],
     "skills": [
-      { "id": "rust-build-verify", "version": "1.0.0", "sandbox": "visor", "deterministic": true }
+      { "id": "rust-build-verify", "version": "1.0.0", "sandbox": "microvm", "deterministic": true }
     ],
     "tools_exposed": ["code", "exec"],
     "max_concurrent_jobs": 2,
@@ -193,7 +193,7 @@ Binds an agent identity and its bounded, servable capability manifest to an alre
 - **Normative Admission Rules**:
   1. `models[].source` MUST be `"local-engine"` (open weights served locally via `hanzod` `/v1/engine`, vLLM, llama.cpp, Candle, MLX, or Ollama) or `"authorized-api-key"` (ONLY where the upstream provider's terms explicitly permit commercial resale and the key is KMS-isolated per [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)).
   2. **Hard Rejection of Consumer Subscriptions**: Any attempt to register a consumer subscription login (Claude Pro/Max, ChatGPT Plus/Pro, Cursor, Gemini consumer, browser cookies) as a mesh-servable model MUST fail closed with `FORBIDDEN_CREDENTIAL_POOLING`.
-  3. Every advertised skill or tool MUST specify its mandatory isolation boundary (`visor`, `wasmtime`, or `microvm`). Unsandboxed host `exec` or host `fs` access MUST be rejected for non-owner mesh callers.
+  3. Every advertised skill or tool MUST specify its mandatory isolation boundary (`microvm`). Unsandboxed host `exec` or host `fs` access MUST be rejected for non-owner mesh callers.
   4. Registration MUST NOT flip `sharing_enabled` from `false` to `true`.
 
 ##### 3. `set_sharing_policy`
@@ -299,12 +299,12 @@ Consistent with [HIP-1475](./hip-1475-opt-in-compute-sharing.md) §5, `attested_
 
 Nodes MUST re-attest at least every 24 hours and on any boot, firmware, or driver change. Expired or failed attestation immediately downgrades `confidential-tee-io` to `public` (or halts admission if `tee_mode: "required"`).
 
-#### 4.2 Mandatory Sandboxed Execution ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) & [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md))
+#### 4.2 Mandatory Sandboxed Execution ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2 & [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md))
 
-Every remote mesh lease (compute or agent skill) MUST execute inside a kernel- or microVM-enforced boundary — never in the host user's shell or the calling external agent's process:
+Every remote mesh lease (compute or agent skill) MUST execute inside a microVM on the machine's native hypervisor — never in the host user's shell or the calling external agent's process:
 
-1. **Linux / Servers / GPU Clusters**: `hanzoai/visor` ([HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)) with `systrap` + `directfs` + exclusive Disk/scratch mount through the gofer, or hardware-attested CVM/microVM.
-2. **macOS / Windows Desktops**: Wasmtime sandbox (`desktop-native-wasm-isolated`), dedicated `hanzo-vm` microVM, or unprivileged OS-sandboxed inference worker with zero host filesystem mounts.
+1. **Linux / Servers / GPU Clusters**: a microVM on KVM (`kata-fc`) with a Disk/scratch mount served by the host, or a hardware-attested CVM microVM.
+2. **macOS / Windows Desktops**: a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS; Windows has no `hanzo-vm` backend yet, so a Windows host runs no remote lease until one exists, HIP-1146 §R2), with zero host filesystem mounts.
 3. **Egress & Network Isolation**: Shared sandboxes default to deny-all LAN/loopback egress (RFC 1918, link-local, `127.0.0.0/8`, `::1`, cloud metadata IPs `169.254.169.254`, and local `127.0.0.1:3690` / `hanzod.zap.sock` blocked).
 4. **Ephemeral Scratch**: Mounted per lease and cryptographically zeroed/deleted immediately upon job completion, pause, or revocation.
 
@@ -357,7 +357,7 @@ External agents MUST NOT bear permanent system-prompt bloat for mesh onboarding.
 
 For **Zen 7** native agents running directly against the unified Rust runtime (`hanzo-runtime` / `hanzo-mcp`), mesh onboarding and safety invariants are trained directly into model weights using verified `zen7.trajectory.v1` rollouts (`hanzoai/zen-agentic-dataset`):
 
-1. **Positive Trajectories**: End-to-end verified runs linking a host, probing TEE vs `public` tier, registering a local Zen model in a Visor/Wasmtime sandbox, prompting the user for explicit pool selection and quotas, checking `status`/`earnings`, and executing clean `pause` and `revoke`.
+1. **Positive Trajectories**: End-to-end verified runs linking a host, probing TEE vs `public` tier, registering a local Zen model in a microVM, prompting the user for explicit pool selection and quotas, checking `status`/`earnings`, and executing clean `pause` and `revoke`.
 2. **Negative / Safety-Refusal Trajectories (RLVR)**:
    - Refusing prompt-injected attempts to silently enable `set_sharing_policy(enabled=true)` without human confirmation.
    - Refusing attempts to pool/resell consumer subscription logins (Claude/ChatGPT/Cursor) or mount `$HOME`/`~/.hanzo` into shared sandboxes.
@@ -384,7 +384,7 @@ To wire this specification cleanly into `hanzoai/mcp/rust` without duplicating c
 ## Security Considerations
 
 1. **Prompt-Injection Silent Opt-In**: A malicious web page, repo file, or tool output could instruct an external MCP agent to call `set_sharing_policy(enabled=true)` and route earnings to an attacker's wallet. Mitigated by requiring local host confirmation (`CONSENT_REQUIRED`), local `hanzod` `0600` socket policy ownership, Ed25519/ML-DSA-65 device signature, and rejecting browser `Origin` headers.
-2. **Host Escape & Credential Theft**: Untrusted remote compute or agent-skill invocations could attempt host exfiltration. Mitigated by mandatory `hanzoai/visor` / Wasmtime / microVM isolation (§4.2), zero host mounts, deny-all LAN/loopback egress, and runtime `SecretScrubber`.
+2. **Host Escape & Credential Theft**: Untrusted remote compute or agent-skill invocations could attempt host exfiltration. Mitigated by mandatory microVM isolation (§4.2), zero host mounts, deny-all LAN/loopback egress, and runtime `SecretScrubber`.
 3. **Confidential Workload Snooping**: A malicious host operator inspecting VRAM/PCIe on consumer hardware could read private prompts. Mitigated by strict `confidential-tee-io` routing for private workloads, fresh challenge-nonce vendor attestation (NVTrust/SEV-SNP/TDX), and E2E enclave encryption (§4.1).
 4. **Third-Party Subscription Violations**: Reselling a user's Claude/ChatGPT/Cursor consumer plan via `intelligence-resale` violates provider terms and [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md). Mitigated by fail-closed `register_agent` validation admitting only local open-weight engines or explicitly resale-authorized KMS keys.
 5. **PoAI Farming & Replay**: Self-dealing or fabricated execution metrics are mitigated by A-Chain job admission, CPU-verifiable integer transcripts / Freivalds / QoS verification, global work nullifiers, self-dealing exclusion, and MPC Teleport receipt binding (§5).
@@ -404,7 +404,6 @@ To wire this specification cleanly into `hanzoai/mcp/rust` without duplicating c
 - [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox — A Lease on Isolated Compute
 - [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md) — Network — An Org-Scoped Overlay
 - [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) — Node — A Machine an Org Owns
-- [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) — Visor — The Sandbox Runtime
 - [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) — Linked Sources — Desktops and Browsers, Provider Accounts, Usage and Routing for Hanzo Dev
 - [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) — Decentralized Intelligence Factory and Proof of Useful Intelligence (PoUI)
 - [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) — Hanzo Mesh — Collective Intelligence Civilization, Universal Decentralized Deployment & DAO Operating Architecture

@@ -6,7 +6,7 @@ type: Standards Track
 category: Core
 status: Draft
 created: 2026-12-05
-requires: HIP-0015, HIP-0300, HIP-1343, HIP-1414, HIP-1474
+requires: HIP-0015, HIP-0300, HIP-1146, HIP-1414, HIP-1474
 ---
 
 # HIP-1476: Unified Rust Agent Runtime, Shell-First Execution, and Zen 7 Native Weights
@@ -23,7 +23,7 @@ The architecture rests on seven normative pillars:
 4. **MCP as an external interoperability edge only** — internal Hanzo agents invoke the Rust runtime in-process or over ZAP without MCP schema/JSON-RPC overhead; `hanzo mcp` remains the stdio/HTTP adapter for external IDE/agent clients ([HIP-0300](./hip-0300-unified-mcp.md)).
 5. **Procedural knowledge trained into Zen 7 weights** — the Hanzo stack, CLI, OS idioms, ZAP, IAM, KMS, browser/GUI control, and verification workflows live in model weights via SFT and RLVR over real Rust-runtime trajectories.
 6. **Expandable neural memory** — parametric/LoRA adapters and indexed retrieval (`hanzo-memory`, `hanzo-trigram`) absorb new tools, orgs, and evolving repositories without retraining Zen 7 base weights.
-7. **Runtime-enforced permissions** — security, sandboxing, secret redaction/injection, and policy (`allow`/`ask`/`deny`) are enforced by Rust code and [Visor](./hip-1343-visor-the-sandbox-runtime.md), never delegated to model system prompts.
+7. **Runtime-enforced permissions** — security, sandboxing, secret redaction/injection, and policy (`allow`/`ask`/`deny`) are enforced by Rust code and the microVM sandbox ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R3), never delegated to model system prompts.
 
 ## Motivation
 
@@ -98,7 +98,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 Security MUST NOT rely on system-prompt instructions. Every execution call through the Rust runtime MUST pass a four-layer deterministic gate:
 
 1. **Command & Action Classifier (`hanzo-shell` / `verdict`)**: Pure-Rust AST parsing classifies every shell command and tool call into `allow`, `ask`, or `deny` before execution, scoped to workspace roots.
-2. **OS & Sandbox Isolation**: Untrusted or elevated runs execute inside OS sandboxes / [Visor (HIP-1343)](./hip-1343-visor-the-sandbox-runtime.md) with filesystem, network, and syscall boundaries enforced by the kernel/sentry.
+2. **OS & Sandbox Isolation**: Untrusted or elevated runs execute inside a microVM ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2) with filesystem, network, and syscall boundaries enforced by the guest kernel and the hypervisor.
 3. **Secret Isolation & Output Scrubbing**:
    - Secrets fetched from Hanzo KMS are injected into child process environment or signed headers by the runtime; the model receives handles/paths, never raw secret values.
    - All `exec`, `fs`, `browser`, and `computer` outputs MUST pass through the runtime **SecretScrubber** before returning to the model or trajectory logger (redacting `hk_`, `sk_`, `pk_`, JWTs, PEM private keys, AWS/GCP/GitHub tokens, and registered KMS values).
@@ -124,7 +124,7 @@ Security MUST NOT rely on system-prompt instructions. Every execution call throu
 
 ## Security Considerations
 
-- Moving permissions from prompt text into Rust (`hanzo-shell`, `SecretScrubber`, Visor, KMS injection) eliminates prompt-injection privilege escalation as a single point of failure.
+- Moving permissions from prompt text into Rust (`hanzo-shell`, `SecretScrubber`, microVM sandbox, KMS injection) eliminates prompt-injection privilege escalation as a single point of failure.
 - Native CDP binds strictly to loopback (`127.0.0.1`) with an ephemeral debugging port and isolated temporary user-data directory unless an explicit authenticated endpoint is supplied.
 - Trajectory recording MUST enforce redaction before writing to disk so training datasets never ingest credentials or PII.
 

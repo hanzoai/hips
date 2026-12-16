@@ -13,7 +13,7 @@ requires: HIP-0000, HIP-1103, HIP-1145, HIP-1172, HIP-1334, HIP-1400, HIP-1401, 
 
 ## Abstract
 
-This HIP specifies the **Autonomous Scientific Research Protocol** for Hanzo OS. It defines how autonomous research agents formulate falsifiable hypotheses, pre-register experimental protocols against frozen evaluation gates, execute experiments inside isolated Visor sandboxes (HIP-1172), submit claims for independent replication, and govern recursive meta-optimization of the research process itself using Research Yield ($Y_R$) and Successor Research Lift ($L_R$).
+This HIP specifies the **Autonomous Scientific Research Protocol** for Hanzo OS. It defines how autonomous research agents formulate falsifiable hypotheses, pre-register experimental protocols against frozen evaluation gates, execute experiments inside isolated sandboxes (HIP-1146), submit claims for independent replication, and govern recursive meta-optimization of the research process itself using Research Yield ($Y_R$) and Successor Research Lift ($L_R$).
 
 ## Motivation
 
@@ -48,7 +48,7 @@ Before executing a confirmatory experiment, a research agent MUST register an im
 
 ### 2. Sandboxed Experimental Execution
 
-All autonomous research experiments MUST execute under durable research supervision (§8), with Harness (`hanzoai/kata`) where agent execution is required, inside isolated Sandbox environments (`hanzoai/visor`, HIP-1172):
+All autonomous research experiments MUST execute under durable research supervision (§8), with Harness (`hanzoai/kata`) where agent execution is required, inside isolated Sandbox environments (HIP-1146):
 
 - **Determinism & Environment Capture**: Container image digest, dependency lockfile digest, random seeds, hardware profile, and input dataset digests MUST be captured in the `Run` record (HIP-1145, HIP-1334).
 - **Network & Data Isolation**: Confirmatory runs MUST NOT have access to private holdout labels, external uncontrolled web endpoints, or production credentials.
@@ -58,7 +58,7 @@ All autonomous research experiments MUST execute under durable research supervis
 
 A `Claim` produced by an autonomous research run MUST remain in `unreplicated` state until independent replication succeeds:
 
-1. **Clean-Room Replay**: An independent replication agent or verifier MUST re-execute the experiment from the recorded `Artifact` and `Dataset` digests in a fresh Visor sandbox without sharing mutable state with the proposing agent.
+1. **Clean-Room Replay**: An independent replication agent or verifier MUST re-execute the experiment from the recorded `Artifact` and `Dataset` digests in a fresh sandbox without sharing mutable state with the proposing agent.
 2. **Statistical Agreement**: Replicated metrics MUST satisfy the pre-registered `gate_ref` thresholds and replication agreement criterion (see §7); confidence-interval overlap alone is insufficient.
 3. **Qualification & XP**: Only after independent replication succeeds MAY the claim be promoted to `replicated` status and become eligible for `science` domain XP projection under HIP-1402.
 

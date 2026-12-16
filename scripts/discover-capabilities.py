@@ -134,7 +134,7 @@ LAYER_DEFS: list[dict[str, Any]] = [
             "gateway, DNS, Cloudflare edge, and sovereign L1 / Web3 chain relays."
         ),
         "systems": ["S06"],
-        "core_hips": ["HIP-0024", "HIP-0053", "HIP-0121", "HIP-0123", "HIP-1172", "HIP-1173", "HIP-1325", "HIP-1343"],
+        "core_hips": ["HIP-0024", "HIP-0053", "HIP-0121", "HIP-0123", "HIP-1172", "HIP-1173", "HIP-1325"],
     },
     {
         "id": "L02",
@@ -754,7 +754,7 @@ SUPPLEMENTAL_CAPABILITY_HIPS: dict[str, list[str]] = {
     "os": ["HIP-1414", "HIP-1418"],
     "research": ["HIP-1145", "HIP-1334", "HIP-1401", "HIP-1403"],
     "reward": ["HIP-0096", "HIP-1402"],
-    "sandbox": ["HIP-0053", "HIP-1146", "HIP-1343"],
+    "sandbox": ["HIP-0053", "HIP-1146"],
     "sources": ["HIP-1350"],
     "standing": ["HIP-1312"],
     "tool": ["HIP-0010", "HIP-0300", "HIP-1213"],
