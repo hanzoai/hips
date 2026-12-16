@@ -13,11 +13,14 @@ requires: HIP-0118, HIP-1146, HIP-1343, HIP-1414
 
 ## Abstract
 
-Every workload on a Hanzo node runs inside a hardware-virtualized microVM. The
-control is the Kubernetes RuntimeClass: one allowlist names the microVM classes,
-and a pod that names another class, or none, is rejected. `kata-fc` (Kata
-Containers on the Firecracker VMM) is the default class. `hanzo-vm` (`hanzoai/vm`),
-the native microVM, is the second implementation behind the same contract.
+Every workload on a Hanzo node runs inside a hardware-virtualized microVM that
+the host operating system's native hypervisor provides: KVM on Linux, Apple
+Virtualization.framework on macOS, the Windows hypervisor on Windows. The control
+is the Kubernetes RuntimeClass: one allowlist per platform names the microVM
+classes, and a pod that names another class, or none, is rejected. On Linux
+`kata-fc` (Kata Containers on the Firecracker VMM) is the default class.
+`hanzo-vm` (`hanzoai/vm`), the native microVM, is the second implementation on
+Linux and the implementation on macOS and Windows, behind the same contract.
 
 Host features (`hostPath`, `hostNetwork`, `hostPID`, `privileged`, the container
 runtime socket) are forbidden outside namespaces a SuperAdmin has approved.
@@ -63,23 +66,43 @@ Hanzo operates, clusters on Hanzo OS (HIP-1414), and machines linked to the mesh
 - **machine** — a host that runs microVMs (HIP-1172).
 - **workload** — any pod, sandbox, runner, build, function or agent run that the
   platform or a tenant starts.
+- **guest** — what runs on a microVM's own kernel. A guest belongs to one owner.
+  A guest that runs its own Kubernetes node is the reference for a developer
+  stack: `hanzo up` runs k3s and `hanzo build` runs BuildKit, each inside a
+  `hanzo-vm` microVM on macOS and Linux. Its pods share only that owner's guest
+  kernel, and nothing in it runs on the host kernel.
 - **shared-kernel runtime** — any runtime whose workloads' system calls reach the
   host kernel, directly or through a user-space kernel: `runc`, `crun`, `runsc`,
   `visor`.
 
 ### 2. The allowlist
 
-1. The allowlist is one setting, `runtimeClasses`: an ordered list of RuntimeClass
-   names. Its default is `kata-fc`. The admission policy, the sandbox launcher,
-   the operator and the CLI read it from one place.
+1. The allowlist is one setting per platform, `runtimeClasses`: an ordered list
+   of RuntimeClass names for the nodes of one host OS family. The admission
+   policy, the sandbox launcher, the operator and the CLI read it from one place.
+   The microVM is always provided by the host OS's native hypervisor.
+
+   | Platform | Native hypervisor | Default `runtimeClasses` | `hanzo-vm` backend today |
+   |---|---|---|---|
+   | Linux arm64 | KVM | `kata-fc` | KVM: shipped |
+   | Linux x86_64 | KVM | `kata-fc` | cloud-hypervisor on KVM: shipped |
+   | macOS, Apple Silicon | Apple Virtualization.framework | `hanzo-vm` | Linux arm64 guests: shipped; macOS guests: none |
+   | Windows | Windows hypervisor (Hyper-V, Windows Hypervisor Platform) | `hanzo-vm` | none |
+
+   `kata-fc` selects the Firecracker VMM; Kata Containers also provides Cloud
+   Hypervisor and Dragonball VMMs, each a further class added under item 4. A
+   list entry is conformant on a platform only once its class passes the contract
+   test of §9 item 4 there. The macOS and Windows entries are not conformant yet:
+   `hanzo-vm` has no Windows backend, and a Windows host cannot be conformant
+   until one exists and passes.
 2. Every workload MUST set `runtimeClassName` to a member of the list. A pod with
    an empty or absent `runtimeClassName` MUST be rejected. Nothing defaults it:
    no mutating webhook, no chart default, no admission rule fills it in. The
    launcher writes the class into the pod spec it builds; when the request names
    none it writes the first member of the list.
 3. Every class on the list MUST declare `overhead` for the guest and a
-   `scheduling` node selector that matches only nodes with hardware
-   virtualization. A node without it runs no workload.
+   `scheduling` node selector that matches only nodes whose native hypervisor is
+   available. A node without it runs no workload.
 4. A class is added to the list for a platform only when it passes the contract
    test of §9 item 4 on that platform. The list is changed in the deployment repository
    by a SuperAdmin-reviewed change.
@@ -105,7 +128,8 @@ Each microVM's VMM process runs as an unprivileged user in its own mount, PID
 and network namespace, under cgroup limits and a seccomp filter that admits only
 the system calls the VMM needs (the Firecracker jailer is the reference). On
 macOS the VMM process is sandboxed and holds the virtualization entitlement and
-no other. The guest carries no ServiceAccount token and no host credential.
+no other; a Windows backend states and tests its equivalent. The guest carries no
+ServiceAccount token and no host credential.
 
 ### 4. Host features
 
@@ -172,12 +196,27 @@ no other. The guest carries no ServiceAccount token and no host credential.
 ### 7. Host processes, CI and runners
 
 1. The only host processes are `hanzod` (HIP-1414 §1.1), the node's kubelet and
-   container runtime, the microVM shim and VMM, `sshd` and the operating system.
-   Every other service is a pod on a microVM class.
+   container runtime, the microVM shim and VMM, the native hypervisor's own
+   services, `sshd` and the operating system. Every other service is a pod on a
+   microVM class.
 2. CI MUST NOT run on a host. No runner process, runner unit, runner binary or
    runner credential exists on a machine outside a microVM. A CI job is a
    workload under §2.
-3. Every runner is owned by exactly one user or org. It is minted from that
+3. A build that needs another OS runs in a guest of that OS on the host's native
+   hypervisor, never on the host: macOS guests (Xcode and Metal builds) on
+   Virtualization.framework, subject to Apple's licence limit on concurrent macOS
+   virtual machines; Windows guests on Hyper-V. What `hanzo-vm` boots today:
+
+   | Guest | Host hypervisor | `hanzo-vm` boots it |
+   |---|---|---|
+   | Linux arm64 | KVM, Virtualization.framework | yes |
+   | Linux x86_64 | KVM | yes |
+   | macOS | Virtualization.framework | no |
+   | Windows | Hyper-V | no |
+
+   A row marked no is a gap, not an exception: the build has no conformant place
+   to run until the backend boots that guest, and it does not run on a host.
+4. Every runner is owned by exactly one user or org. It is minted from that
    owner's IAM identity, registered with that owner, and serves only that
    owner's repositories. There is no shared service identity: no global runner
    pool, no runner in the `admin` org, no platform-wide service principal. Usage
@@ -188,8 +227,10 @@ no other. The guest carries no ServiceAccount token and no host credential.
 ### 8. Inference and GPUs
 
 Inference runs inside `hanzod` (HIP-1414 §1.1), a host process under §7. It is
-not a microVM workload, and no GPU or other host device is passed into a pod or
-a microVM. A workload that needs a model calls `hanzod` or `api.hanzo.ai`.
+not a microVM workload, and no physical GPU or other host device is passed
+through into a pod or a microVM. The paravirtual graphics device
+Virtualization.framework gives a macOS guest is a hypervisor device, not
+passthrough. A workload that needs a model calls `hanzod` or `api.hanzo.ai`.
 
 ### 9. Conformance
 
@@ -216,12 +257,13 @@ allowlist.
 The verdict between `kata-fc` and `hanzo-vm` is a measurement. This section holds
 the method and the results; a cell is `—` until it is measured.
 
-**Platforms.** macOS on Apple Silicon (`hanzo-vm` on Apple
-Virtualization.framework; `kata-fc` needs KVM, so it runs there only in a Linux
-guest that exposes `/dev/kvm`); Linux arm64 (KVM); Linux x86_64 (KVM); Windows,
-as a baseline. Where an implementation has no backend on a platform the cell
-reads `n/a`, and where the hardware cannot provide a prerequisite (nested
-virtualization) it reads `no kvm`.
+**Platforms.** Linux arm64 (KVM); Linux x86_64 (KVM); macOS on Apple Silicon
+(Apple Virtualization.framework); Windows (the native hypervisor), a baseline
+and a gap. On each platform an implementation runs on that platform's native
+hypervisor. Where an implementation has no backend there the cell reads `n/a`:
+`kata-fc` has none on macOS or Windows, and `hanzo-vm` has none on Windows today.
+The Windows tables carry a third column, a Linux guest on Hyper-V, as the
+baseline the missing backend is measured against.
 
 **Method.**
 
@@ -251,15 +293,17 @@ virtualization) it reads `no kvm`.
 4. Each result carries the command that produced it, the harness commit and the
    date. Raw samples are published with the table.
 
-**Verdict rule.** On a platform, an implementation is preferred when its median
-cold boot and median snapshot restore are lower, and its idle memory, density
-and filesystem results are each better than or within 10% of the other's. The
-preferred implementation is placed first in `runtimeClasses` for that platform.
-A platform where neither implementation passes §9 item 4 runs no workloads.
+**Verdict rule.** On a platform with more than one implementation, one is
+preferred when its median cold boot and median snapshot restore are lower, and
+its idle memory, density and filesystem results are each better than or within
+10% of the other's. The preferred implementation is placed first in
+`runtimeClasses` for that platform. On macOS and Windows only `hanzo-vm` can have
+a backend, so it is the list. A platform is conformant once a class on its list
+passes §9 item 4.
 
 **Results.**
 
-macOS, Apple Silicon
+Linux arm64 (KVM)
 
 | Metric | Unit | kata-fc | hanzo-vm |
 |---|---|---|---|
@@ -271,7 +315,7 @@ macOS, Apple Silicon
 | Density | microVMs | — | — |
 | Filesystem workload | MiB/s, IOPS | — | — |
 
-Linux arm64
+Linux x86_64 (KVM)
 
 | Metric | Unit | kata-fc | hanzo-vm |
 |---|---|---|---|
@@ -283,29 +327,29 @@ Linux arm64
 | Density | microVMs | — | — |
 | Filesystem workload | MiB/s, IOPS | — | — |
 
-Linux x86_64
+macOS, Apple Silicon (Virtualization.framework)
 
 | Metric | Unit | kata-fc | hanzo-vm |
 |---|---|---|---|
-| Cold boot to first command, cold cache | ms | — | — |
-| Cold boot to first command, warm cache | ms | — | — |
-| Snapshot restore | ms | — | — |
-| Pause / resume | ms | — | — |
-| Idle memory | MiB | — | — |
-| Density | microVMs | — | — |
-| Filesystem workload | MiB/s, IOPS | — | — |
+| Cold boot to first command, cold cache | ms | n/a | — |
+| Cold boot to first command, warm cache | ms | n/a | — |
+| Snapshot restore | ms | n/a | — |
+| Pause / resume | ms | n/a | — |
+| Idle memory | MiB | n/a | — |
+| Density | microVMs | n/a | — |
+| Filesystem workload | MiB/s, IOPS | n/a | — |
 
-Windows, baseline
+Windows (native hypervisor): baseline and gap
 
-| Metric | Unit | kata-fc | hanzo-vm |
-|---|---|---|---|
-| Cold boot to first command, cold cache | ms | — | — |
-| Cold boot to first command, warm cache | ms | — | — |
-| Snapshot restore | ms | — | — |
-| Pause / resume | ms | — | — |
-| Idle memory | MiB | — | — |
-| Density | microVMs | — | — |
-| Filesystem workload | MiB/s, IOPS | — | — |
+| Metric | Unit | kata-fc | hanzo-vm | Linux guest on Hyper-V |
+|---|---|---|---|---|
+| Cold boot to first command, cold cache | ms | n/a | n/a | — |
+| Cold boot to first command, warm cache | ms | n/a | n/a | — |
+| Snapshot restore | ms | n/a | n/a | — |
+| Pause / resume | ms | n/a | n/a | — |
+| Idle memory | MiB | n/a | n/a | — |
+| Density | microVMs | n/a | n/a | — |
+| Filesystem workload | MiB/s, IOPS | n/a | n/a | — |
 
 ### 11. Migration
 
