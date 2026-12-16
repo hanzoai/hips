@@ -471,3 +471,87 @@ Normative invariants:
    in the Composer model picker for members of that org.
 
 
+
+## Amendment: one device, many orgs (2026-12-14)
+
+A person's linked machine may serve more than one org they belong to. It stays ONE
+device: one device key, one ZAP endpoint, one heartbeat, one id. What differs per org is
+an *attachment*. Nothing in the one rule changes: credentials still do not move.
+
+### Data model
+
+Fleet store (the deployment's own namespace, not any org's):
+
+- `sources`: the device's identity (key, ZAP endpoint, name, os, last seen). One row per
+  device, whatever orgs it serves. `source_providers` and `source_lease` hang off it.
+- `source_orgs (source, org, subject, share_scope, ord, weight, quota, alias, usage_at,
+  attached_at, detached_at)`: one row per (device, org). `share_scope` is that org's
+  (HIP-1350 sharing, per org); `ord` is the owner's priority position; `weight` (1..100)
+  and `quota` (0 = no cap) are that org's fair-share terms; `alias` is the id the device
+  had in that org before it served several.
+- `source_grant (source, org, instance, at)` and `source_wait (source, instance, org, at)`:
+  the grants of the last hour and the orgs currently waiting for an instance.
+
+Org store (one per org) keeps only what belongs to that org: usage (`source_cost`,
+`source_snapshot`) and provider accounts. Usage is written into the org that took the
+report and read only there. Every fleet statement is predicated on `org` or `subject`; no
+statement lists across orgs for anyone but the owner, so an org never reads another org's
+share scope, usage or jobs on a device, and an org admin or SuperAdmin still has no read
+of another person's device.
+
+A device may serve at most 16 orgs. A person may hold 25 devices and link 10 an hour in
+total, not per org.
+
+### Membership
+
+IAM owns org membership. A device may serve an org only while the device's owner holds a
+seat in it:
+
+- attaching asks IAM (`iam/members`, scope = the owner, in the target org): 403
+  `not_member` if no seat, 503 `membership_unknown` if IAM cannot answer;
+- every dispatch asks IAM again for the device owner in the dispatching org. No seat
+  detaches the device there and the dispatch is refused 403 `not_member`; no answer
+  refuses 503 `membership_unknown` and changes nothing. Team-shared devices of an owner
+  who left are not listed or read;
+- an org admin may detach a device from their own org (the org revoking) and learns
+  nothing else; the owner may detach from any org they act in.
+
+### API (`/v1/devices`, owner only, 404 for anyone else)
+
+    GET    /v1/devices?scope=owned          every device I own, whichever orgs it serves
+    GET    /v1/devices/{id}/orgs            {id, orgs[{org, share_scope, weight, quota,
+                                              priority, attached_at, current}], available[]}
+    PUT    /v1/devices/{id}/orgs/{org}      attach, or change {share_scope?, weight?, quota?}
+    DELETE /v1/devices/{id}/orgs/{org}      detach (owner, or an admin of {org})
+    POST   /v1/devices/{id}/orgs/order      {orgs: [...]}: the exact attached set, first = highest
+
+A device read inside an org carries `orgs` (the orgs it serves, in priority order) for its
+owner. `PATCH /v1/devices/{id}/share` sets the share scope for the calling org only. Linking
+an install whose key is already linked attaches that same device to the calling org and
+returns its existing id. Every attach, update, order and detach is audited.
+
+### Dispatch rule
+
+A run is routed for an org only if the device is attached to that org, its owner holds a
+seat there (above), and the device is online with the login ready. The instance (one login
+on one device) runs one session at a time across all orgs. When it frees, it goes to the
+org that asked and was refused (waits last 30 s) with the least grants in the last hour per
+unit of `weight`; the owner's priority order breaks a tie. A caller who is not next is
+refused `busy` and asks again. An org already holding `quota` runs on the device is refused
+429 `quota`. Usage and audit rows belong to the org that dispatched.
+
+### Migration
+
+Each org's existing `sources` rows are read into the fleet once, on the first request for
+that org: each becomes one attachment (scope, link time and revoked state kept). The same
+person's rows in several orgs with the same device key become one device: the first-linked
+id is the identity and the others are kept as `alias` so an install that holds an old id
+still resolves, and the usage rows under it move to the identity id. The old tables are
+never dropped. A second run changes nothing. The owner's management views read every org
+in their membership set first, so the list of orgs a device serves is complete.
+
+### Clients
+
+The one context switcher shows, for a linked machine, the orgs it serves. The one devices
+surface (Desktop and web console) shows per device an org list: add and remove among the
+person's orgs, a share scope, weight and quota per org, and the priority order.
