@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 55 | 4 | 171 |
-| C++ | 1 | 4 | 0 | 373 |
-| Rust | 10 | 34 | 1 | 333 |
+| Go | 148 | 55 | 4 | 172 |
+| C++ | 1 | 4 | 0 | 374 |
+| Rust | 10 | 34 | 1 | 334 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -424,6 +424,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Quasar Infrastructure HA, Fencing, Dataservice Contr... | Standards Track | Infrastructure | Draft | partial | - | partial |
 | [HIP-1483](./HIPs/hip-1483-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Core | Draft | partial | partial | partial |
 | [HIP-1484](./HIPs/hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Joint Multi-Client Protocol Interoperability, VM ABI... | Standards Track | Core | Draft | partial | partial | partial |
+| [HIP-1485](./HIPs/hip-1485-unified-login-and-mfa-ux.md) | Unified Login and Multi-Factor Authentication Standard | Standards Track | Interface | Draft | - | - | - |
 
 ## HIP Process
 
@@ -547,9 +548,9 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 |:--|--:|:--|
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 32 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 26 | Secrets Management Standard |
+| [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 17 | Hanzo IAM Authentication Standard |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 16 | AI Coin - Hanzo Network's Native Currency |
-| [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 16 | Hanzo IAM Authentication Standard |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |

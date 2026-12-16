@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:db7dc5e303a1a1a5ccae90711ae25e324c7175e2f4a538fe5561170788fdfdd2",
+    "digest": "sha256:5893607323511079fe7903edce752e0c0e6bb872151d2465fc6039c0fec2c05a",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 378,
+    "hip_count": 379,
     "status": {
-      "Draft": 125,
+      "Draft": 126,
       "Final": 236,
       "Living": 17
     },
@@ -20,7 +20,7 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 358
+      "Standards Track": 359
     },
     "category": {
       "Application": 86,
@@ -29,19 +29,19 @@
       "Cryptography": 7,
       "Governance": 14,
       "Infrastructure": 110,
-      "Interface": 56,
+      "Interface": 57,
       "Meta": 4,
       "Operator": 17,
       "Platform": 5,
       "Security": 16
     },
     "architecture_assignment": {
-      "category-inference": 281,
+      "category-inference": 282,
       "domain-mapping": 45,
       "master-anchor": 52
     },
     "architecture_layers": {
-      "application-environment": 90,
+      "application-environment": 91,
       "coordination": 18,
       "economic-production": 39,
       "execution": 135,
@@ -55,21 +55,21 @@
         "none": 4,
         "partial": 55,
         "shipped": 148,
-        "unassessed": 171
+        "unassessed": 172
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 373
+        "unassessed": 374
       },
       "rust": {
         "none": 1,
         "partial": 34,
         "shipped": 10,
-        "unassessed": 333
+        "unassessed": 334
       }
     },
-    "outstanding_review_hips": 378,
+    "outstanding_review_hips": 379,
     "targeted_review_issues": 49,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -23594,11 +23594,11 @@
           "terminology": false,
           "motivation": false,
           "scope": true,
-          "ownership": false,
+          "ownership": true,
           "dependencies": false,
-          "interfaces": false,
+          "interfaces": true,
           "semantics": false,
-          "state": false,
+          "state": true,
           "events": false,
           "identity": false,
           "permissions": false,
@@ -23607,7 +23607,7 @@
           "reliability": false,
           "performance": false,
           "economics": false,
-          "compatibility": false,
+          "compatibility": true,
           "testing": false,
           "implementation": true,
           "documentation": false,
@@ -23619,11 +23619,8 @@
           "architecture",
           "terminology",
           "motivation",
-          "ownership",
           "dependencies",
-          "interfaces",
           "semantics",
-          "state",
           "events",
           "identity",
           "permissions",
@@ -23631,7 +23628,6 @@
           "reliability",
           "performance",
           "economics",
-          "compatibility",
           "testing",
           "documentation",
           "editorial",
@@ -30450,6 +30446,84 @@
           "reliability",
           "performance",
           "economics",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1485",
+      "file": "HIPs/hip-1485-unified-login-and-mfa-ux.md",
+      "title": "Unified Login and Multi-Factor Authentication Standard",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Interface",
+      "architecture_layers": [
+        "application-environment"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0111",
+        "HIP-0449",
+        "HIP-1452"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": true,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "performance",
+          "economics",
+          "compatibility",
+          "implementation",
           "documentation",
           "editorial",
           "licensing",
