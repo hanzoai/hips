@@ -427,8 +427,7 @@ plan envelope over Jin 2 dynamics: `model_id: "sekai-1"`, `dynamics_model_id: "j
 `execution_verified: false`, `route_override: false`. Its development receipt reports 4 of 4
 pipelines of 5 to 10 hops solved with 0.0% invalid transitions, against 0 of 4 for a greedy
 baseline; live production qualification is proposed and not measured. That is a short-hops
-graph planner over a latent, not categorical expected free energy, and it conforms to
-`latent-world-v1` only.
+graph planner over a latent, not categorical expected free energy (§5).
 
 Frozen encoders plus small modality/dynamics adapters SHOULD be the first
 cost-controlled baseline. Larger unified encoders or video teachers require a
