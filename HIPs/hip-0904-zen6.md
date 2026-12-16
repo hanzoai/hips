@@ -1,47 +1,41 @@
 ---
 hip: 0904
-title: Zen6 — Dense, Coder and Ternary Checkpoints
+title: Zen6 — Dense, Flash and Nano Checkpoints
 author: Hanzo AI
 type: Standards Track
 category: Core
 status: Final
 created: 2026-09-25
+updated: 2026-12-16
 requires: HIP-0039
 ---
 
-# HIP-0904: Zen6 — Dense, Coder and Ternary Checkpoints
+# HIP-0904: Zen6 — Dense, Flash and Nano Checkpoints
 
 ## Abstract
 
-Zen6 is the current Zen generation (HIP-0039): three open-weight Hugging Face repositories.
+Zen6 is the Zen generation served without a waitlist (HIP-0039). Its open weights are three
+families of Hugging Face repository under `zenlm`, all Apache-2.0:
 
-- **`zenlm/zen6`.** A 64-layer hybrid-attention model in mixed NVFP4 and FP8, with a DFlash 2
-  drafter bundled beside it and YaRN scaling to 1,048,576 positions.
-- **`zenlm/zen6-coder`.** A 512-expert mixture as GGUF IQ4_XS, with a one-layer MTP drafter.
-- **`zenlm/zen6-flash`.** A 64-layer model in ternary GGUF, with a vision projector and a
-  DFlash 2 drafter.
+- **`zen6`.** A 27B dense, 64-layer hybrid-attention model in mixed NVFP4 and FP8, with a DFlash 2
+  drafter bundled beside it and YaRN scaling to 1,048,576 positions. A re-host.
+- **`zen6-flash`** (and `zen6-gguf`, which holds the same files). The same 27B shape as ternary
+  GGUF, with a vision projector and a DFlash 2 drafter. Fine-tuned from an upstream ternary model.
+- **`zen6-nano`** (and `zen6-nano-2b`, `-4b`, `-9b`, each with an `-mlx` build, and `zen6-mlx`).
+  Ternary GGUF at 2B, 4B and 9B, and MLX builds.
 
-**All three are re-hosts.**
-
-- Every weight file is byte-identical to a named upstream file.
-- Only zen6 changes a model file: three rope fields in its `config.json`.
-- The only measured number in any of the three repositories is the upstream's GSM8K
-  qualification of zen6.
-
-`zen6` and `zen6-coder` are also served SKU ids on `/v1/models`. Under HIP-0039 §2.3 they do not
-promise these weights.
+Four ids are served on `/v1/models`: `zen6`, `zen6-flash`, `zen6-coder` and `zen6-max`. Under
+HIP-0039 §2.3 they do not promise these weights. `zen6-coder` and `zen6-max` have no public
+repository.
 
 This HIP records the layout of each repository, where each file came from, what is measured and
-what is only claimed, and their defects.
+what is only claimed, and the defects.
 
 ## Motivation
 
-Zen6's cards disagree with the files beside them. The zen6 card's architecture table gives a
-different head count, vocabulary and attention type from its `config.json`. The zen6-coder card
-describes a file format that is not in its repository.
-
-A reader choosing between the three needs the artifacts, not the cards: what each file is, where
-it came from, what runs it, and which numbers carry a receipt.
+A reader choosing between the repositories needs the artifacts, not the cards: what each file
+is, where it came from, what runs it, and which numbers carry a receipt. Cards and files can
+disagree, and the file is the fact (HIP-0039 §3.5).
 
 ## Specification
 
@@ -55,12 +49,15 @@ GGUF metadata is read from the file headers with HTTP range requests.
 
 | Checkpoint | Hugging Face @ revision | Bytes | Licence | Served SKU |
 |:--|:--|--:|:--|:--|
-| zen6 | `zenlm/zen6` @ `574c3066` | 25,794,104,008 | apache-2.0 | `zen6` |
-| zen6-coder | `zenlm/zen6-coder` @ `3f803c67` | 97,820,026,179 | other: qwen-community-1.0 | `zen6-coder` |
-| zen6-flash | `zenlm/zen6-flash` @ `b5e7a43c` | 16,769,698,285 | apache-2.0 | none |
+| zen6 | `zenlm/zen6` @ `dd5027d2` | 25,794,103,573 | apache-2.0 | `zen6` |
+| zen6-flash | `zenlm/zen6-flash` @ `9e3ba0b7` | 24,395,665,130 | apache-2.0 | `zen6-flash` |
+| zen6-gguf | `zenlm/zen6-gguf` @ `0be8136a` | 24,395,664,735 | apache-2.0 | none |
+| zen6-nano | `zenlm/zen6-nano` @ `07d3a593` | 15,809,101,177 | apache-2.0 | none |
+| zen6-nano-9b, -4b, -2b | `zenlm/zen6-nano-9b` @ `2a62df6f`, `-4b` @ `3ca6341b`, `-2b` @ `e1652791` | 12,766,587,519; 7,200,532,180; 2,529,250,748 | apache-2.0 | none |
+| zen6-mlx, zen6-nano-mlx, zen6-nano-{9b,4b,2b}-mlx | one repository each | 8,608,718,396 for `zen6-mlx`; about 3.6 GB for the nano builds | apache-2.0 | none |
 
-GitHub has `zenlm/zen6`, `zenlm/zen6-coder` and `zenlm/zen6-flash`. They hold the card, plus a
-`training/` recipe for zen6 and zen6-coder, and no weights.
+GitHub has `zenlm/zen6` and `zenlm/zen6-flash`. They hold the card, plus a `training/` recipe
+for zen6, and no weights.
 
 ### §2 zen6
 
@@ -99,35 +96,19 @@ The drafter is `dflash2/`: `DFlash2DraftModel` in bfloat16, 3,848,817,896 bytes.
 | `target_layer_ids` | 5, 19, 33, 47, 61 |
 | positions | 262,144, `rope_type: default` |
 
-### §3 zen6-coder
+### §3 zen6-flash and zen6-gguf
 
-The zen6-coder GGUF headers give:
+`zen6-flash` and `zen6-gguf` hold the same six GGUF files, `zen6-27b-*`, plus `LICENSE`,
+`NOTICE`, `SHA256SUMS`, `chat_template.jinja` and `eval_report.json` in `zen6-flash`.
 
-| Field | Value (GGUF header) |
-|:--|:--|
-| `general.architecture` | `qwen4exp`; `general.name` "Qwen3.8 Flash Next" |
-| blocks | 48, one full-attention block every 4 |
-| embedding | 2,560 |
-| attention | 24 heads, 2 key/value heads, key and value length 256; an indexer of 4 heads, key length 128, top-k 2,048 |
-| experts | 512, 10 used, expert FFN 640, shared-expert FFN 640 |
-| linear blocks | SSM conv kernel 4, state 128, 16 groups, inner 6,144 |
-| hyper-connections | 4, low rank 320 |
-| per-layer n-gram embedding | n-gram size 3; 16 hashed heads of about 20,000,000 entries each; `embedding_length_per_layer_input` 160 |
-| context | 262,144 |
-| quantization | Unsloth imatrix, file type IQ4_XS, 1,224 tensors across 3 splits |
-
-The repository holds five files:
-
-- `UD-IQ4_XS/Qwen3.8-Flash-Next-UD-IQ4_XS-0000{1,2,3}-of-00003.gguf`, 93,682,584,224 bytes in
-  total.
-- `MTP/mtp-Qwen3.8-Flash-Next-Q8_0.gguf`, 4,137,429,120 bytes. It is the same architecture with
-  49 blocks and `nextn_predict_layers: 1`.
-- `MTP/README.md`.
-
-The card states 180B total parameters, 125B in the base model and 6B active per token. The
-headers are consistent with that but do not prove it, and this HIP does not assert it.
-
-### §4 zen6-flash
+| File | Bytes |
+|:--|--:|
+| `zen6-27b-PQ2_0.gguf` | 7,206,169,120 |
+| `zen6-27b-PTQ1_0.gguf` | 5,946,649,120 |
+| `zen6-27b-Q2_0.gguf` | 7,626,009,120 |
+| `zen6-27b-mmproj-Q8_0.gguf` | 629,247,168 |
+| `zen6-27b-mmproj-BF16.gguf` | 931,146,048 |
+| `zen6-27b-DFlash2-Q8_0.gguf` | 2,056,415,360 |
 
 The PQ2_0 GGUF header gives:
 
@@ -138,20 +119,22 @@ The PQ2_0 GGUF header gives:
 | embedding, FFN | 5,120 and 17,408 |
 | attention | 24 heads, 4 key/value heads, key and value length 256 |
 | context | 262,144 |
-| tensors | 851: 402 of GGML type 142, 96 of BF16, 353 of F32 |
-| transform | a Walsh–Hadamard pre-rotation over 401 weights, block 1,024, recorded under `prism.hadamard.*` |
+| transform | a Walsh–Hadamard pre-rotation over the ternary weights, block 1,024, recorded under `prism.hadamard.*` |
 
-A loader MUST implement GGML type 142 and apply the recorded Hadamard transform before these
-weights mean anything.
+A loader MUST implement the custom ternary GGML type and apply the recorded Hadamard transform
+before these weights mean anything.
 
-| File | Bytes |
-|:--|--:|
-| `Ternary-Bonsai-2-27B-PQ2_0.gguf` | 7,206,168,928 |
-| `Ternary-Bonsai-2-27B-PTQ1_0.gguf` | 5,946,648,928 |
-| `Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf` | 629,246,976 |
-| `Ternary-Bonsai-2-27B-mmproj-BF16.gguf` | 931,145,856 |
-| `Bonsai-2-27B-DFlash2-Q8_0.gguf` | 2,056,415,104 |
-| `SHA256SUMS` | 65,916 |
+`eval_report.json` records the fine-tune: 24 steps, cross-entropy 2.32 to 0.96, a mean of 0.39%
+of ternary weights updated (at most 0.89% in one layer). It carries four generation samples
+(identity, tool call, persona) and no benchmark score.
+
+### §4 zen6-nano
+
+`zen6-nano` holds the 2B, 4B and 9B tiers as PQ2_0, PTQ1_0 and Q2_0 GGUF; the 9B and 4B tiers
+add an MTP build, and every tier a DFlash 2 drafter or a projector. Each tier is also a repository
+of its own, with an MLX build. `eval_report.json` records a 28-step fine-tune of the 9B tier,
+cross-entropy 3.53 to 0.10, a mean of 0.88% of ternary weights updated. No card names the
+upstream the nano weights were fine-tuned from, and this HIP does not assert one.
 
 ### §5 Provenance
 
@@ -160,11 +143,10 @@ file listing from the same API.
 
 | Checkpoint | Upstream | What matches | What differs |
 |:--|:--|:--|:--|
-| zen6 | `RadixArk/Qwen3.8-27B-NVFP4` (base `Qwen/Qwen3.8-27B` @ `e13a4f0e`) | 19 files: all shards, the index, the tokenizer files, the chat template, and the conversion, audit and qualification receipts | `config.json`, in three fields (below); the README; no `LICENSE`, which the upstream ships |
+| zen6 | `RadixArk/Qwen3.8-27B-NVFP4` (base `Qwen/Qwen3.8-27B` @ `e13a4f0e`) | every file except two: all shards, the index, the tokenizer files, the chat template, and the conversion, audit and qualification receipts | `config.json`, in three fields (below); the README; no `LICENSE`, which the upstream ships |
 | zen6 | `incoai/Qwen3.8-27B-DFlash2` | `config.json` and `model.safetensors`, placed under `dflash2/` | none |
-| zen6-coder | `unsloth/Qwen3.8-Flash-Next-GGUF` (base `Qwen/Qwen3.8-Flash-Next`) | all five files | the README |
-| zen6-flash | `prism-ml/Ternary-Bonsai-2-27B-gguf` (base `Qwen/Qwen3.8-27B`) | the four model and projector files | the README |
-| zen6-flash | `ProCreations/Ternary-Bonsai-2-27B-DFlash2` | the drafter and `SHA256SUMS` | none |
+| zen6-flash | `prism-ml/Ternary-Bonsai-2-27B-gguf` (base `Qwen/Qwen3.8-27B`), `ProCreations/Ternary-Bonsai-2-27B-DFlash2` | none of the six GGUF files | all six, each by hash. Each is the upstream's size plus 192 bytes (the drafter plus 256), a rewritten header. The three weight files also carry the fine-tune of §3; the projectors and drafter are not claimed to |
+| zen6-nano | not declared | | |
 
 The three fields that differ in zen6's `config.json`, all under `text_config.rope_parameters`:
 
@@ -172,11 +154,12 @@ The three fields that differ in zen6's `config.json`, all under `text_config.rop
 - `factor`: absent → `4.0`
 - `original_max_position_embeddings`: absent → `262144`
 
-All three checkpoints descend from Qwen3.8, so they meet HIP-0039 §3.3.
+zen6 descends from Qwen3.8, and zen6-flash from the same base, so both meet HIP-0039 §3.3. The
+zen6-nano repositories name no base.
 
 ### §6 Measured
 
-The only receipt in any Zen6 repository is zen6's `qualification.json` with its
+The only benchmark receipt in any Zen6 repository is zen6's `qualification.json` with its
 `qualification-criteria.json`. Both are byte-identical to the upstream's.
 
 | Field | Value |
@@ -196,9 +179,12 @@ receipt covers the YaRN edit, any context above 262,144, or the DFlash 2 drafter
 **Unmeasured claims.** The cards' throughput tables, DFlash 2 speedups, retention percentages and
 benchmark comparisons carry no receipt. This HIP relies on none of them.
 
-**Serving.** The live SKUs `zen6` and `zen6-coder` report a 1,000,000-token window on
-`/v1/models`. Under HIP-0039 §2.3, that window is the SKU's contract and says nothing about these
-files.
+**Serving.** The live SKUs `zen6`, `zen6-coder`, `zen6-flash` and `zen6-max` report a
+1,048,576-token window on `/v1/models`. Under HIP-0039 §2.3, that window is the SKU's contract
+and says nothing about these files.
+
+**zen6-flash and zen6-nano.** Neither repository holds a benchmark receipt. The only figures are
+the fine-tune loss and updated-weight fractions in `eval_report.json` (§3, §4).
 
 ### §7 Runtimes
 
@@ -211,40 +197,32 @@ The upstream receipt names only one runtime for these weights: SGLang @ `2948168
 - a `--dflash <dir>` draft option;
 - an `--mtp-model` option.
 
-Whether it loads any of these three checkpoints is not measured.
+The zen6-flash and zen6-nano cards say `PQ2_0`, `PTQ1_0` and `Q2_0` run on `hanzo-engine`.
+Whether it loads any of these checkpoints is not measured here.
 
 ### §8 Defects
 
 Against the revisions in §1. A card fix is a new revision of that repository, and §1 moves with
 it.
 
-1. **Licence files.** None of the three repositories carries `LICENSE` or `NOTICE`, which
-   HIP-0039 §3.2 requires.
-2. **zen6 card against `config.json`.** Under HIP-0039 §3.5 the config is the fact.
-
-   | Field | Card says | `config.json` says |
-   |:--|:--|:--|
-   | heads | 32 query, 8 key/value | 24 query, 4 key/value |
-   | vocabulary | 152,064 | 248,320 |
-   | target attention | "Sliding-Window Attention" | full attention; sliding windows are the drafter's |
-   | drafter block | 3–5 tokens | `block_size: 8` |
-   | drafter positions | a 1M position table | 262,144 |
-   | modality | `pipeline_tag: text-generation` | ships a vision tower |
-3. **zen6-coder.** The card describes a "Halogen W4B" format, and no such file is in the
-   repository. The GitHub description says "38B-Class"; the card says 180B.
-4. **zen6-flash.** The card lists the BF16 projector as 1.2 GB. The file is 931,145,856 bytes.
-5. **Commands that cannot run.** The `hanzo-engine serve` commands on the zen6 and zen6-coder
-   cards pass `--context-window`, `--kv-cache-quant` and `--mtp`. The engine at `d25f18e` defines
-   none of them.
-6. **Not HIP-0039 §3.4.** None of the cards says it is a re-host, and none names the files it
-   copied.
+1. **Licence files.** zen6 carries no `LICENSE` or `NOTICE`, which HIP-0039 §3.2 requires; its
+   upstream ships a `LICENSE`. zen6-flash, zen6-gguf and the nano repositories carry both.
+2. **`base_model`.** zen6-flash, zen6-gguf, zen6-mlx and all eight nano repositories declare none
+   (HIP-0039 §3.1).
+3. **Duplicate.** `zen6-gguf` is `zen6-flash`'s weights under another name; two repositories
+   hold one artifact.
+4. **Not HIP-0039 §3.4.** zen6's card does not say it is a re-host. zen6-flash's card says
+   "post-trained", and the record behind that is a 24-step fine-tune of under 1% of the weights.
+5. **Commands that cannot run.** The `hanzo-engine serve` commands on the zen6 card pass
+   `--context-window`, `--kv-cache-quant` and `--mtp`. The engine at `d25f18e` defines none of
+   them.
 
 ## Rationale
 
 - **Why re-host.** It puts a current checkpoint under the Zen name the day upstream publishes
-  one, with no training cost. Its price is that Zen6 open weights are exactly as good as their
-  upstreams, and the cards have to say so (HIP-0039 §3.4). Training a Zen-specific checkpoint
-  would be a later generation with its own receipt.
+  one, with no training cost. Its price is that zen6 is exactly as good as its upstream, and the
+  card has to say so (HIP-0039 §3.4). The flash and nano tiers go one step further, a small
+  fine-tune, and carry no benchmark receipt for it.
 - **Why the files are the specification.** `config.json`, the GGUF headers and LFS hashes are
   what a runtime reads and what a reader can re-check. Card prose is neither.
 - **Why the defects are listed here.** A HIP that repeated the cards would carry their errors.
@@ -255,9 +233,8 @@ it.
 
 - **Pin revisions.** A loader SHOULD pin the revision in §1, or its successor, and check LFS
   SHA-256 against the upstream (§5).
-- **zen6-flash `SHA256SUMS`.** It is the drafter repository's, and it lists 481 files. Of the
-  files zen6-flash ships, it covers only the drafter. It does not cover the PQ2_0, PTQ1_0 or
-  projector files, and it names a `LICENSE` and `NOTICE` that zen6-flash does not ship.
+- **zen6-flash `SHA256SUMS`.** It lists every file the repository ships, and each GGUF digest
+  equals its LFS object id. Check it after download.
 - **YaRN beyond the receipt.** The zen6 YaRN edit takes the model outside its measured regime. A
   runtime that applies YaRN statically scales every position, including the short prompts the
   receipt measured. A deployment that relies on either long context or short-prompt accuracy MUST
@@ -267,20 +244,16 @@ it.
 - **Custom tensor types.** zen6-flash stores weights as GGML type 142 behind a Hadamard
   transform. Only a runtime that implements that type decodes them; any other loader MUST refuse
   the file rather than guess.
-- **Licence.** zen6-coder is licensed qwen-community-1.0, not Apache-2.0. Its terms bind anyone
-  who redistributes or serves it.
 - **Remote code.** No Zen6 repository ships Python, and none carries the `custom_code` tag.
 
 ## References
 
 - HIP-0039 Zen; HIP-0043 inference engine; HIP-0510 Enso router; HIP-0511 model families.
-- https://huggingface.co/zenlm/zen6 · https://huggingface.co/zenlm/zen6-coder ·
-  https://huggingface.co/zenlm/zen6-flash
+- https://huggingface.co/zenlm/zen6 · https://huggingface.co/zenlm/zen6-flash ·
+  https://huggingface.co/zenlm/zen6-nano
 - Upstreams: `RadixArk/Qwen3.8-27B-NVFP4`, `incoai/Qwen3.8-27B-DFlash2`,
-  `unsloth/Qwen3.8-Flash-Next-GGUF`, `prism-ml/Ternary-Bonsai-2-27B-gguf`,
-  `ProCreations/Ternary-Bonsai-2-27B-DFlash2`.
-- https://github.com/zenlm/zen6 · https://github.com/zenlm/zen6-coder ·
-  https://github.com/zenlm/zen6-flash
+  `prism-ml/Ternary-Bonsai-2-27B-gguf`, `ProCreations/Ternary-Bonsai-2-27B-DFlash2`.
+- https://github.com/zenlm/zen6 · https://github.com/zenlm/zen6-flash
 
 ## Copyright
 
