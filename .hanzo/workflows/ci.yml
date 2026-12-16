@@ -15,10 +15,16 @@ jobs:
       - uses: actions/checkout@v4
 
       # The capability list is an input, read from hanzoai/openapi, never copied here.
-      - uses: actions/checkout@v4
-        with:
-          repository: hanzoai/openapi
-          path: .capabilities
+      # Read the public default branch directly. Reusing checkout in the same
+      # job can fail while the runner tries to unpack its cached action again.
+      - name: Load the public OpenAPI capability registry from Factory
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          git -c credential.helper= clone --depth=1 --branch=main --single-branch --no-tags https://factory.hanzo.ai/hanzoai/openapi.git .capabilities
+          git -C .capabilities rev-parse HEAD
+          test -s .capabilities/capabilities.yaml
 
       # index.py reads capabilities.yaml with PyYAML, and the runner image carries
       # a bare Python. Without it the generator's own test refuses and every step
@@ -64,7 +70,7 @@ jobs:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
         run: python3 scripts/coverage.py
 
-      - name: the application catalog has 99 distinct canonical HIPs
+      - name: each catalog application has a distinct canonical HIP
         run: python3 scripts/check-app-catalog.py
 
       - name: the application catalog contract and AGPL/vocabulary gates hold
@@ -99,13 +105,16 @@ jobs:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
         run: python3 scripts/test-capabilities.py
 
-      - name: capability and 99-app marketing registries match HIPs, OpenAPI, and app-catalog
+      - name: capability and application registries match HIPs, OpenAPI, and app-catalog
         env:
           HANZO_CAPABILITIES: .capabilities/capabilities.yaml
         run: python3 scripts/discover-capabilities.py --check
 
       - name: canonical /v1/<svc> route conformance holds (HIP-0119, HIP-0128, capabilities.json)
         run: python3 scripts/test-route-conformance.py
+
+      - name: verify the cross-client fixtures and all target bindings
+        run: python3 scripts/validate-multi-client-schemas.py
 
       # HIP-1471: every fixture gives the answer it records, and a second runtime
       # reproduces every canonical form and digest byte for byte.
