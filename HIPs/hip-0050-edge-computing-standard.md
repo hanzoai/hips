@@ -18,14 +18,14 @@ requires: HIP-0019, HIP-0043
 
 This proposal defines Hanzo Edge, the on-device AI inference runtime for mobile, web, and embedded platforms. Edge is the lightweight counterpart to Hanzo Engine (HIP-0043): where Engine runs on cloud/datacenter GPUs, Edge runs on end-user hardware -- iPhones, Android phones, web browsers, and embedded ARM devices.
 
-Edge is built on the same Rust ML framework (Candle, at `~/work/hanzo/ml`) as Engine. Both share the same model format and quantization pipeline. A model quantized for Engine can be further compressed for Edge deployment. This shared foundation means a single model development workflow produces artifacts for both cloud and on-device inference.
+Edge is built on the same Rust ML framework (Candle, [github.com/hanzoai/ml](https://github.com/hanzoai/ml)) as Engine. Both share the same model format and quantization pipeline. A model quantized for Engine can be further compressed for Edge deployment. This shared foundation means a single model development workflow produces artifacts for both cloud and on-device inference.
 
-Edge is optimized for small Zen models: zen3-nano (4B parameters) and zen4-mini (8B parameters) at 4-bit quantization. It provides streaming inference within fixed memory budgets, local MCP tool execution, and platform-native SDKs for Swift (iOS), Kotlin (Android), JavaScript/WASM (Web), and Rust (embedded).
+Edge is optimized for small Zen models: zen3-nano (4B parameters) and the zen6-nano tiers (2B, 4B and 9B ternary GGUF and MLX builds, HIP-0904) at 4-bit or lower quantization. It provides streaming inference within fixed memory budgets, local MCP tool execution, and platform-native SDKs for Swift (iOS), Kotlin (Android), JavaScript/WASM (Web), and Rust (embedded).
 
 **Repository**: [github.com/hanzoai/edge](https://github.com/hanzoai/edge) (Rust, built on Engine + ML)
 **ML Framework**: [github.com/hanzoai/ml](https://github.com/hanzoai/ml) (Candle, Rust)
 **Engine**: [github.com/hanzoai/engine](https://github.com/hanzoai/engine) (cloud counterpart)
-**Target Models**: zen3-nano (4B), zen4-mini (8B), zen3-embedding, zen3-guard
+**Target Models**: zen3-nano (4B), zen6-nano (2B, 4B, 9B), zen-embedding, zen-guard
 **Binary**: `hanzo-edge`
 
 
@@ -37,7 +37,7 @@ Edge is optimized for small Zen models: zen3-nano (4B parameters) and zen4-mini 
 let response = try await edge.chatWithFallback(
     messages: messages,
     localModel: .zen3Nano,
-    cloudModel: "zen4",
+    cloudModel: "zen6",
     fallbackThreshold: .complexity(0.8)
 )
 ```
@@ -188,13 +188,7 @@ Benchmarks on target hardware with zen3-nano (4B, AFQ-4):
 | Chrome (WebGPU, M3 Mac) | 200ms | 15 | 2.0 GB | N/A |
 | Raspberry Pi 5 (CPU, NEON) | 800ms | 4 | 2.8 GB | N/A |
 
-Benchmarks with zen4-mini (8B, AFQ-4):
-
-| Device | TTFT | Tokens/sec | Memory |
-|--------|------|-----------|--------|
-| iPhone 15 Pro (A17 Pro, Metal) | 250ms | 14 | 5.4 GB |
-| Pixel 8 Pro (Tensor G3, Vulkan) | 380ms | 9 | 5.5 GB |
-| MacBook Pro M3 (Metal) | 90ms | 32 | 5.3 GB |
+No device figure for a zen6-nano tier is part of this standard. A figure carries its harness, revision, device and date (HIP-0039 §3.6).
 
 Edge binaries are signed with Hanzo's code signing keys. Model weights are distributed with SHA-256 checksums verified on download. The update pipeline uses certificate pinning to prevent MITM attacks on model distribution.
 
@@ -207,7 +201,7 @@ Edge binaries are signed with Hanzo's code signing keys. Model weights are distr
 | **HIP-4** (LLM Gateway) | Cloud fallback requests route through LLM Gateway for provider selection; Edge uses it when local inference is insufficient. |
 | **HIP-10** (MCP) | Edge implements local MCP for on-device tool use. |
 | **HIP-32** (Object Storage) | Models are downloaded from Hanzo Object Storage. |
-| **HIP-39** (Zen Architecture) | Edge serves Zen models (zen3-nano, zen4-mini, zen3-guard, zen3-embedding). |
+| **HIP-39** (Zen Architecture) | Edge serves Zen models (zen3-nano, zen6-nano, zen-guard, zen-embedding). |
 
 ## References
 
