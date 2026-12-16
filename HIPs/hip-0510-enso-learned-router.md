@@ -15,8 +15,8 @@ requires: HIP-0001, HIP-1211
 
 ## Abstract
 
-**Enso** is Hanzo's router family. Zen generates, Enso routes, Kai decides
-(HIP-0511). This proposal specifies the family's core, the learned router: a
+**Enso** is Hanzo's router family. In the stack's order (HIP-0511 §1) Jin predicts, Enso routes,
+Kai decides, Zen generates and Sekai plans. This proposal specifies the family's core, the learned router: a
 layer that selects the best model for every request across any enabled provider
 and any hosted model, then improves itself from feedback. Enso makes model
 choice **per-request** and makes **cost a first-class, transparent axis** — it
@@ -148,8 +148,10 @@ not.
 
 For callers who prefer not to manage a pool, Enso is also a managed family over
 the same OpenAI-compatible API (`/v1/chat/completions`, `/v1/responses`). The ids
-served (`curl -s https://api.hanzo.ai/v1/models`) are `enso`,
-`enso-auto`, `enso-flash`, `enso-free`, `enso-pro` and `enso-ultra`.
+listed by the public price catalog (`curl -s https://api.hanzo.ai/v1/pricing/models`) are
+`enso-auto`, `enso-flash`, `enso-pro`, `enso-max` and `enso-ultra`. An unauthenticated
+`GET /v1/models` lists none of them, so what a key may call is read with a key. `enso` and
+`enso-free`, which this HIP once listed, are in neither list.
 
 - `enso-auto` is the family's free entry and the default model of `hanzoai/dev`
   (`crates/hanzo-config`, `DEFAULT_MODEL`). When the caller funds it, the gateway
@@ -211,6 +213,7 @@ repository shows.
 | Router | the per-request policy (§1) and its mechanism | `hanzoai/ai` (live policy); `hanzoai/engine` (`enso`, `hanzo-router`) | shipped: overrides, ε = 0.1 exploration, the prefer table the reward-mean trainer rewrites every 15m; the `xᵀWp` engine is built, not wired (`router.endpoint` is empty in `hanzoai/universe` `charts/app/values/hanzo/cloud.yaml`) |
 | SKUs | the managed family (§5) | `hanzoai/enso` | shipped |
 | Replay router | a fingerprint-keyed table: an exact recurring question goes to the cheapest model observed answering it correctly, else a domain fallback, else the strongest servable model | `hanzoai/enso` `router/` | code and tests; not linked by `hanzoai/ai` |
+| Versions | the public Jin 2 contracts (HIP-0003) call the consumer of their advice "Enso 1" | no id, card or repository defines an Enso version: `enso-1` is in neither list above | a name in the contracts, not a served id |
 | Router model | `zen-router`, 0.6B: one pass emits a task, a route distribution and a feature embedding | `zenlm/zen-router`, open weights on Hugging Face | experimental (model card); on no serving path: `router.endpoint` reaches the engine's `/route`, which never loads it, and `enso` refuses its 256-dimension feature head (`policy::D` is 16; `enso/tests/seam.rs`) |
 | Enso Diffusion | a sparse mixture-of-experts diffusion transformer with rectified-flow training and sampling, forked from DiT-MoE (arXiv:2407.11633); class-conditional image generation | `zenlm/enso` (Apache-2.0) | research code; Hanzo's commits touch only licence, docs, CI and ignore rules; no Hanzo-trained weights (no `zenlm/enso` on Hugging Face) |
 | Enso Browser | a desktop browser forked from `zen-browser/desktop` on Firefox 147.0.3 | `hanzoai/enso-browser` (private, MPL-2.0) | unreleased; upstream name and branding unchanged; no Hanzo feature in the tree |
@@ -230,6 +233,12 @@ is promoted.
 
 This HIP adds no requirement; HIP-1332 carries it. No repository implements
 `enso.decide`.
+
+Jin 2 (HIP-0003) may supply the router advice: `hanzo.jin.enso_advice.v1` carries uncalibrated
+latent features, `route_override: false` and `calibration_status: "uncalibrated"`. A router that
+consumes it MUST treat it as one auxiliary feature, MUST NOT let it select a model alone, and
+MUST fall back to §1 when the advice is absent or its scope does not match the caller's. The
+Jin 2 card reports 20 of 20 valid advice payloads and no measured routing gain.
 
 ### Sovereign placement profile
 

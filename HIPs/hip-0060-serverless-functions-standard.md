@@ -120,7 +120,7 @@ The three major approaches to serverless on Kubernetes are Knative, OpenFaaS, an
 
 ### Why AI Needs Serverless
 
-The dominant pattern for AI model serving is persistent deployments: load a model into GPU memory and keep it there, serving requests indefinitely. This is correct for high-traffic models (zen-72b serving thousands of requests per minute). But the AI ecosystem has a long tail of workloads that are poorly served by persistent deployments:
+The dominant pattern for AI model serving is persistent deployments: load a model into GPU memory and keep it there, serving requests indefinitely. This is correct for high-traffic models (zen6 serving thousands of requests per minute). But the AI ecosystem has a long tail of workloads that are poorly served by persistent deployments:
 
 1. **Bursty inference**: A customer's fine-tuned model receives 100 requests during business hours and zero requests overnight. A persistent deployment wastes 16 hours of GPU time per day. A function scales to zero overnight and wakes in seconds when the first morning request arrives.
 
@@ -540,7 +540,7 @@ Invokes the function in response to LLM Gateway (HIP-0004) inference events. Thi
 ```yaml
 triggers:
   - type: inference
-    models: [zen-7b, zen-14b]        # Filter by model
+    models: [zen6-nano-9b, zen6]        # Filter by model
     event_types: [completed, failed]  # Filter by outcome
     min_tokens: 1000                  # Filter by token count
 ```

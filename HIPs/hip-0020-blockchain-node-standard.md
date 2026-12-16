@@ -484,7 +484,7 @@ pub struct ComputeRequestData {
     pub job_id: [u8; 16],
     /// Type of compute: Inference, Training, Embedding, FineTune
     pub job_type: JobType,
-    /// Model to use (e.g., "zen-72b", "zen-8b-instruct")
+    /// Model to use (e.g., "zen6", "zen6-nano-9b")
     pub model_id: ModelId,
     /// Serialized input (prompt tokens, training data reference, etc.)
     pub input: Vec<u8>,
@@ -797,7 +797,7 @@ Hanzo Node exposes a JSON-RPC 2.0 API on port 8545 (configurable). The API is di
     "method": "hanzo_submitCompute",
     "params": [{
         "job_type": "inference",
-        "model_id": "zen-72b",
+        "model_id": "zen6",
         "input": "base64-encoded-prompt-tokens",
         "max_fee": "1000000",
         "gpu_requirements": {
@@ -925,8 +925,8 @@ compute:
   gpus: auto  # auto-detect, or list specific device indices
   # Models to preload into VRAM
   preload_models:
-    - zen-8b-instruct
-    - zen-72b
+    - zen6-nano-9b
+    - zen6
   # Maximum concurrent jobs
   max_concurrent_jobs: 4
   # Fee rate in $AI per TFLOP
@@ -1166,7 +1166,7 @@ The SHA-256 hash of the canonical JSON encoding of this genesis block header is 
         }
     ],
     "utilization": 0.20,
-    "loaded_models": ["zen-72b"],
+    "loaded_models": ["zen6"],
     "bandwidth_mbps": 10000,
     "region": "US"
 }

@@ -214,7 +214,7 @@ providers:
       input_per_1k_tokens: 0.003
       output_per_1k_tokens: 0.015
   together:
-    zen-72b:
+    zen6:
       input_per_1k_tokens: 0.0009
       output_per_1k_tokens: 0.0009
     zen-8b:
@@ -577,7 +577,7 @@ Response:
   "breakdown": [
     {"model": "gpt-4-turbo", "cost_usd": 1850.20, "requests": 62340, "tokens": 45000000},
     {"model": "claude-3-sonnet", "cost_usd": 1120.80, "requests": 89200, "tokens": 38000000},
-    {"model": "zen-72b", "cost_usd": 620.30, "requests": 340000, "tokens": 120000000},
+    {"model": "zen6", "cost_usd": 620.30, "requests": 340000, "tokens": 120000000},
     {"model": "zen-8b", "cost_usd": 640.20, "requests": 1200000, "tokens": 280000000}
   ]
 }

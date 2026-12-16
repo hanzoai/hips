@@ -48,8 +48,8 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | Hanzo AI Architecture & Framework | Meta | Meta | Living | - | - | - |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | AI Coin - Hanzo Network's Native Currency | Standards Track | Core | Final | - | - | - |
-| [HIP-0002](./HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md) | Hamiltonian Large Language Models (HLLMs) Specification | Standards Track | Core | Final | - | - | - |
-| [HIP-0003](./HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — An Unbuilt Multimodal Model | Standards Track | Core | Draft | - | - | - |
+| [HIP-0002](./HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md) | Hamiltonian Large Language Models (HLLMs) Specification | Standards Track | Core | Draft | - | - | - |
+| [HIP-0003](./HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — Predictive Latent State and Bounded One-Step D... | Standards Track | Core | Draft | - | - | - |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | LLM Gateway - Unified AI Provider Interface | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | Post-Quantum Security for AI Infrastructure | Standards Track | Security | Final | partial | - | partial |
 | [HIP-0006](./HIPs/hip-0006-per-user-fine-tuning-architecture-for-personalized-ai.md) | Per-User Fine-Tuning Architecture for Personalized AI | Standards Track | Core | Final | - | - | - |
@@ -173,7 +173,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | Unified Cross-Platform Design System | Standards Track | Interface | Final | - | - | - |
 | [HIP-0506](./HIPs/hip-0506-hanzo-studio-agentic-creative-runtime.md) | Hanzo Studio — Agentic Multi-Modal Creative Runtime | Standards Track | Application | Final | - | - | - |
 | [HIP-0510](./HIPs/hip-0510-enso-learned-router.md) | Enso — The Router Family, Learned Per-Request Routin... | Standards Track | Core | Final | shipped | - | shipped |
-| [HIP-0511](./HIPs/hip-0511-model-families.md) | Model Families — Zen Generates, Enso Routes, Kai Dec... | Informational | Core | Living | - | - | - |
+| [HIP-0511](./HIPs/hip-0511-model-families.md) | Model Families — Jin Predicts, Enso Routes, Kai Deci... | Informational | Core | Living | - | - | - |
 | [HIP-0512](./HIPs/hip-0512-experiment-the-evidence-plane.md) | Experiment — The Evidence Plane | Standards Track | Infrastructure | Final | partial | - | - |
 | [HIP-0516](./HIPs/hip-0516-translate.md) | Translate — One Endpoint, Two Tiers, Permissive Weights | Standards Track | Core | Final | shipped | - | - |
 | [HIP-0517](./HIPs/hip-0517-branch-naming.md) | Branch Naming — main is the Trunk, Everywhere | Process | Meta | Living | - | - | - |
@@ -191,7 +191,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0529](./HIPs/hip-0529-unified-settings.md) | Unified Settings — One Control Plane for Hanzo | Informational | Interface | Draft | - | - | - |
 | [HIP-0902](./HIPs/hip-0902-proof-of-code.md) | Proof of Code — Consensus over Git Refs | Standards Track | Core | Final | - | - | - |
 | [HIP-0903](./HIPs/hip-0903-agentic-company.md) | The Agentic Company — Autonomous Firms on Hanzo | Informational | Meta | Final | - | - | - |
-| [HIP-0904](./HIPs/hip-0904-zen6.md) | Zen6 — Dense, Coder and Ternary Checkpoints | Standards Track | Core | Final | - | - | - |
+| [HIP-0904](./HIPs/hip-0904-zen6.md) | Zen6 — Dense, Flash and Nano Checkpoints | Standards Track | Core | Final | - | - | - |
 | [HIP-1000](./HIPs/hip-1000-author-royalty.md) | Author — A Royalty Bound to a Repository | Standards Track | Application | Final | shipped | - | - |
 | [HIP-1001](./HIPs/hip-1001-ledger-double-entry-ledger.md) | Finance — Unified Accounting, Double-Entry Ledger & ... | Standards Track | Application | Final | shipped | - | - |
 | [HIP-1004](./HIPs/hip-1004-licensing.md) | Licensing — Signed Tokens for Paid Binaries | Standards Track | Security | Final | shipped | - | - |

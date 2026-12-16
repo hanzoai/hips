@@ -7,7 +7,7 @@ category: Core
 status: Final
 implementation-rust: partial
 created: 2024-12-20
-requires: HIP-0019, HIP-0043, HIP-0111, HIP-0135, HIP-0510, HIP-0522, HIP-0526, HIP-1332, HIP-1333, HIP-1334
+requires: HIP-0003, HIP-0019, HIP-0043, HIP-0111, HIP-0135, HIP-0510, HIP-0522, HIP-0526, HIP-1332, HIP-1333, HIP-1334
 ---
 
 # HIP-0007: Active Inference — Local Beliefs, World Models and Planning
@@ -16,9 +16,10 @@ requires: HIP-0019, HIP-0043, HIP-0111, HIP-0135, HIP-0510, HIP-0522, HIP-0526, 
 
 This HIP specifies Hanzo's active-inference primitive: maintain beliefs about a
 partially observed world, predict consequences, and infer policies that balance
-preferred outcomes with information gain. **Sekai models the world; Kai decides;
-Enso routes; Zen generates; deterministic policy governs.** World modeling and
-planning use `/v1/worlds`; bounded judgments remain at `/v1/decisions`.
+preferred outcomes with information gain. **In the stack's order (HIP-0511 §1): Jin predicts,
+Enso routes, Kai decides, Zen generates, Sekai models the world and plans; deterministic policy
+governs.** World modeling and planning use `/v1/worlds`; bounded judgments remain at
+`/v1/decisions`.
 
 The mathematical reference is the `hanzo-active-inference` crate in
 [hanzoai/ml](https://github.com/hanzoai/ml), with the native host boundary
@@ -72,6 +73,10 @@ running public world service. An independent implementation needs no private
 repository, model weights, service credential or managed training allocation to
 implement and test the categorical profile.
 
+Measured 2026-12-16: `/v1/models` lists no `sekai*` id and `/v1/openapi.json` has no
+`/v1/worlds` path, so the `world-runtime-v1` surface below is not a served public API. The one
+public Sekai artifact is the `hanzo.sekai.plan.v1` schema in `hanzoai/jin` (§10).
+
 An implementation MUST report profile ids, model/representation revision,
 algorithm, approximation, limits and unsupported operations. It MUST NOT report
 an optional profile as supported because its interface exists. Unsupported
@@ -81,6 +86,7 @@ operations MUST fail explicitly, rather than returning simulated success.
 
 | Component | Owns | Does not acquire from this HIP |
 |---|---|---|
+| Jin / HIP-0003 | One-step, action-conditioned latent prediction from frozen views, as uncalibrated evidence | Calibration, a reachability proof, or permission to execute |
 | Sekai/world runtime | Observation likelihoods, belief state, dynamics, counterfactual rollouts and policy inference | Permission to execute a recommendation |
 | Kai / HIP-1332 | Typed choice, predicate, score, defer and Decision Programs | Ownership of every temporal forecast or world state |
 | Enso / HIP-0510 | Model/provider selection and compute allocation within access and SLO limits | Authority to bypass a denied tool, sensor or action |
@@ -153,7 +159,7 @@ F(Q) = sum_s Q(s) [log Q(s) - log q_prior(s) - log A[a][o][s]]
 ```
 
 At the exact Bayesian posterior, `F* = -log Z`. A zero-mass Q term contributes
-zero; positive Q mass outside the joint support has infinite F. A wire response
+zero; positive Q mass outside the joint support has infinite F. A response
 MUST represent that condition as a typed support error, not non-finite JSON.
 A zero-evidence observation MUST fail or enter an explicitly declared robust
 outlier model. It MUST NOT be silently normalized into a confident belief.
@@ -413,6 +419,15 @@ state whether it is learned from observations only, actions/outcomes, supervised
 simulator state, or a combination. The training objective MUST distinguish
 representation learning, transition prediction, reconstruction and calibration.
 A joint-embedding objective MUST specify how representation collapse is prevented.
+
+Jin 2 (HIP-0003) is the public instance of this baseline: frozen encoders, affine projections
+into one coordinate-bound latent, and linear additive one-step dynamics. It never claims more
+than one step. The public `hanzo.sekai.plan.v1` schema (`hanzoai/jin`) is a simulation-only
+plan envelope over Jin 2 dynamics: `model_id: "sekai-1"`, `dynamics_model_id: "jin-2"`,
+`execution_verified: false`, `route_override: false`. Its development receipt reports 4 of 4
+pipelines of 5 to 10 hops solved with 0.0% invalid transitions, against 0 of 4 for a greedy
+baseline; live production qualification is proposed and not measured. That is a short-hops
+graph planner over a latent, not categorical expected free energy (§5).
 
 Frozen encoders plus small modality/dynamics adapters SHOULD be the first
 cost-controlled baseline. Larger unified encoders or video teachers require a

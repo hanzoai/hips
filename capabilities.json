@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-16T12:53:52-08:00",
+  "generated_at": "2026-12-16T12:55:04-08:00",
   "snapshot_commits": {
-    "hips": "604976717b9e3c9eb720123b39c24b14d79c3c77",
+    "hips": "cf82a97defdabe684b289a44a74db5742bdefddb",
     "openapi": "b9b362bb662ce9b84551dce33bf2c37d644679cd",
     "cloud": "41a455209c396015b3c5347d2bcc20081f778457",
     "cli": "891c21335acd876ec945c710de01715bcd6843c2",
@@ -2004,7 +2004,7 @@
     {
       "id": "ai",
       "name": "AI Inference",
-      "description": "`ai` is the model API: the OpenAI- and Anthropic-compatible wire and the routing, memory, retrieval and fine-tuning surfaces behind it. The implementation is the `hanzoai/ai` module, mounted into a cloud binary by.",
+      "description": "`ai` is the model API: the OpenAI- and Anthropic-compatible API and the routing, memory, retrieval and fine-tuning surfaces behind it. The implementation is the `hanzoai/ai` module, mounted into a cloud binary by.",
       "layer": "L05",
       "system": "S02",
       "openapi_domain": "intelligence",
@@ -8314,8 +8314,8 @@
   "coverage_metrics": {
     "total_hips": 378,
     "hips_by_status": {
-      "Draft": 126,
-      "Final": 235,
+      "Draft": 127,
+      "Final": 234,
       "Living": 17
     },
     "total_apps": 97,

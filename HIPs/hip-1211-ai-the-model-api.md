@@ -16,11 +16,11 @@ capability: ai
 
 ## Abstract
 
-`ai` is the model API: the OpenAI- and Anthropic-compatible wire and the routing,
+`ai` is the model API: the OpenAI- and Anthropic-compatible API and the routing,
 memory, retrieval and fine-tuning surfaces behind it. The implementation is the
 `hanzoai/ai` module, mounted into a cloud binary by `hanzoai/cloud` `apps/ai`
 with the money, ingest and telemetry callbacks cloud builds but cannot install
-(`apps/ai/ai.go:1-17`). This HIP states the target address surface: the wire
+(`apps/ai/ai.go:1-17`). This HIP states the target address surface: the compatible
 family at the root, everything else under `/v1/ai`.
 
 An org can also route a model id of its own to an engine on its own overlay.
@@ -179,7 +179,7 @@ its model.
 The module registers one greedy `/v1/*` endpoint and the manifest hands it the `/v1`
 remainder (`manifest/apps.go:444`), which is how a dozen satellite roots —
 router, memory, rag and their compatibility twins — came to answer beside the
-wire under names nobody would call a product. The document now comes from the
+compatible paths under names nobody would call a product. The document now comes from the
 module's own router (`apps/ai/ai.go:75-90`), so the surface is honest about what
 it is; this HIP settles which of those roots are the capability's and which are
 gone.
@@ -189,9 +189,9 @@ gone.
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted
 as in RFC 2119.
 
-### The wire family stays at the root
+### The compatible family stays at the root
 
-The vendor-compatible wire — `/v1/chat/completions`, `/v1/completions`,
+The vendor-compatible paths — `/v1/chat/completions`, `/v1/completions`,
 `/v1/embeddings`, `/v1/messages`, `/v1/models`, `/v1/images/*`, `/v1/audio/*`,
 `/v1/videos/*`, `/v1/responses`, `/v1/rerank` — is fixed by the protocol every
 vendor SDK hard-codes, is exempt by HIP-0139 §3.2, and belongs to `ai` and to no
@@ -200,7 +200,7 @@ other capability. It MUST NOT move.
 Which model a request names is HIP-0511's map: Zen ids generate, `auto` and the
 `enso*` ids are resolved by the Enso router (HIP-0510) before provider and
 billing resolution, and decisions go to Kai at `/v1/decisions` (HIP-1332), not to
-this wire.
+these paths.
 
 ### Everything else answers under /v1/ai
 
@@ -257,15 +257,15 @@ module cannot fork a second, dark provider (`apps/ai/ai.go:271-287`).
 ### Upstreams
 
 The capability embeds `github.com/hanzoai/ai` v1.833.106 (Apache-2.0), which is
-the whole implementation — router, wire, memory, rag, finetune. The OpenAI and
-Anthropic wire shapes are implemented formats, not embedded code. Nothing else
+the whole implementation — router, compatible API, memory, rag, finetune. The OpenAI and
+Anthropic request and response shapes are implemented formats, not embedded code. Nothing else
 here derives from an OSS upstream.
 
 ## Rationale
 
 The alternative for the satellites was to keep them where SDK compatibility put
 them and describe the exceptions. But the exemption in HIP-0139 §3.2 is exactly
-as wide as the protocol: the wire paths are hard-coded in vendor SDKs and the
+as wide as the protocol: the compatible paths are hard-coded in vendor SDKs and the
 satellites are not — LangChain-era twins and device-management remnants have no
 SDK pinning them, so they take the ordinary rule. Folding rather than splitting
 follows from the store: there is none in cloud, so §7.1's default applies to

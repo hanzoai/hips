@@ -19,7 +19,7 @@ requires: HIP-0026, HIP-0106, HIP-0139
 and the hardware under it. The product is `github.com/hanzoai/engine` — the
 Rust inference engine — and the cloud subsystem at `apps/engine` reimplements
 none of it: every operation is a typed passthrough to the engine deployment's
-own management plane over an HTTP seam (`apps/engine/engine.go:9-16`). This HIP
+own management plane over an HTTP call (`apps/engine/engine.go:9-16`). This HIP
 states the honest slice that is served, why it is read-only, and why inference
 is deliberately somewhere else.
 

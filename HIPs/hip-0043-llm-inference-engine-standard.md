@@ -17,35 +17,36 @@ requires: HIP-0004, HIP-0019, HIP-0039
 
 ## Abstract
 
-This proposal defines Hanzo Engine, the high-performance LLM inference runtime for cloud and datacenter GPU deployment. The engine serves Zen models (HIP-0039) and powers `llm.hanzo.ai` cloud inference.
+This proposal defines Hanzo Engine, the high-performance LLM inference runtime for cloud and datacenter GPU deployment. The engine serves Zen models (HIP-0039). Its source has a model module per Zen generation: `zen5`, `zen6` and `zen7` (with `zen7_adapters` and `zen7_loop`).
 
-The engine is a Rust-based inference server forked from mistral.rs ([github.com/hanzoai/engine](https://github.com/hanzoai/engine)), extended with Hanzo-specific optimizations for PagedAttention, FlashAttention, in-situ quantization (ISQ), speculative decoding, and continuous batching. It supports **60+ model architectures** across CUDA, Metal, and CPU backends. It exposes an OpenAI-compatible HTTP API, a Rust SDK, a Python SDK (via PyO3), and an MCP interface, and serves as the execution backend for the LLM Gateway (HIP-0004) and Zen Gateway.
+The engine is a Rust-based inference server forked from mistral.rs ([github.com/hanzoai/engine](https://github.com/hanzoai/engine)), extended with Hanzo-specific optimizations for PagedAttention, FlashAttention, in-situ quantization (ISQ), speculative decoding, and continuous batching. It implements one module per model architecture, listed in `hanzo-engine/src/models`, across CUDA, Metal, ROCm, Vulkan and CPU backends. It exposes an OpenAI-compatible HTTP API, a Rust SDK, a Python SDK (via PyO3), and an MCP interface, and serves as the execution backend for the LLM Gateway (HIP-0004) and the Enso router (HIP-0510).
 
-The engine supports GGUF, SafeTensors, AWQ, GPTQ, HQQ, FP8, and AFQ model formats. Quantization options include ISQ (in-situ), GGUF, GPTQ, AWQ, HQQ, FP8, and AFQ. It is designed for deterministic memory management, sub-millisecond scheduling latency, and zero-downtime model swaps -- properties that are difficult or impossible to achieve with Python-based serving frameworks.
+The engine supports GGUF, SafeTensors, AWQ, GPTQ, HQQ, FP8, and AFQ model formats. Quantization options include ISQ (in-situ), GGUF, GPTQ, AWQ, HQQ, FP8, and AFQ. It is designed for deterministic memory management and zero-downtime model swaps.
 
-The engine is built on the Hanzo ML framework (Candle, at `~/work/hanzo/ml`) for core tensor operations and GPU kernel dispatch.
+The engine is built on the Hanzo ML framework (Candle, [github.com/hanzoai/ml](https://github.com/hanzoai/ml)) for core tensor operations and GPU kernel dispatch.
+
+It is also a library: `hanzo_engine` for Rust callers and `hanzo_engine_ffi`, the C ABI that HIP-0113 providers load. A device SHOULD run one engine per GPU, embedded in the host process (`hanzod`), and a service that needs a model asks that engine rather than starting a second one: two engines on one GPU split memory admission between processes that cannot see each other.
 
 **Repository**: [github.com/hanzoai/engine](https://github.com/hanzoai/engine) (mistral.rs fork, Rust)
 **ML Framework**: [github.com/hanzoai/ml](https://github.com/hanzoai/ml) (Candle, Rust)
-**Production**: `llm.hanzo.ai` (cloud inference)
-**Port**: 8080
+**Port**: 36900 by default
 **Binary**: `hanzo-engine`
 **Container**: `ghcr.io/hanzoai/engine:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **APIs**: OpenAI-compatible HTTP, Rust SDK, Python SDK (PyO3), MCP
 
 ## Motivation
 
-HIP-0039 defines the Zen model family and the Zen Gateway that routes requests to the optimal model size. HIP-0004 defines the LLM Gateway that proxies across 100+ providers. Neither specifies how models are actually loaded into GPU memory, how tokens are generated, or how concurrent requests share hardware resources. That is the domain of the inference engine.
+HIP-0039 defines the Zen model family, and HIP-0510 the Enso router that picks a model per request. HIP-0004 defines the LLM Gateway that proxies across 100+ providers. Neither specifies how models are actually loaded into GPU memory, how tokens are generated, or how concurrent requests share hardware resources. That is the domain of the inference engine.
 
 Production model serving has concrete problems that existing tools address incompletely:
 
 1. **OOM kills are unacceptable in production.** Python-based servers (vLLM, TGI) rely on garbage collection for memory reclamation. Under sustained load with variable-length sequences, GC pauses cause memory spikes that exceed GPU capacity. The process is killed by the OOM killer, dropping all in-flight requests. Rust's deterministic memory model eliminates this failure mode.
 
-2. **The Python GIL serializes request scheduling.** vLLM and TGI schedule requests in Python. Under high concurrency, the GIL becomes a bottleneck for the scheduling loop itself -- not the GPU compute, but the CPU-side decision of which requests to batch together. At 1000+ concurrent requests, scheduling latency in Python exceeds 5ms. The engine's Rust scheduler operates in <100us.
+2. **The Python GIL serializes request scheduling.** vLLM and TGI schedule requests in Python. Under high concurrency, the GIL becomes a bottleneck for the scheduling loop itself -- not the GPU compute, but the CPU-side decision of which requests to batch together. The engine's scheduler is Rust and runs beside the GPU work without that lock. No latency figure is claimed here.
 
-3. **Cold start time matters for autoscaling.** Python inference servers take 10-30 seconds to initialize (import PyTorch, load CUDA drivers, compile kernels). The engine starts in <2 seconds including model loading from local disk, enabling aggressive autoscaling without pre-warming.
+3. **Cold start time matters for autoscaling.** Python inference servers import a framework, load drivers and compile kernels before they serve. The engine is one binary and does none of that at start, which helps autoscaling. No start time is claimed here.
 
-4. **Single-GPU deployments need maximum efficiency.** vLLM is optimized for multi-GPU tensor parallelism. For single-GPU serving (the common case for zen-7b through zen-32b), its abstractions add overhead. The engine is 30-40% faster than vLLM for single-GPU deployments with equivalent model quality.
+4. **Single-GPU deployments need maximum efficiency.** vLLM is optimized for multi-GPU tensor parallelism. For single-GPU serving (the common case for zen6-nano, zen6 and the 35B-A3B zen7), its abstractions add overhead. No measured comparison is published here.
 
 5. **Edge and on-premises deployments cannot run Python.** Embedded systems, air-gapped environments, and appliance form factors require a single static binary. The engine compiles to a self-contained binary with no runtime dependencies beyond the GPU driver.
 
@@ -118,24 +119,20 @@ Model loading is staged: first load the configuration and tokenizer (millisecond
 
 ### Supported Model Architectures
 
-The engine supports **60+ model architectures** across the Zen model family and broader open-source ecosystem. Key architectures include:
+The engine implements a model module per architecture, in `hanzo-engine/src/models` and
+`vision_models`. The modules for the Zen generations (HIP-0039) are:
 
-| Architecture | Zen Models | Key Features |
-|-------------|------------|--------------|
-| LlamaForCausalLM | zen-7b, zen-14b | GQA, RoPE, SwiGLU |
-| MistralForCausalLM | zen-3b | Sliding window attention |
-| PhiForCausalLM | zen-1b | Dense, partial RoPE |
-| Phi3ForCausalLM | zen-600m | Dense, long-context |
-| MixtralForCausalLM | zen-32b, zen-72b | MoDE with top-k routing |
-| ZenMoEForCausalLM | zen-235b, zen-480b | Large-scale MoDE |
-| GemmaForCausalLM | zen-3b-code | Code-optimized variant |
-| Qwen2ForCausalLM | zen4-mini, zen4-pro | Dense/MoE, long-context |
-| Qwen2MoeForCausalLM | zen4, zen4-max | MoDE, 1T+ params |
-| DeepseekV2ForCausalLM | zen4-coder | MoDE, code-optimized |
-| CLIPModel | zen-vl, zen-omni | Vision-language |
-| WhisperForConditionalGeneration | zen-scribe | Audio transcription |
+| Zen generation | Engine modules | Notes |
+|:--|:--|:--|
+| Zen 7 | `zen7`, `zen7_adapters`, `zen7_loop` | 35B-A3B mixture of experts; `config.json` declares `Qwen4MoeForConditionalGeneration` |
+| Zen 6 | `zen6`, `quantized_zen6`, `quantized_zen6_mtp`, `qwen3_dflash` | dense 27B and the ternary GGUF tiers (HIP-0904); drafters through MTP and DFlash 2 |
+| Zen 5 | `zen5`, `quantized_qwen3_5_moe`, `quantized_qwen3_5_mtp`, `qwen3_next`, `gdn` | `Qwen3_5MoeForConditionalGeneration`: hybrid gated-delta-net and mixture of experts |
+| other Qwen3 | `qwen3`, `qwen3_moe`, `quantized_qwen3`, `quantized_qwen3_moe` | embedding, guard and the smaller Zen lines |
 
-The full list of 60+ supported architectures covers text, vision, audio, code, and multimodal models across dense, MoE, and MoDE configurations.
+The same directory holds modules for Llama, Mistral, Mixtral, Gemma, Phi, GLM, DeepSeek, Granite,
+MiniMax and others. The module list at the repository head is the list of supported
+architectures; this HIP carries no count. A Zen line the engine has no module for is not
+served by it, whatever a card says (HIP-0039 §3.5).
 
 New architectures are added by implementing the `ModelPipeline` trait:
 
@@ -168,7 +165,7 @@ PagedAttention Configuration:
   Eviction: LRU when pool is exhausted (preempts lowest-priority sequences)
 
 Memory Layout:
-  # For zen-72b with 80 layers, 64 KV heads, 128 head_dim
+  # For a model with 80 layers, 64 KV heads, 128 head_dim (an illustration, not a Zen model)
   Block Memory: 80 layers * 2 (K+V) * 64 heads * 128 dim * 16 tokens * 2 bytes
              = 80 * 2 * 64 * 128 * 16 * 2 = 41,943,040 bytes (~40 MB per block)
 
@@ -177,7 +174,7 @@ Memory Layout:
   Max Tokens: 1,500 * 16 = 24,000 tokens in-flight
 ```
 
-**Copy-on-Write Prefix Sharing.** When multiple requests use the same system prompt, the engine detects the shared prefix and maps their KV cache blocks to the same physical memory. Only when the sequences diverge (user message) are new blocks allocated. For Zen Gateway deployments where all requests to a model share a system prompt, this reduces KV cache memory by 30-60%.
+**Copy-on-Write Prefix Sharing.** When multiple requests use the same system prompt, the engine detects the shared prefix and maps their KV cache blocks to the same physical memory. Only when the sequences diverge (user message) are new blocks allocated. Where every request to a model shares a system prompt, the shared blocks are stored once.
 
 ### Sampling and Decoding Strategies
 
@@ -212,13 +209,13 @@ Speculative decoding accelerates generation by using a small draft model to pred
 
 ```yaml
 Speculative Decoding:
-  Draft Model: A smaller model (e.g., zen-1b as draft for zen-72b)
+  Draft Model: A smaller model, or the target's own MTP or DFlash 2 drafter (HIP-0904)
   Speculation Length: 4-8 tokens (configurable)
   Acceptance: Modified rejection sampling to match target distribution
   Speedup: 2-3x on average for greedy/low-temperature generation
 
   Configuration:
-    draft_model: "zenlm/zen-1b"
+    draft_model: "zenlm/zen6-nano-2b"
     num_speculative_tokens: 5
 
   Constraints:
@@ -259,7 +256,7 @@ Unlike static batching, continuous batching achieves near-optimal GPU utilizatio
 
 The engine exposes four API surfaces:
 
-#### 1. OpenAI-Compatible HTTP API (port 8080)
+#### 1. OpenAI-Compatible HTTP API (port 36900)
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -333,17 +330,17 @@ The engine can load multiple models simultaneously, partitioning GPU memory acro
 ```yaml
 # engine.yaml - Multi-model configuration
 models:
-  - name: zen-7b
-    source: zenlm/zen-7b
-    format: safetensors
-    quantization: isq-int8
+  - name: zen6-nano-9b
+    source: zenlm/zen6-nano-9b
+    format: gguf
+    quantization: null
     gpu_memory_fraction: 0.3
     max_batch_size: 128
 
-  - name: zen-32b
-    source: zenlm/zen-32b
-    format: gptq
-    quantization: gptq-int4
+  - name: zen6
+    source: zenlm/zen6
+    format: safetensors
+    quantization: null
     gpu_memory_fraction: 0.7
     max_batch_size: 32
 
@@ -412,14 +409,14 @@ The engine is configured via a YAML file and/or environment variables:
 
 server:
   host: 0.0.0.0
-  port: 8080
+  port: 36900
   workers: 4                    # HTTP worker threads
   max_connections: 4096
   request_timeout: 300s         # Maximum request duration
 
 models:
-  - name: zen-72b
-    source: zenlm/zen-72b       # HF repo or local path
+  - name: zen6
+    source: zenlm/zen6          # HF repo or local path
     format: safetensors          # safetensors | gguf | gptq | awq
     quantization: null           # null (native) | isq-int8 | isq-int4
     revision: main               # Git revision / branch
@@ -427,7 +424,7 @@ models:
     max_seq_len: 131072
 
     speculative:
-      draft_model: zenlm/zen-1b
+      draft_model: zenlm/zen6-nano-2b
       num_tokens: 5
 
     paged_attention:
@@ -450,13 +447,13 @@ metrics:
   path: /metrics
 
 health:
-  port: 8080                    # Same as server by default
+  port: 36900                    # Same as server by default
   path: /health
   readiness_path: /ready
   liveness_path: /alive
 ```
 
-Environment variable overrides follow the pattern `HANZO_ENGINE_{SECTION}_{KEY}` (e.g., `HANZO_ENGINE_SERVER_PORT=8080`, `HANZO_ENGINE_GPU_DEVICE_IDS=0,1`).
+Environment variable overrides follow the pattern `HANZO_ENGINE_{SECTION}_{KEY}` (e.g., `HANZO_ENGINE_SERVER_PORT=36900`, `HANZO_ENGINE_GPU_DEVICE_IDS=0,1`).
 
 ### Streaming and Backpressure
 
@@ -471,32 +468,29 @@ The engine registers as a backend provider with the LLM Gateway:
 providers:
   hanzo-engine:
     type: openai_compatible
-    base_url: http://engine:8080/v1
+    base_url: http://engine:36900/v1
     api_key: internal-engine-key
     models:
-      - zen-7b
-      - zen-14b
-      - zen-32b
-      - zen-72b
+      - zen6
+      - zen6-nano-9b
     health_check:
-      url: http://engine:8080/health
+      url: http://engine:36900/health
       interval: 10s
     priority: 1                 # Prefer engine over external providers
 
   hanzo-engine-edge:
     type: openai_compatible
-    base_url: http://edge-engine:8080/v1
+    base_url: http://edge-engine:36900/v1
     models:
-      - zen-600m
-      - zen-1b
-      - zen-3b
+      - zen6-nano-2b
+      - zen6-nano-4b
     priority: 2
 ```
 
-The LLM Gateway routes requests with `model: "zen-*"` to the engine. The Zen Gateway (HIP-0039) may sit between them to handle task-aware routing and failover.
+The LLM Gateway routes requests for the Zen ids it is configured with to the engine. The Enso router (HIP-0510) may sit between them to handle task-aware routing and failover.
 
 ```
-Client → LLM Gateway (4000) → Zen Gateway (8081) → Engine (8080) → GPU
+Client → LLM Gateway (4000) → Enso router → Engine (36900) → GPU
                                      │
                                      └── vLLM (8000) [for multi-GPU models]
 ```
@@ -508,12 +502,12 @@ Client → LLM Gateway (4000) → Zen Gateway (8081) → Engine (8080) → GPU
 ```dockerfile
 FROM ghcr.io/hanzoai/engine:<semver>@sha256:<digest>
 COPY engine.yaml /etc/hanzo-engine/engine.yaml
-EXPOSE 8080 9090
+EXPOSE 36900 9090
 ENTRYPOINT ["hanzo-engine", "--config", "/etc/hanzo-engine/engine.yaml"]
 ```
 
 ```bash
-docker run --gpus all -p 8080:8080 -p 9090:9090 \
+docker run --gpus all -p 36900:36900 -p 9090:9090 \
   -v /models:/models \
   ghcr.io/hanzoai/engine:<semver>@sha256:<digest> \
   --config /etc/hanzo-engine/engine.yaml
@@ -544,33 +538,15 @@ HIP-1401/1403 permit typed, authorized candidates for kernel selection/code, qua
 
 ## Performance Benchmarks
 
-Benchmarks measured on a single NVIDIA A100 80GB GPU, zen-72b with INT4 quantization (AWQ):
-
-| Metric | Engine (Rust) | vLLM (Python) | TGI (Rust/Python) |
-|--------|--------------|---------------|-------------------|
-| Time to First Token (TTFT) | 38ms | 52ms | 45ms |
-| Output Tokens/sec (single) | 42 | 31 | 35 |
-| Output Tokens/sec (batch=32) | 980 | 780 | 850 |
-| Max Concurrent Sequences | 256 | 192 | 210 |
-| Cold Start Time | 1.8s | 28s | 12s |
-| Memory Overhead (runtime) | 45 MB | 2.1 GB | 680 MB |
-| P99 Scheduling Latency | 85us | 4.2ms | 1.1ms |
-| GPU Memory Utilization | 94% | 88% | 91% |
-
-Benchmarks for single-GPU serving across Zen model sizes (engine, INT8 ISQ, A100 80GB):
-
-| Model | TTFT | Tokens/sec (single) | Tokens/sec (batch=32) | Max Concurrent |
-|-------|------|---------------------|-----------------------|----------------|
-| zen-7b | 12ms | 118 | 3,200 | 512 |
-| zen-14b | 18ms | 86 | 2,100 | 384 |
-| zen-32b | 28ms | 54 | 1,400 | 192 |
-| zen-72b (INT4) | 38ms | 42 | 980 | 256 |
+No benchmark is part of this standard. A figure carries its harness, revision, hardware and date
+(HIP-0039 §3.6); the one receipt in the Zen6 repositories is HIP-0904 §6. Throughput and latency
+for a given model on a given device are measured on that device with `hanzo-bench`.
 
 ## Security Considerations
 
 ### Network Security
 
-The engine listens on port 8080 and should not be exposed directly to the internet. It is designed to sit behind the LLM Gateway or a reverse proxy that handles authentication, rate limiting, and TLS termination.
+The engine listens on port 36900 and should not be exposed directly to the internet. It is designed to sit behind the LLM Gateway or a reverse proxy that handles authentication, rate limiting, and TLS termination.
 
 ```yaml
 Security Model:
@@ -619,17 +595,17 @@ client = OpenAI(api_key="sk-openai-...")
 
 # After: Hanzo Engine
 client = OpenAI(
-    base_url="http://localhost:8080/v1",
+    base_url="http://localhost:36900/v1",
     api_key="hanzo-engine-key"
 )
 ```
 
 Model format compatibility:
 - **SafeTensors**: Standard HuggingFace format, no modifications needed.
-- **GGUF**: Standard llama.cpp format, compatible with Ollama and other GGUF consumers.
+- **GGUF**: Standard llama.cpp format, readable by any GGUF consumer.
 - **GPTQ/AWQ**: Standard quantized formats from AutoGPTQ and AutoAWQ.
 
-The engine does not modify model weights or tokenizers. A model loaded in the engine produces identical outputs (given the same seed and sampling parameters) as the same model loaded in vLLM, TGI, or llama.cpp.
+The engine does not modify model weights or tokenizers. Outputs from two runtimes can still differ in the last bits, because kernels and quantized formats differ; a deployment that needs equivalence measures it.
 
 ## References
 

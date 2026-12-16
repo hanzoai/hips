@@ -74,7 +74,7 @@ identified by an immutable revision or digest, and every Decision Package MUST r
 
 Kai's text encoder is mmBERT-base, initialized from the Laya multilingual weights: one encoder
 for every language, 8K positions, smaller than the ModernBERT-large encoder of the English
-baseline. The served build, kai-1, reads 1,024 tokens of question and state together. Whether it keeps that baseline's English accuracy is an empirical question the
+baseline. The kai-1 build reads 1,024 tokens of question and state together. Whether it keeps that baseline's English accuracy is an empirical question the
 harness (§18) MUST answer.
 
 ### §4 Evidence
@@ -333,6 +333,13 @@ A response carries the decision id, program and version, model revision, typed a
 probabilities, calibration revision, usage and trace link. The request is the Decisions shape Jev
 clients send.
 
+`model` is `kai`, `kai-2`, or Kai's versioned id `kai-<12 hex of the weights' sha256>`. A chat
+model id other than the Zen ids `zenlm/zen6` and `zenlm/zen6-flash` is refused with 400, naming
+`POST /v1/chat/completions`; those two are answered by a chat completion under a strict schema
+and billed on input and output. `GET /v1/models` lists `kai`, `kai-2` and `hanzo/kai` with
+`endpoint: /v1/decisions`, a 32,768-token context and output `decision`. Corrections to a
+decision are `GET|POST /v1/decisions/{decision}/corrections`.
+
 ### §18 Evaluation
 
 Rehosted weights are not an improvement. Every gain names its source (runtime, architecture,
@@ -419,23 +426,34 @@ one encoding across a state's decisions; needs no generative call per bounded de
 
 ### §22 Status
 
-Descriptive, not normative, as of Kai release v0.3.14, the release production
-serves.
+Descriptive, not normative.
 
-- **Landed**:
+- **Served.** `kai` and `kai-2` on `POST /v1/decisions` at api.hanzo.ai, on one price: $0.021
+  per million input tokens, output free. `/v1/models` names the build "Kai 2.0" and describes it
+  as an UltraBERT encoder with a confidence-gated Zen7 causal backbone, answering typed questions
+  rather than a chat turn. The weights are not published (§20), and no public repository or card
+  specifies kai-2's training or measures it. Two surfaces disagree with it:
+  hanzo.ai/kai lists "Kai 1.8" (`kai-1.8`) beside the default alias, and hanzo.ai/models states a
+  win on 11 decision suites with no receipt linked.
+- **Landed in kai-1** (Kai release v0.3.14, the release production then served):
   - Decision Programs and Packages, what-flips analysis, SysML v2 import, the engineering
     knowledge graph, a cited JLTV powertrain trade, and refinement passes;
   - the Laya baseline served natively (21 states, 108/108 labels at parity);
   - the heterogeneous resumable trainer (§16);
   - the stage-A corpus and its barrier, with `official` splits (§15);
-  - `POST /v1/decisions` on api.hanzo.ai, serving kai-1 on CPU at $0.021 per million input
-    tokens, output free;
   - kai-1, measured beside Laya and Jev on the frozen harness (§18); score questions as a choice
     over their levels, trained with the ranked probability score; one routed capability;
   - the shipped programs pin `kai` at calibration `cal_47711d44267fdbdd`, so answers from kai-1
     (`cal_e23c27a1f768bff7`) run them in `shadow`;
   - the structured selector: a program's MAP over each slot's top-K by bucket elimination
     (`kai::field`), and incremental encoding of a new chunk over cached keys and values.
+  The §3 encoder and every §18 figure describe kai-1. A kai-2 figure needs the same harness,
+  its own run ids and its own calibration, and until it has them no number here applies to
+  it.
+- **Jin 2 input.** HIP-0003 defines a typed request that carries Jin 2's ranked candidates and
+  the reserved `__jin_abstain__` option into `POST /v1/decisions`. A choice does not verify
+  execution (HIP-0003 §3). The public Jin 2 receipt reports 18 of 20 correct with and without
+  Jin evidence on a 20-case pilot, with one abstention.
 - **In progress**:
   - evidence adapters, the joint decoder, the Enso study. The served build answers each
     question of a request on its own.
@@ -445,7 +463,8 @@ serves.
     calibration on typed decisions and jailbreak, where kai-1 is behind Jev;
   - multimodal accuracy;
   - Enso savings;
-  - any end-to-end engineering or acquisition result.
+  - any end-to-end engineering or acquisition result;
+  - any property of kai-2 beyond the `/v1/models` entry.
 
 ### §23 Evolutionary decision architecture qualification (Phase II)
 
