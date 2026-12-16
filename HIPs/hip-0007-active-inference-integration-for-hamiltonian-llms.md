@@ -159,7 +159,7 @@ F(Q) = sum_s Q(s) [log Q(s) - log q_prior(s) - log A[a][o][s]]
 ```
 
 At the exact Bayesian posterior, `F* = -log Z`. A zero-mass Q term contributes
-zero; positive Q mass outside the joint support has infinite F. A wire response
+zero; positive Q mass outside the joint support has infinite F. A response
 MUST represent that condition as a typed support error, not non-finite JSON.
 A zero-evidence observation MUST fail or enter an explicitly declared robust
 outlier model. It MUST NOT be silently normalized into a confident belief.
