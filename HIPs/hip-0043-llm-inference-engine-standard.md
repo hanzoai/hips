@@ -36,7 +36,7 @@ It is also a library: `hanzo_engine` for Rust callers and `hanzo_engine_ffi`, th
 
 ## Motivation
 
-HIP-0039 defines the Zen model family and the Zen Gateway that routes requests to the optimal model size. HIP-0004 defines the LLM Gateway that proxies across 100+ providers. Neither specifies how models are actually loaded into GPU memory, how tokens are generated, or how concurrent requests share hardware resources. That is the domain of the inference engine.
+HIP-0039 defines the Zen model family, and HIP-0510 the Enso router that picks a model per request. HIP-0004 defines the LLM Gateway that proxies across 100+ providers. Neither specifies how models are actually loaded into GPU memory, how tokens are generated, or how concurrent requests share hardware resources. That is the domain of the inference engine.
 
 Production model serving has concrete problems that existing tools address incompletely:
 
@@ -487,10 +487,10 @@ providers:
     priority: 2
 ```
 
-The LLM Gateway routes requests for the Zen ids it is configured with to the engine. The Zen Gateway (HIP-0039) may sit between them to handle task-aware routing and failover.
+The LLM Gateway routes requests for the Zen ids it is configured with to the engine. The Enso router (HIP-0510) may sit between them to handle task-aware routing and failover.
 
 ```
-Client → LLM Gateway (4000) → Zen Gateway (8081) → Engine (36900) → GPU
+Client → LLM Gateway (4000) → Enso router → Engine (36900) → GPU
                                      │
                                      └── vLLM (8000) [for multi-GPU models]
 ```
