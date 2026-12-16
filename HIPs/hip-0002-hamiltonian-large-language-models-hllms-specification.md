@@ -4,9 +4,9 @@ title: Hamiltonian Large Language Models (HLLMs) Specification
 author: Hanzo AI Team
 type: Standards Track
 category: Core
-status: Final
+status: Draft
 created: 2024-12-20
-updated: 2025-01-09
+updated: 2026-12-16
 requires: HIP-0001
 ---
 
@@ -16,6 +16,8 @@ requires: HIP-0001
 ## Abstract
 
 This proposal defines the architecture, capabilities, and standards for Hamiltonian Large Language Models (HLLMs). HLLMs are multimodal AI models with per-user fine-tuning, where every user owns their personalized model fork. These models support text, vision, audio, and 3D modalities with unified representations and cross-modal understanding.
+
+No HLLM model, checkpoint or training run exists. Everything below is a design target: the variant table, the performance targets and the training corpus sizes are proposals, not measurements. The models Hanzo serves and publishes are in HIP-0511.
 
 ## Specification
 
@@ -168,16 +170,14 @@ class HLLMArchitecture:
 - **Multimodal Alignment**: Cross-modal consistency checks
 
 ### Open Source Repositories
-- **Jin Multimodal Models**: [github.com/hanzoai/jin](https://github.com/hanzoai/jin) — archived 2026-05-12; the multimodal framework was not built (HIP-0003)
-- **LLM Gateway**: [github.com/hanzoai/llm](https://github.com/hanzoai/llm)
+- **Jin**: [github.com/hanzoai/jin](https://github.com/hanzoai/jin) — the public Jin 2 contracts and SDK (HIP-0003). Jin is a predictive latent model, not an HLLM.
+- **LLM Gateway**: [github.com/hanzoai/gateway](https://github.com/hanzoai/gateway)
 - **Agent Framework**: [github.com/hanzoai/agent](https://github.com/hanzoai/agent)
 - **MCP Tools**: [github.com/hanzoai/mcp](https://github.com/hanzoai/mcp)
 - **Chat Platform**: [github.com/hanzoai/chat](https://github.com/hanzoai/chat)
-- **Search Engine**: [github.com/hanzoai/search](https://github.com/hanzoai/search)
 
 ### Model Checkpoints
-- **HLLM-7B Base**: [huggingface.co/hanzoai/hllm-7b](https://huggingface.co/hanzoai/hllm-7b)
-- **HLLM-32B Base**: [huggingface.co/hanzoai/hllm-32b](https://huggingface.co/hanzoai/hllm-32b)
+- None. `huggingface.co/hanzoai/hllm-7b` and `hllm-32b`, which this HIP once linked, are not public.
 - **Evaluation Suite**: proposed by this HIP; not yet written, so there is nothing to link to.
 
 3. [Gemini: A Family of Multimodal Models](https://arxiv.org/abs/2312.11805)
