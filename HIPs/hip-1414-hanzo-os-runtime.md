@@ -55,8 +55,9 @@ as in RFC 2119.
 `hanzoai/os` owns distribution images, profiles, pinned runtime artifacts,
 bootstrap, update and recovery. The application shell and mods remain in
 `hanzoai/app` (HIP-0528); the UI substrate and component library remain the
-HIP-0504 design system. Visor owns sandbox isolation on supported managed
-hosts (HIP-1343), not a second app shell. Engine and Enso own model serving
+HIP-0504 design system. The microVM runtime classes of HIP-1486 own sandbox
+isolation on supported managed hosts, not a second app shell. Engine and Enso
+own model serving
 and routing; Flow authors graphs, Tasks owns durable execution, Auto owns
 triggers, Base owns structured records, and Disk/VFS/S3 own durable file
 services. The OS MUST compose these rather than fork them.
@@ -227,10 +228,12 @@ Extend the existing Nix-based `hanzoai/os` foundation rather than fork a
 second general-purpose distribution. Produce reproducible pinned native
 images for supported hardware, with the shared Hanzo application shell,
 application registry, local model manager and machine daemon. Use the
-existing Hanzo CLI and node lifecycle, k3s/containerd and Visor where the
-profile runs local cloud services. No Docker daemon requirement. Native
-boot, install, secure update, rollback, recovery and user-controlled disk
-encryption must be proven per hardware profile. Use explicit user consent
+existing Hanzo CLI and node lifecycle, k3s/containerd and the microVM runtime
+classes of HIP-1486 where the profile runs local cloud services. The native
+profile ships those classes and has no `runc` or other shared-kernel runtime
+selectable; enabling one follows HIP-1486 §6. No Docker daemon requirement.
+Native boot, install, secure update, rollback, recovery and user-controlled
+disk encryption must be proven per hardware profile. Use explicit user consent
 for firmware, privileged OS changes, remote administration and network
 compute participation. Native profiles MUST support offline use for
 declared local capabilities; platform authentication is required only for
@@ -378,6 +381,7 @@ backends do not become production isolation boundaries solely by inclusion.
 - HIP-1064 — Flow
 - HIP-1342 — Disk
 - HIP-1343 — Visor
+- HIP-1486 — MicroVM-Only Runtime
 - HIP-1406 — Creative standard library
 - HIP-1413 — Audio
 

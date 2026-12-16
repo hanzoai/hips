@@ -15,14 +15,15 @@ requires: HIP-0026, HIP-0106, HIP-0139
 
 ## Abstract
 
-`/v1/sandbox` is the ONE compute primitive: a sandbox is a gVisor pod that
-runs somebody else's code, and every lifetime is the same object — a function
-invoke is a sandbox with a seconds-long lease, a code-exec call one with a
-session lease, an agentic coding run one with a project volume and a long
-lease. Not three subsystems, not three schedulers: one record, one pod spec,
-one way in (`apps/sandbox/sandbox.go:1-10`). The implementation is
-`hanzoai/cloud` `apps/sandbox` (the manifest and plugin name the capability
-`sandbox`; the package keeps the singular noun).
+`/v1/sandbox` is the ONE compute primitive: a sandbox is a lease on a microVM
+(a pod on a microVM runtime class, HIP-1486) that runs somebody else's code,
+and every lifetime is the same object — a function invoke is a sandbox with a
+seconds-long lease, a code-exec call one with a session lease, an agentic
+coding run one with a project volume and a long lease. Not three subsystems,
+not three schedulers: one record, one pod spec, one way in
+(`apps/sandbox/sandbox.go:1-10`). The implementation is `hanzoai/cloud`
+`apps/sandbox` (the manifest and plugin name the capability `sandbox`; the
+package keeps the singular noun).
 
 ## Motivation
 
@@ -78,6 +79,15 @@ past an hour, and its orphan sweep deletes by name+UID precondition only what
 carries the sandbox label inside the bound namespace, aborting whole when any
 store is unreadable.
 
+### The runtime
+
+Every sandbox pod sets `runtimeClassName` to a class on the microVM allowlist
+of HIP-1486 §2, `kata-fc` by default. The launcher writes the class into the
+pod spec; an empty class is refused, never defaulted. A caller may request a
+class from the allowlist and the answer names the class it got. A shared-kernel
+runtime (`runc`, `runsc`, `visor`) is not selectable for a sandbox unless a
+SuperAdmin has approved the namespace to enable it (HIP-1486 §5, §6).
+
 ### Tenancy and credentials
 
 The org is `principal.Org`, refused when absent; it selects the per-org file
@@ -106,9 +116,9 @@ correct caller response is to wait.
 It publishes nothing to the bus, so a customer's webhooks receive nothing from
 it; beyond the request span it emits log lines only. Stage `ga`: the manifest
 row (`manifest/apps.go:368`) declares no stage, and absent means `ga`. Upstream: `k8s.io/client-go`
-(Apache-2.0) is the imported client; gVisor's `runsc` and the Kata runtimes
-(Apache-2.0) are the isolation boundaries the pod spec selects by RuntimeClass,
-run by the cluster, embedded by nothing here.
+(Apache-2.0) is the imported client; the Kata runtimes and the native
+`hanzo-vm` (Apache-2.0) are the microVM isolation boundaries the pod spec
+selects by RuntimeClass, run by the cluster, embedded by nothing here.
 
 ## Rationale
 
@@ -124,7 +134,8 @@ reading the reply (`apps/sandbox/sandbox.go:92-101`).
 ## Security Considerations
 
 This capability's job is running hostile code, so the attacker is assumed to be
-inside the pod. What the wrong implementation hands them: a platform credential
+inside the pod, which is inside a microVM guest and not on the host kernel
+(HIP-1486). What the wrong implementation hands them: a platform credential
 (closed by the exchange ceiling — the acting client cannot mint for reserved
 orgs, so even an operator's lease starts unprivileged); another tenant's pod (a
 stale IP in a row — closed by name-only addressing; a recycled name — closed by
@@ -140,6 +151,7 @@ outside.
 - HIP-0026 — Identity and Access Management
 - HIP-0106 — The Hanzo Plugin Contract
 - HIP-0139 — Capability
+- HIP-1486 — MicroVM-Only Runtime
 - RFC 8693 — OAuth 2.0 Token Exchange
 
 ## Copyright

@@ -14,11 +14,21 @@ requires: HIP-0135, HIP-1146, HIP-1342
 
 ## Abstract
 
-Visor is the isolation boundary a sandbox runs behind (HIP-1146). It is a fork of
-the gVisor application kernel and its OCI runtime: a container's processes run
+Visor is a runtime a sandbox runs behind only when it is explicitly enabled
+(HIP-1146, HIP-1486 §6). It is a fork of the gVisor application kernel and its
+OCI runtime: a container's processes run
 against a user-space kernel written in Go, the sentry, and reach files only
 through a separate process, the gofer, so hostile code never makes a system call
 to the host kernel itself. It is implemented in `hanzoai/visor` (Apache-2.0).
+
+Visor shares the host kernel: the sentry is a user-space kernel that makes
+system calls to the host. Under HIP-1486 it is a shared-kernel runtime. It is not
+on the microVM allowlist and is not a sandbox's default boundary, and a workload
+runs under it only in a namespace a SuperAdmin has approved, with the warning of
+HIP-1486 §6. HIP-1486 supersedes this HIP as the choice of a sandbox's default
+boundary. Its Disk, fsync and checkpoint requirements (§2 to §4) stand for a
+workload that has enabled Visor, and the HIP-1486 runtime contract carries the
+same obligations for the microVM classes.
 
 This HIP specifies what Hanzo requires of the runtime beyond what the fork
 inherits: how a Disk (HIP-1342) reaches a sandbox, that fsync keeps its meaning
@@ -60,7 +70,8 @@ as in RFC 2119.
 ### §1 The runtime
 
 Visor is an OCI runtime. A container runs under it when its pod selects the
-runtime class `visor` (HIP-1146). It derives from gVisor (Apache-2.0) and keeps
+runtime class `visor` (HIP-1146), which HIP-1486 §6 allows only after the
+namespace's approval permits it. It derives from gVisor (Apache-2.0) and keeps
 that project's LICENSE and notices (HIP-0135).
 
 The supported configuration is the one the runtime is released and exercised
@@ -209,7 +220,9 @@ going out and the node coming back.
 ## Security Considerations
 
 The runtime is the boundary. A defect in the sentry is an escape from the sandbox,
-which is why the fork follows its upstream's isolation model and why §1 refuses
+and, because the sentry shares the host kernel, a path toward the node. That is
+why Visor is a shared-kernel runtime under HIP-1486, why the fork follows its
+upstream's isolation model, and why §1 refuses
 configurations that move work out of it.
 
 Exclusive access caches what it was told is private. If another writer modified the
@@ -228,6 +241,7 @@ restore.
 
 - HIP-0135 — What Is Public
 - HIP-1146 — Sandbox — A Lease on Isolated Compute
+- HIP-1486 — MicroVM-Only Runtime
 - HIP-1342 — Disk — A Filesystem on an Object Store
 - RFC 2119 — Key words for use in RFCs
 

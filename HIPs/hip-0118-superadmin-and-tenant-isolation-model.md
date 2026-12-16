@@ -233,6 +233,11 @@ Additional considerations:
 - **The admin org name is not a secret.** Security rests on IAM authentication and org
   membership, not on the obscurity of the slug. `IAM_ADMIN_ORG` is configuration for
   white-label parity, not a credential.
+- **Tenant isolation includes runtime isolation.** A tenant's workloads run in
+  microVMs, never on the host kernel (HIP-1486). Approving host access — a
+  `hostPath`, `hostNetwork`, `privileged`, or a shared-kernel runtime such as
+  `runc` — is a SuperAdmin-only act under the §3 predicate. An org admin cannot
+  approve it, and cannot approve it for their own org.
 - **No customer runs IAM.** Customers are tenants of one multi-tenant IAM; they cannot
   mint their own `admin`-org membership because they do not operate the issuer.
 
@@ -277,6 +282,7 @@ to be renamed to SuperAdmin (IAM `IsGlobalAdmin` → `IsSuperAdmin`, console
 6. `~/work/hanzo/gateway/cmd/admin-guard/main.go` — the reference implementation of the predicate and the two surfaces.
 7. [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) — AC-2, AC-4, AC-5, AC-6, IA-2, SC-2, AU-2, AU-12 (the control families mapped above).
 8. [FedRAMP](https://www.fedramp.gov/) and SOC 2 — the compliance regimes the NIST mapping serves.
+9. [HIP-1486: MicroVM-Only Runtime](./hip-1486-microvm-only-runtime.md) — runtime isolation as part of tenant isolation; host access approved only by a SuperAdmin.
 
 ## Copyright
 

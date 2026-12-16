@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:5893607323511079fe7903edce752e0c0e6bb872151d2465fc6039c0fec2c05a",
+    "digest": "sha256:45e5e39e1997410064978472de98f45fa36ef5c993e1a3132e3fc1d5b6724f23",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 379,
+    "hip_count": 380,
     "status": {
-      "Draft": 126,
+      "Draft": 127,
       "Final": 236,
       "Living": 17
     },
@@ -20,7 +20,7 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 359
+      "Standards Track": 360
     },
     "category": {
       "Application": 86,
@@ -33,17 +33,17 @@
       "Meta": 4,
       "Operator": 17,
       "Platform": 5,
-      "Security": 16
+      "Security": 17
     },
     "architecture_assignment": {
-      "category-inference": 282,
+      "category-inference": 283,
       "domain-mapping": 45,
       "master-anchor": 52
     },
     "architecture_layers": {
       "application-environment": 91,
       "coordination": 18,
-      "economic-production": 39,
+      "economic-production": 40,
       "execution": 135,
       "hanzo": 65,
       "hanzo-os": 10,
@@ -55,21 +55,21 @@
         "none": 4,
         "partial": 55,
         "shipped": 148,
-        "unassessed": 172
+        "unassessed": 173
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 374
+        "unassessed": 375
       },
       "rust": {
         "none": 1,
         "partial": 34,
         "shipped": 10,
-        "unassessed": 334
+        "unassessed": 335
       }
     },
-    "outstanding_review_hips": 379,
+    "outstanding_review_hips": 380,
     "targeted_review_issues": 49,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -30528,6 +30528,82 @@
           "editorial",
           "licensing",
           "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1486",
+      "file": "HIPs/hip-1486-microvm-only-runtime.md",
+      "title": "MicroVM-Only Runtime — No Workload Runs on the Host Kernel",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Security",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0118",
+        "HIP-1146",
+        "HIP-1343",
+        "HIP-1414"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": true,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "documentation",
+          "editorial",
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []

@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 55 | 4 | 172 |
-| C++ | 1 | 4 | 0 | 374 |
-| Rust | 10 | 34 | 1 | 334 |
+| Go | 148 | 55 | 4 | 173 |
+| C++ | 1 | 4 | 0 | 375 |
+| Rust | 10 | 34 | 1 | 335 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -425,6 +425,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1483](./HIPs/hip-1483-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Core | Draft | partial | partial | partial |
 | [HIP-1484](./HIPs/hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Joint Multi-Client Protocol Interoperability, VM ABI... | Standards Track | Core | Draft | partial | partial | partial |
 | [HIP-1485](./HIPs/hip-1485-unified-login-and-mfa-ux.md) | Unified Login and Multi-Factor Authentication Standard | Standards Track | Interface | Draft | - | - | - |
+| [HIP-1486](./HIPs/hip-1486-microvm-only-runtime.md) | MicroVM-Only Runtime — No Workload Runs on the Host ... | Standards Track | Security | Draft | - | - | - |
 
 ## HIP Process
 
@@ -551,7 +552,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 17 | Hanzo IAM Authentication Standard |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 16 | AI Coin - Hanzo Network's Native Currency |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 16 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
@@ -565,17 +566,17 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 8 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 8 | CI/CD Build System Standard |
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 8 | One Identity Boundary |
+| [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) | 8 | Visor — The Sandbox Runtime |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 7 | Sandbox — A Lease on Isolated Compute |
 | [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 7 | Hanzo Software Factory, Decentralized Intelligence Factory & PoUI |
-| [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) | 7 | Visor — The Sandbox Runtime |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 6 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 6 | Sandbox — A Lease on Isolated Compute |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
@@ -589,6 +590,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 5 | Unified MCP — one endpoint, and local servers that forward to it |
 | [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) | 5 | Dev — The Agent Loop |
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 5 | Evolutionary Candidate & Population Protocol |
+| [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | 5 | Hanzo OS — Reproducible Native and Web Runtime |
 | [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | 5 | Cross-Chain Proof-of-AI Emission and A-Chain Attestation |
 
 ### The capabilities
