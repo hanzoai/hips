@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:5893607323511079fe7903edce752e0c0e6bb872151d2465fc6039c0fec2c05a",
+    "digest": "sha256:06ae87d63f25b6894794e9a679597b4cef4975c7b5ef9378b9038a233079436d",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -12,8 +12,8 @@
   "summary": {
     "hip_count": 379,
     "status": {
-      "Draft": 126,
-      "Final": 236,
+      "Draft": 127,
+      "Final": 235,
       "Living": 17
     },
     "type": {
@@ -70,12 +70,12 @@
       }
     },
     "outstanding_review_hips": 379,
-    "targeted_review_issues": 49,
+    "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
     "dangling_reference_occurrences": 27,
     "dependency_cycle_count": 2,
-    "dependency_cycle_hips": 35,
+    "dependency_cycle_hips": 32,
     "legacy_term_candidate_hips": 7
   },
   "mechanical_findings": {
@@ -99,10 +99,7 @@
       {
         "id": "cycle-01",
         "hips": [
-          "0003",
           "0014",
-          "0019",
-          "0020",
           "0036",
           "0039",
           "0041",
@@ -483,7 +480,7 @@
       "hip": "HIP-0002",
       "file": "HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md",
       "title": "Hamiltonian Large Language Models (HLLMs) Specification",
-      "status": "Final",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Core",
       "architecture_layers": [
@@ -561,7 +558,7 @@
     {
       "hip": "HIP-0003",
       "file": "HIPs/hip-0003-jin-multimodal-ai-architecture.md",
-      "title": "Jin — An Unbuilt Multimodal Model",
+      "title": "Jin — Predictive Latent State and Bounded One-Step Dynamics",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core",
@@ -578,7 +575,7 @@
       "dependencies": [
         "HIP-0039"
       ],
-      "dependency_cycle": "cycle-01",
+      "dependency_cycle": null,
       "dangling_references": [],
       "review": {
         "status": "unassessed",
@@ -592,7 +589,7 @@
           "dependencies": false,
           "interfaces": false,
           "semantics": false,
-          "state": false,
+          "state": true,
           "events": false,
           "identity": false,
           "permissions": false,
@@ -617,7 +614,6 @@
           "dependencies",
           "interfaces",
           "semantics",
-          "state",
           "events",
           "identity",
           "permissions",
@@ -634,16 +630,7 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": [
-          {
-            "id": "hip-0003-dependency-cycle",
-            "title": "Review dependency cycle semantics and ordering.",
-            "status": "todo",
-            "owner": "Doc",
-            "task_plane": "tasks",
-            "cycle_id": "cycle-01"
-          }
-        ]
+        "issues": []
       }
     },
     {
@@ -889,6 +876,7 @@
         "rust": "partial"
       },
       "dependencies": [
+        "HIP-0003",
         "HIP-0019",
         "HIP-0043",
         "HIP-0111",
@@ -1439,10 +1427,8 @@
         "cpp": "partial",
         "rust": "partial"
       },
-      "dependencies": [
-        "HIP-0003"
-      ],
-      "dependency_cycle": "cycle-01",
+      "dependencies": [],
+      "dependency_cycle": null,
       "dangling_references": [],
       "review": {
         "status": "unassessed",
@@ -1492,16 +1478,7 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": [
-          {
-            "id": "hip-0019-dependency-cycle",
-            "title": "Review dependency cycle semantics and ordering.",
-            "status": "todo",
-            "owner": "Doc",
-            "task_plane": "tasks",
-            "cycle_id": "cycle-01"
-          }
-        ]
+        "issues": []
       }
     },
     {
@@ -1527,7 +1504,7 @@
         "HIP-0008",
         "HIP-0019"
       ],
-      "dependency_cycle": "cycle-01",
+      "dependency_cycle": null,
       "dangling_references": [],
       "review": {
         "status": "unassessed",
@@ -1576,16 +1553,7 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": [
-          {
-            "id": "hip-0020-dependency-cycle",
-            "title": "Review dependency cycle semantics and ordering.",
-            "status": "todo",
-            "owner": "Doc",
-            "task_plane": "tasks",
-            "cycle_id": "cycle-01"
-          }
-        ]
+        "issues": []
       }
     },
     {
@@ -10530,7 +10498,7 @@
     {
       "hip": "HIP-0511",
       "file": "HIPs/hip-0511-model-families.md",
-      "title": "Model Families — Zen Generates, Enso Routes, Kai Decides",
+      "title": "Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Plans",
       "status": "Living",
       "type": "Informational",
       "category": "Core",
@@ -10545,6 +10513,7 @@
         "rust": "unassessed"
       },
       "dependencies": [
+        "HIP-0003",
         "HIP-0007",
         "HIP-0039",
         "HIP-0510",
@@ -11947,7 +11916,7 @@
     {
       "hip": "HIP-0904",
       "file": "HIPs/hip-0904-zen6.md",
-      "title": "Zen6 — Dense, Coder and Ternary Checkpoints",
+      "title": "Zen6 — Dense, Flash and Nano Checkpoints",
       "status": "Final",
       "type": "Standards Track",
       "category": "Core",
