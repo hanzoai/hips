@@ -180,7 +180,7 @@ Binds an agent identity and its bounded, servable capability manifest to an alre
     "agent_name": "zen-coder-local",
     "client_harness": "claude-code",
     "models": [
-      { "id": "zen-7-32b", "source": "local-engine", "weights_digest": "sha256:..." }
+      { "id": "zen7-35b-a3b", "source": "local-engine", "weights_digest": "sha256:..." }
     ],
     "skills": [
       { "id": "rust-build-verify", "version": "1.0.0", "sandbox": "visor", "deterministic": true }
