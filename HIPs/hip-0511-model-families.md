@@ -1,138 +1,168 @@
 ---
 hip: 0511
-title: Model Families — Zen Generates, Enso Routes, Kai Decides
+title: Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Plans
 author: Hanzo AI
 type: Informational
 category: Core
 status: Living
 created: 2026-09-25
-requires: HIP-0007, HIP-0039, HIP-0510, HIP-1211, HIP-1332
+updated: 2026-12-16
+requires: HIP-0003, HIP-0007, HIP-0039, HIP-0510, HIP-1211, HIP-1332
 ---
 
-# HIP-0511: Model Families — Zen Generates, Enso Routes, Kai Decides
+# HIP-0511: Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Plans
 
 ## Abstract
 
-Hanzo's models fall into families by the job each does. **Zen** generates: the
-open-weight generative family. **Enso** routes: the router family that picks what
-serves each request. **Kai** decides: the typed decision model. **Policy**
-governs: deterministic authority, not a model. **Sekai** models local world beliefs
-and predicts consequences (HIP-0007); its experimental world runtime is in progress.
-This HIP maps every family and
-model line to its HIP, its API and where it runs, and states the order of one
-request: Enso asks Kai before it asks Zen.
+Hanzo's models fall into five families by the job each does, listed here in one fixed order.
+**Jin** predicts: latent state, one step ahead. **Enso** routes: it picks what serves each
+request. **Kai** decides: typed decisions. **Zen** generates: the open-weight generative
+family. **Sekai** plans: simulation-only plans over beliefs and predicted consequences. **Policy**
+governs: deterministic authority, not a model. This HIP is the one place that owns that order. It
+maps every family and model line to its HIP, its API and where it runs, and states the order of
+one request: Enso asks Kai before it asks Zen.
 
 It is Living: amended when a model ships, moves or retires.
 
 ## Motivation
 
-One name carries several things: "Enso" is a router, a SKU family, a diffusion
-fork and a browser fork, and the public `hanzoai/kai-1` repositories hold
-baseline weights, not Kai. A reader who wants to call a model, run one or cite
-one needs one table that says what a name is, where its spec is, and whether it
-exists.
+One name carries several things: "Enso" is a router, a SKU family, a diffusion fork and a browser
+fork; "Jin" is a retired image-JEPA codebase and a current latent world model; `hanzoai/kai-1`
+holds baseline weights, not Kai. A reader who wants to call a model, run one or cite one needs
+one table that says what a name is, where its spec is, and whether it exists.
 
 ## Specification
 
-This HIP requires nothing; it describes. Status words: **shipped** (served, or
-downloadable, now), **in progress** (code exists, nothing served), **upcoming**
-(named, not built), **retiring**, **baseline** (not ours; used for comparison).
-Every fact is checked with:
+This HIP requires nothing of an implementation; it describes. Status words: **shipped** (served,
+or downloadable, now), **alpha** (served or downloadable behind an opt-in), **research preview**
+(public contracts and a card, no served model), **in progress** (code exists, nothing served),
+**retiring**, **baseline** (not ours; used for comparison). Every fact is checked with:
 
 ```sh
-curl -s https://api.hanzo.ai/v1/models                           # Hanzo Cloud: what serves
-curl -s 'https://huggingface.co/api/models?author=zenlm&limit=500' # open weights (public)
+curl -s https://api.hanzo.ai/v1/models                           # what an unauthenticated caller sees served
+curl -s https://api.hanzo.ai/v1/pricing/models                   # the public price catalog
+curl -s https://api.hanzo.ai/v1/openapi.json                     # every operation
+curl -s 'https://huggingface.co/api/models?author=zenlm&limit=500'   # open weights, public
 curl -s 'https://huggingface.co/api/models?author=hanzoai'
 ```
 
-`zenlm` holds 85 repositories, 4 of them private; `hanzoai` holds 3.
+`zenlm` holds 108 public model repositories; `hanzoai` holds 11, and `hanzoai/zen7` is a card
+only.
 
-### 1. Families
+### §1 Families, in order
 
-| Family | Job | Output | HIP | API |
-|---|---|---|---|---|
-| Zen | generates | text, code, embeddings, images, audio, video | HIP-0039 | `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/rerank`, `/v1/images/*`, `/v1/audio/*`, `/v1/videos/*` |
-| Enso | routes | a model per request | HIP-0510 | `model=auto` and the `enso*` ids on the wire above; `/v1/ai/router`, `/v1/ai/feedback` |
-| Kai | decides | typed state: choice, score, predicate, defer | HIP-1332 | `POST /v1/decisions` |
-| Sekai | models and predicts | local beliefs, rollouts and candidate-plan terms | HIP-0007 | `/v1/worlds`; experimental profile, not a generally served cloud family |
-| Policy | governs | allow, ask, deny | HIP-1332 §10 | none of its own |
+The order is the order a signal travels: a state is observed and predicted (Jin), a request is
+routed (Enso), a bounded question is decided (Kai), open work is generated (Zen), and a plan is
+simulated (Sekai). Every table, diagram and list that names more than one family MUST use it.
 
-### 2. Zen
+| Family | Job | Version, as spelled | Output | HIP | Status |
+|---|---|---|---|---|---|
+| Jin | predicts | Jin 2, `jin-2` | a latent state and a one-step candidate ranking, as uncalibrated evidence | HIP-0003 | research preview: schemas, SDK and card in `hanzoai/jin`; no served id |
+| Enso | routes | Enso 1 (a name in the Jin contracts; no id) | a model per request | HIP-0510 | shipped: `model=auto` and the `enso-*` SKUs |
+| Kai | decides | Kai 2, `kai-2`; `kai` is the alias | typed state: choice, score, predicate, defer | HIP-1332 | shipped: `POST /v1/decisions` |
+| Zen | generates | Zen 7, `zen7`; Zen 6, `zen6` | text, code, embeddings, images, audio, video | HIP-0039 | Zen 7 alpha; Zen 6 shipped |
+| Sekai | plans | Sekai 1, `sekai-1` | local beliefs, rollouts and candidate-plan terms | HIP-0007 | research alpha: one public plan schema; no served id |
+| Policy | governs | none | allow, ask, deny | HIP-1332 §10 | none of its own |
 
-Open weights live under `zenlm/` on Hugging Face, licence and base per model
-card. Hanzo Cloud serves the ids in the third column.
+A model id is spelled as the surface that serves it spells it: `zen7`, `zen6-flash`, `kai-2`. The
+prose name carries a space ("Zen 7"). The Jin contracts spell the versions Jin 2, Enso 1, Kai 2,
+Zen 7 and Sekai 1.
 
-| Line | Open weights | Hanzo Cloud | Status |
+| Family | API |
+|---|---|
+| Jin | none of its own. The public SDK calls the Kai and Zen operations below. |
+| Enso | `model=auto` and the `enso*` ids on the Zen operations; `/v1/ai/router/*`, `/v1/ai/feedback` |
+| Kai | `POST /v1/decisions` |
+| Zen | `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/rerank`, `/v1/images/*`, `/v1/audio/*`, `/v1/videos/*` |
+| Sekai | none served. `/v1/worlds` (HIP-0007 §8) is in no public listing. |
+
+### §2 Jin
+
+| Item | HIP | Surface | Status |
 |---|---|---|---|
-| Zen6 | `zenlm/zen6`, `zenlm/zen6-coder`, `zenlm/zen6-flash` | `zen6`, `zen6-coder` | shipped; HIP-0904 |
-| Zen5.8 | none | `zen5.8`, `zen5.8-coder`, `zen5.8-spark`, `zen5.8-evo` | shipped, cloud only |
-| Zen5 | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf`; `zen5-flash-gguf` and three `zen5-nano` sizes private | `zen5`, `zen5-mini`, `zen5-flash`, `zen5-coder`, `zen5-pro`, `zen5-spark`, `zen5-evo` | shipped |
-| Zen7 | none | none | upcoming; the successor to Satori; no repository, weights or spec |
-| Satori | none (`zenlm/satori` is a video-generation scaffold on Open-Sora, never trained) | none | retiring; replaced by Zen7 |
-| Vision-language | `zenlm/zen-vl-{4b,8b,30b}-{instruct,agent}`, `zenlm/zen3-vl` | `zen-vl` | shipped |
-| Embedding | `zenlm/zen-embedding`, `zen-embedding-{0.6B,4B,8B}`, GGUF for 0.6B and 8B | `zen-embedding` | shipped |
-| Guard | `zenlm/zen-guard`, `zen-guard-gen`, `zen-guard-gen-8b`, `zen-guard-stream`, `zen-guard-stream-4b`, `zen3-guard` | `zen-guard` | shipped |
-| Reranker | `zenlm/zen-reranker`, `zen-reranker-{0.6B,4B,8B}` and their GGUF | not listed | open weights only |
-| Speech | `zenlm/zen3-asr`, `zen3-asr-0.6B`, `zen3-asr-aligner`, `zen3-tts`, `zen3-tts-0.6B`, `zen3-tts-custom-voice`, `zen3-tts-voice-design`, `zen-dub-live` | not listed | open weights only |
-| Image | `zenlm/zen3-image`, `zen3-image-fast`, `zen3-image-ssd`, `zen-image-edit` | not listed | open weights only |
-| Video | `zenlm/zen-director`, `zen-world`, `zen-video-i2v` | not listed | open weights only |
-| 3D, music | `zenlm/zen-3d`, `zen-musician` | not listed | open weights only |
-| Earlier lines | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
+| Jin 2 contracts, SDK, card, receipt, white paper | HIP-0003 §1 | `hanzoai/jin` (MIT); the model is proprietary | research preview; every bundle is a development artifact |
+| Jin 2 model and weights | HIP-0003 §6 | none: no `jin*` id in `/v1/models` or `/v1/openapi.json` | not served, not downloadable |
+| Jin 1 | HIP-0003 §1 | third-party I-JEPA and Saccade-JEPA code, in the history of `hanzoai/jin` | no weights; not a Hanzo model |
 
-Hanzo Cloud also lists `zen-free`.
-
-### 3. Enso
+### §3 Enso
 
 | Member | HIP | API | Runs | Status |
 |---|---|---|---|---|
 | Router | HIP-0510 §1–§4 | `model=auto` (alias `zen-router`); the response header `X-Routed-Model` names what served | Hanzo Cloud (`hanzoai/ai`); the `xᵀWp` engine (`hanzoai/engine`) is built, not wired | shipped |
-| SKUs | HIP-0510 §5 | `enso`, `enso-auto`, `enso-flash`, `enso-free`, `enso-pro`, `enso-ultra` | Hanzo Cloud only | shipped |
+| SKUs | HIP-0510 §5 | `enso-auto`, `enso-flash`, `enso-pro`, `enso-max`, `enso-ultra` (public price catalog; absent from unauthenticated `/v1/models`) | Hanzo Cloud only | shipped |
 | Router model | HIP-0510 §8 | none | open weights (`zenlm/zen-router`); on no serving path | experimental |
 | Enso Diffusion | HIP-0510 §8 | none | code only (`zenlm/enso`) | research code; no weights |
 | Enso Browser | HIP-0510 §8 | none | none | unreleased private fork |
 
-### 4. Kai
+### §4 Kai
 
 | Item | HIP | API | Runs | Status |
 |---|---|---|---|---|
-| Kai, one line (`hanzoai/kai`) | HIP-1332 | `POST /v1/decisions` (§17); `enso.decide` in process (§13) | Hanzo Cloud only (§20) | shipped: kai-1 on `POST /v1/decisions` on api.hanzo.ai; code private; no checkpoint published |
-| `hanzoai/kai-1`, `kai-1-multilingual`, `kai-1-agent` | HIP-1332 §18 | none | private on Hugging Face | baseline: Laya weights, byte-identical to upstream; the cards are titled Laya; not a Kai version, and not the served kai-1 |
+| Kai 2 (`kai`, `kai-2`, `hanzo/kai`) | HIP-1332 | `POST /v1/decisions` (§17); `enso.decide` in process (§13) | Hanzo Cloud only (§20) | shipped; $0.021 per million input tokens, output free; code private; no checkpoint published |
+| kai-1 | HIP-1332 §22 | `POST /v1/decisions` | not listed in `/v1/models` | the build HIP-1332 §3 and §18 measure |
+| `hanzoai/kai` (GitHub) | HIP-1332 | none | examples, cards and recipes only | public; not the model |
+| `hanzoai/kai-1`, `kai-1-multilingual`, `kai-1-agent` (Hugging Face) | HIP-1332 §18 | none | private | baseline: Laya weights, byte-identical to upstream; the cards are titled Laya; not a Kai version |
 | Laya, Jev | HIP-1332 §18 | none | upstream | baseline; not ours |
 
-### 5. Other names
+### §5 Zen
+
+Open weights live under `zenlm/` on Hugging Face, licence and base per model card. Hanzo Cloud
+serves the ids in the third column (`GET /v1/models`, `owned_by: zenlm`).
+
+| Line | Open weights | Hanzo Cloud | Status |
+|---|---|---|---|
+| Zen7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber`, `zen7+kai2` (`access.state: waitlist`) | alpha; HIP-0039 §4.1 |
+| Zen6 | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | shipped; HIP-0904 |
+| Zen5 | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; `zen5`, `zen5-coder`, `zen5-flash`, `zen5-mini`, `zen5-pro` in the price catalog | open weights only |
+| Zen5.8 | none | none | retired |
+| Vision-language | `zenlm/zen-vl-{4b,8b,30b}-{instruct,agent}`, `zenlm/zen3-vl` | `zen-vl` | shipped |
+| Embedding | `zenlm/zen-embedding`, `zen-embedding-2`, `zen-embedding-{0.6B,4B,8B}`, GGUF for 0.6B and 8B | `zen-embedding`, `zen-embedding-3` | shipped |
+| Guard | `zenlm/zen-guard`, `zen-guard-gen`, `zen-guard-gen-8b`, `zen-guard-stream`, `zen-guard-stream-4b`, `zen3-guard` | price catalog only | open weights; not in `/v1/models` |
+| Reranker | `zenlm/zen-reranker`, `zen-reranker-{0.6B,4B,8B}` and their GGUF | not listed | open weights only |
+| Speech, music | `zenlm/zen3-asr*`, `zen3-tts*`, `zen-dub-live`, `zen-musician` | `zen3-tts`, `zen-voice`, `zen-music`, `zen-musician`, `zen-foley` | open weights; ids served |
+| Image, video, 3D | `zenlm/zen3-image*`, `zen-image-edit`, `zen-director`, `zen-world`, `zen-video-i2v`, `zen-3d` | `zen-image`, `zen3-image`, `zen-video`, `zen-director`, `zen-3d` | open weights; ids served |
+| Served only | none | `zen-bolt`, `zen-coder`, `zen-ocr`, `zen-relational`, `zen-tabular`, `hanzo/zen` | no repository of the same name |
+| Earlier lines | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
+
+Satori is not a Zen line. It has no served id and no public weights (`zenlm/satori` is a
+video-generation scaffold, never trained). hanzo.ai/models presents it as a private research
+alpha, and nothing here specifies it.
+
+### §6 Sekai and other names
 
 | Name | HIP | Status |
 |---|---|---|
-| Jin | HIP-0003 | not built: `hanzoai/jin` is archived and holds a copy of `LumenPallidium/jepa` (MIT), not Hanzo model code; no weights |
+| Sekai | HIP-0007 | research alpha. `hanzo.sekai.plan.v1` (`model_id: "sekai-1"`, `dynamics_model_id: "jin-2"`) is the one public artifact, a simulation-only plan envelope; its world runtime is experimental and unlisted |
 | HLLM | HIP-0002 | a specification; no model or weights exist |
 
-### 6. One request, in order
+### §7 One request, in order
 
-HIP-1332 §13 makes Kai native to Enso. Enso splits every operation into a bounded
-decision or generation:
+HIP-1332 §13 makes Kai native to Enso. Enso splits every operation into a bounded decision or a
+generation. Jin 2, when a caller supplies its evidence, is an input to each, never a verdict:
 
 ```text
-request ─▶ Enso
+observation ─▶ Jin 2 ─▶ ranked one-step predictions (uncalibrated, execution_verified: false)
+                          │  enso_advice │ __jin_abstain__ option │ untrusted reference data
+request ─▶ Enso ◀───────────┘
             ├─ bounded decision: model, context depth, tools, reasoning budget,
             │  stop, retry, escalate
             │     └─▶ Kai ─▶ typed answer ─▶ Policy (allow < ask < deny) ─▶ act
             │            └─ defer ─▶ Zen
             └─ generation ─▶ Zen, on the model Enso chose
+Jin 2 dynamics ─▶ Sekai 1 ─▶ simulated plan (simulation-only; never executed by Sekai)
 ```
 
 A Decision Program (HIP-1332 §5) is the graph form of the same split. Its nodes are
-deterministic, Kai, Zen, solver, simulation or human, and only the Zen nodes
-generate, so an agent workflow spends generative compute only where generation is
-the work.
+deterministic, Kai, Zen, solver, simulation or human, and only the Zen nodes generate, so an
+agent workflow spends generative compute only where generation is the work.
 
-The routing decision is the router's own policy (HIP-0510 §1): per-org
-overrides, ε = 0.1 exploration, then the prefer table that the reward-mean trainer
-rewrites every 15m. The `xᵀWp` engine is built (`hanzoai/engine`) but not wired
-(`router.endpoint` is empty). Kai takes a decision over one program at a time,
-`shadow`, then `advisory`, then `enforced` (HIP-1332 §13.1). No program has made
-that move: no repository implements `enso.decide`.
+The routing decision is the router's own policy (HIP-0510 §1): per-org overrides, ε = 0.1
+exploration, then the prefer table that the reward-mean trainer rewrites every 15m. The `xᵀWp`
+engine is built (`hanzoai/engine`) but not wired (`router.endpoint` is empty). Kai takes a
+decision over one program at a time, `shadow`, then `advisory`, then `enforced` (HIP-1332
+§13.1). No program has made that move: no repository implements `enso.decide`.
 
-### 7. Calling each family
+### §8 Calling each family
 
 ```sh
 # Enso picks the model; X-Routed-Model says which one served.
@@ -158,29 +188,40 @@ curl https://api.hanzo.ai/v1/decisions \
          "criteria":{"billing":"charges, refunds","technical":"errors, outages","account":"sign-in, access"}}}}'
 ```
 
-### 8. Names that collide
+Jin 2 has no call of its own. Its public SDK builds the Kai request above and the Zen reference
+payload (HIP-0003 §2) offline, and sends them to these operations.
 
-- `zen-router` is both the gateway's alias for `auto` (HIP-0510 §1) and the router
-  model `zenlm/zen-router`. The alias never calls the model.
-- The Enso Browser tree still carries its upstream's name, "Zen Browser", which is
-  also the generative family's name.
+### §9 Names that collide
+
+- `zen-router` is both the gateway's alias for `auto` (HIP-0510 §1) and the router model
+  `zenlm/zen-router`. The alias never calls the model.
+- The Enso Browser tree still carries its upstream's name, "Zen Browser", which is also the
+  generative family's name.
 - `hanzoai/kai-1*` carry the Kai name and Laya weights.
 - Enso names both the router family and Enso Diffusion, which does not route.
+- Jin names Jin 2 and, in older papers and in the history of `hanzoai/jin`, Jin 1, a different
+  and unrelated codebase.
+- `zen7+kai2` is a served Zen id, not a Kai model.
 
 ## Rationale
 
-Families are split by job, not by architecture or vendor, because the job decides
-the API and the cost. A generation spends tokens; a decision has a known answer
-space and generates none. Putting routing and decisions in their own families lets a
+Families are split by job, not by architecture or vendor, because the job decides the API and
+the cost. A generation spends tokens; a decision has a known answer space and generates none; a
+prediction is evidence, not an answer. Putting routing and decisions in their own families lets a
 request reach a generative model only when generation is the work.
+
+One order, owned here, so that every table, diagram and list agrees. The order means something:
+it is the direction evidence travels.
 
 ## References
 
-- HIP-0039 — Zen, the open-weight generative family; HIP-0904 — Zen6
+- HIP-0003 — Jin; HIP-0007 — Sekai, active inference
 - HIP-0510 — Enso, the router family
-- HIP-1211 — AI, the model API
 - HIP-1332 — Kai, the decision model and the decision plane
-- HIP-0002 — HLLM; HIP-0003 — Jin
+- HIP-0039 — Zen, the open-weight generative family; HIP-0904 — Zen6
+- HIP-1211 — AI, the model API
+- HIP-0002 — HLLM
+- https://github.com/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
 
 ## Copyright
 
