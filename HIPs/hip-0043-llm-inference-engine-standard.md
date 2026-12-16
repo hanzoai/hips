@@ -19,7 +19,7 @@ requires: HIP-0004, HIP-0019, HIP-0039
 
 This proposal defines Hanzo Engine, the high-performance LLM inference runtime for cloud and datacenter GPU deployment. The engine serves Zen models (HIP-0039). Its source has a model module per Zen generation: `zen5`, `zen6` and `zen7` (with `zen7_adapters` and `zen7_loop`).
 
-The engine is a Rust-based inference server forked from mistral.rs ([github.com/hanzoai/engine](https://github.com/hanzoai/engine)), extended with Hanzo-specific optimizations for PagedAttention, FlashAttention, in-situ quantization (ISQ), speculative decoding, and continuous batching. It implements one module per model architecture, listed in `hanzo-engine/src/models`, across CUDA, Metal, ROCm, Vulkan and CPU backends. It exposes an OpenAI-compatible HTTP API, a Rust SDK, a Python SDK (via PyO3), and an MCP interface, and serves as the execution backend for the LLM Gateway (HIP-0004) and Zen Gateway.
+The engine is a Rust-based inference server forked from mistral.rs ([github.com/hanzoai/engine](https://github.com/hanzoai/engine)), extended with Hanzo-specific optimizations for PagedAttention, FlashAttention, in-situ quantization (ISQ), speculative decoding, and continuous batching. It implements one module per model architecture, listed in `hanzo-engine/src/models`, across CUDA, Metal, ROCm, Vulkan and CPU backends. It exposes an OpenAI-compatible HTTP API, a Rust SDK, a Python SDK (via PyO3), and an MCP interface, and serves as the execution backend for the LLM Gateway (HIP-0004) and the Enso router (HIP-0510).
 
 The engine supports GGUF, SafeTensors, AWQ, GPTQ, HQQ, FP8, and AFQ model formats. Quantization options include ISQ (in-situ), GGUF, GPTQ, AWQ, HQQ, FP8, and AFQ. It is designed for deterministic memory management and zero-downtime model swaps.
 
@@ -174,7 +174,7 @@ Memory Layout:
   Max Tokens: 1,500 * 16 = 24,000 tokens in-flight
 ```
 
-**Copy-on-Write Prefix Sharing.** When multiple requests use the same system prompt, the engine detects the shared prefix and maps their KV cache blocks to the same physical memory. Only when the sequences diverge (user message) are new blocks allocated. For Zen Gateway deployments where all requests to a model share a system prompt, this reduces KV cache memory by 30-60%.
+**Copy-on-Write Prefix Sharing.** When multiple requests use the same system prompt, the engine detects the shared prefix and maps their KV cache blocks to the same physical memory. Only when the sequences diverge (user message) are new blocks allocated. Where every request to a model shares a system prompt, the shared blocks are stored once.
 
 ### Sampling and Decoding Strategies
 
