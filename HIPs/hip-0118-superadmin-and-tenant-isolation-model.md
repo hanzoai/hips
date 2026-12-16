@@ -207,6 +207,43 @@ Identity MAY be resolved from more than one transport (a signed edge session coo
 Bearer/Basic JWT, an IAM SSO session), but all transports MUST collapse to the single
 §3 predicate. No transport may widen the scope.
 
+### 8. Host access approval
+
+A workload runs in a microVM (HIP-1146 §R2). Host access (a `hostPath`,
+`hostNetwork`, `privileged`, a container runtime socket, a host device, a GPU
+claim, or the `runc` runtime) is permitted only in a namespace that a SuperAdmin
+has approved, and only for what the approval names (HIP-1146 §R4, §R5).
+
+1. An approver is a SuperAdmin: an identity whose IAM `owner` claim equals the
+   reserved `admin` org (§3). An org admin (`isAdmin`) is not an approver, and
+   nobody approves their own request.
+2. An approval is recorded on the namespace:
+
+   | Key | Value |
+   |---|---|
+   | label `hanzo.ai/host-runtime` | `approved` |
+   | annotation `hanzo.ai/host-runtime-permits` | comma-separated runtime class names and feature names the approval allows |
+   | annotation `hanzo.ai/host-runtime-reason` | why the workload cannot run in a microVM |
+   | annotation `hanzo.ai/host-runtime-approver` | the approver's IAM name |
+   | annotation `hanzo.ai/host-runtime-expires` | an RFC 3339 time |
+
+3. Admission MUST reject any create, update or delete of these keys except by a
+   SuperAdmin identity, or by the operator applying a register entry (item 4).
+   The namespace's own owner and org admins are rejected.
+4. Every approval is an entry in the approvals register in the deployment
+   repository, with the same fields. An entry takes effect when it is merged
+   with a SuperAdmin's approval, and the operator applies it to the namespace.
+   The live audit reports an approved namespace that is not in the register, and
+   a register entry whose namespace is not labelled. The operator removes the
+   label when the approval expires.
+5. A permit is per runtime class and per feature, never blanket. Admission allows
+   a pod in an approved namespace only the classes and features its namespace
+   permits, and an empty `runtimeClassName` stays rejected there too.
+6. Every approval, denial and expiry is an audit event with the approver's IAM
+   subject and org, the namespace, the permits and the reason.
+7. The `runc` approval shows the warning of HIP-1146 §R5 to the approver before
+   it is given.
+
 ## Security Considerations
 
 This model is the control that implements the following NIST SP 800-53 Rev. 5
@@ -234,9 +271,9 @@ Additional considerations:
   membership, not on the obscurity of the slug. `IAM_ADMIN_ORG` is configuration for
   white-label parity, not a credential.
 - **Tenant isolation includes runtime isolation.** A tenant's workloads run in
-  microVMs, never on the host kernel (HIP-1486). Approving host access — a
+  microVMs, never on the host kernel (HIP-1146 §R2). Approving host access — a
   `hostPath`, `hostNetwork`, `privileged`, or a shared-kernel runtime such as
-  `runc` — is a SuperAdmin-only act under the §3 predicate. An org admin cannot
+  `runc` — is a SuperAdmin-only act under the §3 predicate (§8). An org admin cannot
   approve it, and cannot approve it for their own org.
 - **No customer runs IAM.** Customers are tenants of one multi-tenant IAM; they cannot
   mint their own `admin`-org membership because they do not operate the issuer.
@@ -282,7 +319,7 @@ to be renamed to SuperAdmin (IAM `IsGlobalAdmin` → `IsSuperAdmin`, console
 6. `~/work/hanzo/gateway/cmd/admin-guard/main.go` — the reference implementation of the predicate and the two surfaces.
 7. [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) — AC-2, AC-4, AC-5, AC-6, IA-2, SC-2, AU-2, AU-12 (the control families mapped above).
 8. [FedRAMP](https://www.fedramp.gov/) and SOC 2 — the compliance regimes the NIST mapping serves.
-9. [HIP-1486: MicroVM-Only Runtime](./hip-1486-microvm-only-runtime.md) — runtime isolation as part of tenant isolation; host access approved only by a SuperAdmin.
+9. [HIP-1146: Sandbox — A Lease on Isolated Compute](./hip-1146-sandbox-compute-primitive.md) — the microVM runtime rule (§R1 to §R10); host access is approved only by a SuperAdmin (§8).
 
 ## Copyright
 
