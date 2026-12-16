@@ -1,3 +1,4 @@
+import { operatorProfile, operatorProfileSlugs } from '@/lib/operator-profiles';
 import { AppPresentation } from '@/components/app-presentation';
 import { source } from '@/lib/source';
 import { ReadingPaths } from '@/components/reading-paths';
@@ -8,6 +9,24 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ExternalLink, Calendar, User, Tag, FileText, CheckCircle } from 'lucide-react';
 import { STATUSES, statusClass } from '@/lib/status';
 
+function MarkdownLink({ href, children }: { href?: string; children?: React.ReactNode }) {
+  const relativeHIP = href?.match(/^\.\/?(hip-\d{4}-[a-z0-9-]+)\.md(#[^ ]*)?$/);
+  // Published links also work in repository views. Keep site previews on the same host.
+  const target = relativeHIP ? `/docs/${relativeHIP[1]}${relativeHIP[2] || ''}` : href?.replace(/^https:\/\/hips\.hanzo\.ai\/docs\//, '/docs/');
+  const isExternal = target?.startsWith('http');
+  return (
+    <a
+      href={target}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
+      className="inline-flex items-center gap-1"
+    >
+      {children}
+      {isExternal && <ExternalLink className="size-3" />}
+    </a>
+  );
+}
+
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
 }
@@ -15,7 +34,7 @@ interface PageProps {
 export async function generateStaticParams() {
   const params = source.generateParams();
   // Add empty slug for index page
-  return [{ slug: [] }, ...params];
+  return [{ slug: [] }, ...params, ...operatorProfileSlugs().map(name => ({ slug: [name] }))];
 }
 
 export async function generateMetadata({ params }: PageProps) {
@@ -27,6 +46,9 @@ export async function generateMetadata({ params }: PageProps) {
       description: 'HIPs define standards and specifications for the Hanzo AI ecosystem',
     };
   }
+
+  const profile = operatorProfile(slug);
+  if (profile) return { title: profile.title };
 
   const page = source.getPage(slug);
 
@@ -120,6 +142,23 @@ export default async function Page({ params }: PageProps) {
   // Handle index page
   if (!slug || slug.length === 0) {
     return <DocsIndexPage />;
+  }
+
+  const profile = operatorProfile(slug);
+  if (profile) {
+    return (
+      <main className="container py-8 max-w-4xl mx-auto px-4">
+        <Link href="/docs/category/operator/" className="inline-flex items-center gap-2 text-sm">
+          <ArrowLeft className="size-4" /> Operator resources
+        </Link>
+        <h1 className="text-3xl font-bold my-6">{profile.title}</h1>
+        <article className="prose prose-neutral dark:prose-invert max-w-none">
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: MarkdownLink }}>
+            {profile.content}
+          </ReactMarkdown>
+        </article>
+      </main>
+    );
   }
 
   const page = source.getPage(slug);
@@ -230,22 +269,7 @@ export default async function Page({ params }: PageProps) {
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={{
-            a: ({ href, children }) => {
-              const relativeHIP = href?.match(/^\.\/?(hip-\d{4}-[a-z0-9-]+)\.md(#[^ ]*)?$/);
-              const target = relativeHIP ? `/docs/${relativeHIP[1]}${relativeHIP[2] || ''}` : href;
-              const isExternal = target?.startsWith('http');
-              return (
-                <a
-                  href={target}
-                  target={isExternal ? '_blank' : undefined}
-                  rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="inline-flex items-center gap-1"
-                >
-                  {children}
-                  {isExternal && <ExternalLink className="size-3" />}
-                </a>
-              );
-            },
+            a: MarkdownLink,
             code: ({ className, children, ...props }) => {
               const isInline = !className;
               if (isInline) {

@@ -1,4 +1,5 @@
 import { source } from '@/lib/source';
+import { operatorProfileLinks } from '@/lib/operator-profiles';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Brain, Layers, Database, Link2, Cpu, Bot, Shield, Coins, Code, Cloud, Atom, Globe, Zap } from 'lucide-react';
@@ -163,6 +164,24 @@ export default async function CategoryPage({
           </div>
         )}
       </div>
+
+      {slug === 'operator' && (
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold mb-2">Workload profiles</h2>
+          <p className="text-sm text-muted-foreground mb-4">
+            These guides show how to use the Service and Datastore contracts. Proposal counts exclude guides.
+          </p>
+          <ul className="space-y-2">
+            {operatorProfileLinks().map(profile => (
+              <li key={profile.url}>
+                <Link href={profile.url} className="text-sm underline underline-offset-4">
+                  {profile.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

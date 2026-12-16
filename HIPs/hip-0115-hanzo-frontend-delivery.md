@@ -483,7 +483,7 @@ Reconciliation breakdown by audit dimension:
    - *Documented exceptions (4):* `HIP-0014`, `HIP-0106`, `HIP-0108` (transitional upstream Platform/Dokploy Node.js runtime explicitly scoped as a non-goal/transitional workload) and `HIP-1252` (committed Vite WebRTC UI wrapping `@livekit/components-react`).
    - *Aligned historical provenance / trackers (4):* `HIP-1111`, `HIP-1121`, `HIP-1125` (predecessor Next.js provenance) and `HIP-1418` (97-app `hanzoai/spa` convergence tracker).
 2. **Canonical `/v1/<svc>` route boundary (stale `/api/*` mandates):**
-   - *Amended (1):* `HIP-0408` (`IAM` CRD `readinessProbe.path` reconciled from `/api/health` to `/healthz` per HIP-0026 and HIP-0119; `HIP-0045` legacy Next.js scaffold also demoted to transitional compatibility).
+   - *Amended (1):* [IAM profile](https://hips.hanzo.ai/docs/hip-0408-iam-crd/) (`IAM` CRD `readinessProbe.path` reconciled from `/api/health` to `/healthz` per HIP-0026 and HIP-0119; `HIP-0045` legacy Next.js scaffold also demoted to transitional compatibility).
    - *Aligned (8):* `HIP-0026`, `HIP-0027`, `HIP-0038`, `HIP-0074`, `HIP-0111`, `HIP-0119`, `HIP-0128`, `HIP-0129` reference `/api/*` exclusively to forbid it, document retired revisions, or note third-party OAuth callback paths.
 3. **Immutable OCI digest pinning (floating `:latest` production tags):**
    - *Amended (11, including `HIP-0038` counted once overall):* `HIP-0015`, `HIP-0033`, `HIP-0038`, `HIP-0043`, `HIP-0049`, `HIP-0053`, `HIP-0054`, `HIP-0060`, `HIP-0061`, `HIP-0068`, and `HIP-0449` reconciled from floating `:latest` production manifests/headers to immutable `<semver>@sha256:<digest>` pins (preserving `:latest` strictly for local development pulls where noted in `HIP-0033` and `HIP-0036`).

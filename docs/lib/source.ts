@@ -3,6 +3,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import vocabulary from '../../vocabulary.json';
 import readingPaths from '../../reading-paths.json';
+import { operatorProfileLinks } from './operator-profiles';
 
 export type Status = keyof typeof vocabulary.status;
 export type Type = keyof typeof vocabulary.type;
@@ -271,7 +272,7 @@ const HIP_CATEGORIES: CategoryMeta[] = [
     range: [400, 499],
     icon: 'server',
     color: 'amber',
-    learnMore: 'Operator HIPs specify one custom resource each: its fields and what the operator reconciles from them.',
+    learnMore: 'Operator HIPs define the shared schemas. Each named workload has its own profile linked from the relevant schema.',
     keyTopics: ['CRDs', 'Operator', 'Reconcile', 'Universe'],
   },
   // Models & Systems (0500-0599)
@@ -486,11 +487,18 @@ export const source = {
           type: 'folder' as const,
           name: cat.name,
           description: cat.shortDesc,
-          children: cat.hips.map(hip => ({
-            type: 'page' as const,
-            name: `HIP-${String(getHIPNumber(hip)).padStart(4, '0')}: ${hip.data.title.substring(0, 40)}${hip.data.title.length > 40 ? '...' : ''}`,
-            url: `/docs/${hip.slug.join('/')}`,
-          })),
+          children: [
+            ...cat.hips.map(hip => ({
+              type: 'page' as const,
+              name: `HIP-${String(getHIPNumber(hip)).padStart(4, '0')}: ${hip.data.title.substring(0, 40)}${hip.data.title.length > 40 ? '...' : ''}`,
+              url: `/docs/${hip.slug.join('/')}`,
+            })),
+            ...(cat.slug === 'operator' ? [{
+              type: 'folder' as const,
+              name: 'Workload profiles',
+              children: operatorProfileLinks(),
+            }] : []),
+          ],
         })),
       ],
     };

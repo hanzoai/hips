@@ -1,5 +1,7 @@
 # Hanzo — Open Intelligence: architecture atlas
 
+> **Historical snapshot.** The proposal numbers, statuses and runtime assessments below describe the original audit. The current catalog lists 0402–0405, 0408–0410 and 0418–0419 as [workload profiles](operator-profiles/) under HIP-0400 and HIP-0401. See the [current index](https://hips.hanzo.ai/docs/) for proposal counts.
+
 Non-normative reading guide and audit snapshot, 2026-12-06. Source: [369-HIP consolidation candidate](https://github.com/hanzoai/hips/pull/95), commit `9987dc3fe3ed7f932c59309484a97e1e55ad3131`, and its generated `hip-reconciliation.json` and `app-catalog.json`. Main at review time indexed 374; this candidate indexes 369 unique IDs. The source branch is unmerged. The atlas introduces no HIP, runtime, repository or public API. Counts reflect the source declarations, not independently reproduced production evidence.
 
 ## First principles
@@ -359,21 +361,21 @@ Native Go Cloud including Base, Rust hanzod supervision, independent isolation, 
 | [HIP-0306](../HIPs/hip-0306-aml-transaction-monitoring.md) | AML Transaction Monitoring, Screening and Case Management | Final | S / — / — | HIP-0201, HIP-0230, HIP-0302 |
 | [HIP-0400](../HIPs/hip-0400-service-crd.md) | Service CRD | Final | — / — / S | — |
 | [HIP-0401](../HIPs/hip-0401-datastore-crd.md) | Datastore CRD | Final | — / — / S | — |
-| [HIP-0402](../HIPs/hip-0402-sql-crd.md) | SQL CRD | Final | — / — / S | — |
-| [HIP-0403](../HIPs/hip-0403-kv-crd.md) | KV CRD | Final | — / — / S | — |
-| [HIP-0404](../HIPs/hip-0404-docdb-crd.md) | DocDB CRD | Final | — / — / P | — |
-| [HIP-0405](../HIPs/hip-0405-s3-crd.md) | S3 CRD | Final | — / — / P | — |
+| [HIP-0402](operator-profiles/hip-0402-sql-crd.md) | SQL CRD | Final | — / — / S | — |
+| [HIP-0403](operator-profiles/hip-0403-kv-crd.md) | KV CRD | Final | — / — / S | — |
+| [HIP-0404](operator-profiles/hip-0404-docdb-crd.md) | DocDB CRD | Final | — / — / P | — |
+| [HIP-0405](operator-profiles/hip-0405-s3-crd.md) | S3 CRD | Final | — / — / P | — |
 | [HIP-0406](../HIPs/hip-0406-dns-crd.md) | DNS CRD | Final | — / — / P | — |
 | [HIP-0407](../HIPs/hip-0407-base-crd.md) | Base CRD | Final | — / — / P | — |
-| [HIP-0408](../HIPs/hip-0408-iam-crd.md) | IAM CRD | Final | — / — / P | — |
-| [HIP-0409](../HIPs/hip-0409-kms-crd.md) | KMS CRD | Final | — / — / P | — |
-| [HIP-0410](../HIPs/hip-0410-llm-crd.md) | LLM CRD | Final | — / — / P | — |
+| [HIP-0408](operator-profiles/hip-0408-iam-crd.md) | IAM CRD | Final | — / — / P | — |
+| [HIP-0409](operator-profiles/hip-0409-kms-crd.md) | KMS CRD | Final | — / — / P | — |
+| [HIP-0410](operator-profiles/hip-0410-llm-crd.md) | LLM CRD | Final | — / — / P | — |
 | [HIP-0411](../HIPs/hip-0411-ingress-crd.md) | Ingress CRD | Final | — / — / S | — |
 | [HIP-0412](../HIPs/hip-0412-gateway-crd.md) | Gateway CRD | Final | P / — / P | — |
 | [HIP-0413](../HIPs/hip-0413-mpc-crd.md) | MPC CRD | Final | — / — / P | — |
 | [HIP-0414](../HIPs/hip-0414-network-crd.md) | Network CRD | Final | P / — / P | — |
-| [HIP-0418](../HIPs/hip-0418-indexer-crd.md) | Indexer CRD | Final | P / — / P | — |
-| [HIP-0419](../HIPs/hip-0419-explorer-crd.md) | Explorer CRD | Final | P / — / P | — |
+| [HIP-0418](operator-profiles/hip-0418-indexer-crd.md) | Indexer CRD | Final | P / — / P | — |
+| [HIP-0419](operator-profiles/hip-0419-explorer-crd.md) | Explorer CRD | Final | P / — / P | — |
 | [HIP-0512](../HIPs/hip-0512-experiment-the-evidence-plane.md) | Experiment — The Evidence Plane | Final | P / — / — | HIP-0111, HIP-0119, HIP-0129 |
 | [HIP-0519](../HIPs/hip-0519-one-identity-boundary.md) | One Identity Boundary | Final | S / — / — | HIP-0026 |
 | [HIP-0520](../HIPs/hip-0520-serving-topology.md) | Serving Topology — Three Tiers, Horizontally Scalable, Pinned Per Entity | Final | P / — / — | HIP-0519 |

@@ -6,7 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-11-25
-requires: HIP-0000, HIP-0111, HIP-0119, HIP-0132, HIP-0139, HIP-0300, HIP-0401, HIP-0402, HIP-0403, HIP-1001, HIP-1103, HIP-1190, HIP-1220, HIP-1240, HIP-1332
+requires: HIP-0000, HIP-0111, HIP-0119, HIP-0132, HIP-0139, HIP-0300, HIP-0401, HIP-1001, HIP-1103, HIP-1190, HIP-1220, HIP-1240, HIP-1324, HIP-1332
 ---
 
 # HIP-1405: Hanzo Unified Global Analytics
@@ -19,7 +19,7 @@ This HIP specifies **Hanzo Unified Global Analytics**, the canonical analytical 
 
 ### 1. Why Operational Fan-Out Fails at Scale
 
-Hanzo isolates transactional tenant state — billing books, double-entry ledgers (HIP-1001), subscriptions, invoices, and customer balances (HIP-1220) — in per-organization schemas on Hanzo SQL (PostgreSQL, HIP-0402). Per-schema isolation is the right design for transactional consistency, tenant blast-radius containment, and point-in-time operational queries scoped to a single organization.
+Hanzo isolates transactional tenant state — billing books, double-entry ledgers (HIP-1001), subscriptions, invoices, and customer balances (HIP-1220) — in per-organization schemas on Hanzo SQL (PostgreSQL, HIP-0401). Per-schema isolation is the right design for transactional consistency, tenant blast-radius containment, and point-in-time operational queries scoped to a single organization.
 
 It is fundamentally the wrong substrate for fleet-wide analytics. Computing global KPIs by fanning out across per-org schemas (`MemoLedger` fleet folds) executes $O(N_{\text{orgs}} \times K_{\text{RPCs}})$ transactional round-trips per refresh:
 
@@ -28,7 +28,7 @@ It is fundamentally the wrong substrate for fleet-wide analytics. Computing glob
 
 ### 2. Why Caching and Vertical Headroom Cannot Fix It
 
-Adding caching in Hanzo KV (Valkey, HIP-0403) or provisioning larger SQL instances treats symptoms rather than the complexity class:
+Adding caching in Hanzo KV (Valkey, HIP-1324) or provisioning larger SQL instances treats symptoms rather than the complexity class:
 
 - **Cache misses and stampedes**: Cold starts, pod restarts, TTL expiry, and cache eviction still trigger $O(N_{\text{orgs}})$ refold storms against operational databases.
 - **Unindexed slicing**: Pre-cached global blobs cannot answer arbitrary filters or breakdowns (by plan, SKU, currency, model, upstream provider, region, cohort, or custom time range) without falling back to full scans.
@@ -53,7 +53,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted 
                      | ACID Tx + Outbox / CDC              | Append-Only Stream
                      v                                     v
 +--------------------+------------------+   +--------------+------------------+
-|  Hanzo SQL (PostgreSQL, HIP-0402)     |   |  Existing Raw Streams           |
+|  Hanzo SQL (PostgreSQL, HIP-0401)     |   |  Existing Raw Streams           |
 |  Authoritative transactional books,   |   |  event.* (1.77B+ rows)          |
 |  per-org schemas, analytics_outbox    |   |  hanzo.cloud_usage              |
 +--------------------+------------------+   |  hanzo.compute_samples          |
@@ -70,7 +70,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted 
                       | Constant-Cost Reads             | Optional Hot Cache
                       v                                 v
 +---------------------+------------------+   +----------+---------------------+
-|  Hanzo Cloud API (`hanzoai/cloud`)     |<->|  Hanzo KV (Valkey, HIP-0403)   |
+|  Hanzo Cloud API (`hanzoai/cloud`)     |<->|  Hanzo KV (Valkey, HIP-1324)   |
 |  IAM Authz · Planner · Budgets         |   |  Optional snapshot cache,      |
 |  /v1/analytics/* · Coalesced SSE Hubs  |   |  SSE pub/sub coordination,     |
 |  Unified MCP Tools (HIP-0300)          |   |  rate-limit & watermark hints  |
@@ -88,9 +88,9 @@ Each layer has strict, non-overlapping responsibilities:
 
 | Layer | Technology / Spec | Authoritative Role | Normative Prohibitions |
 | :--- | :--- | :--- | :--- |
-| **Transactional Plane** | Hanzo SQL (PostgreSQL, HIP-0402) | Authoritative system of record for checkout, double-entry ledger postings, subscriptions, invoices, IAM, and provisioning. Emits durable outbox/CDC records. | MUST NOT serve fleet-wide analytical fan-out queries or cross-org dashboard rollups. |
+| **Transactional Plane** | Hanzo SQL (PostgreSQL, HIP-0401) | Authoritative system of record for checkout, double-entry ledger postings, subscriptions, invoices, IAM, and provisioning. Emits durable outbox/CDC records. | MUST NOT serve fleet-wide analytical fan-out queries or cross-org dashboard rollups. |
 | **Analytical Read Plane** | Hanzo Datastore (ClickHouse, HIP-0401) | Canonical store for `analytics.*` catalog, watermarks, conformed dimensions, append-only facts, latest-state projections, streaming MVs, rollups, and serving views. | MUST NOT duplicate historical raw rows already stored in `event.*`, `hanzo.cloud_usage`, `hanzo.compute_samples`, or `insights.*`. |
-| **Acceleration & Coordination** | Hanzo KV (Valkey, HIP-0403) | Optional low-latency snapshot cache, cross-replica SSE pub/sub bus, single-flight locks, and rate-limit counters. | MUST NOT be a system of record. Cold or unavailable KV MUST NEVER cause errors, incorrect totals, or fallback to SQL fan-out. |
+| **Acceleration & Coordination** | Hanzo KV (Valkey, HIP-1324) | Optional low-latency snapshot cache, cross-replica SSE pub/sub bus, single-flight locks, and rate-limit counters. | MUST NOT be a system of record. Cold or unavailable KV MUST NEVER cause errors, incorrect totals, or fallback to SQL fan-out. |
 | **Serving & Governance API** | Hanzo Cloud API (`hanzoai/cloud`) | IAM authentication & tenant authorization (HIP-0111), declarative query planning, cardinality/cost/timeout enforcement, `/v1/analytics/*` HTTP + SSE hubs, and Unified MCP tool serving (HIP-0300). | MUST NOT accept raw arbitrary SQL from untrusted clients or bots; MUST NOT trust client-supplied `org_id` without IAM verification. |
 | **Presentation & Consumers** | Frontends & Bot Workforce | Scope selection, visualization, coalesced SSE consumption with tab-visibility pause and `?since_version=` resync, and explicit freshness/stale banners. | MUST NOT run fixed-interval polling against analytics endpoints when `/v1/analytics/stream` is available. |
 
@@ -646,8 +646,8 @@ Merged implementation artifacts: Hanzo Cloud analytics plane & Phase II L3 quali
 - [HIP-0139](./hip-0139-capability.md) — One Capability, Nine Projections
 - [HIP-0300](./hip-0300-unified-mcp.md) — Unified MCP — One Endpoint, and Local Servers That Forward to It
 - [HIP-0401](./hip-0401-datastore-crd.md) — Datastore CRD
-- [HIP-0402](./hip-0402-sql-crd.md) — SQL CRD
-- [HIP-0403](./hip-0403-kv-crd.md) — KV CRD
+- [SQL profile](https://hips.hanzo.ai/docs/hip-0402-sql-crd/)
+- [KV profile](https://hips.hanzo.ai/docs/hip-0403-kv-crd/)
 - [HIP-1001](./hip-1001-ledger-double-entry-ledger.md) — Ledger — The Double-Entry Ledger
 - [HIP-1103](./hip-1103-audit-tamper-evident-trail.md) — Audit Tamper-Evident Trail
 - [HIP-1190](./hip-1190-event-product-analytics.md) — Event — The Product Analytics Plane

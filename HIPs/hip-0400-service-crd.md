@@ -95,7 +95,13 @@ Invariant: `env`, `envFrom`, `volumes`, `volumeMounts` must round-trip from CR t
 
 ### Related services
 
-Every facade Kind (`IAM`, `KMS`, `LLM`, `Indexer`, `Explorer`) delegates to the `Service` reconciler. The vast majority of CRs in `~/work/hanzo/universe/infra/k8s/hanzo-operator/crs/` are `Service`-shaped.
+The operator reuses `ServiceSpec` for these workload profiles. The resource kind or App role identifies the workload. Check the installed controller before relying on a standalone watcher.
+
+- [IAM profile](https://hips.hanzo.ai/docs/hip-0408-iam-crd/)
+- [KMS profile](https://hips.hanzo.ai/docs/hip-0409-kms-crd/)
+- [LLM profile](https://hips.hanzo.ai/docs/hip-0410-llm-crd/)
+- [Indexer profile](https://hips.hanzo.ai/docs/hip-0418-indexer-crd/)
+- [Explorer profile](https://hips.hanzo.ai/docs/hip-0419-explorer-crd/)
 
 ## Status
 

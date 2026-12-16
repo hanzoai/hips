@@ -9,6 +9,7 @@ Join [Hanzo Discord](https://discord.gg/XthHQQj) (`#hips` and `#docs`) to discus
 ## Writing a HIP
 
 1. **One thing we build → one public repo → one HIP.** Before starting a new proposal, check [hips.hanzo.ai](https://hips.hanzo.ai) (`HIPs/`) to see if a HIP already covers the capability or subsystem. If one exists, update that HIP rather than duplicating it.
+   A HIP owns one independently testable contract. If a proposal only selects a role, uses existing fields or gives an example, keep it as a separate guide linked from the owning HIP. Separate contracts may evolve independently even when they share a runtime. When consolidating duplicates, reserve the retired number in `spent.json`, preserve the old URL, repair dependencies and regenerate the catalog. Never combine independent rules to meet a count.
 2. **Copy the template:**
    ```bash
    cp docs/templates/hip-template.md HIPs/hip-<NNNN>-<slug>.md

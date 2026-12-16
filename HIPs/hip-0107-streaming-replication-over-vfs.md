@@ -363,7 +363,7 @@ follows the phases below.
 - HIP-0302 — Hanzo Replicate: Encrypted SQLite + ZapDB Durability
   for Base Services (the predecessor for the SQLite/ZapDB substrate;
   HIP-0107 adds the unified pipeline on top — HIP-0302 stays Final)
-- HIP-0405 — S3 CRD (the `hanzoai/s3` workload behind the `s3://`
+- [S3 profile](https://hips.hanzo.ai/docs/hip-0405-s3-crd/) (the `hanzoai/s3` workload behind the `s3://`
   sink this pipeline writes to in production)
 - Reference implementations:
   - `~/work/hanzo/ha` (SHIPPED) — `github.com/hanzoai/ha`, HRW single-writer

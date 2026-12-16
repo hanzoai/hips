@@ -8,7 +8,7 @@ status: Draft
 implementation-go: partial
 implementation-rust: partial
 created: 2026-12-15
-requires: HIP-0001, HIP-0020, HIP-0068, HIP-0117, HIP-0119, HIP-0120, HIP-0125, HIP-0128, HIP-0132, HIP-0135, HIP-0401, HIP-0402, HIP-0403, HIP-0405, HIP-0520, HIP-1165, HIP-1232, HIP-1240, HIP-1324, HIP-1341, HIP-1479
+requires: HIP-0001, HIP-0020, HIP-0068, HIP-0117, HIP-0119, HIP-0120, HIP-0125, HIP-0128, HIP-0132, HIP-0135, HIP-0401, HIP-0520, HIP-1165, HIP-1232, HIP-1240, HIP-1324, HIP-1341, HIP-1479
 ---
 
 # HIP-1482: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts
@@ -31,7 +31,7 @@ Four operational and protocol gaps remained across those specifications:
 
 1. **Fragmented coordination and unsafe promotion paths**: Running independent leader election per dataservice (one quorum for Kubernetes, another for SQL, another for KV, another for S3) multiplies disk `fsync` contention and allows stale primaries to accept mutations after network partitions. Treating a bare TCP or TLS response as writer authority permits a standby or partitioned node to renew a lease it does not own.
 2. **Conflation of infrastructure quorum with BFT validator quorum**: Operators routinely assume that a three-host HA cluster providing $N - 1$ survival for SQL, KV, and Ingress also provides $N - 1$ survival for a four-validator BFT chain. In fact, placing four $3/4$-quorum validators on three physical hosts forces one host to carry two validators, causing a total chain halt when that single host fails.
-3. **Incomplete dataservice HA contracts**: While CRDs exist for SQL ([HIP-0402](./hip-0402-sql-crd.md)), KV ([HIP-0403](./hip-0403-kv-crd.md)), Datastore ([HIP-0401](./hip-0401-datastore-crd.md)), S3 ([HIP-0405](./hip-0405-s3-crd.md)), and Git hosting ([HIP-1232](./hip-1232-git-repository-hosting.md)), no single normative specification defined the uniform primary-verification probe, fencing enforcement boundary, heterogeneous-architecture replication rule, and fail-closed behavior across all five stateful planes.
+3. **Incomplete dataservice HA contracts**: While CRDs exist for SQL ([SQL profile](https://hips.hanzo.ai/docs/hip-0402-sql-crd/)), KV ([KV profile](https://hips.hanzo.ai/docs/hip-0403-kv-crd/)), Datastore ([HIP-0401](./hip-0401-datastore-crd.md)), S3 ([S3 profile](https://hips.hanzo.ai/docs/hip-0405-s3-crd/)), and Git hosting ([HIP-1232](./hip-1232-git-repository-hosting.md)), no single normative specification defined the uniform primary-verification probe, fencing enforcement boundary, heterogeneous-architecture replication rule, and fail-closed behavior across all five stateful planes.
 4. **Missing off-chain-to-on-chain compute receipt bridge**: [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) defines the 274-byte A-chain attestation record (`lux/poai/record/v2`) and on-chain settlement, while [HIP-1240](./hip-1240-o11y-the-observability-plane.md) defines the `event.*` telemetry store. No normative schema linked raw O11y inference/compute telemetry to ML-DSA-65-signed receipts, replay protection, Merkle epoch commitments, and idempotent settlement.
 
 This HIP closes all four gaps under one public, reproducible standard.
@@ -227,10 +227,10 @@ Every stateful Hanzo dataservice MUST conform to the common HA contract matrix b
 
 | Dataservice | Canonical Repo & CRD | Primary Verification Probe (Local, Authenticated) | Replication & Arch Rule | Write Fencing Mechanism | Quorum-Loss Behavior |
 |---|---|---|---|---|---|
-| **SQL** | `hanzoai/sql` ([HIP-0402](./hip-0402-sql-crd.md)) | `SELECT pg_is_in_recovery()` returns `false` | Physical WAL streaming for homogeneous arch; logical replication (or homogeneous pool) across mixed `x86_64`/`arm64` | Ingress RW `quasarHA` fence + `default_transaction_read_only = on` on demotion + `hanzo_ha_epoch` check | RW fails closed (`503`/disconnect); RO serves only if policy allows |
-| **KV** | `hanzoai/kv` ([HIP-0403](./hip-0403-kv-crd.md), [HIP-1324](./hip-1324-kv-buckets-of-versioned-values.md)) | `ROLE` returns `master` | Primary-to-replica streaming + AOF (`appendonly yes`); `min-replicas-to-write 1` in HA | Ingress KV `quasarHA` fence + `REPLICAOF` demotion on lease expiry; Sentinel advisory only | Primary halts writes on lease loss or replica shortage; Ingress closes RW |
+| **SQL** | `hanzoai/sql` ([SQL profile](https://hips.hanzo.ai/docs/hip-0402-sql-crd/)) | `SELECT pg_is_in_recovery()` returns `false` | Physical WAL streaming for homogeneous arch; logical replication (or homogeneous pool) across mixed `x86_64`/`arm64` | Ingress RW `quasarHA` fence + `default_transaction_read_only = on` on demotion + `hanzo_ha_epoch` check | RW fails closed (`503`/disconnect); RO serves only if policy allows |
+| **KV** | `hanzoai/kv` ([KV profile](https://hips.hanzo.ai/docs/hip-0403-kv-crd/), [HIP-1324](./hip-1324-kv-buckets-of-versioned-values.md)) | `ROLE` returns `master` | Primary-to-replica streaming + AOF (`appendonly yes`); `min-replicas-to-write 1` in HA | Ingress KV `quasarHA` fence + `REPLICAOF` demotion on lease expiry; Sentinel advisory only | Primary halts writes on lease loss or replica shortage; Ingress closes RW |
 | **Datastore** | `hanzoai/datastore` ([HIP-0401](./hip-0401-datastore-crd.md), [HIP-1240](./hip-1240-o11y-the-observability-plane.md)) | Local replica health + Keeper/Quasar session active | Replicated columnar tables coordinated by shared Quasar metadata; `insert_quorum >= 2` in HA | Idempotent block deduplication keyed on `(event_id, epoch)` + Quasar metadata lock | New quorum inserts fail closed; local O11y ingest spools durably for replay |
-| **S3** | `hanzoai/s3` ([HIP-0405](./hip-0405-s3-crd.md), [HIP-1165](./hip-1165-s3-buckets-and-objects.md)) | Local volume/filer health + fenced SQL/Quasar metadata check | Cross-domain volume replication (min 2 failure domains, e.g. rack-aware `010` or erasure coding) + quorum master | Conditional object CAS (`If-Match` / `If-None-Match` / generation match) for WAL/lease fences | Writes fail closed if replication quorum or metadata lease unavailable |
+| **S3** | `hanzoai/s3` ([S3 profile](https://hips.hanzo.ai/docs/hip-0405-s3-crd/), [HIP-1165](./hip-1165-s3-buckets-and-objects.md)) | Local volume/filer health + fenced SQL/Quasar metadata check | Cross-domain volume replication (min 2 failure domains, e.g. rack-aware `010` or erasure coding) + quorum master | Conditional object CAS (`If-Match` / `If-None-Match` / generation match) for WAL/lease fences | Writes fail closed if replication quorum or metadata lease unavailable |
 | **Git** | `hanzoai/git` ([HIP-1232](./hip-1232-git-repository-hosting.md)) | Fenced SQL primary + active repo writer lease (`git` domain) | Metadata in fenced `hanzoai/sql`; LFS/packages in replicated `hanzoai/s3`; ref+packfile sync or fenced `hanzoai/disk` | Pre-receive hook verifies active `epoch` before updating any ref; single writer per repository | `git-receive-pack` (push) fails closed (`503`); `git-upload-pack` (clone) MAY remain read-only |
 
 #### 3.1 SQL HA Contract (`hanzoai/sql`)
@@ -439,9 +439,9 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - [HIP-0135](./hip-0135-what-is-public.md) — What Is Public
 - [HIP-0302](./hip-0302-encrypted-sqlite-replication-standard.md) — Encrypted SQLite Replication Standard
 - [HIP-0401](./hip-0401-datastore-crd.md) — Datastore CRD
-- [HIP-0402](./hip-0402-sql-crd.md) — SQL CRD
-- [HIP-0403](./hip-0403-kv-crd.md) — KV CRD
-- [HIP-0405](./hip-0405-s3-crd.md) — S3 CRD
+- [SQL profile](https://hips.hanzo.ai/docs/hip-0402-sql-crd/)
+- [KV profile](https://hips.hanzo.ai/docs/hip-0403-kv-crd/)
+- [S3 profile](https://hips.hanzo.ai/docs/hip-0405-s3-crd/)
 - [HIP-0520](./hip-0520-serving-topology.md) — Serving Topology
 - [HIP-1165](./hip-1165-s3-buckets-and-objects.md) — S3 Buckets and Objects
 - [HIP-1232](./hip-1232-git-repository-hosting.md) — Git Repository Hosting

@@ -15,7 +15,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `Datastore` CRD models a stateful workload with persistent storage. It is the canonical primitive backing Hanzo Datastore (`hanzoai/datastore`). Type-routed siblings — `SQL`, `KV`, `DocDB`, `S3` — are thin facades that delegate to the same reconciler with a `spec.type` discriminator. The operator materializes a `StatefulSet`, headless and ClusterIP `Service`s, `PersistentVolumeClaim` templates, and `KMSSecret` references.
+The `Datastore` CRD models a stateful workload with persistent storage. It is the canonical primitive backing Hanzo Datastore (`hanzoai/datastore`). The resource kind or App role selects the engine. Each stateful profile reuses the same storage and reconciliation contract. The operator materializes a `StatefulSet`, headless and ClusterIP `Service`s, `PersistentVolumeClaim` templates, and `KMSSecret` references.
 
 ## Specification
 
@@ -27,7 +27,6 @@ The `Datastore` CRD models a stateful workload with persistent storage. It is th
 
 | Field | Type | Description |
 |---|---|---|
-| `type` | string | `datastore`, `postgresql`, `valkey`, `docdb`, `minio` |
 | `image` | ImageSpec | repository, tag, pullPolicy |
 | `replicas` | int | StatefulSet replica count |
 | `storage` | StorageSpec | storageClassName, size, retentionPolicy |
@@ -52,7 +51,6 @@ metadata:
   name: datastore
   namespace: hanzo
 spec:
-  type: datastore
   image:
     repository: ghcr.io/hanzoai/datastore
     tag: "26"
@@ -79,6 +77,12 @@ spec:
 
 ### Related services
 
+Select the relevant profile for its engine, resource identity and verification steps. The SQL and KV controllers also handle their standalone kinds.
+
+- [SQL profile](https://hips.hanzo.ai/docs/hip-0402-sql-crd/)
+- [KV profile](https://hips.hanzo.ai/docs/hip-0403-kv-crd/)
+- [DocDB profile](https://hips.hanzo.ai/docs/hip-0404-docdb-crd/)
+- [S3 profile](https://hips.hanzo.ai/docs/hip-0405-s3-crd/)
 
 ## Status
 

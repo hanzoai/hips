@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Validate (and optionally regenerate) the HIP-1484 / LP-0180 / ZIP-0821
-9-environment genesis network registry and multi-client normative test vectors.
+nine-environment supplemental fixtures and multi-client test vectors.
+
+Requires jsonschema with Draft 2020-12 support. No client is executed here.
 
 Usage:
     python3 scripts/validate-multi-client-schemas.py             # strict check
@@ -36,7 +38,7 @@ def from_hex(s: str) -> bytes:
     return bytes.fromhex(s[2:])
 
 
-# Canonical 9-environment genesis definitions sourced from:
+# Fixture sources only. Compare against reviewed LP-0045 bindings independently.
 # - luxfi/genesis (configs/{mainnet,testnet,devnet}/{network,cchain}.json)
 # - hanzoai/node (chain/genesis/{mainnet,testnet,devnet}.json)
 # - zooai/universe (configs/genesis/{mainnet,testnet,devnet}/genesis.json)
@@ -765,24 +767,15 @@ def build_vectors(registry: dict[str, Any]) -> dict[str, Any]:
     ]
 
     # 10. 27-cell conformance matrix ({go, rust, cpp} x {lux, hanzo, zoo} x {mainnet, testnet, devnet})
-    daemon_map = {
-        ("go", "lux"): "luxd",
-        ("go", "hanzo"): "hanzod-go",
-        ("go", "zoo"): "zood",
-        ("rust", "lux"): "luxd-rs",
-        ("rust", "hanzo"): "hanzod",
-        ("rust", "zoo"): "zood-rs",
-        ("cpp", "lux"): "luxd-cpp",
-        ("cpp", "hanzo"): "hanzod-cpp",
-        ("cpp", "zoo"): "zood-cpp",
-    }
+    # The same binary targets all nine environments. Keep the tuple order and
+    # cell IDs stable. Mixed quorum and migration belong to the integration run.
+    daemon_map = {"go": "luxd", "rust": "hanzod", "cpp": "zood"}
     required_gates = [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
         "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration",
     ]
     cells = []
     idx = 0
@@ -791,7 +784,7 @@ def build_vectors(registry: dict[str, Any]) -> dict[str, Any]:
             for env in ("mainnet", "testnet", "devnet"):
                 idx += 1
                 net_key = f"{family}-{env}"
-                daemon = daemon_map[(runtime, family)]
+                daemon = daemon_map[runtime]
                 cells.append({
                     "cellId": f"cell-{idx:02d}",
                     "runtime": runtime,
@@ -806,7 +799,7 @@ def build_vectors(registry: dict[str, Any]) -> dict[str, Any]:
                 })
 
     return {
-        "schemaVersion": "1.0.0",
+        "schemaVersion": "2.0.0",
         "spec": {"hip": "HIP-1484", "lp": "LP-0180", "zip": "ZIP-0821"},
         "hashAlgorithm": "SHA3-256",
         "domainSeparationVectors": domain_vectors,
@@ -821,6 +814,11 @@ def build_vectors(registry: dict[str, Any]) -> dict[str, Any]:
             "rejectedEquivocations": rejected_equivocations,
         },
         "mixedClientQuorumTopologies": quorum_topologies,
+        "requiredIntegrationGates": [
+            "mixed-client-quasar-consensus-and-anti-equivocation-migration",
+            "simultaneous-nine-environment-isolation",
+            "directed-snapshot-transfers"
+        ],
         "conformanceMatrix27Cells": cells,
     }
 
@@ -828,9 +826,8 @@ def build_vectors(registry: dict[str, Any]) -> dict[str, Any]:
 def validate_json_schema(schema_path: pathlib.Path, data: dict[str, Any]) -> None:
     try:
         import jsonschema
-    except ImportError:
-        print(f"warning: jsonschema not installed; skipping JSON Schema Draft 2020-12 check for {schema_path.name}", file=sys.stderr)
-        return
+    except ImportError as exc:
+        raise SystemExit("jsonschema with Draft 2020-12 support is required") from exc
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(schema)
     validator = jsonschema.Draft202012Validator(schema)
@@ -918,6 +915,9 @@ def check_invariants(networks: dict[str, Any], vectors: dict[str, Any]) -> None:
 
     # 27-cell Cartesian product completeness check
     cells = vectors["conformanceMatrix27Cells"]
+    expected = build_vectors(networks)
+    assert cells == expected["conformanceMatrix27Cells"], "noncanonical cell binding"
+    assert vectors["requiredIntegrationGates"] == expected["requiredIntegrationGates"]
     assert len(cells) == 27
     tuples = {(c["runtime"], c["family"], c["environment"]) for c in cells}
     expected_tuples = {
@@ -927,12 +927,28 @@ def check_invariants(networks: dict[str, Any], vectors: dict[str, Any]) -> None:
         for env in ("mainnet", "testnet", "devnet")
     }
     assert tuples == expected_tuples, "27-cell matrix incomplete"
+    assert {c["cellId"] for c in cells} == {f"cell-{i:02d}" for i in range(1, 28)}
+    for cell in cells:
+        expected_command = (
+            f"{cell['daemonBinary']} run --network {cell['family']}"
+            f" --environment {cell['environment']}"
+        )
+        assert cell["cliCommand"] == expected_command, cell["cellId"]
+        assert cell["networkIdKey"] == f"{cell['family']}-{cell['environment']}"
+        assert cell["isolatedDataDir"] == f"<data-dir>/{cell['family']}/{cell['environment']}"
 
 
 def main() -> int:
+    if not __debug__:
+        raise SystemExit("fixture checks require Python assertions enabled")
+    if sys.argv[1:] not in ([], ["--generate"]):
+        raise SystemExit("usage: validate-multi-client-schemas.py [--generate]")
     if "--generate" in sys.argv:
         networks = build_networks_registry()
         vectors = build_vectors(networks)
+        validate_json_schema(NETWORKS_SCHEMA, networks)
+        validate_json_schema(VECTORS_SCHEMA, vectors)
+        check_invariants(networks, vectors)
         NETWORKS_DATA.write_text(json.dumps(networks, indent=2) + "\n", encoding="utf-8")
         VECTORS_DATA.write_text(json.dumps(vectors, indent=2) + "\n", encoding="utf-8")
         print(f"generated {NETWORKS_DATA.relative_to(REPO)} and {VECTORS_DATA.relative_to(REPO)}")
@@ -947,7 +963,7 @@ def main() -> int:
         f"{len(vectors['finalityVoteVectors'])} LP-0117 finality vectors, "
         f"{len(vectors['vmAbiV1Vectors'])} hanzo_vm_abi_v1 vectors, "
         f"{len(vectors['snapshotParityVectors'])} snapshot parity vectors, "
-        f"27 conformance cells verified"
+        f"27 target definitions verified (no runtime qualification)"
     )
     return 0
 

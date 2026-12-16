@@ -1,5 +1,7 @@
 # Implementation audit — Go, C++ and Rust against the HIP corpus
 
+> **Historical snapshot.** The proposal numbers, statuses and runtime assessments below describe the original audit. The current catalog lists 0402–0405, 0408–0410 and 0418–0419 as [workload profiles](../operator-profiles/) under HIP-0400 and HIP-0401. See the [current index](https://hips.hanzo.ai/docs/) for proposal counts.
+
 Where each proposal's `implementation-go`, `implementation-cpp` and
 `implementation-rust` would come from. One row per assessed HIP in
 `.audit-runtimes.tsv`:

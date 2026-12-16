@@ -18,10 +18,11 @@
     "snapshotParityVectors",
     "validatorMigrationVectors",
     "mixedClientQuorumTopologies",
+    "requiredIntegrationGates",
     "conformanceMatrix27Cells"
   ],
   "properties": {
-    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "schemaVersion": { "type": "string", "const": "2.0.0" },
     "spec": {
       "type": "object",
       "additionalProperties": false,
@@ -377,6 +378,14 @@
         }
       }
     },
+    "requiredIntegrationGates": {
+      "type": "array",
+      "const": [
+        "mixed-client-quasar-consensus-and-anti-equivocation-migration",
+        "simultaneous-nine-environment-isolation",
+        "directed-snapshot-transfers"
+      ]
+    },
     "conformanceMatrix27Cells": {
       "type": "array",
       "minItems": 27,
@@ -396,6 +405,11 @@
           "isolatedDataDir",
           "requiredGates"
         ],
+        "oneOf": [
+          { "properties": { "runtime": { "const": "go" }, "daemonBinary": { "const": "luxd" } } },
+          { "properties": { "runtime": { "const": "rust" }, "daemonBinary": { "const": "hanzod" } } },
+          { "properties": { "runtime": { "const": "cpp" }, "daemonBinary": { "const": "zood" } } }
+        ],
         "properties": {
           "cellId": { "type": "string", "pattern": "^cell-(0[1-9]|1[0-9]|2[0-7])$" },
           "runtime": { "type": "string", "enum": ["go", "rust", "cpp"] },
@@ -409,7 +423,17 @@
           "requiredGates": {
             "type": "array",
             "minItems": 5,
-            "items": { "type": "string" }
+            "maxItems": 5,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "genesis-digest-and-block0-state-root",
+                "domain-separation-and-cross-network-replay-rejection",
+                "deterministic-execution-and-lp0117-vote-parity",
+                "vm-abi-v1-and-wasm-determinism-suite",
+                "cross-client-snapshot-export-import-parity"
+              ]
+            }
           }
         }
       }

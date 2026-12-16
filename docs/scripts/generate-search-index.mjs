@@ -57,6 +57,20 @@ function main() {
     }
   }
 
+  // Operator profiles keep their original URLs and can be found by their former number.
+  const profiles = path.join(process.cwd(), 'operator-profiles');
+  for (const file of fs.readdirSync(profiles).sort()) {
+    if (!/^hip-\d{4}-[a-z0-9-]+-crd\.md$/.test(file)) continue;
+    const id = file.slice(0, -3);
+    const [heading, ...body] = fs.readFileSync(path.join(profiles, file), 'utf8').split('\n');
+    index.push({
+      id, url: `/docs/${id}`, title: heading.replace(/^# /, ''),
+      description: `Operator guide · formerly HIP-${id.slice(4, 8)}`,
+      content: body.join('\n').slice(0, 500),
+      structuredData: { hip: null, status: '', type: 'Guide', category: 'Operator', tags: [] },
+    });
+  }
+
   // Sort by HIP number
   index.sort((a, b) => (a.structuredData.hip || 9999) - (b.structuredData.hip || 9999));
 

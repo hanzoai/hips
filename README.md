@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 55 | 4 | 171 |
-| C++ | 1 | 4 | 0 | 373 |
-| Rust | 10 | 34 | 1 | 333 |
+| Go | 148 | 53 | 4 | 164 |
+| C++ | 1 | 4 | 0 | 364 |
+| Rust | 8 | 27 | 1 | 333 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -154,21 +154,12 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0306](./HIPs/hip-0306-aml-transaction-monitoring.md) | AML Transaction Monitoring, Screening and Case Manag... | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0400](./HIPs/hip-0400-service-crd.md) | Service CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0401](./HIPs/hip-0401-datastore-crd.md) | Datastore CRD | Standards Track | Operator | Final | - | - | shipped |
-| [HIP-0402](./HIPs/hip-0402-sql-crd.md) | SQL CRD | Standards Track | Operator | Final | - | - | shipped |
-| [HIP-0403](./HIPs/hip-0403-kv-crd.md) | KV CRD | Standards Track | Operator | Final | - | - | shipped |
-| [HIP-0404](./HIPs/hip-0404-docdb-crd.md) | DocDB CRD | Standards Track | Operator | Final | - | - | partial |
-| [HIP-0405](./HIPs/hip-0405-s3-crd.md) | S3 CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0406](./HIPs/hip-0406-dns-crd.md) | DNS CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0407](./HIPs/hip-0407-base-crd.md) | Base CRD | Standards Track | Operator | Final | - | - | partial |
-| [HIP-0408](./HIPs/hip-0408-iam-crd.md) | IAM CRD | Standards Track | Operator | Final | - | - | partial |
-| [HIP-0409](./HIPs/hip-0409-kms-crd.md) | KMS CRD | Standards Track | Operator | Final | - | - | partial |
-| [HIP-0410](./HIPs/hip-0410-llm-crd.md) | LLM CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0411](./HIPs/hip-0411-ingress-crd.md) | Ingress CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0412](./HIPs/hip-0412-gateway-crd.md) | Gateway CRD | Standards Track | Operator | Final | partial | - | partial |
 | [HIP-0413](./HIPs/hip-0413-mpc-crd.md) | MPC CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0414](./HIPs/hip-0414-network-crd.md) | Network CRD | Standards Track | Operator | Final | partial | - | partial |
-| [HIP-0418](./HIPs/hip-0418-indexer-crd.md) | Indexer CRD | Standards Track | Operator | Final | partial | - | partial |
-| [HIP-0419](./HIPs/hip-0419-explorer-crd.md) | Explorer CRD | Standards Track | Operator | Final | partial | - | partial |
 | [HIP-0449](./HIPs/hip-0449-hanzo-login.md) | hanzo-login | Informational | Application | Final | - | - | - |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | Unified Cross-Platform Design System | Standards Track | Interface | Final | - | - | - |
 | [HIP-0506](./HIPs/hip-0506-hanzo-studio-agentic-creative-runtime.md) | Hanzo Studio — Agentic Multi-Modal Creative Runtime | Standards Track | Application | Final | - | - | - |
@@ -422,8 +413,8 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veS... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1481](./HIPs/hip-1481-factory-coordination-plane.md) | Factory Coordination Plane — One Queue, Supersession... | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Quasar Infrastructure HA, Fencing, Dataservice Contr... | Standards Track | Infrastructure | Draft | partial | - | partial |
-| [HIP-1483](./HIPs/hip-1483-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Core | Draft | partial | partial | partial |
-| [HIP-1484](./HIPs/hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Joint Multi-Client Protocol Interoperability, VM ABI... | Standards Track | Core | Draft | partial | partial | partial |
+| [HIP-1483](./HIPs/hip-1483-joint-multi-client-conformance.md) | Hanzo Network Bindings for Multi-Client Nodes | Standards Track | Core | Draft | partial | partial | partial |
+| [HIP-1484](./HIPs/hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Cross-Client Conformance Fixtures | Standards Track | Core | Draft | partial | partial | partial |
 
 ## HIP Process
 

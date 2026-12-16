@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "spec": {
     "hip": "HIP-1484",
     "lp": "LP-0180",
@@ -623,6 +623,11 @@
       ]
     }
   ],
+  "requiredIntegrationGates": [
+    "mixed-client-quasar-consensus-and-anti-equivocation-migration",
+    "simultaneous-nine-environment-isolation",
+    "directed-snapshot-transfers"
+  ],
   "conformanceMatrix27Cells": [
     {
       "cellId": "cell-01",
@@ -639,8 +644,7 @@
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
@@ -658,8 +662,7 @@
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
@@ -677,179 +680,169 @@
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-04",
       "runtime": "go",
-      "daemonBinary": "hanzod-go",
+      "daemonBinary": "luxd",
       "family": "hanzo",
       "environment": "mainnet",
       "networkIdKey": "hanzo-mainnet",
       "evmChainId": 36963,
-      "cliCommand": "hanzod-go run --network hanzo --environment mainnet",
+      "cliCommand": "luxd run --network hanzo --environment mainnet",
       "isolatedDataDir": "<data-dir>/hanzo/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-05",
       "runtime": "go",
-      "daemonBinary": "hanzod-go",
+      "daemonBinary": "luxd",
       "family": "hanzo",
       "environment": "testnet",
       "networkIdKey": "hanzo-testnet",
       "evmChainId": 36962,
-      "cliCommand": "hanzod-go run --network hanzo --environment testnet",
+      "cliCommand": "luxd run --network hanzo --environment testnet",
       "isolatedDataDir": "<data-dir>/hanzo/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-06",
       "runtime": "go",
-      "daemonBinary": "hanzod-go",
+      "daemonBinary": "luxd",
       "family": "hanzo",
       "environment": "devnet",
       "networkIdKey": "hanzo-devnet",
       "evmChainId": 36964,
-      "cliCommand": "hanzod-go run --network hanzo --environment devnet",
+      "cliCommand": "luxd run --network hanzo --environment devnet",
       "isolatedDataDir": "<data-dir>/hanzo/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-07",
       "runtime": "go",
-      "daemonBinary": "zood",
+      "daemonBinary": "luxd",
       "family": "zoo",
       "environment": "mainnet",
       "networkIdKey": "zoo-mainnet",
       "evmChainId": 200200,
-      "cliCommand": "zood run --network zoo --environment mainnet",
+      "cliCommand": "luxd run --network zoo --environment mainnet",
       "isolatedDataDir": "<data-dir>/zoo/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-08",
       "runtime": "go",
-      "daemonBinary": "zood",
+      "daemonBinary": "luxd",
       "family": "zoo",
       "environment": "testnet",
       "networkIdKey": "zoo-testnet",
       "evmChainId": 200201,
-      "cliCommand": "zood run --network zoo --environment testnet",
+      "cliCommand": "luxd run --network zoo --environment testnet",
       "isolatedDataDir": "<data-dir>/zoo/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-09",
       "runtime": "go",
-      "daemonBinary": "zood",
+      "daemonBinary": "luxd",
       "family": "zoo",
       "environment": "devnet",
       "networkIdKey": "zoo-devnet",
       "evmChainId": 200202,
-      "cliCommand": "zood run --network zoo --environment devnet",
+      "cliCommand": "luxd run --network zoo --environment devnet",
       "isolatedDataDir": "<data-dir>/zoo/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-10",
       "runtime": "rust",
-      "daemonBinary": "luxd-rs",
+      "daemonBinary": "hanzod",
       "family": "lux",
       "environment": "mainnet",
       "networkIdKey": "lux-mainnet",
       "evmChainId": 96369,
-      "cliCommand": "luxd-rs run --network lux --environment mainnet",
+      "cliCommand": "hanzod run --network lux --environment mainnet",
       "isolatedDataDir": "<data-dir>/lux/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-11",
       "runtime": "rust",
-      "daemonBinary": "luxd-rs",
+      "daemonBinary": "hanzod",
       "family": "lux",
       "environment": "testnet",
       "networkIdKey": "lux-testnet",
       "evmChainId": 96368,
-      "cliCommand": "luxd-rs run --network lux --environment testnet",
+      "cliCommand": "hanzod run --network lux --environment testnet",
       "isolatedDataDir": "<data-dir>/lux/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-12",
       "runtime": "rust",
-      "daemonBinary": "luxd-rs",
+      "daemonBinary": "hanzod",
       "family": "lux",
       "environment": "devnet",
       "networkIdKey": "lux-devnet",
       "evmChainId": 96367,
-      "cliCommand": "luxd-rs run --network lux --environment devnet",
+      "cliCommand": "hanzod run --network lux --environment devnet",
       "isolatedDataDir": "<data-dir>/lux/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
@@ -867,8 +860,7 @@
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
@@ -886,8 +878,7 @@
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
@@ -905,236 +896,223 @@
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-16",
       "runtime": "rust",
-      "daemonBinary": "zood-rs",
+      "daemonBinary": "hanzod",
       "family": "zoo",
       "environment": "mainnet",
       "networkIdKey": "zoo-mainnet",
       "evmChainId": 200200,
-      "cliCommand": "zood-rs run --network zoo --environment mainnet",
+      "cliCommand": "hanzod run --network zoo --environment mainnet",
       "isolatedDataDir": "<data-dir>/zoo/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-17",
       "runtime": "rust",
-      "daemonBinary": "zood-rs",
+      "daemonBinary": "hanzod",
       "family": "zoo",
       "environment": "testnet",
       "networkIdKey": "zoo-testnet",
       "evmChainId": 200201,
-      "cliCommand": "zood-rs run --network zoo --environment testnet",
+      "cliCommand": "hanzod run --network zoo --environment testnet",
       "isolatedDataDir": "<data-dir>/zoo/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-18",
       "runtime": "rust",
-      "daemonBinary": "zood-rs",
+      "daemonBinary": "hanzod",
       "family": "zoo",
       "environment": "devnet",
       "networkIdKey": "zoo-devnet",
       "evmChainId": 200202,
-      "cliCommand": "zood-rs run --network zoo --environment devnet",
+      "cliCommand": "hanzod run --network zoo --environment devnet",
       "isolatedDataDir": "<data-dir>/zoo/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-19",
       "runtime": "cpp",
-      "daemonBinary": "luxd-cpp",
+      "daemonBinary": "zood",
       "family": "lux",
       "environment": "mainnet",
       "networkIdKey": "lux-mainnet",
       "evmChainId": 96369,
-      "cliCommand": "luxd-cpp run --network lux --environment mainnet",
+      "cliCommand": "zood run --network lux --environment mainnet",
       "isolatedDataDir": "<data-dir>/lux/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-20",
       "runtime": "cpp",
-      "daemonBinary": "luxd-cpp",
+      "daemonBinary": "zood",
       "family": "lux",
       "environment": "testnet",
       "networkIdKey": "lux-testnet",
       "evmChainId": 96368,
-      "cliCommand": "luxd-cpp run --network lux --environment testnet",
+      "cliCommand": "zood run --network lux --environment testnet",
       "isolatedDataDir": "<data-dir>/lux/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-21",
       "runtime": "cpp",
-      "daemonBinary": "luxd-cpp",
+      "daemonBinary": "zood",
       "family": "lux",
       "environment": "devnet",
       "networkIdKey": "lux-devnet",
       "evmChainId": 96367,
-      "cliCommand": "luxd-cpp run --network lux --environment devnet",
+      "cliCommand": "zood run --network lux --environment devnet",
       "isolatedDataDir": "<data-dir>/lux/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-22",
       "runtime": "cpp",
-      "daemonBinary": "hanzod-cpp",
+      "daemonBinary": "zood",
       "family": "hanzo",
       "environment": "mainnet",
       "networkIdKey": "hanzo-mainnet",
       "evmChainId": 36963,
-      "cliCommand": "hanzod-cpp run --network hanzo --environment mainnet",
+      "cliCommand": "zood run --network hanzo --environment mainnet",
       "isolatedDataDir": "<data-dir>/hanzo/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-23",
       "runtime": "cpp",
-      "daemonBinary": "hanzod-cpp",
+      "daemonBinary": "zood",
       "family": "hanzo",
       "environment": "testnet",
       "networkIdKey": "hanzo-testnet",
       "evmChainId": 36962,
-      "cliCommand": "hanzod-cpp run --network hanzo --environment testnet",
+      "cliCommand": "zood run --network hanzo --environment testnet",
       "isolatedDataDir": "<data-dir>/hanzo/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-24",
       "runtime": "cpp",
-      "daemonBinary": "hanzod-cpp",
+      "daemonBinary": "zood",
       "family": "hanzo",
       "environment": "devnet",
       "networkIdKey": "hanzo-devnet",
       "evmChainId": 36964,
-      "cliCommand": "hanzod-cpp run --network hanzo --environment devnet",
+      "cliCommand": "zood run --network hanzo --environment devnet",
       "isolatedDataDir": "<data-dir>/hanzo/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-25",
       "runtime": "cpp",
-      "daemonBinary": "zood-cpp",
+      "daemonBinary": "zood",
       "family": "zoo",
       "environment": "mainnet",
       "networkIdKey": "zoo-mainnet",
       "evmChainId": 200200,
-      "cliCommand": "zood-cpp run --network zoo --environment mainnet",
+      "cliCommand": "zood run --network zoo --environment mainnet",
       "isolatedDataDir": "<data-dir>/zoo/mainnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-26",
       "runtime": "cpp",
-      "daemonBinary": "zood-cpp",
+      "daemonBinary": "zood",
       "family": "zoo",
       "environment": "testnet",
       "networkIdKey": "zoo-testnet",
       "evmChainId": 200201,
-      "cliCommand": "zood-cpp run --network zoo --environment testnet",
+      "cliCommand": "zood run --network zoo --environment testnet",
       "isolatedDataDir": "<data-dir>/zoo/testnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     },
     {
       "cellId": "cell-27",
       "runtime": "cpp",
-      "daemonBinary": "zood-cpp",
+      "daemonBinary": "zood",
       "family": "zoo",
       "environment": "devnet",
       "networkIdKey": "zoo-devnet",
       "evmChainId": 200202,
-      "cliCommand": "zood-cpp run --network zoo --environment devnet",
+      "cliCommand": "zood run --network zoo --environment devnet",
       "isolatedDataDir": "<data-dir>/zoo/devnet",
       "requiredGates": [
         "genesis-digest-and-block0-state-root",
         "domain-separation-and-cross-network-replay-rejection",
         "deterministic-execution-and-lp0117-vote-parity",
         "vm-abi-v1-and-wasm-determinism-suite",
-        "cross-client-snapshot-export-import-parity",
-        "mixed-client-quasar-consensus-and-anti-equivocation-migration"
+        "cross-client-snapshot-export-import-parity"
       ]
     }
   ]

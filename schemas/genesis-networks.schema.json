@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hips.hanzo.ai/schemas/genesis-networks.schema.json",
   "title": "Joint Lux/Hanzo/Zoo Multi-Client Genesis Network Registry",
-  "description": "Canonical 9-environment registry for {lux, hanzo, zoo} x {mainnet, testnet, devnet} defined by HIP-1484, LP-0180, and ZIP-0821.",
+  "description": "Supplemental fixtures for HIP-1484, LP-0180 and ZIP-0821. Compare against a pinned LP-0045 registry and released artifacts before qualification. These records contain unresolved role, profile and RPC differences.",
   "type": "object",
   "additionalProperties": false,
   "required": [

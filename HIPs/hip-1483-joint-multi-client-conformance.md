@@ -1,6 +1,6 @@
 ---
 hip: 1483
-title: Joint Multi-Client Conformance
+title: Hanzo Network Bindings for Multi-Client Nodes
 author: Hanzo AI
 type: Standards Track
 category: Core
@@ -13,7 +13,7 @@ adopts: LP-0045, LP-3602, LP-0280, LP-1030
 requires: HIP-0020, HIP-0024, HIP-1479, HIP-1482
 ---
 
-# HIP-1483: Joint Multi-Client Conformance
+# HIP-1483: Hanzo Network Bindings for Multi-Client Nodes
 
 ## Abstract
 
@@ -74,9 +74,33 @@ permissive (`0x02`) or classical fallback configurations at startup.
    precompile (`aiMiningConfig`) at `0x0300000000000000000000000000000000000000`
    over the 274-byte `lux/poai/record/v2` attestation record.
 3. **Unified CLI Target Contract (`LP-0045`)**:
-   All three clients MUST support `--network hanzo --environment <mainnet|testnet|devnet>`
-   and `--networks all --environment <mainnet|testnet|devnet>`, resolving the
-   table above identically from `registries/networks.v1.json`.
+   All three clients MUST support `run --network hanzo --environment <mainnet|testnet|devnet>`
+   and `run --networks all --environment <mainnet|testnet|devnet>`, resolving the
+   table above identically from `registries/networks.v1.json`. The latter
+   selects three families in one environment. All nine engines require
+   explicit `run --networks all --environment all`. Bare `--networks all`
+   MUST fail closed. Selection alone grants no signing authority.
+
+### 4. Shared release inputs and qualification
+
+For a candidate release, pin one revision and content digest of the LP-0045
+registry in `luxfi/LPs` (`registries/networks.v1.json`). Use its client,
+family, environment, Lux network ID, EVM chain ID, profile and RPC bindings.
+[HIP-1484](./hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md)
+provides supplemental fixtures with LP-0180 and ZIP-0821. ZIP-0043 adopts
+the shared conformance requirements for Zoo. LP-3602 defines the base VM ABI.
+Any HVM1 adapter requires its own version and explicit selection.
+
+If the registry, a fixture, a signed genesis release or a client disagrees,
+record the differing fields and block qualification of the affected scope
+until a reviewed, versioned binding resolves them. An existing chain keeps
+its activated rules. A draft revision cannot change those rules.
+
+The 27 targets are the Cartesian product of three binaries and nine
+environments. Each runtime keeps the same binary across all families. Report
+each binary's nine simultaneous engines separately from its nine individual
+runs. Record mixed validator sets, snapshot transfers and signing handoffs
+separately too. Passing fixtures alone cannot qualify any running client.
 
 ## References
 

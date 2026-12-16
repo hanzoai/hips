@@ -95,7 +95,7 @@ The shared KV is likewise one. Every application is a tenant of the one database
 every cost of a private instance except the machine.
 
 - An application MUST NOT declare a `Datastore`, `SQL`, `KV` or `DocDB` CR of its
-  own (HIP-0401 through HIP-0404). Those CRs describe the fleet's shared
+  own (HIP-0401 and its operator profiles). Those CRs describe the fleet's shared
   instances; they are not a per-app primitive.
 - An application MUST NOT be provisioned a database inside the shared instance.
   Tenancy is a column and a predicate, on the server-trusted org from the
@@ -197,7 +197,7 @@ the only real copy.
 - HIP-0136 — One Secret, One Path
 - HIP-0143 — Egress — The Outbound Trust Boundary
 - HIP-0305 — esign: shared-DB tenancy via team-where, not file-per-tenant
-- HIP-0401 — Datastore CRD; HIP-0402 — SQL CRD; HIP-0403 — KV CRD
+- HIP-0401 — Datastore CRD, [SQL profile](https://hips.hanzo.ai/docs/hip-0402-sql-crd/) and [KV profile](https://hips.hanzo.ai/docs/hip-0403-kv-crd/)
 - HIP-0407 — Base CRD
 - [HIP-1232](./hip-1232-git-repository-hosting.md) — Git — Repository Hosting (formerly HIP-1328, measured recovery time)
 
