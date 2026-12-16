@@ -129,7 +129,7 @@ LAYER_DEFS: list[dict[str, Any]] = [
         "id": "L01",
         "name": "Sovereign Compute, Hardware & Network Fabric",
         "description": (
-            "Isolated execution sandboxes (Visor), BYO and managed compute fleets, "
+            "Isolated execution sandboxes (microVMs), BYO and managed compute fleets, "
             "linked nodes and devices, zero-trust overlay networking, ingress, "
             "gateway, DNS, Cloudflare edge, and sovereign L1 / Web3 chain relays."
         ),
@@ -356,7 +356,7 @@ SYSTEM_DEFS: list[dict[str, Any]] = [
         "id": "S06",
         "name": "Hanzo Sovereign Infrastructure",
         "description": (
-            "Sovereign compute fleets, Visor sandboxes, linked nodes, zero-trust "
+            "Sovereign compute fleets, microVM sandboxes, linked nodes, zero-trust "
             "networking, DNS and ingress, Cloud-in-a-Box PaaS, CI/CD, Git, unified "
             "observability, IAM/KMS/audit security, and sovereign L1 blockchain relays."
         ),
@@ -605,7 +605,6 @@ PUBLIC_OWNING_REPOS: dict[str, str] = {
     "engine": "hanzoai/engine",
     "eval": "hanzoai/eval",
     "event": "hanzoai/o11y",
-    "exec": "hanzoai/visor",
     "flow": "hanzoai/flow",
     "form": "hanzoai/form",
     "framework": "hanzoai/framework",
@@ -633,7 +632,6 @@ PUBLIC_OWNING_REPOS: dict[str, str] = {
     "research": "hanzoai/research",
     "reward": "hanzoai/reward",
     "s3": "hanzoai/s3",
-    "sandbox": "hanzoai/visor",
     "skills": "hanzoai/skills",
     "sources": "hanzoai/node",
     "space": "hanzoai/vfs",

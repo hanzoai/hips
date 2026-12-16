@@ -103,9 +103,9 @@ CORE_SYSTEM_DEFS: list[dict[str, Any]] = [
     {
         "id": "C03",
         "slug": "execution",
-        "name": "Execution / Visor / Agents",
+        "name": "Execution / Sandboxes / Agents",
         "description": (
-            "Visor isolated execution and supervision, autonomous coding and "
+            "MicroVM isolated execution and supervision, autonomous coding and "
             "multi-agent orchestration, durable workflows, event-driven triggers, "
             "messaging buses, 19 canonical MCP tools, Skills, and Hanzo OS runtime."
         ),
@@ -1677,7 +1677,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "tagline": "Build anything.",
         "extended_description": (
             "Hanzo Dev is the autonomous software engineering loop (HIP-1330) combining multi-model "
-            "reasoning, 19 canonical MCP tools, isolated Visor sandboxes, and git-native verification. "
+            "reasoning, 19 canonical MCP tools, isolated microVM sandboxes, and git-native verification. "
             "Plan, edit, test, review, and ship real code across terminals, editors, and cloud agents."
         ),
         "customer_outcomes": [

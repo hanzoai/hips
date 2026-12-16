@@ -113,7 +113,7 @@ below.
 Every Hanzo OS runtime component conforming to this specification MUST expose a component manifest (`hanzo-standard.json` at its repository root and/or served at `/.well-known/hanzo-standard.json` for networked services) containing:
 
 - `spec_version`: The target `standard.json` SemVer version.
-- `component`: Canonical layer and component name (e.g., `harness/kata`, `engine/gen`, `sandbox/visor`).
+- `component`: Canonical layer and component name (e.g., `harness/kata`, `engine/gen`, `sandbox/microvm`).
 - `version`: Component SemVer release version.
 - `implemented_hips`: Array of `{ "hip": "NNNN", "version": "X.Y.Z", "status": "conformant" | "partial" }` entries.
 - `capabilities`: Optional list of capability identifiers registered under HIP-0139.

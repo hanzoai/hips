@@ -20,7 +20,7 @@ People / organizations
         Flow (graph) | Tasks (durable run) | Auto (trigger)
           hanzod (native supervisor)
             Cloud (native Go, embedded Base) | Engine (inference)
-            Visor or qualified platform isolation (untrusted effects)
+            microVM isolation (untrusted effects)
           Records / files / graph / memory / events / evidence
           ZAP / Mesh / optional authorized network participation
             Zoo research policies | Lux proof and settlement primitives
@@ -405,7 +405,7 @@ Native Go Cloud including Base, Rust hanzod supervision, independent isolation, 
 | [HIP-1140](../HIPs/hip-1140-ml-model-serving.md) | ML — Model Serving | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1144](../HIPs/hip-1144-registry-artifact-control-plane.md) | Registry — The Artifact Control Plane | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1145](../HIPs/hip-1145-research-experiment-record.md) | Research — The Experiment Record | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139, HIP-0512 |
-| [HIP-1146](../HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Final | S / — / — | HIP-0026, HIP-0106, HIP-0118, HIP-0139, HIP-1342 |
+| [HIP-1146](../HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Draft | P / — / — | HIP-0026, HIP-0106, HIP-0118, HIP-0139, HIP-1342 |
 | [HIP-1151](../HIPs/hip-1151-settings-product-configuration.md) | Settings — Per-Product Org Configuration | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1152](../HIPs/hip-1152-share-public-tunnel.md) | Share — A Public URL for a Local Service | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1154](../HIPs/hip-1154-sync-endpoint-reconciliation.md) | Sync — Two Endpoints Kept in Step | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
