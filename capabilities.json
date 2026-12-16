@@ -8318,8 +8318,8 @@
   "coverage_metrics": {
     "total_hips": 379,
     "hips_by_status": {
-      "Draft": 126,
-      "Final": 236,
+      "Draft": 127,
+      "Final": 235,
       "Living": 17
     },
     "total_apps": 97,

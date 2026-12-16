@@ -8,7 +8,6 @@ status: Final
 implementation-rust: partial
 implementation-cpp: partial
 created: 2025-01-09
-requires: HIP-0003
 ---
 
 
@@ -76,7 +75,6 @@ Candle fills the gap: **a minimal, embeddable ML runtime that compiles to native
 
 ```
 Application Layer
-├── Jin (HIP-0003) - Multimodal inference
 ├── Node (HIP-0020) - Blockchain inference
 ├── Browser Client - Edge ML via WASM
 └── LLM Gateway (HIP-0004) - Model serving
@@ -628,7 +626,6 @@ cargo build --release --features "cuda metal"
 |--------|-------------|---------|
 | **Zen Gateway** (HIP-0039) | Edge inference | Quantized Zen models served via Candle on CPU/Metal for low-latency edge nodes |
 | **Studio** (HIP-1211) | Diffusion inference | Stable Diffusion / Flux pipelines run on Candle Metal backend for Apple Silicon users |
-| **Jin** (HIP-0003) | Multimodal backbone | Jin model architectures implemented as Candle modules in `candle-transformers` |
 | **LLM Gateway** (HIP-0004) | Local model serving | Gateway routes to local Candle inference workers for on-premise deployments |
 | **Object Storage** (HIP-0405) | Model distribution | Model weights stored in safetensors/GGUF format in Hanzo Object Storage, loaded by Candle |
 | **MCP** (HIP-0010) | Tool inference | MCP tool servers embed Candle for classification, embedding, and small-model inference |
@@ -820,7 +817,7 @@ fn test_quantized_load() {
 ## References
 
 1. [HIP-0002: Hamiltonian Large Language Models](./hip-0002-hamiltonian-large-language-models-hllms-specification.md)
-2. [HIP-0003: Jin Multimodal AI Architecture](./hip-0003-jin-multimodal-ai-architecture.md)
+2. [HIP-0003: Jin — Predictive Latent State and Bounded One-Step Dynamics](./hip-0003-jin-multimodal-ai-architecture.md)
 3. [HIP-0004: LLM Gateway](./hip-0004-llm-gateway-unified-ai-provider-interface.md)
 4. [HIP-0007: Active Inference Integration](./hip-0007-active-inference-integration-for-hamiltonian-llms.md)
 5. [HIP-0008: HMM Hanzo Market Maker](./hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md)

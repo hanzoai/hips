@@ -95,7 +95,7 @@ Hanzo Flags supports four flag value types, matching the OpenFeature specificati
 | Type | Use Case | Example |
 |------|----------|---------|
 | **Boolean** | Kill switches, feature gates | `new-dashboard: true/false` |
-| **String** | Multivariate experiments, model selection | `inference-model: "zen-72b" / "zen-120b"` |
+| **String** | Multivariate experiments, model selection | `inference-model: "zen6" / "zen6-max"` |
 | **Number** | Numeric configuration, thresholds | `rate-limit-multiplier: 1.5` |
 | **Object** | Complex configuration, prompt templates | `rag-config: {"chunk_size": 512, "top_k": 5}` |
 
@@ -113,7 +113,7 @@ targeting, rollout percentages, a fallthrough — in a reader-friendly shape:
   "name": "Inference Model A/B Test",
   "description": "Compare Zen-72B vs Zen-120B on production traffic",
   "type": "string",
-  "defaultValue": "zen-72b",
+  "defaultValue": "zen6",
   "enabled": true,
   "targeting": {
     "rules": [
@@ -123,7 +123,7 @@ targeting, rollout percentages, a fallthrough — in a reader-friendly shape:
         "conditions": [
           {"attribute": "org", "op": "in", "value": ["hanzo", "zoo"]}
         ],
-        "variant": "zen-120b"
+        "variant": "zen6-max"
       },
       {
         "name": "Pro users 20% rollout",
@@ -132,18 +132,18 @@ targeting, rollout percentages, a fallthrough — in a reader-friendly shape:
           {"attribute": "plan", "op": "eq", "value": "pro"}
         ],
         "rollout": {
-          "percentages": {"zen-72b": 80, "zen-120b": 20},
+          "percentages": {"zen6": 80, "zen6-max": 20},
           "seed": "inference-model-experiment"
         }
       }
     ],
     "fallthrough": {
-      "variant": "zen-72b"
+      "variant": "zen6"
     }
   },
   "variants": {
-    "zen-72b": {"value": "zen-72b"},
-    "zen-120b": {"value": "zen-120b"}
+    "zen6": {"value": "zen6"},
+    "zen6-max": {"value": "zen6-max"}
   },
   "metadata": {
     "owner": "ml-team",
@@ -236,8 +236,8 @@ Response:
 ```json
 {
   "key": "inference-model-experiment",
-  "value": "zen-120b",
-  "variant": "zen-120b",
+  "value": "zen6-max",
+  "variant": "zen6-max",
   "reason": "TARGETING_MATCH",
   "rule_id": "internal-dogfood",
   "metadata": {

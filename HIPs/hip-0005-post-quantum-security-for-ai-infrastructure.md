@@ -120,7 +120,7 @@ lementation
 
 1. [LP-100: NIST PQC Integration for Lux](https://github.com/luxfi/lps/blob/main/LPs/lp-100.md)
 2. [NIST PQC Project](https://csrc.nist.gov/projects/post-quantum-cryptography)
-3. [HIP-0003: Jin Multimodal AI Architecture](./hip-0003-jin-multimodal-ai-architecture.md)
+3. [HIP-0003: Jin — Predictive Latent State and Bounded One-Step Dynamics](./hip-0003-jin-multimodal-ai-architecture.md)
 
 ## Copyright
 

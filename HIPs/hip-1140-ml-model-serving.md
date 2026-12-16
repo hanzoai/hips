@@ -50,7 +50,7 @@ path never inherits ML's cluster reach.
 ### Addresses
 
 Seven operations under `/v1/ml`, three typed and four declared with prose
-beside the route, each declared one for a wire fact a typed op cannot state
+beside the route, each declared one for a protocol fact a typed op cannot state
 (`apps/ml/ml.go:210-241`):
 
 - `GET /v1/ml/models`, `GET /v1/ml/models/{name}`, `DELETE /v1/ml/models/{name}`
@@ -108,7 +108,7 @@ prefix answers 404 unless the caller's org holds the `ml` flag.
 ### Upstream
 
 - KServe (Apache-2.0): the reconciler this capability drives. Nothing of it is
-  vendored — the app speaks its CR API and its v2 inference wire.
+  vendored — the app speaks its CR API and its v2 inference protocol.
 - `k8s.io/client-go` and `k8s.io/apimachinery` (Apache-2.0): the imported
   client through which every cluster call goes.
 

@@ -60,7 +60,7 @@ map. Existing HIP numbers remain stable.
 | **Application environment** | hanzo app is the interface, hanzo bot the workforce, hanzo team the workplace, and the 97-application catalog is the shared product directory | HIP-1418, HIP-1107, HIP-1048, HIP-1419, HIP-0528 |
 | **Economic production** | hanzo dev implements, hanzo science evaluates, hanzo cyber composes authorized security capabilities, and hanzo commerce owns commercial records and entitlements | HIP-1330, HIP-1404, HIP-1403, HIP-0054, HIP-0210, HIP-1343, HIP-1220, HIP-0018 |
 | **Knowledge** | hanzo business graph, typed schemas and vocabularies, semantic memory and permissioned context accumulate organizational knowledge without creating application silos; a dedicated ontology owner remains outstanding | HIP-0522, HIP-1198, HIP-1260, HIP-0526, HIP-0026, HIP-0527 |
-| **Intelligence** | Enso routes, Kai returns structured decisions, Zen generates, and agents, tools and events execute under policy | HIP-0039, HIP-0510, HIP-1332, HIP-0009, HIP-0010, HIP-0300, HIP-1213, HIP-0132, HIP-1190, HIP-1347 |
+| **Intelligence** | Jin predicts, Enso routes, Kai returns structured decisions, Zen generates, Sekai plans in simulation, and agents, tools and events execute under policy | HIP-0511, HIP-0003, HIP-0510, HIP-1332, HIP-0039, HIP-0007, HIP-0009, HIP-0010, HIP-0300, HIP-1213, HIP-0132, HIP-1190, HIP-1347 |
 | **Execution** | hanzo cloud, inference, compute, storage and sandboxes provide durable and isolated execution | HIP-0117, HIP-1230, HIP-0043, HIP-0121, HIP-1342, HIP-1343, HIP-1325, HIP-1104, HIP-1165, HIP-1337, HIP-1146 |
 | **Coordination** | hanzo network owns authorized coordination, verification (referencing `LP-5220`) and settlement; `$AI` emission is fixed by HIP-0001 and HIP-1479, and remains subject to its deployment evidence, deployment evidence and legal review | HIP-0024, HIP-0001, HIP-1479, HIP-0096, HIP-0097, HIP-1173 |
 
@@ -74,8 +74,9 @@ map. Existing HIP numbers remain stable.
   environment rather than separate desktop products.
 - The **97 applications** are catalog entries. `app-catalog.json` records verified
   live versus beta status; a catalog entry alone is not a release.
-- **Enso** selects intelligence, **Kai** decides, and **Zen** generates. None of
-  them grants permission, changes policy or owns billing.
+- **Jin** predicts, **Enso** selects intelligence, **Kai** decides, **Zen** generates and
+  **Sekai** plans in simulation (HIP-0511 owns that order). None of them grants permission,
+  changes policy or owns billing.
 - **Agents** are runtime principals. **Tasks** owns durable execution, **Flow**
   owns workflow composition, and **Bot** owns the persistent agent application.
 - **Hanzo business graph** is permissioned organizational knowledge. Application
@@ -138,7 +139,7 @@ addresses, not a curriculum or release sequence.
 | Layer | Start here | What you learn |
 |---|---|---|
 | Foundations | [HIP-0139](./hip-0139-capability.md) · [HIP-0106](./hip-0106-hanzo-plugin-contract.md) · [HIP-0026](./hip-0026-identity-access-management-standard.md) · [HIP-0527](./hip-0527-tenancy.md) · [HIP-0128](./hip-0128-resource-surface-standard.md) | One capability, one contract; identity, tenancy and composition. |
-| Intelligence | [HIP-0511](./hip-0511-model-families.md) · [HIP-0039](./hip-0039-zen-model-architecture.md) · [HIP-0510](./hip-0510-enso-learned-router.md) · [HIP-1332](./hip-1332-kai-the-decision-model.md) · [HIP-0043](./hip-0043-llm-inference-engine-standard.md) · [HIP-0526](./hip-0526-semantic-memory.md) | Zen generates, Enso routes, Kai decides; Engine executes models and memory holds scoped context. |
+| Intelligence | [HIP-0511](./hip-0511-model-families.md) · [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md) · [HIP-0510](./hip-0510-enso-learned-router.md) · [HIP-1332](./hip-1332-kai-the-decision-model.md) · [HIP-0039](./hip-0039-zen-model-architecture.md) · [HIP-0007](./hip-0007-active-inference-integration-for-hamiltonian-llms.md) · [HIP-0043](./hip-0043-llm-inference-engine-standard.md) · [HIP-0526](./hip-0526-semantic-memory.md) | Jin predicts, Enso routes, Kai decides, Zen generates, Sekai plans; Engine executes models and memory holds scoped context. |
 | Execution | [HIP-1210](./hip-1210-agents-define-run-keep.md) · [HIP-1213](./hip-1213-tools-the-tool-plane.md) · [HIP-1062](./hip-1062-tasks-the-durable-run.md) · [HIP-1064](./hip-1064-flow-the-canvas-plane.md) · [HIP-1063](./hip-1063-auto-flows-that-run-themselves.md) | Agents invoke tools, Flow authors graphs, Tasks owns runs, Auto owns triggers. |
 | Application environment | [HIP-1414](./hip-1414-hanzo-os-runtime.md) · [HIP-0528](./hip-0528-mods-the-app-sdk.md) · [HIP-0504](./hip-0504-unified-design-system.md) · [HIP-1415](./hip-1415-generative-ui-a2ui-protocol.md) | Native/web runtimes, workspace shell, extensions, components and generated views. |
 | Creative applications | [HIP-1406](./hip-1406-hanzo-creative-standard-library.md) · [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md) · [HIP-1416](./hip-1416-hanzo-design.md) · [HIP-1413](./hip-1413-hanzo-audio.md) | Shared editable resources, catalog, design and real-time processing; editor HIPs own their semantics. |
@@ -179,7 +180,7 @@ Each increment must have an independently verifiable working vertical slice.
 
 1. **Foundations:** establish identity, scope, capability and conformance
    manifests, isolated execution, records, files and verified recovery.
-2. **Intelligence and tools:** qualify Zen/Enso/Kai and local/remote placement,
+2. **Intelligence and tools:** qualify Jin/Enso/Kai/Zen and local/remote placement,
    typed tools, memory and authorization. Measure real supported hardware.
 3. **Durable work:** qualify an agent run, graph, trigger, approval, retry,
    cancellation and recovery against the same authoritative history.

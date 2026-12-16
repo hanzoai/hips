@@ -15,7 +15,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `LLM` CRD is the facade Kind for the Hanzo LLM gateway (`hanzoai/gateway`, which historically also lived as `hanzoai/llm`). It proxies 100+ upstream model providers and exposes a unified OpenAI-compatible API. The reconciler delegates to the `Service` controller. See HIP-004 for design.
+The `LLM` CRD is the facade Kind for the Hanzo LLM gateway (`hanzoai/gateway`, which historically also lived as `hanzoai/llm`). It proxies 100+ upstream model providers and exposes a unified OpenAI-compatible API. The reconciler delegates to the `Service` controller. See HIP-0004 for design.
 
 ## Specification
 
@@ -25,7 +25,7 @@ The `LLM` CRD is the facade Kind for the Hanzo LLM gateway (`hanzoai/gateway`, w
 
 ### Spec fields
 
-Same shape as `Service` (HIP-400). Conventionally:
+Same shape as `Service` (HIP-0400). Conventionally:
 
 - `image.repository`: `oci.hanzo.ai/hanzoai/gateway`
 - `ports`: `containerPort: 4000`

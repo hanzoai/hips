@@ -20,24 +20,27 @@ Hugging Face, and served SKUs on `api.hanzo.ai` (HIP-1211). This HIP says what a
 what an open-weight release must carry, and what exists.
 
 ```text
-Zen     generates   open weights, served SKUs      this HIP; Zen6 in HIP-0904
+Jin     predicts    latent state, one step ahead   HIP-0003
 Enso    routes      model=auto, the Enso SKUs      HIP-0510
 Kai     decides     typed decisions                HIP-1332
+Zen     generates   open weights, served SKUs      this HIP; Zen6 in HIP-0904
+Sekai   plans       simulation-only world planning HIP-0007
 Policy  governs     deterministic authority        HIP-1332 §10
 ```
 
-HIP-0511 maps every family to its HIP, API and host.
+HIP-0511 owns that order and maps every family to its HIP, API and host.
 
-The current generation is Zen6 (HIP-0904). Zen7 is upcoming and unspecified. Satori is being
-retired; Zen7 succeeds it.
+The newest generation is Zen7 (§4.1): open weights are public and the served ids are in an
+opt-in alpha. Zen6 (HIP-0904) is the generation served without a waitlist. Satori is not a Zen
+model (§4.1).
 
 ## Motivation
 
 Three places describe the family, and they disagree:
 
-- `@zenlm/models` 1.0.4 lists the zen5 lineup and has no zen5.8 and no zen6;
-- `/v1/models` serves zen5, zen5.8 and zen6;
-- Hugging Face holds 85 `zenlm` repositories, 81 of them public.
+- `@zenlm/models` 1.0.4 lists the zen5 lineup and has no zen5.8, zen6 or zen7;
+- `/v1/models` serves zen6 and zen7 and no zen5;
+- Hugging Face holds 108 public `zenlm` repositories.
 
 A reader cannot tell which Zen models exist, which are open, or what a served id runs. A family
 name that means something different in each place is not a contract.
@@ -49,8 +52,8 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 ### §1 Names
 
 1. A generation id is `zen<N>[-<role>]`. The generations are `zen3`, `zen4`, `zen5`,
-   `zen5.8` and `zen6`, and `zen7` is next. `N` orders releases. It says nothing about
-   architecture, size or modality.
+   `zen5.8`, `zen6` and `zen7`. `N` orders releases. It says nothing about architecture, size or
+   modality. Prose spells the name with a space, "Zen 7"; the id has none.
 2. An unversioned line is `zen-<role>`, for example `zen-embedding`, `zen-guard` or `zen-vl`.
 3. The same id MAY name both an open-weight repository and a served SKU. They are still two
    artifacts (§2.3).
@@ -62,7 +65,9 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 1. **Open weights** are a public Hugging Face repository under `zenlm`.
 2. **Served SKUs.** A served SKU is an id that `GET https://api.hanzo.ai/v1/models` lists with
    `owned_by: zenlm`. A SKU is live if and only if that list contains it. A site, doc or catalog
-   MUST NOT call a SKU available when that list does not contain it.
+   MUST NOT call a SKU available when that list does not contain it. Where an entry carries
+   `access.state: waitlist`, the SKU is an opt-in alpha: listed, and callable only by accounts
+   admitted to it.
 3. **A shared name is not a shared artifact.**
    - A served SKU's contract is its id, context window and capabilities, as `/v1/models`
      reports them. It does not promise the weights of the repository with the same name, and a
@@ -89,15 +94,25 @@ Every new open-weight repository in `zenlm` MUST meet all six of the following:
    hardware and the date, or with a receipt file in the repository. zen6's `qualification.json`
    is the form to follow (HIP-0904 §6).
 
-Measured against the 81 public repositories:
+Measured 2026-12-16 against the 108 public repositories (`config.json` and card front matter,
+read through the Hugging Face API):
 
 - **Base (§3.3):** 66 declare a Qwen3-or-later lineage.
-  - 2 declare Qwen-Image, which carries no generation number: zen3-image and zen-image-edit.
-  - 11 declare another base: zen5-mini-gguf (MiniMax), zen5-pro-gguf and zen5-max-gguf
-    (DeepSeek), zen3-guard (Granite), zen3-image-fast (FLUX), zen3-image-ssd (SSD-1B), zen-world,
-    zen-director and zen-video-i2v (Wan), zen-musician (YuE) and zen-3d (TRELLIS).
-  - 2 declare no base: zen-scribe and zen-translator.
-- **Licence files (§3.2):** the three zen6 repositories carry no `LICENSE` (HIP-0904 §8).
+  - 7 `zen7` quantizations declare `zenlm/zen7-35b-a3b` as their base. That repository declares
+    none; its `config.json` says `Qwen4MoeForConditionalGeneration` (`qwen4_moe`), which is
+    Qwen3-or-later, so the chain holds only by the config.
+  - 14 declare another base: zen5-mini-gguf (MiniMax), zen5-pro-gguf and zen5-max-gguf
+    (DeepSeek), zen-embedding-2 (EmbeddingGemma), zen3-guard (Granite), zen3-image-fast (FLUX),
+    zen3-image-ssd (SSD-1B), zen-world, zen-director and zen-video-i2v (Wan), zen-musician (YuE),
+    zen-3d (TRELLIS), and zen3-image and zen-image-edit (Qwen-Image, which carries no generation
+    number).
+  - 21 declare no base. Among them: zen7-35b-a3b and its GGUF and five MLX quantizations; zen6-flash,
+    zen6-gguf, zen6-mlx and the eight zen6-nano repositories; zen-scribe, zen-translator and
+    zen-family. That is a §3.1 defect each.
+- **Licence files (§3.2):** 7 repositories carry no `LICENSE`: zen6 (HIP-0904 §8), zen-router,
+  zen-embedding-2, zen7-35b-a3b-mlx-4bit and the three zen7 `loop-lora` repositories.
+- **Licences:** 104 declare `apache-2.0`, 3 `mit` (the zen5 DeepSeek GGUFs and zen-3d), 1
+  `modified-mit` (zen5-mini-gguf).
 - **Upstream (§3.1):** zen5-gguf's card declares `Qwen/Qwen3.6-35B-A3B`. Its prose says the GGUF
   was quantized from `huihui-ai/Huihui-Qwen3.6-35B-A3B-abliterated`, and its file name agrees
   with the prose.
@@ -113,8 +128,9 @@ curl -s https://api.hanzo.ai/v1/models \
 curl -s 'https://huggingface.co/api/models?author=zenlm&limit=500' | jq -r '.[].id'
 ```
 
-The authenticated listing returns 85 repositories. The four private ones are `zen5-flash-gguf` and
-`zen5-nano-{0.8B,2B,4B}-gguf`.
+The unauthenticated listing returns 108 repositories. `zen5-flash-gguf`, `zen5-nano-{0.8B,2B,4B}-gguf`
+and `zen6-coder` are not in it: they are private, or gone. A served id may also be `owned_by: hanzo`
+(`zen-scribe`, `zen-voice-mini`); those are not Zen weights. `hanzo/zen` is `owned_by: zenlm`.
 
 #### §4.1 Generations
 
@@ -122,61 +138,75 @@ The authenticated listing returns 85 repositories. The four private ones are `ze
 |:--|:--|:--|:--|
 | zen3 | open weights only; SKUs retired | none | zen3-asr, zen3-asr-0.6B, zen3-asr-aligner, zen3-guard, zen3-image, zen3-image-fast, zen3-image-ssd, zen3-nano, zen3-omni, zen3-tts, zen3-tts-0.6B, zen3-tts-custom-voice, zen3-tts-voice-design, zen3-vl |
 | zen4 | retired | none | none |
-| zen5 | shipped | zen5, zen5-coder, zen5-flash, zen5-mini, zen5-pro, zen5-spark, zen5-evo | zen5-gguf, zen5-coder-gguf, zen5-mini-gguf, zen5-pro-gguf, zen5-max-gguf, zen5-nano-9B-gguf |
-| zen5.8 | shipped, served only | zen5.8, zen5.8-coder, zen5.8-spark, zen5.8-evo | none |
-| zen6 | shipped | zen6, zen6-coder | zen6, zen6-coder, zen6-flash (HIP-0904) |
-| zen7 | upcoming | none | none |
+| zen5 | open weights only; not in `/v1/models` | none (the public price catalog, `GET /v1/pricing/models`, still lists zen5, zen5-coder, zen5-flash, zen5-mini, zen5-pro) | zen5-gguf, zen5-coder-gguf, zen5-mini-gguf, zen5-pro-gguf, zen5-max-gguf, zen5-nano-9B-gguf |
+| zen5.8 | retired | none | none |
+| zen6 | shipped | zen6, zen6-coder, zen6-flash, zen6-max | zen6, zen6-flash, zen6-gguf, zen6-mlx, zen6-nano, zen6-nano-{2b,4b,9b}, and an `-mlx` build of each (HIP-0904) |
+| zen7 | alpha: open weights public, served ids on a waitlist | zen7, zen7-mini, zen7-coder, zen7-cyber, zen7+kai2 (`access.state: waitlist`, 131,072 tokens) | zen7-35b-a3b and its GGUF, NVFP4 and MLX (2, 3, 4, 6, 8 bit) builds; zen7-mini-35b-a3b-GGUF and -mlx-2bit; zen7-coder-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-cyber-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-35b-a3b-ternary-loop-lora |
 
 Notes on the table:
 
-- **Satori and Zen7.**
-  - Satori is being retired. Its GitHub repository `zenlm/satori` is a scaffold over Open-Sora
-    with no weights; its README says the model is not yet trained.
-  - Zen7 succeeds Satori. Zen7 has no repository and no weights, and this HIP specifies nothing
-    about its architecture, modality, size or date.
+- **Zen7.**
+  - `zenlm/zen7-35b-a3b` is the canonical BF16 checkpoint, Apache-2.0, with `LICENSE` and
+    `NOTICE`. Its card describes 35B total and 3B active parameters, 40 layers, 256 routed
+    experts with top-8 routing, and a 1,048,576-position context; `config.json` agrees on
+    layers, experts, top-8 and positions. Of the other zen7 repositories, seven declare it as base, six (the GGUF and the five MLX builds) declare none, and the three `*-loop-lora` adapters declare `zenlm/zen7-35b-a3b-mlx-3bit` and `Qwen/Qwen4-35B-A3B`.
+  - The card reports one aggregate benchmark on a 1,214-question suite. The repository holds a
+    bake manifest and a BF16 manifest, and no evaluation receipt, so HIP-0039 §3.6 is not met for
+    those numbers. The card does not declare `base_model` (§3.1).
+  - A served zen7 id is a different artifact from the repository (§2.3). `/v1/models` reports
+    131,072 tokens for them, not the architecture's 1,048,576.
+  - The zen7-mini GGUF and MLX builds and the zen7-coder and zen7-cyber nvfp4 and MLX builds
+    declare `zenlm/zen7-35b-a3b` as base, so they are quantizations or fine-tunes of it, not
+    separate pretrains. The coder, cyber and ternary `loop-lora` adapters declare the 3-bit MLX
+    build and `Qwen/Qwen4-35B-A3B`.
+- **Satori.** Satori is not a Zen model: it has no served id and no public weights. Its GitHub
+  repository `zenlm/satori` is a scaffold over Open-Sora and its README says the model is not
+  trained. hanzo.ai/models lists it as a private research alpha. This HIP specifies nothing
+  about it.
 - **The `zenlm/zen5` repository.** On GitHub it describes a routed "Mixture of Diverse Experts"
   design. No checkpoint of that design is published. The Zen5 open weights are the
   single-upstream repositories listed in the table.
-- **Host suffixes.** The `-spark` and `-evo` suffixes name hosts, not models; `evo` is the host
-  `halo`.
-- **Served-only.** zen5-max is open weights with no served SKU. zen5.8 is the reverse: served
-  SKUs with no open weights.
+- **Open-only and served-only.** zen5-max is open weights with no served SKU. zen6-max, and
+  every zen7 id other than the open repositories above, are served ids with no repository of the
+  same name, and zen6-coder's repository is not public.
 
 #### §4.2 Unversioned lines
 
 | Line | Open weights (`zenlm/…`) | Served SKU |
 |:--|:--|:--|
-| embedding | zen-embedding, zen-embedding-0.6B, zen-embedding-0.6B-GGUF, zen-embedding-4B, zen-embedding-8B, zen-embedding-8B-GGUF | zen-embedding |
+| embedding | zen-embedding, zen-embedding-2, zen-embedding-0.6B, zen-embedding-0.6B-GGUF, zen-embedding-4B, zen-embedding-8B, zen-embedding-8B-GGUF | zen-embedding, zen-embedding-3 |
 | rerank | zen-reranker, zen-reranker-0.6B, zen-reranker-0.6B-GGUF, zen-reranker-4B, zen-reranker-4B-GGUF, zen-reranker-8B, zen-reranker-8B-GGUF | none |
-| guard | zen-guard, zen-guard-gen, zen-guard-gen-8b, zen-guard-stream, zen-guard-stream-4b | zen-guard |
+| guard | zen-guard, zen-guard-gen, zen-guard-gen-8b, zen-guard-stream, zen-guard-stream-4b | none (`zen-guard` is in the price catalog, not in `/v1/models`) |
 | vision-language | zen-vl-4b-instruct, zen-vl-4b-agent, zen-vl-8b-instruct, zen-vl-8b-agent, zen-vl-30b-instruct, zen-vl-30b-agent | zen-vl |
 | omni | zen-omni, zen-omni-30b-instruct, zen-omni-30b-thinking | none |
 | small | zen-nano, zen-nano-0.6b, zen-eco, zen-eco-instruct, zen-eco-4b-instruct, zen-eco-4b-thinking, zen-eco-4b-agent-gguf, zen-eco-4b-agent-mlx, zen-agent-4b | none |
 | domain | zen-pro, zen-family, zen-blog, zen-finance, zen-legal, zen-medical, zen-multilingual, zen-sql, zen-translate | none |
 | design | zen-designer-235b-a22b-instruct, zen-designer-235b-a22b-thinking, zen-designer-gguf | none |
-| image, video, 3D | zen3-image family above, zen-image-edit, zen-world, zen-director, zen-video-i2v, zen-3d | none |
-| speech, music | zen3-tts and zen3-asr families above, zen-dub-live, zen-scribe, zen-translator, zen-musician | none |
+| image, video, 3D | zen3-image family above, zen-image-edit, zen-world, zen-director, zen-video-i2v, zen-3d | zen-image, zen3-image, zen-video, zen-director, zen-3d |
+| speech, music | zen3-tts and zen3-asr families above, zen-dub-live, zen-scribe, zen-translator, zen-musician | zen3-tts, zen-voice, zen-music, zen-musician, zen-foley |
 | router | zen-router | none |
-| free lane | none | zen-free |
+| served only | none | zen-bolt, zen-coder, zen-ocr, zen-relational, zen-tabular, and `hanzo/zen` (the free lane) |
 
-**Media SKUs.** zen-image, zen-voice, zen-music, zen-foley, zen-video and zen-rerank are not
-served SKUs, because `/v1/models` does not list them (§2.2).
+**Not served.** zen-rerank, zen-free and zen-guard are not in `/v1/models` (§2.2). The media ids
+above are listed with no context window and no `endpoint` for some (zen-foley, zen-music,
+zen-musician, zen-voice, zen3-tts); a caller reads each entry's `endpoint` rather than assuming
+chat.
 
 #### §4.3 Served context windows
 
 | Context (tokens) | SKUs |
 |:--|:--|
-| 1,000,000 | zen5, zen5-coder, zen5-flash, zen5-pro, zen5-spark, zen5.8, zen5.8-coder, zen5.8-spark, zen6, zen6-coder, zen-vl, zen-free |
-| 262,144 | zen5-evo, zen5.8-evo |
-| 131,072 | zen5-mini |
-| 128,000 | zen-guard |
-| 32,768 | zen-embedding |
+| 1,048,576 | zen6, zen6-coder, zen6-flash, zen6-max, zen-ocr, zen-relational, zen-tabular |
+| 1,000,000 | zen-bolt, zen-coder, zen-vl, hanzo/zen |
+| 131,072 | zen7, zen7+kai2, zen7-mini, zen7-coder, zen7-cyber |
+| 32,768 | zen-embedding, zen-embedding-3 |
 
 #### §4.4 Catalog
 
-`@zenlm/models` 1.0.4 (`github.com/zenlm/models` at `b3fe63c`) calls itself the single source of
-truth for Zen model definitions. It covers the zen3 and zen5 generations and the unversioned
-lines. It has no zen5.8 and no zen6, so it is behind §4.1.
+`@zenlm/models` 1.0.4 (published 2026-08-15; `github.com/zenlm/models` has moved on to
+`0467fd2`) calls itself the single source of truth for Zen model definitions. It covers the zen3
+and zen5 generations and the unversioned lines. It has no zen5.8, zen6 or zen7, so it is behind
+§4.1.
 
 ### §5 Future reasoning-model research
 
@@ -222,6 +252,10 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 - **Remote code.** zen-guard-stream and zen-guard-stream-4b carry the `custom_code` tag, so
   loading them runs Python from the repository. Pin the revision and read that code first. No
   other `zenlm` repository carries the tag.
+- **Zen7 tokenizer code.** `zen7-35b-a3b`'s `tokenizer_config.json` maps `AutoTokenizer` to
+  `tokenization_qwen4.Qwen4Tokenizer`, a Python file in the repository, and the repository is not
+  tagged `custom_code`. Loading it with `trust_remote_code` runs that file. Pin the revision and
+  read it first, or use the tokenizer files in `tokenizer-compat/`.
 - **Missing licence files.** A release without `LICENSE` does not give recipients a copy of the
   license, which Apache-2.0 §4(a) requires. §3.2 closes this for new releases. The zen6 gap is
   recorded in HIP-0904 §8.
@@ -230,8 +264,9 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 
 ## References
 
-- HIP-0003 Jin; HIP-0043 inference engine; HIP-0130 open-core split, §3; HIP-0135 what is public.
+- HIP-0003 Jin; HIP-0007 Sekai; HIP-0043 inference engine; HIP-0130 open-core split, §3; HIP-0135 what is public.
 - HIP-0510 Enso router; HIP-0511 model families; HIP-0904 Zen6; HIP-1211 model API; HIP-1332 Kai.
+- Zen7 weights: https://huggingface.co/zenlm/zen7-35b-a3b
 - Weights: https://huggingface.co/zenlm
 - Catalog: https://github.com/zenlm/models (`@zenlm/models` 1.0.4)
 - Satori scaffold: https://github.com/zenlm/satori
