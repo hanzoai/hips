@@ -71,7 +71,7 @@ Tier 1 (Full Support):
   - OpenAI (GPT-4, GPT-3.5, DALL-E, Whisper)
   - Anthropic (Claude 3.5, Claude 3)
   - Google (Gemini Pro, Gemini Ultra)
-  - Hanzo (HLLMs, Jin models)
+  - Hanzo (Zen, Enso, Kai; HIP-0511)
   
 Tier 2 (Core Features):
   - Together AI
@@ -82,7 +82,7 @@ Tier 2 (Core Features):
   - Hugging Face
   
 Tier 3 (Basic Support):
-  - Ollama (local)
+  - Hanzo Engine in hanzod (local; HIP-0043)
   - LM Studio (local)
   - Azure OpenAI
   - AWS Bedrock
@@ -418,7 +418,7 @@ const response = await gateway.chat.completions.create({
 });
 ```
 
-5. [LLM Gateway Repository](https://github.com/hanzoai/llm)
+5. [LLM Gateway Repository](https://github.com/hanzoai/gateway)
 
 ## Copyright
 
