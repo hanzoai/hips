@@ -245,7 +245,7 @@ status" lists what is built. §1 to §7 are shipped.
    | Key | Value |
    |---|---|
    | label `hanzo.ai/host-runtime` | `approved` |
-   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: `runc`, the features, the ServiceAccounts and the `hostPath` paths, item 5 |
+   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: `runc`, the features, the ServiceAccounts, the workload objects and the `hostPath` paths, item 5 |
    | annotation `hanzo.ai/host-runtime-images` | the image digests the namespace's containers may use, `name@sha256:...`, comma-separated |
    | annotation `hanzo.ai/host-runtime-reason` | why the workload cannot run in a microVM |
    | annotation `hanzo.ai/host-runtime-approver` | the approver's IAM name |
@@ -266,11 +266,14 @@ status" lists what is built. §1 to §7 are shipped.
    owner and org admins are rejected. In an approved namespace only a SuperAdmin
    and the operator may write a workload, a ConfigMap, a Secret, a ServiceAccount,
    a Role or a RoleBinding, and no one else holds those verbs. The exception is
-   the built-in controllers' ServiceAccounts (`daemon-set-controller`,
-   `replicaset-controller`, `statefulset-controller`, `job-controller`,
-   `cronjob-controller`), which create a Pod only with a controller ownerReference
-   to a workload object a SuperAdmin or the operator wrote; the namespace that
-   runs the operator is under the same rule (HIP-1146 §R4 item 2).
+   the built-in controllers' ServiceAccounts (`deployment-controller`,
+   `replicaset-controller`, `statefulset-controller`, `daemon-set-controller`,
+   `job-controller`, `cronjob-controller`), which create the object they own only
+   with a controller ownerReference to a workload object that exists in the
+   namespace with that UID and that the record's `-permits` names; the webhook
+   checks both, and an approval is written only to a namespace that holds no
+   workload outside that list. The namespace that runs the operator is under the
+   same rule (HIP-1146 §R4 item 2).
 4. Every approval is an entry in the approvals register in the deployment
    repository, with the same fields. An entry is merged with a SuperAdmin's
    approval, and that SuperAdmin then writes the namespace's label and
@@ -298,7 +301,7 @@ status" lists what is built. §1 to §7 are shipped.
      item 3 (container runtime sockets and state, `/proc`, `/sys`, `/dev`, the
      kubelet's directories, the k3s server's manifests and auto-deploy directory,
      `/var/lib/rancher`, `/opt/kata`, `/etc/kata-containers`, `/etc/containerd`,
-     `/usr`, `/etc/systemd`, `/etc/cron*`, `/root`, `/boot`). The live audit
+     `/usr`, `/etc/systemd`, `/etc/cron*`, `/root`, `/home`, `/boot`). The live audit
      checks owner, mode and symlinks of each named path on every node. No CSI node
      plugin runs on a host (HIP-1146 §R4 item 6).
    - **Subresources.** In an approved namespace admission rejects `pods/exec`,

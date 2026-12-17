@@ -111,6 +111,11 @@ what is required and not yet built:
 - Not built: a containerd shim and RuntimeClass for `hanzo-vm`.
 - Not built: PersistentVolumeClaims served by Disk leases, and with them the move
   of stateful workloads and the S3 CSI node plugin off the host (§R10 item 6).
+  Enforcing admission (§R10 item 3) waits for that, and no time-boxed approval
+  stands in for it.
+- Not built: two-person creation of `admin`-org identities in IAM (§R4 item 2).
+  The live audit detects a missing second SuperAdmin after the fact and does not
+  prevent it.
 - Not built: the contract test of §R8 item 4, for any class.
 - Not measured: every cell of §R9.
 
@@ -385,15 +390,21 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
      ConfigMap, a Secret, a ServiceAccount, Role or RoleBinding, or create
      `serviceaccounts/token`, in an approved namespace, and RBAC grants no one else
      those verbs. The one exception is the built-in controllers, whose
-     ServiceAccounts in `kube-system` are `daemon-set-controller`,
-     `replicaset-controller`, `statefulset-controller`, `job-controller` and
-     `cronjob-controller`: each may create a Pod, or a Job for the cronjob
-     controller, only with a controller ownerReference to a workload object a
-     SuperAdmin or the operator wrote in that namespace. Admission checks the
-     reference. The namespace that runs the operator is under the same rule,
-     whether or not it holds a host feature, because whoever can change the
-     operator is the operator. The namespace's own owner and org admins are
-     rejected like anyone else.
+     ServiceAccounts in `kube-system` are `deployment-controller`,
+     `replicaset-controller`, `statefulset-controller`, `daemon-set-controller`,
+     `job-controller` and `cronjob-controller`: each may create the object it
+     owns (a ReplicaSet, a Pod, or a Job) only with a controller ownerReference to
+     a workload object that exists in that namespace with that UID and that the
+     record's `-permits` annotation names; the register entry carries the same
+     list. The webhook of §R5
+     item 4 checks both. An approval is written only to a namespace that holds no
+     workload outside that list, and the webhook checks that too. k3s's own
+     controllers, `servicelb` and the helm controller, are not on this list and
+     are disabled on every node; the live audit reads the server's flags. The
+     namespace that runs the operator is under the same rule, whether or not it
+     holds a host feature, because whoever can change the operator is the
+     operator. The namespace's own owner and org admins are rejected like anyone
+     else.
    - **Images.** The record pins every container image, init and ephemeral
      containers included, by digest (`name@sha256:...`). Admission rejects a pod
      with any image outside that list, and rejects a change to the `image`,
@@ -432,10 +443,15 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
      cluster's kubeconfigs;
    - the host's runtime, code and scheduled work: `/opt/kata`,
      `/etc/kata-containers`, `/etc/containerd`, `/usr`, `/etc/systemd`,
-     `/etc/cron*`, `/root` and `/boot`.
+     `/etc/cron*` and `/boot`;
+   - the home directories, `/root` and `/home`, which hold `hanzod`'s state
+     directory, `~/.hanzo`: its binaries, licence and share policy.
 
    Because a path that contains an entry is refused, `/`, `/etc`, `/opt`, `/run`,
-   `/var` and `/var/lib` are refused too. Admission checks the path and the type.
+   `/var` and `/var/lib` are refused too. Admission checks the path and the type. It
+   also rejects a PersistentVolume with a `hostPath` or `local` source for every
+   subject: a volume is a Disk lease (item 6), and a PersistentVolume is
+   cluster-scoped, outside every approval.
    The kubelet follows symlinks when it mounts a path, so each named path must be
    a directory owned by root, writable by no pod but the one a writable path is
    named for, and holding no symlink that leaves it. Admission cannot see the
@@ -486,9 +502,11 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
    CNI and no scheduling, and the namespaces it gates cannot deadlock it. It
    matches every write of an approval's label and annotations and every create or
    update of a workload in a labelled namespace, and it compares with its own
-   clock. It rejects an approval whose `expires` is more than 30 days ahead, a
-   root record that names a node without the accelerator label (§R4 item 2), and a
-   workload whose namespace's `expires` has passed, is absent or does not parse.
+   clock. It rejects an approval whose `expires` is more than 30 days ahead, an approval
+   written to a namespace that holds a workload its `-permits` does not name, a
+   root record that names a node without the accelerator label (§R4 item 2), a
+   controller-created object without a matching owner (§R4 item 2), and a workload
+   whose namespace's `expires` has passed, is absent or does not parse.
    Its `failurePolicy` is `Fail`: when it cannot answer, new approvals and new
    workloads in approved namespaces are rejected, and no namespace without an
    approval is affected. It does not gate the removal of an approval.
@@ -574,8 +592,9 @@ allowlist.
 
 1. **Admission.** A ValidatingAdmissionPolicy enforces §R2, §R4, §R5 and
    HIP-0118 §8, except what needs a clock, which is the webhook of §R5 item 4. It
-   covers the RuntimeClass objects (name and pinned handler, §R2 item 2) and
-   every write of an approval's label and annotations. Its denial message for
+   covers the RuntimeClass objects (name and pinned handler, §R2 item 2),
+   PersistentVolume objects (§R4 item 3) and every write of an approval's label
+   and annotations. Its denial message for
    `runc` is the warning of §R5. The policy, its binding and the webhook
    configuration are edited only by a SuperAdmin, and each edit is an audit event.
 2. **Manifest lint.** The deployment repository's CI renders every manifest,
@@ -590,7 +609,8 @@ allowlist.
    of `impersonate`, and each admission policy, binding, webhook configuration or
    RuntimeClass that differs from the deployment repository. On every node it
    checks each `hostPath` path a record names for owner, mode and symlinks (§R4
-   item 3). It reports an `admin`-org identity with no second SuperAdmin on record
+   item 3), and that k3s runs with `servicelb` and the helm controller disabled
+   (§R4 item 2). It reports an `admin`-org identity with no second SuperAdmin on record
    (§R4 item 2). It evicts the workloads of an expired non-system approval and
    alerts on an expired system one (§R5 item 4). A non-zero count raises an
    alert.
@@ -728,18 +748,37 @@ Windows (native hypervisor): baseline and gap
    Install the expiry webhook (§R5 item 4) on each control-plane node before any
    approval is written.
 2. Run the live audit in report mode. Every workload it reports either moves to
-   a class on the list or gets an approval with a reason (HIP-0118 §8).
+   a class on the list or gets an approval with a reason (HIP-0118 §8), except the
+   S3 CSI node plugin, which can have neither (§R4 item 6).
 3. Enable the admission policy with `failurePolicy: Fail`, then make the manifest
-   lint a required check.
+   lint a required check. This step waits until the S3 CSI node plugin is rebuilt
+   as a lease (item 6): the plugin has no approval, and none is time-boxed for it,
+   so enforcing earlier would reject a running component.
 4. Remove runner processes, units, binaries and credentials from every host, and
    re-register runners per owner (§R6).
 5. Remove every RuntimeClass object that is not on a platform's list, except
    `runc` where an approval permits it.
 6. Stateful workloads wait. A workload that holds a volume, the datastore tier of
    HIP-0401 (SQL, KV, S3) included, moves behind Disk leases that `hanzod`
-   serves (§R3). Until that exists the migration holds it where it runs, under an
-   approval with a reason. The S3 CSI node plugin has no runtime class until it is
+   serves (§R3). Until that exists the audit reports it and it stays where it
+   runs, and step 3 waits. The S3 CSI node plugin has no runtime class until it is
    rebuilt as a lease.
+
+### Open items
+
+- The webhook's serving certificate is not specified: its issuance, its rotation,
+  the `caBundle` of the webhook configuration, and the Kubernetes credential
+  `hanzod` uses to read objects.
+- A managed or bring-your-own control plane (HIP-0121) cannot host the loopback
+  webhook, so §R5 item 4 covers only clusters whose control plane the platform
+  runs.
+- A pod a controller creates is not compared with its owner's pod template. The
+  ServiceAccount and image rules of §R4 item 2 bind it, and nothing else does.
+- The source of the `accelerator=none` node label is not named, and the label is
+  not re-checked after a node gains a GPU.
+- The operator restores the webhook configuration within 15 minutes of a
+  break-glass deletion (§R5 item 4). Pausing that restore while a SuperAdmin holds
+  break-glass is not specified.
 
 ## Rationale
 
