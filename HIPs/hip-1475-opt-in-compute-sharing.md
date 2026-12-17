@@ -216,7 +216,7 @@ Hardware-attested Confidential Computing nodes provide cryptographic confidentia
 | **`confidential-tee-io`** (Tier 2 — GPU CC + CVM) | **NVIDIA Hopper `H100` / `H200` Confidential Computing (CC)** paired with **AMD SEV-SNP** or **Intel TDX** | Encrypted GPU HBM + bounce-buffered PCIe inside hardware CVM; zero plaintext exposure to node operator | Confidential Compute multiplier tier |
 | **`public`** (Standard Sandboxed) | Consumer GPUs (e.g., RTX 4090/5090), Apple Silicon, workstations, and non-TEE datacenter GPUs/CPUs | Software sandbox isolation (§4.2); operator controls host kernel/hardware | Base pool / standard idle-resale tier |
 
-A GPU in these tiers is served by the node's `hanzod` engine, and `hanzod` attests it (§5.3). Attaching a GPU to a guest, including a CVM, is device passthrough, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7); no tier depends on it today.
+The `confidential-tee-io` rows describe a GPU inside an attested CVM, with the node operator outside the trust boundary. That is device passthrough into a guest, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7). A node's GPU is served by its `hanzod` engine on the host, whose operator is inside the trust boundary, so no node qualifies for `confidential-tee-io` until a passthrough HIP exists. Until then `hanzod` registers `public` on every node, whatever its attestation evidence reports, and no private or confidential workload is dispatched (§5.2).
 
 #### 5.2 Strict Private vs. Public Workload Routing Contract
 

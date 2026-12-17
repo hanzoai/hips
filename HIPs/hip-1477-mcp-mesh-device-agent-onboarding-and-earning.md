@@ -299,7 +299,7 @@ Consistent with [HIP-1475](./hip-1475-opt-in-compute-sharing.md) §5, `attested_
 
 Nodes MUST re-attest at least every 24 hours and on any boot, firmware, or driver change. Expired or failed attestation immediately downgrades `confidential-tee-io` to `public` (or halts admission if `tee_mode: "required"`).
 
-A GPU in these tiers is served by the node's `hanzod` engine. Attaching a GPU to a guest, including a CVM, is device passthrough, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7); no tier depends on it today.
+The `confidential-tee-io` rows describe a GPU inside an attested CVM, with the node operator outside the trust boundary. That is device passthrough into a guest, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7). A node's GPU is served by its `hanzod` engine on the host, whose operator is inside the trust boundary, so no node qualifies for `confidential-tee-io` until a passthrough HIP exists; until then every node is `public` and no private workload is dispatched to it.
 
 #### 4.2 Mandatory Sandboxed Execution ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2 & [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md))
 

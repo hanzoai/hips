@@ -549,7 +549,7 @@ triggers:
 
 GPU functions are the distinguishing feature of Hanzo Functions. This section specifies the mechanisms that make GPU cold starts tolerable.
 
-A function pod is a microVM workload and holds no GPU: no resource claim, no device node, no passthrough into the guest, which is unspecified and unbuilt (HIP-1146 §R7). The GPU belongs to a `hanzod` engine on the host, and a GPU function calls it. The warm state below is the engine's and the pool's microVMs', not a CUDA context in a pod.
+A function pod is a microVM workload and holds no GPU: no resource claim, no device node, no passthrough into the guest, which is unspecified and unbuilt (HIP-1146 §R7). The GPU belongs to a `hanzod` engine on the host, which runs platform-signed engines and models and no tenant code (HIP-1146 §R7). A GPU function calls the engine for inference; a function whose own code needs the GPU, a CUDA kernel or a framework loaded onto it, has no place to run. The warm state below is the engine's and the pool's microVMs', not a CUDA context in a pod.
 
 #### Pre-Warmed GPU Pool
 

@@ -51,7 +51,7 @@ is owned by exactly one org (narrowed by project), and is served through the ONE
 |---|---|---|
 | **Managed cluster** | Hanzo provisions k8s (Kubernetes today; AWS/Azure/GCP via Visor provider backends) | Visor — merged into `GET /v1/clusters` |
 | **BYO k8s cluster** | Org pastes a kubeconfig → `POST /v1/clusters` | `fleet.Registry` (KMS-sealed) |
-| **BYO GPU / bare metal** | Box becomes a cluster via k3s + device plugins, OR a single box via `hanzo gpu connect` / desktop-link | `fleet.Registry` (cluster) / `FleetWorker` (box) |
+| **BYO GPU / bare metal** | Box becomes a cluster via k3s, its GPUs served by its `hanzod` engine and not by device plugins into pods (HIP-1146 §R7), OR a single box via `hanzo gpu connect` / desktop-link | `fleet.Registry` (cluster) / `FleetWorker` (box) |
 | **Cloud account (BYOC)** | Org connects THEIR AWS/Azure/GCP/DO/Nebius credentials; Visor provisions + manages **in their account** | Visor `Provider` (per-owner, sealed) |
 
 The first three are compute *targets* the fleet can schedule onto; the fourth is
@@ -72,7 +72,7 @@ field. Reference: `cloud/clients/visor/byo.go`.
 `POST /v1/clusters` body:
 
 ```json
-{ "name": "spark-k8s", "kubeconfig": "<yaml>", "provider": "k3s", "default": true }
+{ "name": "dgx-k8s", "kubeconfig": "<yaml>", "provider": "k3s", "default": true }
 ```
 
 Attach is a fail-closed pipeline:
@@ -105,8 +105,9 @@ func (r *Registry) DynForOrg(org, project string) dynamic.Interface   // the ONE
 ```
 
 - **Validate by reaching.** `Register` builds a dynamic client from the
-  kubeconfig, lists nodes, and reads `nvidia.com/gpu` + `amd.com/gpu` from each
-  node's `status.allocatable`. An unreachable cluster or unusable kubeconfig is
+  kubeconfig, lists nodes, and reads each node's GPU inventory, from `hanzod` or from
+  `nvidia.com/gpu` and `amd.com/gpu` in `status.allocatable`. The inventory counts
+  what a `hanzod` engine serves; it is never a pod resource claim (HIP-1146 §R7). An unreachable cluster or unusable kubeconfig is
   rejected before anything is stored. The metadata (`Cluster{Nodes, NvidiaGPU,
   AmdGPU, ...}`) is derived, never client-asserted.
 - **Seal, never surface.** The kubeconfig bytes go to KMS under a per-org key;
@@ -356,12 +357,11 @@ explicitly below. No stubs are claimed as shipped.
 - **`cloud/resource_billing.go`** — `ResourceMeter.Gate` / `Meter` /
   `MeterUsage`, `ResourceFeeCents` (the wired nominal-fee path).
 - **Live reference fleet** (k3s, built and proven this cycle):
-  - **spark** — NVIDIA GB10 (Grace-Blackwell), arm64, k3s control-plane,
-    `nvidia.com/gpu: 1`. Requires the **nvidia device-plugin ≥ v0.18.0**
-    (earlier versions PANIC on the GB10's unified memory:
-    `nvmlDeviceGetMemoryInfo "Not Supported"`; v0.18 logs and ignores it).
-  - **evo** — AMD Ryzen AI MAX+ 395 / Radeon 8060S / gfx1151, x86_64, k3s agent,
-    `amd.com/gpu: 1`, `rocm/k8s-device-plugin`.
+  - **dgx** — NVIDIA GB10 (Grace-Blackwell), arm64, k3s control-plane; one GPU,
+    served by its `hanzod` engine.
+  - **evo** — AMD Ryzen AI MAX+ 395 / Radeon 8060S / gfx1151, x86_64, k3s agent;
+    one GPU, served by its `hanzod` engine. No Kubernetes device plugin runs on
+    either: one would put the GPU in a pod (HIP-1146 §R7).
   - **dbc** — CPU-only bare-metal arm64 worker.
   - **KServe v0.19.0** via helm OCI (`kserve-crd` + `kserve-resources`),
     `RawDeployment` mode (no Knative/Istio; warm serving).

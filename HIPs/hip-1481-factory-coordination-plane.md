@@ -54,9 +54,10 @@ benchmark or eval that runs on a host outside the Factory's runner microVMs is n
 on the plane and its results MUST NOT be presented as Factory receipts.
 
 1.2. Placement is by `runs-on` labels. A label names a capability
-(`<org>-<os>-<arch>`, or a hardware class such as `gpu-nvfp4`, which routes a
-job to a `hanzod` engine's GPU and gives its runner none, HIP-1146 §R7), never a
-host name, so capacity can move without editing workflows. A job naming no
+(`<org>-<os>-<arch>`, or a hardware class), never a host name, so capacity can
+move without editing workflows. A hardware class that needs a GPU in the runner,
+such as `gpu-nvfp4`, has no registered runner while device passthrough is
+unspecified (HIP-1146 §R7), so a job naming it fails unstarted. A job naming no
 registered label fails unstarted (existing forge behaviour) and MUST stay that
 way: a job that can never run must not hold a queue position.
 

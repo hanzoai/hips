@@ -145,7 +145,7 @@ spec:
   workers:
     replicas: 4
     resources:
-      requests: { nvidia.com/gpu: "1", cpu: "8", memory: "32Gi" }
+      requests: { cpu: "8", memory: "32Gi" }   # no GPU: tenant training code has no GPU to run on (HIP-1146 §R7)
   parameterServer:                # optional, framework-specific
     replicas: 1
   master:                         # optional, MPI/PyTorch DDP master
@@ -293,7 +293,7 @@ metadata:
 spec:
   image: ghcr.io/hanzoai/notebook:v1.0.0
   resources:
-    requests: { nvidia.com/gpu: "0", cpu: "2", memory: "4Gi" }
+    requests: { cpu: "2", memory: "4Gi" }
   storage:
     size: 20Gi
     storageClass: ""               # defaults to cluster default
@@ -361,7 +361,7 @@ spec:
     version: v2
   replicas: 3
   resources:
-    requests: { nvidia.com/gpu: "1", cpu: "2", memory: "8Gi" }
+    requests: { cpu: "2", memory: "8Gi" }   # the GPU is the hanzod engine's (HIP-1146 §R7)
   autoscaling:
     enabled: true
     minReplicas: 1
