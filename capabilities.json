@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-16T18:06:43-08:00",
+  "generated_at": "2026-12-16T18:17:30-08:00",
   "snapshot_commits": {
-    "hips": "5a89eb59bf903ea35f0654ea3739162534b0ad19",
+    "hips": "addfd7e07df9900502943ecc8582d06155f0b573",
     "openapi": "9bf6a124841b324b9ea7304e61a3c8f626734a49",
     "cloud": "41a455209c396015b3c5347d2bcc20081f778457",
     "cli": "891c21335acd876ec945c710de01715bcd6843c2",
