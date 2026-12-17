@@ -24,6 +24,25 @@ one request: Enso asks Kai before it asks Zen.
 
 It is Living: amended when a model ships, moves or retires.
 
+## Hanzo and Zen editions
+
+Hanzo is the flagship commercial intelligence portfolio, including proprietary
+advancements and managed offerings marketed on hanzo.ai. Zen is the open-weight
+edition and public checkpoint ecosystem. This product distinction is independent
+of the functional family taxonomy below.
+
+Track commercial Hanzo releases and open-weight Zen releases separately. For each
+release record its family, edition, version, model identifier, architecture revision,
+license, capabilities, availability, evaluation evidence and related releases.
+Do not infer checkpoint equivalence, feature parity or a public license from a
+shared architecture or name. A commercial release may contain newer proprietary
+advancements; comparative performance claims require version-specific evidence.
+
+The HIP registry owns architectural contracts; the model catalog owns release
+metadata. Marketing and platform surfaces should consume the same release metadata.
+The precise Hanzo-to-Zen mapping for each model must be verified against release
+manifests rather than inferred from branding.
+
 ## Motivation
 
 One name carries several things: "Enso" is a router, a SKU family, a diffusion fork and a browser
