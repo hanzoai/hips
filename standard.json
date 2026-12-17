@@ -74,11 +74,10 @@
       ]
     },
     "sandbox": {
-      "repository": "hanzoai/visor",
+      "repository": "hanzoai/cloud",
       "hips": [
-        "0053",
-        "0123",
-        "1172"
+        "1146",
+        "1342"
       ]
     },
     "router": {

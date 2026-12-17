@@ -112,7 +112,7 @@ K8s API
   └── ml CRDs (TrainingJob, Experiment, Sweep, Pipeline, Notebook, Model, Inference)
       └── hanzoai/operator (Rust) reconciles
           ├── pods/services/PVCs
-          └── GPU/CPU/memory scheduling
+          └── CPU and memory scheduling
 
 cloud subsystem mounts (HTTP routes):
   /v1/ml/jobs, /v1/ml/experiments, /v1/ml/sweeps, /v1/ml/pipelines,
@@ -130,6 +130,17 @@ Hanzo primitives consumed:
   hanzoai/ml       — Candle-based ML primitives (used INSIDE training containers)
 ```
 
+### Workload isolation
+
+Under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §§R2 and R7 the
+operator MUST choose a conformant microVM class for every workload pod,
+including generated pipeline steps. It MUST reject accelerator claims,
+device mounts and passthrough in CRs, templates and resulting pods. Tenant
+training, notebook code, external serving images and CUDA tests cannot run
+on a GPU until a separate passthrough HIP authorizes it. Only inference
+requests for platform-signed models may reach a platform-signed engine in
+`hanzod`. A registry entry or tensor signature grants no host execution rights.
+
 ### `TrainingJob` shape
 
 ```yaml
@@ -145,7 +156,7 @@ spec:
   workers:
     replicas: 4
     resources:
-      requests: { nvidia.com/gpu: "1", cpu: "8", memory: "32Gi" }
+      requests: { cpu: "8", memory: "32Gi" }
   parameterServer:                # optional, framework-specific
     replicas: 1
   master:                         # optional, MPI/PyTorch DDP master
@@ -268,7 +279,7 @@ spec:
       type: inference
       dependsOn: [eval]
       template:
-        runtime: engine
+        runtime: external         # CPU serving for tenant-trained weights
         model: { name: acme-resnet50, version: latest }
   taskQueue: hanzo-tasks            # delegates to hanzoai/tasks (HIP-0108)
 status:
@@ -293,7 +304,7 @@ metadata:
 spec:
   image: ghcr.io/hanzoai/notebook:v1.0.0
   resources:
-    requests: { nvidia.com/gpu: "0", cpu: "2", memory: "4Gi" }
+    requests: { cpu: "2", memory: "4Gi" }
   storage:
     size: 20Gi
     storageClass: ""               # defaults to cluster default
@@ -355,18 +366,15 @@ metadata:
   name: resnet50-prod
   namespace: tenant-acme
 spec:
-  runtime: engine                  # engine|external
+  runtime: external                # CPU serving for tenant-trained weights
   model:
     name: acme-resnet50
     version: v2
   replicas: 3
   resources:
-    requests: { nvidia.com/gpu: "1", cpu: "2", memory: "8Gi" }
+    requests: { cpu: "2", memory: "8Gi" }
   autoscaling:
-    enabled: true
-    minReplicas: 1
-    maxReplicas: 10
-    targetGPUUtilization: 70
+    enabled: false
   ingress:
     enabled: true
     hosts: [resnet50.tenant-acme.cloud.hanzo.ai]
@@ -377,11 +385,12 @@ status:
   desiredReplicas: 3
 ```
 
-`runtime: engine` materializes pods that pull `ghcr.io/hanzoai/engine`
-and load the model from `vfs`. `runtime: external` lets the customer
-ship their own serving image (Triton-style or any other) — the
-operator just provides the K8s plumbing (Deployment + Service +
-Ingress + HPA + PDB + NetworkPolicy + KMSSecret).
+`runtime: engine` routes to `hanzod` under HIP-0043. The daemon MUST
+verify platform signatures on the selected engine and model before
+loading either. An unverified version fails admission. With
+`runtime: external`, a customer serving image loads tenant artifacts
+from `vfs` inside CPU-only microVMs. The operator manages the Deployment,
+Service, Ingress, HPA, PDB, NetworkPolicy and KMSSecret.
 
 ### Auth, multi-tenancy, and per-org scoping
 
@@ -525,12 +534,10 @@ canonical API is the K8s CRDs and the HTTP routes.
    sibling work tracks this; the operator is decoupled from the
    answer (the HTTP/REST surface is stable regardless).
 
-5. **In-cluster GPU scheduling fairness.** Cross-tenant GPU fairness
-   on a shared cluster is a real production concern. The operator's
-   `TrainingJob` reconciler respects K8s resource requests but does
-   not yet implement gang scheduling or fair-share. Either land that
-   in v0.2 or document that gang scheduling is out of scope and
-   require workloads that need it to use dedicated nodepools.
+5. **Scheduling fairness.** The operator's `TrainingJob` reconciler
+   respects CPU and memory requests. Gang scheduling for workers
+   remains open. GPU inference fairness belongs to the `hanzod`
+   scheduler. Dedicated node pools grant no exception to §R7 of HIP-1146.
 
 6. **Pipeline retry semantics on partial step failure.** Default is
    `hanzoai/tasks`'s retry policy. Whether to expose

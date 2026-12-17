@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import catalog from '../../app-catalog.json';
 import { source } from '@/lib/source';
 import { HomeHeader } from '@/components/home-header';
 import { DocsFooter } from '@/components/docs-footer';
@@ -109,7 +110,7 @@ export default function HomePage() {
               >
                 View on GitHub
               </a>
-              <a href="#application-ecosystem" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors">Explore the 99 apps</a>
+              <a href="#application-ecosystem" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors">Explore the {catalog.apps.length} apps</a>
             </div>
           </div>
         </div>

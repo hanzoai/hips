@@ -53,12 +53,12 @@ jobs declared in `.hanzo/workflows/` of the repository that owns the work. A
 benchmark or eval that runs on a host outside the Factory's runner microVMs is not
 on the plane and its results MUST NOT be presented as Factory receipts.
 
-1.2. Placement is by `runs-on` labels. A label names a capability
-(`<org>-<os>-<arch>`, or a hardware class such as `gpu-nvfp4`, which routes a
-job to a `hanzod` engine's GPU and gives its runner none, HIP-1146 §R7), never a
-host name, so capacity can move without editing workflows. A job naming no
-registered label fails unstarted (existing forge behaviour) and MUST stay that
-way: a job that can never run must not hold a queue position.
+1.2. Placement uses `runs-on` capability labels such as `<org>-<os>-<arch>`
+or a hardware class. Labels MUST be independent of host names so capacity
+can move without editing workflows. A job with no eligible registered label
+MUST fail before entering the queue. For example, a class requiring GPU
+access in the runner (`gpu-nvfp4`) stays unregistered until isolated
+passthrough is specified and qualified under HIP-1146 §R7.
 
 1.3. **Priority.** When a runner asks for work (`POST /v1/runner/task`), the
 forge MUST offer the waiting job it is able to run with the highest class, and

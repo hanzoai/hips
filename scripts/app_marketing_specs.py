@@ -1710,7 +1710,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "customer_outcomes": [
             "Navigate, edit, and refactor multi-million-line codebases with crisp responsiveness",
             "Use standard LSP servers, debuggers, and git diffs alongside integrated AI assistance",
-            "Connect seamlessly to local folders or remote Visor cloud development workspaces",
+            "Connect to local folders or isolated cloud development workspaces",
         ],
         "target_audiences": [
             "Professional software developers",
@@ -1731,7 +1731,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "tagline": "Power at your fingertips.",
         "extended_description": (
             "Hanzo Terminal is a GPU-accelerated, modern terminal emulator and command workspace "
-            "built for fast local shells, remote SSH/Visor sessions, structured command blocks, and "
+            "built for fast local shells, remote SSH sessions, structured command blocks, and "
             "inline CLI assistance. Clean defaults meet deep configurability for daily engineering."
         ),
         "customer_outcomes": [
@@ -1839,12 +1839,12 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "tagline": "Explore ideas. Discover answers.",
         "extended_description": (
             "Hanzo Notebook is a reactive computational notebook for Python, SQL, and TypeScript "
-            "combining reproducible environments, interactive charts, and seamless GPU/Visor compute "
-            "attachment. Share clean narratives backed by deterministic, version-controlled execution."
+            "combining reproducible environments, interactive charts, and isolated code "
+            "execution. Share charts, code, and results together in a version-controlled notebook."
         ),
         "customer_outcomes": [
             "Explore datasets, prototype models, and visualize findings in reactive, out-of-order-safe cells",
-            "Attach reproducible `uv` environments and GPU sandboxes without manual setup drift",
+            "Run cells in reproducible `uv` environments and call approved models for inference",
             "Publish clean, interactive technical reports directly from version-controlled notebooks",
         ],
         "target_audiences": [
@@ -1984,7 +1984,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
         "customer_outcomes": [
             "Execute long-running workflows that survive process restarts and transient failures cleanly",
             "Monitor queues, retries, concurrency limits, and dead-letter items from one console",
-            "Scale background workers elastically across CPU and GPU pools without custom queue plumbing",
+            "Scale background workers and call approved inference services without building a custom queue",
         ],
         "target_audiences": [
             "Backend and distributed-systems engineers",

@@ -15,7 +15,7 @@ requires: HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, 
 
 This proposal specifies **Opt-In Compute Sharing** for the open, permissionless Hanzo Network across the open-source `hanzo` CLI (`hanzoai/cli`), local node daemon `hanzod` (`hanzoai/node`), Hanzo Desktop surfaces, and `hanzoai/cloud`. Any user, developer, or machine owner may explicitly opt in to contribute bounded idle compute to one or more of **four explicit pools** — **Open Research & Public Goods** (`open-research`), **Open-Source Projects** (`open-source`), **Free Network Usage** (`free-network`), and optional paid **Idle Compute Resale** (`idle-resale`) — while keeping local private AI workloads strictly local and isolated.
 
-The specification establishes two hardware-enforced execution tiers: **`public`** for open/public workloads on standard consumer GPUs, Apple Silicon, workstations, and datacenter hosts, and **`confidential-tee-io`** for hardware-attested Confidential Computing nodes — including **NVIDIA Blackwell GPUs (`RTX PRO 6000 Blackwell` and above, `B100`, `B200`, `GB200`, `GB10`) with NVIDIA TEE-I/O**, Hopper `H100`/`H200` Confidential Computing, AMD SEV-SNP, and Intel TDX — which earn a higher payout tier and exclusively receive private/confidential workloads with zero plaintext exposure to the node operator.
+The proposal defines a `public` tier for isolated public workloads and reserves `confidential-tee-io` for hardware-attested execution that protects private data from the node operator. The confidential tier and its proposed payout multiplier remain unavailable until the isolation requirements in §5.1 are met.
 
 Hanzo org's internal compute backing `hanzo.ai`, `hanzo.app`, Zen, Kai, and Enso operates as a **founding core provider and reference operator** inside the open Hanzo Network protocol, not a walled garden. Any contributor may mine useful AI and settle rewards to **any supported chain** via the live MPC/Teleport omnichain bridge ([HIP-0102](./hip-0102-omnichain-bridge.md)). Sharing is **disabled by default** on every install; unified authentication and OIDC discovery resolve through **`https://hanzo.ai`** against the canonical API **`https://api.hanzo.ai`**.
 
@@ -53,7 +53,7 @@ Every opt-in policy MUST declare explicit, locally enforced upper bounds. The lo
 |---|---|---|
 | CPU ceiling | `quotas.max_cpu_cores` | Hard cgroup / worker CPU limit; MUST leave host headroom when configured below total cores |
 | Memory ceiling | `quotas.max_ram_mib` | Hard memory cap; shared worker OOM MUST NOT evict host user processes |
-| Accelerator ceiling | `quotas.max_gpu_memory_pct` | Percentage of VRAM allocatable to shared jobs (`0` disables GPU sharing) |
+| Accelerator ceiling | `quotas.max_gpu_memory_pct` | Maximum share of engine VRAM for shared inference (`0` disables GPU sharing) |
 | Ephemeral disk ceiling | `quotas.max_disk_gib` | Ephemeral scratch quota wiped on lease completion |
 | Network ceiling | `quotas.max_bandwidth_mbps` | Ingress/egress rate cap for shared jobs |
 | Idle-only trigger | `triggers.idle_only` | When `true`, shared jobs start only after `triggers.min_idle_seconds` of local inactivity and preempt immediately when the owner resumes active local work |
@@ -195,20 +195,20 @@ Local private AI workloads MUST remain strictly local and structurally unreachab
 
 | Boundary | Normative Requirement |
 |---|---|
-| **Runtime isolation (Linux / servers / GPU hosts)** | Shared workloads MUST run in a microVM on KVM (`kata-fc`, or `kata-clh` where a host-served directory is needed; [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2), with no privileged host syscalls and no `runc`. |
-| **GPU access** | A shared workload reaches a GPU only through a `hanzod` engine on the host ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7): no GPU resource claim, device node or passthrough enters the microVM. Device passthrough into a microVM is unspecified and unbuilt. `quotas.max_gpu_memory_pct` caps the engine's VRAM share. |
-| **Runtime isolation (macOS / Windows desktops)** | Shared workloads MUST run in a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS), with zero host filesystem mounts. A platform with no conformant class runs no shared workload ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2): `hanzo-vm` has no shim and has not passed the contract test on macOS, and Windows has no `hanzo-vm` backend, so neither runs one until it does. |
+| **Runtime isolation (Linux / servers / GPU hosts)** | Each shared workload MUST run in its own KVM microVM using a class qualified for its architecture, storage and network requirements under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2. No privileged host syscalls or `runc` are permitted. |
+| **GPU access** | A workload may request inference only through `hanzod`, which MUST verify platform signatures on both engine and model ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7). Reject tenant GPU code, CUDA tests, device claims, mounts and passthrough. `quotas.max_gpu_memory_pct` limits inference capacity. |
+| **Runtime isolation (macOS / Windows desktops)** | Require a dedicated microVM on the native hypervisor with zero host filesystem mounts. Any candidate, including `hanzo-vm`, MUST pass HIP-1146 §R8 and be allowlisted for that platform. Without a conformant class, refuse the lease. |
 | **Host filesystem & personal state** | Shared sandboxes MUST NOT mount `$HOME`, `~/.hanzo`, `~/.config/hanzo`, local SQLite databases, personal chat histories, repositories, or browser profiles. |
 | **Secrets & KMS** | Shared sandboxes MUST receive zero host credentials, zero KMS keys, zero SSH/GPG agent sockets, and zero local `hanzod` admin sockets. Per [HIP-1146](./hip-1146-sandbox-compute-primitive.md), any lease-scoped token is short-lived, unprivileged, and carries no refresh token. |
 | **Credentials do not move** | Consumer subscription logins and personal browser sessions MUST remain strictly local per [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) and MUST NEVER be pooled, relayed, or resold through `idle-resale` or any other shared pool. |
-| **Ephemeral scratch & cleanup** | Every shared workload runs against an ephemeral scratch volume/directory that is unmounted and wiped immediately upon job completion, pause, or revocation. |
+| **Ephemeral scratch & cleanup** | Wipe each lease’s scratch space as soon as the job finishes or terminates. Pausing sharing stops admission under §1.3. Draining jobs retain scratch only until exit. |
 | **Network egress** | Shared sandboxes default to deny-all LAN/loopback egress (RFC 1918, link-local, `127.0.0.0/8`, `::1`, and metadata IPs blocked) so a shared job cannot probe local services or the owner's LAN. |
 
 ### 5. Confidential Compute (TEE) Mining Tier and Private vs. Public Workload Separation
 
 #### 5.1 Attested Hardware Tiers and Confidential Compute Payout Multiplier
 
-Hardware-attested Confidential Computing nodes provide cryptographic confidentiality against even the host operating system and machine operator. Nodes that pass remote hardware attestation qualify for the **`confidential-tee-io`** tier and earn a **higher payout tier / Confidential Compute multiplier** (aligning with hardware trust weighting in [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md)):
+The following tiers describe proposed requirements. A hardware model or a successful device probe alone cannot qualify a node for confidential execution or a payout multiplier under [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md).
 
 | Attested Tier | Qualifying Hardware & Attestation | Trust Boundary | Payout Tier |
 |---|---|---|---|
@@ -216,7 +216,7 @@ Hardware-attested Confidential Computing nodes provide cryptographic confidentia
 | **`confidential-tee-io`** (Tier 2 — GPU CC + CVM) | **NVIDIA Hopper `H100` / `H200` Confidential Computing (CC)** paired with **AMD SEV-SNP** or **Intel TDX** | Encrypted GPU HBM + bounce-buffered PCIe inside hardware CVM; zero plaintext exposure to node operator | Confidential Compute multiplier tier |
 | **`public`** (Standard Sandboxed) | Consumer GPUs (e.g., RTX 4090/5090), Apple Silicon, workstations, and non-TEE datacenter GPUs/CPUs | Software sandbox isolation (§4.2); operator controls host kernel/hardware | Base pool / standard idle-resale tier |
 
-A GPU in these tiers is served by the node's `hanzod` engine, and `hanzod` attests it (§5.3). Attaching a GPU to a guest, including a CVM, is device passthrough, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7); no tier depends on it today.
+The `confidential-tee-io` tiers require a GPU inside an attested confidential VM. A host `hanzod` engine leaves the operator inside the trust boundary. Until a separate passthrough HIP is approved and the implementation qualifies under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7, the scheduler MUST reject confidential jobs, including private inference. It MUST NOT downgrade their classification to `public`.
 
 #### 5.2 Strict Private vs. Public Workload Routing Contract
 
@@ -227,14 +227,14 @@ Schedulers MUST enforce a hard, fail-closed separation between private/confident
    - Workload payloads and session keys MUST be encrypted end-to-end to the enclave's attested public key so the node operator has **zero plaintext exposure** to prompts, completions, activations, or weights.
    - If attestation expires, fails verification, or cannot be validated against vendor root certificates (NVTrust / AMD / Intel), the node MUST immediately lose `confidential-tee-io` eligibility and MUST NOT receive private workloads.
 2. **Public / Open Workloads MAY Route to Standard (`public`) Nodes**:
-   - Open research (`open-research`), public goods, public open-source CI/builds/evals (`open-source`), open-weight public inference, and public-tier free network usage (`free-network`) MAY run on standard consumer, Apple Silicon, workstation, or datacenter GPUs in the `public` tier without hardware TEE, subject to the sandbox isolation rules in §4.2.
+   - Public research, CI, builds, evaluations and other eligible public jobs MAY run in conformant CPU microVMs without hardware TEE. They may call the inference service under §4.2. Open-source status grants no exception for tenant GPU code.
    - A `confidential-tee-io` node MAY also serve public workloads when idle if its owner opted into those pools, while remaining prioritized for higher-value confidential workloads.
 
 #### 5.3 Detection, Enablement, and Tier Reporting in `hanzod` / `hanzo node`
 
 1. **Automatic & Required Modes**:
-   - `HANZO_TEE_MODE=auto` (default when sharing is enabled): `hanzod` probes local GPU/CPU confidential-computing capabilities (NVIDIA Blackwell TEE-I/O, Hopper CC, AMD SEV-SNP, Intel TDX), executes the **NVTrust** / SPDM and CPU CVM attestation check, and registers the verified tier (`confidential-tee-io` if attestation succeeds, `public` otherwise).
-   - `HANZO_TEE_MODE=required` (or proposed CLI flag `--confidential` on `hanzo node` / `hanzod`): fails closed if hardware Confidential Computing or NVTrust attestation is unavailable or invalid, refusing to fall back silently to `public` mode.
+   - `HANZO_TEE_MODE=auto` (default when sharing is enabled) records hardware evidence and registers at most `public` while §5.1 blocks the confidential tier. The scheduler MUST verify all isolation and opt-in requirements before dispatch.
+   - `HANZO_TEE_MODE=required` (or `--confidential`) MUST refuse sharing while §5.1 blocks the confidential tier or its NVTrust/SPDM and CPU CVM evidence is absent, invalid or expired.
 2. **Continuous Re-Attestation**:
    - `hanzod` MUST re-attest periodically (at least every 24 hours per [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) and upon any firmware/driver/boot change).
 3. **Explicit Tier Visibility**:

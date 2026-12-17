@@ -17,7 +17,7 @@ This HIP defines the **Hanzo OS Conformance Protocol** and the machine-readable 
 
 ## Motivation
 
-Hanzo OS spans multiple decoupled repositories—Harness (`hanzoai/kata`), Agent Engine (`hanzoai/gen`), Coding Agent (`hanzoai/dev`), Sandbox (`hanzoai/visor`), Model Router (`hanzoai/enso`), and Evidence/Research (`hanzoai/audit`, `hanzoai/research`). Without a machine-readable specification manifest and enforceable conformance contract:
+Hanzo OS spans multiple decoupled repositories—Harness (`hanzoai/kata`), Agent Engine (`hanzoai/gen`), Coding Agent (`hanzoai/dev`), Sandbox (`hanzoai/cloud`, `apps/sandbox`), Model Router (`hanzoai/enso`), and Evidence/Research (`hanzoai/audit`, `hanzoai/research`). Without a machine-readable specification manifest and enforceable conformance contract:
 
 - Components drift silently on schema versions, wire formats, and capability semantics.
 - Automated evolutionary pipelines (HIP-1401) cannot verify whether a mutated candidate still satisfies cross-layer invariants before running expensive evaluations.
@@ -55,8 +55,8 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
       "hips": ["1330", "1400"]
     },
     "sandbox": {
-      "repository": "hanzoai/visor",
-      "hips": ["0053", "0123", "1172"]
+      "repository": "hanzoai/cloud",
+      "hips": ["1146", "1342"]
     },
     "evidence": {
       "repository": "hanzoai/audit",

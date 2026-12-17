@@ -25,7 +25,7 @@ The engine supports GGUF, SafeTensors, AWQ, GPTQ, HQQ, FP8, and AFQ model format
 
 The engine is built on the Hanzo ML framework (Candle, [github.com/hanzoai/ml](https://github.com/hanzoai/ml)) for core tensor operations and GPU kernel dispatch.
 
-It is also a library: `hanzo_engine` for Rust callers and `hanzo_engine_ffi`, the C ABI that HIP-0113 providers load. A device SHOULD run one engine per GPU, embedded in the host process (`hanzod`), and a service that needs a model asks that engine rather than starting a second one: two engines on one GPU split memory admission between processes that cannot see each other.
+It is also a library: `hanzo_engine` for Rust callers and `hanzo_engine_ffi`, the C ABI that HIP-0113 providers load. A device SHOULD run one engine per GPU so a single scheduler can account for all memory allocations. Under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7 the engine MUST run inside `hanzod` on the host.
 
 **Repository**: [github.com/hanzoai/engine](https://github.com/hanzoai/engine) (mistral.rs fork, Rust)
 **ML Framework**: [github.com/hanzoai/ml](https://github.com/hanzoai/ml) (Candle, Rust)
@@ -489,15 +489,23 @@ providers:
 
 The LLM Gateway routes requests for the Zen ids it is configured with to the engine. The Enso router (HIP-0510) may sit between them to handle task-aware routing and failover.
 
-```
-Client → LLM Gateway (4000) → Enso router → Engine (36900) → GPU
-                                     │
-                                     └── vLLM (8000) [for multi-GPU models]
-```
+### Deployment on shared nodes
 
-### Deployment
+For GPU inference under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7,
+the gateway routes requests to the node's `hanzod` inference service. Before
+loading an engine or a model, `hanzod` MUST verify the platform signature over
+each artifact's digest. Callers may select an approved model and supply inputs.
+They MUST NOT supply executable code, kernels, plug-ins, CUDA tests or a path
+from which the host loads weights.
 
-#### Docker
+Containers, Kubernetes pods and microVMs MUST NOT receive GPU resource claims,
+device mounts or passthrough. Tenant GPU code remains unsupported until a
+separate HIP authorizes isolated passthrough. Model routing, scaling and
+failover MUST preserve these restrictions.
+
+For CPU-only development on a personal machine, the standalone image can
+run with this configuration. The shared-node rules above still apply to
+any machine accepting tenant workloads.
 
 ```dockerfile
 FROM ghcr.io/hanzoai/engine:<semver>@sha256:<digest>
@@ -505,17 +513,6 @@ COPY engine.yaml /etc/hanzo-engine/engine.yaml
 EXPOSE 36900 9090
 ENTRYPOINT ["hanzo-engine", "--config", "/etc/hanzo-engine/engine.yaml"]
 ```
-
-```bash
-docker run --gpus all -p 36900:36900 -p 9090:9090 \
-  -v /models:/models \
-  ghcr.io/hanzoai/engine:<semver>@sha256:<digest> \
-  --config /etc/hanzo-engine/engine.yaml
-```
-
-#### Kubernetes
-
-Standard Kubernetes Deployment with GPU resource requests (`nvidia.com/gpu`), Prometheus scrape annotations, readiness probe on `/ready`, and liveness probe on `/alive`. Model weights are stored on a PersistentVolumeClaim; engine configuration is mounted from a ConfigMap. Each model size gets its own Deployment with appropriate GPU and memory resource limits.
 
 ### Local and browser execution profile
 

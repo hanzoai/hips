@@ -197,22 +197,41 @@ This section defines the enforcement target. A register entry alone has no effec
    configured API audience and authorized client `admin-k8s`. Check the client
    independently of the audience. Only a verified §3 decision may produce
    `hanzo:superadmin`. Pass through no token groups, reject reserved `system:`
-   names and prohibit impersonating approval writers. Test a tenant human,
+   names. Test a tenant human,
    an admin-owned client-credentials token, missing subject type, an ID token,
    a wrong issuer, client or audience, and a dismissed account. Deny them all.
    Until the authenticator can prove these properties, **disable IAM mapping**.
    Only the existing audited `system:masters` emergency path may write approvals
    during bootstrap. Require a named operator, independent review and the same
    permit checks. Never map an IAM principal into that group.
-2. An approval is recorded on the namespace:
+   Grant no `impersonate` rights over users, groups, ServiceAccounts, UIDs
+   or extras. Reject impersonated requests at the trusted API boundary.
+   Audit direct and inherited grants, including wildcard permissions and
+   escalation paths. Test impersonation of the privileged group itself.
+
+   Only the authenticated SuperAdmin policy writer may change admission
+   policies, bindings, parameters, webhook configuration or implementation,
+   authentication mappings, RuntimeClasses, allowlists and the RBAC or
+   identities protecting them. Audit and compare each change with the
+   reviewed deployment repository. The operator has no such authority.
+2. Store the host-access record on the namespace with the following keys.
 
    | Key | Value |
    |---|---|
    | label `hanzo.ai/host-runtime` | `approved` |
-   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: the runtime class names, the features, the ServiceAccounts and the `hostPath` prefixes, item 5 |
+   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: the runtime class names, the features, the ServiceAccounts and exact `hostPath` paths, item 5 |
+   | annotation `hanzo.ai/host-runtime-images` | exact image references pinned as `name@sha256:<digest>` |
+   | annotation `hanzo.ai/host-runtime-approved-at` | trusted RFC 3339 grant time bound to the original decision |
    | annotation `hanzo.ai/host-runtime-reason` | why the workload cannot run in a microVM |
    | annotation `hanzo.ai/host-runtime-approver` | authenticated approver ID bound to the request |
    | annotation `hanzo.ai/host-runtime-expires` | an RFC 3339 time, at most 30 days after the approval is written |
+
+   A node-root request additionally requires the same fields with the
+   prefix `hanzo.ai/host-runtime-root` and a `-nodes` annotation binding
+   the exact dedicated node identities. Its SuperAdmin approver must differ
+   from the host-access approver and requester. Require both records for
+   root access. Neither grants the other's features. A partial pair grants
+   no root access. Never promote a host permit implicitly.
 
 3. Protect create, update, patch, replacement and removal of every approval
    field on both `namespaces` and `namespaces/status`. Compare old and new
@@ -220,43 +239,66 @@ This section defines the enforcement target. A register entry alone has no effec
    approver and complete permit to the reviewed request. Reject partial and
    self-approved records. A controller may report drift or request cleanup.
    It cannot edit approvals, the allowlist, admission settings or RuntimeClasses.
+
+   Before approval, inventory and remove unreviewed writers and workloads.
+   Only a §3 SuperAdmin or the explicitly bound operator may submit, replace,
+   patch or delete workloads and controller templates in the namespace.
+   Enforce this in both RBAC and admission, including custom controllers,
+   scale, subresources and generated jobs. Permit trusted system controllers
+   to materialize only exact derivatives of an authorized template. Verify
+   the controller identity, live parent UID, reviewed template and resulting
+   Pod after mutation. Owner references supplied by a caller are insufficient.
+   Reject any unverifiable derivation. Reserve changes to ServiceAccounts,
+   their token grants, RBAC, Secrets and ConfigMaps to the policy writer.
+   Protect the operator's own namespace, deployment and credentials with
+   this same restriction. It can reconcile only reviewed workloads.
 4. Every approval is an entry in the approvals register in the deployment
    repository, with the same fields. An entry is merged with a SuperAdmin's
    approval, and that SuperAdmin then writes the namespace's label and
    annotations under the authenticated identity allowed in item 1.
    The live audit reports an approved namespace that is not in the register, and
    a register entry whose namespace is not labelled.
-5. A permit is per runtime class, per feature, per ServiceAccount and per
-   `hostPath` prefix, never blanket:
+5. A permit is per runtime class, per feature, per ServiceAccount, per image
+   and per exact `hostPath` directory.
    - **Classes.** `runc` is the only class an approval can name besides the
      allowlist; an empty `runtimeClassName` stays rejected.
-   - **Features**, from this closed list: `hostNetwork`, `hostPID`, `hostIPC`,
-     `hostPort`, `hostPath`, `hostDevice`, `privileged`,
-     `allowPrivilegeEscalation`, `capabilities`. A GPU claim and a container
-     runtime socket are not on it.
-   - **ServiceAccounts.** The named ServiceAccounts only. A pod under any other
-     ServiceAccount of the namespace, `default` included, gets none of it.
-     Require authorization to use the bound account UID for the reviewed
-     workload and controller template. A name supplied by a pod author is insufficient.
-   - **`hostPath` prefixes.** Absolute prefixes, none of which may equal, contain
-     or sit under the fixed deny-list of HIP-1146 §R4 item 3 (container runtime
-     sockets and state, `/proc`, the kubelet's directories, the k3s server's
-     manifests and auto-deploy directory, `/var/lib/rancher`).
+   - **Features.** The host record permits only `hostNetwork`, `hostPort`
+     and `hostPath`. The root record covers `privileged`, `hostPID`, `hostIPC`,
+     `hostDevice`, `allowPrivilegeEscalation` and added `capabilities`.
+     Bind exact values. Apply the node and accelerator exclusions of HIP-1146
+     §R4. No record permits a runtime socket or accelerator.
+   - **ServiceAccounts and images.** Require a named non-default account UID.
+     Bind the approved controller and immutable template to every container
+     image by digest, including init containers and injected sidecars. Reject
+     tags alone, unpinned images, command or argument changes and unreviewed
+     mounts or executable inputs, even on requests by an authorized writer.
+     Template changes require fresh review.
+   - **Host paths.** Apply HIP-1146 §R4 item 3 at admission and mount time.
+     Only a driver and image specifically approved for CSI may use its
+     narrow exception. Never grant the kubelet pods tree.
    - **Subresources.** In an approved namespace admission rejects `pods/exec`,
      `pods/attach`, `pods/portforward` and ephemeral containers for every
      subject.
-6. **Expiry is enforced by admission.** Use trusted UTC time at write and on
-   each workload create or update. Require an RFC 3339 timestamp with
-   `approved_at <= now < expires <= approved_at + 30 days`. Bind the original
-   approval time to the admission record. Missing, invalid, expired or
-   future-dated approvals, unavailable time or failed validation deny use.
-   Renewal needs a fresh independent approval. Revoke access immediately on
-   expiry or withdrawal, evict affected pods and alert even if the namespace
-   label is gone. Cleanup cannot extend access.
+6. **Expiry.** A ValidatingAdmissionPolicy checks structure and authorized
+   writers. It has no clock. Use the `hanzo-host-approval` validating webhook
+   with trusted UTC and `failurePolicy: Fail` for each new or renewed
+   approval and each workload admission relying on either record. Match
+   both old and new state, including label transitions. Keep this guard
+   independent of general Warn/Audit policy. Check both records separately.
+
+   Require `approved_at <= now < expires <= approved_at + 30 days`. Bind
+   the original time to the server-side decision. Refuse missing, malformed,
+   expired, backdated or future grants and fail closed if time, identity,
+   record validation or the webhook is unavailable. Renewal requires new
+   independent review. Allow an authenticated removal-only revocation through
+   the structural guard during webhook failure. It cannot add or change a
+   grant. Restrict matching so unrelated namespaces remain available.
+   Fence work at expiry or withdrawal, evict affected Pods and alert even
+   when a label disappears. Cleanup cannot extend access.
 7. Every approval, denial and expiry is an audit event with the approver's IAM
    subject and org, the namespace, the permits and the reason.
-8. The `runc` approval shows the warning of HIP-1146 §R5 to the approver before
-   it is given.
+8. Show the HIP-1146 §R5 warning before approving `runc` or any root
+   feature. Record the acknowledgement with the exact reviewed scope.
 
 ## Security Considerations
 

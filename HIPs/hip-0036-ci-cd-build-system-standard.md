@@ -72,8 +72,8 @@ with.
 The second reason is that the fleet's builds need hardware GitHub-hosted runners
 do not have — macOS and Metal, Windows, Linux arm64 — and a capability label
 routes each job to a runner of the owner's that has it, beside the fungible
-amd64 bulk. No runner holds a GPU: a step that needs one is served by a `hanzod`
-engine (HIP-1146 §R7).
+amd64 bulk. No runner holds a GPU, so a step that must run on one has no runner
+(HIP-1146 §R7).
 
 ### Why Multi-Arch Builds (linux/amd64 + linux/arm64)
 
@@ -230,14 +230,16 @@ A `runs-on` value names a **capability**, not a machine. Every runner is a
 workload in a microVM on its host's native hypervisor and is owned by exactly one
 user or org (HIP-1146 §R6); no runner runs on a host and no pool of runners serves
 two owners. A runner is an ephemeral microVM started for its owner's job and gone
-with it. The fungible amd64-Linux bulk runs in `kata-fc` microVMs, and a job that
-mounts a volume runs in a `kata-clh` microVM (HIP-1146 §R2). Builds that need
-macOS, Windows, Metal or Linux arm64 run in a guest of that kind on a native
-hypervisor, and where `hanzo-vm` cannot boot that guest yet the build has no
-runner, not a host runner (HIP-1146 §R6). A CUDA build compiles in a Linux guest
-that has no GPU; the steps that run on a GPU are served by a `hanzod` engine,
-since no GPU enters a microVM (HIP-1146 §R7), and device passthrough into a
-microVM is unspecified and unbuilt.
+with it. Select a conformant class for the architecture, storage and network
+under HIP-1146 §R2. Initial Linux candidates include `kata-fc` for guest-local
+scratch and `kata-clh` for host-served volumes. A build requiring macOS, Windows,
+Metal or Linux arm64 requires an eligible guest on the native hypervisor.
+Refuse to start if no guest qualifies (HIP-1146 §R6).
+
+A runner may compile CUDA code without a GPU. A CUDA test or benchmark that
+requires device access cannot run until isolated passthrough is specified
+and qualified. The host `hanzod` engine accepts inference requests only and
+runs no tenant code (HIP-1146 §R7).
 
 ### 4. Secrets
 
