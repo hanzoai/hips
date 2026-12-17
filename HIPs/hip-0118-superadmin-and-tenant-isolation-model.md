@@ -207,6 +207,127 @@ Identity MAY be resolved from more than one transport (a signed edge session coo
 Bearer/Basic JWT, an IAM SSO session), but all transports MUST collapse to the single
 §3 predicate. No transport may widen the scope.
 
+### 8. Host access approval
+
+A workload runs in a microVM (HIP-1146 §R2). Host access (a `hostPath`,
+`hostNetwork`, `hostPort`, `hostPID`, `hostIPC`, `privileged`, added capabilities,
+a host device, or the `runc` runtime) is permitted only in a namespace that a
+SuperAdmin has approved, and only for what the approval names (HIP-1146 §R4,
+§R5). Two things are never approvable: a GPU or other accelerator (HIP-1146 §R7)
+and a container runtime socket.
+
+§8 is specified and not yet enforced on any cluster; HIP-1146 "Implementation
+status" lists what is built. §1 to §7 are shipped.
+
+1. An approver is a SuperAdmin: an identity whose IAM `owner` claim equals the
+   reserved `admin` org (§3). An org admin (`isAdmin`) is not an approver, and
+   nobody approves their own request. The `-approver` annotation equals the IAM
+   subject of the identity that wrote the record, admission checks it against the
+   request's user, and the root record's writer differs from the host access
+   record's (HIP-1146 §R4 item 2). Creating an `admin`-org identity is a
+   two-person act: two SuperAdmins, both recorded in IAM's audit log, and the live
+   audit reports an `admin`-org identity with no second SuperAdmin on record. The
+   API server learns this from its own
+   authentication configuration: its OIDC claim mapping turns an IAM token whose
+   `owner` claim is `admin` into the single group `hanzo:superadmin`, passes no
+   other group of the token through, and refuses a user or group name that begins
+   with `system:`. Admission reads that group, not a user name and not
+   membership of the `admin` org. No subject is granted `impersonate` on users,
+   groups or ServiceAccounts, because impersonating `hanzo:superadmin` is being a
+   SuperAdmin. The admission policy, its binding and the webhook configuration
+   are edited only by a SuperAdmin, and each edit is an audit event; the live
+   audit reports every `impersonate` grant and every policy, binding, webhook
+   configuration or RuntimeClass that differs from the deployment repository
+   (HIP-1146 §R8 item 3).
+2. An approval is recorded on the namespace as two records. The **host access**
+   record:
+
+   | Key | Value |
+   |---|---|
+   | label `hanzo.ai/host-runtime` | `approved` |
+   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: `runc`, the features, the ServiceAccounts, the workload objects and the `hostPath` paths, item 5 |
+   | annotation `hanzo.ai/host-runtime-images` | the image digests the namespace's containers may use, `name@sha256:...`, comma-separated |
+   | annotation `hanzo.ai/host-runtime-reason` | why the workload cannot run in a microVM |
+   | annotation `hanzo.ai/host-runtime-approver` | the approver's IAM name |
+   | annotation `hanzo.ai/host-runtime-expires` | an RFC 3339 time, at most 30 days after the approval is written |
+
+   The **root** record carries the same keys under the prefix
+   `hanzo.ai/host-runtime-root` (the label `hanzo.ai/host-runtime-root`, and the
+   annotations `-permits`, `-images`, `-reason`, `-approver` and `-expires` on that
+   prefix), plus the annotation `hanzo.ai/host-runtime-root-nodes`, the nodes it
+   covers. Those nodes carry the operator-set label
+   `hanzo.ai.node-restriction.kubernetes.io/accelerator=none`, a pod with a root
+   feature selects only them, and its writer differs from the host access
+   record's (HIP-1146 §R4 item 2).
+3. Admission MUST reject any create or update of these keys except by a
+   SuperAdmin identity. A delete is allowed to a SuperAdmin and to the operator.
+   The operator's ServiceAccount has no other write path to an approval: it
+   cannot create one, change a value, or extend an expiry. The namespace's own
+   owner and org admins are rejected. In an approved namespace only a SuperAdmin
+   and the operator may write a workload, a ConfigMap, a Secret, a ServiceAccount,
+   a Role or a RoleBinding, and no one else holds those verbs. The exception is
+   the built-in controllers' ServiceAccounts (`deployment-controller`,
+   `replicaset-controller`, `statefulset-controller`, `daemon-set-controller`,
+   `job-controller`, `cronjob-controller`), which create the object they own only
+   with a controller ownerReference to a workload object that exists in the
+   namespace with that UID and that the record's `-permits` names; the webhook
+   checks both, and an approval is written only to a namespace that holds no
+   workload outside that list. The namespace that runs the operator is under the
+   same rule (HIP-1146 §R4 item 2).
+4. Every approval is an entry in the approvals register in the deployment
+   repository, with the same fields. An entry is merged with a SuperAdmin's
+   approval, and that SuperAdmin then writes the namespace's label and
+   annotations under their own IAM identity, which is what records the approver.
+   The live audit reports an approved namespace that is not in the register, and
+   a register entry whose namespace is not labelled.
+5. A permit is per runtime class, per feature, per ServiceAccount, per image and
+   per `hostPath` path, never blanket:
+   - **Classes.** `runc` is the only class an approval can name besides the
+     allowlist; an empty `runtimeClassName` stays rejected.
+   - **Features.** Host access record: `hostNetwork`, `hostPort`, `hostPath`.
+     Root record: `privileged`, `allowPrivilegeEscalation`, `capabilities`,
+     `hostPID`, `hostIPC`, `hostDevice`, which make a pod the node's root and so
+     are their own approval, on nodes that hold no accelerator. A GPU claim and a
+     container runtime socket are on neither list.
+   - **ServiceAccounts.** The named ServiceAccounts only. A pod under any other
+     ServiceAccount of the namespace, `default` included, gets none of it.
+   - **Images.** Digests only. A pod with any other image is rejected, and so is a
+     change to a workload's image, command or args by any subject but a
+     SuperAdmin or the operator. A namespace with both records is held to the
+     intersection of the two image lists.
+   - **`hostPath` paths.** A volume's path equals a path the record names exactly,
+     with `type: Directory` and no subpath. It is read-only unless named writable,
+     and none may equal, contain or sit under the fixed deny-list of HIP-1146 §R4
+     item 3 (container runtime sockets and state, `/proc`, `/sys`, `/dev`, the
+     kubelet's directories, the k3s server's manifests and auto-deploy directory,
+     `/var/lib/rancher`, `/opt/kata`, `/etc/kata-containers`, `/etc/containerd`,
+     `/usr`, `/etc/systemd`, `/etc/cron*`, `/root`, `/home`, `/boot`). The live audit
+     checks owner, mode and symlinks of each named path on every node. No CSI node
+     plugin runs on a host (HIP-1146 §R4 item 6).
+   - **Subresources.** In an approved namespace admission rejects `pods/exec`,
+     `pods/attach`, `pods/portforward` and ephemeral containers for every
+     subject.
+6. **Expiry needs a clock, and a ValidatingAdmissionPolicy has none.** An approval
+   lasts at most 30 days. The validating webhook `hanzo-host-approval` (HIP-1146
+   §R5 item 4) is served by `hanzod` on each control-plane node's loopback, so it
+   needs no pod network and gates no pod it depends on, and it has
+   `failurePolicy: Fail`. It rejects a write of an `expires` more than 30 days
+   ahead, and rejects the create or update of any workload in a namespace whose
+   `hanzo.ai/host-runtime-expires` (or `-root-expires`) has passed, is absent or
+   does not parse. When it cannot answer, new approvals and new workloads in
+   approved namespaces are rejected; the removal of an approval is not gated by it.
+   The live audit evicts every workload still running past `expires` in a
+   non-system approval. An expired system approval (the CNI, node agents) evicts
+   nothing: the audit alerts and writes in that namespace are rejected until a
+   SuperAdmin renews or removes it. Break-glass is a SuperAdmin deleting the
+   ValidatingWebhookConfiguration; the API server's audit log records it, and the
+   operator restores it within 15 minutes. The operator removing the label is
+   housekeeping, not the control. A renewal is a new approval.
+7. Every approval, denial and expiry is an audit event with the approver's IAM
+   subject and org, the namespace, the permits and the reason.
+8. The `runc` approval, and the root approval, show the warning of HIP-1146 §R5 to
+   the approver before it is given.
+
 ## Security Considerations
 
 This model is the control that implements the following NIST SP 800-53 Rev. 5
@@ -233,6 +354,11 @@ Additional considerations:
 - **The admin org name is not a secret.** Security rests on IAM authentication and org
   membership, not on the obscurity of the slug. `IAM_ADMIN_ORG` is configuration for
   white-label parity, not a credential.
+- **Tenant isolation includes runtime isolation.** A tenant's workloads run in
+  microVMs, never on the host kernel (HIP-1146 §R2). Approving host access — a
+  `hostPath`, `hostNetwork`, `privileged`, or a shared-kernel runtime such as
+  `runc` — is a SuperAdmin-only act under the §3 predicate (§8). An org admin cannot
+  approve it, and cannot approve it for their own org.
 - **No customer runs IAM.** Customers are tenants of one multi-tenant IAM; they cannot
   mint their own `admin`-org membership because they do not operate the issuer.
 
@@ -277,6 +403,7 @@ to be renamed to SuperAdmin (IAM `IsGlobalAdmin` → `IsSuperAdmin`, console
 6. `~/work/hanzo/gateway/cmd/admin-guard/main.go` — the reference implementation of the predicate and the two surfaces.
 7. [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) — AC-2, AC-4, AC-5, AC-6, IA-2, SC-2, AU-2, AU-12 (the control families mapped above).
 8. [FedRAMP](https://www.fedramp.gov/) and SOC 2 — the compliance regimes the NIST mapping serves.
+9. [HIP-1146: Sandbox — A Lease on Isolated Compute](./hip-1146-sandbox-compute-primitive.md) — the microVM runtime rule (§R1 to §R10); host access is approved only by a SuperAdmin (§8).
 
 ## Copyright
 

@@ -55,8 +55,9 @@ as in RFC 2119.
 `hanzoai/os` owns distribution images, profiles, pinned runtime artifacts,
 bootstrap, update and recovery. The application shell and mods remain in
 `hanzoai/app` (HIP-0528); the UI substrate and component library remain the
-HIP-0504 design system. Visor owns sandbox isolation on supported managed
-hosts (HIP-1343), not a second app shell. Engine and Enso own model serving
+HIP-0504 design system. The microVM runtime classes of HIP-1146 §R2 own sandbox
+isolation on supported managed hosts, not a second app shell. Engine and Enso
+own model serving
 and routing; Flow authors graphs, Tasks owns durable execution, Auto owns
 triggers, Base owns structured records, and Disk/VFS/S3 own durable file
 services. The OS MUST compose these rather than fork them.
@@ -93,8 +94,8 @@ one process.
 Gen (`hanzoai/gen`) owns the shared agent execution harness; Dev (HIP-1330)
 owns coding-session semantics and adapters over that harness. MCP is an
 interoperability boundary, not a second agent loop or a security boundary.
-Visor (HIP-1343) or an explicitly qualified equivalent on supported
-platforms enforces isolation independently of the harness. IAM, KMS,
+A microVM through the platform's native hypervisor (HIP-1146 §R3)
+enforces isolation independently of the harness. IAM, KMS,
 placement and service authorization are enforced by their existing owners.
 A shell-first or progressively disclosed tool surface MUST NOT widen
 filesystem, process, network or credential grants. Unsupported isolation
@@ -227,10 +228,15 @@ Extend the existing Nix-based `hanzoai/os` foundation rather than fork a
 second general-purpose distribution. Produce reproducible pinned native
 images for supported hardware, with the shared Hanzo application shell,
 application registry, local model manager and machine daemon. Use the
-existing Hanzo CLI and node lifecycle, k3s/containerd and Visor where the
-profile runs local cloud services. No Docker daemon requirement. Native
-boot, install, secure update, rollback, recovery and user-controlled disk
-encryption must be proven per hardware profile. Use explicit user consent
+existing Hanzo CLI and node lifecycle, k3s/containerd and the microVM runtime
+classes of HIP-1146 §R2 where the profile runs local cloud services. The native
+profile ships the classes of the platform's native hypervisor (KVM on Linux) and
+has no `runc` or other shared-kernel runtime selectable; enabling `runc` follows
+HIP-1146 §R5 and HIP-0118 §8. A developer stack is the reference: it runs k3s in
+a microVM and nothing of it on the host kernel (HIP-1146 §R1). No Docker daemon
+requirement.
+Native boot, install, secure update, rollback, recovery and user-controlled
+disk encryption must be proven per hardware profile. Use explicit user consent
 for firmware, privileged OS changes, remote administration and network
 compute participation. Native profiles MUST support offline use for
 declared local capabilities; platform authentication is required only for
@@ -377,7 +383,7 @@ backends do not become production isolation boundaries solely by inclusion.
 - HIP-1063 — Auto
 - HIP-1064 — Flow
 - HIP-1342 — Disk
-- HIP-1343 — Visor
+- HIP-1146 — Sandbox
 - HIP-1406 — Creative standard library
 - HIP-1413 — Audio
 

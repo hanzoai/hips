@@ -22,7 +22,7 @@ Hanzo Ingress is a maintained fork of **Traefik v3.6**. It watches Kubernetes In
 This HIP is explicitly distinct from **HIP-44 (API Gateway)**, which is the application-level gateway handling authentication, rate limiting, and request transformation for `api.hanzo.ai`. Ingress operates one layer below: it routes `api.hanzo.ai` traffic to the API Gateway, `hanzo.ai` traffic to the marketing site, `platform.hanzo.ai` traffic to Dokploy, and so on. The API Gateway is one of many backends behind Ingress.
 
 **Repository**: [github.com/hanzoai/ingress](https://github.com/hanzoai/ingress)
-**Entrypoints**: web (8080 / 8787 hostNetwork DaemonSet), websecure (8443)
+**Entrypoints**: web (8080), websecure (8443), served by pods on a microVM class (HIP-1146 §R2) behind a Service. A listener on a node's own address (`hostNetwork`, `hostPort`) is a host feature, and exists only in a namespace a SuperAdmin approved with that permit (HIP-0118 §8).
 **Image**: digest-pinned `ghcr.io/hanzoai/ingress:<semver>@sha256:...` (see `hanzoai/universe` `releases/lockfile.yaml`; never `:latest` in production)
 **Providers**: File, KubernetesIngress, KubernetesCRD
 
@@ -543,31 +543,26 @@ spec:
   controller: traefik.io/ingress-controller
 ```
 
-### Docker (Development)
+### Local development
+
+`hanzo up` runs k3s inside one `hanzo-vm` microVM (HIP-1146 §R1), and Ingress
+runs there as an ordinary Deployment from the same manifests as production, with
+the guest's ports forwarded to the developer's machine. Its arguments:
 
 ```yaml
-# compose.yml
-services:
-  ingress:
-    image: ghcr.io/hanzoai/ingress:<semver>@sha256:<digest>
-    command:
-    - --entrypoints.web.address=:8080
-    - --entrypoints.websecure.address=:8443
-    - --providers.docker=true
-    - --providers.docker.exposedbydefault=false
-    - --api.dashboard=true
-    - --api.insecure=true
-    - --accesslog=true
-    - --accesslog.format=json
-    ports:
-    - "80:8080"
-    - "443:8443"
-    - "9090:8080"
-    volumes:
-    - /var/run/docker.sock:/var/run/docker.sock:ro
+args:
+- --entrypoints.web.address=:8080
+- --entrypoints.websecure.address=:8443
+- --providers.kubernetesingress=true
+- --providers.kubernetescrd=true
+- --api.dashboard=true
+- --accesslog=true
+- --accesslog.format=json
 ```
 
-In development mode, the Docker provider watches container labels for routing configuration. The dashboard is enabled for debugging.
+There is no Docker provider. It reads container labels through the container
+runtime socket, and a mounted runtime socket is a host feature that no approval
+permits (HIP-1146 §R4).
 
 ### IngressClass
 

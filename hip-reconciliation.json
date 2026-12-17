@@ -4,23 +4,23 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:99cd37b7f382093545c11acc1d05ce41bdb7dfcafab151988eae1f6ca71d4590",
+    "digest": "sha256:fc9b44b45ae1d0e1c20bd15b433e51c4cf32d9f010b06512f9c71d0dc118412c",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 379,
+    "hip_count": 378,
     "status": {
       "Draft": 127,
-      "Final": 235,
+      "Final": 234,
       "Living": 17
     },
     "type": {
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 359
+      "Standards Track": 358
     },
     "category": {
       "Application": 86,
@@ -28,7 +28,7 @@
       "Core": 61,
       "Cryptography": 7,
       "Governance": 14,
-      "Infrastructure": 110,
+      "Infrastructure": 109,
       "Interface": 57,
       "Meta": 4,
       "Operator": 17,
@@ -38,13 +38,13 @@
     "architecture_assignment": {
       "category-inference": 282,
       "domain-mapping": 45,
-      "master-anchor": 52
+      "master-anchor": 51
     },
     "architecture_layers": {
       "application-environment": 91,
       "coordination": 18,
       "economic-production": 39,
-      "execution": 135,
+      "execution": 134,
       "hanzo": 65,
       "hanzo-os": 10,
       "intelligence": 16,
@@ -54,22 +54,22 @@
       "go": {
         "none": 4,
         "partial": 55,
-        "shipped": 148,
+        "shipped": 147,
         "unassessed": 172
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 374
+        "unassessed": 373
       },
       "rust": {
         "none": 1,
         "partial": 34,
         "shipped": 10,
-        "unassessed": 334
+        "unassessed": 333
       }
     },
-    "outstanding_review_hips": 379,
+    "outstanding_review_hips": 378,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -5457,7 +5457,7 @@
           "documentation": false,
           "editorial": false,
           "licensing": false,
-          "governance": false
+          "governance": true
         },
         "missing_section_candidates": [
           "architecture",
@@ -5477,8 +5477,7 @@
           "testing",
           "documentation",
           "editorial",
-          "licensing",
-          "governance"
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []
@@ -17063,23 +17062,26 @@
       "hip": "HIP-1146",
       "file": "HIPs/hip-1146-sandbox-compute-primitive.md",
       "title": "Sandbox — A Lease on Isolated Compute",
-      "status": "Final",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Infrastructure",
       "architecture_layers": [
+        "economic-production",
         "execution"
       ],
       "architecture_assignment": "master-anchor",
       "architecture_confidence": "high",
       "implementation": {
-        "go": "shipped",
+        "go": "partial",
         "cpp": "unassessed",
         "rust": "unassessed"
       },
       "dependencies": [
         "HIP-0026",
         "HIP-0106",
-        "HIP-0139"
+        "HIP-0118",
+        "HIP-0139",
+        "HIP-1342"
       ],
       "dependency_cycle": null,
       "dangling_references": [],
@@ -17088,9 +17090,9 @@
         "applicability": "unassessed",
         "section_candidates": {
           "architecture": false,
-          "terminology": false,
+          "terminology": true,
           "motivation": true,
-          "scope": false,
+          "scope": true,
           "ownership": false,
           "dependencies": false,
           "interfaces": true,
@@ -17104,8 +17106,8 @@
           "reliability": false,
           "performance": false,
           "economics": false,
-          "compatibility": false,
-          "testing": false,
+          "compatibility": true,
+          "testing": true,
           "implementation": true,
           "documentation": false,
           "editorial": false,
@@ -17114,8 +17116,6 @@
         },
         "missing_section_candidates": [
           "architecture",
-          "terminology",
-          "scope",
           "ownership",
           "dependencies",
           "semantics",
@@ -17126,8 +17126,6 @@
           "reliability",
           "performance",
           "economics",
-          "compatibility",
-          "testing",
           "documentation",
           "editorial",
           "licensing",
@@ -22960,87 +22958,6 @@
       }
     },
     {
-      "hip": "HIP-1343",
-      "file": "HIPs/hip-1343-visor-the-sandbox-runtime.md",
-      "title": "Visor — The Sandbox Runtime",
-      "status": "Draft",
-      "type": "Standards Track",
-      "category": "Infrastructure",
-      "architecture_layers": [
-        "economic-production",
-        "execution"
-      ],
-      "architecture_assignment": "master-anchor",
-      "architecture_confidence": "high",
-      "implementation": {
-        "go": "partial",
-        "cpp": "unassessed",
-        "rust": "unassessed"
-      },
-      "dependencies": [
-        "HIP-0135",
-        "HIP-1146",
-        "HIP-1342"
-      ],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": true,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": true,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
       "hip": "HIP-1344",
       "file": "HIPs/hip-1344-agent-optimized-storage-and-recovery.md",
       "title": "Agent-Optimized Storage and Recovery",
@@ -23060,8 +22977,8 @@
       "dependencies": [
         "HIP-0119",
         "HIP-0302",
-        "HIP-1342",
-        "HIP-1343"
+        "HIP-1146",
+        "HIP-1342"
       ],
       "dependency_cycle": null,
       "dangling_references": [],
@@ -23137,9 +23054,9 @@
       },
       "dependencies": [
         "HIP-0119",
+        "HIP-1146",
         "HIP-1332",
-        "HIP-1334",
-        "HIP-1343"
+        "HIP-1334"
       ],
       "dependency_cycle": null,
       "dangling_references": [],
@@ -23295,10 +23212,10 @@
       },
       "dependencies": [
         "HIP-0119",
+        "HIP-1146",
         "HIP-1210",
         "HIP-1213",
-        "HIP-1330",
-        "HIP-1343"
+        "HIP-1330"
       ],
       "dependency_cycle": null,
       "dangling_references": [],
@@ -29450,10 +29367,10 @@
         "HIP-0014",
         "HIP-0142",
         "HIP-0903",
+        "HIP-1146",
         "HIP-1173",
         "HIP-1312",
         "HIP-1325",
-        "HIP-1343",
         "HIP-1401",
         "HIP-1403",
         "HIP-1418",
@@ -29624,7 +29541,6 @@
         "HIP-1146",
         "HIP-1325",
         "HIP-1330",
-        "HIP-1343",
         "HIP-1350",
         "HIP-1403",
         "HIP-1472",
@@ -29704,7 +29620,7 @@
       "dependencies": [
         "HIP-0015",
         "HIP-0300",
-        "HIP-1343",
+        "HIP-1146",
         "HIP-1414",
         "HIP-1474"
       ],
@@ -29792,7 +29708,6 @@
         "HIP-1146",
         "HIP-1173",
         "HIP-1325",
-        "HIP-1343",
         "HIP-1350",
         "HIP-1472",
         "HIP-1473",

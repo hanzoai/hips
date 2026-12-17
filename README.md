@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 55 | 4 | 172 |
-| C++ | 1 | 4 | 0 | 374 |
-| Rust | 10 | 34 | 1 | 334 |
+| Go | 147 | 55 | 4 | 172 |
+| C++ | 1 | 4 | 0 | 373 |
+| Rust | 10 | 34 | 1 | 333 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -257,7 +257,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1143](./HIPs/hip-1143-referral-attribution.md) | Referral — An Edge From Referrer to Referee | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-1144](./HIPs/hip-1144-registry-artifact-control-plane.md) | Registry — The Artifact Control Plane | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1145](./HIPs/hip-1145-research-experiment-record.md) | Research — The Experiment Record | Standards Track | Infrastructure | Final | shipped | - | - |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Standards Track | Infrastructure | Final | shipped | - | - |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Standards Track | Infrastructure | Draft | partial | - | - |
 | [HIP-1147](./HIPs/hip-1147-search-hybrid-retrieval.md) | Search — Hybrid Retrieval | Standards Track | Interface | Final | partial | - | - |
 | [HIP-1150](./HIPs/hip-1150-seo-search-visibility.md) | SEO — Search Visibility as Data | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-1151](./HIPs/hip-1151-settings-product-configuration.md) | Settings — Per-Product Org Configuration | Standards Track | Infrastructure | Final | shipped | - | - |
@@ -331,7 +331,6 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1340](./HIPs/hip-1340-principal-identity-statements-and-clearance.md) | Principal — Cryptographic Identity Statements & Auth... | Standards Track | Security | Final | shipped | - | - |
 | [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload ... | Standards Track | Security | Draft | - | - | - |
 | [HIP-1342](./HIPs/hip-1342-disk-a-filesystem-on-an-object-store.md) | Disk — A Filesystem on an Object Store | Standards Track | Infrastructure | Draft | partial | - | - |
-| [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) | Visor — The Sandbox Runtime | Standards Track | Infrastructure | Draft | partial | - | - |
 | [HIP-1344](./HIPs/hip-1344-agent-optimized-storage-and-recovery.md) | Agent-Optimized Storage and Recovery | Standards Track | Infrastructure | Draft | partial | - | - |
 | [HIP-1345](./HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) | Agent-Aware Model Serving and Cache Reuse | Standards Track | Infrastructure | Draft | partial | - | partial |
 | [HIP-1346](./HIPs/hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md) | Evidence-Grounded Retrieval and Decision Evaluation | Standards Track | Core | Draft | partial | - | partial |
@@ -522,7 +521,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 - **6. Work better together** — Workspaces, collaboration, CRM, commerce, company operations and entitlements.
   [HIP-0521](./HIPs/hip-0521-org-hierarchy.md) · [HIP-1048](./HIPs/hip-1048-team.md) · [HIP-1107](./HIPs/hip-1107-bot-runs-on-a-surface.md) · [HIP-1120](./HIPs/hip-1120-crm-sales-pipeline.md) · [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) · [HIP-1223](./HIPs/hip-1223-agentic-commerce-protocols.md) · [HIP-0903](./HIPs/hip-0903-agentic-company.md) · [HIP-1312](./HIPs/hip-1312-company-the-formation-machine.md) · [HIP-1181](./HIPs/hip-1181-plan-tier-catalog.md) · [HIP-1202](./HIPs/hip-1202-entitlement.md)
 - **7. Run intelligence anywhere** — Build the cloud, durable data, isolated hosts, network, verified capacity and metering.
-  [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md) · [HIP-1104](./HIPs/hip-1104-base-hosted-backend.md) · [HIP-1342](./HIPs/hip-1342-disk-a-filesystem-on-an-object-store.md) · [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) · [HIP-0123](./HIPs/hip-0123-visor-fleet-autoscaling.md) · [HIP-0121](./HIPs/hip-0121-byo-compute-fleet-and-metered-billing.md) · [HIP-1325](./HIPs/hip-1325-node-your-machines-on-a-socket.md) · [HIP-1172](./HIPs/hip-1172-visor-compute-you-rent.md) · [HIP-1173](./HIPs/hip-1173-network-the-zero-trust-overlay.md) · [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) · [HIP-0096](./HIPs/hip-0096-ai-compute-contribution-rewards.md) · [HIP-1313](./HIPs/hip-1313-usage-the-metered-record.md)
+  [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md) · [HIP-1104](./HIPs/hip-1104-base-hosted-backend.md) · [HIP-1342](./HIPs/hip-1342-disk-a-filesystem-on-an-object-store.md) · [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) · [HIP-0123](./HIPs/hip-0123-visor-fleet-autoscaling.md) · [HIP-0121](./HIPs/hip-0121-byo-compute-fleet-and-metered-billing.md) · [HIP-1325](./HIPs/hip-1325-node-your-machines-on-a-socket.md) · [HIP-1172](./HIPs/hip-1172-visor-compute-you-rent.md) · [HIP-1173](./HIPs/hip-1173-network-the-zero-trust-overlay.md) · [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) · [HIP-0096](./HIPs/hip-0096-ai-compute-contribution-rewards.md) · [HIP-1313](./HIPs/hip-1313-usage-the-metered-record.md)
 - **8. Discover and evolve** — Train models, qualify evidence, reproduce discoveries and evolve the system safely.
   [HIP-1333](./HIPs/hip-1333-train-one-endpoint-for-training.md) · [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) · [HIP-1105](./HIPs/hip-1105-benchmark-measurement-arena.md) · [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) · [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) · [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) · [HIP-1402](./HIPs/hip-1402-hanzo-xp-verified-contribution-protocol.md) · [HIP-1403](./HIPs/hip-1403-autonomous-scientific-research-protocol.md) · [HIP-1404](./HIPs/hip-1404-errors-become-fixes.md) · [HIP-1348](./HIPs/hip-1348-reliable-economical-and-verifiable-ai-infrastructure.md)
 - **9. Build an open future** — Learn open-source ownership, release practices, security, and sustainability.
@@ -549,12 +548,13 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 32 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 26 | Secrets Management Standard |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 17 | Hanzo IAM Authentication Standard |
-| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 16 | AI Coin - Hanzo Network's Native Currency |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 15 | SuperAdmin & Tenant Isolation Model |
+| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 16 | What Is Public |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 16 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 10 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
@@ -570,12 +570,10 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
 | [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 7 | Hanzo Software Factory, Decentralized Intelligence Factory & PoUI |
-| [HIP-1343](./HIPs/hip-1343-visor-the-sandbox-runtime.md) | 7 | Visor — The Sandbox Runtime |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 6 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 6 | Sandbox — A Lease on Isolated Compute |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |

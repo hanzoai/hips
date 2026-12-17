@@ -8,7 +8,7 @@ status: Draft
 implementation-go: partial
 implementation-rust: partial
 created: 2026-11-16
-requires: HIP-0119, HIP-1332, HIP-1334, HIP-1343
+requires: HIP-0119, HIP-1146, HIP-1332, HIP-1334
 ---
 
 # HIP-1345: Agent-Aware Model Serving and Cache Reuse
@@ -75,7 +75,7 @@ Unsalted prefix caches or off-by-one uncomputed tail tokens can allow one tenant
 - HIP-0119 — Hanzo Service Conventions
 - HIP-1332 — Kai — The Decision Model
 - HIP-1334 — Research — The Unified Research Runtime
-- HIP-1343 — Visor — The Sandbox Runtime
+- HIP-1146 — Sandbox
 - `hanzoai/engine`, `hanzoai/ml`, `hanzoai/cloud`, `hanzoai/index`
 
 ## Copyright

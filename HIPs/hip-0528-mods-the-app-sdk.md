@@ -404,7 +404,7 @@ A permission takes one of three forms, and the set is closed:
 |---|---|---|
 | `none` | nothing | a frontend-only mod; the default |
 | `wasm` | wazero, in process, through HIP-0105's runtime; `module` and `exports` are HIP-0105's fields, and the build writes the module's `extension.json` from them | tools, MCP tools, hooks |
-| `sandbox` | a HIP-1146 lease: a gVisor-class pod with no ServiceAccount token | an MCP server that needs a process, a language runtime |
+| `sandbox` | a HIP-1146 lease: a pod on a microVM class (HIP-1146 §R2) with no ServiceAccount token | an MCP server that needs a process, a language runtime |
 
 1. A backend runs only in a hard sandbox. In-process soft engines (goja, and
    native Go) are for first-party code only: HIP-0126 requires untrusted tenant

@@ -194,8 +194,8 @@ No parallel authentication, model configuration or settings store.
 
 Support native macOS/Windows/Linux and browser WASM only for conformance-tested
 capabilities, with mobile/remote surfaces using the same project contract.
-Use Hanzo OS images, hanzod, containerd/k3s and Visor for isolated managed
-execution; no Docker daemon requirement. GPU placement MUST reflect actual
+Use Hanzo OS images, hanzod, containerd/k3s and the microVM classes of HIP-1146 §R2 for isolated
+managed execution; no Docker daemon requirement. GPU placement MUST reflect actual
 device capabilities; CPU fallback only when supported and policy permits.
 Local-only and residency-constrained projects fail closed on placement mismatch.
 Test lightweight editor workflows on 8 GB Apple Silicon; large jobs declare
@@ -279,7 +279,7 @@ cross-tenant data through caches, previews, render queues or error messages.
 - HIP-1332 — Kai
 - HIP-1337 — Space
 - HIP-1342 — Disk
-- HIP-1343 — Visor
+- HIP-1146 — Sandbox
 - HIP-1347 — Event-Driven Agent Reliability
 - [HIP-1415 — Generative UI Protocol (A2UI 1.0)](./hip-1415-generative-ui-a2ui-protocol.md)
 

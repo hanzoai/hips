@@ -19,7 +19,7 @@ requires: HIP-0026, HIP-0106, HIP-0114, HIP-0139, HIP-1146
 `/v1/dev` is the canonical capability for running a coding agent in cloud. It owns
 the loop — session state, model calls, tool choice, plan — and owns no execution.
 Every effect on an operating system is leased from sandbox (HIP-1146), which runs
-it under visor with a kernel of its own. The implementation is `hanzoai/cloud`
+it in a microVM with a kernel of its own. The implementation is `hanzoai/cloud`
 `apps/dev` plus `plugin/dev`, the reasoning core is `hanzoai/dev`, and the two meet
 over one protocol of events and actions encoded in ZAP (HIP-0114).
 
@@ -42,7 +42,7 @@ killed, and a turn enters that cell two or three times rather than living in it.
 
     THINK                            DO
 
-    /v1/dev + dev core               sandbox → visor
+    /v1/dev + dev core               sandbox → microVM
     ──────────────────               ───────────────
     reason                Action     exec
     ask a model           ─────▶     shell
@@ -59,7 +59,7 @@ killed, and a turn enters that cell two or three times rather than living in it.
   are allowed to happen at all.
 - **sandbox (HIP-1146)** is untrusted Linux: processes, signals, pipes, ptys,
   shells, compilers, package managers, git. It is leased per session and its
-  runtime class is visor.
+  runtime class is a microVM class (HIP-1146 §R2).
 - **Workspace** is served to the cell; the cell holds no storage credential, and
   the bytes live in s3. A compiler takes its files from the host (HIP-0114).
 
@@ -183,7 +183,7 @@ events are pushed as they happen.
 
 | runtime | who answers | needs a cell | when |
 |---------|-------------|--------------|------|
-| `sandbox` | the real Dev server (`hanzo-dev serve`) in a visor cell, on its own ZAP socket, reached by the sandbox plane's `sandbox_stream` op | yes, at lease | a thread that needs the whole of Dev: shell, browser, checkout, the dock |
+| `sandbox` | the real Dev server (`hanzo-dev serve`) in a microVM, on its own ZAP socket, reached by the sandbox plane's `sandbox_stream` op | yes, at lease | a thread that needs the whole of Dev: shell, browser, checkout, the dock |
 | `wasm` | this document's loop: the Rust core as wasm (`hanzoai/dev`, wazero or wasm2go) hosted in cloud, behind a frame adapter | no; one is leased the first time an action needs it | chat, planning and quick agent turns |
 | `source` | a linked desktop (HIP-1350), reached through its Connect relay | no | the person's own machine |
 | `auto` | `wasm`, until a turn emits an action that needs a shell, a browser or a checkout | | the default for a new web thread |
@@ -469,7 +469,7 @@ The older phase plan below describes migration dependencies, not permission
 to ship mandatory Node workers in a native-conformant release.
 
 Use the native backend composition in HIP-1414, with Cloud supervised by
-`hanzod`, and independent sandbox enforcement per HIP-1343/HIP-1146.
+`hanzod`, and independent sandbox enforcement per HIP-1146 §R3.
 A shell-first, progressive or structured tool profile changes the interface
 seen by a model, not its permissions. Use reproducible matched-task
 evaluations to select tool exposure; do not infer a universal winner
@@ -605,7 +605,7 @@ and cloud call would cross an isolation boundary that exists to contain `rm -rf`
 The boundary's job is the untrusted half.
 
 **Why not wasm for the effect half.** A coding agent's tools are ordinary Linux
-executables. wasm needs each one ported; visor runs the ELF that already exists,
+executables. wasm needs each one ported; a microVM runs the ELF that already exists,
 with process, signal, pipe and filesystem semantics. wasm keeps the lanes it
 already wins — deterministic typecheck and bundle, per-session isolation at
 millisecond latency (`/v1/typecheck`, `/v1/bundle`).

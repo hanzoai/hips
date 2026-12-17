@@ -1,8 +1,8 @@
 {
   "schema_version": "1.1.0",
-  "generated_at": "2026-12-06T11:49:05-08:00",
+  "generated_at": "2026-12-16T18:11:27-08:00",
   "snapshot_commits": {
-    "hips": "3999ee18bb920d8c382026d19efc971352e77d0d",
+    "hips": "0dffbb136a572024c6ece567790f9eb625dbb563",
     "openapi": "b9b362bb662ce9b84551dce33bf2c37d644679cd",
     "cloud": "41a455209c396015b3c5347d2bcc20081f778457",
     "cli": "891c21335acd876ec945c710de01715bcd6843c2",
@@ -12,7 +12,7 @@
     {
       "id": "L01",
       "name": "Sovereign Compute, Hardware & Network Fabric",
-      "description": "Isolated execution sandboxes (Visor), BYO and managed compute fleets, linked nodes and devices, zero-trust overlay networking, ingress, gateway, DNS, Cloudflare edge, and sovereign L1 / Web3 chain relays.",
+      "description": "Isolated execution sandboxes (microVMs), BYO and managed compute fleets, linked nodes and devices, zero-trust overlay networking, ingress, gateway, DNS, Cloudflare edge, and sovereign L1 / Web3 chain relays.",
       "systems": [
         "S06"
       ],
@@ -51,7 +51,6 @@
         "HIP-1253",
         "HIP-1321",
         "HIP-1325",
-        "HIP-1343",
         "HIP-1350"
       ]
     },
@@ -436,7 +435,7 @@
     {
       "id": "L11",
       "name": "First-Party Workspace, Productivity & Business Applications",
-      "description": "User-facing personal, creative, productivity, CRM, legal, operations, and analytics application surfaces built on the Hanzo OS runtime and 99-app catalog.",
+      "description": "User-facing personal, creative, productivity, CRM, legal, operations, and analytics application surfaces built on the Hanzo OS runtime and 97-app catalog.",
       "systems": [
         "S03",
         "S05",
@@ -936,7 +935,7 @@
     {
       "id": "S06",
       "name": "Hanzo Sovereign Infrastructure",
-      "description": "Sovereign compute fleets, Visor sandboxes, linked nodes, zero-trust networking, DNS and ingress, Cloud-in-a-Box PaaS, CI/CD, Git, unified observability, IAM/KMS/audit security, and sovereign L1 blockchain relays.",
+      "description": "Sovereign compute fleets, microVM sandboxes, linked nodes, zero-trust networking, DNS and ingress, Cloud-in-a-Box PaaS, CI/CD, Git, unified observability, IAM/KMS/audit security, and sovereign L1 blockchain relays.",
       "layers": [
         "L01",
         "L02",
@@ -1045,7 +1044,6 @@
         "HIP-1321",
         "HIP-1325",
         "HIP-1331",
-        "HIP-1343",
         "HIP-1350"
       ],
       "apps": [
@@ -1197,8 +1195,8 @@
     {
       "id": "C03",
       "slug": "execution",
-      "name": "Execution / Visor / Agents",
-      "description": "Visor isolated execution and supervision, autonomous coding and multi-agent orchestration, durable workflows, event-driven triggers, messaging buses, 19 canonical MCP tools, Skills, and Hanzo OS runtime.",
+      "name": "Execution / Sandboxes / Agents",
+      "description": "MicroVM isolated execution and supervision, autonomous coding and multi-agent orchestration, durable workflows, event-driven triggers, messaging buses, 19 canonical MCP tools, Skills, and Hanzo OS runtime.",
       "layers": [
         "L04",
         "L06",
@@ -1568,7 +1566,6 @@
         "HIP-1313",
         "HIP-1321",
         "HIP-1325",
-        "HIP-1343",
         "HIP-1350"
       ]
     }
@@ -2007,7 +2004,7 @@
     {
       "id": "ai",
       "name": "AI Inference",
-      "description": "`ai` is the model API: the OpenAI- and Anthropic-compatible wire and the routing, memory, retrieval and fine-tuning surfaces behind it. The implementation is the `hanzoai/ai` module, mounted into a cloud binary by.",
+      "description": "`ai` is the model API: the OpenAI- and Anthropic-compatible API and the routing, memory, retrieval and fine-tuning surfaces behind it. The implementation is the `hanzoai/ai` module, mounted into a cloud binary by.",
       "layer": "L05",
       "system": "S02",
       "openapi_domain": "intelligence",
@@ -2507,7 +2504,7 @@
         "fundraise"
       ],
       "docs_url": "https://docs.hanzo.ai/captable",
-      "marketing_url": "https://hanzo.ai/captable",
+      "marketing_url": "https://hanzo.ai",
       "cross_cutting": false
     },
     {
@@ -2567,7 +2564,7 @@
     {
       "id": "ci",
       "name": "CI/CD Pipelines",
-      "description": "CI is **Hanzo Git Actions** at `git.hanzo.ai`, executed by **`act_runner`** \u2014 one runner, capability-routed, serving `hanzoai`, `luxfi`, `zooai`, `parsdao` and `zenlm`. Workflows live in **`.hanzo/workflows/`**. GitHub.",
+      "description": "CI is **Hanzo Git Actions** at `git.hanzo.ai`, executed by **`act_runner`** \u2014 runners that each belong to one owner (`hanzoai`, `luxfi`, `zooai`, `parsdao`, `zenlm`, ...) and serve only that owner's repositories.",
       "layer": "L08",
       "system": "S06",
       "openapi_domain": "platform",
@@ -3356,7 +3353,7 @@
       "layer": "L01",
       "system": "S06",
       "openapi_domain": "intelligence",
-      "owning_repo": "hanzoai/visor",
+      "owning_repo": "hanzoai/cloud",
       "hips": [
         "HIP-1212"
       ],
@@ -4188,7 +4185,7 @@
     {
       "id": "market",
       "name": "Market",
-      "description": "This proposal specifies the HMM (Hanzo Market Maker), a native decentralized exchange built on Hanzo's sovereign L1 blockchain (launching as L2 on Lux) for trading AI compute resources. HMM enables a liquid marketplace.",
+      "description": "This proposal specifies the **Hamiltonian Market Maker (HMM)** and the companion **Decentralized Compute Scarcity Potential** across the Lux and Hanzo stack. HMM is a minimal, integer-only, constant-product automated.",
       "layer": "L01",
       "system": "S06",
       "openapi_domain": "chain",
@@ -5192,15 +5189,14 @@
     {
       "id": "sandbox",
       "name": "Sandbox",
-      "description": "`/v1/sandbox` is the ONE compute primitive: a sandbox is a gVisor pod that runs somebody else's code, and every lifetime is the same object \u2014 a function invoke is a sandbox with a seconds-long lease, a code-exec call.",
+      "description": "`/v1/sandbox` is the ONE compute primitive: a sandbox is a lease on a microVM (a pod on a microVM runtime class, \u00a7R2) that runs somebody else's code, and every lifetime is the same object \u2014 a function invoke is a.",
       "layer": "L01",
       "system": "S06",
       "openapi_domain": "intelligence",
-      "owning_repo": "hanzoai/visor",
+      "owning_repo": "hanzoai/cloud",
       "hips": [
         "HIP-0053",
-        "HIP-1146",
-        "HIP-1343"
+        "HIP-1146"
       ],
       "status": "production",
       "api_prefixes": [
@@ -7793,11 +7789,11 @@
       ],
       "catalog_operations": 1953,
       "app_catalog_coverage": {
-        "total_apps": 99,
-        "direct_catalog_service_apps": 90,
+        "total_apps": 97,
+        "direct_catalog_service_apps": 88,
         "direct_canonical_tool_apps": 53,
         "surface_automation_only_apps": 3,
-        "apps_covered_by_mcp": 99,
+        "apps_covered_by_mcp": 97,
         "coverage_by_tool": {
           "browser": 25,
           "code": 3,
@@ -7807,7 +7803,7 @@
           "fetch": 6,
           "fs": 3,
           "git": 1,
-          "hanzo": 90,
+          "hanzo": 88,
           "kai": 1,
           "memory": 4,
           "plan": 6,
@@ -8299,27 +8295,27 @@
     },
     "app_catalog": {
       "file": "app-catalog.json",
-      "total_apps": 99,
+      "total_apps": 97,
       "live_apps": 28,
-      "beta_apps": 71,
+      "beta_apps": 69,
       "suites": 11,
-      "mapped_apps": 99,
+      "mapped_apps": 97,
       "unmapped_apps": []
     },
     "app_marketing_catalog": {
       "file": "app-marketing-catalog.json",
       "schema_version": "1.0.0",
-      "total_apps": 99,
+      "total_apps": 97,
       "suites": 11,
       "co_creation_role": "Co-scientist",
       "co_creation_tagline": "Made for you. Built with you."
     }
   },
   "coverage_metrics": {
-    "total_hips": 379,
+    "total_hips": 378,
     "hips_by_status": {
       "Draft": 127,
-      "Final": 235,
+      "Final": 234,
       "Living": 17
     },
     "total_apps": 97,

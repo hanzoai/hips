@@ -499,6 +499,9 @@ Client → LLM Gateway (4000) → Enso router → Engine (36900) → GPU
 
 #### Docker
 
+The container form is for a developer's own machine. On a node of a cluster the
+engine is `hanzod`'s (see Kubernetes below).
+
 ```dockerfile
 FROM ghcr.io/hanzoai/engine:<semver>@sha256:<digest>
 COPY engine.yaml /etc/hanzo-engine/engine.yaml
@@ -515,7 +518,7 @@ docker run --gpus all -p 36900:36900 -p 9090:9090 \
 
 #### Kubernetes
 
-Standard Kubernetes Deployment with GPU resource requests (`nvidia.com/gpu`), Prometheus scrape annotations, readiness probe on `/ready`, and liveness probe on `/alive`. Model weights are stored on a PersistentVolumeClaim; engine configuration is mounted from a ConfigMap. Each model size gets its own Deployment with appropriate GPU and memory resource limits.
+On a node of a cluster the engine runs inside `hanzod` (HIP-1414 §1.1), a host process, and no pod holds a GPU: a Deployment with GPU resource requests (`nvidia.com/gpu`) is not admitted (HIP-1146 §R4, §R7). Workloads reach the engine as an inference service. `hanzod` serves Prometheus metrics, readiness on `/ready` and liveness on `/alive`, keeps model weights in the node's model store and reads `engine.yaml` for configuration. Each model size is its own engine instance with its own GPU and memory limits. The engine runs platform-signed engines and models only.
 
 ### Local and browser execution profile
 

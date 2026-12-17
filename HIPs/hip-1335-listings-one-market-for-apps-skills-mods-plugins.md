@@ -91,7 +91,7 @@ Isolation, one runtime per kind, from what already runs (measured in `hanzoai/cl
 |---|---|---|
 | TypeScript/JavaScript actions | the tool plane's embedded interpreter (goja) | `script/`: its only impure primitive is a Go HTTP doer, the credential arrives already resolved; the one JS dependency in `go.mod`; 448 connectors run on it today |
 | a compiled backend (Rust, Go, C) | WebAssembly (WASI) under wazero | no runtime today (`go.mod` has none); pure Go, no cgo (cloud gates cgo hard, see the Dockerfile's sqlite gate); deny-by-default: no preopened files, no sockets, host functions only for declared permissions. Specified, not built |
-| anything else (a package, a binary, a language server) | the sandbox microVM (`apps/sandbox`: `runc`, `visor`, `kata-clh`, `kata-fc`) | already serves exec, dev and desktop leases and bills them |
+| anything else (a package, a binary, a language server) | the sandbox microVM (`apps/sandbox`, a microVM class of HIP-1146 §R2) | already serves exec, dev and desktop leases and bills them |
 
 A V8 isolate is not chosen: it needs cgo and a second JS engine beside the one that already runs.
 The doer enforces `network:<host>`: a plugin reaches only the hosts it declared.

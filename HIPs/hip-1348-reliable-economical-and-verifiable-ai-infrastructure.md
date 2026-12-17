@@ -14,7 +14,7 @@ requires: HIP-0119, HIP-1201, HIP-1232, HIP-1334, HIP-1342, HIP-1472
 
 ## Abstract
 
-This specification defines storage economics, pre-execution spend/admission control, `budget_exhausted` error normalization, immutable search namespaces, supply-chain provenance, and runtime enforcement contracts for Research Bounties #41 through #50 across `hanzoai/s3`, `hanzoai/ml`, `hanzoai/vfs`, `hanzoai/cloud`, `hanzoai/factory` (git), and `hanzoai/visor`.
+This specification defines storage economics, pre-execution spend/admission control, `budget_exhausted` error normalization, immutable search namespaces, supply-chain provenance, and runtime enforcement contracts for Research Bounties #41 through #50 across `hanzoai/s3`, `hanzoai/ml`, `hanzoai/vfs`, `hanzoai/cloud`, and `hanzoai/factory` (git).
 
 ## Motivation
 
@@ -41,7 +41,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY are to be interpreted 
 7. **Machine-Checkable Storage Specifications (Bounty #47 — Wave 1 #6, `hanzoai/vfs`)**: Formalize journal ordering, fencing rounds, corruption rejection, and Head publication invariants to synthesize regression tests complementary to fault/mutation suites.
 8. **Adaptive Concurrency Admission Control (Bounty #48 — Wave 1 #10, `hanzoai/cloud` / `hanzoai/s3`)**: Evaluate gradient concurrency limiters paired with explicit `budget_exhausted` telemetry under load spikes and slow upstream dependencies, reporting goodput, p99 latency, and recovery time.
 9. **Verifiable Agent-Produced Artifacts (Bounty #49, `hanzoai/cloud` / `hanzoai/factory`)**: Emit signed SLSA v1.2 provenance attestations (`source_revision`, toolchain, digest) for agent-built artifacts, verifying tamper detection and substitution rejection.
-10. **eBPF Sandbox Runtime Enforcement (Bounty #50, `hanzoai/visor` / `hanzoai/cloud`)**: Benchmark eBPF syscall/process/network enforcement and audit streams for sandboxes on escape resistance, false-positive rate, and CPU overhead.
+10. **eBPF Sandbox Runtime Enforcement (Bounty #50, `hanzoai/cloud`)**: Benchmark eBPF syscall/process/network enforcement and audit streams for sandboxes on escape resistance, false-positive rate, and CPU overhead.
 
 ## Rationale
 
@@ -58,7 +58,7 @@ Compressing ciphertext leaks zero entropy savings and risks side-channel confusi
 - HIP-1232 / HIP-1472 — Git Hosting and Hanzo Software Factory (consolidated HIP-1328)
 - HIP-1334 — Research — The Unified Research Runtime
 - HIP-1342 — Disk — A Filesystem on an Object Store
-- `hanzoai/s3`, `hanzoai/ml`, `hanzoai/vfs`, `hanzoai/cloud`, `hanzoai/visor`
+- `hanzoai/s3`, `hanzoai/ml`, `hanzoai/vfs`, `hanzoai/cloud`
 
 ## Copyright
 

@@ -22,7 +22,7 @@ the store holds ciphertext only. A local append-only journal lets writes and
 fsync run at local-storage speed while one publisher moves them to the store
 inside a stated bound. It is implemented in `hanzoai/vfs` (Apache-2.0), where the
 library's type for it is `Volume`; the sandbox runtime that runs against it is
-HIP-1343.
+HIP-1146 §R3.
 
 The bytes of the layout, the fence and the sealing are fixed, and pinned by tests
 that rebuild them from the text, in `docs/SPECIFICATION.md` of `hanzoai/vfs`. The
@@ -916,7 +916,7 @@ or copied journal directory replays an older timeline with no sign that records 
 missing, which is why it is never restored.
 
 A checkpointed sandbox, a snapshot or a move of the Disk carries what the Disk holds
-(HIP-1343). Moving a Disk is a copy and a reseal; the reseal fences the copy only, so the
+(HIP-1146 §R3). Moving a Disk is a copy and a reseal; the reseal fences the copy only, so the
 old writer is stopped first.
 
 ## References
@@ -926,7 +926,7 @@ old writer is stopped first.
 - HIP-0135 — What Is Public
 - HIP-0302 — Hanzo Replicate: Encrypted SQLite Durability for Base Services
 - HIP-1165 — S3 — Buckets and Objects
-- HIP-1343 — Visor — The Sandbox Runtime
+- HIP-1146 — Sandbox
 - RFC 2119 — Key words for use in RFCs
 - RFC 9110 — HTTP Semantics, section 13.1, preconditions
 - W. Xia et al., FastCDC: A Fast and Efficient Content-Defined Chunking Approach

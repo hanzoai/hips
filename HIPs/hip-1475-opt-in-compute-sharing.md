@@ -6,26 +6,26 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-12-03
-requires: HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, HIP-0135, HIP-1000, HIP-1146, HIP-1325, HIP-1330, HIP-1343, HIP-1350, HIP-1403, HIP-1472, HIP-1473, LP-5220
+requires: HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, HIP-0135, HIP-1000, HIP-1146, HIP-1325, HIP-1330, HIP-1350, HIP-1403, HIP-1472, HIP-1473, LP-5220
 ---
 
 # HIP-1475: Opt-In Compute Sharing — Voluntary Pools, Confidential TEE Tier, and Multi-Chain AI Capture
 
 ## Abstract
 
-This proposal specifies **Opt-In Compute Sharing** for the open, permissionless Hanzo Network across the open-source `hanzo` CLI (`hanzoai/cli`), local node daemon `hanzod` (`hanzoai/node`), Hanzo Desktop surfaces, `hanzoai/cloud`, and `hanzoai/visor`. Any user, developer, or machine owner may explicitly opt in to contribute bounded idle compute to one or more of **four explicit pools** — **Open Research & Public Goods** (`open-research`), **Open-Source Projects** (`open-source`), **Free Network Usage** (`free-network`), and optional paid **Idle Compute Resale** (`idle-resale`) — while keeping local private AI workloads strictly local and isolated.
+This proposal specifies **Opt-In Compute Sharing** for the open, permissionless Hanzo Network across the open-source `hanzo` CLI (`hanzoai/cli`), local node daemon `hanzod` (`hanzoai/node`), Hanzo Desktop surfaces, and `hanzoai/cloud`. Any user, developer, or machine owner may explicitly opt in to contribute bounded idle compute to one or more of **four explicit pools** — **Open Research & Public Goods** (`open-research`), **Open-Source Projects** (`open-source`), **Free Network Usage** (`free-network`), and optional paid **Idle Compute Resale** (`idle-resale`) — while keeping local private AI workloads strictly local and isolated.
 
 The specification establishes two hardware-enforced execution tiers: **`public`** for open/public workloads on standard consumer GPUs, Apple Silicon, workstations, and datacenter hosts, and **`confidential-tee-io`** for hardware-attested Confidential Computing nodes — including **NVIDIA Blackwell GPUs (`RTX PRO 6000 Blackwell` and above, `B100`, `B200`, `GB200`, `GB10`) with NVIDIA TEE-I/O**, Hopper `H100`/`H200` Confidential Computing, AMD SEV-SNP, and Intel TDX — which earn a higher payout tier and exclusively receive private/confidential workloads with zero plaintext exposure to the node operator.
 
 Hanzo org's internal compute backing `hanzo.ai`, `hanzo.app`, Zen, Kai, and Enso operates as a **founding core provider and reference operator** inside the open Hanzo Network protocol, not a walled garden. Any contributor may mine useful AI and settle rewards to **any supported chain** via the live MPC/Teleport omnichain bridge ([HIP-0102](./hip-0102-omnichain-bridge.md)). Sharing is **disabled by default** on every install; unified authentication and OIDC discovery resolve through **`https://hanzo.ai`** against the canonical API **`https://api.hanzo.ai`**.
 
-This document is a `Draft` specification. Section 3 separates existing shipped contracts (`/v1/node`, `/v1/sources`, `/v1/clusters`, `/v1/author`, `/v1/sandbox`, `hanzoai/visor`, `hanzo auth`, `hanzo link`, live MPC/Teleport bridges) from proposed extensions (`/v1/node/share` policy routes, generated CLI commands, `hanzod` TEE flags, and Desktop sharing controls).
+This document is a `Draft` specification. Section 3 separates existing shipped contracts (`/v1/node`, `/v1/sources`, `/v1/clusters`, `/v1/author`, `/v1/sandbox`, `hanzo auth`, `hanzo link`, live MPC/Teleport bridges) from proposed extensions (`/v1/node/share` policy routes, generated CLI commands, `hanzod` TEE flags, and Desktop sharing controls).
 
 ## Motivation
 
 Millions of personal workstations, laptops, homelabs, and developer GPU machines sit idle for most of every day, while open scientific research, open-source maintainers, students, and builders face persistent compute bottlenecks — and enterprises require verifiable hardware confidentiality before trusting decentralized infrastructure with private prompts or weights. Prior volunteer compute networks routinely broke user trust through silent background enrollment, opaque resource consumption, weak sandbox isolation, or blurred boundaries between personal credentials and third-party jobs.
 
-The Hanzo corpus already specifies the underlying building blocks: owned-machine sockets ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), linked desktops and credential boundaries ([HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)), BYO compute fleets ([HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md)), compute contribution rewards ([HIP-0096](./hip-0096-ai-compute-contribution-rewards.md)), omnichain Teleport bridging ([HIP-0102](./hip-0102-omnichain-bridge.md)), isolated sandboxes ([HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)), repository-bound author royalties ([HIP-1000](./hip-1000-author-royalty.md)), verified execution proofs (`LP-5220`, [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and Mesh placement safety ([HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md)). What is needed is one normative user-consent, pool-routing, TEE-tier, isolation, and omnichain-capture contract that:
+The Hanzo corpus already specifies the underlying building blocks: owned-machine sockets ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md)), linked desktops and credential boundaries ([HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)), BYO compute fleets ([HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md)), compute contribution rewards ([HIP-0096](./hip-0096-ai-compute-contribution-rewards.md)), omnichain Teleport bridging ([HIP-0102](./hip-0102-omnichain-bridge.md)), isolated sandboxes ([HIP-1146](./hip-1146-sandbox-compute-primitive.md)), repository-bound author royalties ([HIP-1000](./hip-1000-author-royalty.md)), verified execution proofs (`LP-5220`, [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md)), and Mesh placement safety ([HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md)). What is needed is one normative user-consent, pool-routing, TEE-tier, isolation, and omnichain-capture contract that:
 
 1. Guarantees **default-off opt-in** with auditable consent, hard resource caps, and one-step pause/resume/revocation on every surface.
 2. Separates **four distinct contribution destinations** so a contributor who donates idle cycles to open science or open-source CI never accidentally opts into commercial resale, and vice versa.
@@ -107,7 +107,7 @@ Per [HIP-0041](./hip-0041-cli-standard.md), the `hanzo` CLI command tree is proj
 | `/v1/node` (`GET /v1/node`, `GET /v1/node/connect`, `POST /v1/node/{id}/invoke`) | Shipped | [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) | Authenticated machine socket and allowlisted control plane |
 | `/v1/sources` (`POST /v1/sources`, `heartbeat`, `DELETE`) | Shipped | [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) | Device-key-signed desktop/browser registration and status heartbeats |
 | `/v1/clusters` | Shipped | [HIP-0121](./hip-0121-byo-compute-fleet-and-metered-billing.md) | KMS-sealed BYO Kubernetes and GPU fleet attachment |
-| `/v1/sandbox` & `hanzoai/visor` | Shipped / Partial | [HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) | User-space kernel OCI sandbox boundary for untrusted shared execution |
+| `/v1/sandbox` | Shipped / Partial | [HIP-1146](./hip-1146-sandbox-compute-primitive.md) | microVM sandbox boundary for untrusted shared execution |
 | `/v1/author` | Shipped | [HIP-1000](./hip-1000-author-royalty.md) | Repository-verified OSS author royalty ledger |
 | `bridge.hanzo.ai`, `bridge.lux.network`, `bridge.zoo.network`, `bridge.pars.network` | Shipped | [HIP-0102](./hip-0102-omnichain-bridge.md) | Live MPC/Teleport omnichain bridge for cross-chain AI settlement |
 
@@ -195,8 +195,9 @@ Local private AI workloads MUST remain strictly local and structurally unreachab
 
 | Boundary | Normative Requirement |
 |---|---|
-| **Runtime isolation (Linux / servers / GPU hosts)** | Shared workloads MUST run under `hanzoai/visor` (`systrap` + `directfs` per [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md)) or an attested microVM/OCI sandbox with no privileged host syscalls. |
-| **Runtime isolation (macOS / Windows desktops)** | Shared workloads MUST run inside a Wasmtime sandbox (`desktop-native-wasm-isolated`, [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) §2.2), a dedicated `hanzo-vm` microVM, or an unprivileged OS-sandboxed inference worker with zero host filesystem mounts. |
+| **Runtime isolation (Linux / servers / GPU hosts)** | Shared workloads MUST run in a microVM on KVM (`kata-fc`, or `kata-clh` where a host-served directory is needed; [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2), with no privileged host syscalls and no `runc`. |
+| **GPU access** | A shared workload reaches a GPU only through a `hanzod` engine on the host ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7): no GPU resource claim, device node or passthrough enters the microVM. Device passthrough into a microVM is unspecified and unbuilt. `quotas.max_gpu_memory_pct` caps the engine's VRAM share. |
+| **Runtime isolation (macOS / Windows desktops)** | Shared workloads MUST run in a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS), with zero host filesystem mounts. A platform with no conformant class runs no shared workload ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2): `hanzo-vm` has no shim and has not passed the contract test on macOS, and Windows has no `hanzo-vm` backend, so neither runs one until it does. |
 | **Host filesystem & personal state** | Shared sandboxes MUST NOT mount `$HOME`, `~/.hanzo`, `~/.config/hanzo`, local SQLite databases, personal chat histories, repositories, or browser profiles. |
 | **Secrets & KMS** | Shared sandboxes MUST receive zero host credentials, zero KMS keys, zero SSH/GPG agent sockets, and zero local `hanzod` admin sockets. Per [HIP-1146](./hip-1146-sandbox-compute-primitive.md), any lease-scoped token is short-lived, unprivileged, and carries no refresh token. |
 | **Credentials do not move** | Consumer subscription logins and personal browser sessions MUST remain strictly local per [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) and MUST NEVER be pooled, relayed, or resold through `idle-resale` or any other shared pool. |
@@ -214,6 +215,8 @@ Hardware-attested Confidential Computing nodes provide cryptographic confidentia
 | **`confidential-tee-io`** (Tier 1 — Full TEE-I/O) | **NVIDIA Blackwell GPUs (`RTX PRO 6000 Blackwell` and above, `B100`, `B200`, `GB200`, `GB10`) with NVIDIA TEE-I/O** paired with **AMD SEV-SNP** or **Intel TDX** host CVM | Hardware-encrypted PCIe + HBM + CVM memory; eliminates host-CPU trust boundary; zero plaintext exposure to node operator | Highest payout tier / Confidential Compute multiplier |
 | **`confidential-tee-io`** (Tier 2 — GPU CC + CVM) | **NVIDIA Hopper `H100` / `H200` Confidential Computing (CC)** paired with **AMD SEV-SNP** or **Intel TDX** | Encrypted GPU HBM + bounce-buffered PCIe inside hardware CVM; zero plaintext exposure to node operator | Confidential Compute multiplier tier |
 | **`public`** (Standard Sandboxed) | Consumer GPUs (e.g., RTX 4090/5090), Apple Silicon, workstations, and non-TEE datacenter GPUs/CPUs | Software sandbox isolation (§4.2); operator controls host kernel/hardware | Base pool / standard idle-resale tier |
+
+The `confidential-tee-io` rows describe a GPU inside an attested CVM, with the node operator outside the trust boundary. That is device passthrough into a guest, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7). A node's GPU is served by its `hanzod` engine on the host, whose operator is inside the trust boundary, so no node qualifies for `confidential-tee-io` until a passthrough HIP exists. Until then `hanzod` registers `public` on every node, whatever its attestation evidence reports, and no private or confidential workload is dispatched (§5.2).
 
 #### 5.2 Strict Private vs. Public Workload Routing Contract
 
@@ -269,7 +272,7 @@ Consistent with [HIP-0130](./hip-0130-open-core-split.md) and [HIP-0135](./hip-0
 
 | Layer | Organization / Tier | License | Scope |
 |---|---|---|---|
-| **OSS Node & Local Sovereign Edition** | `hanzoai` (public org) | Apache-2.0 (and inherited upstream OSS licenses on forks) | `hanzo` CLI, `hanzod` local daemon, `hanzoai/visor` sandbox runtime, local single-tenant `hanzoai/cloud` host, NVTrust/TEE attestation client, local quota/idle enforcement, and opt-in pool client. Fully inspectable and runnable locally or on sovereign self-hosted infrastructure with sharing off by default. |
+| **OSS Node & Local Sovereign Edition** | `hanzoai` (public org) | Apache-2.0 (and inherited upstream OSS licenses on forks) | `hanzo` CLI, `hanzod` local daemon, local single-tenant `hanzoai/cloud` host, NVTrust/TEE attestation client, local quota/idle enforcement, and opt-in pool client. Fully inspectable and runnable locally or on sovereign self-hosted infrastructure with sharing off by default. |
 | **Team, Enterprise & Managed SaaS Cloud** | `hanzo-inc` (private org) & `ee/` multi-tenant tier | Commercial / proprietary | Multi-tenant cross-org job scheduling, HA fleet orchestration, commercial rate cards, `idle-resale` payout and credit settlement, enterprise SLAs, compliance controls, and operator consoles. |
 
 No OSS binary in `hanzoai` may require commercial cloud connectivity to run private local AI. Opting into shared pools on `https://api.hanzo.ai` or mining on the open Hanzo Network is strictly voluntary.
@@ -290,7 +293,7 @@ No OSS binary in `hanzoai` may require commercial cloud connectivity to run priv
 
 ## Security Considerations
 
-1. **Host escape from untrusted shared workloads**: A malicious prompt, container, or build job dispatched to an opted-in machine could attempt host kernel exploitation, credential theft, or LAN pivoting. Mitigated by mandatory `hanzoai/visor` / Wasmtime / microVM isolation (§4.2), zero host filesystem mounts, zero host credentials, and default-deny LAN/loopback egress.
+1. **Host escape from untrusted shared workloads**: A malicious prompt, container, or build job dispatched to an opted-in machine could attempt host kernel exploitation, credential theft, or LAN pivoting. Mitigated by mandatory microVM isolation (§4.2), zero host filesystem mounts, zero host credentials, and default-deny LAN/loopback egress.
 2. **Operator inspection of private workloads**: On a non-TEE machine, a host with root access can inspect GPU memory, PCIe transfers, or system RAM. Mitigated by §5.2: private/confidential workloads MUST ONLY dispatch to hardware-attested `confidential-tee-io` nodes (e.g., Blackwell TEE-I/O with encrypted PCIe + HBM, Hopper CC, SEV-SNP/TDX) with end-to-end payload encryption to the enclave key and fail-closed rejection on attestation failure.
 3. **Spoofed TEE attestation or replay attacks**: An operator could replay an old NVTrust or SEV-SNP quote or claim `confidential-tee-io` without valid silicon. Mitigated by challenge-nonce binding on every attestation quote, verification against vendor root certificates, 24-hour re-attestation windows, and server-derived `attested_tier` (§5.3).
 4. **Drive-by browser enrollment**: A compromised web page could attempt to connect a node or flip a share policy using a signed-in user's session. Mitigated by refusing WebSocket connects with an `Origin` header ([HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) §4) and requiring an Ed25519 signature from the local device key plus local daemon consent (§1.1, §4.1).
@@ -314,7 +317,6 @@ No OSS binary in `hanzoai` may require commercial cloud connectivity to run priv
 - [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox — A Lease on Isolated Compute
 - [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) — Node — A Machine an Org Owns
 - [HIP-1330](./hip-1330-dev-the-agent-loop.md) — Dev — The Agent Loop (`hanzod` daemon architecture)
-- [HIP-1343](./hip-1343-visor-the-sandbox-runtime.md) — Visor — The Sandbox Runtime
 - [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) — Linked Sources — Desktops and Browsers, Provider Accounts, Usage and Routing for Hanzo Dev
 - [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) — Autonomous Scientific Research Protocol
 - [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) — Decentralized Intelligence Factory and Proof of Useful Intelligence (PoUI)

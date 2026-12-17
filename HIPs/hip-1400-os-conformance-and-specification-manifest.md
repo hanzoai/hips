@@ -17,7 +17,7 @@ This HIP defines the **Hanzo OS Conformance Protocol** and the machine-readable 
 
 ## Motivation
 
-Hanzo OS spans multiple decoupled repositories—Harness (`hanzoai/kata`), Agent Engine (`hanzoai/gen`), Coding Agent (`hanzoai/dev`), Sandbox (`hanzoai/visor`), Model Router (`hanzoai/enso`), and Evidence/Research (`hanzoai/audit`, `hanzoai/research`). Without a machine-readable specification manifest and enforceable conformance contract:
+Hanzo OS spans multiple decoupled repositories—Harness (`hanzoai/kata`), Agent Engine (`hanzoai/gen`), Coding Agent (`hanzoai/dev`), Sandbox (`hanzoai/cloud`, `apps/sandbox`), Model Router (`hanzoai/enso`), and Evidence/Research (`hanzoai/audit`, `hanzoai/research`). Without a machine-readable specification manifest and enforceable conformance contract:
 
 - Components drift silently on schema versions, wire formats, and capability semantics.
 - Automated evolutionary pipelines (HIP-1401) cannot verify whether a mutated candidate still satisfies cross-layer invariants before running expensive evaluations.
@@ -55,8 +55,8 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
       "hips": ["1330", "1400"]
     },
     "sandbox": {
-      "repository": "hanzoai/visor",
-      "hips": ["0053", "0123", "1172"]
+      "repository": "hanzoai/cloud",
+      "hips": ["1146", "1342"]
     },
     "evidence": {
       "repository": "hanzoai/audit",
@@ -74,10 +74,10 @@ The `hanzoai/hips` repository MUST maintain a machine-readable manifest at its r
       {"id": "hanzo", "name": "hanzo — Open Intelligence", "owns": "Customer-facing intelligence ecosystem and economic architecture", "hips": ["0000", "1418", "1472", "1473", "1474"]},
       {"id": "hanzo-os", "name": "hanzo os", "owns": "One runtime environment with PersonalOS and BusinessOS profiles", "hips": ["1414", "1400", "0528", "0504", "1415"]},
       {"id": "application-environment", "name": "Application environment", "owns": "hanzo app, hanzo bot, hanzo team and the 97-application catalog", "hips": ["1418", "1107", "1048", "1419", "0528"]},
-      {"id": "economic-production", "name": "Economic production", "owns": "hanzo dev, hanzo science, hanzo cyber and hanzo commerce", "hips": ["1330", "1404", "1403", "0054", "0210", "1343", "1220", "0018"]},
+      {"id": "economic-production", "name": "Economic production", "owns": "hanzo dev, hanzo science, hanzo cyber and hanzo commerce", "hips": ["1330", "1404", "1403", "0054", "0210", "1146", "1220", "0018"]},
       {"id": "knowledge", "name": "Knowledge", "owns": "hanzo business graph, typed schemas, memory and permissioned context", "hips": ["0522", "1198", "1260", "0526", "0026", "0527"]},
       {"id": "intelligence", "name": "Intelligence", "owns": "Jin, Enso, Kai, Zen, Sekai, agents, tools and events", "hips": ["0511", "0003", "0510", "1332", "0039", "0007", "0009", "0010", "0300", "1213", "0132", "1190", "1347"]},
-      {"id": "execution", "name": "Execution", "owns": "hanzo cloud, inference, compute, storage and sandboxes", "hips": ["0117", "1230", "0043", "0121", "1342", "1343", "1325", "1104", "1165", "1337", "1146"]},
+      {"id": "execution", "name": "Execution", "owns": "hanzo cloud, inference, compute, storage and sandboxes", "hips": ["0117", "1230", "0043", "0121", "1342", "1325", "1104", "1165", "1337", "1146"]},
       {"id": "coordination", "name": "Coordination", "owns": "hanzo network, verification and proposed settlement", "hips": ["0024", "0001", "0096", "1472", "0097", "1173"]}
     ],
     "dependency_direction": ["Identity, tenancy, authorization, secrets and audit apply at every boundary."],
@@ -113,7 +113,7 @@ below.
 Every Hanzo OS runtime component conforming to this specification MUST expose a component manifest (`hanzo-standard.json` at its repository root and/or served at `/.well-known/hanzo-standard.json` for networked services) containing:
 
 - `spec_version`: The target `standard.json` SemVer version.
-- `component`: Canonical layer and component name (e.g., `harness/kata`, `engine/gen`, `sandbox/visor`).
+- `component`: Canonical layer and component name (e.g., `harness/kata`, `engine/gen`, `sandbox/microvm`).
 - `version`: Component SemVer release version.
 - `implemented_hips`: Array of `{ "hip": "NNNN", "version": "X.Y.Z", "status": "conformant" | "partial" }` entries.
 - `capabilities`: Optional list of capability identifiers registered under HIP-0139.
@@ -130,7 +130,7 @@ A component claiming conformance to specification version `MAJOR.MINOR.PATCH` MU
 
 ### 4. Conformance Verification & Promotion Gates
 
-1. Conformance suites MUST be deterministic, reproducible, and executable inside an isolated Sandbox (`hanzoai/visor`) without external network access.
+1. Conformance suites MUST be deterministic, reproducible, and executable inside an isolated Sandbox (HIP-1146) without external network access.
 2. Any candidate artifact (human-authored or produced by an evolutionary loop under HIP-1401) MUST pass its layer's normative conformance suite before entering qualification or production promotion.
 3. Conformance results MUST be emitted as structured Evidence records (HIP-1103) referencing the exact commit digest of `standard.json`, the component artifact digest, and the test suite digest.
 

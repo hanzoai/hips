@@ -21,7 +21,7 @@ This proposal specifies the separation between proposed setups and saved environ
 
 ## Motivation
 
-Autonomous coding agents (such as `hanzo dev`) operate inside ephemeral microVM sandboxes (`hanzoai/kata`, `hanzoai/visor`). When an agent clones a codebase, it requires specific dependency installations (e.g. `npm install`, `cargo fetch`) and background services (e.g. database daemons, mock servers).
+Autonomous coding agents (such as `hanzo dev`) operate inside ephemeral microVM sandboxes (a Kata runtime microVM, HIP-1146 §R2). When an agent clones a codebase, it requires specific dependency installations (e.g. `npm install`, `cargo fetch`) and background services (e.g. database daemons, mock servers).
 
 Without a standardized environment contract, agents either repeatedly guess build configurations or require manual developer intervention for every session. Furthermore, hardcoding development secrets into repositories or committing `.env` files violates zero-trust principles. A unified, repo-scoped environment specification provides reproducible agent runs while ensuring sensitive credentials stay sealed in KMS.
 

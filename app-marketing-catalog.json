@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-06T11:49:05-08:00",
+  "generated_at": "2026-12-16T18:11:27-08:00",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "source_catalog": "app-catalog.json",
@@ -4184,7 +4184,7 @@
       "suite_tagline": "Build anything. Deploy anywhere.",
       "tagline": "Build anything.",
       "description": "Autonomous coding environment with cloud builders, sandboxes, and git integration.",
-      "extended_description": "Hanzo Dev is the autonomous software engineering loop (HIP-1330) combining multi-model reasoning, 19 canonical MCP tools, isolated Visor sandboxes, and git-native verification. Plan, edit, test, review, and ship real code across terminals, editors, and cloud agents.",
+      "extended_description": "Hanzo Dev is the autonomous software engineering loop (HIP-1330) combining multi-model reasoning, 19 canonical MCP tools, isolated microVM sandboxes, and git-native verification. Plan, edit, test, review, and ship real code across terminals, editors, and cloud agents.",
       "customer_outcomes": [
         "Accelerate complex feature implementation, debugging, and refactoring with verified tests",
         "Run coding agents locally or in isolated cloud sandboxes under explicit command guards",
