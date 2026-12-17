@@ -826,6 +826,27 @@ promote `hanzo-vm` to a §R2 allowlist class or authorize production cutover.
   node inventory after hardware changes, and recovery of the guard during
   an outage. Test revocation without allowing new grants during recovery.
 
+### Hardware Qualification Evidence (`hanzo-vm v2.2.0` vs Firecracker `v1.18.0`, Draft Gate)
+
+Initial matched hardware measurements (`2026-12-17`, 10 warm-ups + 100 timed runs per
+operation, `0/100` failures, `2 vCPU / 512 MiB`, identical kernel `Image` and
+authenticated `vm-guest 2.2.0`, per-run 256-bit `hanzo.token` vsock handshake on
+both runtimes, zero-copy disk preparation on both sides — RW CoW on `hanzo-vm`,
+RO direct rootfs on Firecracker):
+
+| Platform | Runtime | Cold Boot → `/bin/true` (p50 / p95 / p99) | Teardown Reclaim (p50 / p99) | Pause / Resume (p50) | Live Snapshot (p50) | Cold Restore Wall (p50) | 8× Parallel Wave Wall (p50 / p99, 10 waves) | 16× Whole-Process PSS (Idle / 64 MiB WS) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Linux arm64 (`dgx`) | `hanzo-vm v2.2.0` (`vm-linux`) | 104.4 / 127.7 / 132.7 ms | 22.9 / 37.7 ms | 0.026 / 0.018 ms | unavailable | unavailable | 182.1 / 237.7 ms | 32.3 / 100.7 MiB/VM |
+| Linux arm64 (`dgx`) | Firecracker `v1.18.0` | 138.2 / 231.6 / 313.0 ms | 20.1 / 89.4 ms | 0.090 / 0.096 ms | 945.1 ms | 29.7 ms | 206.4 / 307.4 ms | 33.1 / 101.2 MiB/VM |
+| Linux x86_64 (`evo`) | `hanzo-vm v2.2.0` (`vm-ch`) | 108.8 / 136.0 / 142.9 ms | 1.4 / 29.5 ms | 1.156 / 1.127 ms | 18.3 ms | 75.0 ms | 176.3 / 187.9 ms | 43.3 / 110.2 MiB/VM |
+| Linux x86_64 (`evo`) | Firecracker `v1.18.0` | 131.2 / 142.4 / 144.8 ms | 26.1 / 36.7 ms | 0.035 / 0.037 ms | 405.0 ms | 40.5 ms | 182.4 / 211.8 ms | 41.8 / 109.4 MiB/VM |
+
+Gate status (HIP-1146 remains `Draft`; no allowlist promotion or production cutover):
+
+- `hanzod v0.6.6` keeps `/v1/vm` strictly owner-local (verified IAM `sub`, home org `orgs[0]`, actor-token refusal, `hanzod`-owned disk lock, 90% disk cap); Cloud continues using HIP-1146 isolated leases until multi-tenant qualification passes.
+- Firecracker (`kata-fc`) and Cloud Hypervisor (`kata-clh`) remain required comparison baselines. Remaining open items: x86_64 cold restore wall latency (`75.0 ms` vs Firecracker `40.5 ms`), ARM64 live memory snapshot/restore (`unavailable`), matched `kata-clh` cgroup qualification (`hanzoai/cloud#305`), and live two-host S3 + Quasar fencing hardware drill (`hanzoai/cloud#300`).
+- Earlier unmeasured density extrapolations are withdrawn in favor of measured whole-process PSS plus guest working-set budgeting.
+
 ## Rationale
 
 One primitive with a class row, instead of per-product runtimes, is the whole
