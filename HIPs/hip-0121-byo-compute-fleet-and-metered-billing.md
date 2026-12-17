@@ -72,7 +72,7 @@ field. Reference: `cloud/clients/visor/byo.go`.
 `POST /v1/clusters` body:
 
 ```json
-{ "name": "dgx-k8s", "kubeconfig": "<yaml>", "provider": "k3s", "default": true }
+{ "name": "byo-k3s", "kubeconfig": "<yaml>", "provider": "k3s", "default": true }
 ```
 
 Attach is a fail-closed pipeline:
@@ -356,15 +356,11 @@ explicitly below. No stubs are claimed as shipped.
   with the nominal `CLOUD_COMPUTE_FEE_CENTS` Gate/Meter. Builds clean.
 - **`cloud/resource_billing.go`** — `ResourceMeter.Gate` / `Meter` /
   `MeterUsage`, `ResourceFeeCents` (the wired nominal-fee path).
-- **Live reference fleet** (k3s, built and proven this cycle):
-  - **dgx** — NVIDIA GB10 (Grace-Blackwell), arm64, k3s control-plane; one GPU,
-    served by its `hanzod` engine.
-  - **evo** — AMD Ryzen AI MAX+ 395 / Radeon 8060S / gfx1151, x86_64, k3s agent;
-    one GPU, served by its `hanzod` engine. No Kubernetes device plugin runs on
-    either: one would put the GPU in a pod (HIP-1146 §R7).
-  - **dbc** — CPU-only bare-metal arm64 worker.
-  - **KServe v0.19.0** via helm OCI (`kserve-crd` + `kserve-resources`),
-    `RawDeployment` mode (no Knative/Istio; warm serving).
+- **BYO k3s cluster** — the GPUs of a BYO cluster are served by `hanzod` engines
+  on its nodes. No Kubernetes device plugin runs, because one would put a GPU in a
+  pod (HIP-1146 §R7).
+- **KServe v0.19.0** via helm OCI (`kserve-crd` + `kserve-resources`),
+  `RawDeployment` mode (no Knative/Istio; warm serving).
 - **Project-awareness** — the gateway mints `X-Project-Id`; `principal.Project` /
   `principal.IsDefaultProject`; every keyed surface (fleet ref, `ml-<org>` →
   `ml-<org>-<project>` namespaces, metering Actor) carries org+project. Live.
