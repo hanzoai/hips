@@ -558,7 +558,7 @@ person's orgs, a share scope, weight and quota per org, and the priority order.
 
 ## Amendment: unified single-daemon auto-discovery and tri-brand desktop binding (2026-12-17)
 
-Per [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1.1.1, a physical machine runs **one** unified node daemon (`hanzod`, `luxd`, or `zood`, selected via `HANZO_BRAND={hanzo,lux,zoo}`) capable of co-validating Hanzo, Lux, and Zoo simultaneously (`HANZO_CHAIN_MULTI=1`) alongside its embedded or supervised local private AI engine (`hanzo-engine`).
+Per [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1.1.1 (and aligned with `luxfi/LPs` `LP-0185` and `zoo-apps/ZIPs` `ZIP-0822`, `ZIP-0806`, and `ZIP-0419`), a physical machine runs **one** unified node daemon (`hanzod`, `luxd`, or `zood`, selected via `HANZO_BRAND={hanzo,lux,zoo}`) capable of co-validating Hanzo, Lux, and Zoo simultaneously (`HANZO_CHAIN_MULTI=1`) alongside its embedded or supervised local private AI engine (`hanzo-engine`).
 
 Normative desktop and CLI auto-discovery rules:
 

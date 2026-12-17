@@ -880,6 +880,8 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - HIP-1414 — Hanzo OS: Reproducible Native and Web Runtime
 - HIP-1475 — Opt-In Compute Sharing
 - Zach Kelling, Hanzo AI Research (2026), *Sovereign Quasar Cloud: One Post-Quantum Consensus Substrate, Native MicroVMs, and Tri-Network Co-Validation*, `hanzoai/papers` (`hanzo-sovereign-quasar-cloud.tex`)
+- Lux Proposals (`luxfi/LPs`): `LP-0185` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `LP-0400` (Blockchain-Native Datastore over Quasar)
+- Zoo Improvement Proposals (`zoo-apps/ZIPs`): `ZIP-0822` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `ZIP-0806` (Zoo AI Desktop Single-Daemon Auto-Discovery), `ZIP-0419` (Proof of AI)
 - RFC 8693 — OAuth 2.0 Token Exchange
 
 ## Copyright
