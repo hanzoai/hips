@@ -8,7 +8,7 @@ status: Draft
 implementation-go: partial
 implementation-rust: partial
 created: 2026-12-15
-requires: HIP-0001, HIP-0020, HIP-0068, HIP-0117, HIP-0119, HIP-0120, HIP-0125, HIP-0128, HIP-0132, HIP-0135, HIP-0401, HIP-0402, HIP-0403, HIP-0405, HIP-0520, HIP-1165, HIP-1232, HIP-1240, HIP-1324, HIP-1341, HIP-1479
+requires: HIP-0001, HIP-0020, HIP-0068, HIP-0117, HIP-0119, HIP-0120, HIP-0125, HIP-0128, HIP-0132, HIP-0135, HIP-0401, HIP-0402, HIP-0403, HIP-0405, HIP-0520, HIP-1146, HIP-1165, HIP-1232, HIP-1240, HIP-1324, HIP-1341, HIP-1350, HIP-1479
 ---
 
 # HIP-1482: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts
@@ -46,10 +46,22 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 Every Hanzo deployment MUST operate exactly one infrastructure coordination group (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`) for cluster membership, service discovery metadata, writer leases, monotonic fencing epochs, and Kubernetes control-plane state (via `hanzoai/kine`).
 
-- `hanzod` (`hanzoai/node`) owns pure Quasar+ZAP coordination and local writer-lease publication for the host on which it runs.
-- `hanzoai/kine` provides the loopback etcd-compatible adapter required by Kubernetes API servers over that same Quasar substrate; inter-node coordination traffic MUST travel over authenticated ZAP ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md)) with post-quantum TLS 1.3 (`X25519MLKEM768` + `ML-DSA-65` peer certificates per [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md)).
-- `hanzoai/ingress` (`quasarHA` provider, [HIP-0068](./hip-0068-ingress-standard.md)) is the sole L4/L7 traffic routing and active connection-draining plane. Legacy standalone database proxies and embedded Rust proxies inside `hanzod` are retired and MUST NOT be deployed.
+- `hanzod` (`hanzoai/node`, brandable as `hanzod`, `luxd`, or `zood` via `HANZO_BRAND={hanzo,lux,zoo}`) owns pure Quasar+ZAP coordination, local writer-lease publication, and optional multi-network co-validation (`HANZO_CHAIN_MULTI=1`) for the host on which it runs. Exactly **one** unified node daemon runs per physical host.
+- **Protocol-adapter boundary on one shared Quasar log + native ZAP**: Inter-node coordination traffic MUST travel over authenticated native ZAP ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md)) with post-quantum TLS 1.3 (target pure-PQ suite `mlkem1024-mldsa65`: NIST FIPS 203 `ML-KEM-1024` + FIPS 204 `ML-DSA-65` mTLS via `zap-proto` v1.9.7 / `hanzoai/ha` v1.1.3 per [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md); hybrid `X25519MLKEM768` permitted only during transition where explicitly pinned). Control and storage subsystems attach via thin, stateless protocol adapters rather than running independent consensus islands:
+  - **etcd gRPC loopback adapter (`:2379`, `hanzoai/kine`)**: live for Kubernetes (`k3s`) API server state and SQL/KV/Git writer leases.
+  - **Keeper `LP-0400` adapter (`hanzoai/node#121`)**: implements the ZooKeeper / ClickHouse Keeper binary TCP wire protocol (`daemon/src/ha/keeper_server.rs` + `keeper_adapter.rs`, opt-in via `HANZO_HA_KEEPER_LISTEN`) directly atop the existing shared Quasar BFT `StorageBackend` with zero NuRaft and zero second voting committee. Shadow-qualified (`8/8` live `ReplicatedMergeTree` pass over Quasar BFT; live production Datastore cutover held pending multi-arch image publication and cutover runbook).
+  - **S3 Quasar master (`hanzoai/s3`)**: coordinates versioned placement policies, fenced allocations, and conditional `If-None-Match: *` CAS directly against the shared Quasar group.
+- `hanzoai/ingress` (`quasarHA` provider, [HIP-0068](./hip-0068-ingress-standard.md)) is the sole L4/L7 traffic routing and active connection-draining plane across all nine canonical network planes (`sql`, `kv`, `s3`, `datastore`, `pubsub`, `git`, `zt`, `cd`, `bridge`). Legacy standalone database proxies, standalone Sentinel/NuRaft/HashiCorp-Raft coordinators, and embedded Rust proxies inside `hanzod` are retired and MUST NOT be deployed.
 - Dataservices MUST NOT run independent, conflicting write-authority consensus groups that can grant a writer role outside the Quasar lease table.
+
+#### 1.1.1 Single-Daemon Tri-Network Co-Validation Mesh and Auto-Discovery
+
+To eliminate per-network daemon sprawl, duplicate signing keys, and competing background timers on operator and developer machines:
+
+1. **One unified node binary per host**: A single installed binary (`hanzoai/node`, `v0.6.5+`) serves all three ecosystem brands (`HANZO_BRAND={hanzo,lux,zoo}`). When `HANZO_CHAIN_MULTI=1` is enabled, that single process co-validates all nine canonical networks (`{hanzo,lux,zoo}/{mainnet,testnet,devnet}`) inside one shared heterogeneous Quasar BFT committee across Linux ARM64, Linux x86_64, and macOS Apple Silicon hosts, with zero duplicate signing identities and zero standalone per-host user timers.
+2. **Unified single-daemon auto-discovery across desktop apps and CLIs**: Any ecosystem desktop application or CLI (Hanzo App, Lux App, Zoo App) MUST probe the host for an already-installed or running daemon via the loopback `:3690/health` endpoint (`brand` / `service` fields) and platform service labels (`ai.hanzo.hanzod`, `network.lux.luxd`, `ai.zoo.zood`) before starting a node. When any brand daemon is present, the client MUST bind to that existing daemon as the sole host node and MUST NEVER spawn a second daemon process or mint a duplicate signing identity (see also [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)).
+3. **One primary tray brand, unified private AI & peer-mesh exposure**: Each machine presents **one** primary menu-bar or system-tray brand (the user's chosen primary network) while co-validating Hanzo, Lux, and Zoo simultaneously. The daemon's embedded or supervised local private AI engine (`hanzo-engine`) and connected peer-mesh models are exposed uniformly to Hanzo App, Lux App, Zoo App, and the owner's linked devices (`/v1/devices`, `/v1/machines`) without duplicating model weights or daemon state.
+4. **Shared open AI mining and post-quantum public-goods security**: Co-validating hosts contribute open-model Proof-of-AI compute receipts over open Zen, Enso, and Kai models (§4) while anchoring shared post-quantum (`ML-DSA-65` / Quasar BFT) finality as a public-goods security layer through Lux.
 
 #### 1.2 Durable Majority Voting and Persisted Term State
 
@@ -417,6 +429,33 @@ To guarantee clean, vendor-neutral open-source reproducibility ([HIP-0135](./hip
 2. **Declarative peer injection**: Cluster peers, datastore connection files, and coordination endpoints MUST be injected solely via environment variables, declarative configuration files, or DNS discovery. Documentation and conformance tests MUST use loopback (`127.0.0.1`, `::1`) or RFC 5737 documentation IP blocks (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`).
 3. **One binary, composable profiles**: Local OSS operators MUST be able to run the identical `hanzod`, `hanzoai/cloud`, `hanzoai/ingress`, `hanzoai/sql`, `hanzoai/kv`, `hanzoai/datastore`, `hanzoai/s3`, and `hanzoai/git` public images across `local` (1 node), `ha-3` (3 nodes), and `ha-bft` ($\ge 4$ independent failure domains) by changing only declarative topology configuration.
 
+### 6. Verified Empirical Qualification and Held Production Cutover Gates
+
+This section records reproducible verification receipts gathered across the public repositories implementing HIP-1482 and its companion compute/storage standards ([HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-0405](./hip-0405-s3-crd.md), [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md)). Proven measurements are strictly separated from production cutovers that remain held pending operational gates.
+
+#### 6.1 Measured Receipts (Proven)
+
+| Subsystem & Public Source | Measured Evidence | Scope & Verification Conditions |
+|---|---|---|
+| **Tri-network single-daemon co-validation mesh** (`hanzoai/node` `v0.6.5`, `#113`, `#117`, `#118`, `#120`) | 5 heterogeneous nodes (Linux ARM64, Linux x86\_64, macOS Apple Silicon) running 1 unified binary per host (`HANZO_BRAND={hanzo,lux,zoo}`, `HANZO_CHAIN_MULTI=1`): shared Quasar BFT committee `quorum=4/5`, `36/36` connected peers across all 9 co-validated chains (`{hanzo,lux,zoo}/{mainnet,testnet,devnet}`), `0` duplicate signing identities, `0` standalone user timers on Linux cluster hosts | Multi-arch live co-validation mesh; unified `/v1/machines` and `/v1/devices` heartbeat + embedded `hanzo-engine` |
+| **Datastore `LP-0400` Keeper adapter on shared Quasar BFT** (`hanzoai/node#121`, `c821fe44`) | Real ZooKeeper / ClickHouse Keeper TCP binary wire server (`keeper_server.rs` + `keeper_adapter.rs`, opt-in `HANZO_HA_KEEPER_LISTEN`) over existing Quasar BFT `StorageBackend` (**zero NuRaft**, zero second voting committee): **`24/24` `ha::tests` PASS** (including 4-voter Full Lux Quasar BFT failover & restart recovery); **live shadow `ReplicatedMergeTree` qualification `8/8` PASS** (2 live Datastore `26.6.1` server replicas backed exclusively by 3 `hanzod ha-serve` Quasar + `LP-0400` Keeper nodes): `ruok=imok`/`isro=rw`/`system.zookeeper`, `ReplicatedMergeTree` CREATE (`is_readonly=0`, `active_replicas=2/2`, `absolute_delay=0`), 100-row watch-driven replication + `SYSTEM SYNC REPLICA` parity (`100` rows / sum `4950`), atomic `multi` dedup (`ZNODEEXISTS` at exact op index), 20 concurrent inserts + `ALTER TABLE` DDL + `OPTIMIZE TABLE FINAL`, `SIGKILL` Keeper failover (both replicas stayed RW and replicated 10 more rows), replica crash + 5 s ephemeral `is_active` reaping (`active_replicas=1`), and dual restart recovery to byte-for-byte parity (`142` rows, checksum `6795489018648345347`) | Shadow-qualified live `ReplicatedMergeTree` proof; production Datastore cutover held pending multi-arch image publication and cutover runbook (see §6.2) |
+| **Hanzo S3 replay, idle efficiency & throughput** (`hanzoai/s3#76`, `#77`) | 3-node reconnect soak (4 disconnect/reconnect cycles): **100% SHA-256 convergence in `0.22 s`**, post-reconnect idle CPU `0.0047–0.0073` cores, `0.0 KiB` idle disk I/O, `0` duplicate peer subscriptions. Direct 4–16 MiB PUT after removing triple-MD5 and 4→8 MiB `chunkBufferPool` cliff: 8 MiB NVMe **`3.05×`** (`314.7 -> 960.1 MB/s`), tmpfs **`1,271.3 MB/s`**, 16 MiB 2-volume **`4.14×`** (`222.3 -> 921.1 MB/s`), gateway CPU **`-69%`**, volume CPU **`-46%`** | Reproducible benchmark & soak suite in `hanzoai/s3` |
+| **Hanzo S3 Quasar BFT-4 master & Pure-PQ ZAP** (`hanzoai/s3#78`, `#79`) | BFT-4 `ML-DSA-65` Quasar master: **`41.26 ms/op`** fenced allocations, deterministic `placement_plan.go`, fail-closed **HTTP `503`** on quorum loss, verified epoch rollback `1 -> 2 -> 3`; Pure-PQ `ML-KEM-1024 + ML-DSA-65` over `zap-proto v1.9.7` + `hanzoai/ha v1.1.3` | Qualification test suite (`hanzoai/s3#78`, `#79`); live cluster cutover remains held (see §6.2) |
+| **Native microVM developer hardware benchmarks** (`hanzoai/vm#6`, `#8`) | 100 timed samples per supported mode (`2 vCPU / 1 GiB RAM / 4 GiB disk`, `0` failures): **ARM64 Linux KVM** cold boot `177.6 / 209.0 / 229.7 ms` (p50/p95/p99, `48.9 MiB` primary RSS), disk checkpoint reboot `166.9 / 188.8 / 199.3 ms`, in-place pause/resume `0.77 / 1.01 / 1.10 ms`; **x86\_64 Linux Cloud Hypervisor + KVM** cold boot `250.4 / 284.4 / 313.9 ms` (`54.8 MiB` primary RSS), disk checkpoint reboot `253.0 / 283.7 / 329.2 ms`, **memory snapshot restore `38.9 / 45.2 / 48.6 ms` (`6.4×` faster than cold boot)**, in-place pause/resume `3.38 / 4.37 / 7.66 ms` | Direct developer `hanzo-vm` small-guest latency harness (`scripts/benchmark-boot.py`); not a cluster `RuntimeClass` or whole-VM delegated cgroup v2 density comparison (see [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R9) |
+| **Portable AES-256-GCM sealed S3 suspend & Quasar-fenced restore** (`hanzoai/vm#9`) | `136/136` tests passed; bounded concurrent flush **`1.92×`** faster (`1547.5 -> 806.4 ms` at `c=8`); 6-way concurrent restore race strictly **1 winner** with `If-None-Match: *` stale-epoch rejection; full 512 MiB RAM + 4 GiB disk suspend/restore over S3: empty-cache hydrate `260.1 MB` in `7.50 s` → guest ready **`27.1 ms`** (warm cache `850 ms` → **`30.2 ms`**) with verified live tmpfs RAM + ext4 disk state; cross-arch ARM64→x86\_64 `DiskOnly` `215.9 MB` push `12.26 s` / pull `5.00 s` bit-exact with stale-writer fencing | End-to-end `vm-store` + `vm-cli` tests in `hanzoai/vm#9` |
+| **Cloud runtime gating & private-mode microVM isolation** (`hanzoai/cloud#299`, `#309`) | `SANDBOX_KATA_FC` strictly gates ephemeral scratch-only leases (`297/297` SQLite + PostgreSQL 18.6 tests, `497` subtests) while persistent disks and Zero Trust tunnels stay on Cloud Hypervisor (`kata-clh`); private-mode `sandbox-private-only` NetworkPolicy + nftables verification: **`6/6` egress probes denied**, `CapEff=0`, `NoNewPrivs=1`, `85/85` sandbox tests passed; Hanzo Factory pure native IAM repo-scope identity (`hanzoai/cloud#309`) | Unit, integration, and live sandbox network-isolation suites; `SANDBOX_KATA_FC` remains held off in production (see §6.2) |
+
+#### 6.2 Held Production Cutovers and Tracked Open Gaps
+
+The following cutovers and hardening items are **explicitly held** and MUST NOT be claimed as live production state until their release gates close:
+
+| Item | Current State | Blocking Gate / Tracking |
+|---|---|---|
+| **S3 Quasar master live cutover (`010` replication)** | **HELD** | Pending full backup verification and cross-node replica reconciliation before switching live master authority |
+| **Datastore live cutover to Keeper `LP-0400`** | **HELD** | Shadow-qualified (`8/8` live `ReplicatedMergeTree` pass over Quasar BFT, zero NuRaft, `hanzoai/node#121`); live production cutover held pending multi-arch image publication and production cutover runbook |
+| **`SANDBOX_KATA_FC` production runtime flag** | **HELD OFF** | Pending real-node Firecracker scratch qualification, Zero Trust network profile clearance, and delegated cgroup v2 whole-VM accounting (`hanzoai/cloud#300`, `hanzoai/hips#155`) |
+| **Kata `runtime-rs` guest `Seccomp: 0`** | **OPEN GAP** | Guest process seccomp enforcement in Kata `runtime-rs` remains open and tracked alongside per-mount `virtiofsd` isolation before multi-tenant promotion |
+
 ## Rationale
 
 - **One Quasar coordination group over per-service consensus**: Running separate consensus engines for Kubernetes, SQL failover, KV failover, and S3 metadata creates independent split-brain surfaces and excessive disk `fsync` jitter on workstation NVMe drives. Consolidating all writer-lease authority into one Quasar-backed `hanzoai/ha` group reduces operational failure modes while keeping consensus strictly off the high-throughput data plane.
@@ -471,14 +510,17 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - [HIP-0403](./hip-0403-kv-crd.md) — KV CRD
 - [HIP-0405](./hip-0405-s3-crd.md) — S3 CRD
 - [HIP-0520](./hip-0520-serving-topology.md) — Serving Topology
+- [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox: A Lease on Isolated Compute (microVM Runtime Contract, §R3.1 S3 Suspend/Restore, §R9 Measurements)
 - [HIP-1165](./hip-1165-s3-buckets-and-objects.md) — S3 Buckets and Objects
 - [HIP-1232](./hip-1232-git-repository-hosting.md) — Git Repository Hosting
 - [HIP-1240](./hip-1240-o11y-the-observability-plane.md) — O11y: The Observability Plane
 - [HIP-1324](./hip-1324-kv-buckets-of-versioned-values.md) — KV Buckets of Versioned Values
 - [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) — Hanzo CA: Post-Quantum PKI and Workload Identity
 - [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) — Disk: A Filesystem on an Object Store
+- [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) — Linked Sources: Desktops, Browsers, Single-Daemon Auto-Discovery, and Routing
 - [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation
 - [HIP-1481](./hip-1481-factory-coordination-plane.md) — Factory Coordination Plane
+- Zach Kelling, Hanzo AI Research (2026), *Sovereign Quasar Cloud: One Post-Quantum Consensus Substrate, Native MicroVMs, and Tri-Network Co-Validation*, `hanzoai/papers` (`hanzo-sovereign-quasar-cloud.tex`)
 - NIST FIPS 203 (ML-KEM) and NIST FIPS 204 (ML-DSA)
 - RFC 5737 — IPv4 Address Blocks Reserved for Documentation
 

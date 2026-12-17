@@ -93,9 +93,12 @@ webhook, expiry cleanup and warning surfaces require implementation evidence.
 Admission enforcement must wait for the stateful migration in §R10 item 6.
 
 The native runtime still needs a cluster shim and a qualified RuntimeClass.
-§R3.3 records source capabilities. Neither a local disk checkpoint nor
-archival of changed chunks establishes portable restore. No timing in §R9
-has been certified. This proposal grants no host access.
+§R3.3 records source capabilities (updated through `hanzoai/vm#9`). Direct
+developer-mode `hanzo-vm` latency and S3 fenced-restore measurements are
+recorded separately in §R9.1 below; no cluster `RuntimeClass` timing in §R9
+has been certified, `SANDBOX_KATA_FC` remains held off in production, and
+Kata `runtime-rs` guest `Seccomp: 0` remains an open tracked gap. This
+proposal grants no host access.
 
 ### Tenancy and credentials
 
@@ -396,8 +399,11 @@ This inventory comes from `hanzoai/vm@154316a`. Paths are relative to
 
 The stdio RPC surface in `vm-cli/src/stdio.rs` reaches Linux pause and
 resume through `vm/src/sandbox.rs`. The snapshot RPC is available on Linux
-x86_64. The backend's local restore method has no corresponding stdio RPC.
-`hanzoai/vm` has no containerd shim, so `hanzo-vm` is not yet a RuntimeClass.
+x86_64. `hanzoai/vm#9` adds AES-256-GCM sealed native S3 suspend and
+Quasar-fenced (`If-None-Match: *`) second-host restore in `vm-store` and
+`vm-cli` (full memory + disk on Linux x86_64 `vm-ch`, cross-arch `DiskOnly`
+between Linux ARM64 `vm-linux` and x86_64 `vm-ch`). `hanzoai/vm` still has
+no containerd shim, so `hanzo-vm` is not yet a §R2 RuntimeClass.
 Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
 `"platform": "none"` where neither exists.
 
@@ -754,6 +760,26 @@ Windows (native hypervisor): baseline and gap
 | Density | microVMs | n/a | n/a | — |
 | Filesystem workload | MiB/s, IOPS | n/a | n/a | — |
 
+#### R9.1 Developer-mode `hanzo-vm` receipts and Cloud gating evidence (non-RuntimeClass)
+
+Per §R9, direct developer `hanzo-vm` runs are reported separately from cluster
+`RuntimeClass` certification tables above. None of the measurements below
+promote `hanzo-vm` to a §R2 allowlist class or authorize production cutover.
+
+- **Hardware latency (`hanzoai/vm#6`, `#8` — 100 timed samples per mode, `2 vCPU / 1 GiB RAM / 4 GiB disk`, `0` failures):**
+  - **Linux ARM64 (KVM, `vm-linux`):** cold boot `177.6 / 209.0 / 229.7 ms` (p50/p95/p99, `48.9 MiB` primary RSS); disk checkpoint reboot `166.9 / 188.8 / 199.3 ms`; in-place pause/resume `0.77 / 1.01 / 1.10 ms`.
+  - **Linux x86\_64 (Cloud Hypervisor + KVM, `vm-ch`):** cold boot `250.4 / 284.4 / 313.9 ms` (p50/p95/p99, `54.8 MiB` primary RSS); disk checkpoint reboot `253.0 / 283.7 / 329.2 ms`; **memory snapshot restore `38.9 / 45.2 / 48.6 ms` (`6.4×` faster than cold boot)**; in-place pause/resume `3.38 / 4.37 / 7.66 ms`.
+- **Portable AES-256-GCM sealed S3 suspend and Quasar-fenced restore (`hanzoai/vm#9`, `136/136` tests):**
+  - Bounded concurrent flush **`1.92×` faster** (`1547.5 -> 806.4 ms` at `c=8`); 6-way concurrent restore race produced strictly **1 winner** with `If-None-Match: *` stale-epoch rejection.
+  - Full `512 MiB` RAM + `4 GiB` disk suspend/restore over S3: empty-cache hydrate `260.1 MB` in `7.50 s` → guest ready **`27.1 ms`**; warm-cache hydrate `850 ms` → guest ready **`30.2 ms`**, with verified live tmpfs RAM and ext4 disk state.
+  - Cross-architecture ARM64 → x86\_64 `DiskOnly` checkpoint (`215.9 MB`): push `12.26 s`, pull `5.00 s`, bit-exact with stale-writer fencing.
+- **Cloud runtime gating and private microVM isolation (`hanzoai/cloud#299`):**
+  - `SANDBOX_KATA_FC` strictly gates ephemeral scratch-only leases (`297/297` SQLite + PostgreSQL 18.6 tests, `497` subtests); persistent disks and Zero Trust tunnels remain bound to `kata-clh`. Flag remains **held off** in production.
+  - Private-mode microVM network isolation (`sandbox-private-only` NetworkPolicy + nftables): **`6/6` egress probes denied**, `CapEff=0`, `NoNewPrivs=1`, `85/85` sandbox tests passed.
+- **Explicit measurement boundaries and open gaps (`hanzoai/hips#155`, `hanzoai/cloud#300`):**
+  - `scripts/benchmark-boot.py` records single-process `/usr/bin/time` max RSS on a minimal marker command (`4 GiB` disk, not the `8 GiB` cluster shape); it does **not** yet measure whole-VM delegated cgroup v2 aggregate host memory/IO across helper processes (such as `virtiofsd`), concurrent CI build-tree density, or matched Kata comparisons.
+  - Kata `runtime-rs` guest `Seccomp: 0` remains an open tracked gap alongside Zero Trust network gating and per-mount `virtiofsd` isolation.
+
 ### R10. Migration
 
 1. Inventory installed bindings, runtime handlers, node capacity and rendered
@@ -853,6 +879,7 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - HIP-1342 — Disk: A Filesystem on an Object Store
 - HIP-1414 — Hanzo OS: Reproducible Native and Web Runtime
 - HIP-1475 — Opt-In Compute Sharing
+- Zach Kelling, Hanzo AI Research (2026), *Sovereign Quasar Cloud: One Post-Quantum Consensus Substrate, Native MicroVMs, and Tri-Network Co-Validation*, `hanzoai/papers` (`hanzo-sovereign-quasar-cloud.tex`)
 - RFC 8693 — OAuth 2.0 Token Exchange
 
 ## Copyright
