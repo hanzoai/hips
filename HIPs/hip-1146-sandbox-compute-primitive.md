@@ -88,7 +88,9 @@ separate from approved host namespaces, where exec is forbidden.
 shim and VMM configurations, admission and expiry controls, installation,
 node attestation, manifest checks and live audit. Require independent
 evidence for each platform and class before enabling it. HIP-0118 §8
-governs approval authentication.
+governs approval authentication. Two-person provisioning, the loopback
+webhook, expiry cleanup and warning surfaces require implementation evidence.
+Admission enforcement must wait for the stateful migration in §R10 item 6.
 
 The native runtime still needs a cluster shim and a qualified RuntimeClass.
 §R3.3 records source capabilities. Neither a local disk checkpoint nor
@@ -274,7 +276,10 @@ macOS the VMM process is sandboxed and holds the virtualization entitlement and
 no other; a Windows backend states and tests its equivalent. The guest carries no
 ServiceAccount token and no host credential.
 
-**A Disk.** A Disk (HIP-1342) reaches a microVM as a directory the host serves,
+**A Disk.** Under the proposed volume contract a PersistentVolumeClaim
+for a microVM resolves to a Disk lease served by `hanzod`. Fail if the
+requested volume semantics cannot be provided. A Disk (HIP-1342) reaches a
+microVM as a directory the host serves,
 so a Disk lease requires a volume-capable class, initially `kata-clh` over virtio-fs.
 `kata-fc` has no shared filesystem, and a Disk is never attached to a `kata-fc`
 guest (§R2 item 3). The guest receives no store credential, no Disk key and no
@@ -417,7 +422,10 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
      gate and warning plus a separate root record with an independent
      approver. Both records must remain valid. Restrict root work to named
      dedicated nodes without tenants or accelerators. Check protected node
-     inventory on approval, scheduling and binding. Reject unknown status,
+     inventory on approval, scheduling and binding. Require a current
+   `hanzo.ai.node-restriction.kubernetes.io/accelerator=none` attestation
+   from the trusted inventory controller, protected from kubelet writes.
+   Reject unknown status,
      direct node assignment outside that set and selector drift. Fence on
      inventory loss. For joint permits require matching workload identities
      and the intersection of both image lists. Never grant a GPU,
@@ -453,11 +461,12 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
      `/var/spool/cron`, `/usr`, `/boot`, `/root` and `/etc/ssh`.
      Here `/etc/cron*` covers every immediate entry beginning with `cron`.
 
-   The only kubelet exception binds a named CSI driver and exact plugin
-   image digest to that driver's plugin directory and individual registration
-   socket. Never grant a shared registry directory or `/var/lib/kubelet/pods`,
-   its descendants, projected credentials or another driver's sockets. A
-   driver needing broader access remains blocked pending a safe publish path.
+   No host CSI node plugin or local-path provisioner receives an
+   exception. The S3 CSI integration must first move to a Disk lease
+   (§R10 item 6). Even a future isolated CSI integration must bind the
+   driver by name and exact image digest and isolate its registration
+   socket. Never grant the shared registry directory, `/var/lib/kubelet/pods`,
+   its descendants, projected credentials or another driver's sockets.
 
 4. Static pods bypass admission. Require an empty static pod path on every
    node. Audit both Kubernetes and the container runtime under §R8.
@@ -483,10 +492,16 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
    approval, the admission denial message and the public docs. They quote this
    block and do not reword it.
 4. **Expiry.** The `hanzo-host-approval` validating webhook checks trusted
-   time under HIP-0118 §8. A ValidatingAdmissionPolicy has no clock.
+   time under HIP-0118 §8. On managed Hanzo control planes, `hanzod`
+   serves this webhook on each API server's loopback over authenticated
+   TLS, independent of Pod scheduling and CNI. A ValidatingAdmissionPolicy
+   has no clock.
    Fail closed for approval grants, renewals and work relying on a permit.
    The original term is at most 30 days. Revocation must remain possible
-   even if the webhook is unavailable. Fence expired work, evict and alert.
+   even if the webhook is unavailable. Block new work and alert on expiry.
+   Evict non-system workloads. For essential services explicitly designated
+   `system` in the reviewed register, preserve existing connectivity during
+   recovery under HIP-0118 §8. Never extend the grant implicitly.
 5. Every enabling emits an audit event: the actor's IAM subject and org, the
    namespace, the workload, the permitted features, the reason and the approver.
 
@@ -564,8 +579,8 @@ allowlist.
    each sandbox it also reads the shim and the VMM process actually running and
    reports deviations from the entry pins. Compare policies, bindings,
    webhook configuration and RuntimeClasses to the registry. Report
-   impersonation grants and unauthorized writers. Fence and evict expired
-   workloads (§R5 item 4). Alert on every discrepancy.
+   impersonation grants and unauthorized writers. Apply the expiry and
+   service continuity rules of §R5 item 4. Alert on every discrepancy.
 4. **Contract test.** For each architecture, role and exact class build,
    exercise start, stop, policy and isolation, all advertised operations
    and explicit refusal of each unsupported operation. Check process and
@@ -742,7 +757,8 @@ Windows (native hypervisor): baseline and gap
 ### R10. Migration
 
 1. Inventory installed bindings, runtime handlers, node capacity and rendered
-   workloads privately. Reconcile existing `kata-clh`-only policies with
+   workloads privately. Install and validate the independent expiry
+   webhook before any approval. Reconcile existing `kata-clh`-only policies with
    both classes. Keep the approval guard independent. In observation mode
    use Warn and Audit, `failurePolicy: Ignore` and, for optional workload
    parameters, `parameterNotFoundAction: Allow`. Test a missing config and
@@ -758,7 +774,8 @@ Windows (native hypervisor): baseline and gap
    capacity. Land taints, tolerations, node placement, infrastructure and
    auto-deployed builder and SQL WAL chart changes together in a separate
    cutover. Verify scheduling and rollback on each pool before proceeding.
-4. Require a complete passing render, lint and live audit with zero unresolved
+4. Complete item 6 before enabling enforcement. Require a complete
+   passing render, lint and live audit with zero unresolved
    violations. Validate approval expiry, bootstrap access, the missing-config
    case and rollback on a canary. Only then switch to Deny,
    `failurePolicy: Fail` and `parameterNotFoundAction: Deny`. No chart or namespace gains
@@ -768,6 +785,20 @@ Windows (native hypervisor): baseline and gap
    and baseline measurements have independent evidence. Claim optional
    profiles only after their own tests pass. Portable recovery requires
    second-host evidence.
+6. Move stateful volumes, including Hanzo SQL, KV and S3, to verified
+   `hanzod` Disk leases. Replace the host S3 CSI node plugin before Deny.
+   Require a restart and recovery drill, including an independent bootstrap
+   storage path for S3 so it never depends on itself for startup. No
+   time-limited approval substitutes for the migration.
+
+### Open implementation checks
+
+- Verify webhook certificate issuance and rotation, trust bundle, caller
+  identity and least-privilege read credentials. An attached control plane
+  without a verified equivalent must refuse approval-dependent work.
+- Verify derived Pod templates and parent UIDs after mutation, fresh
+  node inventory after hardware changes, and recovery of the guard during
+  an outage. Test revocation without allowing new grants during recovery.
 
 ## Rationale
 

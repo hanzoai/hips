@@ -28,8 +28,8 @@ which MUST NEVER be conflated:
 are proposed. All privileged surfaces MUST verify the authenticated person
 under §3 and distinguish the subject from the application.
 
-Adding a SuperAdmin is **provision, never promote**: an existing SuperAdmin creates
-a *new named user in the `admin` org*. A tenant user is never moved or promoted into
+Adding a SuperAdmin is **provision, never promote**: two existing SuperAdmins
+authorize a *new named user in the `admin` org*. A tenant user is never moved or promoted into
 `admin`. HIP-0026 defines the IAM records. HIP-0111 and HIP-0519 cover
 authentication and tenant selection. This HIP governs platform authorization.
 
@@ -138,9 +138,9 @@ person accounts owned by that org. Membership alone never adds an account.
 
 Adding platform privilege is a *creation*, never a *mutation*:
 
-- **SuperAdmin** — an existing SuperAdmin creates a **new named user in the `admin`
-  org**: `iam user create --owner admin`. The account is individually named and
-  attributable. A brand-org user is **never** moved, copied, or promoted into `admin`;
+- **SuperAdmin** — require two distinct existing SuperAdmins to authorize each
+  new named person account in the reserved org. Record both decisions in
+  IAM and audit for any missing second approval before activation. A brand-org user is **never** moved, copied, or promoted into `admin`;
   doing so duplicates an identity across orgs and destroys separation of duties.
 - **Org admin** — the org's *own* admin sets `isAdmin` on a member of *their* org.
   This never crosses the org boundary and never touches platform scope.
@@ -236,7 +236,8 @@ This section defines the enforcement target. A register entry alone has no effec
 3. Protect create, update, patch, replacement and removal of every approval
    field on both `namespaces` and `namespaces/status`. Compare old and new
    values, require the authorized writer in item 1 and bind the namespace UID,
-   approver and complete permit to the reviewed request. Reject partial and
+   authenticated writer's IAM subject as approver and complete permit to
+   the reviewed request. Reject partial and
    self-approved records. A controller may report drift or request cleanup.
    It cannot edit approvals, the allowlist, admission settings or RuntimeClasses.
 
@@ -244,8 +245,10 @@ This section defines the enforcement target. A register entry alone has no effec
    Only a §3 SuperAdmin or the explicitly bound operator may submit, replace,
    patch or delete workloads and controller templates in the namespace.
    Enforce this in both RBAC and admission, including custom controllers,
-   scale, subresources and generated jobs. Permit trusted system controllers
-   to materialize only exact derivatives of an authorized template. Verify
+   scale, subresources and generated jobs. Only the pinned built-in
+   deployment, replica set, stateful set, daemon set, job and cronjob
+   controller identities may materialize their exact derived ReplicaSets,
+   Pods or Jobs from an authorized template. Verify
    the controller identity, live parent UID, reviewed template and resulting
    Pod after mutation. Owner references supplied by a caller are insufficient.
    Reject any unverifiable derivation. Reserve changes to ServiceAccounts,
@@ -274,8 +277,8 @@ This section defines the enforcement target. A register entry alone has no effec
      mounts or executable inputs, even on requests by an authorized writer.
      Template changes require fresh review.
    - **Host paths.** Apply HIP-1146 §R4 item 3 at admission and mount time.
-     Only a driver and image specifically approved for CSI may use its
-     narrow exception. Never grant the kubelet pods tree.
+     Deny host CSI node plugins and the entire kubelet pods tree. A future
+     isolated integration must still pin its driver and image digest.
    - **Subresources.** In an approved namespace admission rejects `pods/exec`,
      `pods/attach`, `pods/portforward` and ephemeral containers for every
      subject.
@@ -293,8 +296,19 @@ This section defines the enforcement target. A register entry alone has no effec
    independent review. Allow an authenticated removal-only revocation through
    the structural guard during webhook failure. It cannot add or change a
    grant. Restrict matching so unrelated namespaces remain available.
-   Fence work at expiry or withdrawal, evict affected Pods and alert even
-   when a label disappears. Cleanup cannot extend access.
+   Block new work at expiry or withdrawal and alert even when a label
+   disappears. Evict affected Pods. For expiry only, an essential service
+   designated `system` in the reviewed register may keep existing network
+   or node functions alive during recovery. Block new starts, changes and
+   replacements until independent renewal. Explicit revocation fences the
+   service. Cleanup cannot extend access.
+
+   Serve `hanzo-host-approval` independently of the workloads it gates
+   (HIP-1146 §R5). A missing guard must deny new grants and use of existing
+   permits. For emergency recovery, audit any interval of absence and
+   restore the reviewed configuration within 15 minutes under the policy
+   writer's authority. The operator may signal drift but cannot authorize
+   or change policy.
 7. Every approval, denial and expiry is an audit event with the approver's IAM
    subject and org, the namespace, the permits and the reason.
 8. Show the HIP-1146 §R5 warning before approving `runc` or any root

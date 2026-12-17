@@ -80,7 +80,7 @@ field. Reference: `cloud/clients/visor/byo.go`.
 `POST /v1/clusters` body:
 
 ```json
-{ "name": "spark-k8s", "kubeconfig": "<yaml>", "provider": "k3s", "default": true }
+{ "name": "byo-k3s", "kubeconfig": "<yaml>", "provider": "k3s", "default": true }
 ```
 
 Attach is a fail-closed pipeline:
@@ -113,8 +113,8 @@ func (r *Registry) DynForOrg(org, project string) dynamic.Interface   // the ONE
 ```
 
 - **Validate by reaching.** `Register` builds a dynamic client from the
-  kubeconfig, lists nodes, and reads `nvidia.com/gpu` + `amd.com/gpu` from each
-  node's `status.allocatable`. An unreachable cluster or unusable kubeconfig is
+  kubeconfig, lists nodes, and checks GPU inventory through `hanzod` or
+  reported `nvidia.com/gpu` and `amd.com/gpu` counts in `status.allocatable`. An unreachable cluster or unusable kubeconfig is
   rejected before anything is stored. The metadata (`Cluster{Nodes, NvidiaGPU,
   AmdGPU, ...}`) is derived, never client-asserted. These optional counts
   describe inventory only. Eligibility for inference requires independent
