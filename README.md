@@ -552,9 +552,9 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 16 | What Is Public |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 16 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 11 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 10 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |

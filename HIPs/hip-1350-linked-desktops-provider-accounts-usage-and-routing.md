@@ -555,3 +555,16 @@ in their membership set first, so the list of orgs a device serves is complete.
 The one context switcher shows, for a linked machine, the orgs it serves. The one devices
 surface (Desktop and web console) shows per device an org list: add and remove among the
 person's orgs, a share scope, weight and quota per org, and the priority order.
+
+## Amendment: unified single-daemon auto-discovery and tri-brand desktop binding (2026-12-17)
+
+Per [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1.1.1, a physical machine runs **one** unified node daemon (`hanzod`, `luxd`, or `zood`, selected via `HANZO_BRAND={hanzo,lux,zoo}`) capable of co-validating Hanzo, Lux, and Zoo simultaneously (`HANZO_CHAIN_MULTI=1`) alongside its embedded or supervised local private AI engine (`hanzo-engine`).
+
+Normative desktop and CLI auto-discovery rules:
+
+1. **Discover before starting.** Every ecosystem desktop application and CLI (Hanzo App, Lux App, Zoo App) MUST probe the host before starting any node service by checking:
+   - the loopback health endpoint (`:3690/health`, inspecting `brand` and `service`), and
+   - the host OS service registry for any installed brand label (`ai.hanzo.hanzod`, `network.lux.luxd`, `ai.zoo.zood`).
+2. **Bind, never duplicate.** If any brand daemon is already installed or running on the host, the desktop app or CLI MUST bind to it as the sole host node and MUST NOT install a second service unit, launch a competing daemon process, or mint a duplicate device/validator signing identity.
+3. **One primary menu-bar / tray brand.** Each machine exposes **one** primary menu-bar or system-tray brand corresponding to the user's chosen primary network (`hanzo`, `lux`, or `zoo`) while co-validating all three networks simultaneously when `HANZO_CHAIN_MULTI=1` is enabled.
+4. **Uniform local private AI and peer-mesh exposure.** The single host daemon exposes its embedded/supervised local private AI models and connected peer-mesh models uniformly across Hanzo App, Lux App, Zoo App, and all of the owner's linked devices (`/v1/devices`, `/v1/machines`), preserving the one rule of this HIP: device credentials and private local prompts never leave the owner's machine without explicit `share_scope` opt-in.

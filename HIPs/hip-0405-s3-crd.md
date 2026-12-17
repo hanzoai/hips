@@ -64,5 +64,10 @@ spec:
 ## Status
 
 The schema and S3 engine selection exist in the cited operator source.
-Native HA enforcement, lifecycle conformance and the installed reconciliation
-path require runtime evidence. No live resource is asserted here.
+Offline replay, throughput, and BFT-4 `ML-DSA-65` Quasar master qualification
+receipts (`hanzoai/s3#76`, `#77`, `#78`, `#79`) are recorded in
+[HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §6.
+Live production S3 Quasar cutover on `010` replication remains **held** pending
+backup verification and cross-node replica reconciliation. Native operator
+reconciliation enforcement requires runtime evidence. No live resource is
+asserted here.
