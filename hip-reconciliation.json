@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:b9a7e5fa5c0c6d3717f218c924df83a478e2ccc94bac8967d52bcd3c0ef9ec72",
+    "digest": "sha256:9da89c32dd2a3f34324b8f00ac508ad3ac0a7ec7661743344f0259eac7615b8d",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -10496,7 +10496,7 @@
     {
       "hip": "HIP-0511",
       "file": "HIPs/hip-0511-model-families.md",
-      "title": "Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Plans",
+      "title": "Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World",
       "status": "Living",
       "type": "Informational",
       "category": "Core",
