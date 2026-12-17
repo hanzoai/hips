@@ -58,16 +58,17 @@ export interface HIPCategory extends CategoryMeta {
 }
 
 const HIP_CATEGORIES: CategoryMeta[] = [
+  { slug: 'intelligence', name: 'Intelligence & Model Families', shortDesc: 'Prediction, routing, decisions, generation and planning', description: 'Canonical model-family contracts and inference architecture.', range: [-1, -1], icon: 'brain', color: 'blue', learnMore: 'Start with HIP-0511, then Jin, Enso, Kai, Zen and Sekai.', keyTopics: ['Jin', 'Enso', 'Kai', 'Zen', 'Sekai'] },
   // Foundation & Models (0000-0010)
   {
     slug: 'foundation',
-    name: 'Foundation & Models',
+    name: 'Foundational Standards',
     shortDesc: 'Core architecture and AI models',
     description: 'Foundational architecture, model research, gateways, security and agent protocols.',
     range: [0, 10],
     icon: 'brain',
     color: 'blue',
-    learnMore: 'The original foundation specifications provide historical and technical context. See HIP-0511 for the current model family map: Zen generates, Enso routes, Kai decides.',
+    learnMore: 'The original foundation specifications provide historical and technical context. See HIP-0511 for the current model family map: Jin predicts, Enso routes, Kai decides, Zen generates, Sekai plans.',
     keyTopics: ["Architecture","Model research","Gateway","Security","Agent SDK","MCP"],
   },
   // Application Interfaces (0011-0025)
@@ -217,9 +218,9 @@ const HIP_CATEGORIES: CategoryMeta[] = [
   // Cross-Chain & Bridge (0100+)
   {
     slug: 'crosschain',
-    name: 'Cross-Chain Integration',
+    name: 'Core Protocols & Interoperability',
     shortDesc: 'Bridge protocols and interoperability',
-    description: 'Cross-chain bridge protocols and ecosystem interoperability with Lux Network and other chains.',
+    description: 'Core service, plugin, transport, tenancy and cross-chain interoperability contracts.',
     range: [100, 199],
     icon: 'link',
     color: 'sky',
@@ -322,6 +323,21 @@ const HIP_CATEGORIES: CategoryMeta[] = [
     keyTopics: ["OS","Applications","Research","Creative","Generative UI"],
   },
 ];
+
+// Semantic overrides preserve permanent HIP identifiers and existing category URLs.
+const INTELLIGENCE_ORDER = [511, 3, 510, 1332, 39, 904, 7, 43, 1211, 2, 6];
+function belongsToCategory(page: HIPPage, cat: CategoryMeta): boolean {
+  const num = getHIPNumber(page);
+  if (INTELLIGENCE_ORDER.includes(num)) return cat.slug === 'intelligence';
+  if (cat.slug === 'intelligence') return false;
+  return num >= cat.range[0] && num <= cat.range[1];
+}
+function categoryPages(pages: HIPPage[], cat: CategoryMeta): HIPPage[] {
+  const result = pages.filter(page => belongsToCategory(page, cat));
+  return cat.slug === 'intelligence'
+    ? result.sort((a, b) => INTELLIGENCE_ORDER.indexOf(getHIPNumber(a)) - INTELLIGENCE_ORDER.indexOf(getHIPNumber(b)))
+    : result;
+}
 
 function getAllHIPFiles(): string[] {
   try {
@@ -437,10 +453,7 @@ export const source = {
 
     return HIP_CATEGORIES.map(cat => ({
       ...cat,
-      hips: allPages.filter(page => {
-        const num = getHIPNumber(page);
-        return num >= cat.range[0] && num <= cat.range[1];
-      }),
+      hips: categoryPages(allPages, cat),
     })).filter(cat => cat.hips.length > 0);
   },
 
@@ -449,10 +462,7 @@ export const source = {
 
     return HIP_CATEGORIES.map(cat => ({
       ...cat,
-      hips: allPages.filter(page => {
-        const num = getHIPNumber(page);
-        return num >= cat.range[0] && num <= cat.range[1];
-      }),
+      hips: categoryPages(allPages, cat),
     }));
   },
 
@@ -515,10 +525,7 @@ export const source = {
 
     return {
       ...cat,
-      hips: allPages.filter(page => {
-        const num = getHIPNumber(page);
-        return num >= cat.range[0] && num <= cat.range[1];
-      }),
+      hips: categoryPages(allPages, cat),
     };
   },
 
