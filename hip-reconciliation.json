@@ -4,23 +4,23 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:d763e27304e1616ea4516acf4866d37643cb722fef6c902b6f502455710c6b59",
+    "digest": "sha256:977b2fda3eaa52298a80639fbbc10f2ca0955436fba367da74c96659ccb1e3f8",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 378,
+    "hip_count": 379,
     "status": {
       "Draft": 129,
-      "Final": 232,
+      "Final": 233,
       "Living": 17
     },
     "type": {
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 358
+      "Standards Track": 359
     },
     "category": {
       "Application": 86,
@@ -33,17 +33,17 @@
       "Meta": 4,
       "Operator": 17,
       "Platform": 5,
-      "Security": 16
+      "Security": 17
     },
     "architecture_assignment": {
-      "category-inference": 282,
+      "category-inference": 283,
       "domain-mapping": 45,
       "master-anchor": 51
     },
     "architecture_layers": {
       "application-environment": 91,
       "coordination": 18,
-      "economic-production": 39,
+      "economic-production": 40,
       "execution": 134,
       "hanzo": 65,
       "hanzo-os": 10,
@@ -54,22 +54,22 @@
       "go": {
         "none": 4,
         "partial": 56,
-        "shipped": 146,
+        "shipped": 147,
         "unassessed": 172
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 373
+        "unassessed": 374
       },
       "rust": {
         "none": 1,
         "partial": 34,
         "shipped": 10,
-        "unassessed": 333
+        "unassessed": 334
       }
     },
-    "outstanding_review_hips": 378,
+    "outstanding_review_hips": 379,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -30409,6 +30409,92 @@
           "economics",
           "compatibility",
           "implementation",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1486",
+      "file": "HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md",
+      "title": "Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard",
+      "status": "Final",
+      "type": "Standards Track",
+      "category": "Security",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "shipped",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0005",
+        "HIP-0036",
+        "HIP-0068",
+        "HIP-0111",
+        "HIP-0119",
+        "HIP-0120",
+        "HIP-0125",
+        "HIP-0135",
+        "HIP-0144",
+        "HIP-1062",
+        "HIP-1146",
+        "HIP-1341",
+        "HIP-1482"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": true,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": true,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "economics",
           "documentation",
           "editorial",
           "licensing",

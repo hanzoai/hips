@@ -84,11 +84,14 @@ The system decomposes into six independent, composable layers:
 
 ### 2. Post-Quantum Cryptography (PQC) Standard
 
-Hanzo CA MUST support NIST Post-Quantum standards:
-- **Digital Signatures**: FIPS 204 ML-DSA (`ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`)
-  and FIPS 205 SLH-DSA (SPHINCS+) for Root CA, Intermediate CA, and CSR signing.
-- **Key Encapsulation & Transport**: Hybrid `X25519MLKEM768` (FIPS 203) for TLS
-  1.3 sessions and internal mesh links.
+Per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), Hanzo CA enforces a strict **Two-Tier Post-Quantum Cryptography Standard** with NIST prime-field curves (`P-256`, `P-384`, `P-521`) and `TLS 1.2` banned across both tiers:
+
+- **Tier 1 — Internal Infrastructure, ZAP, Quasar HA & Mesh mTLS (100% Pure-PQ)**:
+  - **Key Encapsulation**: Pure FIPS 203 `MLKEM1024` over `TLS 1.3` (`zap-proto.io/go@v1.9.7+` `VerifyPurePQTLSState`).
+  - **Digital Signatures & Certificates**: Pure FIPS 204 `ML-DSA-65` and `ML-DSA-87` (`x509.MLDSA`, `MLDSA65` / `MLDSA87`) for Root CA, Intermediate CA, workload mTLS leaf certificates, and CSR signing (with FIPS 205 `SLH-DSA` optionally permitted for offline cold roots).
+  - **Banned internally**: `P-256`, `P-384`, `P-521`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `ECDSA`, `RSA`, `Ed25519`, `X25519`-only, `X25519MLKEM768`, and `TLS 1.2` or earlier MUST NOT be negotiated or issued for internal links.
+- **Tier 2 — External Public Internet Edge**:
+  - **Key Encapsulation & TLS**: `TLS 1.3` minimum with `X25519MLKEM768` or `MLKEM1024` only — zero `P-256` (including `SecP256r1MLKEM768`) and zero `TLS 1.2` fallback.
 - **Hardware Integration**: The provider layer MUST interface with PKCS#11 HSMs,
   cloud KMS (AWS/GCP), and Lux Quantum Core silicon attestation roots.
 
@@ -140,9 +143,12 @@ the public internet.
 2. **Short-Lived Workloads**: Workload certificates issued by Hanzo KubeCA MUST
    default to a maximum 24-hour validity period, eliminating the need for complex
    online revocation checks for compromised ephemeral pods.
-3. **Quantum Transition**: Hybrid certificates (classical + PQ signatures) MUST be
-   supported during transition periods to maintain backward compatibility with
-   legacy TLS clients while ensuring quantum resistance.
+3. **Strict Pure-PQ Internal Enforcement**: Internal cluster mTLS, ZAP links, and
+   Quasar HA voters MUST fail closed (`ErrPurePQRequired`) on any non-`MLKEM1024`
+   or classical (`P-256`, `ECDSA`, `RSA`, `Ed25519`, `TLS 1.2`) handshake per
+   [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md).
+   `X25519MLKEM768` over `TLS 1.3` is confined strictly to the external public
+   internet edge.
 
 ## Acknowledgements & Upstream Inspiration
 
@@ -168,9 +174,9 @@ Phase 1: Rebranding & ZAP-Native Port (Q4 2026)
 
 Phase 2: Post-Quantum Cryptography & Hardware Roots (Q1 2027)
 ├── Upstream ML-DSA FIPS 204 parameters in Hanzo PKI (PR #568)
-├── Support X.509 hybrid certificates (ECDSA + ML-DSA)
+├── Enforce Pure-PQ ML-DSA-65/87 X.509 certificates for all internal mTLS
 ├── Integrate Lux Quantum Core / Lux Key hardware attestation
-└── Deploy TLS 1.3 ML-KEM-768 hybrid key exchange across cluster mTLS
+└── Enforce Pure-PQ TLS 1.3 MLKEM1024 internally and X25519MLKEM768/MLKEM1024 at external edge (HIP-1486)
 
 Phase 3: Hanzo ZT Dark Mesh Integration (Q2 2027)
 ├── Bind Hanzo CA endpoints exclusively to Hanzo ZT overlay fabric
@@ -190,6 +196,7 @@ Phase 4: Autonomous Agent Security & MCP Tooling (Q3 2027)
 - HIP-0119 — Hanzo Service Conventions
 - HIP-0122 — zip: The ZAP-Native Application Server Core
 - HIP-0134 — One Process, One Socket, One Identity
+- [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard
 - NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)
 - NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)
 
