@@ -128,6 +128,27 @@ Satori is not a Zen line. It has no served id and no public weights (`zenlm/sato
 video-generation scaffold, never trained). hanzo.ai/models presents it as a private research
 alpha, and nothing here specifies it.
 
+### §5.1 Creative intelligence and Studio
+
+Studio exposes named creative model selections alongside the Zen media lines. The
+following names and operation mappings are present in [Studio's executor source](https://github.com/hanzoai/cloud/blob/1df19a9aed08f353a0c1a1c9e5f6841776a8ff9b/apps/studio/exec.go).
+
+| Name | Versioned selection | Studio operation |
+|---|---|---|
+| Iro | iro-1 | Image and frame generation/editing |
+| Koe | koe-1 | Speech synthesis |
+| Uta | uta-1 | Music generation |
+| Oto | oto-1 | Audio selections for speech and music |
+| Koma | koma-1 | Video generation |
+| Mori | mori-1 | 3D model generation |
+
+Iro, Koe, Uta, Koma and Mori are the corresponding default Studio selections.
+These names are runtime selections, not evidence of distinct trained checkpoints,
+public API availability or completed generation jobs. Keep the Zen media lines above
+as separately documented model identifiers. Marketing and platform catalogs should
+use these names consistently and distinguish available, preview and research offerings
+using authenticated execution receipts and current provider mappings.
+
 ### §6 Sekai and other names
 
 | Name | HIP | Status |
