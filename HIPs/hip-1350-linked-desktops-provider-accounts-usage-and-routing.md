@@ -151,7 +151,7 @@ The desktop signs the user in (device code or loopback PKCE, already in Dev's
     DELETE /v1/sources/{id}     revoke
 
 Only the owner reads or revokes. An org admin sees *counts* in the org view (Usage),
-not another person's desktop rows, and a SuperAdmin (`owner == "admin"`) has no
+not another person's desktop rows, and a SuperAdmin (HIP-0118 §3) has no
 extra read. Revoke sets `revoked_at`, drops routes through it, and is audited. The
 next heartbeat from a revoked desktop answers `410`, on which the desktop forgets the
 link. Revoke is also offered from the desktop and from hanzo.app.

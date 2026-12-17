@@ -7,14 +7,14 @@ category: Infrastructure
 status: Draft
 implementation-go: partial
 created: 2026-11-16
-requires: HIP-0119, HIP-0302, HIP-1342, HIP-1343
+requires: HIP-0119, HIP-0302, HIP-1146, HIP-1342
 ---
 
 # HIP-1344: Agent-Optimized Storage and Recovery
 
 ## Abstract
 
-This specification defines experimental storage fast paths, checkpoint planners, recovery contracts, and integrity extensions for Hanzo's object-backed workspace stack: `hanzoai/vfs` writing through `hanzoai/s3` and mounted into `hanzoai/visor` sandboxes. It establishes the architectural boundaries and falsifiable acceptance criteria for Research Bounties #1 through #10, preserving the frozen `vfs` format-v2 layout, monotone fencing, and post-quantum sealing invariants defined in HIP-1342 and HIP-0302.
+This specification defines experimental storage fast paths, checkpoint planners, recovery contracts, and integrity extensions for Hanzo's object-backed workspace stack: `hanzoai/vfs` writing through `hanzoai/s3` and mounted into microVM sandboxes (HIP-1146). It establishes the architectural boundaries and falsifiable acceptance criteria for Research Bounties #1 through #10, preserving the frozen `vfs` format-v2 layout, monotone fencing, and post-quantum sealing invariants defined in HIP-1342 and HIP-0302.
 
 ## Motivation
 
@@ -30,7 +30,7 @@ Implementations targeting this HIP MUST compose cleanly within the canonical sta
 
 1. `hanzoai/vfs` owns local journaling, chunking, extent indexing, sealing, and object publication.
 2. `hanzoai/s3` owns durable object storage, conditional publication (`If-Match`), placement, and compaction.
-3. `hanzoai/visor` owns guest-host virtualization transport and FUSE mount lifecycles.
+3. The microVM runtime (HIP-1146 §R3) owns guest-host virtualization transport and host-side file serving.
 4. No optimization under this HIP MAY alter the frozen `vfs` format-v2 object layout, break cross-tenant cryptographic isolation (`HIP-0302`), or relax locally acknowledged `fsync` durability.
 
 ### 2. Storage, Packing, and Restore Extensions (Bounties #1–#7, #10)
@@ -45,7 +45,7 @@ Implementations targeting this HIP MUST compose cleanly within the canonical sta
 `hanzoai/vfs` and `hanzoai/s3` MAY schedule grouped multi-object IO batches for bulk checkpoint uploads and downloads while preserving per-Head S3 conditional consistency semantics. Benchmarks MUST report throughput (`bytes/s`) and S3 request count per GiB transferred.
 
 #### 2.4 Similarity-Clustered Immutable Base Images (Bounty #4)
-Before sealing and packing immutable read-only base images (`hanzoai/visor` / `hanzoai/vfs`), builders MAY cluster chunks by content similarity. Mutable tenant workspaces MUST NEVER share similarity groups across trust boundaries. Measurements MUST cover compression ratio, cold-start latency, and read amplification.
+Before sealing and packing immutable read-only base images (`hanzoai/vfs`), builders MAY cluster chunks by content similarity. Mutable tenant workspaces MUST NEVER share similarity groups across trust boundaries. Measurements MUST cover compression ratio, cold-start latency, and read amplification.
 
 #### 2.5 Selective Hot-Data Mirroring (Bounty #5)
 `hanzoai/vfs` MAY evaluate selective RAM/NVMe mirroring versus standard cache-tier migration for immutable shared toolchains, measuring p99 read latency and resident host memory per active sandbox.
@@ -62,10 +62,10 @@ Independent of asynchronous garbage collection (`hanzoai/vfs#24`), `hanzoai/vfs`
 ### 3. Virtualization & Daemon Recovery Extensions (Bounties #8–#9)
 
 #### 3.1 Transparent FUSE Daemon Recovery (Bounty #8)
-Distinct from journal crash replay (`hanzoai/vfs#9`), `hanzoai/visor` SHOULD investigate restarting a crashed host-side FUSE daemon and re-attaching active mount handles where the host kernel supports FD preservation. Crash tests MUST prove zero loss of locally acknowledged `fsync` operations across process-only daemon kills.
+Distinct from journal crash replay (`hanzoai/vfs#9`), the microVM runtime SHOULD investigate restarting a crashed host-side FUSE daemon and re-attaching active mount handles where the host kernel supports FD preservation. Crash tests MUST prove zero loss of locally acknowledged `fsync` operations across process-only daemon kills.
 
 #### 3.2 Virtualization-Boundary Fast IO (Bounty #9)
-Only after profiling confirms host-to-guest gofer IO as a primary bottleneck, `hanzoai/visor` MAY prototype reduced-copy transport paths preserving gofer isolation boundaries and measuring syscall counts, memory copies, and task completion latency.
+Only after profiling confirms host-to-guest virtio-fs IO as a primary bottleneck, the microVM runtime MAY prototype reduced-copy transport paths preserving the isolation boundary and measuring syscall counts, memory copies, and task completion latency.
 
 ### 4. Research Integrity & Acceptance Contract
 
@@ -84,8 +84,8 @@ Improper cross-tenant deduplication or unauthenticated delta/mirror caches could
 - HIP-0119 — Hanzo Service Conventions
 - HIP-0302 — Encrypted SQLite Replication Standard
 - HIP-1342 — Disk — A Filesystem on an Object Store
-- HIP-1343 — Visor — The Sandbox Runtime
-- `hanzoai/vfs`, `hanzoai/s3`, `hanzoai/visor`
+- HIP-1146 — Sandbox
+- `hanzoai/vfs`, `hanzoai/s3`
 
 ## Copyright
 

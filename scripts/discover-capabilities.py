@@ -129,12 +129,12 @@ LAYER_DEFS: list[dict[str, Any]] = [
         "id": "L01",
         "name": "Sovereign Compute, Hardware & Network Fabric",
         "description": (
-            "Isolated execution sandboxes (Visor), BYO and managed compute fleets, "
+            "Isolated execution sandboxes (microVMs), BYO and managed compute fleets, "
             "linked nodes and devices, zero-trust overlay networking, ingress, "
             "gateway, DNS, Cloudflare edge, and sovereign L1 / Web3 chain relays."
         ),
         "systems": ["S06"],
-        "core_hips": ["HIP-0024", "HIP-0053", "HIP-0121", "HIP-0123", "HIP-1172", "HIP-1173", "HIP-1325", "HIP-1343"],
+        "core_hips": ["HIP-0024", "HIP-0053", "HIP-0121", "HIP-0123", "HIP-1172", "HIP-1173", "HIP-1325"],
     },
     {
         "id": "L02",
@@ -356,7 +356,7 @@ SYSTEM_DEFS: list[dict[str, Any]] = [
         "id": "S06",
         "name": "Hanzo Sovereign Infrastructure",
         "description": (
-            "Sovereign compute fleets, Visor sandboxes, linked nodes, zero-trust "
+            "Sovereign compute fleets, microVM sandboxes, linked nodes, zero-trust "
             "networking, DNS and ingress, Cloud-in-a-Box PaaS, CI/CD, Git, unified "
             "observability, IAM/KMS/audit security, and sovereign L1 blockchain relays."
         ),
@@ -605,7 +605,6 @@ PUBLIC_OWNING_REPOS: dict[str, str] = {
     "engine": "hanzoai/engine",
     "eval": "hanzoai/eval",
     "event": "hanzoai/o11y",
-    "exec": "hanzoai/visor",
     "flow": "hanzoai/flow",
     "form": "hanzoai/form",
     "framework": "hanzoai/framework",
@@ -633,7 +632,6 @@ PUBLIC_OWNING_REPOS: dict[str, str] = {
     "research": "hanzoai/research",
     "reward": "hanzoai/reward",
     "s3": "hanzoai/s3",
-    "sandbox": "hanzoai/visor",
     "skills": "hanzoai/skills",
     "sources": "hanzoai/node",
     "space": "hanzoai/vfs",
@@ -754,7 +752,7 @@ SUPPLEMENTAL_CAPABILITY_HIPS: dict[str, list[str]] = {
     "os": ["HIP-1414", "HIP-1418"],
     "research": ["HIP-1145", "HIP-1334", "HIP-1401", "HIP-1403"],
     "reward": ["HIP-0096", "HIP-1402"],
-    "sandbox": ["HIP-0053", "HIP-1146", "HIP-1343"],
+    "sandbox": ["HIP-0053", "HIP-1146"],
     "sources": ["HIP-1350"],
     "standing": ["HIP-1312"],
     "tool": ["HIP-0010", "HIP-0300", "HIP-1213"],

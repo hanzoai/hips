@@ -4,7 +4,7 @@ title: S3 CRD
 author: Hanzo Platform Team
 type: Standards Track
 category: Operator
-status: Final
+status: Draft
 implementation-rust: partial
 created: 2026-05-19
 ---
@@ -15,19 +15,25 @@ created: 2026-05-19
 
 ## Abstract
 
-The `S3` CRD is the facade Kind for the Hanzo object storage workload (`hanzoai/storage`, a MinIO fork). It exposes the S3 API and is used as the universal blob storage layer. The reconciler delegates to the `Datastore` controller with `type: minio`.
+The namespaced `hanzo.ai/v1` Kind `S3` describes a Hanzo S3 workload.
+This revision separates Kubernetes workload scaling from native object
+replication and writer authority.
 
 ## Specification
 
-### Group + version
+### Group and version
 
-`hanzo.ai/v1`, plural `s3s`, shortname `s3`.
+The plural is `s3s` and the short name is `s3`. At
+`hanzoai/operator@fa43b99`, `src/crd.rs` defines `S3Spec(DBSpec)`
+and `DatastoreStatus`. The Kind selects the engine. Omit `spec.type`.
+The S3 path in `src/controllers/datastore.rs` uses `ghcr.io/hanzoai/s3`,
+port 9000 and the data mount `/data`.
 
-### Spec fields
+### Schema example
 
-Same shape as `Datastore` (HIP-401). Implicitly `type: minio`.
-
-### Example CR
+This is a minimal schema example. It provides no production authorization,
+replication configuration or credentials. Pin a verified build and qualify
+placement before deploying.
 
 ```yaml
 apiVersion: hanzo.ai/v1
@@ -36,47 +42,27 @@ metadata:
   name: s3
   namespace: hanzo
 spec:
-  type: minio
-  image:
-    repository: ghcr.io/hanzoai/s3
-    tag: 1.0.1
   replicas: 1
   storage:
-    storageClassName: do-block-storage
+    storageClassName: example-storage
     size: 100Gi
     retentionPolicy: Retain
-  env:
-    - name: MINIO_ROOT_USER
-      valueFrom:
-        secretKeyRef:
-          name: s3-credentials
-          key: accessKey
-    - name: MINIO_ROOT_PASSWORD
-      valueFrom:
-        secretKeyRef:
-          name: s3-credentials
-          key: secretKey
-  ports:
-    - name: api
-      containerPort: 9000
-      servicePort: 9000
-    - name: console
-      containerPort: 9001
-      servicePort: 9001
 ```
 
-### Generated K8s resources
+### HA and lifecycle
 
-StatefulSet, headless + ClusterIP Services, PVC.
-
-### Operator reconciler
-
-`~/work/hanzo/operator/src/controllers/datastore.rs`.
-
-### Related services
-
-- Consumers: dataroom, captable, Hanzo storage CDN, backup targets.
+- `spec.replicas` counts workload instances. It cannot elect a writer,
+  specify the number of object copies or prove cross-node recovery.
+- HIP-1482 §3.4 defines the authoritative versioned placement policy,
+  fencing and migration procedure. Only verified failure domains count.
+  Refuse unachievable durability. Do not infer safety from slot totals.
+- VM checkpoint consumers require conditional writes (HIP-1165 A1),
+  the Disk barrier (HIP-1342 §8.1) and the restore checks in HIP-1146 §R3.1.
+- Class selection, persistent volumes and host exceptions must satisfy
+  HIP-1146. A storage daemon gains no host access from its Kind.
 
 ## Status
 
-Implemented in `hanzoai/operator` v0.3.0+. CRs `s3` and `s3-demo` active in cluster.
+The schema and S3 engine selection exist in the cited operator source.
+Native HA enforcement, lifecycle conformance and the installed reconciliation
+path require runtime evidence. No live resource is asserted here.

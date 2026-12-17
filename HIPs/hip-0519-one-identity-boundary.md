@@ -43,8 +43,7 @@ happened and one of which nearly did.
 the identity the edge asserts. For a period an internal call forwarded five of
 the nine headers, and the four it dropped — project, minted name, owner,
 org-admin — are precisely the ones a callee DECIDES on. A billing subject prefers
-the minted name over the opaque id; platform sudo is read off `owner`, never off
-`isOrgAdmin`. The same handler therefore reached one conclusion over REST and a
+the minted name over the opaque id; platform sudo requires the verified account in HIP-0118 §3. The same handler therefore reached one conclusion over REST and a
 different one over a call, silently, in the direction that bills or admits the
 wrong principal.
 
@@ -118,13 +117,12 @@ missing field is the one a callee decides on.
 | `X-User-Name` | the minted name; a billing subject prefers this over the id |
 | `X-User-Email` | the verified email |
 | `X-User-Owner` | the org the principal BELONGS TO (the home org) |
-| `X-User-IsAdmin` | platform sudo: member of the reserved admin org |
+| `X-User-IsAdmin` | platform decision per HIP-0118 §3 |
 | `X-User-IsOrgAdmin` | administers their OWN org — NOT platform authority |
 | `X-Request-Id` | ties the hops together in the logs |
 
 `X-User-Owner` and `X-User-IsOrgAdmin` are DIFFERENT authorities and reading one
-for the other is a privilege escalation. Platform sudo is `owner == admin-org`
-and nothing else.
+for the other is a privilege escalation. Enforce HIP-0118 §3 for platform actions. Neither header confers them.
 
 ### Behind the edge: the trust domain
 
@@ -152,7 +150,7 @@ its own is a second rule:
 
 ```
 principal.Validated(c)     a principal is present at all
-principal.IsSuperAdmin(c)  platform sudo   (owner == admin org)
+principal.IsSuperAdmin(c)  platform sudo   (HIP-0118 §3, verified person account)
 principal.IsOrgAdmin(c)    admin of their OWN org
 ```
 
@@ -223,11 +221,9 @@ role without them reintroduces the incident:
 2. Org-admin is role ∈ {owner, admin}, with the org compared VERBATIM — matching
    only "admin" refused every self-serve founder from their own admin surface.
 3. A machine principal never gets SuperAdmin, even carrying `owner == adminOrg`.
-   A machine is one with an EMPTY membership set: IAM signs `orgs: nil` on
-   exactly one path, client_credentials, and every human path resolves memberships
-   through the org store. It is not a principal carrying `type: "application"` —
-   IAM's signed claim set has no `type` field, so a reader keying on one admits
-   every machine it means to refuse. Authority is membership.
+   An empty membership set denies human scope. A nonempty set alone is
+   insufficient. Resolve the active person account under HIP-0118 §3 even
+   when a token omits `type`. Fail closed on missing proof.
 4. `X-Billing-Account-Id` and `X-Project-Id` are minted from signed claims only,
    with the client copy deleted on ingress. **Who pays is an identity field.**
 

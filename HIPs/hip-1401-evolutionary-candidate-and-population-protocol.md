@@ -68,7 +68,7 @@ Evolutionary proposers MAY mutate only explicitly authorized surfaces:
 
 Evolutionary proposers MUST NOT mutate:
 
-1. Sandbox isolation boundaries and resource enforcement (`hanzoai/visor`).
+1. Sandbox isolation boundaries and resource enforcement (HIP-1146).
 2. Frozen evaluation gates, private holdout datasets, or grading verifiers (HIP-1334).
 3. Evidence ledger write paths, cryptographic signing keys, or promotion authority (`hanzoai/audit`).
 4. Conformance rules in `standard.json` (HIP-1400) without human governance review.
@@ -79,7 +79,7 @@ Candidates MUST be assessed with the applicable fitness profile. Private holdout
 
 #### 3.1 Level 1: Product Fitness
 
-For qualification, evaluated inside an isolated Sandbox (`hanzoai/visor`) on a prospectively frozen gate; search uses development proxies only:
+For qualification, evaluated inside an isolated Sandbox (HIP-1146) on a prospectively frozen gate; search uses development proxies only:
 
 - **Verified Success**: Fraction of holdout tasks passing independent verification.
 - **Cost Efficiency**: Total compute and token cost per verified success.
@@ -164,6 +164,10 @@ Executable candidates MUST be compiled from an allowlisted typed representation 
 Expose equivalent manifest validation, seed, propose, evaluate-dispatch, observe, archive, checkpoint and resume operations in the shared Python and Rust research SDKs. Representation cache keys bind tenant/authorization, dataset and split digest, sample ID, preprocessing/tokenizer, model weights/layer, precision and runtime version; verify cache content digests, deny cross-split/tenant access and account for build/storage cost. Conformance fixtures MUST prove cache invalidation, deterministic lineage, invalid operator rejection, asynchronous replay, budget enforcement, lockbox noninterference and native artifact qualification. Publish versioned packages and schema compatibility fixtures; no implementation status is asserted by this specification.
 
 
+#### 7.6 Candidate isolation
+
+The sandbox boundary (HIP-1146 §R3) is immutable to candidate code and strategy genomes. Execute typed genetic-programming candidates under explicit CPU/GPU, memory, disk, time, syscall and egress limits; deny production credentials, evaluator implementation, hidden labels and promotion authority. Checkpoint/restore MUST verify artifact and tenant identity and reject stale lease writes. An isolated qualification runner uses separate credentials and evaluation custody. Containment failure disqualifies the candidate; the controller may not evolve away that constraint.
+
 ### 8. Factory infrastructure and organizational strategy profile (proposed)
 
 Extend the admissible mutation registry, subject to explicit organization
@@ -225,7 +229,7 @@ Separating mutation surfaces from immutable qualification and sandbox boundaries
 
 ## Security Considerations
 
-- **Evaluation Gaming**: If a proposing agent can read or influence the private holdout suite or grading script, Level 1 and Level 2 fitness scores become invalid. Qualification runners MUST execute with separate credentials and read-only access to holdout datasets inside isolated Visor sandboxes.
+- **Evaluation Gaming**: If a proposing agent can read or influence the private holdout suite or grading script, Level 1 and Level 2 fitness scores become invalid. Qualification runners MUST execute with separate credentials and read-only access to holdout datasets inside isolated sandboxes (HIP-1146).
 - **Supply-Chain Integrity**: All candidate artifacts MUST be verified by content digest (`artifact_digest`) before execution to prevent time-of-check-to-time-of-use tampering between qualification and deployment.
 - **Runaway Compute**: Harness policies MUST enforce strict per-generation and per-experiment compute budgets so evolutionary loops cannot exhaust cluster resources.
 

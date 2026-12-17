@@ -120,10 +120,10 @@ const result = await validateToken(accessToken, {
 });
 
 if (!result.ok) return unauthorized(result.reason);
-const { userId, email, owner } = result; // owner = org slug → scope every query to it
+const { userId, email } = result; // Resolve tenant scope separately under HIP-0519.
 ```
 
-`validateToken` discovers JWKS from `/.well-known/openid-configuration`, caches the key set per issuer, and verifies signature, `iss`, `aud`, and `exp`. Scope all multi-tenant data access to `owner`.
+`validateToken` discovers JWKS from `/.well-known/openid-configuration`, caches the key set per issuer, and verifies signature, `iss`, `aud`, and `exp`. Scope data access to the tenant authorized under HIP-0519.
 
 #### Server session (App Router / RSC)
 
@@ -260,7 +260,11 @@ These break in production and are not permitted under any circumstance:
 
 - **SPA catch-all** — IAM returns a `200 text/html` page for ANY unregistered path. A wrong path is not a `404`; it is silent breakage. Clients MUST hit the exact `/v1/iam/*` paths. This is why the SDK centralizes paths and degrades discovery to hard-coded canonical values.
 - **Discovery self-consistency** — issuer/authorize/token/userinfo/jwks share one origin (host-relative). Keep `originFrontend` empty in `app.prod.conf`.
-- **`owner` is the tenant** — the org slug. IAM emits **`owner`** (and the standard-name alias **`organization`**) in BOTH the OIDC userinfo response AND the JWT, in every token format, scope-independent — so a consumer reading either claim off either surface gets the tenant. Scope every data query to it. The gateway (HIP-0519) propagates it as `X-Org-Id`; backends behind the gateway trust that header and do not re-parse the JWT. A consumer that reads org from a non-standard field (e.g. a legacy `groups` claim) and finds nothing MUST fail closed, never silently fall back to a `"default"`/`"personal"` org — that is a tenant-isolation defect.
+- **Tenant scope.** An application may supply the org in `owner` or
+  `organization`. Use the active authorized membership under HIP-0519 for
+  users and explicit grants for workloads. Trust `X-Org-Id` only from the
+  authenticated boundary. Reject unresolved scope. Apply HIP-0118 §3 for
+  platform administration.
 
 ### 6. The login entry point — the AS's own concern, not a client surface
 
@@ -283,7 +287,7 @@ Same rule as §1: `/v1/iam/*` only — no `/api/`, anywhere, including the login
 A trusted first-party backend that must call a downstream API **as** an end user (the console BFF forwarding a request on the signed-in user's behalf, the keyless AI proxy) obtains that token through **RFC 8693 Token Exchange** on the token endpoint — never a bespoke `issue-user-token` verb.
 
 - `grant_type=urn:ietf:params:oauth:grant-type:token-exchange`, `client_secret_basic` (confidential clients only), `subject_token` naming the target user (or a `requested_subject`), `requested_token_type=urn:ietf:params:oauth:token-type:access_token`, and `resource`/`audience` (RFC 8707) pinning the downstream resource server.
-- The issued token carries the **target user's** subject + `owner` (so a resource server that scopes on the validated `owner` claim scopes to the user's tenant), an `act` claim recording the acting client, and the requested `aud`. It is signed by the same trusted key the JWKS publishes — indistinguishable from a token the user obtained directly, which is the point.
+- The issued token carries the **target user's** subject + `owner` (verify tenant scope under HIP-0519), an `act` claim recording the acting client, and the requested `aud`. It is signed by the same trusted key the JWKS publishes — indistinguishable from a token the user obtained directly, which is the point.
 - **Two conditions gate it, both required** (`internal/oidc/issuetoken.go`, `mintAllowed`): the acting application's **owning org** must be a reserved platform signing owner (`admin`/`built-in`), AND its `client_id` must appear on `IAM_TOKEN_EXCHANGE_APPS`. The owner-pin is the decisive one. `client_id` and secret are body-supplied at registration, so a tenant could register an app whose `client_id` collides with a listed one and, on a backend whose duplicate-row order is unspecified, have its row resolve and its known secret authenticate — but its owner is its own tenant, never a signing owner, so it acts on nobody. An empty or unset list allows nothing.
 - Acting on behalf of a **reserved-org (`admin`/`built-in`)** subject requires the strictly narrower, separately granted `IAM_ADMIN_TOKEN_EXCHANGE_APPS`, under the same owner-pin (`adminMintAllowed`). A leaked general-exchange credential can therefore never reach a SuperAdmin identity (HIP-0118). Every exchange is audit-logged.
 - **`IAM_KEY_MINT_ALLOWED_APPS` is a different authority and MUST NOT be conflated with these.** It gates credential administration (`authz.CapKeyMint`) and is keyed on the application **name**, not the `client_id`, so an app permitted to exchange tokens is not thereby granted the credential-administration capability nor its reach across the entity registry. Two capabilities, two lists, two keys.
@@ -301,7 +305,7 @@ Creating, reading, updating, and deleting identities is **SCIM 2.0** — the IET
 
 - Standard verbs are HTTP: `GET` (list with `filter`/`startIndex`/`count`, or by id), `POST` (create), `PUT`/`PATCH` (RFC 7644 §3.5.2 patch ops), `DELETE`. Lists return the SCIM `ListResponse` envelope (`totalResults`/`Resources`), not a `{status,data,data2}` one.
 - A User is the SCIM core schema (`urn:ietf:params:scim:schemas:core:2.0:User`) plus a Hanzo enterprise extension for `owner`/`isAdmin`/credential metadata. Passwords are write-only (`password` attribute in), never returned. Secrets never cross a SCIM response (the AS masks on read).
-- Tenant scope: a non-super caller's SCIM view is pinned to its own `owner`; a SuperAdmin may `filter` across tenants. Same authorization model as every other surface — bearer-authenticated, owner-scoped, fail-closed.
+- Tenant scope: a non-super caller's SCIM view is pinned to its authorized tenant; a SuperAdmin may `filter` across tenants. Same authorization model as every other surface — bearer-authenticated, owner-scoped, fail-closed.
 - Clients provision through the SDK's SCIM client (or any conformant SCIM library); no client writes SCIM URLs by hand, same as §2/§3.
 
 ### 9. Social & Web3 — one shared provider, never per-app

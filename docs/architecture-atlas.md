@@ -20,7 +20,7 @@ People / organizations
         Flow (graph) | Tasks (durable run) | Auto (trigger)
           hanzod (native supervisor)
             Cloud (native Go, embedded Base) | Engine (inference)
-            Visor or qualified platform isolation (untrusted effects)
+            microVM isolation (untrusted effects)
           Records / files / graph / memory / events / evidence
           ZAP / Mesh / optional authorized network participation
             Zoo research policies | Lux proof and settlement primitives
@@ -110,7 +110,7 @@ The common language, governance and economic architecture. HIP-0000 is the map, 
 | [HIP-1413](../HIPs/hip-1413-hanzo-audio.md) | Hanzo Audio — Real-Time DSP and Synchronization | Draft | — / — / — | HIP-1406 |
 | [HIP-1418](../HIPs/hip-1418-hanzo-ai-application-catalog.md) | Hanzo AI — Application Catalog and Launch Contract | Draft | — / — / — | HIP-0139, HIP-0106, HIP-0026 |
 | [HIP-1472](../HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | Hanzo Software Factory, Decentralized Intelligence Factory & PoUI | Draft | — / — / — | HIP-0000, HIP-0036, HIP-0096, HIP-0097, HIP-1000, HIP-1103, HIP-1122, HIP-1232, HIP-1400, HIP-1401, HIP-1402, HIP-1403, HIP-1414, HIP-1418 |
-| [HIP-1473](../HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, Universal Decentralized Deployment & DAO Operating Architecture | Draft | — / — / — | HIP-0014, HIP-0142, HIP-0903, HIP-1173, HIP-1312, HIP-1325, HIP-1343, HIP-1401, HIP-1403, HIP-1418, HIP-1471, HIP-1472 |
+| [HIP-1473](../HIPs/hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Hanzo Mesh — Collective Intelligence Civilization, Universal Decentralized Deployment & DAO Operating Architecture | Draft | — / — / — | HIP-0014, HIP-0142, HIP-0903, HIP-1173, HIP-1312, HIP-1325, HIP-1401, HIP-1403, HIP-1418, HIP-1471, HIP-1472 |
 | [HIP-1474](../HIPs/hip-1474-canonical-ecosystem-architecture-product-status-map.md) | Canonical Ecosystem Architecture and Product-Status Map | Draft | — / — / — | HIP-0000, HIP-0139, HIP-1418, HIP-1400 |
 
 ### Operating environment (10)
@@ -266,7 +266,6 @@ Factory coordinates engineering and science; Commerce records customer transacti
 | [HIP-1330](../HIPs/hip-1330-dev-the-agent-loop.md) | Dev — The Agent Loop | Draft | P / — / — | HIP-0026, HIP-0106, HIP-0114, HIP-0139, HIP-1146 |
 | [HIP-1340](../HIPs/hip-1340-principal-identity-statements-and-clearance.md) | Principal — Cryptographic Identity Statements & Authorization Clearance Plane | Final | S / — / — | HIP-0054, HIP-0097, HIP-0111, HIP-1115, HIP-1161 |
 | [HIP-1341](../HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity | Draft | — / — / — | HIP-0005, HIP-0119, HIP-0122, HIP-0134 |
-| [HIP-1343](../HIPs/hip-1343-visor-the-sandbox-runtime.md) | Visor — The Sandbox Runtime | Draft | P / — / — | HIP-0135, HIP-1146, HIP-1342 |
 | [HIP-1348](../HIPs/hip-1348-reliable-economical-and-verifiable-ai-infrastructure.md) | Reliable, Economical and Verifiable AI Infrastructure | Draft | P / — / — | HIP-0119, HIP-1201, HIP-1232, HIP-1334, HIP-1342, HIP-1472 |
 | [HIP-1403](../HIPs/hip-1403-autonomous-scientific-research-protocol.md) | Autonomous Scientific Research Protocol | Draft | — / — / — | HIP-0000, HIP-1103, HIP-1145, HIP-1172, HIP-1334, HIP-1400, HIP-1401, HIP-1402 |
 | [HIP-1404](../HIPs/hip-1404-errors-become-fixes.md) | Errors Become Fixes | Draft | — / — / — | HIP-0139, HIP-1347 |
@@ -292,7 +291,7 @@ Enso routes, Kai decides, Zen generates; none grants authority. Gen is the share
 | [HIP-1213](../HIPs/hip-1213-tools-the-tool-plane.md) | Tools — The Tool Plane | Final | S / — / — | HIP-0139, HIP-0106, HIP-0300 |
 | [HIP-1322](../HIPs/hip-1322-skills-the-discovery-catalogue.md) | Skills — The Discovery Catalogue | Final | S / — / — | HIP-0106, HIP-0139 |
 | [HIP-1332](../HIPs/hip-1332-kai-the-decision-model.md) | Kai — The Decision Model and the Decision Plane | Draft | — / — / P | HIP-0004, HIP-0010, HIP-0043, HIP-0106, HIP-0113, HIP-0124, HIP-1190, HIP-1220, HIP-1322, HIP-1330 |
-| [HIP-1347](../HIPs/hip-1347-event-driven-agent-reliability.md) | Event-Driven Agent Reliability | Draft | P / — / — | HIP-0119, HIP-1210, HIP-1213, HIP-1330, HIP-1343 |
+| [HIP-1347](../HIPs/hip-1347-event-driven-agent-reliability.md) | Event-Driven Agent Reliability | Draft | P / — / — | HIP-0119, HIP-1210, HIP-1213, HIP-1330 |
 
 ### Knowledge and scope (9)
 
@@ -406,7 +405,7 @@ Native Go Cloud including Base, Rust hanzod supervision, independent isolation, 
 | [HIP-1140](../HIPs/hip-1140-ml-model-serving.md) | ML — Model Serving | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1144](../HIPs/hip-1144-registry-artifact-control-plane.md) | Registry — The Artifact Control Plane | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1145](../HIPs/hip-1145-research-experiment-record.md) | Research — The Experiment Record | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139, HIP-0512 |
-| [HIP-1146](../HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
+| [HIP-1146](../HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Draft | P / — / — | HIP-0026, HIP-0106, HIP-0118, HIP-0139, HIP-1342 |
 | [HIP-1151](../HIPs/hip-1151-settings-product-configuration.md) | Settings — Per-Product Org Configuration | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1152](../HIPs/hip-1152-share-public-tunnel.md) | Share — A Public URL for a Local Service | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
 | [HIP-1154](../HIPs/hip-1154-sync-endpoint-reconciliation.md) | Sync — Two Endpoints Kept in Step | Final | S / — / — | HIP-0026, HIP-0106, HIP-0139 |
@@ -440,12 +439,12 @@ Native Go Cloud including Base, Rust hanzod supervision, independent isolation, 
 | [HIP-1337](../HIPs/hip-1337-space-workspaces-drives-and-files.md) | Space — Sovereign Organization Workspaces, Virtual Drives & File Namespaces | Final | S / — / — | HIP-0106, HIP-0118, HIP-1165 |
 | [HIP-1339](../HIPs/hip-1339-environment-codebase-preflight-and-secrets.md) | Environment — Codebase Pre-Flight Environments, Sandboxed Scripts & Scoped Secrets | Final | S / — / — | HIP-0106, HIP-0118, HIP-0136, HIP-1146, HIP-1330 |
 | [HIP-1342](../HIPs/hip-1342-disk-a-filesystem-on-an-object-store.md) | Disk — A Filesystem on an Object Store | Draft | P / — / — | HIP-0027, HIP-0107, HIP-0135, HIP-0302, HIP-1165 |
-| [HIP-1344](../HIPs/hip-1344-agent-optimized-storage-and-recovery.md) | Agent-Optimized Storage and Recovery | Draft | P / — / — | HIP-0119, HIP-0302, HIP-1342, HIP-1343 |
-| [HIP-1345](../HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) | Agent-Aware Model Serving and Cache Reuse | Draft | P / — / P | HIP-0119, HIP-1332, HIP-1334, HIP-1343 |
+| [HIP-1344](../HIPs/hip-1344-agent-optimized-storage-and-recovery.md) | Agent-Optimized Storage and Recovery | Draft | P / — / — | HIP-0119, HIP-0302, HIP-1342 |
+| [HIP-1345](../HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) | Agent-Aware Model Serving and Cache Reuse | Draft | P / — / P | HIP-0119, HIP-1332, HIP-1334 |
 | [HIP-1349](../HIPs/hip-1349-sensei-certification-standard.md) | Sensei — L1–L9 Certification Standard, sensei.group Gate & Agent-to-Human Hiring Protocol | Draft | P / — / — | HIP-0024, HIP-0097, HIP-0119, HIP-1332, HIP-1335, HIP-1340 |
 | [HIP-1350](../HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) | Linked Sources — Desktops and Browsers, Provider Accounts, Usage and Routing for Hanzo Dev | Draft | P / — / — | HIP-0026, HIP-0106, HIP-0114, HIP-1330 |
 | [HIP-1405](../HIPs/hip-1405-unified-global-analytics.md) | Hanzo Unified Global Analytics | Draft | — / — / — | HIP-0000, HIP-0111, HIP-0119, HIP-0132, HIP-0139, HIP-0300, HIP-0401, HIP-0402, HIP-0403, HIP-1001, HIP-1103, HIP-1190, HIP-1220, HIP-1240, HIP-1332 |
-| [HIP-1475](../HIPs/hip-1475-opt-in-compute-sharing.md) | Opt-In Compute Sharing — Voluntary Pools, Confidential TEE Tier, and Multi-Chain AI Capture | Draft | — / — / — | HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, HIP-0135, HIP-1000, HIP-1146, HIP-1325, HIP-1330, HIP-1343, HIP-1350, HIP-1403, HIP-1472, HIP-1473 |
+| [HIP-1475](../HIPs/hip-1475-opt-in-compute-sharing.md) | Opt-In Compute Sharing — Voluntary Pools, Confidential TEE Tier, and Multi-Chain AI Capture | Draft | — / — / — | HIP-0026, HIP-0041, HIP-0095, HIP-0096, HIP-0102, HIP-0121, HIP-0130, HIP-0135, HIP-1000, HIP-1146, HIP-1325, HIP-1330, HIP-1350, HIP-1403, HIP-1472, HIP-1473 |
 
 ### Network and settlement (17)
 
@@ -623,7 +622,7 @@ Generated reconciliation reports 15 material discrepancies, 15 dangling IDs (29 
 ### Additional reconciliation decisions
 
 - Factory ownership is HIP-1472 (#95 merged; #94 closed) and the native runtime amendments (#96) are merged; regenerate projections after any further change. Preserve spent IDs and old URL redirects. Review external LP/ZIP adoption independently; moving a document does not itself establish shared governance agreement.
-- `standard.json` still lists Kata as harness and Gen as engine, while the target is Gen as native harness and hanzoai/engine as inference; clarify Kata's distinct role or remove its duplicate execution authority. Include HIP-1343 in the actual sandbox binding. Keep native platform support qualified, not inferred from Linux.
+- `standard.json` still lists Kata as harness and Gen as engine, while the target is Gen as native harness and hanzoai/engine as inference; clarify Kata's distinct role or remove its duplicate execution authority. Include HIP-1146 in the actual sandbox binding. Keep native platform support qualified, not inferred from Linux.
 - `ecosystem-status.json` was absent on the inspected candidate. Generate real runtime and deploy receipts before making app/product availability claims.
 - Reconcile HIP-0512 Experiment evidence and HIP-1311 Experiment A/B semantics; HIP-1160 Task board and HIP-1062 durable Workflow/Tasks semantics; HIP-1145 research record and HIP-1334 research runtime; no name-based merging.
 - Do not remove the legally held legacy hanzoai/bot repository; hanzo-inc/bot is authoritative product. Prove zero live legacy gateway dependencies before archive with legal clearance.

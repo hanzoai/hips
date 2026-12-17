@@ -1415,7 +1415,7 @@
       "id": "plan-06",
       "sequence": 6,
       "subject": "The End of the AI Coding Assistant",
-      "hips": ["HIP-1330", "HIP-1404", "HIP-1343"],
+      "hips": ["HIP-1330", "HIP-1404", "HIP-1146"],
       "claim_ids": [],
       "evidence_ids": ["inventory.benchmarks", "inventory.capabilities"],
       "article_number": 52,

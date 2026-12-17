@@ -100,7 +100,7 @@ and support revocation and session teardown.
 - HIP-1062 — Workflow
 - HIP-1064 — Flow
 - HIP-1213 — Tools
-- HIP-1343 — Visor
+- HIP-1172 — Compute
 - HIP-1350 — Linked sources
 - HIP-1414 — OS runtime
 
