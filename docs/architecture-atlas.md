@@ -54,7 +54,7 @@ The common language, governance and economic architecture. HIP-0000 is the map, 
 |---|---|---|---|---|
 | [HIP-0000](../HIPs/hip-0000-hanzo-ai-architecture-framework.md) | Hanzo AI Architecture & Framework | Living | — / — / — | — |
 | [HIP-0002](../HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md) | Hamiltonian Large Language Models (HLLMs) Specification | Final | — / — / — | HIP-0001 |
-| [HIP-0003](../HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — An Unbuilt Multimodal Model | Draft | — / — / — | HIP-0039 |
+| [HIP-0003](../HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — Predictive Latent State and Bounded One-Step Dynamics | Draft | — / — / — | HIP-0039 |
 | [HIP-0006](../HIPs/hip-0006-per-user-fine-tuning-architecture-for-personalized-ai.md) | Per-User Fine-Tuning Architecture for Personalized AI | Final | — / — / — | HIP-0001 |
 | [HIP-0007](../HIPs/hip-0007-active-inference-integration-for-hamiltonian-llms.md) | Active Inference — Local Beliefs, World Models and Planning | Final | — / — / P | HIP-0019, HIP-0043, HIP-0111, HIP-0135, HIP-0510, HIP-0522, HIP-0526, HIP-1332, HIP-1333, HIP-1334 |
 | [HIP-0008](../HIPs/hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md) | HMM (Hanzo Market Maker) - Native DEX for AI Compute Resources | Final | — / — / — | HIP-0000, HIP-0001 |
