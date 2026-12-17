@@ -257,6 +257,34 @@ Every stateful Hanzo dataservice MUST conform to the common HA contract matrix b
 1. **Failure-domain placement**: Volume servers MUST be labeled by independent failure domain (`rack` / `zone` / `host`). Replicated writes MUST commit copies across at least two distinct failure domains before returning `200 OK`, guaranteeing zero committed object loss on single-host failure.
 2. **Filer metadata durability**: S3 filer metadata MUST reside in fenced `hanzoai/sql` (or Quasar-replicated metadata store), never in a single-node local file in HA profiles.
 3. **Conditional CAS primitive**: `hanzoai/s3` MUST honor HTTP `If-Match` and `If-None-Match` conditional headers atomically so higher-layer write fences (including [HIP-0125](./hip-0125-consensus-plugin-placement-platform.md) per-shard epoch CAS and PoAI epoch archive publishing) reject stale-epoch writes deterministically.
+4. **One placement authority.** Commit the desired copy count, failure-domain
+   policy, topology revision and monotonically increasing policy version in
+   this same Quasar group. Apply a policy change with an expected-version
+   comparison and an unexpired S3 lease in one transaction. No independent
+   S3 election or local fallback may authorize a mutation. A lease must
+   survive validation through the storage commit. An epoch number alone
+   is insufficient. Keep coordination records small. Transfer payloads
+   directly between storage nodes.
+5. **Dynamic placement.** Distinguish a new allocation default from migration
+   of existing data. Preview each migration against free bytes, reserved
+   headroom, current placements, links, lag and verified independent domains.
+   Reject infeasible targets. Rate-limit copies per node, pause under pressure,
+   persist progress and resume from verified offsets. Add, verify and commit
+   the replacement before considering removal. Never discard a divergent or
+   last healthy copy. Quarantine conflicts for explicit reconciliation.
+   A change to the Kubernetes replica count never changes object durability.
+6. **Operational evidence.** Track desired, observed and verified placements
+   separately, with policy revision, lease epoch, oldest unreplicated change,
+   bytes outstanding and last progress. Readers must have independent wakeup
+   lifetimes even when names match. On disconnect resume from acknowledged
+   offsets with bounded backoff. Never advance a failed replay or poll a closed
+   channel. Test duplicate subscriptions, reconnect storms, lost quorum and
+   concurrent old and new writers. Compare steady and recovering CPU, I/O and
+   replication progress at the same load.
+7. **VM snapshots.** HIP-1146 §R3.1 uses the same authority to bind a sealed
+   manifest digest, generation and verified HIP-1342 Disk cut. Publish only
+   after the bytes meet the configured durability policy. Prove recovery
+   across a host failure before claiming the portable profile.
 
 #### 3.5 Git Storage HA Contract (`hanzoai/git`)
 

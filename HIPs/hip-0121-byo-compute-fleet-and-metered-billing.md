@@ -51,12 +51,20 @@ is owned by exactly one org (narrowed by project), and is served through the ONE
 |---|---|---|
 | **Managed cluster** | Hanzo provisions k8s (Kubernetes today; AWS/Azure/GCP via Visor provider backends) | Visor — merged into `GET /v1/clusters` |
 | **BYO k8s cluster** | Org pastes a kubeconfig → `POST /v1/clusters` | `fleet.Registry` (KMS-sealed) |
-| **BYO GPU / bare metal** | Box becomes a cluster via k3s, its GPUs served by its `hanzod` engine and not by device plugins into pods (HIP-1146 §R7), OR a single box via `hanzo gpu connect` / desktop-link | `fleet.Registry` (cluster) / `FleetWorker` (box) |
+| **BYO GPU / bare metal** | Attach a k3s cluster or link a single box via `hanzo gpu connect` / desktop-link | `fleet.Registry` (cluster) / `FleetWorker` (box) |
 | **Cloud account (BYOC)** | Org connects THEIR AWS/Azure/GCP/DO/Nebius credentials; Visor provisions + manages **in their account** | Visor `Provider` (per-owner, sealed) |
 
 The first three are compute *targets* the fleet can schedule onto; the fourth is
 a *provider* the fleet provisions against. All four are billed by the one model
 in "Three-tier billing" below.
+
+Fleet registration, billing and accelerator inventory confer no device
+access. Under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7, even a
+linked or dedicated source MUST refuse GPU claims, device-plugin allocation
+and passthrough to pods or microVMs. GPU inference uses only platform-signed
+engines and models verified by `hanzod`. Tenant GPU code, including CUDA tests,
+remains blocked pending a separate passthrough HIP. A placement that requires
+an unsupported capability MUST fail before dispatch.
 
 #### `/v1/clusters` API
 
@@ -105,11 +113,12 @@ func (r *Registry) DynForOrg(org, project string) dynamic.Interface   // the ONE
 ```
 
 - **Validate by reaching.** `Register` builds a dynamic client from the
-  kubeconfig, lists nodes, and reads each node's GPU inventory, from `hanzod` or from
-  `nvidia.com/gpu` and `amd.com/gpu` in `status.allocatable`. The inventory counts
-  what a `hanzod` engine serves; it is never a pod resource claim (HIP-1146 §R7). An unreachable cluster or unusable kubeconfig is
+  kubeconfig, lists nodes, and checks GPU inventory through `hanzod` or
+  reported `nvidia.com/gpu` and `amd.com/gpu` counts in `status.allocatable`. An unreachable cluster or unusable kubeconfig is
   rejected before anything is stored. The metadata (`Cluster{Nodes, NvidiaGPU,
-  AmdGPU, ...}`) is derived, never client-asserted.
+  AmdGPU, ...}`) is derived, never client-asserted. These optional counts
+  describe inventory only. Eligibility for inference requires independent
+  verification of the `hanzod` service and the requested model.
 - **Seal, never surface.** The kubeconfig bytes go to KMS under a per-org key;
   only non-secret metadata is indexed. The kubeconfig is never returned by any
   read path.
@@ -356,11 +365,9 @@ explicitly below. No stubs are claimed as shipped.
   with the nominal `CLOUD_COMPUTE_FEE_CENTS` Gate/Meter. Builds clean.
 - **`cloud/resource_billing.go`** — `ResourceMeter.Gate` / `Meter` /
   `MeterUsage`, `ResourceFeeCents` (the wired nominal-fee path).
-- **BYO k3s cluster** — the GPUs of a BYO cluster are served by `hanzod` engines
-  on its nodes. No Kubernetes device plugin runs, because one would put a GPU in a
-  pod (HIP-1146 §R7).
-- **KServe v0.19.0** via helm OCI (`kserve-crd` + `kserve-resources`),
-  `RawDeployment` mode (no Knative/Istio; warm serving).
+- **Reference fleet inventory** — the k3s registration exercise covered
+  NVIDIA, AMD and CPU-only nodes on arm64 and x86_64. It establishes no
+  workload eligibility or HIP-1146 conformance.
 - **Project-awareness** — the gateway mints `X-Project-Id`; `principal.Project` /
   `principal.IsDefaultProject`; every keyed surface (fleet ref, `ml-<org>` →
   `ml-<org>-<project>` namespaces, metering Actor) carries org+project. Live.

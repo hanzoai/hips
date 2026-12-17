@@ -45,6 +45,7 @@ What is shipped and what is Draft:
 | §11 the mount: no request answered as interrupted, SIGTERM, unsupported operations refused | shipped |
 | POSIX operations beyond those in §11 (rename, links, attributes, locks, statistics) | Draft |
 | §13 concurrency targets, §14 prefetch, §15 collection | Draft |
+| §8.1 native S3 checkpoint coordination with HIP-1146 and HIP-1482 | Draft |
 | snapshots, links and base layers (reserved bits of §2), quota and usage accounting | Draft |
 
 ## Motivation
@@ -537,6 +538,37 @@ is connected, and where they differ from today the row says so.
 
 A flush with nothing to commit makes no store request (`TestCleanFlushMakesNoStoreRequest`).
 
+### §8.1 Native S3 and the VM checkpoint boundary (Draft)
+
+A Disk Head remains the only publication point for Disk contents. The
+checkpoint record in HIP-1146 §R3.1 references that committed state and the
+sealed guest manifest. It changes neither this file format nor the Head.
+The host MUST keep the Disk ID, lineage, root, Seq and journal high-water mark
+together. Never compare watermarks across histories. Never derive writer
+authority from a snapshot, timestamp, ETag, filename or local index.
+
+- In HA mode only the HIP-1482 Quasar group grants writer authority. Allocate
+  new Rounds monotonically above all persisted and observed floors. Enforce
+  the live grant at the storage boundary as well as the Head condition in §5.
+  Reject a stale holder even if its cached ETag still matches. Quorum loss,
+  an unproven floor or an unavailable fence prevents a writable restore.
+- A successful portable suspend requires a completed remote flush and Detach
+  of each Disk and the committed checkpoint record. If a caller requests
+  host-loss durability for individual syncs it MUST use the remote policy.
+  With local durability, an unreplicated journal may still be lost before
+  publication. Never advertise that window as protected.
+- Keep VM snapshot objects in a separate, scoped key space. A committed or
+  pending checkpoint, active restore or retained parent MUST pin every
+  referenced Disk root before releasing the writer. Use explicit retained
+  roots recognized by the collector. Ordinary `Open` does not pin anything.
+  If pinning is unavailable, disable collection for the affected data.
+- The first read after takeover validates the pinned cut. Only a matching
+  root and Seq under a fresh Attach permit a writable thaw. Content caches
+  must verify lengths and hashes under the correct tenant and key version.
+  Reject short ranges, unknown parents and missing chunks. Zero-fill only
+  sparse extents declared under §4. Do not issue a synchronous archive PUT
+  to serve an ordinary backing-file read.
+
 ### §9 Backpressure, the degraded state and stalled stores
 
 **Backpressure (shipped in the journal).** The journal has a fixed capacity, an explicit
@@ -818,6 +850,17 @@ fsync. A store outage with a continuous writer, a slow store, and a full journal
 in `degraded`, throttling and a clear error, and drain in order. The matrix of kills
 before and after a journal append, during a group commit, after a Head commit, during a
 takeover and twice during replay recovers a prefix that includes every acknowledged fsync.
+
+*Native S3 checkpoint.* Verify HIP-1165 A1 through distinct gateways and
+a writer handover with the same tested build. Lose one host immediately after
+publication and restore on another. Verify the acknowledged prefix, root,
+Seq, retained parent graph and device cut. Race the old writer against
+a new claim and the collector against an active restore. Inject 412, lost
+replies, partial multipart uploads, interrupted guest sync, stale metadata,
+truncated reads, corrupt local cache and missing remote chunks. A failing
+path MUST never publish an incomplete checkpoint or resume a stale guest.
+Measure warm paths with zero archive PUTs for backing reads. Repeat under
+memory pressure with bounded transfer queues and verify cancellation.
 
 *Concurrency.* Hold one store request for 2 seconds while 32 to 128 concurrent callers do
 cached reads, lookups and writes on unrelated files: their p99 stays within twice the

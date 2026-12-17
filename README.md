@@ -40,7 +40,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 147 | 55 | 4 | 172 |
+| Go | 146 | 56 | 4 | 172 |
 | C++ | 1 | 4 | 0 | 373 |
 | Rust | 10 | 34 | 1 | 333 |
 
@@ -110,7 +110,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | ZAP — Inter-VM Cognitive Transport for Thinking Chains | Standards Track | Core | Draft | partial | - | partial |
 | [HIP-0115](./HIPs/hip-0115-hanzo-frontend-delivery.md) | Hanzo Frontend Delivery | Standards Track | Infrastructure | Draft | - | - | - |
 | [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md) | Cloud-in-a-Box — One Binary, Three Modes | Standards Track | Infrastructure | Final | partial | - | - |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | SuperAdmin & Tenant Isolation Model | Standards Track | Security | Final | shipped | - | - |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | SuperAdmin & Tenant Isolation Model | Standards Track | Security | Draft | partial | - | - |
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | Hanzo Service Conventions | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | ZAP-Native Transport & gRPC Elimination | Standards Track | Core | Final | shipped | partial | shipped |
 | [HIP-0121](./HIPs/hip-0121-byo-compute-fleet-and-metered-billing.md) | BYO Compute Fleet & Metered Billing | Standards Track | Core | Final | - | - | - |
@@ -157,7 +157,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0402](./HIPs/hip-0402-sql-crd.md) | SQL CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0403](./HIPs/hip-0403-kv-crd.md) | KV CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0404](./HIPs/hip-0404-docdb-crd.md) | DocDB CRD | Standards Track | Operator | Final | - | - | partial |
-| [HIP-0405](./HIPs/hip-0405-s3-crd.md) | S3 CRD | Standards Track | Operator | Final | - | - | partial |
+| [HIP-0405](./HIPs/hip-0405-s3-crd.md) | S3 CRD | Standards Track | Operator | Draft | - | - | partial |
 | [HIP-0406](./HIPs/hip-0406-dns-crd.md) | DNS CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0407](./HIPs/hip-0407-base-crd.md) | Base CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0408](./HIPs/hip-0408-iam-crd.md) | IAM CRD | Standards Track | Operator | Final | - | - | partial |

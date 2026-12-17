@@ -40,17 +40,12 @@ The serverless model eliminates this waste. A function scales to zero when idle 
 
 Generic FaaS platforms (AWS Lambda, Google Cloud Functions, Knative with default configuration) are designed for CPU workloads. Cold start time is typically 100-500ms for a pre-built container, which is acceptable for HTTP request handling.
 
-GPU functions are a different story. A function that runs a small inference model must:
-
-1. Schedule onto a node with an available GPU (0-30 seconds if the cluster has spare capacity, minutes if a new node must be provisioned)
-2. Pull the container image (2-10 seconds for a base Python + PyTorch image, which is 2-8GB)
-3. Initialize the CUDA runtime (1-3 seconds)
-4. Load model weights into GPU memory (1-10 seconds depending on model size)
-5. Execute the actual inference (10-500ms)
-
-Steps 1-4 can take 30+ seconds. For a function that processes a webhook in 200ms, spending 30 seconds on cold start is absurd. The cold start is 150x longer than the useful work.
-
-Hanzo Functions solves this with three mechanisms: **pre-warmed GPU pools** (step 1 is eliminated), **container snapshots** (steps 2-3 are reduced to <1 second), and **model caching** (step 4 is eliminated for recently-used models). The result is GPU function cold starts under 2 seconds for models already in the cache, and under 5 seconds for first-time model loads.
+For an inference request, cold-start time includes guest startup, engine
+readiness and model loading. The proposed pool keeps clean microVMs ready
+while the host `hanzod` engine caches verified models. Report guest startup
+and end-to-end latency separately, with cache hits and misses broken out.
+Snapshot acceleration requires a class qualified for that operation under
+HIP-1146 §R8.
 
 ### The Event-Driven AI Pipeline Problem
 
@@ -78,7 +73,7 @@ Kubernetes Jobs are the simplest way to run one-off compute tasks. They schedule
 
 Three reasons: **cold start optimization**, **event binding**, and **developer experience**.
 
-**Cold start**: A Kubernetes Job starts from scratch every time. It pulls the image, initializes the runtime, and loads dependencies. There is no concept of a warm pool, container reuse, or model caching. Knative Serving (which underlies Hanzo Functions) maintains a pool of warm containers that are immediately available for new requests. The difference is 200ms vs. 30 seconds for a GPU workload.
+**Cold start** depends on image pulls, runtime initialization and model cache state. The proposed Knative pool can prepare guests in advance. A warm engine can serve successive inference requests across isolated guests.
 
 **Event binding**: Kubernetes Jobs have no built-in trigger mechanism. You need an external system (CronJob for schedules, a webhook receiver for HTTP events, a custom controller for Kafka consumption) to create Jobs in response to events. Hanzo Functions provides a declarative trigger configuration: "run this function when a message arrives on `mq.batch.embeddings`" or "run this function on a cron schedule." The trigger-to-function binding is managed by the platform, not by the developer.
 
@@ -108,7 +103,7 @@ The three major approaches to serverless on Kubernetes are Knative, OpenFaaS, an
 
 | Factor | AWS Lambda | OpenFaaS | Knative |
 |--------|-----------|----------|---------|
-| GPU support | No | Manual (no first-class) | Via custom runtime (this HIP) |
+| GPU support | No | Manual (no first-class) | Inference requests to `hanzod` only |
 | Scale-to-zero | Native | Plugin (slow wake) | Native (warm pool) |
 | Autoscaling signal | Concurrency | Request rate | Concurrency |
 | Revision/traffic split | Aliases + weights | No | Native |
@@ -116,17 +111,17 @@ The three major approaches to serverless on Kubernetes are Knative, OpenFaaS, an
 | Operational complexity | None (managed) | Low | Medium |
 | Vendor lock-in | AWS only | None | None |
 | Cold start (CPU) | 100-500ms | 1-5s | 500ms-2s |
-| Cold start (GPU) | N/A | 30s+ | 2-5s (with this HIP) |
+| Cold start (GPU) | N/A | 30s+ | Measure per engine and cache state |
 
 ### Why AI Needs Serverless
 
 The dominant pattern for AI model serving is persistent deployments: load a model into GPU memory and keep it there, serving requests indefinitely. This is correct for high-traffic models (zen6 serving thousands of requests per minute). But the AI ecosystem has a long tail of workloads that are poorly served by persistent deployments:
 
-1. **Bursty inference**: A customer's fine-tuned model receives 100 requests during business hours and zero requests overnight. A persistent deployment wastes 16 hours of GPU time per day. A function scales to zero overnight and wakes in seconds when the first morning request arrives.
+1. **Bursty inference**: A platform-signed model receives 100 requests during business hours and zero requests overnight. A persistent deployment wastes 16 hours of GPU time per day. A function scales to zero overnight and wakes in seconds when the first morning request arrives.
 
 2. **Event-driven pipelines**: Document processing, image annotation, video transcription, and data enrichment are triggered by uploads, not by user requests. They run for seconds or minutes, not hours. Functions are the natural execution model.
 
-3. **Scheduled retraining**: Nightly model retraining, weekly evaluation runs, and monthly dataset refreshes are periodic GPU workloads. Functions with cron triggers replace the CronJob + custom-container pattern with a single declarative configuration.
+3. **Scheduled work** can trigger CPU training, evaluations and dataset refreshes. A schedule grants no permission to execute tenant GPU code.
 
 4. **Webhook handlers**: OAuth callbacks, payment confirmations, CI/CD notifications, and third-party API webhooks need lightweight, stateless request handling. Functions handle these without a dedicated microservice per webhook source.
 
@@ -146,15 +141,15 @@ But Edge functions cannot:
 - Use more than 128MB of memory
 - Execute for longer than 100ms of CPU time (configurable, but fundamentally limited by the isolate model)
 
-Hanzo Functions fills the gap between Edge (millisecond-scale, CPU-only, globally distributed) and the Inference Engine (persistent, GPU-attached, origin-only). Functions run in containers with full OS access, arbitrary memory limits, GPU attachment, and execution times measured in seconds or minutes.
+Functions execute in resource-limited microVMs. They can request inference from the host engine. The GPU column below describes direct access to the device.
 
 ```
 Workload Type          │ Execution Model      │ Cold Start  │ GPU │ Duration
 ───────────────────────┼──────────────────────┼─────────────┼─────┼──────────
 Auth/routing/caching   │ Edge (HIP-0050)      │ <1ms        │ No  │ <100ms
-Webhooks/ETL/pipelines │ Functions (HIP-0060) │ 500ms-5s    │ Opt │ <15min
+Webhooks/ETL/pipelines │ Functions (HIP-0060) │ 500ms-5s    │ No  │ <15min
 Model serving          │ Engine (HIP-0043)    │ 2-30s       │ Yes │ Persistent
-Training/fine-tuning   │ ML Pipeline (HIP-57) │ Minutes     │ Yes │ Hours
+Training/fine-tuning   │ ML Toolkit (HIP-0109) │ Minutes     │ No  │ Hours
 ```
 
 ## Specification
@@ -243,8 +238,8 @@ are referenced designs, not vendored code.
         │  Serving    │         │  Serving     │         │  Serving    │
         │ (CPU Pool)  │         │ (GPU Pool)   │         │ (Edge Sync) │
         │             │         │              │         │             │
-        │  Python     │         │  Python+CUDA │         │  Sync to    │
-        │  Go         │         │  Rust+Candle │         │  HIP-0050   │
+        │  Python     │         │  Python     │         │  Sync to    │
+        │  Go         │         │  Rust       │         │  HIP-0050   │
         │  Rust       │         │              │         │             │
         │  TypeScript │         │              │         │             │
         └──────┬──────┘         └──────┬───────┘         └─────────────┘
@@ -262,7 +257,7 @@ The architecture has three layers:
 
 1. **Control Plane** (port 8060): Manages function definitions, trigger bindings, revision history, and deployment orchestration. Talks to the Knative API server to create/update Knative Services.
 
-2. **Execution Plane**: Knative Serving manages the lifecycle of function instances. CPU functions run on the standard node pool. GPU functions run in microVMs (HIP-1146 §R2) and reach the GPU through a `hanzod` engine on the node (HIP-1146 §R7); no pod holds a GPU. Edge-compatible functions are synced to the Edge control plane (HIP-0050) for deployment as V8 isolates.
+2. **Execution Plane**: Knative Serving manages the lifecycle of function instances. Every function pod requires a qualified microVM class (HIP-1146 §R2). Functions may request inference from a `hanzod` engine on the node (HIP-1146 §R7). Edge-compatible functions are synced to the Edge control plane (HIP-0050) for deployment as V8 isolates.
 
 3. **Event Plane**: Trigger sources (Stream, MQ, HTTP, Cron) are connected to functions via the Trigger Manager. When an event arrives, the Trigger Manager invokes the function through the Knative invocation proxy (port 8061).
 
@@ -281,7 +276,7 @@ description: Generate embeddings for uploaded documents
 resources:
   cpu: "500m"
   memory: "1Gi"
-  gpu: "1"                    # Optional: GPU work, served by a hanzod engine
+  gpu: "1"                    # Optional inference capacity at the hanzod engine
   timeout: 300s                # Maximum execution time
   concurrency: 4               # Max concurrent requests per instance
 
@@ -324,7 +319,7 @@ secrets:
 | `description` | string | no | Human-readable description. |
 | `resources.cpu` | string | no | CPU request (Kubernetes format). Default: `250m`. |
 | `resources.memory` | string | no | Memory request. Default: `256Mi`. |
-| `resources.gpu` | string | no | GPU capacity the function needs. It is served by a `hanzod` engine on the node (HIP-1146 §R7), never as a device in the function's pod. Omit for CPU-only functions. |
+| `resources.gpu` | string | no | Capacity hint for inference via `hanzod` (HIP-1146 §R7). MUST NOT produce a device allocation or pod resource claim. Omit for CPU-only functions. |
 | `resources.timeout` | duration | no | Max execution time. Default: `60s`. Max: `900s` (15 minutes). |
 | `resources.concurrency` | int | no | Max concurrent requests per instance. Default: `1` for GPU, `10` for CPU. |
 | `scaling.min_instances` | int | no | Minimum instances. `0` enables scale-to-zero. Default: `0`. |
@@ -354,7 +349,7 @@ def embed(ctx: Context) -> Response:
     doc_id = ctx.data["document_id"]
     text = fetch_document(doc_id)
 
-    model = ctx.model("bge-large-en-v1.5")  # Loaded from model cache
+    model = ctx.model("bge-large-en-v1.5")  # Handle to approved inference service
     embeddings = model.encode(text, batch_size=32)
 
     store_embeddings(doc_id, embeddings)
@@ -372,7 +367,7 @@ The `Context` object provides:
 | `ctx.data` | dict | Parsed trigger payload (JSON body, MQ message data, Stream event data) |
 | `ctx.headers` | dict | HTTP headers (for HTTP triggers) or message headers |
 | `ctx.trigger` | TriggerInfo | Trigger metadata (type, source, timestamp) |
-| `ctx.model(name)` | Model | Load a model from the GPU model cache |
+| `ctx.model(name)` | Model | Return an inference client for an approved model |
 | `ctx.kv` | KVClient | KV client (HIP-1164) |
 | `ctx.storage` | StorageClient | Object storage client (HIP-0405) |
 | `ctx.publish(subject, data)` | None | Publish to MQ (HIP-0055) or Stream (HIP-1061) |
@@ -547,28 +542,29 @@ triggers:
 
 ### GPU Function Execution
 
-GPU functions are the distinguishing feature of Hanzo Functions. This section specifies the mechanisms that make GPU cold starts tolerable.
-
-A function pod is a microVM workload and holds no GPU: no resource claim, no device node, no passthrough into the guest, which is unspecified and unbuilt (HIP-1146 §R7). The GPU belongs to a `hanzod` engine on the host, which runs platform-signed engines and models and no tenant code (HIP-1146 §R7). A GPU function calls the engine for inference; a function whose own code needs the GPU, a CUDA kernel or a framework loaded onto it, has no place to run. The warm state below is the engine's and the pool's microVMs', not a CUDA context in a pod.
+A GPU function is a client of the `hanzod` inference service. The node
+MUST verify platform signatures on the engine and model before loading them.
+The function runs inside a microVM without GPU claims, mounts or passthrough.
+Reject tenant kernels, CUDA tests, plug-ins and other tenant GPU code until a
+separate passthrough HIP is approved and implemented (HIP-1146 §R7).
 
 #### Pre-Warmed GPU Pool
 
-The cluster maintains a pool of function microVMs that are pre-initialized with the base function container, scheduled on nodes that run a `hanzod` engine. The engine keeps its CUDA context and preloaded models resident, so the pool's pods are idle but warm: the base container is running and the engine is ready.
+The proposal uses a pool of fresh function microVMs that are pre-initialized with the base function container, scheduled on nodes that run a `hanzod` engine. The engine keeps its CUDA context and preloaded models resident, so the pool's pods are idle but warm: the base container is running and the engine is ready.
 
 When a GPU function is invoked:
-1. The scheduler selects a warm pod from the pool (0ms scheduling delay).
-2. The function code and dependencies are injected into the warm pod (200-500ms).
-3. The model is loaded by the engine from the model cache (0ms if cached, 1-10s if not).
-4. The function executes, calling the engine for the GPU work.
-5. After execution, the pod returns to the pool for reuse.
+1. The scheduler gives a clean guest to one lease.
+2. The platform loads the function and its dependencies inside that guest.
+3. The function calls the engine by approved model ID.
+4. At lease end the platform destroys the guest and replenishes the pool with a clean one.
 
 Pool sizing:
 
 ```yaml
 gpu_pool:
-  size: 4                    # Pre-warmed GPU pods
+  size: 4                    # Clean inference clients
   gpu_type: nvidia-a10g      # GPU type of the engines the pool calls
-  idle_timeout: 600s         # Return to pool after 10 min idle
+  idle_timeout: 600s         # Retire unused guests after 10 min
   max_model_cache: 8Gi       # Per-engine model cache size
   preload_models:            # Models loaded at pool startup
     - bge-large-en-v1.5
@@ -576,23 +572,18 @@ gpu_pool:
     - distilbert-intent
 ```
 
-#### Container Snapshots
+#### Optional snapshots
 
-Traditional container cold start involves pulling the image, unpacking layers, and initializing the runtime. For a Python + PyTorch image (5GB+), this takes 5-15 seconds even from a local registry.
+A qualified runtime class may restore a clean, pre-initialized guest image
+before a lease begins. It MUST exclude prior tenant data, credentials and
+host GPU state. Verify artifact digests and compatibility before restore.
+Use a fresh guest identity and lease credentials. A class without this
+capability starts a fresh guest. A request that specifically requires
+restore MUST fail if no class supports it.
 
-Hanzo Functions uses **container snapshots** (CRIU-based checkpoint/restore) to reduce cold start to <1 second:
-
-1. **Snapshot creation**: When a function is deployed, the platform runs the container, initializes the runtime (imports, setup), and creates a CRIU checkpoint of the process state.
-2. **Snapshot restore**: On cold start, instead of starting the container from scratch, the platform restores the checkpoint. All imports are loaded and the runtime is initialized; models are in the engine's memory. The function is ready to execute in <1 second.
-
-Snapshots are stored in Object Storage (HIP-0405) and cached on local SSD at each node. They are invalidated when the function code or runtime version changes.
-
-```
-Traditional cold start:  Pull image (5s) → Start container (1s) → Import torch (3s) → Load CUDA (2s) → Load model (3s) = 14s
-Snapshot cold start:     Restore checkpoint (800ms) → Ready
-```
-
-Snapshot support is available for Python and Rust runtimes. Go and TypeScript runtimes already have fast cold starts (<1s) without snapshots due to their lightweight initialization.
+Portable suspension of an active lease requires the separate durable
+recovery profile in HIP-1146 §R3 and the committed storage cut in HIP-1342.
+An image cached in S3 (HIP-0405) alone cannot resume a lease.
 
 #### Model Cache
 
@@ -753,7 +744,12 @@ spec:
     matchLabels:
       app: hanzo-functions
   template:
+    metadata:
+      labels:
+        app: hanzo-functions
     spec:
+      runtimeClassName: kata-clh
+      automountServiceAccountToken: false
       containers:
       - name: control-plane
         image: ghcr.io/hanzoai/functions:<semver>@sha256:<digest>
@@ -794,7 +790,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hanzo-fn-gpu-pool
-  namespace: hanzo
+  namespace: hanzo-functions
 spec:
   replicas: 4
   selector:
@@ -804,8 +800,10 @@ spec:
     metadata:
       labels:
         app: hanzo-fn-gpu-pool
+        app.kubernetes.io/managed-by: hanzo-functions
     spec:
       runtimeClassName: kata-fc
+      automountServiceAccountToken: false
       containers:
       - name: gpu-warm
         image: ghcr.io/hanzoai/fn-python:<semver>@sha256:<digest>
@@ -819,11 +817,15 @@ spec:
             memory: "16Gi"
 ```
 
-The pod names a microVM class, mounts no host path and requests no GPU. The
+The example assumes a class qualified for guest-local scratch and no host-served
+mounts. The pod mounts no host path and requests no GPU. The
 model cache and the snapshots are the engine's and the object store's, not host
 directories of the pod (HIP-1146 §R4).
 
 ### Docker Development
+
+Run this example only inside an attested single-owner development guest
+under HIP-1146 §R1. It grants no host runtime exception.
 
 ```yaml
 # compose.yml
@@ -896,14 +898,13 @@ gpu_pool:
     - whisper-small
 
 snapshots:
-  enabled: true
+  enabled: false             # Opt in only on a qualified class
   storage: s3://hanzo-functions/snapshots/
   max_age: 7d
 
 runtimes:
   python:
     image: ghcr.io/hanzoai/fn-python:3.12
-    gpu_image: ghcr.io/hanzoai/fn-python:3.12-cuda
     default_timeout: 60s
     max_timeout: 900s
   go:
@@ -912,7 +913,6 @@ runtimes:
     max_timeout: 300s
   rust:
     image: ghcr.io/hanzoai/fn-rust:1.77
-    gpu_image: ghcr.io/hanzoai/fn-rust:1.77-cuda
     default_timeout: 60s
     max_timeout: 900s
   typescript:
@@ -946,9 +946,12 @@ before it is free compute for an unfunded org — the gate runs first and 402s
 
 ### Network Policies
 
-Functions can only communicate with:
-- Hanzo internal services (IAM, KV, Object Storage, MQ, Stream) via their cluster-internal endpoints
-- External URLs explicitly allowlisted in the function configuration
+Start with deny-all egress. This example grants inference clients access
+only to a selected gateway on the example TLS port. Require authenticated
+lease-scoped requests, authorized model IDs and independent host-side
+enforcement. Protect selector labels. Permit service discovery, other
+internal services or external destinations only by separate scoped grants.
+Never grant direct access to the host GPU or raw storage endpoints.
 
 ```yaml
 apiVersion: networking.k8s.io/v1
@@ -960,22 +963,18 @@ spec:
   podSelector:
     matchLabels:
       app.kubernetes.io/managed-by: hanzo-functions
+      app: hanzo-fn-gpu-pool
   egress:
   - to:
     - namespaceSelector:
         matchLabels:
-          name: hanzo
+          kubernetes.io/metadata.name: hanzo
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/name: inference-gateway
     ports:
     - protocol: TCP
-      port: 4222    # NATS
-    - protocol: TCP
-      port: 9092    # Kafka
-    - protocol: TCP
-      port: 6379    # KV
-    - protocol: TCP
-      port: 9000    # MinIO
-    - protocol: TCP
-      port: 5432    # SQL
+      port: 443
   policyTypes:
   - Egress
 ```
@@ -984,7 +983,7 @@ spec:
 
 Functions have a hard timeout (default 60s, max 900s). The invocation proxy terminates functions that exceed their timeout and returns a 504 Gateway Timeout to the caller. For MQ/Stream triggers, the message is nacked and redelivered.
 
-This prevents runaway GPU consumption from buggy or malicious functions. A function that enters an infinite loop will be killed after its timeout, and the GPU is returned to the pool.
+On timeout the platform cancels outstanding inference requests and releases their engine quota. The host retains ownership of the GPU throughout.
 
 ### Supply Chain Security
 
@@ -1007,12 +1006,12 @@ User function code is injected into these base images at deployment time. The co
 | **HIP-1164** (KV Store) | Functions access KV via `ctx.kv` for caching and state. |
 | **HIP-1061** (Event Streaming) | Stream trigger consumes Kafka topics. Functions publish to Stream. |
 | **HIP-132** (Telemetry) | Prometheus metrics and structured logging. |
-| **HIP-405** (Object Storage) | Model cache storage. Container snapshot storage. Function access via `ctx.storage`. |
+| **HIP-405** (Object Storage) | Model cache storage. Storage for verified snapshot artifacts. Function access via `ctx.storage`. |
 | **HIP-106** (Cloud) | Functions are a deployment target within the Cloud platform. |
 | **HIP-43** (Inference Engine) | Persistent serving complement. Engine for steady-state; Functions for bursty. |
 | **HIP-50** (Edge Computing) | TypeScript functions sync to Edge for latency-sensitive CPU workloads. |
 | **HIP-57** (ML Pipeline) | Pipeline stages can be implemented as functions. Retraining triggers. |
-| **HIP-105** (In-Process Extension Runtime) | Complementary, different workload class. HIP-60 runs full containerized functions in Knative pods (cold start in seconds, GPU-attachable). HIP-105 runs in-process wasm/JS/Go extensions inside a host service (cold start in microseconds, no pod). Rule of thumb: if the work justifies a fresh pod, HIP-60; if it's a hot-path validator or per-record hook, HIP-105. |
+| **HIP-105** (In-Process Extension Runtime) | Complementary, different workload class. HIP-60 runs full containerized functions in Knative pods (microVMs with an inference client). HIP-105 runs in-process wasm/JS/Go extensions inside a host service (cold start in microseconds, no pod). Rule of thumb: if the work justifies a fresh pod, HIP-60; if it's a hot-path validator or per-record hook, HIP-105. |
 
 ## References
 

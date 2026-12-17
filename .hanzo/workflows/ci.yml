@@ -45,6 +45,9 @@ jobs:
       - name: the lint fails when it should
         run: python3 scripts/test-lint-hips.py
 
+      - name: microVM lifecycle receipts reject incomplete or inconsistent evidence
+        run: python3 scripts/test-microvm-lifecycle.py
+
       - name: every HIP is structurally sound
         run: python3 scripts/lint-hips.py
 

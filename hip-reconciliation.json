@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:fc9b44b45ae1d0e1c20bd15b433e51c4cf32d9f010b06512f9c71d0dc118412c",
+    "digest": "sha256:722b4a42b1f28ae290b2231cb773946e48c4f9993e8804b5d9e8d7013d9a6987",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -12,8 +12,8 @@
   "summary": {
     "hip_count": 378,
     "status": {
-      "Draft": 127,
-      "Final": 234,
+      "Draft": 129,
+      "Final": 232,
       "Living": 17
     },
     "type": {
@@ -53,8 +53,8 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 55,
-        "shipped": 147,
+        "partial": 56,
+        "shipped": 146,
         "unassessed": 172
       },
       "cpp": {
@@ -5410,7 +5410,7 @@
       "hip": "HIP-0118",
       "file": "HIPs/hip-0118-superadmin-and-tenant-isolation-model.md",
       "title": "SuperAdmin & Tenant Isolation Model",
-      "status": "Final",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Security",
       "architecture_layers": [
@@ -5419,7 +5419,7 @@
       "architecture_assignment": "category-inference",
       "architecture_confidence": "low",
       "implementation": {
-        "go": "shipped",
+        "go": "partial",
         "cpp": "unassessed",
         "rust": "unassessed"
       },
@@ -9256,7 +9256,7 @@
       "hip": "HIP-0405",
       "file": "HIPs/hip-0405-s3-crd.md",
       "title": "S3 CRD",
-      "status": "Final",
+      "status": "Draft",
       "type": "Standards Track",
       "category": "Operator",
       "architecture_layers": [
@@ -9285,7 +9285,7 @@
           "interfaces": false,
           "semantics": false,
           "state": false,
-          "events": false,
+          "events": true,
           "identity": false,
           "permissions": false,
           "security": false,
@@ -9311,7 +9311,6 @@
           "interfaces",
           "semantics",
           "state",
-          "events",
           "identity",
           "permissions",
           "security",

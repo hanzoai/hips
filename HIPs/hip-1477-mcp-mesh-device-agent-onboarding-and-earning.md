@@ -163,7 +163,7 @@ Links the host machine as a zero-trust `device` onto the Hanzo Network fabric. *
     "device_pubkey_ed25519": "ed25519:...",
     "device_pubkey_mldsa65": "ml-dsa-65:...",
     "overlay_status": "connected",
-    "attested_tier": "confidential-tee-io",
+    "attested_tier": "public",
     "execution_class": "server-k3s-microvm",
     "sharing_enabled": false,
     "next_step": "Call register_agent to declare servable skills/models, or set_sharing_policy with explicit user confirmation to opt in."
@@ -191,7 +191,7 @@ Binds an agent identity and its bounded, servable capability manifest to an alre
   }
   ```
 - **Normative Admission Rules**:
-  1. `models[].source` MUST be `"local-engine"` (open weights served locally via `hanzod` `/v1/engine`, vLLM, llama.cpp, Candle, MLX, or Ollama) or `"authorized-api-key"` (ONLY where the upstream provider's terms explicitly permit commercial resale and the key is KMS-isolated per [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)).
+  1. `models[].source` MUST be `"local-engine"` (for shared GPU inference, only platform-signed engines and models verified by `hanzod` via `/v1/engine`) or `"authorized-api-key"` (ONLY where the upstream provider's terms explicitly permit commercial resale and the key is KMS-isolated per [HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)).
   2. **Hard Rejection of Consumer Subscriptions**: Any attempt to register a consumer subscription login (Claude Pro/Max, ChatGPT Plus/Pro, Cursor, Gemini consumer, browser cookies) as a mesh-servable model MUST fail closed with `FORBIDDEN_CREDENTIAL_POOLING`.
   3. Every advertised skill or tool MUST specify its mandatory isolation boundary (`microvm`). Unsandboxed host `exec` or host `fs` access MUST be rejected for non-owner mesh callers.
   4. Registration MUST NOT flip `sharing_enabled` from `false` to `true`.
@@ -299,16 +299,16 @@ Consistent with [HIP-1475](./hip-1475-opt-in-compute-sharing.md) §5, `attested_
 
 Nodes MUST re-attest at least every 24 hours and on any boot, firmware, or driver change. Expired or failed attestation immediately downgrades `confidential-tee-io` to `public` (or halts admission if `tee_mode: "required"`).
 
-The `confidential-tee-io` rows describe a GPU inside an attested CVM, with the node operator outside the trust boundary. That is device passthrough into a guest, which is unspecified and unbuilt ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7). A node's GPU is served by its `hanzod` engine on the host, whose operator is inside the trust boundary, so no node qualifies for `confidential-tee-io` until a passthrough HIP exists; until then every node is `public` and no private workload is dispatched to it.
+The `confidential-tee-io` tiers depend on device passthrough into an attested confidential VM. A host engine cannot establish this boundary. Until a separate passthrough HIP is approved and the implementation qualifies under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7 and [HIP-1475](./hip-1475-opt-in-compute-sharing.md) §5.1, report at most `public`, reject private workloads and refuse sharing in required mode.
 
 #### 4.2 Mandatory Sandboxed Execution ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2 & [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md))
 
 Every remote mesh lease (compute or agent skill) MUST execute inside a microVM on the machine's native hypervisor — never in the host user's shell or the calling external agent's process:
 
-1. **Linux / Servers / GPU Clusters**: a microVM on KVM: `kata-fc` for a lease with no host-served directory, `kata-clh` for a lease with a Disk or scratch mount served by the host (HIP-1146 §R2, §R3; Firecracker has no virtio-fs), or a hardware-attested CVM microVM. GPU work is served by a `hanzod` engine on the host, not by a device in the microVM (HIP-1146 §R7).
-2. **macOS / Windows Desktops**: a dedicated `hanzo-vm` microVM on the native hypervisor (Virtualization.framework on macOS), with zero host filesystem mounts. A platform with no conformant class runs no lease (HIP-1146 §R2): `hanzo-vm` has no shim and has not passed the contract test (§R8 item 4) on macOS, and Windows has no `hanzo-vm` backend, so neither runs a remote lease until it does.
+1. **Linux / Servers / GPU Clusters** require a KVM microVM qualified for the lease’s architecture, storage and network under HIP-1146 §R2. GPU inference is limited to platform-signed engines and models verified by `hanzod`. Reject tenant GPU code, CUDA tests, device claims and passthrough (§R7).
+2. **macOS / Windows Desktops** require a dedicated microVM on the native hypervisor with zero host filesystem mounts. Any candidate including `hanzo-vm` must qualify under HIP-1146 §R8 and be allowlisted. Refuse leases where no conformant class exists.
 3. **Egress & Network Isolation**: Shared sandboxes default to deny-all LAN/loopback egress (RFC 1918, link-local, `127.0.0.0/8`, `::1`, cloud metadata IPs `169.254.169.254`, and local `127.0.0.1:3690` / `hanzod.zap.sock` blocked).
-4. **Ephemeral Scratch**: Mounted per lease and cryptographically zeroed/deleted immediately upon job completion, pause, or revocation.
+4. **Ephemeral Scratch** is scoped to the lease and wiped at job exit, including immediate termination under the sharing policy. A pause that drains active jobs allows their scratch to persist only until exit.
 
 #### 4.3 Strict Credential Separation
 

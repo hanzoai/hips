@@ -53,13 +53,12 @@ jobs declared in `.hanzo/workflows/` of the repository that owns the work. A
 benchmark or eval that runs on a host outside the Factory's runner microVMs is not
 on the plane and its results MUST NOT be presented as Factory receipts.
 
-1.2. Placement is by `runs-on` labels. A label names a capability
-(`<org>-<os>-<arch>`, or a hardware class), never a host name, so capacity can
-move without editing workflows. A hardware class that needs a GPU in the runner,
-such as `gpu-nvfp4`, has no registered runner while device passthrough is
-unspecified (HIP-1146 §R7), so a job naming it fails unstarted. A job naming no
-registered label fails unstarted (existing forge behaviour) and MUST stay that
-way: a job that can never run must not hold a queue position.
+1.2. Placement uses `runs-on` capability labels such as `<org>-<os>-<arch>`
+or a hardware class. Labels MUST be independent of host names so capacity
+can move without editing workflows. A job with no eligible registered label
+MUST fail before entering the queue. For example, a class requiring GPU
+access in the runner (`gpu-nvfp4`) stays unregistered until isolated
+passthrough is specified and qualified under HIP-1146 §R7.
 
 1.3. **Priority.** When a runner asks for work (`POST /v1/runner/task`), the
 forge MUST offer the waiting job it is able to run with the highest class, and
@@ -130,8 +129,7 @@ and invalidates the pending one (HIP-1452 §5).
 | `platform.model.cutover` | SuperAdmin | the change of a default model route |
 | `factory.merge.unverified` | org admin of the repository's org | the merge of a pull request without a green Factory run |
 
-SuperAdmin is the IAM-validated `owner == "admin"` principal of the reserved
-org, and nothing else (no brand-org `isAdmin`). A SuperAdmin MAY decide an
+SuperAdmin requires the verified person account of HIP-0118 §3. A SuperAdmin MAY decide an
 `org_admin` kind. Today `/v1/auto` refuses a decider who is SuperAdmin but not
 an admin of the card's org; that predicate MUST be widened to this rule before
 the `factory.*` kinds are enabled.
