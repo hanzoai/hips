@@ -210,11 +210,11 @@ Bearer/Basic JWT, an IAM SSO session), but all transports MUST collapse to the s
 ### 8. Host access approval
 
 A workload runs in a microVM (HIP-1146 §R2). Host access (a `hostPath`,
-`hostNetwork`, `hostPID`, `hostIPC`, `hostPort`, `privileged`, added
-capabilities, a host device, or the `runc` runtime) is permitted only in a
-namespace that a SuperAdmin has approved, and only for what the approval names
-(HIP-1146 §R4, §R5). Two things are never approvable: a GPU or other accelerator
-(HIP-1146 §R7; GPU access is a `hanzod` engine) and a container runtime socket.
+`hostNetwork`, `hostPort`, `hostPID`, `hostIPC`, `privileged`, added capabilities,
+a host device, or the `runc` runtime) is permitted only in a namespace that a
+SuperAdmin has approved, and only for what the approval names (HIP-1146 §R4,
+§R5). Two things are never approvable: a GPU or other accelerator (HIP-1146 §R7)
+and a container runtime socket.
 
 §8 is specified and not yet enforced on any cluster; HIP-1146 "Implementation
 status" lists what is built. §1 to §7 are shipped.
@@ -226,55 +226,83 @@ status" lists what is built. §1 to §7 are shipped.
    `owner` claim is `admin` into the single group `hanzo:superadmin`, passes no
    other group of the token through, and refuses a user or group name that begins
    with `system:`. Admission reads that group, not a user name and not
-   membership of the `admin` org.
-2. An approval is recorded on the namespace:
+   membership of the `admin` org. No subject is granted `impersonate` on users,
+   groups or ServiceAccounts, because impersonating `hanzo:superadmin` is being a
+   SuperAdmin. The admission policy, its binding and the webhook configuration
+   are edited only by a SuperAdmin, and each edit is an audit event; the live
+   audit reports every `impersonate` grant and every policy, binding, webhook
+   configuration or RuntimeClass that differs from the deployment repository
+   (HIP-1146 §R8 item 3).
+2. An approval is recorded on the namespace as two records. The **host access**
+   record:
 
    | Key | Value |
    |---|---|
    | label `hanzo.ai/host-runtime` | `approved` |
-   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: the runtime class names, the features, the ServiceAccounts and the `hostPath` prefixes, item 5 |
+   | annotation `hanzo.ai/host-runtime-permits` | what the approval allows: `runc`, the features, the ServiceAccounts and the `hostPath` prefixes, item 5 |
+   | annotation `hanzo.ai/host-runtime-images` | the image digests the namespace's containers may use, `name@sha256:...`, comma-separated |
    | annotation `hanzo.ai/host-runtime-reason` | why the workload cannot run in a microVM |
    | annotation `hanzo.ai/host-runtime-approver` | the approver's IAM name |
    | annotation `hanzo.ai/host-runtime-expires` | an RFC 3339 time, at most 30 days after the approval is written |
 
+   The **root** record carries the same keys under the prefix
+   `hanzo.ai/host-runtime-root` (the label `hanzo.ai/host-runtime-root`, and the
+   annotations `-permits`, `-images`, `-reason`, `-approver` and `-expires` on that
+   prefix), plus the annotation `hanzo.ai/host-runtime-root-nodes`, the nodes it
+   covers. Its approver is a different SuperAdmin from the host access record's.
 3. Admission MUST reject any create or update of these keys except by a
    SuperAdmin identity. A delete is allowed to a SuperAdmin and to the operator.
    The operator's ServiceAccount has no other write path to an approval: it
    cannot create one, change a value, or extend an expiry. The namespace's own
-   owner and org admins are rejected.
+   owner and org admins are rejected. In an approved namespace only a SuperAdmin
+   and the operator may write a workload, a ServiceAccount, a Role or a
+   RoleBinding, and no one else holds those verbs (HIP-1146 §R4 item 2).
 4. Every approval is an entry in the approvals register in the deployment
    repository, with the same fields. An entry is merged with a SuperAdmin's
    approval, and that SuperAdmin then writes the namespace's label and
    annotations under their own IAM identity, which is what records the approver.
    The live audit reports an approved namespace that is not in the register, and
    a register entry whose namespace is not labelled.
-5. A permit is per runtime class, per feature, per ServiceAccount and per
-   `hostPath` prefix, never blanket:
+5. A permit is per runtime class, per feature, per ServiceAccount, per image and
+   per `hostPath` prefix, never blanket:
    - **Classes.** `runc` is the only class an approval can name besides the
      allowlist; an empty `runtimeClassName` stays rejected.
-   - **Features**, from this closed list: `hostNetwork`, `hostPID`, `hostIPC`,
-     `hostPort`, `hostPath`, `hostDevice`, `privileged`,
-     `allowPrivilegeEscalation`, `capabilities`. A GPU claim and a container
-     runtime socket are not on it.
+   - **Features.** Host access record: `hostNetwork`, `hostPort`, `hostPath`.
+     Root record: `privileged`, `allowPrivilegeEscalation`, `capabilities`,
+     `hostPID`, `hostIPC`, `hostDevice`, which make a pod the node's root and so
+     are their own approval, on nodes that hold no accelerator. A GPU claim and a
+     container runtime socket are on neither list.
    - **ServiceAccounts.** The named ServiceAccounts only. A pod under any other
      ServiceAccount of the namespace, `default` included, gets none of it.
-   - **`hostPath` prefixes.** Absolute prefixes, none of which may equal, contain
-     or sit under the fixed deny-list of HIP-1146 §R4 item 3 (container runtime
-     sockets and state, `/proc`, the kubelet's directories, the k3s server's
-     manifests and auto-deploy directory, `/var/lib/rancher`).
+   - **Images.** Digests only. A pod with any other image is rejected, and so is a
+     change to a workload's image, command or args by any subject but a
+     SuperAdmin or the operator.
+   - **`hostPath` prefixes.** Read-only unless named writable, root-owned, and
+     none may equal, contain or sit under the fixed deny-list of HIP-1146 §R4
+     item 3 (container runtime sockets and state, `/proc`, `/sys`, `/dev`, the
+     kubelet's directories, the k3s server's manifests and auto-deploy directory,
+     `/var/lib/rancher`, `/opt/kata`, `/etc/kata-containers`, `/etc/containerd`,
+     `/usr`, `/etc/systemd`, `/etc/cron*`, `/root`, `/boot`). A CSI node plugin is
+     a named approval of its driver and image digest with only its own directories
+     (HIP-1146 §R4 item 6).
    - **Subresources.** In an approved namespace admission rejects `pods/exec`,
      `pods/attach`, `pods/portforward` and ephemeral containers for every
      subject.
-6. **Expiry is enforced by admission.** An approval lasts at most 30 days.
-   Admission rejects the create or update of any workload in a namespace whose
-   `hanzo.ai/host-runtime-expires` has passed, is absent or does not parse, and
-   rejects a write of an `expires` more than 30 days ahead. The live audit evicts
-   every workload still running past it. The operator removing the label is
-   housekeeping, not the control. A renewal is a new approval.
+6. **Expiry needs a clock, and a ValidatingAdmissionPolicy has none.** An approval
+   lasts at most 30 days. The validating webhook `hanzo-host-approval` (HIP-1146
+   §R5 item 4) runs in the namespace `hanzo-admission` on a microVM class with
+   `failurePolicy: Fail`. It rejects a write of an `expires` more than 30 days
+   ahead, and rejects the create or update of any workload in a namespace whose
+   `hanzo.ai/host-runtime-expires` (or `-root-expires`) has passed, is absent or
+   does not parse. When it cannot answer, new approvals and new workloads in
+   approved namespaces are rejected; the removal of an approval is not gated by it.
+   The live audit evicts every workload still running past `expires`. The
+   operator removing the label is housekeeping, not the control. A renewal is a
+   new approval.
 7. Every approval, denial and expiry is an audit event with the approver's IAM
    subject and org, the namespace, the permits and the reason.
-8. The `runc` approval shows the warning of HIP-1146 §R5 to the approver before
-   it is given.
+8. The `runc` approval, and the root approval, show the warning of HIP-1146 §R5 to
+   the approver before it is given.
 
 ## Security Considerations
 

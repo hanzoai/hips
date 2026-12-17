@@ -75,7 +75,8 @@ served by whichever stranger the CNI handed that address to
 (`apps/sandbox/sandbox.go:38-46`). Names are minted per sandbox and never
 reused. There is no pool: a sandbox is created for a lease and deleted at its
 end; the reaper (every minute) ends expired leases and sleeps sandboxes idle
-past an hour, and its orphan sweep deletes by name+UID precondition only what
+past an hour on a class that declares pause or snapshot (§R3), ending them on any
+other, and its orphan sweep deletes by name+UID precondition only what
 carries the sandbox label inside the bound namespace, aborting whole when any
 store is unreadable.
 
@@ -91,26 +92,24 @@ runtime rule for every workload on the platform, not only sandboxes.
 
 ### Implementation status
 
-This HIP is Draft because the runtime rule is not yet in force. What exists and
-what does not:
+This HIP is Draft because the runtime rule is not yet in force. What exists, and
+what is required and not yet built:
 
 - Built: the `/v1/sandbox` primitive in `hanzoai/cloud` `apps/sandbox`: the
   per-org store, leases, the exec channel, the reaper and the credential
   exchange.
-- Not built: the launcher (`apps/sandbox/runtime.go`) defaults to the `visor`
-  class, which is gVisor and shares the host kernel. It does not write `kata-fc`
-  and does not refuse an empty class.
-- Not built: a class named for a VMM is not yet run by that VMM. Kata derives its
-  configuration from the name its shim was started as, and the installed shim is
-  one symlink with no `KATA_CONF_FILE`, so `kata-fc` resolves to QEMU. Each class
-  needs its own shim wrapper that sets the configuration for its VMM (§R2).
-- Not built: enforcement. The admission policy, the manifest lint, the node
-  installer and the live audit (§R8) are a change under review in the deployment
-  repository and are applied to no cluster.
+- Not built: a launcher that writes `kata-fc` or `kata-clh` into the pod spec,
+  chooses between them by whether the lease holds a host-served directory, and
+  refuses an empty class (§R2 item 3).
+- Not built: a shim wrapper per class that sets the configuration of that class's
+  VMM, so the VMM a class names is the VMM that runs (§R2 item 2).
+- Not built: the enforcement of §R8: the admission policy, the expiry webhook,
+  the manifest lint, the node installer and the live audit.
 - Not built: the operator controller that removes expired approvals (HIP-0118
   §8), the API server's mapping of an IAM token to `hanzo:superadmin`, and the
   runc warning on the CLI and console surfaces (§R5).
-- Not built: a RuntimeClass for `hanzo-vm`; `hanzoai/vm` has no containerd shim.
+- Not built: a containerd shim and RuntimeClass for `hanzo-vm`.
+- Not built: the contract test of §R8 item 4, for any class.
 - Not measured: every cell of §R9.
 
 ### Tenancy and credentials
@@ -169,18 +168,28 @@ the mesh (HIP-1475). No workload runs on the host kernel.
 
 A single-owner guest node is exempt from §R2, §R4 and §R5 inside the guest: the
 microVM is the boundary, and the one owner is the only party it separates the
-host from. The exemption ends the moment the guest schedules a workload of a
-second owner; that node is a node of this section like any other. The exemption
-covers the guest's interior only: the VMM process that runs the guest is a host
-process, one of those §R6 names.
+host from. The exemption holds only while the node's control plane has exactly
+one IAM owner and the node is registered with no other owner's cluster, no fleet
+(HIP-0121) and no share pool (HIP-1475). It ends before any second owner's
+workload can be scheduled, not when one arrives: enabling sharing, attaching the
+node to a fleet or joining it to another owner's cluster is refused until the node
+has been rebuilt as a node of this section, with its classes installed and
+passed. The exemption covers the guest's interior only: the VMM process that runs
+the guest is a host process, one of those §R6 names.
 
 ### R2. The allowlist
 
 1. The allowlist is one setting per platform, `runtimeClasses`: an ordered list
-   of RuntimeClass names for the nodes of one host OS family, each with the
-   handler it is pinned to (item 2). The admission policy, the sandbox launcher,
-   the operator and the CLI read it from one place. The microVM is always
-   provided by the host OS's native hypervisor.
+   of entries for the nodes of one host OS family. An entry is a record in the
+   deployment repository, and it pins the chain from name to hypervisor: the
+   RuntimeClass name, the containerd `handler` it resolves to, the VMM that
+   handler's configuration names, whether the class serves a host directory, and
+   which optional operations of §R3 it declares. The admission policy, the sandbox
+   launcher, the operator, the audit and the contract test read the entries from
+   one place. The list is a preference order: a lease takes the first entry that
+   suits it and is available, and falls back only to another entry of the list,
+   never to a class outside it. The microVM is always provided by the host OS's
+   native hypervisor.
 
    | Platform | Native hypervisor | `runtimeClasses` | Developer guest (`hanzo-vm`, not on any list) |
    |---|---|---|---|
@@ -197,8 +206,8 @@ process, one of those §R6 names.
    | `kata-fc` | Firecracker | no: Firecracker has no virtio-fs | ephemeral CI, builds and sandboxes: every workload that holds no volume and no Disk |
    | `kata-clh` | Cloud Hypervisor | yes: virtio-fs | every workload that holds a volume or a Disk lease (§R3) |
 
-   Kata's Dragonball VMM joins the list as a further class only after §R9
-   measures it against these two. A class is conformant on a platform only once
+   Kata's Dragonball VMM, or any other candidate, joins the list as a further
+   class only after §R9 measures it against these two. A class is conformant on a platform only once
    it passes the contract test of §R8 item 4 there, and that test establishes
    which VMM the class started, not what the class is called.
 
@@ -214,23 +223,31 @@ process, one of those §R6 names.
    platform, and a Linux node whose classes have not yet passed runs none either.
    There is no default runtime to fall back to.
 2. A class name is not a control. A RuntimeClass object is accepted only when its
-   name is on the list and its `handler` is the one the list pins to that name:
+   name is on the list and its `handler` is the one that entry pins to that name:
    handler `kata-fc`, which containerd resolves to the Kata shim whose
    configuration names Firecracker, and handler `kata-clh`, whose configuration
-   names Cloud Hypervisor. Creating, updating or deleting a RuntimeClass is
+   names Cloud Hypervisor. Every such configuration sets
+   `privileged_without_host_devices = true` (§R4 item 5). Creating, updating or deleting a RuntimeClass is
    admission-controlled and permitted only to a SuperAdmin and to the operator
    applying a list entry. The live audit (§R8 item 3) compares each sandbox's
    class with the shim and the VMM process actually running for it.
 3. Every workload MUST set `runtimeClassName` to a member of the list. A pod with
    an empty or absent `runtimeClassName` MUST be rejected. Nothing defaults it:
    no mutating webhook, no chart default, no admission rule fills it in. A
-   workload that mounts a host-served directory (a Disk, a volume-backed
-   PersistentVolumeClaim, a virtio-fs share) MUST name a class that serves one
-   (`kata-clh`); admission rejects that mount under `kata-fc`, and no volume is
-   ever replaced by memory the guest discards. The launcher writes the class into
-   the pod spec it builds; when a lease names none and holds no volume or Disk it
-   writes `kata-fc`, and when it holds one it writes `kata-clh`. A caller may
-   request a class from the list, and the answer names the class it got.
+   host-served directory is one the host serves into the guest over a shared
+   filesystem: a Disk lease, a `hostPath`, a PersistentVolumeClaim backed by a
+   filesystem on the node, a virtio-fs share. ConfigMap, Secret, downward API,
+   projected and `emptyDir` volumes are not: the guest holds their content in its
+   own memory and disk and discards it with the guest, so they run on `kata-fc`.
+   A workload that mounts a host-served directory MUST name a class that serves
+   one (`kata-clh`); admission rejects that mount under `kata-fc`, and no volume
+   is ever replaced by memory the guest discards. The launcher writes the class
+   into the pod spec it builds: for a lease that holds no host-served directory
+   the first entry of the list, `kata-fc`, and for one that holds one the first
+   entry that serves a directory, `kata-clh`; when that entry is unavailable it
+   takes the next entry that suits, and when none does it refuses the lease. A
+   caller may request a class from the list, and the answer names the class it
+   got.
 4. Every class on the list MUST declare `overhead` for the guest and a
    `scheduling` node selector that matches only nodes whose native hypervisor is
    available. A node without it runs no workload.
@@ -243,17 +260,34 @@ process, one of those §R6 names.
 
 ### R3. The runtime contract
 
-A runtime class implements the same operations with the same meaning. The
-implementation behind the class is not part of the contract.
+A runtime class implements every mandatory operation with the same meaning and
+declares in its allowlist entry (§R2 item 1) which optional operations it
+implements. The implementation behind the class is not part of the contract.
+
+**Mandatory**
 
 | Operation | Requirement |
 |---|---|
 | start | Boot the guest from an image and a shape (vCPUs, memory, disk) and return when the guest agent answers the first command. |
 | stop | Terminate the guest, release its memory and devices, and discard the writable disk unless a checkpoint was requested. Idempotent. |
+| isolation | One guest per pod sandbox, with its own kernel and memory. Concurrent guests cannot reach each other's vsock, agent channel or memory. A guest is handed no host device node, a privileged container included (§R4 item 5). |
+| policy | Per tenant, enforced on the host side of the boundary: network egress allowlist (default none), mounts (read-only by default), secrets as placeholders substituted by a host-side proxy, CPU, memory and disk caps, lifetime. |
+| boot record | Report what booted, read from the host side: the VMM binary and its configuration, the guest kernel and its command line, the root image digest, and the shape. |
+
+**Optional, declared per class**
+
+| Operation | Requirement |
+|---|---|
 | pause, resume | Freeze the guest's vCPUs with memory preserved; a paused guest uses no CPU. Resume continues the guest from the same state. |
 | snapshot, restore | Write guest memory and device state to a snapshot taken while paused, and boot from it. A snapshot is sealed by a Cipher the caller supplies (HIP-1342 §3) before it leaves the node, and a restore refuses one that fails authentication. A restore under a different VMM build or CPU architecture MUST fail with an error that names both. |
-| policy | Per tenant, enforced on the host side of the boundary: network egress allowlist (default none), mounts (read-only by default), secrets as placeholders substituted by a host-side proxy, CPU, memory and disk caps, lifetime. |
-| measurement | Report one SHA-384 extend-only register over the kernel, its command line, the root image and the shape, so the same inputs give the same digest on every host (`hanzo-vm measure`). |
+| measurement register | Report one SHA-384 extend-only register over the kernel, its command line, the root image and the shape, so the same inputs give the same digest on every host (`hanzo-vm measure`). |
+
+A class refuses an optional operation it does not declare, with an error that
+names the operation as unsupported; nothing emulates it. Sandbox sleep and
+resume, the reaper's idle sleep, need pause or snapshot: the launcher offers them
+only on a class that declares one, and on any other class it ends an idle sandbox.
+Kata exposes none of the optional operations through the container runtime
+interface, so `kata-fc` and `kata-clh` declare none of them.
 
 Each microVM's VMM process runs as an unprivileged user in its own mount, PID
 and network namespace, under cgroup limits and a seccomp filter that admits only
@@ -270,10 +304,11 @@ privilege to mount.
 An `fsync`, `fdatasync`, `msync` with `MS_SYNC` or `syncfs` in the guest returns
 only after the Disk's daemon has acknowledged the corresponding sync (HIP-1342
 §8). A Disk is attached read-write to at most one microVM at a time, under the
-Round its caller holds. To suspend, the caller stops the writers, delivers the
-acknowledged writes to the host mount, and detaches the Disk (HIP-1342 §6, §8);
-to resume, it attaches the Disk at a higher Round and then restores. The
-restored guest's filesystem is re-attached and is never carried in the snapshot.
+Round its caller holds. On a class that declares snapshot, to suspend, the caller
+stops the writers, delivers the acknowledged writes to the host mount, and
+detaches the Disk (HIP-1342 §6, §8); to resume, it attaches the Disk at a higher
+Round and then restores. The restored guest's filesystem is re-attached and is
+never carried in the snapshot.
 
 **Confinement independent of the harness.** An agent harness requests effects; it
 does not grant its own authority. A shell command, a native browser or computer
@@ -310,52 +345,95 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
 ### R4. Host features
 
 1. A workload MUST NOT use `hostPath` volumes, `hostNetwork`, `hostPID`,
-   `hostIPC`, `hostPort`, `privileged: true`, `allowPrivilegeEscalation`, added
-   capabilities, a mounted container runtime socket (docker, containerd, CRI-O),
-   a host device, or a GPU or other accelerator resource (§R7).
+   `hostIPC`, `hostPort`, a host device, a mounted container runtime socket
+   (docker, containerd, CRI-O), or a GPU or other accelerator resource (§R7); and,
+   on `runc`, `privileged: true`, `allowPrivilegeEscalation` or added
+   capabilities.
 2. The exception is a namespace with a SuperAdmin approval (HIP-0118 §8), and
    only for what the approval names. System components that cannot run in a
    microVM, such as the CNI and node agents, are approved namespaces like any
-   other. An approval is bound four ways, and admission enforces each:
-   - **ServiceAccounts.** It names the ServiceAccounts, by name, that may use it.
-     A pod running as any other ServiceAccount in the namespace, `default`
+   other. An approval is two records, and admission enforces each:
+   - **Host access** (label `hanzo.ai/host-runtime`). It names `runc` and any of
+     the features `hostNetwork`, `hostPort` and `hostPath`.
+   - **Root** (label `hanzo.ai/host-runtime-root`). It names any of the features
+     `privileged`, `allowPrivilegeEscalation`, `capabilities`, `hostPID`,
+     `hostIPC` and `hostDevice`. A pod with one of these is the node's root
+     whatever else the approval says, and no `hostPath` deny-list bounds it. So it
+     is its own approval, gated like `runc` (§R5): a different SuperAdmin from
+     the one who gave the host-access record, its own reason and expiry, the
+     warning of §R5 item 3 shown first, and the nodes it covers named, none of
+     which holds an accelerator (§R7). A root feature in a namespace without the
+     root record is rejected, and neither record grants the other's features.
+
+   Both records are bound five ways, and admission enforces each:
+   - **ServiceAccounts.** The record names the ServiceAccounts, by name, that may
+     use it. A pod running as any other ServiceAccount in the namespace, `default`
      included, gets no host feature and no `runc`: it is a microVM workload like
      any other.
-   - **Features.** It names features from this closed list and no other:
-     `hostNetwork`, `hostPID`, `hostIPC`, `hostPort`, `hostPath`, `hostDevice`,
-     `privileged`, `allowPrivilegeEscalation`, `capabilities`. A container
-     runtime socket and a GPU or other accelerator are not on it, so no approval
-     permits either.
-   - **hostPath prefixes.** `hostPath` is permitted only with the absolute path
-     prefixes the approval names, and a volume's path, after removing `.` and
-     `..` segments, must equal or sit under one of them. A prefix is refused if
-     it equals, contains or sits under an entry of the deny-list below.
-   - **Subresources.** In an approved namespace admission rejects
-     `pods/exec`, `pods/attach`, `pods/portforward` and ephemeral containers for
-     every subject. A shell into a pod that holds a host feature is the takeover
-     the approval exists to exclude.
-3. **The hostPath deny-list** is fixed by this HIP and changed only by amending
-   it. No approval permits an entry:
+   - **Features.** From the two lists above and no other. A container runtime
+     socket and a GPU or other accelerator are on neither, so no approval permits
+     either.
+   - **Writers.** Only a SuperAdmin and the operator may create, update or patch
+     a Pod, Deployment, StatefulSet, DaemonSet, ReplicaSet, Job or CronJob, a
+     ServiceAccount, Role or RoleBinding, or create `serviceaccounts/token`, in an
+     approved namespace, and RBAC grants no one else those verbs. Naming a
+     permitted ServiceAccount is not enough to use it: the namespace's own owner
+     and org admins are rejected like anyone else. The controllers that expand a
+     workload into pods add nothing to what they were given.
+   - **Images.** The record pins every container image, init and ephemeral
+     containers included, by digest (`name@sha256:...`). Admission rejects a pod
+     with any image outside that list, and rejects a change to the `image`,
+     `command` or `args` of a workload in the namespace by any subject but a
+     SuperAdmin or the operator.
+   - **Subresources.** In an approved namespace admission rejects `pods/exec`,
+     `pods/attach`, `pods/portforward` and ephemeral containers for every
+     subject. A shell into a pod that holds a host feature is the takeover the
+     approval exists to exclude.
+3. **hostPath.** A `hostPath` volume is read-only. The exception is a writable
+   prefix the record names that no other pod can write. Every prefix the record
+   names is a directory owned by root and writable by no pod but the one a
+   writable prefix is named for, holding no symlink that leaves it: the kubelet
+   follows symlinks when it mounts a path, so a prefix a pod can write can be
+   turned into a link to a denied path. A volume's path, after removing `.` and
+   `..` segments, must equal or sit under a prefix the record names, and a
+   prefix is refused if it equals, contains or sits under an entry of this
+   deny-list, which is fixed by this HIP and changed only by amending it:
    - container runtime sockets and runtime state: `/run/containerd`,
      `/var/run/containerd`, `/run/crio`, `/var/run/crio`, `/run/docker.sock`,
      `/var/run/docker.sock`, `/run/k3s`, `/var/lib/containerd`, `/var/lib/docker`;
    - `/proc`, because `/proc/<pid>/root` is the root filesystem of that process;
-   - the kubelet's directories, `/var/lib/kubelet` and `/etc/kubernetes`, except
-     that the approval of a CSI node plugin may permit
-     `/var/lib/kubelet/plugins`, `/var/lib/kubelet/plugins_registry` and
-     `/var/lib/kubelet/pods`;
+     `/sys`; and `/dev`, which holds every device node;
+   - the kubelet's directories, `/var/lib/kubelet` and `/etc/kubernetes`;
    - the k3s server's manifests and auto-deploy directory,
      `/var/lib/rancher/k3s/server/manifests`, whose files are applied to the
      cluster as its administrator, and the static pod path,
      `/var/lib/rancher/k3s/agent/pod-manifests`;
    - `/var/lib/rancher` and `/etc/rancher`, which hold the server token and the
-     cluster's kubeconfigs.
+     cluster's kubeconfigs;
+   - the host's runtime, code and scheduled work: `/opt/kata`,
+     `/etc/kata-containers`, `/etc/containerd`, `/usr`, `/etc/systemd`,
+     `/etc/cron*`, `/root` and `/boot`.
 
-   Because a prefix that contains an entry is refused, `/`, `/etc`, `/run`, `/var`
-   and `/var/lib` are refused too.
+   Because a prefix that contains an entry is refused, `/`, `/etc`, `/opt`,
+   `/run`, `/var` and `/var/lib` are refused too.
 4. Static pods bypass admission. The kubelet's static pod path MUST be empty on
    every node, and the live audit (§R8) reads the container runtime directly, not
    only the Kubernetes API.
+5. **Privileged inside a guest.** On a class on the list, `privileged: true`,
+   `allowPrivilegeEscalation` and added capabilities act on the guest kernel
+   only. They are not host features, and BuildKit and Docker-in-Docker run so in
+   any namespace. Every class on the list is configured with
+   `privileged_without_host_devices = true`, so a privileged container in the
+   guest is handed none of the host's device nodes, and the contract test (§R8
+   item 4) checks it. On `runc` the same three are root features (item 2).
+6. **A CSI node plugin** is a named approval, not a free-form feature. It names
+   the CSI driver and the plugin's image digest, and its `hostPath` prefixes are
+   only `/var/lib/kubelet/plugins/<driver name>`, the plugin's own socket
+   directory, and `/var/lib/kubelet/plugins_registry`, where it registers. It
+   never includes `/var/lib/kubelet/pods`, which holds every pod's projected
+   ServiceAccount tokens and Secret volumes. A node plugin that cannot publish a
+   volume without that directory has no approvable form until the kubelet's
+   publish path is narrowed to the one volume.
 
 ### R5. Enabling runc, and the warning
 
@@ -363,13 +441,14 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
    allowlist, and a class that is not on the allowlist is rejected unless this
    section enables it. No approval permits any other shared-kernel runtime, and
    admission rejects every class but `runc` that is not on the allowlist.
-2. `runc` is enabled for a namespace, never for a cluster, and takes three keys:
-   the namespace's approval permits `runc` (HIP-0118 §8), the pod runs as a
-   ServiceAccount that approval names (§R4 item 2), and the pod names
+2. `runc` is enabled for a namespace, never for a cluster, and takes four keys:
+   the namespace's host-access record permits `runc` (HIP-0118 §8), the pod runs
+   as a ServiceAccount that record names, every image of the pod is one the
+   record pins by digest (§R4 item 2), and the pod names
    `runtimeClassName: runc`. No one key is enough, and an empty
    `runtimeClassName` stays rejected in an approved namespace.
 3. **The warning.** Every surface that offers, requests, approves or denies
-   `runc` shows this text, unchanged:
+   `runc`, or a root feature, shows this text, unchanged:
 
    > Enabling runc runs this workload on the host kernel. A container escape gives the workload control of the node and every tenant on it. Enable it only for system components that cannot run in a microVM, in a namespace approved by a SuperAdmin.
 
@@ -377,13 +456,21 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
    approval, the admission denial message and the public docs. They quote this
    block and do not reword it.
 4. **Expiry.** An approval ends at the time in its `expires` annotation, and it
-   lasts at most 30 days from the day it is given; a longer one is rejected when
-   it is written. Admission rejects the create or update of any workload in a
-   namespace whose `expires` has passed, is absent or does not parse, comparing it
-   with the API server's clock. The operator removing the label is housekeeping
-   and is not the control. The live audit evicts every workload still running in
-   such a namespace and raises an alert. A renewal is a new approval with its own
-   reason.
+   lasts at most 30 days from the day it is written; a renewal is a new approval
+   with its own reason. A ValidatingAdmissionPolicy has no clock, so the clock is
+   a validating webhook, `hanzo-host-approval`. It runs as at least two replicas
+   on `kata-fc` in the namespace `hanzo-admission`, which is not an approved
+   namespace, with `failurePolicy: Fail`. It matches every write of an approval's
+   label and annotations and every create or update of a workload in a labelled
+   namespace, and it compares with its own clock. It rejects an approval whose
+   `expires` is more than 30 days ahead, and a workload whose namespace's
+   `expires` has passed, is absent or does not parse. When the webhook cannot
+   answer, the request is rejected: new approvals and new workloads in approved
+   namespaces fail closed, and no namespace without an approval is affected. It
+   does not gate the removal of an approval, which the policy decides, so an
+   approval can always be taken down. The live audit evicts every workload still
+   running past `expires` and raises an alert. The operator removing the label is
+   housekeeping and is not the control.
 5. Every enabling emits an audit event: the actor's IAM subject and org, the
    namespace, the workload, the permitted features, the reason and the approver.
 
@@ -423,19 +510,25 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
 ### R7. Inference and GPUs
 
 Inference runs inside `hanzod` (HIP-1414 §1.1), a host process under §R6, on the
-node's GPUs. It is not a microVM workload. GPU access is one thing: a `hanzod`
-engine. A workload that needs a model calls `hanzod` or `api.hanzo.ai`; a job
-that needs GPU compute, a CUDA test or a benchmark, is served by an engine, not
-by a device in its guest.
+node's GPUs. It is not a microVM workload. `hanzod` runs platform-signed engines
+and platform-signed models, and it runs no tenant-supplied code: tenant code on
+the host kernel and the GPU driver is the host-kernel exposure §R1 rules out. A
+workload that needs a model calls `hanzod` or `api.hanzo.ai`; a model call is a
+request to an engine, not code run on it.
+
+Tenant code that needs a GPU has no place to run: a CUDA kernel, a CUDA test, a
+benchmark, a training script, or a function that loads a framework onto a GPU. It
+has none until a device-passthrough HIP specifies a class that gives a guest a GPU
+and passes §R8 item 4. That HIP does not exist, and the passthrough is unbuilt.
 
 No pod and no microVM is given a GPU or any other accelerator: not a resource
 claim (`nvidia.com/gpu`, `amd.com/gpu`), not a device node (`/dev/nvidia*`,
 `/dev/dri`, `/dev/kfd`), not a device-plugin allocation, not a `hostDevice` or
-`hostPath` onto one. No approval permits it (§R4 item 2), and admission rejects
-it in an approved namespace as it does anywhere else. Device passthrough into a
-microVM, such as VFIO, is unspecified and unbuilt. Putting a GPU in a guest needs
-its own HIP and a pass of §R8 item 4 first. The paravirtual graphics device
-Virtualization.framework gives a macOS guest is a hypervisor device, not
+`hostPath` onto one. No approval permits it. That includes the root approval:
+`privileged`, `hostDevice` and a `/dev` mount hand a pod every device node of its
+node, so a root approval covers only nodes that hold no accelerator (§R4 item 2),
+and admission rejects it for a node that holds one. The paravirtual graphics
+device Virtualization.framework gives a macOS guest is a hypervisor device, not
 passthrough.
 
 ### R8. Conformance
@@ -445,9 +538,11 @@ failure of any one blocks a change. The contract test (item 4) gates the
 allowlist.
 
 1. **Admission.** A ValidatingAdmissionPolicy enforces §R2, §R4, §R5 and
-   HIP-0118 §8. It covers the RuntimeClass objects (name and pinned handler,
-   §R2 item 2) and every write of an approval's label and annotations. Its denial
-   message for `runc` is the warning of §R5.
+   HIP-0118 §8, except what needs a clock, which is the webhook of §R5 item 4. It
+   covers the RuntimeClass objects (name and pinned handler, §R2 item 2) and
+   every write of an approval's label and annotations. Its denial message for
+   `runc` is the warning of §R5. The policy, its binding and the webhook
+   configuration are edited only by a SuperAdmin, and each edit is an audit event.
 2. **Manifest lint.** The deployment repository's CI renders every manifest,
    chart and kustomization and applies the same rules to the rendered output, so
    a chart default cannot supply what admission would reject.
@@ -456,30 +551,37 @@ allowlist.
    no class or a class not on the allowlist, each host feature in use, each
    approval outside the register, and each process on a node outside §R6. For
    each sandbox it also reads the shim and the VMM process actually running and
-   reports one that is not the shim and VMM its class is pinned to. It evicts the
+   reports one that is not the shim and VMM its entry pins. It reports each grant
+   of `impersonate`, and each admission policy, binding, webhook configuration or
+   RuntimeClass that differs from the deployment repository. It evicts the
    workloads of an expired approval (§R5 item 4). A non-zero count raises an
    alert.
 4. **Contract test.** For each platform and class, a test exercises every
-   operation of §R3, the Disk rules where the class serves a host directory, and
-   the VMM confinement, including direct shell escape attempts, inherited
-   descriptors, subprocesses, cross-tenant access, and denied network and
-   credential use. It reads which VMM actually started, from the VMM process on
-   the node and the shim's configuration, and fails a class whose VMM is not the
-   one the allowlist names for it, whatever the class is called. On a class that
-   serves no host directory it checks that a Disk or volume mount is refused.
+   mandatory operation of §R3, each optional operation the class declares, the
+   Disk rules where the class serves a host directory, and the VMM confinement,
+   including direct shell escape attempts, inherited descriptors, subprocesses,
+   cross-tenant access, and denied network and credential use. It starts several
+   guests at once and checks that each pod sandbox has exactly one guest and that
+   no guest can reach another's vsock or agent channel. It starts a privileged
+   container and checks that the guest holds no host device node. It reads which
+   VMM actually started, from the VMM process on the node and the shim's
+   configuration, and fails a class whose VMM is not the one its entry names,
+   whatever the class is called. On a class that serves no host directory it
+   checks that a Disk or volume mount is refused, and on one that does not declare
+   an optional operation it checks that the operation is refused as unsupported.
    Two of its checks, on `kata-clh`: write and `fsync` 100 times in the guest,
    kill the Disk's daemon with SIGKILL the instant the last `fsync` returns,
-   remount, and find every acknowledged write (three consecutive passes); alter
-   one byte of a stored snapshot and see the restore refuse it. A class enters the
-   list for that platform on a pass; a platform is conformant once a class on its
-   list has passed.
+   remount, and find every acknowledged write (three consecutive passes). On a
+   class that declares snapshot: alter one byte of a stored snapshot and see the
+   restore refuse it. A class enters the list for that platform on a pass; a
+   platform is conformant once a class on its list has passed.
 
 ### R9. Measured
 
 Which VMM serves which class is a measurement. On Linux the candidates are
-`kata-fc`, `kata-clh` and Kata's Dragonball VMM; on macOS and Windows, `hanzo-vm`.
-This section holds the method and the results; a cell is `—` until it is
-measured.
+`kata-fc`, `kata-clh`, Kata's Dragonball VMM and `hanzo-vm`; on macOS and
+Windows, `hanzo-vm`. This section holds the method and the results; a cell is `—`
+until it is measured, and `n/a` where the class has no such operation.
 
 **Platforms.** Linux arm64 (KVM); Linux x86_64 (KVM); macOS on Apple Silicon
 (Apple Virtualization.framework); Windows (the native hypervisor), a baseline
@@ -487,8 +589,9 @@ and a gap. On each platform an implementation runs on that platform's native
 hypervisor. Where an implementation has no backend there the cell reads `n/a`:
 the Kata VMMs have none on macOS or Windows, and `hanzo-vm` has none on Windows
 today. The Windows table carries a column for a Linux guest on Hyper-V, as the
-baseline the missing backend is measured against. `hanzo-vm` is not measured on
-Linux: it has no cluster shim and is the developer runtime (§R2 item 1).
+baseline the missing backend is measured against. `hanzo-vm` is a candidate with
+no cluster shim, and it is not qualified on any platform (§R2 item 1); its Linux
+columns stay `—` until it has one.
 
 **Method.**
 
@@ -520,9 +623,10 @@ Linux: it has no cluster shim and is the developer runtime (§R2 item 1).
    date. Raw samples are published with the table.
 
 **Verdict rule.** On Linux, `kata-fc` serves workloads that hold no host directory
-and `kata-clh` serves those that do (§R2 item 1). Dragonball joins the list, as a
-further class or in place of one, only when for that role its median cold boot
-and median snapshot restore are lower than the incumbent's, its idle memory,
+and `kata-clh` serves those that do (§R2 item 1). Any candidate, Dragonball,
+`hanzo-vm` or another, joins the list, as a further class or in place of one,
+only when for that role its median cold boot is lower than the incumbent's, its
+median snapshot restore is lower where both declare snapshot, its idle memory,
 density and filesystem results are each better than or within 10% of it, and it
 passes §R8 item 4. On macOS and Windows only `hanzo-vm` can have a backend, so it
 is the list once it has a shim and passes.
@@ -531,27 +635,27 @@ is the list once it has a shim and passes.
 
 Linux arm64 (KVM)
 
-| Metric | Unit | kata-fc | kata-clh | Dragonball |
-|---|---|---|---|---|
-| Cold boot to first command, cold cache | ms | — | — | — |
-| Cold boot to first command, warm cache | ms | — | — | — |
-| Snapshot restore | ms | — | — | — |
-| Pause / resume | ms | — | — | — |
-| Idle memory | MiB | — | — | — |
-| Density | microVMs | — | — | — |
-| Filesystem workload | MiB/s, IOPS | — | — | — |
+| Metric | Unit | kata-fc | kata-clh | Dragonball | hanzo-vm |
+|---|---|---|---|---|---|
+| Cold boot to first command, cold cache | ms | — | — | — | — |
+| Cold boot to first command, warm cache | ms | — | — | — | — |
+| Snapshot restore | ms | n/a | n/a | — | — |
+| Pause / resume | ms | n/a | n/a | — | — |
+| Idle memory | MiB | — | — | — | — |
+| Density | microVMs | — | — | — | — |
+| Filesystem workload | MiB/s, IOPS | — | — | — | — |
 
 Linux x86_64 (KVM)
 
-| Metric | Unit | kata-fc | kata-clh | Dragonball |
-|---|---|---|---|---|
-| Cold boot to first command, cold cache | ms | — | — | — |
-| Cold boot to first command, warm cache | ms | — | — | — |
-| Snapshot restore | ms | — | — | — |
-| Pause / resume | ms | — | — | — |
-| Idle memory | MiB | — | — | — |
-| Density | microVMs | — | — | — |
-| Filesystem workload | MiB/s, IOPS | — | — | — |
+| Metric | Unit | kata-fc | kata-clh | Dragonball | hanzo-vm |
+|---|---|---|---|---|---|
+| Cold boot to first command, cold cache | ms | — | — | — | — |
+| Cold boot to first command, warm cache | ms | — | — | — | — |
+| Snapshot restore | ms | n/a | n/a | — | — |
+| Pause / resume | ms | n/a | n/a | — | — |
+| Idle memory | MiB | — | — | — | — |
+| Density | microVMs | — | — | — | — |
+| Filesystem workload | MiB/s, IOPS | — | — | — | — |
 
 macOS, Apple Silicon (Virtualization.framework)
 
@@ -581,6 +685,7 @@ Windows (native hypervisor): baseline and gap
 
 1. Install the microVM classes on every node, each behind its own shim wrapper
    that sets its VMM's configuration, and pass the contract test (§R8 item 4).
+   Install the expiry webhook (§R5 item 4) before any approval is written.
 2. Run the live audit in report mode. Every workload it reports either moves to
    a class on the list or gets an approval with a reason (HIP-0118 §8).
 3. Enable the admission policy with `failurePolicy: Fail`, then make the manifest
@@ -620,21 +725,30 @@ inside the pod, which is inside a microVM guest and not on the host kernel
 (closed by the exchange ceiling — the acting client cannot mint for reserved
 orgs, so even an operator's lease starts unprivileged); another tenant's pod (a
 stale IP in a row — closed by name-only addressing; a recycled name — closed by
-UID preconditions on delete); or the cluster itself (the namespace+label bound is a type no call site can
-construct half of, and its constructor refuses `kube-system`, `default`, `hanzo`
-and every `kube-*` namespace). The per-org file plus the org column is the read
+UID preconditions on delete); or the cluster itself (the namespace+label bound is a type no call site
+can construct half of, and its constructor refuses `kube-system`, `default`,
+`hanzo` and every `kube-*` namespace). The per-org file plus the org column is the read
 boundary; the missing ServiceAccount token is what makes the pod's inside worth
 less than its outside.
 
 The shared-kernel exception is the other attack surface. An approved namespace
 holds host features, so what an approval binds is what keeps a pod in it from
 becoming the node: the ServiceAccounts that may use it, a closed list of
-features, the `hostPath` prefixes against a fixed deny-list, no exec, attach,
-port-forward or ephemeral container, a term of at most 30 days that admission
-itself enforces, and a writer who is a SuperAdmin identified by the API server's
-own token mapping (§R4, §R5, HIP-0118 §8). A class name alone proves nothing: the
-RuntimeClass handler is pinned and the audit reads the VMM that runs (§R2 item 2,
+features, the only subjects who may write a workload there, the image digests,
+read-only `hostPath` prefixes against a fixed deny-list, no exec, attach,
+port-forward or ephemeral container, and a term of at most 30 days. The policy
+enforces everything but the term; the term is checked by the expiry webhook,
+because a policy has no clock, and it fails closed (§R5 item 4). Features that
+make a pod the node's root are a second approval by a second SuperAdmin, and the
+deny-list does not bound them. A writer is a SuperAdmin identified by the API
+server's own token mapping, and no subject holds `impersonate` (§R8 item 3,
+HIP-0118 §8). A class name alone proves nothing: the RuntimeClass handler is
+pinned in the allowlist entry and the audit reads the VMM that runs (§R2 item 2,
 §R8).
+
+Tenant code that needs a GPU has no place to run, because the only host process
+that touches a GPU is `hanzod`, which runs platform-signed engines and models
+(§R7).
 
 ## References
 
