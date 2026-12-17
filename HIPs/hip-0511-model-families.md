@@ -76,6 +76,18 @@ Zen 7 and Sekai 1.
 | Zen | `/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/rerank`, `/v1/images/*`, `/v1/audio/*`, `/v1/videos/*` |
 | Sekai | none served. `/v1/worlds` (HIP-0007 §8) is in no public listing. |
 
+### §1.1 Generation register
+
+The maintained family roadmaps include the following named generations, as confirmed by Hanzo leadership. Generation names are distinct from public API identifiers, checkpoint availability and production qualification. The evidence tables below describe independently documented availability; absence from a public endpoint does not establish absence of internal development.
+
+| Family | Generations | Latest named generation | Canonical contract |
+|---|---|---|---|
+| Jin | Jin 1, Jin 2 | Jin 2 | HIP-0003 |
+| Enso | Enso 1, Enso 2, Enso 3 | Enso 3 | HIP-0510 |
+| Kai | Kai 1, Kai 2 | Kai 2 | HIP-1332 |
+
+Each generation should have a versioned model card, architecture and compatibility notes, implementation reference, evaluation receipt, and independently recorded availability. Enso 2 and Enso 3 release identifiers and generation-specific evidence remain to be reconciled; do not infer them from router SKU names.
+
 ### §2 Jin
 
 | Item | HIP | Surface | Status |
