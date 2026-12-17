@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-16T17:45:17-08:00",
+  "generated_at": "2026-12-16T18:06:43-08:00",
   "brand": "Hanzo AI",
   "runtime": "Hanzo OS",
   "source_catalog": "app-catalog.json",
@@ -4281,7 +4281,7 @@
       "customer_outcomes": [
         "Navigate, edit, and refactor multi-million-line codebases with crisp responsiveness",
         "Use standard LSP servers, debuggers, and git diffs alongside integrated AI assistance",
-        "Connect seamlessly to local folders or remote Visor cloud development workspaces"
+        "Connect to local folders or isolated cloud development workspaces"
       ],
       "target_audiences": [
         "Professional software developers",
@@ -4364,7 +4364,7 @@
       "suite_tagline": "Build anything. Deploy anywhere.",
       "tagline": "Power at your fingertips.",
       "description": "GPU-accelerated tiled terminal workspaces across linked machines and sandboxes.",
-      "extended_description": "Hanzo Terminal is a GPU-accelerated, modern terminal emulator and command workspace built for fast local shells, remote SSH/Visor sessions, structured command blocks, and inline CLI assistance. Clean defaults meet deep configurability for daily engineering.",
+      "extended_description": "Hanzo Terminal is a GPU-accelerated, modern terminal emulator and command workspace built for fast local shells, remote SSH sessions, structured command blocks, and inline CLI assistance. Clean defaults meet deep configurability for daily engineering.",
       "customer_outcomes": [
         "Run local, remote, and container shells with silky GPU rendering and full VT compatibility",
         "Search, bookmark, and inspect structured command outputs and exit receipts effortlessly",
@@ -4717,10 +4717,10 @@
       "suite_tagline": "Build anything. Deploy anywhere.",
       "tagline": "Explore ideas. Discover answers.",
       "description": "Reactive computational notebooks for Python, SQL, and Arrow data exploration.",
-      "extended_description": "Hanzo Notebook is a reactive computational notebook for Python, SQL, and TypeScript combining reproducible environments, interactive charts, and seamless GPU/Visor compute attachment. Share clean narratives backed by deterministic, version-controlled execution.",
+      "extended_description": "Hanzo Notebook is a reactive computational notebook for Python, SQL, and TypeScript combining reproducible environments, interactive charts, and isolated code execution. Share charts, code, and results together in a version-controlled notebook.",
       "customer_outcomes": [
         "Explore datasets, prototype models, and visualize findings in reactive, out-of-order-safe cells",
-        "Attach reproducible `uv` environments and GPU sandboxes without manual setup drift",
+        "Run cells in reproducible `uv` environments and call approved models for inference",
         "Publish clean, interactive technical reports directly from version-controlled notebooks"
       ],
       "target_audiences": [
@@ -5178,7 +5178,7 @@
       "customer_outcomes": [
         "Execute long-running workflows that survive process restarts and transient failures cleanly",
         "Monitor queues, retries, concurrency limits, and dead-letter items from one console",
-        "Scale background workers elastically across CPU and GPU pools without custom queue plumbing"
+        "Scale background workers and call approved inference services without building a custom queue"
       ],
       "target_audiences": [
         "Backend and distributed-systems engineers",
