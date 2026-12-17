@@ -1,6 +1,6 @@
 ---
 hip: 0511
-title: Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Plans
+title: Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World
 author: Hanzo AI
 type: Informational
 category: Core
@@ -10,14 +10,14 @@ updated: 2026-12-16
 requires: HIP-0003, HIP-0007, HIP-0039, HIP-0510, HIP-1211, HIP-1332
 ---
 
-# HIP-0511: Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Plans
+# HIP-0511: Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World
 
 ## Abstract
 
 Hanzo's models fall into five families by the job each does, listed here in one fixed order.
 **Jin** predicts: latent state, one step ahead. **Enso** routes: it picks what serves each
 request. **Kai** decides: typed decisions. **Zen** generates: the open-weight generative
-family. **Sekai** plans: simulation-only plans over beliefs and predicted consequences. **Policy**
+family. **Sekai** models the world: maintains local beliefs, predicts consequences, simulates counterfactuals and infers policies through active inference. **Policy**
 governs: deterministic authority, not a model. This HIP is the one place that owns that order. It
 maps every family and model line to its HIP, its API and where it runs, and states the order of
 one request: Enso asks Kai before it asks Zen.
@@ -52,8 +52,8 @@ only.
 ### §1 Families, in order
 
 The order is the order a signal travels: a state is observed and predicted (Jin), a request is
-routed (Enso), a bounded question is decided (Kai), open work is generated (Zen), and a plan is
-simulated (Sekai). Every table, diagram and list that names more than one family MUST use it.
+routed (Enso), a bounded question is decided (Kai), open work is generated (Zen), and world beliefs, counterfactuals and policies are
+inferred (Sekai). Every table, diagram and list that names more than one family MUST use it.
 
 | Family | Job | Version, as spelled | Output | HIP | Status |
 |---|---|---|---|---|---|
@@ -61,7 +61,7 @@ simulated (Sekai). Every table, diagram and list that names more than one family
 | Enso | routes | Enso 1 (a name in the Jin contracts; no id) | a model per request | HIP-0510 | shipped: `model=auto` and the `enso-*` SKUs |
 | Kai | decides | Kai 2, `kai-2`; `kai` is the alias | typed state: choice, score, predicate, defer | HIP-1332 | shipped: `POST /v1/decisions` |
 | Zen | generates | Zen 7, `zen7`; Zen 6, `zen6` | text, code, embeddings, images, audio, video | HIP-0039 | Zen 7 alpha; Zen 6 shipped |
-| Sekai | plans | Sekai 1, `sekai-1` | local beliefs, rollouts and candidate-plan terms | HIP-0007 | research alpha: one public plan schema; no served id |
+| Sekai | models the world | Sekai 1, `sekai-1` | local beliefs, rollouts and candidate-plan terms | HIP-0007 | research alpha: one public plan schema; no served id |
 | Policy | governs | none | allow, ask, deny | HIP-1332 §10 | none of its own |
 
 A model id is spelled as the surface that serves it spells it: `zen7`, `zen6-flash`, `kai-2`. The
@@ -129,6 +129,17 @@ video-generation scaffold, never trained). hanzo.ai/models presents it as a priv
 alpha, and nothing here specifies it.
 
 ### §6 Sekai and other names
+
+Sekai is Hanzo's world-model family and active-inference runtime, not merely a planner.
+HIP-0007 specifies observation likelihoods, controlled dynamics, persistent local beliefs,
+uncertainty, counterfactual rollouts and expected-free-energy policy inference. Sparse,
+event-driven updates and bounded local factors are intended to avoid reconstructing the
+entire world for each decision. Information gain guides what to observe next; preferences
+guide which admissible outcomes to pursue. Jin supplies action-conditioned latent dynamics;
+Sekai composes those predictions with observations and beliefs across candidate trajectories.
+Simulation and recommendation do not grant execution authority. Profile conformance and
+measured compute costs must be reported separately from the architectural objective.
+
 
 | Name | HIP | Status |
 |---|---|---|
