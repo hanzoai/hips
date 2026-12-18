@@ -457,7 +457,19 @@ The following cutovers and hardening items are **explicitly held** and MUST NOT 
 | **Datastore live cutover to Keeper `LP-0400`** | **HELD** | Shadow-qualified (`8/8` live `ReplicatedMergeTree` pass over Quasar BFT, zero NuRaft, `hanzoai/node#121`); live production cutover held pending multi-arch image publication and production cutover runbook |
 | **`SANDBOX_KATA_FC` production runtime flag** | **HELD OFF** | Pending real-node Firecracker scratch qualification, Zero Trust network profile clearance, and delegated cgroup v2 whole-VM accounting (`hanzoai/cloud#300`, `hanzoai/hips#155`) |
 | **Full-node SQL/KV HA failover qualification** | **IN PROGRESS** | Live failover and ingress connection-draining qualification is actively underway; end-to-end production failover is not yet claimed complete |
-| **Kata `runtime-rs` guest `Seccomp: 0`** | **OPEN GAP** | Guest process seccomp enforcement in Kata `runtime-rs` remains open and tracked alongside per-mount `virtiofsd` isolation before multi-tenant promotion |
+| **Kata `runtime-rs` guest `Seccomp: 0`** | **OPEN GAP (CLOSED IN `hanzo-kvm`)** | Legacy Kata `runtime-rs` defaults to `disable_guest_seccomp = true`; `hanzo-kvm` (`hanzoai/kvm`, `RuntimeClass: kvm`) ships `disable_guest_seccomp = false` and legacy `kata-clh` nodes receive the `70-seccomp.toml` drop-in until cutover to `kvm` |
+
+#### 6.3 Canonical `kvm` MicroVM RuntimeClass and `hanzoai/kvm` Retirement Gate
+
+To disambiguate hardware-virtualized microVM isolation from **Hanzo Kata** (Hanzo's agentic orchestration product) and decouple workload specs from the underlying VMM runtime, all Linux KVM clusters standardize on **`RuntimeClass: kvm`** (`handler: kvm`, containerd CRI runtime type `io.containerd.kvm.v2` via containerd's fixed `containerd-shim-kvm-v2` lookup path, node label `hanzo.ai/kvm=true`, paired with `hanzo.ai.node-restriction.kubernetes.io/kvm-isolated=true` on multi-tenant pools; full contract in [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2.1):
+
+1. **Rollout safety**: Existing live `kata-clh` workloads remain fully backward-compatible during node rollout; `SANDBOX_KATA_FC` remains held off in production. All Hanzo product and crate names omit `-shim-` (`hanzo-kvm` for `hanzoai/kvm`, `hanzo-container` for `hanzoai/vm` `crates/hanzo-container`).
+2. **Two-track runtime architecture behind `RuntimeClass: kvm`**:
+   - **Transitional (`hanzoai/kvm` / `hanzo-kvm`)**: Owned Rust Cloud Hypervisor fork (`v4.1.0`) with guest seccomp enabled (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or OpenVMM bloat.
+   - **Target greenfield (`hanzoai/vm` / `crates/hanzo-container`)**: Native Rust KVM container runtime (`hanzo-container`) reusing `vm-linux`, `vm-ch`, `vm-guest`, `vm-measure`, and `vm-store`, implementing the identical `io.containerd.kvm.v2` / `RuntimeClass: kvm` interface.
+3. **Explicit retirement gate for `hanzoai/kvm`**: `hanzo-container` replaces `hanzo-kvm` behind `RuntimeClass: kvm` (and `hanzoai/kvm` is retired) ONLY once `hanzo-container` satisfies BOTH gates under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R8 and §R9 qualification:
+   - **(a) Full feature superset**: CRI pod sandbox lifecycle, multi-container `exec`/`logs`/`attach`, CNI network namespaces, virtio-fs PVCs / [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) Disk leases, guest seccomp (`Seccomp: 2`), measured boot (`vm-measure`), S3 suspend/resume, and live memory snapshot restore; AND
+   - **(b) Performance gate**: Matches or beats `hanzo-kvm` on cold boot p95, snapshot restore p95, and host RSS per pod on matched KVM hardware.
 
 ## Rationale
 

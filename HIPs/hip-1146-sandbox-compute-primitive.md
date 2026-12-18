@@ -92,13 +92,19 @@ governs approval authentication. Two-person provisioning, the loopback
 webhook, expiry cleanup and warning surfaces require implementation evidence.
 Admission enforcement must wait for the stateful migration in §R10 item 6.
 
-The native runtime still needs a cluster shim and a qualified RuntimeClass.
-§R3.3 records source capabilities (updated through `hanzoai/vm#9`). Direct
+The canonical Linux KVM microVM RuntimeClass is **`kvm`** (`handler: kvm`,
+`io.containerd.kvm.v2`, node label `hanzo.ai/kvm=true`), backed by a two-track
+implementation architecture (§R2.1): a transitional Cloud Hypervisor runtime
+(`hanzoai/kvm` / `hanzo-kvm`) and a greenfield native Rust runtime
+(`hanzoai/vm` / `crates/hanzo-container`). Legacy `kata-clh` remains supported
+for backward compatibility during node rollout. §R3.3 records source
+capabilities of `hanzoai/vm` (updated through `hanzoai/vm#9`). Direct
 developer-mode `hanzo-vm` latency and S3 fenced-restore measurements are
 recorded separately in §R9.1 below; no cluster `RuntimeClass` timing in §R9
 has been certified, `SANDBOX_KATA_FC` remains held off in production, and
-Kata `runtime-rs` guest `Seccomp: 0` remains an open tracked gap. This
-proposal grants no host access.
+legacy Kata `runtime-rs` guest `Seccomp: 0` remains tracked until nodes enforce
+`disable_guest_seccomp = false` or complete cutover to `kvm`. This proposal
+grants no host access.
 
 ### Tenancy and credentials
 
@@ -127,11 +133,17 @@ correct caller response is to wait.
 
 It publishes nothing to the bus, so a customer's webhooks receive nothing from
 it; beyond the request span it emits log lines only. Stage `ga`: the manifest
-row (`manifest/apps.go:368`) declares no stage, and absent means `ga`. Upstream: `k8s.io/client-go`
-(Apache-2.0) is the imported client; the Kata runtime (Apache-2.0) with its
-Firecracker and Cloud Hypervisor VMMs is the microVM isolation boundary the pod
-spec selects by RuntimeClass, run by the cluster, embedded by nothing here. The
-native `hanzo-vm` (Apache-2.0) is the developer runtime and no cluster class.
+row (`manifest/apps.go:368`) declares no stage, and absent means `ga`. Upstream: `k8s.io/client-go` (Apache-2.0) is the imported client. On Linux KVM
+clusters, the canonical microVM isolation boundary selected by pod
+`runtimeClassName` is **`kvm`** (`handler: kvm`, `io.containerd.kvm.v2`, node
+label `hanzo.ai/kvm=true`), implemented transitionally by `hanzoai/kvm`
+(`hanzo-kvm`, Apache-2.0, Cloud Hypervisor VMM) and targeting `hanzoai/vm`
+(`crates/hanzo-container`, Apache-2.0); legacy `kata-clh` (Apache-2.0) remains
+backward-compatible during node rollout, and `kata-fc` remains gated off. This
+KVM microVM runtime layer is completely distinct from **Hanzo Kata**, Hanzo's
+agentic orchestration product. Nothing embeds a hypervisor in `apps/sandbox`;
+the cluster enforces the selected RuntimeClass. The standalone `hanzo-vm`
+developer CLI (Apache-2.0) is separate from the cluster RuntimeClass.
 
 ### R1. Runtime scope and vocabulary
 
@@ -153,6 +165,15 @@ the mesh (HIP-1475). Only §R5 permits a shared host kernel.
 - **shared-kernel runtime** — a runtime whose workloads' system calls reach the
   host kernel. `runc` is the only one that can be enabled (§R5); no other is an
   option anywhere.
+- **KVM microVM runtime (`kvm`) vs. Hanzo Kata** — `RuntimeClass: kvm`
+  (`handler: kvm`, `io.containerd.kvm.v2`, node label `hanzo.ai/kvm=true`) is
+  the canonical hardware-virtualized microVM isolation layer for Linux KVM
+  clusters. **Hanzo Kata** is Hanzo's separate agentic orchestration product
+  and MUST NOT be conflated with the KVM microVM runtime layer. Hanzo runtime
+  product and crate names drop `-shim-` (`hanzo-kvm` in `hanzoai/kvm` and
+  `hanzo-container` in `hanzoai/vm` `crates/hanzo-container`); the string
+  `containerd-shim-kvm-v2` refers strictly to containerd's fixed CRI binary
+  lookup path.
 
 Only the interior of a verified single-owner guest may be exempt from
 §R2, §R4 and §R5. Before scheduling, a trusted control plane outside the
@@ -184,22 +205,24 @@ The host VMM remains subject to §R6.
 
    | Platform | Native hypervisor | `runtimeClasses` | Developer guest (`hanzo-vm`, not on any list) |
    |---|---|---|---|
-   | Linux x86_64 | KVM | `kata-fc`, `kata-clh` | `vm-ch`, cloud-hypervisor |
-   | Linux arm64 | KVM | `kata-fc`, `kata-clh` | `vm-linux`, its own KVM VMM |
+   | Linux x86_64 | KVM | `kvm` (canonical), `kata-clh` (legacy rollout compat), `kata-fc` (gated off) | `vm-ch`, cloud-hypervisor |
+   | Linux arm64 | KVM | `kvm` (canonical), `kata-clh` (legacy rollout compat), `kata-fc` (gated off) | `vm-linux`, its own KVM VMM |
    | macOS, Apple Silicon | Apple Virtualization.framework | none | `vm-darwin` |
    | Windows | Windows hypervisor (Hyper-V, Windows Hypervisor Platform) | none | none |
 
-   The proposed Linux entries have the following roles.
+   The Linux entries have the following roles.
 
-   | Class | VMM | Serves a host directory to the guest | Runs |
-   |---|---|---|---|
-   | `kata-fc` | Firecracker | no: Firecracker has no virtio-fs | ephemeral jobs with guest-local scratch only |
-   | `kata-clh` | Cloud Hypervisor | yes: virtio-fs | host-served volumes, PVCs, Disk leases and the Zero Trust tunnel profile (§R3) |
+   | Class | Handler & Node Label | VMM / Backing Track | Serves a host directory to the guest | Runs |
+   |---|---|---|---|---|
+   | `kvm` | `handler: kvm` (`io.containerd.kvm.v2`), `hanzo.ai/kvm=true` | Two-track (§R2.1): transitional `hanzo-kvm` (`hanzoai/kvm`, Cloud Hypervisor `v4.1.0`) → greenfield `hanzo-container` (`hanzoai/vm` `crates/hanzo-container`) | yes: virtio-fs | canonical KVM microVM class for sandboxes, CI runners, builds, host-served volumes, PVCs, Disk leases, and the Zero Trust tunnel profile (§R3) |
+   | `kata-clh` | `handler: kata-clh`, `hanzo.ai/kata-clh=true` | Cloud Hypervisor (legacy) | yes: virtio-fs | backward-compatible class retained during node rollout until live clusters complete cutover to `kvm` |
+   | `kata-fc` | `handler: kata-fc`, `hanzo.ai/kata-fc=true` + `hanzo.ai/kata-fc-emptydir=true` | Firecracker | no: Firecracker has no virtio-fs | ephemeral scratch-only jobs (`SANDBOX_KATA_FC` remains held off in production) |
 
-   Evaluate `hanzo-vm`, Dragonball and every future candidate under the
-   same §R8 and §R9 rules. A developer backend alone cannot enter the list.
-   Require a containerd shim and a passing result for that exact entry.
-   Platforms without a qualified entry cannot schedule workloads under §R2.
+   Evaluate `hanzo-kvm`, `hanzo-container`, Dragonball and every future
+   candidate under the same §R8 and §R9 rules. A developer backend alone cannot
+   enter the list. Require a qualified CRI runtime binary and a passing result
+   for that exact entry. Platforms without a qualified entry cannot schedule
+   workloads under §R2.
 2. Except for the separately approved `runc` handler in §R5, require an
    exact entry match from RuntimeClass name through handler to measured
    shim, configuration and running VMM. For example, the initial `kata-fc`
@@ -240,6 +263,61 @@ The host VMM remains subject to §R6.
 6. Admission covers Pods, ephemeral containers, and Deployments, StatefulSets,
    DaemonSets, ReplicaSets, Jobs and CronJobs, on create and update, with
    `failurePolicy: Fail` at enforcement. The observation phase is defined in §R10.
+
+#### R2.1 Canonical `kvm` RuntimeClass, Two-Track Architecture, and `hanzoai/kvm` Retirement Gate
+
+To decouple cluster workload specifications from the underlying microVM runtime
+implementation and eliminate naming ambiguity with **Hanzo Kata** (Hanzo's
+agentic orchestration product), every Linux KVM cluster standardizes on a single
+canonical RuntimeClass:
+
+- **RuntimeClass name & handler**: `kvm` (`handler: kvm`, containerd CRI runtime
+  type `io.containerd.kvm.v2`, resolved via containerd's fixed binary lookup
+  path `containerd-shim-kvm-v2`).
+- **Node qualification selector**: `hanzo.ai/kvm=true` paired on multi-tenant
+  pools with the administrator-controlled
+  `hanzo.ai.node-restriction.kubernetes.io/kvm-isolated=true` label.
+- **Rollout compatibility**: Live clusters keep `RuntimeClass: kata-clh`
+  operational alongside `RuntimeClass: kvm` throughout node rollout; no existing
+  `kata-clh` workload is broken during cutover, and `SANDBOX_KATA_FC` stays off.
+- **Naming discipline**: Hanzo repositories, products, and Rust crates drop
+  `-shim-` from all branding (`hanzo-kvm` for `hanzoai/kvm`; `hanzo-container`
+  for `hanzoai/vm` `crates/hanzo-container`).
+
+Two implementations compete head-to-head behind the identical `RuntimeClass:
+kvm` contract:
+
+1. **Track 1 — Transitional (`hanzoai/kvm` / `hanzo-kvm`)**: An owned, trimmed
+   Rust Cloud Hypervisor runtime fork (`v4.1.0`) configured with guest seccomp
+   enforced (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or
+   OpenVMM bloat. Track 1 delivers immediate production KVM microVM hardening
+   under `RuntimeClass: kvm` (`handler: kvm`, `io.containerd.kvm.v2`) without
+   waiting for greenfield CRI completion.
+2. **Track 2 — Target Greenfield (`hanzoai/vm` / `crates/hanzo-container`)**: A
+   native Rust KVM container runtime (`hanzo-container`) built directly on the
+   existing `hanzoai/vm` workspace crates (`vm-linux`, `vm-ch`, `vm-guest`,
+   `vm-measure`, and `vm-store`). Because `hanzo-container` implements the exact
+   same `io.containerd.kvm.v2` / `RuntimeClass: kvm` interface, nodes can cut
+   over from `hanzo-kvm` to `hanzo-container` with zero changes to tenant pod
+   specs, Cloud launcher policies, or admission rules.
+
+**Retirement Gate for `hanzoai/kvm`.** `hanzo-container` replaces `hanzo-kvm`
+behind `RuntimeClass: kvm` — and the transitional `hanzoai/kvm` repository is
+retired — once `hanzo-container` satisfies BOTH criteria under §R8 and §R9
+qualification:
+
+1. **Full feature superset**: Passes §R8 contract and profile verification for
+   CRI pod sandbox lifecycle, multi-container `exec`/`logs`/`attach`, CNI
+   network namespace wiring, virtio-fs PersistentVolumeClaims (and HIP-1342
+   Disk leases), guest seccomp enforcement (`Seccomp: 2`), SHA-384 measured
+   boot (`vm-measure`), native S3 suspend/resume (§R3.1), and live memory
+   snapshot restore.
+2. **Head-to-head performance gate**: Across matched Linux KVM hardware under
+   §R9 qualification (`0/100` failures per mode), `hanzo-container` matches or
+   beats `hanzo-kvm` on:
+   - cold boot to first command p95,
+   - memory snapshot restore p95, and
+   - host RSS per pod (whole-pod accounting including helper processes).
 
 ### R3. The runtime contract
 
@@ -462,9 +540,9 @@ Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
      `/var/lib/docker` and `/var/lib/containers`.
    - Node credentials and manifests under `/etc/kubernetes`, `/etc/rancher`,
      `/var/lib/kubelet` and `/var/lib/rancher`.
-   - Host code, configuration and scheduled work under `/opt/kata`,
-     `/etc/kata-containers`, `/etc/containerd`, `/etc/systemd`, `/etc/cron*`,
-     `/var/spool/cron`, `/usr`, `/boot`, `/root` and `/etc/ssh`.
+   - Host code, configuration and scheduled work under `/opt/hanzo-kvm`,
+     `/opt/kata`, `/etc/kata-containers`, `/etc/containerd`, `/etc/systemd`,
+     `/etc/cron*`, `/var/spool/cron`, `/usr`, `/boot`, `/root` and `/etc/ssh`.
      Here `/etc/cron*` covers every immediate entry beginning with `cron`.
 
    No host CSI node plugin or local-path provisioner receives an
@@ -706,33 +784,33 @@ profile until a candidate passes its full network tests.
 
 Linux arm64 (KVM)
 
-| Metric | Unit | kata-fc | kata-clh | Dragonball | hanzo-vm |
-|---|---|---|---|---|---|
-| Cold boot to first command, cold cache | ms | — | — | — | — |
-| Cold boot to first command, warm cache | ms | — | — | — | — |
-| Stop through reclaim | ms | — | — | — | — |
-| Snapshot / local restore | ms | n/a | n/a | — | n/a |
-| Durable suspend through reclaim | ms | n/a | n/a | — | n/a |
-| Restore, native S3 / second host | ms | n/a | n/a | — | n/a |
-| Pause / resume | ms | n/a | n/a | — | — |
-| Idle memory | MiB | — | — | — | — |
-| Density | microVMs | — | — | — | — |
-| Filesystem workload | MiB/s, IOPS | — | — | — | — |
+| Metric | Unit | `kvm` (`hanzo-kvm`) | `kvm` (`hanzo-container`) | `kata-clh` (legacy) | `kata-fc` | Dragonball |
+|---|---|---|---|---|---|---|
+| Cold boot to first command, cold cache | ms | — | — | — | — | — |
+| Cold boot to first command, warm cache | ms | — | — | — | — | — |
+| Stop through reclaim | ms | — | — | — | — | — |
+| Snapshot / local restore | ms | — | — | n/a | n/a | — |
+| Durable suspend through reclaim | ms | — | — | n/a | n/a | — |
+| Restore, native S3 / second host | ms | — | — | n/a | n/a | — |
+| Pause / resume | ms | — | — | n/a | n/a | — |
+| Idle memory (host RSS / PSS per pod) | MiB | — | — | — | — | — |
+| Density | microVMs | — | — | — | — | — |
+| Filesystem workload | MiB/s, IOPS | — | — | — | — | — |
 
 Linux x86_64 (KVM)
 
-| Metric | Unit | kata-fc | kata-clh | Dragonball | hanzo-vm |
-|---|---|---|---|---|---|
-| Cold boot to first command, cold cache | ms | — | — | — | — |
-| Cold boot to first command, warm cache | ms | — | — | — | — |
-| Stop through reclaim | ms | — | — | — | — |
-| Snapshot / local restore | ms | n/a | n/a | — | — |
-| Durable suspend through reclaim | ms | n/a | n/a | — | n/a |
-| Restore, native S3 / second host | ms | n/a | n/a | — | n/a |
-| Pause / resume | ms | n/a | n/a | — | — |
-| Idle memory | MiB | — | — | — | — |
-| Density | microVMs | — | — | — | — |
-| Filesystem workload | MiB/s, IOPS | — | — | — | — |
+| Metric | Unit | `kvm` (`hanzo-kvm`) | `kvm` (`hanzo-container`) | `kata-clh` (legacy) | `kata-fc` | Dragonball |
+|---|---|---|---|---|---|---|
+| Cold boot to first command, cold cache | ms | — | — | — | — | — |
+| Cold boot to first command, warm cache | ms | — | — | — | — | — |
+| Stop through reclaim | ms | — | — | — | — | — |
+| Snapshot / local restore | ms | — | — | n/a | n/a | — |
+| Durable suspend through reclaim | ms | — | — | n/a | n/a | — |
+| Restore, native S3 / second host | ms | — | — | n/a | n/a | — |
+| Pause / resume | ms | — | — | n/a | n/a | — |
+| Idle memory (host RSS / PSS per pod) | MiB | — | — | — | — | — |
+| Density | microVMs | — | — | — | — | — |
+| Filesystem workload | MiB/s, IOPS | — | — | — | — | — |
 
 macOS, Apple Silicon (Virtualization.framework)
 
@@ -844,7 +922,7 @@ RO direct rootfs on Firecracker):
 Gate status (HIP-1146 remains `Draft`; no allowlist promotion or production cutover):
 
 - `hanzod v0.6.6` keeps `/v1/vm` strictly owner-local (verified IAM `sub`, home org `orgs[0]`, actor-token refusal, `hanzod`-owned disk lock, 90% disk cap); Cloud continues using HIP-1146 isolated leases until multi-tenant qualification passes.
-- Firecracker (`kata-fc`) and Cloud Hypervisor (`kata-clh`) remain required comparison baselines. Remaining open items: x86_64 cold restore wall latency (`75.0 ms` vs Firecracker `40.5 ms`), ARM64 live memory snapshot/restore (`unavailable`), matched `kata-clh` cgroup qualification (`hanzoai/cloud#305`), and live two-host S3 + Quasar fencing hardware drill (`hanzoai/cloud#300`).
+- `hanzo-kvm` (`hanzoai/kvm`, transitional Cloud Hypervisor `v4.1.0` fork with `disable_guest_seccomp = false`) and `hanzo-container` (`hanzoai/vm` `crates/hanzo-container`, greenfield target) undergo matched cluster head-to-head qualification behind `RuntimeClass: kvm` under the §R2.1 retirement gate. Firecracker (`kata-fc`, held off) and legacy Cloud Hypervisor (`kata-clh`, retained for rollout compatibility) remain comparison baselines. Remaining open items: x86_64 cold restore wall latency (`75.0 ms` vs Firecracker `40.5 ms`), ARM64 live memory snapshot/restore (`unavailable`), matched cluster `kvm` (`hanzo-kvm` vs `hanzo-container`) and `kata-clh` cgroup qualification (`hanzoai/cloud#305`), and live two-host S3 + Quasar fencing hardware drill (`hanzoai/cloud#300`).
 - Earlier unmeasured density extrapolations are withdrawn in favor of measured whole-process PSS plus guest working-set budgeting.
 
 ## Rationale
