@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 146 | 56 | 4 | 172 |
-| C++ | 1 | 4 | 0 | 373 |
-| Rust | 10 | 34 | 1 | 333 |
+| Go | 146 | 56 | 4 | 173 |
+| C++ | 1 | 4 | 0 | 374 |
+| Rust | 10 | 34 | 1 | 334 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -424,6 +424,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1483](./HIPs/hip-1483-joint-multi-client-conformance.md) | Joint Multi-Client Conformance | Standards Track | Core | Draft | partial | partial | partial |
 | [HIP-1484](./HIPs/hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) | Joint Multi-Client Protocol Interoperability, VM ABI... | Standards Track | Core | Draft | partial | partial | partial |
 | [HIP-1485](./HIPs/hip-1485-unified-login-and-mfa-ux.md) | Unified Login and Multi-Factor Authentication Standard | Standards Track | Interface | Draft | - | - | - |
+| [HIP-1486](./HIPs/hip-1486-post-quantum-native-bitcoin-bip360-custody.md) | Post-Quantum Native Bitcoin Custody and BIP-360 P2QR... | Standards Track | Core | Draft | - | - | - |
 
 ## HIP Process
 
@@ -551,7 +552,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 16 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 16 | What Is Public |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 16 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 13 | Post-Quantum Security for AI Infrastructure |
+| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 14 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
 | [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 10 | Sandbox — A Lease on Isolated Compute |
@@ -578,10 +579,12 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 5 | Payment Processing Standard |
+| [HIP-0101](./HIPs/hip-0101-hanzo-lux-bridge-protocol-integration.md) | 5 | Hanzo-Lux Bridge Protocol Integration |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |
 | [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) | 5 | Event — The Product Analytics Plane |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 5 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 5 | Blockchain Node Standard |
+| [HIP-0102](./HIPs/hip-0102-omnichain-bridge.md) | 5 | Omnichain Bridge Integration |
 | [HIP-0068](./HIPs/hip-0068-ingress-standard.md) | 5 | Ingress Standard |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
 | [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 5 | Unified MCP — one endpoint, and local servers that forward to it |
