@@ -465,11 +465,11 @@ To disambiguate hardware-virtualized microVM isolation from **Hanzo Kata** (Hanz
 
 1. **Rollout safety**: Existing live `kata-clh` workloads remain fully backward-compatible during node rollout; `SANDBOX_KATA_FC` remains held off in production. All Hanzo product and crate names omit `-shim-` (`hanzo-kvm` for `hanzoai/kvm`, `hanzo-container` for `hanzoai/vm` `crates/hanzo-container`).
 2. **Two-track runtime architecture behind `RuntimeClass: kvm`**:
-   - **Transitional ([`hanzoai/kvm`](https://github.com/hanzoai/kvm) / `hanzo-kvm`)**: Owned Rust Cloud Hypervisor fork (`v4.1.0`) with guest seccomp enabled (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or OpenVMM bloat.
-   - **Target greenfield ([`hanzoai/vm`](https://github.com/hanzoai/vm) / `crates/hanzo-container`)**: Native Rust KVM container runtime (`hanzo-container`) reusing `vm-linux`, `vm-ch`, `vm-guest`, `vm-measure`, and `vm-store`, implementing the identical `io.containerd.kvm.v2` / `RuntimeClass: kvm` interface.
-3. **Explicit retirement gate for `hanzoai/kvm`**: `hanzo-container` replaces `hanzo-kvm` behind `RuntimeClass: kvm` (and `hanzoai/kvm` is retired) ONLY once `hanzo-container` satisfies BOTH gates under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R8 and §R9 qualification:
-   - **(a) Full feature superset**: CRI pod sandbox lifecycle, multi-container `exec`/`logs`/`attach`, CNI network namespaces, virtio-fs PVCs / [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) Disk leases, guest seccomp (`Seccomp: 2`), measured boot (`vm-measure`), S3 suspend/resume, and live memory snapshot restore; AND
-   - **(b) Performance gate**: Matches or beats `hanzo-kvm` on cold boot p95, snapshot restore p95, and host RSS per pod on matched KVM hardware.
+   - **Transitional ([`hanzoai/kvm`](https://github.com/hanzoai/kvm) / `hanzo-kvm`)**: Owned Rust Cloud Hypervisor fork (`v4.1.0`) with guest seccomp enabled (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or OpenVMM bloat. The legacy `ttrpc` wire protocol exists solely inside this short-lived transitional `hanzoai/kvm` fork and is eliminated completely upon retiring `hanzoai/kvm`.
+   - **Target greenfield ([`hanzoai/vm`](https://github.com/hanzoai/vm) / `crates/hanzo-container`)**: Native Rust KVM container runtime (`hanzo-container`) reusing `vm-linux`, `vm-ch`, `vm-guest`, `vm-measure`, and `vm-store`, implementing the identical `io.containerd.kvm.v2` / `RuntimeClass: kvm` interface. **`hanzo-container` MUST use native ZAP (`zap+unix://` control plane + `zap+vsock://` guest IPC, [HIP-0300](./hip-0300-unified-mcp.md) / [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md)) ONLY — `ttrpc` and `protobuf` are prohibited in `hanzo-container`.**
+3. **Explicit retirement gate for `hanzoai/kvm`**: `hanzo-container` replaces `hanzo-kvm` behind `RuntimeClass: kvm` (and `hanzoai/kvm` is retired) ONLY once `hanzo-container` satisfies ALL gates under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R8 and §R9 qualification (with **zero `ttrpc` or `protobuf` requirement**):
+   - **(a) Native ZAP transport & full feature superset**: Native ZAP transport ONLY (`zap+unix://` control plane + `zap+vsock://` guest IPC, HIP-0300; zero `ttrpc`, zero `protobuf`), CRI pod sandbox lifecycle, multi-container `exec`/`logs`/`attach`, CNI network namespaces, virtio-fs PVCs / [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) Disk leases, guest seccomp (`Seccomp: 2`), measured boot (`vm-measure`), S3 suspend/resume, and live memory snapshot restore; AND
+   - **(b) Live k3s `n >= 100` `RuntimeClass: kvm` performance gate**: Passes live k3s `n >= 100` `RuntimeClass: kvm` qualification (`0/100` failures per mode) and matches or beats `hanzo-kvm` on cold boot p95, snapshot restore p95, and host RSS per pod on matched KVM hardware.
 
 ## Rationale
 
@@ -519,6 +519,7 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - [HIP-0128](./hip-0128-resource-surface-standard.md) — Resource Surface Standard
 - [HIP-0132](./hip-0132-one-telemetry-plane.md) — One Telemetry Plane
 - [HIP-0135](./hip-0135-what-is-public.md) — What Is Public
+- [HIP-0300](./hip-0300-unified-mcp.md) — Unified MCP & Native ZAP Transport (`zap+unix://` + `zap+vsock://`)
 - [HIP-0302](./hip-0302-encrypted-sqlite-replication-standard.md) — Encrypted SQLite Replication Standard
 - [HIP-0401](./hip-0401-datastore-crd.md) — Datastore CRD
 - [HIP-0402](./hip-0402-sql-crd.md) — SQL CRD
