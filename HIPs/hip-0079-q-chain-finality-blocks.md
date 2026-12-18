@@ -87,33 +87,42 @@ The transcript Pulsar-M signs over for a Q-Block is computed as:
 
 ```
 TranscriptHash = TupleHash256(
-    [ "Q-Chain/v1",
-      version,           // 2 bytes BE
-      network_id,        // 4
-      chain_id,          // 4
-      height,            // 8
-      round_or_view,     // 4
-      parent_qblock_hash,
-      lux_state_root,
-      zchain_state_root,
-      validator_set_root,
-      committee_root,
-      dkg_transcript_root,
-      group_public_key_hash,
-      payload_root,
-      da_root,
-      [proof_system_id],          // 1
-      [hash_suite_id],             // 1
-      [sig_scheme_id],             // 1
-      signer_bitmap_or_weight_commitment ],
-    customization = "PULSAR-M-Q-BLOCK-V1")
+    [ "Q-Chain",
+      version,                     // 2 bytes BE
+      profile_id,                  // 4 bytes BE
+      network_id,                  // 4 bytes BE
+      chain_id,                    // 4 bytes BE
+      height,                      // 8 bytes BE
+      round_or_view,               // 4 bytes BE
+      parent_qblock_hash,          // 32 bytes
+      payload_root,                // 48 bytes
+      da_root,                     // 48 bytes
+      lux_state_root,              // 48 bytes
+      zchain_state_root,           // 48 bytes
+      validator_set_root,          // 48 bytes
+      committee_root,              // 48 bytes
+      dkg_transcript_root,         // 48 bytes
+      group_public_key_hash,       // 48 bytes (SHA3-384 of ML-DSA-65 group pubkey)
+      [hash_suite_id],             // 1 byte
+      [identity_scheme_id],        // 1 byte
+      [finality_scheme_id],        // 1 byte
+      [proof_policy_id],           // 1 byte
+      [proof_backend_id],          // 1 byte
+      [proof_format_id],           // 1 byte
+      verifier_id,                 // 2 bytes BE
+      signer_bitmap_commitment ],  // 48 bytes
+    out_len = 32,
+    customization = "QUASAR-Q-BLOCK-V1")
 ```
 
 `TupleHash256` per NIST SP 800-185 is used for unambiguous length-prefixed
-tuple hashing. Customisation tags pin the protocol version; bumping
-"v1" → "v2" is the only way to reuse the same transcript bytes for a
-breaking change. Hash family is `HashSuiteID = 0x01 SHA3_NIST` only —
-HashSuite-mismatched Q-Blocks are not produceable on Lux primary network.
+tuple hashing. The canonical customization string `QUASAR-Q-BLOCK-V1` and
+in-band protocol tag `"Q-Chain"` match `luxfi/consensus/protocol/quasar/qblock.go`
+(commit `1588910a3`) and shared Go/Rust/C++ conformance vectors in
+`luxfi/consensus/conformance/qblock_lp4015_vectors.json`; bumping "V1" → "V2"
+is the only way to reuse the same transcript bytes for a breaking change. Hash
+family is `HashSuiteID = 0x01 SHA3_NIST` only — HashSuite-mismatched Q-Blocks
+are not produceable on strict-PQ networks.
 
 ### Acceptance rule
 
