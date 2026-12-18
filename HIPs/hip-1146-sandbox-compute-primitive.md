@@ -196,8 +196,9 @@ The host VMM remains subject to §R6.
    for the same class on a platform. All classes use native virtualization.
 
    For a new lease select the first eligible entry in increasing rank order
-   satisfying the entire requested contract. Retain qualified Kata entries
-   as fallback for their roles if a candidate becomes preferred. A fallback
+   satisfying the entire requested contract. Retain qualified incumbent entries
+   (`hanzo-kvm`, or legacy `kata-clh` during rollout) as fallback for their
+   roles when a candidate becomes preferred. A fallback
    cannot silently lose a capability, change a pinned request or switch the
    backend of a running or suspended lease. Refuse if no entry qualifies.
 
@@ -236,7 +237,8 @@ The host VMM remains subject to §R6.
    no mutating webhook, no chart default, no admission rule fills it in. A
    workload that mounts a host-served directory (a Disk, a volume-backed
    PersistentVolumeClaim, a virtio-fs share) MUST name a class that serves one
-   (initially `kata-clh`). Reject that mount under `kata-fc`. No volume is
+   (canonically `kvm`, or legacy `kata-clh` during rollout). Reject that mount
+   under `kata-fc`. No volume is
    ever replaced by memory the guest discards. The launcher writes the class into
    every new Pod and returns the resolved class. Validate retries, previously
    parked leases, replacements and attached clusters against the same rule.
@@ -250,7 +252,8 @@ The host VMM remains subject to §R6.
    `hanzo.ai/kata-fc=true`. A missing capability refuses placement. A PVC,
    persistent mount, anonymous persistent disk, host share or Zero Trust
    tunnel with a mounted identity requires the corresponding qualification.
-   Initially only `kata-clh` on a verified `hanzo.ai/kata-clh=true` node
+   Canonically `kvm` on a verified `hanzo.ai/kvm=true` node (or legacy
+   `kata-clh` on a verified `hanzo.ai/kata-clh=true` node during rollout)
    is eligible for these profiles. The controller MUST protect conformance
    labels from unauthenticated or self-issued
    claims and revalidate the node before accepting a guest.
@@ -287,13 +290,13 @@ canonical RuntimeClass:
 Two implementations compete head-to-head behind the identical `RuntimeClass:
 kvm` contract:
 
-1. **Track 1 — Transitional (`hanzoai/kvm` / `hanzo-kvm`)**: An owned, trimmed
+1. **Track 1 — Transitional ([`hanzoai/kvm`](https://github.com/hanzoai/kvm) / `hanzo-kvm`)**: An owned, trimmed
    Rust Cloud Hypervisor runtime fork (`v4.1.0`) configured with guest seccomp
    enforced (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or
    OpenVMM bloat. Track 1 delivers immediate production KVM microVM hardening
    under `RuntimeClass: kvm` (`handler: kvm`, `io.containerd.kvm.v2`) without
    waiting for greenfield CRI completion.
-2. **Track 2 — Target Greenfield (`hanzoai/vm` / `crates/hanzo-container`)**: A
+2. **Track 2 — Target Greenfield ([`hanzoai/vm`](https://github.com/hanzoai/vm) / `crates/hanzo-container`)**: A
    native Rust KVM container runtime (`hanzo-container`) built directly on the
    existing `hanzoai/vm` workspace crates (`vm-linux`, `vm-ch`, `vm-guest`,
    `vm-measure`, and `vm-store`). Because `hanzo-container` implements the exact
@@ -344,7 +347,7 @@ or destroy a successor. The VMM `stop` below belongs to API `end`.
 | `snapshot` | Snapshot seals quiesced memory, device state and writable storage at one consistent cut. Local restore validates the authorized cut, starts paused, fences old writers and verifies a command after thaw. A disk-only reboot does not qualify. |
 | `s3` | Requires `snapshot`. Suspend durably publishes the snapshot under §R3.1, then reclaims resources. Report publication and cleanup separately. Restore from native S3 must work with an empty cache on a compatible second host. |
 
-The initial Kata entries declare no optional lifecycle profiles. An internal
+Legacy Kata entries (`kata-clh`, `kata-fc`) declare no optional lifecycle profiles. An internal
 freeze during capture does not require a public pause API. Refuse undeclared
 operations explicitly. Never emulate resume with a reboot. A class may also
 provide a SHA-384 extend-only measurement register over the kernel, command
@@ -361,7 +364,8 @@ ServiceAccount token and no host credential.
 for a microVM resolves to a Disk lease served by `hanzod`. Fail if the
 requested volume semantics cannot be provided. A Disk (HIP-1342) reaches a
 microVM as a directory the host serves,
-so a Disk lease requires a volume-capable class, initially `kata-clh` over virtio-fs.
+so a Disk lease requires a volume-capable class — canonically `kvm` (or legacy
+`kata-clh` during rollout) over virtio-fs.
 `kata-fc` has no shared filesystem, and a Disk is never attached to a `kata-fc`
 guest (§R2 item 3). The guest receives no store credential, no Disk key and no
 privilege to mount.
@@ -480,8 +484,10 @@ resume through `vm/src/sandbox.rs`. The snapshot RPC is available on Linux
 x86_64. `hanzoai/vm#9` adds AES-256-GCM sealed native S3 suspend and
 Quasar-fenced (`If-None-Match: *`) second-host restore in `vm-store` and
 `vm-cli` (full memory + disk on Linux x86_64 `vm-ch`, cross-arch `DiskOnly`
-between Linux ARM64 `vm-linux` and x86_64 `vm-ch`). `hanzoai/vm` still has
-no containerd shim, so `hanzo-vm` is not yet a §R2 RuntimeClass.
+between Linux ARM64 `vm-linux` and x86_64 `vm-ch`). The standalone `hanzo-vm`
+developer CLI is not a §R2 RuntimeClass; cluster containerd CRI support is
+targeted by `hanzoai/vm` `crates/hanzo-container` (`hanzo-container`, §R2.1)
+behind `RuntimeClass: kvm`.
 Attestation (`attest`) asks `/dev/sev-guest` or `/dev/tdx_guest` and answers
 `"platform": "none"` where neither exists.
 
@@ -695,7 +701,9 @@ allowlist.
 ### R9. Measured
 
 Use matching hardware, guest image, role and policy to compare the
-initial Kata classes, Dragonball, `hanzo-vm` and future candidates. A dash
+canonical `kvm` implementations (`hanzo-kvm` and `hanzo-container`), legacy
+Kata classes (`kata-clh`, `kata-fc`), Dragonball, developer-mode `hanzo-vm`
+and future candidates. A dash
 means unmeasured. Use `n/a` for a missing backend or unsupported operation.
 Separate direct developer runs from cluster runs through a pinned shim.
 Linux tests cover KVM on arm64 and x86_64. Compare macOS guests on Apple
@@ -776,7 +784,8 @@ or filesystem performance across repeated matched runs. Report new
 capabilities separately. An unsupported metric cannot count as a win.
 Where no incumbent exists, require a reviewed baseline and explicit
 performance budget before adding the first entry. Preserve the qualified
-Kata fallback for each applicable role. A faster native binary alone
+incumbent fallback (`hanzo-kvm`, or legacy `kata-clh` during rollout) for each
+applicable role. A faster native binary alone
 cannot qualify a cluster shim. Keep Zero Trust on the qualified volume
 profile until a candidate passes its full network tests.
 
@@ -856,14 +865,14 @@ promote `hanzo-vm` to a §R2 allowlist class or authorize production cutover.
   - Private-mode microVM network isolation (`sandbox-private-only` NetworkPolicy + nftables): **`6/6` egress probes denied**, `CapEff=0`, `NoNewPrivs=1`, `85/85` sandbox tests passed.
 - **Explicit measurement boundaries and open gaps (`hanzoai/hips#155`, `hanzoai/cloud#300`):**
   - `scripts/benchmark-boot.py` records single-process `/usr/bin/time` max RSS on a minimal marker command (`4 GiB` disk, not the `8 GiB` cluster shape); it does **not** yet measure whole-VM delegated cgroup v2 aggregate host memory/IO across helper processes (such as `virtiofsd`), concurrent CI build-tree density, or matched Kata comparisons.
-  - Kata `runtime-rs` guest `Seccomp: 0` remains an open tracked gap alongside Zero Trust network gating and per-mount `virtiofsd` isolation.
+  - Legacy Kata `runtime-rs` guest `Seccomp: 0` is closed in `hanzo-kvm` (`disable_guest_seccomp = false` under `RuntimeClass: kvm`) and mitigated on legacy `kata-clh` nodes via the `70-seccomp.toml` drop-in during rollout; Zero Trust network gating and per-mount `virtiofsd` isolation remain tracked.
 
 ### R10. Migration
 
 1. Inventory installed bindings, runtime handlers, node capacity and rendered
    workloads privately. Install and validate the independent expiry
    webhook before any approval. Reconcile existing `kata-clh`-only policies with
-   both classes. Keep the approval guard independent. In observation mode
+   canonical `kvm` alongside rollout classes. Keep the approval guard independent. In observation mode
    use Warn and Audit, `failurePolicy: Ignore` and, for optional workload
    parameters, `parameterNotFoundAction: Allow`. Test a missing config and
    ensure system workloads still admit. Observation grants no host privilege.
@@ -970,7 +979,10 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - HIP-0036 — CI/CD Build System Standard
 - HIP-0118 — SuperAdmin & Tenant Isolation Model (§8, host access approval)
 - HIP-1165 — S3 conditional writes (A1)
-- HIP-1482 — Quasar writer authority and S3 HA (§1 and §3.4)
+- HIP-1482 — Quasar writer authority, S3 HA, and canonical `kvm` retirement gate (§1, §3.4, §6.3)
+- HIP-1486 — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard (§4.4)
+- `https://github.com/hanzoai/kvm` — `hanzo-kvm` transitional Cloud Hypervisor KVM microVM runtime
+- `https://github.com/hanzoai/vm` — `hanzo-vm` developer CLI and `crates/hanzo-container` greenfield native Rust KVM container runtime
 - HIP-0134 — One Process, One Socket, One Identity
 - HIP-0139 — Capability
 - HIP-1172 — Compute: Machines You Rent or Link

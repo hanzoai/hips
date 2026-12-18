@@ -465,8 +465,8 @@ To disambiguate hardware-virtualized microVM isolation from **Hanzo Kata** (Hanz
 
 1. **Rollout safety**: Existing live `kata-clh` workloads remain fully backward-compatible during node rollout; `SANDBOX_KATA_FC` remains held off in production. All Hanzo product and crate names omit `-shim-` (`hanzo-kvm` for `hanzoai/kvm`, `hanzo-container` for `hanzoai/vm` `crates/hanzo-container`).
 2. **Two-track runtime architecture behind `RuntimeClass: kvm`**:
-   - **Transitional (`hanzoai/kvm` / `hanzo-kvm`)**: Owned Rust Cloud Hypervisor fork (`v4.1.0`) with guest seccomp enabled (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or OpenVMM bloat.
-   - **Target greenfield (`hanzoai/vm` / `crates/hanzo-container`)**: Native Rust KVM container runtime (`hanzo-container`) reusing `vm-linux`, `vm-ch`, `vm-guest`, `vm-measure`, and `vm-store`, implementing the identical `io.containerd.kvm.v2` / `RuntimeClass: kvm` interface.
+   - **Transitional ([`hanzoai/kvm`](https://github.com/hanzoai/kvm) / `hanzo-kvm`)**: Owned Rust Cloud Hypervisor fork (`v4.1.0`) with guest seccomp enabled (`disable_guest_seccomp = false`) and zero QEMU, Firecracker, or OpenVMM bloat.
+   - **Target greenfield ([`hanzoai/vm`](https://github.com/hanzoai/vm) / `crates/hanzo-container`)**: Native Rust KVM container runtime (`hanzo-container`) reusing `vm-linux`, `vm-ch`, `vm-guest`, `vm-measure`, and `vm-store`, implementing the identical `io.containerd.kvm.v2` / `RuntimeClass: kvm` interface.
 3. **Explicit retirement gate for `hanzoai/kvm`**: `hanzo-container` replaces `hanzo-kvm` behind `RuntimeClass: kvm` (and `hanzoai/kvm` is retired) ONLY once `hanzo-container` satisfies BOTH gates under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R8 and §R9 qualification:
    - **(a) Full feature superset**: CRI pod sandbox lifecycle, multi-container `exec`/`logs`/`attach`, CNI network namespaces, virtio-fs PVCs / [HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md) Disk leases, guest seccomp (`Seccomp: 2`), measured boot (`vm-measure`), S3 suspend/resume, and live memory snapshot restore; AND
    - **(b) Performance gate**: Matches or beats `hanzo-kvm` on cold boot p95, snapshot restore p95, and host RSS per pod on matched KVM hardware.
@@ -525,7 +525,7 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - [HIP-0403](./hip-0403-kv-crd.md) — KV CRD
 - [HIP-0405](./hip-0405-s3-crd.md) — S3 CRD
 - [HIP-0520](./hip-0520-serving-topology.md) — Serving Topology
-- [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox: A Lease on Isolated Compute (microVM Runtime Contract, §R3.1 S3 Suspend/Restore, §R9 Measurements)
+- [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox: A Lease on Isolated Compute (microVM Runtime Contract, §R2.1 Canonical `kvm` RuntimeClass, §R3.1 S3 Suspend/Restore, §R9 Measurements)
 - [HIP-1165](./hip-1165-s3-buckets-and-objects.md) — S3 Buckets and Objects
 - [HIP-1232](./hip-1232-git-repository-hosting.md) — Git Repository Hosting
 - [HIP-1240](./hip-1240-o11y-the-observability-plane.md) — O11y: The Observability Plane

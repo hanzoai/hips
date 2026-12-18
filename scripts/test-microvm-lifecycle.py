@@ -85,9 +85,10 @@ class Receipts(unittest.TestCase):
         snapshot = {"snapshot", "local_restore"}
         s3 = {"suspend", "s3_restore"}
         for e, expected in [
+            (entry("kvm", "hanzo-kvm", "disk", "x86_64"), base),
+            (entry("kvm", "hanzo-container", "disk", "arm64", profiles=["pause"]), base | pause),
             (entry("kata-fc", "firecracker", "scratch"), base),
             (entry("kata-clh", "cloud-hypervisor", "disk", "x86_64"), base),
-            (entry("hanzo-vm", "vm-linux", "scratch", profiles=["pause"]), base | pause),
             (entry(profiles=["snapshot"]), base | snapshot),
             (entry(profiles=["snapshot", "s3"]), base | snapshot | s3),
             (full_entry(), base | pause | snapshot | s3),
