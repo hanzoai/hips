@@ -748,7 +748,7 @@ spec:
       labels:
         app: hanzo-functions
     spec:
-      runtimeClassName: kata-clh
+      runtimeClassName: kvm
       automountServiceAccountToken: false
       containers:
       - name: control-plane
@@ -802,7 +802,7 @@ spec:
         app: hanzo-fn-gpu-pool
         app.kubernetes.io/managed-by: hanzo-functions
     spec:
-      runtimeClassName: kata-fc
+      runtimeClassName: kvm
       automountServiceAccountToken: false
       containers:
       - name: gpu-warm
@@ -817,8 +817,10 @@ spec:
             memory: "16Gi"
 ```
 
-The example assumes a class qualified for guest-local scratch and no host-served
-mounts. The pod mounts no host path and requests no GPU. The
+The example uses the canonical Linux KVM microVM class (`RuntimeClass: kvm`,
+backed by `hanzo-kvm` → `hanzo-container` per HIP-1146 §R2.1; legacy `kata-clh`
+remains rollout-compatible and `kata-fc` remains gated off in production). The
+pod mounts no host path and requests no GPU. The
 model cache and the snapshots are the engine's and the object store's, not host
 directories of the pod (HIP-1146 §R4).
 
