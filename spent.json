@@ -12,7 +12,7 @@
   "47": "Analytics Datastore Standard",
   "77": "Mesh Identity, Gossip & Payments (PQ) — moved to Lux LP-7130",
   "78": "Z-Chain — Post-Quantum Identity & Attestation Rollup — moved to Lux LP-8030",
-  "79": "Q-Chain — Quasar Finality Block Standard — moved to Lux LP-2300",
+  "79": "Q-Chain — Quasar Finality Block Standard — moved to Lux LP-4015 (formerly LP-2300)",
   "116": "Hanzo Plugin & VM Model",
   "138": "Cloud \u2014 Unified Hanzo Binary",
   "901": "Proof of AI (PoAI) — verification moved to Lux LP-5220; PoUI execution in HIP-1472",

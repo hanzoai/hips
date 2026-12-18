@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:c71cd40379dfc21d711b12268e17cf68dd99e9ac8773eb90e13ab96f6f16d5e3",
+    "digest": "sha256:048d9301722d9c36d32e044e77653d2a45f5d4fb69fadc2865bda1155becdad5",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -73,7 +73,7 @@
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
-    "dangling_reference_occurrences": 27,
+    "dangling_reference_occurrences": 28,
     "dependency_cycle_count": 2,
     "dependency_cycle_hips": 32,
     "legacy_term_candidate_hips": 7
@@ -86,7 +86,7 @@
       "HIP-0055": 3,
       "HIP-0064": 1,
       "HIP-0077": 1,
-      "HIP-0079": 2,
+      "HIP-0079": 3,
       "HIP-0112": 6,
       "HIP-1003": 1,
       "HIP-1068": 3,

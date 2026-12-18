@@ -96,7 +96,7 @@ is prevented by the profile_id binding. ML-DSA-65 signatures are
 ## References
 
 - HIP-0085 — AccountID derivation.
-- Lux `LP-2300` — sibling transcript pattern (Q-Block).
+- Lux `LP-4015` (formerly `LP-2300`) — sibling transcript pattern (Q-Block, customization `QUASAR-Q-BLOCK-V1`).
 - NIST FIPS 204 — verifier target.
 - NIST SP 800-185 — TupleHash256.
 - NIST SP 800-57 — key management.
