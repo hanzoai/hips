@@ -16,7 +16,7 @@ created: 2026-05-10
 ## Abstract
 
 Pulsar-M is the **threshold ML-DSA primitive** consumed by Q-Chain
-finality (Lux `LP-2300`). It produces signatures byte-equal to single-party
+finality (Lux `LP-4015`, formerly `LP-2300` / retired `HIP-0079`). It produces signatures byte-equal to single-party
 FIPS 204 ML-DSA — the threshold-aggregated output verifies under the
 unmodified FIPS 204 ML-DSA.Verify routine. Targeting NIST MPTC Class
 N1 (signing) + N4 (ML keygen / DKG) per IR 8214C.
@@ -71,7 +71,10 @@ may use `0x51 Pulsar-M-44` for fuzzing and CI; mainnet refuses 0x51.
 
 ```
 For each Q-Block at height H:
-  1. Driver computes canonical transcript hash (HIP-0079 §"Canonical transcript binding").
+  1. Driver computes canonical 32-byte TupleHash256 (NIST SP 800-185) transcript hash
+     over ["Q-Chain", <23 bound Q-Block axes>] with customization = "QUASAR-Q-BLOCK-V1"
+     per Lux LP-4015 (matching luxfi/consensus/protocol/quasar/qblock.go commit 1588910a3
+     and conformance/qblock_lp4015_vectors.json).
   2. Pulsar-M committee runs:
        Round 1: per-party commit (Gaussian-sampled mask)
        Round 2: per-party response (using share s_i, challenge c, mask)
@@ -107,7 +110,7 @@ protocol (out of scope for this HIP).
 
 ### Wire format
 
-The Q-Block (HIP-0079) carries `pulsar_m_threshold_signature` as
+The Q-Block (Lux `LP-4015`, formerly retired `HIP-0079`) carries `pulsar_m_threshold_signature` as
 the standard FIPS 204 ML-DSA-65 byte encoding (3309 bytes for `0x52`,
 4627 bytes for `0x53`). No threshold-specific framing on the wire —
 the verifier is the unmodified FIPS 204 verifier.
@@ -174,7 +177,7 @@ Baseline references:
   forbidden — too slow, too fragile, defeats the offline/online split.
 - **Committee bound to Z-Chain root.** A Pulsar-M ceremony whose
   participants don't match `committee_root` is rejected by Q-Chain
-  acceptance check (HIP-0079 §"Acceptance rule" item 4).
+  acceptance check (Lux `LP-4015` §"Transcript binding" / acceptance rule).
 - **Group public key bound to Z-Chain.** A signature against a
   group key not in `group_public_key_hash` is refused.
 
@@ -191,8 +194,8 @@ Baseline references:
    interface.
 6. Z-Chain integration: DKG transcripts post to Z-Chain via the
    identity-registry path (Lux `LP-8030`).
-7. Q-Chain integration: Q-Block envelope (Lux `LP-2300`) consumes
-   Pulsar-M-65 signatures.
+7. Q-Chain integration: Q-Block envelope (Lux `LP-4015`, customization
+   `QUASAR-Q-BLOCK-V1`) consumes Pulsar-M-65 signatures.
 
 ## References
 
@@ -206,4 +209,4 @@ Baseline references:
 - Pulsar-M technical specification — `~/work/lux/pulsar-m/spec/pulsar-m.tex`.
 - Lux `LP-7130` — Mesh Identity, Gossip & Payments (PQ).
 - Lux `LP-8030` — Z-Chain (identity rollup that anchors DKG transcripts + group keys).
-- Lux `LP-2300` — Q-Chain (consumer of Pulsar-M signatures).
+- Lux `LP-4015` (formerly `LP-2300` / retired `HIP-0079`) — Q-Chain (`QUASAR-Q-BLOCK-V1` transcript consumer of Pulsar-M signatures).
