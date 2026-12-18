@@ -304,20 +304,34 @@ kvm` contract:
    over from `hanzo-kvm` to `hanzo-container` with zero changes to tenant pod
    specs, Cloud launcher policies, or admission rules.
 
+- **Native ZAP-only IPC mandate (ZERO `ttrpc`, ZERO `protobuf`)**:
+  `hanzo-container` (`hanzoai/vm` `crates/hanzo-container`) MUST use native ZAP
+  (`zap+unix://` host control plane + `zap+vsock://` guest IPC, per
+  [HIP-0300](./hip-0300-unified-mcp.md) and
+  [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md)) ONLY.
+  `ttrpc` and `protobuf` are **prohibited** in `hanzo-container` (zero `ttrpc`
+  crates, zero `protobuf` codecs or wire schemas). The legacy `ttrpc` wire
+  protocol exists solely inside the short-lived transitional `hanzoai/kvm`
+  (`hanzo-kvm`) fork for transitional containerd compatibility and is
+  eliminated completely upon retiring `hanzoai/kvm`.
+
 **Retirement Gate for `hanzoai/kvm`.** `hanzo-container` replaces `hanzo-kvm`
 behind `RuntimeClass: kvm` — and the transitional `hanzoai/kvm` repository is
-retired — once `hanzo-container` satisfies BOTH criteria under §R8 and §R9
-qualification:
+retired — once `hanzo-container` satisfies ALL criteria under §R8 and §R9
+qualification (with **zero `ttrpc` or `protobuf` requirement**):
 
-1. **Full feature superset**: Passes §R8 contract and profile verification for
-   CRI pod sandbox lifecycle, multi-container `exec`/`logs`/`attach`, CNI
-   network namespace wiring, virtio-fs PersistentVolumeClaims (and HIP-1342
-   Disk leases), guest seccomp enforcement (`Seccomp: 2`), SHA-384 measured
-   boot (`vm-measure`), native S3 suspend/resume (§R3.1), and live memory
-   snapshot restore.
-2. **Head-to-head performance gate**: Across matched Linux KVM hardware under
-   §R9 qualification (`0/100` failures per mode), `hanzo-container` matches or
-   beats `hanzo-kvm` on:
+1. **Native ZAP transport & full feature superset**: Uses native ZAP transport
+   ONLY (`zap+unix://` control plane + `zap+vsock://` guest IPC, HIP-0300;
+   zero `ttrpc`, zero `protobuf`), and passes §R8 contract and profile
+   verification for CRI pod sandbox lifecycle, multi-container
+   `exec`/`logs`/`attach`, CNI network namespace wiring, virtio-fs
+   PersistentVolumeClaims (and HIP-1342 Disk leases), guest seccomp enforcement
+   (`Seccomp: 2`), SHA-384 measured boot (`vm-measure`), native S3
+   suspend/resume (§R3.1), and live memory snapshot restore.
+2. **Live k3s `n >= 100` `RuntimeClass: kvm` head-to-head performance gate**:
+   Across matched Linux KVM hardware under live k3s §R9 qualification
+   (`n >= 100` timed iterations, `0/100` failures per mode under
+   `RuntimeClass: kvm`), `hanzo-container` matches or beats `hanzo-kvm` on:
    - cold boot to first command p95,
    - memory snapshot restore p95, and
    - host RSS per pod (whole-pod accounting including helper processes).
@@ -775,12 +789,12 @@ recovery separately. The checker tests consistency only. Independently
 verify raw traces, binaries, quorum certificates, network policy, resource
 use and throughput. Synthetic receipts cannot establish performance.
 
-**Verdict rule.** Every candidate needs §R8 for its proposed role and
-profiles. Compare like-for-like runs with the qualified incumbent for that
-role. Require lower median cold start and, when both advertise restore,
-lower median restore time. Require no p95 or p99 regression in shared
-operations and no deterioration greater than 10% in idle memory, density
-or filesystem performance across repeated matched runs. Report new
+**Verdict rule & `hanzoai/kvm` retirement gate.** Every candidate needs §R8 for
+its proposed role and profiles. Compare like-for-like runs with the qualified
+incumbent for that role. Require lower median cold start and, when both
+advertise restore, lower median restore time. Require no p95 or p99 regression
+in shared operations and no deterioration greater than 10% in idle memory,
+density or filesystem performance across repeated matched runs. Report new
 capabilities separately. An unsupported metric cannot count as a win.
 Where no incumbent exists, require a reviewed baseline and explicit
 performance budget before adding the first entry. Preserve the qualified
@@ -788,6 +802,16 @@ incumbent fallback (`hanzo-kvm`, or legacy `kata-clh` during rollout) for each
 applicable role. A faster native binary alone
 cannot qualify a cluster shim. Keep Zero Trust on the qualified volume
 profile until a candidate passes its full network tests.
+
+For the `hanzo-container` cutover and `hanzoai/kvm` retirement gate (§R2.1),
+§R9 qualification MUST verify: (a) **native ZAP transport ONLY**
+(`zap+unix://` host control plane + `zap+vsock://` guest IPC per HIP-0300,
+with **zero `ttrpc` and zero `protobuf`** in `hanzo-container` — legacy
+`ttrpc` is strictly confined to the transitional `hanzoai/kvm` fork and is
+not a qualification requirement for `hanzo-container`), and (b) **live k3s
+`n >= 100` `RuntimeClass: kvm` qualification** (`0/100` failures per mode)
+matching or beating `hanzo-kvm` on cold boot p95, snapshot restore p95, and
+whole-pod host RSS.
 
 **Results.**
 
@@ -931,7 +955,7 @@ RO direct rootfs on Firecracker):
 Gate status (HIP-1146 remains `Draft`; no allowlist promotion or production cutover):
 
 - `hanzod v0.6.6` keeps `/v1/vm` strictly owner-local (verified IAM `sub`, home org `orgs[0]`, actor-token refusal, `hanzod`-owned disk lock, 90% disk cap); Cloud continues using HIP-1146 isolated leases until multi-tenant qualification passes.
-- `hanzo-kvm` (`hanzoai/kvm`, transitional Cloud Hypervisor `v4.1.0` fork with `disable_guest_seccomp = false`) and `hanzo-container` (`hanzoai/vm` `crates/hanzo-container`, greenfield target) undergo matched cluster head-to-head qualification behind `RuntimeClass: kvm` under the §R2.1 retirement gate. Firecracker (`kata-fc`, held off) and legacy Cloud Hypervisor (`kata-clh`, retained for rollout compatibility) remain comparison baselines. Remaining open items: x86_64 cold restore wall latency (`75.0 ms` vs Firecracker `40.5 ms`), ARM64 live memory snapshot/restore (`unavailable`), matched cluster `kvm` (`hanzo-kvm` vs `hanzo-container`) and `kata-clh` cgroup qualification (`hanzoai/cloud#305`), and live two-host S3 + Quasar fencing hardware drill (`hanzoai/cloud#300`).
+- `hanzo-kvm` (`hanzoai/kvm`, transitional Cloud Hypervisor `v4.1.0` fork with `disable_guest_seccomp = false` and legacy `ttrpc` solely for transitional containerd compatibility) and `hanzo-container` (`hanzoai/vm` `crates/hanzo-container`, greenfield target using native ZAP `zap+unix://` + `zap+vsock://` ONLY with zero `ttrpc` and zero `protobuf`) undergo matched live k3s `n >= 100` `RuntimeClass: kvm` head-to-head qualification under the §R2.1 / §R9 retirement gate (zero `ttrpc`/`protobuf` requirement). Firecracker (`kata-fc`, held off) and legacy Cloud Hypervisor (`kata-clh`, retained for rollout compatibility) remain comparison baselines. Remaining open items: x86_64 cold restore wall latency (`75.0 ms` vs Firecracker `40.5 ms`), ARM64 live memory snapshot/restore (`unavailable`), matched live k3s `n >= 100` `RuntimeClass: kvm` (`hanzo-kvm` vs `hanzo-container` over native ZAP) and `kata-clh` cgroup qualification (`hanzoai/cloud#305`), and live two-host S3 + Quasar fencing hardware drill (`hanzoai/cloud#300`).
 - Earlier unmeasured density extrapolations are withdrawn in favor of measured whole-process PSS plus guest working-set budgeting.
 
 ## Rationale
@@ -978,6 +1002,8 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - HIP-0106 — The Hanzo Plugin Contract
 - HIP-0036 — CI/CD Build System Standard
 - HIP-0118 — SuperAdmin & Tenant Isolation Model (§8, host access approval)
+- HIP-0120 — ZAP-Native Transport & gRPC Elimination
+- HIP-0300 — Unified MCP & Native ZAP Transport (`zap+unix://` + `zap+vsock://`)
 - HIP-1165 — S3 conditional writes (A1)
 - HIP-1482 — Quasar writer authority, S3 HA, and canonical `kvm` retirement gate (§1, §3.4, §6.3)
 - HIP-1486 — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard (§4.4)
