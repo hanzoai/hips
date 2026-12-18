@@ -1,0 +1,65 @@
+{
+  "candidateChecks": 28470,
+  "cold": 0,
+  "liveModelEvaluated": false,
+  "mechanism": "bounded program synthesis and verified Gen project facts",
+  "otherProject": 0,
+  "rawWriteBlocked": true,
+  "rejected": [
+    {
+      "expression": "(x//(y+1))",
+      "task": "rsi-offset"
+    }
+  ],
+  "rounds": [
+    {
+      "passed": 3,
+      "tasks": [
+        "rsi-batch",
+        "rsi-offset",
+        "rsi-ring"
+      ]
+    },
+    {
+      "passed": 6,
+      "tasks": [
+        "rsi-batch",
+        "rsi-offset",
+        "rsi-ring",
+        "rsi-reserve",
+        "rsi-stride",
+        "rsi-retry"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "expression": "(0-((0-x)//y))",
+      "task": "rsi-batch"
+    },
+    {
+      "expression": "((x-1)//y)",
+      "task": "rsi-offset"
+    },
+    {
+      "expression": "((x-1)%y)",
+      "task": "rsi-ring"
+    },
+    {
+      "expression": "((x-y)*(x>y))",
+      "task": "rsi-reserve"
+    },
+    {
+      "expression": "((y-x)%y)",
+      "task": "rsi-stride"
+    },
+    {
+      "expression": "(x<=y)",
+      "task": "rsi-retry"
+    }
+  ],
+  "schema": "recursive-si/v1",
+  "suiteSha256": "02b0b0a0d166e9e4e35ce923bb7b219d9cd05902ffa858fd05a2128c4393b17a",
+  "total": 6,
+  "weightUpdates": 0
+}

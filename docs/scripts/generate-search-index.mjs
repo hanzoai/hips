@@ -24,6 +24,8 @@ function main() {
     .filter(f => f.endsWith('.md') || f.endsWith('.mdx'))
     .filter(f => f.startsWith('hip-'));
 
+  files.push(...fs.readdirSync(path.join(HIPS_DIR, 'operator'))
+    .filter(f => f.startsWith('hip-') && f.endsWith('.md')).map(f => 'operator/' + f));
   const index = [];
 
   for (const file of files) {
@@ -33,7 +35,7 @@ function main() {
 
       const hipMatch = file.match(/hip-(\d+)/);
       const hipNumber = (hipMatch ? parseInt(hipMatch[1], 10) : null) ?? data.hip ?? null;
-      const slug = file.replace(/\.mdx?$/, '');
+      const slug = path.basename(file).replace(/\.mdx?$/, '');
 
       // Convert Date objects
       const created = data.created instanceof Date ? data.created.toISOString().split('T')[0] : data.created;

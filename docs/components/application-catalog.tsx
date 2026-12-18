@@ -49,7 +49,7 @@ export function ApplicationCatalog() {
         ))}
       </div>
       <div className="mt-5 flex flex-wrap gap-5 text-sm">
-        <a href="https://github.com/hanzoai/hips/blob/main/app-catalog.json" className="font-medium hover:underline">Canonical catalog ↗</a>
+        <a href="https://factory.hanzo.ai/hanzoai/hips/src/branch/main/app-catalog.json" className="font-medium hover:underline">Canonical catalog ↗</a>
         <a href="https://hanzo.ai" className="text-muted-foreground hover:text-foreground">Explore Hanzo ↗</a>
       </div>
     </div>

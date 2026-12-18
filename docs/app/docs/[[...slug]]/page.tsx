@@ -231,8 +231,8 @@ export default async function Page({ params }: PageProps) {
           remarkPlugins={[remarkGfm]}
           components={{
             a: ({ href, children }) => {
-              const relativeHIP = href?.match(/^\.\/?(hip-\d{4}-[a-z0-9-]+)\.md(#[^ ]*)?$/);
-              const target = relativeHIP ? `/docs/${relativeHIP[1]}${relativeHIP[2] || ''}` : href;
+              const relativeHIP = href?.match(/^\.\/?(?:operator\/)?(hip-\d{4}-[a-z0-9-]+)\.md(#[^ ]*)?$/);
+              const target = relativeHIP ? `/docs/${relativeHIP[1]}${relativeHIP[2] || ''}` : href === '../docs/public/recursive-si-v1.json' ? '/recursive-si-v1.json' : href;
               const isExternal = target?.startsWith('http');
               return (
                 <a
@@ -281,16 +281,16 @@ export default async function Page({ params }: PageProps) {
       <div className="mt-12 pt-8 border-t">
         <div className="flex flex-wrap gap-4 text-sm">
           <a
-            href={`https://github.com/hanzoai/hips/edit/main/HIPs/${page.file}`}
+            href={`https://factory.hanzo.ai/hanzoai/hips/_edit/branch/main/HIPs/${page.file}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"
           >
-            Edit on GitHub
+            Edit on Hanzo Git
             <ExternalLink className="size-3" />
           </a>
           <a
-            href={`https://github.com/hanzoai/hips/blob/main/HIPs/${page.file}`}
+            href={`https://factory.hanzo.ai/hanzoai/hips/src/branch/main/HIPs/${page.file}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors"

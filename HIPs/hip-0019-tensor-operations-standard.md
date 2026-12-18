@@ -823,7 +823,7 @@ fn test_quantized_load() {
 5. [HIP-0008: HMM Hanzo Market Maker](./hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md)
 6. [HIP-0010: Model Context Protocol](./hip-0010-model-context-protocol-mcp-integration-standards.md)
 7. [HIP-0020: Blockchain Node Standard](./hip-0020-blockchain-node-standard.md)
-8. [HIP-0405: S3 CRD](./hip-0405-s3-crd.md)
+8. [HIP-0405: S3 CRD](./operator/hip-0405-s3-crd.md)
 9. [HIP-1211: AI — The Model API](./hip-1211-ai-the-model-api.md)
 10. [HIP-0039: Zen Model Architecture](./hip-0039-zen-model-architecture.md)
 11. [HuggingFace Candle](https://github.com/huggingface/candle) -- upstream repository

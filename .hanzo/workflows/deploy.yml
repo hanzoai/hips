@@ -6,7 +6,7 @@ name: deploy
 on:
   push:
     branches: [main]
-    paths: ['HIPs/**', 'docs/**', 'reading-paths.json', 'app-catalog.json', 'vocabulary.json', '.github/workflows/deploy.yml']
+    paths: ['HIPs/**', 'docs/**', 'reading-paths.json', 'app-catalog.json', 'vocabulary.json', '.hanzo/workflows/deploy.yml']
   workflow_dispatch:
 
 concurrency:
@@ -34,6 +34,7 @@ jobs:
           cd docs
           pnpm install --frozen-lockfile
           pnpm build
+          python3 ../scripts/check-corpus.py --site
           test -d out || { echo "::error::pnpm build produced no docs/out"; exit 1; }
           echo "exported $(find out -type f | wc -l) files"
 

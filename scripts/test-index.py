@@ -54,7 +54,8 @@ def readme(root: str) -> str:
 # Each case mutates the scratch root; the runner asserts REFUSED + no write.
 def m_empty(root):
     for f in os.listdir(os.path.join(root, "HIPs")):
-        os.remove(os.path.join(root, "HIPs", f))
+        if f.endswith(".md"):
+            os.remove(os.path.join(root, "HIPs", f))
 
 def m_field(root):
     write(root, SUBJECT, re.sub(r"^author:.*$", "", read(root, SUBJECT), count=1, flags=re.M))

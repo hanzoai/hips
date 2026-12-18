@@ -351,13 +351,19 @@ function getAllHIPFiles(): string[] {
   }
 }
 
+// Profiles remain directly addressable at their permanent flat URLs.
+function operatorProfiles(): string[] {
+  return fs.readdirSync(path.join(HIPS_DIR, 'operator'))
+    .filter(f => /^hip-04\d{2}-[a-z0-9-]+\.md$/.test(f));
+}
+
 function readHIPFile(filename: string): HIPPage | null {
   try {
     const filePath = path.join(HIPS_DIR, filename);
     const fileContents = fs.readFileSync(filePath, 'utf8');
     const { data, content } = matter(fileContents);
 
-    const slug = filename.replace(/\.mdx?$/, '').split('/');
+    const slug = path.basename(filename).replace(/\.mdx?$/, '').split('/');
 
     // Extract canonical decimal HIP number from filename (avoids YAML 1.1 octal parsing of unquoted leading zeros like `hip: 0026`).
     const hipMatch = filename.match(/hip-(\d+)/);
@@ -413,6 +419,7 @@ export const source = {
     const filename = `${slugParam.join('/')}.md`;
     const mdxFilename = `${slugParam.join('/')}.mdx`;
 
+    if (operatorProfiles().includes(filename)) return readHIPFile('operator/' + filename);
     let page = readHIPFile(filename);
     if (!page) {
       page = readHIPFile(mdxFilename);
@@ -422,7 +429,7 @@ export const source = {
   },
 
   generateParams(): { slug: string[] }[] {
-    const files = getAllHIPFiles();
+    const files = [...getAllHIPFiles(), ...operatorProfiles()];
     return files.map(file => ({
       slug: file.replace(/\.mdx?$/, '').split('/'),
     }));

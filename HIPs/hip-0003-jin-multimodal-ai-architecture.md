@@ -1,16 +1,16 @@
 ---
 hip: "0003"
-title: Jin — Predictive Latent State and Bounded One-Step Dynamics
+title: Jin 1 and Jin 2 — Published Interfaces and Prediction Semantics
 author: Hanzo AI
 type: Standards Track
 category: Core
-status: Draft
+status: Final
 created: 2025-01-09
-updated: 2026-12-16
+updated: 2026-12-18
 requires: HIP-0039
 ---
 
-# HIP-0003: Jin — Predictive Latent State and Bounded One-Step Dynamics
+# HIP-0003: Jin 1 and Jin 2 — Published Interfaces and Prediction Semantics
 
 ## Abstract
 
@@ -33,8 +33,10 @@ declares the model proprietary. Every evaluated bundle is a development artifact
 **Jin 1** is the earlier I-JEPA and Saccade-JEPA image-representation research. Its code is a
 third party's MIT work, and no Jin 1 weights are published.
 
-This HIP is Draft. It records what Jin is and what it is not, fixes the invariants every Jin
-output carries, and states what must hold before Jin 2 is a served model (§6).
+**Scope of Final.** The published interface contract is implemented. Jin 1 is historical.
+Jin 2 has seven public schemas, SDKs and measured development receipts. The public
+`hanzoai/jin` revision `2f46561` includes the 2026-12-15 ablation receipt with
+`qualification: "not_qualified"`. The model release still requires every gate in §6.
 
 ## Motivation
 
@@ -128,7 +130,7 @@ ranking. These figures are the card's, with its receipt; this HIP adds none.
 
 ### §6 Release contract
 
-This HIP moves to Final only when all of the following hold:
+A deployment may claim a qualified Jin 2 service only when all of the following hold:
 
 1. **Qualified bundle.** A bundle with `classification: "qualified"`, calibrated against a
    shadow-routing gate that is itself public as a receipt.
@@ -145,15 +147,10 @@ This HIP moves to Final only when all of the following hold:
 
 ## Rationale
 
-- **Why a HIP for a research preview.** HIP-0019 and hanzo.ai cite Jin, and numbers are never
-  reused. The accurate target for those references is a Draft that says what is public and what
-  is not.
 - **Why the order puts Jin first.** Jin reads state and the others act on it: Enso routes,
   Kai decides, Zen generates, Sekai plans. A prediction is evidence for each, never a verdict.
 - **Why uncalibrated and one step.** A latent distance is not a feasibility proof. The card's own
   offline short-hops planner exists because multi-step latent proximity is not.
-- **Why Draft and not Final.** Final means the thing exists in code. The contracts do; the
-  model does not yet meet §6.
 
 ## Security Considerations
 

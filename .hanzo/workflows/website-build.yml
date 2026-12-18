@@ -21,6 +21,7 @@ jobs:
           cd docs
           pnpm install --frozen-lockfile
           pnpm build
+          python3 ../scripts/check-corpus.py --site
           test -f out/index.html
           grep -Fq 'Everything works together' out/index.html
           count=$(node -p "require('../app-catalog.json').apps.length")

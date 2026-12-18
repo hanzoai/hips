@@ -42,6 +42,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Verify canonical count, operator profiles and Git routing
+        run: |
+          python3 scripts/check-corpus.py
+          python3 scripts/test-forge-route.py
+
       - name: the lint fails when it should
         run: python3 scripts/test-lint-hips.py
 

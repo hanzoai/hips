@@ -5,16 +5,19 @@ the site at https://hips.hanzo.ai built from `docs/`.
 
 ## How this ships
 
-    push  ->  github.com/hanzoai/hips   main
+    push  ->  git@ssh.hanzo.ai:hanzoai/hips.git   main
       ->  .hanzo/workflows/ci.yml       the lint, on every push
       ->  .hanzo/workflows/deploy.yml   builds docs/out, publishes it
       ->  api.hanzo.ai/v1/projects/hips/deploy   the Sites plane
       ->  hips.hanzo.ai
 
-Both workflows run on GitHub Actions, on the hanzoai org runner labelled
-`linux-amd64`. The forge mirror runs no actions for hanzoai repos. **Actions must
-be enabled on the repo** (`gh api repos/hanzoai/hips/actions/permissions`): with
-it off nothing runs and nothing fails.
+Check runner selection with `hanzo git workflows --help` and inspect the run
+for this revision. A push alone supplies no deployment evidence.
+
+The canonical index has 369 HIPs. HIP-0400 also owns 16 operator profiles with
+permanent links in `HIPs/operator`. Run `python3 scripts/check-corpus.py` and
+repeat with `--site` after the static build. Keep link checks and evidence
+receipts in sync with changes to the proposal they describe.
 
 Check a publish by reading the page, not the run: `curl -s
 https://hips.hanzo.ai/docs/<file-stem>/` must answer 200 and carry the new text.

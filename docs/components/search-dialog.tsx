@@ -44,7 +44,7 @@ export function SearchDialog() {
 
   // Determine current context
   const isHIPPage = pathname.startsWith('/docs/hip-');
-  const currentHIP = isHIPPage ? pathname.split('/').pop()?.replace('hip-', '') : null;
+  const currentHIP = isHIPPage ? pathname.split('/').filter(Boolean).pop()?.replace('hip-', '') : null;
 
   // Context-sensitive quick actions
   const getQuickActions = useCallback((): QuickAction[] => {
@@ -173,13 +173,14 @@ export function SearchDialog() {
 
     // Add page-specific actions if on a HIP page
     if (isHIPPage && currentHIP) {
+      const folder = /^04(?:0[1-9]|1[0-4]|1[89])-/.test(currentHIP) ? 'operator/' : '';
       const hipActions: QuickAction[] = [
         {
           id: 'edit-github',
-          label: 'Edit on GitHub',
+          label: 'Edit on Hanzo Git',
           description: `Edit HIP-${currentHIP} source`,
           icon: <Github className="h-4 w-4" />,
-          action: () => window.open(`https://github.com/hanzoai/hips/edit/main/HIPs/hip-${currentHIP}.md`, '_blank'),
+          action: () => window.open(`https://factory.hanzo.ai/hanzoai/hips/_edit/branch/main/HIPs/${folder}hip-${currentHIP}.md`, '_blank'),
           keywords: ['edit', 'github', 'source', 'modify'],
         },
         {
@@ -187,7 +188,7 @@ export function SearchDialog() {
           label: 'View Raw Markdown',
           description: 'See the raw markdown file',
           icon: <FileText className="h-4 w-4" />,
-          action: () => window.open(`https://raw.githubusercontent.com/hanzoai/hips/main/HIPs/hip-${currentHIP}.md`, '_blank'),
+          action: () => window.open(`https://factory.hanzo.ai/hanzoai/hips/raw/branch/main/HIPs/${folder}hip-${currentHIP}.md`, '_blank'),
           keywords: ['raw', 'markdown', 'source'],
         },
         {

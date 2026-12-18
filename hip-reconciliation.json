@@ -4,48 +4,48 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:b0842bfa5868898f5b6649d67d71779f1525f6f9dd9a5fd6117ef53b38b6735d",
+    "digest": "sha256:43a80402ac733e15297f941ccc2be46cccb9f20a78cea3dbad792e6cb789cdfe",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 380,
+    "hip_count": 369,
     "status": {
-      "Draft": 130,
-      "Final": 233,
+      "Draft": 133,
+      "Final": 219,
       "Living": 17
     },
     "type": {
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 360
+      "Standards Track": 349
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 62,
+      "Core": 63,
       "Cryptography": 7,
       "Governance": 14,
-      "Infrastructure": 109,
+      "Infrastructure": 112,
       "Interface": 57,
       "Meta": 4,
-      "Operator": 17,
+      "Operator": 1,
       "Platform": 5,
-      "Security": 17
+      "Security": 18
     },
     "architecture_assignment": {
-      "category-inference": 284,
+      "category-inference": 273,
       "domain-mapping": 45,
       "master-anchor": 51
     },
     "architecture_layers": {
       "application-environment": 91,
       "coordination": 18,
-      "economic-production": 40,
-      "execution": 134,
-      "hanzo": 66,
+      "economic-production": 41,
+      "execution": 121,
+      "hanzo": 67,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -53,27 +53,27 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 56,
+        "partial": 52,
         "shipped": 147,
-        "unassessed": 173
+        "unassessed": 166
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 375
+        "unassessed": 364
       },
       "rust": {
         "none": 1,
-        "partial": 34,
-        "shipped": 10,
-        "unassessed": 335
+        "partial": 22,
+        "shipped": 6,
+        "unassessed": 340
       }
     },
-    "outstanding_review_hips": 380,
-    "targeted_review_issues": 46,
+    "outstanding_review_hips": 369,
+    "targeted_review_issues": 55,
     "material_discrepancy_count": 15,
-    "dangling_reference_ids": 14,
-    "dangling_reference_occurrences": 28,
+    "dangling_reference_ids": 30,
+    "dangling_reference_occurrences": 84,
     "dependency_cycle_count": 2,
     "dependency_cycle_hips": 32,
     "legacy_term_candidate_hips": 7
@@ -88,6 +88,22 @@
       "HIP-0077": 1,
       "HIP-0079": 3,
       "HIP-0112": 6,
+      "HIP-0401": 11,
+      "HIP-0402": 8,
+      "HIP-0403": 8,
+      "HIP-0404": 2,
+      "HIP-0405": 14,
+      "HIP-0406": 1,
+      "HIP-0407": 2,
+      "HIP-0408": 2,
+      "HIP-0409": 1,
+      "HIP-0410": 1,
+      "HIP-0411": 1,
+      "HIP-0412": 1,
+      "HIP-0413": 1,
+      "HIP-0414": 1,
+      "HIP-0418": 1,
+      "HIP-0419": 1,
       "HIP-1003": 1,
       "HIP-1068": 3,
       "HIP-1070": 1,
@@ -558,8 +574,8 @@
     {
       "hip": "HIP-0003",
       "file": "HIPs/hip-0003-jin-multimodal-ai-architecture.md",
-      "title": "Jin — Predictive Latent State and Bounded One-Step Dynamics",
-      "status": "Draft",
+      "title": "Jin 1 and Jin 2 — Published Interfaces and Prediction Semantics",
+      "status": "Final",
       "type": "Standards Track",
       "category": "Core",
       "architecture_layers": [
@@ -587,9 +603,9 @@
           "scope": false,
           "ownership": false,
           "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": true,
+          "interfaces": true,
+          "semantics": true,
+          "state": false,
           "events": false,
           "identity": false,
           "permissions": false,
@@ -612,8 +628,7 @@
           "scope",
           "ownership",
           "dependencies",
-          "interfaces",
-          "semantics",
+          "state",
           "events",
           "identity",
           "permissions",
@@ -1429,7 +1444,9 @@
       },
       "dependencies": [],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0405"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -1478,7 +1495,18 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-0019-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0405"
+            ]
+          }
+        ]
       }
     },
     {
@@ -2913,7 +2941,8 @@
       ],
       "dependency_cycle": null,
       "dangling_references": [
-        "HIP-0055"
+        "HIP-0055",
+        "HIP-0405"
       ],
       "review": {
         "status": "unassessed",
@@ -2972,7 +3001,8 @@
             "owner": "Doc",
             "task_plane": "tasks",
             "references": [
-              "HIP-0055"
+              "HIP-0055",
+              "HIP-0405"
             ]
           }
         ]
@@ -3156,7 +3186,9 @@
         "HIP-1241"
       ],
       "dependency_cycle": "cycle-01",
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0405"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -3206,6 +3238,16 @@
         ],
         "terminology_candidates": [],
         "issues": [
+          {
+            "id": "hip-0065-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0405"
+            ]
+          },
           {
             "id": "hip-0065-dependency-cycle",
             "title": "Review dependency cycle semantics and ordering.",
@@ -4769,7 +4811,9 @@
         "HIP-0302"
       ],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0405"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -4821,7 +4865,18 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-0107-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0405"
+            ]
+          }
+        ]
       }
     },
     {
@@ -5273,7 +5328,9 @@
         "HIP-0504"
       ],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0408"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -5322,7 +5379,18 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-0115-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0408"
+            ]
+          }
+        ]
       }
     },
     {
@@ -7456,6 +7524,11 @@
         "HIP-0028",
         "HIP-0029",
         "HIP-0032",
+        "HIP-0401",
+        "HIP-0402",
+        "HIP-0403",
+        "HIP-0404",
+        "HIP-0407",
         "HIP-1328"
       ],
       "review": {
@@ -7520,6 +7593,11 @@
               "HIP-0028",
               "HIP-0029",
               "HIP-0032",
+              "HIP-0401",
+              "HIP-0402",
+              "HIP-0403",
+              "HIP-0404",
+              "HIP-0407",
               "HIP-1328"
             ]
           },
@@ -8563,7 +8641,9 @@
         "HIP-0065"
       ],
       "dependency_cycle": "cycle-01",
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0405"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -8618,6 +8698,16 @@
         ],
         "terminology_candidates": [],
         "issues": [
+          {
+            "id": "hip-0302-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0405"
+            ]
+          },
           {
             "id": "hip-0302-dependency-cycle",
             "title": "Review dependency cycle semantics and ordering.",
@@ -8865,7 +8955,7 @@
     {
       "hip": "HIP-0400",
       "file": "HIPs/hip-0400-service-crd.md",
-      "title": "Service CRD",
+      "title": "Operator Resources and Service CRD",
       "status": "Final",
       "type": "Standards Track",
       "category": "Operator",
@@ -8881,14 +8971,31 @@
       },
       "dependencies": [],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0401",
+        "HIP-0402",
+        "HIP-0403",
+        "HIP-0404",
+        "HIP-0405",
+        "HIP-0406",
+        "HIP-0407",
+        "HIP-0408",
+        "HIP-0409",
+        "HIP-0410",
+        "HIP-0411",
+        "HIP-0412",
+        "HIP-0413",
+        "HIP-0414",
+        "HIP-0418",
+        "HIP-0419"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
         "section_candidates": {
           "architecture": false,
           "terminology": false,
-          "motivation": false,
+          "motivation": true,
           "scope": false,
           "ownership": false,
           "dependencies": false,
@@ -8914,7 +9021,6 @@
         "missing_section_candidates": [
           "architecture",
           "terminology",
-          "motivation",
           "scope",
           "ownership",
           "dependencies",
@@ -8937,1254 +9043,33 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0401",
-      "file": "HIPs/hip-0401-datastore-crd.md",
-      "title": "Datastore CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "shipped"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0402",
-      "file": "HIPs/hip-0402-sql-crd.md",
-      "title": "SQL CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "shipped"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0403",
-      "file": "HIPs/hip-0403-kv-crd.md",
-      "title": "KV CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "shipped"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0404",
-      "file": "HIPs/hip-0404-docdb-crd.md",
-      "title": "DocDB CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0405",
-      "file": "HIPs/hip-0405-s3-crd.md",
-      "title": "S3 CRD",
-      "status": "Draft",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": true,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0406",
-      "file": "HIPs/hip-0406-dns-crd.md",
-      "title": "DNS CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0407",
-      "file": "HIPs/hip-0407-base-crd.md",
-      "title": "Base CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0408",
-      "file": "HIPs/hip-0408-iam-crd.md",
-      "title": "IAM CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0409",
-      "file": "HIPs/hip-0409-kms-crd.md",
-      "title": "KMS CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0410",
-      "file": "HIPs/hip-0410-llm-crd.md",
-      "title": "LLM CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0411",
-      "file": "HIPs/hip-0411-ingress-crd.md",
-      "title": "Ingress CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "shipped"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0412",
-      "file": "HIPs/hip-0412-gateway-crd.md",
-      "title": "Gateway CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "partial",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0413",
-      "file": "HIPs/hip-0413-mpc-crd.md",
-      "title": "MPC CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "unassessed",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0414",
-      "file": "HIPs/hip-0414-network-crd.md",
-      "title": "Network CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "partial",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0418",
-      "file": "HIPs/hip-0418-indexer-crd.md",
-      "title": "Indexer CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "partial",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
-      }
-    },
-    {
-      "hip": "HIP-0419",
-      "file": "HIPs/hip-0419-explorer-crd.md",
-      "title": "Explorer CRD",
-      "status": "Final",
-      "type": "Standards Track",
-      "category": "Operator",
-      "architecture_layers": [
-        "execution"
-      ],
-      "architecture_assignment": "category-inference",
-      "architecture_confidence": "low",
-      "implementation": {
-        "go": "partial",
-        "cpp": "unassessed",
-        "rust": "partial"
-      },
-      "dependencies": [],
-      "dependency_cycle": null,
-      "dangling_references": [],
-      "review": {
-        "status": "unassessed",
-        "applicability": "unassessed",
-        "section_candidates": {
-          "architecture": false,
-          "terminology": false,
-          "motivation": false,
-          "scope": false,
-          "ownership": false,
-          "dependencies": false,
-          "interfaces": false,
-          "semantics": false,
-          "state": false,
-          "events": false,
-          "identity": false,
-          "permissions": false,
-          "security": false,
-          "privacy": false,
-          "reliability": false,
-          "performance": false,
-          "economics": false,
-          "compatibility": false,
-          "testing": false,
-          "implementation": true,
-          "documentation": false,
-          "editorial": false,
-          "licensing": false,
-          "governance": false
-        },
-        "missing_section_candidates": [
-          "architecture",
-          "terminology",
-          "motivation",
-          "scope",
-          "ownership",
-          "dependencies",
-          "interfaces",
-          "semantics",
-          "state",
-          "events",
-          "identity",
-          "permissions",
-          "security",
-          "privacy",
-          "reliability",
-          "performance",
-          "economics",
-          "compatibility",
-          "testing",
-          "documentation",
-          "editorial",
-          "licensing",
-          "governance"
-        ],
-        "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-0400-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0401",
+              "HIP-0402",
+              "HIP-0403",
+              "HIP-0404",
+              "HIP-0405",
+              "HIP-0406",
+              "HIP-0407",
+              "HIP-0408",
+              "HIP-0409",
+              "HIP-0410",
+              "HIP-0411",
+              "HIP-0412",
+              "HIP-0413",
+              "HIP-0414",
+              "HIP-0418",
+              "HIP-0419"
+            ]
+          }
+        ]
       }
     },
     {
@@ -18091,11 +16976,13 @@
         "HIP-0026",
         "HIP-0106",
         "HIP-0139",
-        "HIP-0401",
+        "HIP-0400",
         "HIP-1134"
       ],
       "dependency_cycle": "cycle-01",
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0401"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -18148,6 +17035,16 @@
         ],
         "terminology_candidates": [],
         "issues": [
+          {
+            "id": "hip-1164-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0401"
+            ]
+          },
           {
             "id": "hip-1164-dependency-cycle",
             "title": "Review dependency cycle semantics and ordering.",
@@ -23949,9 +22846,7 @@
         "HIP-0132",
         "HIP-0139",
         "HIP-0300",
-        "HIP-0401",
-        "HIP-0402",
-        "HIP-0403",
+        "HIP-0400",
         "HIP-1001",
         "HIP-1103",
         "HIP-1190",
@@ -23960,7 +22855,11 @@
         "HIP-1332"
       ],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0401",
+        "HIP-0402",
+        "HIP-0403"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -24004,7 +22903,20 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-1405-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0401",
+              "HIP-0402",
+              "HIP-0403"
+            ]
+          }
+        ]
       }
     },
     {
@@ -30108,10 +29020,7 @@
         "HIP-0128",
         "HIP-0132",
         "HIP-0135",
-        "HIP-0401",
-        "HIP-0402",
-        "HIP-0403",
-        "HIP-0405",
+        "HIP-0400",
         "HIP-0520",
         "HIP-1146",
         "HIP-1165",
@@ -30123,7 +29032,12 @@
         "HIP-1479"
       ],
       "dependency_cycle": null,
-      "dangling_references": [],
+      "dangling_references": [
+        "HIP-0401",
+        "HIP-0402",
+        "HIP-0403",
+        "HIP-0405"
+      ],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -30172,7 +29086,21 @@
           "governance"
         ],
         "terminology_candidates": [],
-        "issues": []
+        "issues": [
+          {
+            "id": "hip-1482-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-0401",
+              "HIP-0402",
+              "HIP-0403",
+              "HIP-0405"
+            ]
+          }
+        ]
       }
     },
     {
@@ -30575,6 +29503,414 @@
           "economics",
           "compatibility",
           "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1491",
+      "file": "HIPs/hip-1491-gen-recursive-si.md",
+      "title": "Gen RecursiveSI Repair and Recall",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-1105",
+        "HIP-1145",
+        "HIP-1476"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": false,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "security",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1494",
+      "file": "HIPs/hip-1494-zap-streaming-edge.md",
+      "title": "ZAP Streaming at the Gateway Boundary",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0120",
+        "HIP-1127",
+        "HIP-1486"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": false,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "security",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1497",
+      "file": "HIPs/hip-1497-embedded-resource-measurement.md",
+      "title": "Embedded Capability Memory and RPC Measurement",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0122",
+        "HIP-1105",
+        "HIP-1145"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": false,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "security",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1500",
+      "file": "HIPs/hip-1500-forge-routing.md",
+      "title": "Native Forge Routing and Migration Checks",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0135",
+        "HIP-1232",
+        "HIP-1486"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": false,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "security",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1503",
+      "file": "HIPs/hip-1503-fabric-service-cutover.md",
+      "title": "Service Identity and Fabric Cutover",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Security",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0119",
+        "HIP-1482",
+        "HIP-1486"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": true,
+          "permissions": false,
+          "security": false,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "permissions",
+          "security",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
           "documentation",
           "editorial",
           "licensing",

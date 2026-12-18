@@ -2,10 +2,10 @@ import Link from 'next/link';
 import { LogoStatic } from './logo';
 
 const groups = [
-  ['Standards', [['All proposals','/docs'],['Architecture','/#reading-paths-heading'],['Application ecosystem','/#application-ecosystem'],['Source','https://github.com/hanzoai/hips']]],
+  ['Standards', [['All proposals','/docs'],['Architecture','/#reading-paths-heading'],['Application ecosystem','/#application-ecosystem'],['Source','https://factory.hanzo.ai/hanzoai/hips']]],
   ['Explore Hanzo', [['Hanzo AI','https://hanzo.ai'],['Team','https://hanzo.ai/team'],['Dev','https://hanzo.ai/dev'],['Studio','https://hanzo.ai/studio'],['Cloud','https://hanzo.ai/cloud'],['Science','https://hanzo.ai/science']]],
-  ['Developers', [['Documentation','https://docs.hanzo.ai'],['API','https://api.hanzo.ai'],['Research','https://hanzo.ai/research'],['Blog','https://hanzo.blog'],['Contribute','https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md']]],
-  ['Community', [['GitHub','https://github.com/hanzoai'],['Discord','https://discord.gg/XthHQQj'],['X / Twitter','https://x.com/hanaboroshi'],['Lux Network','https://lux.network'],['Zoo Labs','https://zoo.ngo']]],
+  ['Developers', [['Documentation','https://docs.hanzo.ai'],['API','https://api.hanzo.ai'],['Research','https://hanzo.ai/research'],['Blog','https://hanzo.blog'],['Contribute','https://factory.hanzo.ai/hanzoai/hips/src/branch/main/CONTRIBUTING.md']]],
+  ['Community', [['Hanzo Git','https://factory.hanzo.ai/hanzoai'],['Discord','https://discord.gg/XthHQQj'],['X / Twitter','https://x.com/hanaboroshi'],['Lux Network','https://lux.network'],['Zoo Labs','https://zoo.ngo']]],
 ] as const;
 
 export function DocsFooter() {
@@ -21,7 +21,7 @@ export function DocsFooter() {
         </nav>
         <div className="mt-12 flex flex-wrap justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground">
           <span>© {new Date().getFullYear()} Hanzo AI. Proposals released under CC0.</span>
-          <div className="flex gap-4"><a href="https://hanzo.ai/privacy">Privacy</a><a href="https://hanzo.ai/trust">Trust</a><a href="https://github.com/hanzoai/hips/blob/main/LICENSE">License</a></div>
+          <div className="flex gap-4"><a href="https://hanzo.ai/privacy">Privacy</a><a href="https://hanzo.ai/trust">Trust</a><a href="https://factory.hanzo.ai/hanzoai/hips/src/branch/main/LICENSE">License</a></div>
         </div>
       </div>
     </footer>

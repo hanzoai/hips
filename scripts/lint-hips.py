@@ -609,7 +609,7 @@ def main() -> int:
     for code, where, msg in sorted(rep.errors):
         print(f"ERROR {code}  {where}: {msg}")
 
-    total = len(os.listdir(HIP_DIR))
+    total = sum(name.endswith(".md") for name in os.listdir(HIP_DIR))
     if rep.errors:
         by_code = Counter(c for c, _, _ in rep.errors)
         print(f"\n{len(rep.errors)} errors across {total} HIPs: " +

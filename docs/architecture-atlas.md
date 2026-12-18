@@ -1,5 +1,7 @@
 # Hanzo — Open Intelligence: architecture atlas
 
+For current status and dependency order, use the [generated index](../README.md). Jin 1 is historical and Jin 2 has published interfaces. Service qualification remains open. Operator resource profiles now belong to HIP-0400.
+
 Non-normative reading guide and audit snapshot, 2026-12-06. Source: [369-HIP consolidation candidate](https://github.com/hanzoai/hips/pull/95), commit `9987dc3fe3ed7f932c59309484a97e1e55ad3131`, and its generated `hip-reconciliation.json` and `app-catalog.json`. Main at review time indexed 374; this candidate indexes 369 unique IDs. The source branch is unmerged. The atlas introduces no HIP, runtime, repository or public API. Counts reflect the source declarations, not independently reproduced production evidence.
 
 ## First principles
@@ -54,7 +56,7 @@ The common language, governance and economic architecture. HIP-0000 is the map, 
 |---|---|---|---|---|
 | [HIP-0000](../HIPs/hip-0000-hanzo-ai-architecture-framework.md) | Hanzo AI Architecture & Framework | Living | — / — / — | — |
 | [HIP-0002](../HIPs/hip-0002-hamiltonian-large-language-models-hllms-specification.md) | Hamiltonian Large Language Models (HLLMs) Specification | Final | — / — / — | HIP-0001 |
-| [HIP-0003](../HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin — Predictive Latent State and Bounded One-Step Dynamics | Draft | — / — / — | HIP-0039 |
+| [HIP-0003](../HIPs/hip-0003-jin-multimodal-ai-architecture.md) | Jin 1 and Jin 2 — Published Interfaces and Prediction Semantics | Final | — / — / — | HIP-0039 |
 | [HIP-0006](../HIPs/hip-0006-per-user-fine-tuning-architecture-for-personalized-ai.md) | Per-User Fine-Tuning Architecture for Personalized AI | Final | — / — / — | HIP-0001 |
 | [HIP-0007](../HIPs/hip-0007-active-inference-integration-for-hamiltonian-llms.md) | Active Inference — Local Beliefs, World Models and Planning | Final | — / — / P | HIP-0019, HIP-0043, HIP-0111, HIP-0135, HIP-0510, HIP-0522, HIP-0526, HIP-1332, HIP-1333, HIP-1334 |
 | [HIP-0008](../HIPs/hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md) | HMM (Hanzo Market Maker) - Native DEX for AI Compute Resources | Final | — / — / — | HIP-0000, HIP-0001 |
@@ -357,22 +359,22 @@ Native Go Cloud including Base, Rust hanzod supervision, independent isolation, 
 | [HIP-0305](../HIPs/hip-0305-esign-shared-db-tenancy.md) | esign: shared-DB tenancy via team-where, not file-per-tenant | Final | — / — / — | HIP-0302 |
 | [HIP-0306](../HIPs/hip-0306-aml-transaction-monitoring.md) | AML Transaction Monitoring, Screening and Case Management | Final | S / — / — | HIP-0201, HIP-0230, HIP-0302 |
 | [HIP-0400](../HIPs/hip-0400-service-crd.md) | Service CRD | Final | — / — / S | — |
-| [HIP-0401](../HIPs/hip-0401-datastore-crd.md) | Datastore CRD | Final | — / — / S | — |
-| [HIP-0402](../HIPs/hip-0402-sql-crd.md) | SQL CRD | Final | — / — / S | — |
-| [HIP-0403](../HIPs/hip-0403-kv-crd.md) | KV CRD | Final | — / — / S | — |
-| [HIP-0404](../HIPs/hip-0404-docdb-crd.md) | DocDB CRD | Final | — / — / P | — |
-| [HIP-0405](../HIPs/hip-0405-s3-crd.md) | S3 CRD | Final | — / — / P | — |
-| [HIP-0406](../HIPs/hip-0406-dns-crd.md) | DNS CRD | Final | — / — / P | — |
-| [HIP-0407](../HIPs/hip-0407-base-crd.md) | Base CRD | Final | — / — / P | — |
-| [HIP-0408](../HIPs/hip-0408-iam-crd.md) | IAM CRD | Final | — / — / P | — |
-| [HIP-0409](../HIPs/hip-0409-kms-crd.md) | KMS CRD | Final | — / — / P | — |
-| [HIP-0410](../HIPs/hip-0410-llm-crd.md) | LLM CRD | Final | — / — / P | — |
-| [HIP-0411](../HIPs/hip-0411-ingress-crd.md) | Ingress CRD | Final | — / — / S | — |
-| [HIP-0412](../HIPs/hip-0412-gateway-crd.md) | Gateway CRD | Final | P / — / P | — |
-| [HIP-0413](../HIPs/hip-0413-mpc-crd.md) | MPC CRD | Final | — / — / P | — |
-| [HIP-0414](../HIPs/hip-0414-network-crd.md) | Network CRD | Final | P / — / P | — |
-| [HIP-0418](../HIPs/hip-0418-indexer-crd.md) | Indexer CRD | Final | P / — / P | — |
-| [HIP-0419](../HIPs/hip-0419-explorer-crd.md) | Explorer CRD | Final | P / — / P | — |
+| [HIP-0401](../HIPs/operator/hip-0401-datastore-crd.md) | Datastore CRD | Final | — / — / S | — |
+| [HIP-0402](../HIPs/operator/hip-0402-sql-crd.md) | SQL CRD | Final | — / — / S | — |
+| [HIP-0403](../HIPs/operator/hip-0403-kv-crd.md) | KV CRD | Final | — / — / S | — |
+| [HIP-0404](../HIPs/operator/hip-0404-docdb-crd.md) | DocDB CRD | Final | — / — / P | — |
+| [HIP-0405](../HIPs/operator/hip-0405-s3-crd.md) | S3 CRD | Final | — / — / P | — |
+| [HIP-0406](../HIPs/operator/hip-0406-dns-crd.md) | DNS CRD | Final | — / — / P | — |
+| [HIP-0407](../HIPs/operator/hip-0407-base-crd.md) | Base CRD | Final | — / — / P | — |
+| [HIP-0408](../HIPs/operator/hip-0408-iam-crd.md) | IAM CRD | Final | — / — / P | — |
+| [HIP-0409](../HIPs/operator/hip-0409-kms-crd.md) | KMS CRD | Final | — / — / P | — |
+| [HIP-0410](../HIPs/operator/hip-0410-llm-crd.md) | LLM CRD | Final | — / — / P | — |
+| [HIP-0411](../HIPs/operator/hip-0411-ingress-crd.md) | Ingress CRD | Final | — / — / S | — |
+| [HIP-0412](../HIPs/operator/hip-0412-gateway-crd.md) | Gateway CRD | Final | P / — / P | — |
+| [HIP-0413](../HIPs/operator/hip-0413-mpc-crd.md) | MPC CRD | Final | — / — / P | — |
+| [HIP-0414](../HIPs/operator/hip-0414-network-crd.md) | Network CRD | Final | P / — / P | — |
+| [HIP-0418](../HIPs/operator/hip-0418-indexer-crd.md) | Indexer CRD | Final | P / — / P | — |
+| [HIP-0419](../HIPs/operator/hip-0419-explorer-crd.md) | Explorer CRD | Final | P / — / P | — |
 | [HIP-0512](../HIPs/hip-0512-experiment-the-evidence-plane.md) | Experiment — The Evidence Plane | Final | P / — / — | HIP-0111, HIP-0119, HIP-0129 |
 | [HIP-0519](../HIPs/hip-0519-one-identity-boundary.md) | One Identity Boundary | Final | S / — / — | HIP-0026 |
 | [HIP-0520](../HIPs/hip-0520-serving-topology.md) | Serving Topology — Three Tiers, Horizontally Scalable, Pinned Per Entity | Final | P / — / — | HIP-0519 |

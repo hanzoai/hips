@@ -47,13 +47,13 @@ export default function Layout({ children }: { children: ReactNode }) {
         footer: (
           <div className="flex flex-col gap-2 p-4 text-xs border-t border-border">
             <a
-              href="https://github.com/hanzoai/hips"
+              href="https://factory.hanzo.ai/hanzoai/hips"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
             >
               <GitPullRequest className="size-4" />
-              Contribute on GitHub
+              Contribute on Hanzo Git
             </a>
             <a
               href="https://discord.gg/XthHQQj"
@@ -89,8 +89,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           external: true,
         },
         {
-          text: 'GitHub',
-          url: 'https://github.com/hanzoai/hips',
+          text: 'Hanzo Git',
+          url: 'https://factory.hanzo.ai/hanzoai/hips',
           icon: <ExternalLink className="size-4" />,
           external: true,
         },

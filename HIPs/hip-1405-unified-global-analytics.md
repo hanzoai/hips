@@ -6,7 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Draft
 created: 2026-11-25
-requires: HIP-0000, HIP-0111, HIP-0119, HIP-0132, HIP-0139, HIP-0300, HIP-0401, HIP-0402, HIP-0403, HIP-1001, HIP-1103, HIP-1190, HIP-1220, HIP-1240, HIP-1332
+requires: HIP-0000, HIP-0111, HIP-0119, HIP-0132, HIP-0139, HIP-0300, HIP-0400, HIP-1001, HIP-1103, HIP-1190, HIP-1220, HIP-1240, HIP-1332
 ---
 
 # HIP-1405: Hanzo Unified Global Analytics
@@ -645,9 +645,9 @@ Merged implementation artifacts: Hanzo Cloud analytics plane & Phase II L3 quali
 - [HIP-0132](./hip-0132-one-telemetry-plane.md) — One Telemetry Plane — One Endpoint, One Schema, Many Lenses
 - [HIP-0139](./hip-0139-capability.md) — One Capability, Nine Projections
 - [HIP-0300](./hip-0300-unified-mcp.md) — Unified MCP — One Endpoint, and Local Servers That Forward to It
-- [HIP-0401](./hip-0401-datastore-crd.md) — Datastore CRD
-- [HIP-0402](./hip-0402-sql-crd.md) — SQL CRD
-- [HIP-0403](./hip-0403-kv-crd.md) — KV CRD
+- [HIP-0401](./operator/hip-0401-datastore-crd.md) — Datastore CRD
+- [HIP-0402](./operator/hip-0402-sql-crd.md) — SQL CRD
+- [HIP-0403](./operator/hip-0403-kv-crd.md) — KV CRD
 - [HIP-1001](./hip-1001-ledger-double-entry-ledger.md) — Ledger — The Double-Entry Ledger
 - [HIP-1103](./hip-1103-audit-tamper-evident-trail.md) — Audit Tamper-Evident Trail
 - [HIP-1190](./hip-1190-event-product-analytics.md) — Event — The Product Analytics Plane

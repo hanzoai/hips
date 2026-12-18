@@ -103,12 +103,12 @@ export default function HomePage() {
                 <ArrowRight className="size-4" />
               </Link>
               <a
-                href="https://github.com/hanzoai/hips"
+                href="https://factory.hanzo.ai/hanzoai/hips"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors"
               >
-                View on GitHub
+                View on Hanzo Git
               </a>
               <a href="#application-ecosystem" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-border font-medium hover:bg-muted transition-colors">Explore the {catalog.apps.length} apps</a>
             </div>
@@ -122,7 +122,7 @@ export default function HomePage() {
           <p className="mt-2 text-muted-foreground">Co-imagination. Co-creation. Co-evolution. Bring your expertise, reproducible tests, research ideas or authorized coding agents. You do not need a paid membership to contribute.</p>
           <div className="mt-4 flex flex-wrap gap-4 text-sm">
             <a className="font-medium hover:underline" href="#application-ecosystem">Find your application →</a>
-            <a className="font-medium hover:underline" href="https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md">Contribution guide →</a>
+            <a className="font-medium hover:underline" href="https://factory.hanzo.ai/hanzoai/hips/src/branch/main/CONTRIBUTING.md">Contribution guide →</a>
             <a className="font-medium hover:underline" href="https://hanzo.ai/founders?utm_source=hips&utm_medium=website&utm_campaign=cyber-monday-founders">Explore Founders Edition →</a>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">Proposals and contributions require review; beta status does not establish release readiness. No token rewards or acceptance guarantees.</p>

@@ -495,7 +495,7 @@ cloud provider experiences a global outage.
 1. [HIP-0027: Secrets Management Standard](./hip-0027-secrets-management-standard.md)
 2. [HIP-1164: Provisioning — Stores on Demand](./hip-1164-provisioning-stores-on-demand.md)
 3. [HIP-1104: Base — The Hosted Backend](./hip-1104-base-hosted-backend.md)
-4. [HIP-0405: S3 CRD](./hip-0405-s3-crd.md)
+4. [HIP-0405: S3 CRD](./operator/hip-0405-s3-crd.md)
 5. [HIP-1241: Metrics — One Native Store, Three Signals](./hip-1241-metrics-one-store-three-signals.md)
 6. [Velero Documentation](https://velero.io/docs/)
 7. [PostgreSQL PITR](https://www.postgresql.org/docs/16/continuous-archiving.html)
