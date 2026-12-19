@@ -22,7 +22,7 @@ descriptor (id, kind, host, what it serves, what it has), can be found by what
 it offers, addressed by id, and — where it allows — dedicated to one task by a
 lease.
 
-There is no daemon. The router is a library, `zapd` (github.com/zap-proto/zapd),
+There is no daemon. The router is a library, `zapd` (`zap-proto.io/zapd`, canonical repo `https://git.hanzo.ai/zap-proto/zapd`),
 embedded in every process that speaks ZAP. Each of a user's processes stands for
 election on one kernel lock; the holder is that user's router and binds its two
 doors, a unix socket and a loopback WebSocket; when it exits, the next process
@@ -529,7 +529,7 @@ router's code, not by convention.
 - HIP-0120 — ZAP as the one transport.
 - HIP-0134 — one process, one socket, one identity.
 - HIP-1134 — KMS: where each host's link key fingerprint lives.
-- github.com/zap-proto/zapd — the router library, its Python binding and the
+- `zap-proto.io/zapd` (`https://git.hanzo.ai/zap-proto/zapd`) — the router library, its Python binding and the
   operator tool.
 - RFC 6455 (WebSocket), RFC 2104 (HMAC), RFC 6762 and RFC 6763 (mDNS, DNS-SD).
 

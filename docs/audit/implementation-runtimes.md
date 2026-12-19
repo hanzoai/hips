@@ -169,7 +169,7 @@ HIP-0027 names `hanzoai/kms`, whose `DEPRECATED.md` retires it in favour of
 `hanzoai/registry`, empty, for a surface served by `cloud/apps/registry`;
 HIP-0111 names `hanzoai/iam2`, which does not exist, for a surface in
 `hanzoai/iam`. HIP-0122 is the one that would mislead a reader most: it names
-the right module, `github.com/zap-proto/zip` at `~/work/zap/zip`, while a dead
+the right module, `zap-proto.io/zip` at `~/work/zap/zip`, while a dead
 `hanzoai/zip` sits in the tree whose `ZAPListen` returns "zip: ZAP wire dispatch
 not yet implemented" and whose own `DEPRECATED.md` says it must not be imported.
 

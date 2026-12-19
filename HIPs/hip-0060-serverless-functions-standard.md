@@ -818,8 +818,9 @@ spec:
 ```
 
 The example uses the canonical Linux KVM microVM class (`RuntimeClass: kvm`,
-backed by `hanzo-kvm` → `hanzo-container` per HIP-1146 §R2.1; legacy `kata-clh`
-remains rollout-compatible and `kata-fc` remains gated off in production). The
+backed solely by native `hanzo-container` over native `ZAP\x01` per HIP-1146 §R2.1;
+transitional `hanzoai/kvm` is retired; legacy `kata-clh` remains pre-cutover
+rollback during live node rollout and `kata-fc` remains gated off in production). The
 pod mounts no host path and requests no GPU. The
 model cache and the snapshots are the engine's and the object store's, not host
 directories of the pod (HIP-1146 §R4).

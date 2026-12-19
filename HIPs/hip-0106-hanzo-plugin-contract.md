@@ -117,7 +117,7 @@ must produce, and what *gates* prove it. Where the two touch, HIP-0119 is
 authoritative and this document cites it.
 
 Every number below was measured on 2026-07-29 against `hanzoai/cloud` at
-`e5874218` and `github.com/zap-proto/zip@v1.18.7`. Re-measure before quoting
+`e5874218` and `zap-proto.io/zip@v1.18.7`. Re-measure before quoting
 one; the command is given each time.
 
 ### §1 The module contract
@@ -128,8 +128,8 @@ A plugin's non-test import graph MUST contain, from first-party code, exactly:
 
 | Import | Role | Status |
 |---|---|---|
-| `github.com/zap-proto/zip` | the framework: router, typed ops, transports, caller, call plane | required |
-| `github.com/zap-proto/zip/middleware` | `Recover`, `RequestID`, `Logger`, `Telemetry`, `RateLimit`, … | optional |
+| `zap-proto.io/zip` | the framework: router, typed ops, transports, caller, call plane | required |
+| `zap-proto.io/zip/middleware` | `Recover`, `RequestID`, `Logger`, `Telemetry`, `RateLimit`, … | optional |
 | `github.com/hanzoai/plane` | the internal call contract: op-name constants and their In/Out types | only if it calls or answers a peer |
 | `github.com/hanzoai/money` | exact decimal amounts | only if it handles money |
 | one `zip/<lang>` adaptor | a non-Go handler runtime (§5) | only if it mounts one |
@@ -318,14 +318,14 @@ removes.
 // composes it at run time.
 package main
 
-//go:generate go run github.com/zap-proto/zip/cmd/zipdoc
+//go:generate go run zap-proto.io/zip/cmd/zipdoc
 
 import (
 	"fmt"
 	"os"
 
-	"github.com/zap-proto/zip"
-	"github.com/zap-proto/zip/middleware"
+	"zap-proto.io/zip"
+	"zap-proto.io/zip/middleware"
 )
 
 const name = "billing"
@@ -619,7 +619,7 @@ however correct everything else is.
 Every package registering a typed op MUST carry, verbatim:
 
 ```go
-//go:generate go run github.com/zap-proto/zip/cmd/zipdoc
+//go:generate go run zap-proto.io/zip/cmd/zipdoc
 ```
 
 and MUST commit the resulting `zipdoc_gen.go` (a bare `go build` does not run
@@ -678,7 +678,7 @@ implementation. A plugin declares the runtime it needs by **importing that
 adaptor and passing its loader**:
 
 ```go
-import "github.com/zap-proto/zip/js"
+import "zap-proto.io/zip/js"
 
 app := zip.New(zip.Config{AppName: "webhooks", Loader: js.Loader()})
 app.Module("POST /v1/webhook/transform", "goja", "./ext/transform")
@@ -1109,13 +1109,13 @@ therefore requires no permission and no coordination:
 
 Build a conforming plugin repo in one pass:
 
-1. `go.mod` requires `github.com/zap-proto/zip >= v1.18.7`, plus
+1. `go.mod` requires `zap-proto.io/zip >= v1.18.7`, plus
    `hanzoai/plane` if it calls a peer — not yet fetchable, see §1.3(a) — and
    `hanzoai/money` if it handles money. Nothing from `hanzoai/cloud`. §8.1
    proves it.
 2. One `main` per §2: construct, register typed ops, register peer ops on the
    second app, `zip.Described()` check, `app.Listen(zip.Addr(fallback))`.
-3. `//go:generate go run github.com/zap-proto/zip/cmd/zipdoc` in every package
+3. `//go:generate go run zap-proto.io/zip/cmd/zipdoc` in every package
    registering a typed op; `zipdoc_gen.go` committed.
 4. Every op typed, with an explicit `WithOperationID`; untyped handlers only
    where the response cannot be a value.
@@ -1457,4 +1457,4 @@ vault or payments operator.
 - `hanzoai/cloud` `LLM.md` — the reference host's own tree: `manifest/`,
   `plugin/<app>/`, `mk/plugin.mk`, `openapi/weave.go`. It states how cloud
   implements this contract and MUST NOT restate the contract itself
-- `github.com/zap-proto/zip` `LLM.md` — the framework's own surface
+- `zap-proto.io/zip` `LLM.md` — the framework's own surface

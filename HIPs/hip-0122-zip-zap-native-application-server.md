@@ -186,7 +186,7 @@ exist). Escape hatches are how second ways in; the profiled hot path
 ## Decided vs shipped
 
 Everything specified here is **shipped**: zip v1.2.1
-(`github.com/zap-proto/zip`), one-verb `Listen` with ZAP default,
+(`zap-proto.io/zip`), one-verb `Listen` with ZAP default,
 streaming-over-ZAP, `Mount`/`Module`/typed handlers/MCP projection,
 and the 977-line `cloud` host consuming it in production. The one
 naming residue is transitional: `hanzoai/zip v0.2.0` still appears as
