@@ -127,6 +127,7 @@ data — its knobs and secrets resolve from KMS at boot, never in code.
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0139 — Capability
 - HIP-1062 — Tasks — The Durable Run
+- [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) (2026-07-08, Hanzo Research Paper)
 
 ## Copyright
 

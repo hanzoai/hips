@@ -285,6 +285,13 @@ it is the direction evidence travels.
 - HIP-1211 — AI, the model API
 - HIP-0002 — HLLM
 - https://github.com/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
+- [Jin 2: Predictive Latent World-Model State and Bounded One-Step Dynamics](https://papers.hanzo.ai/pdfs/hanzo-jin.pdf) (2026-12-15, Hanzo Research Paper)
+- [Kai 2: Second-Generation Typed Decision Intelligence](https://papers.hanzo.ai/pdfs/kai2.pdf) (2026-12-15, Hanzo Research Paper)
+- [Kai: Typed Decisions under Deterministic Policy](https://papers.hanzo.ai/pdfs/kai.pdf) (2026-10-22, Hanzo Research Paper)
+- [Enso 2: Learned Per-Request Routing to Frontier Intelligence, and Enso Ultra's Training-Free Fan-Out Synthesis](https://papers.hanzo.ai/pdfs/enso.pdf) (2026-12-15, Hanzo Research Paper)
+- [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
+- [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)
+- [Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)](https://papers.hanzo.ai/pdfs/zen5.pdf) (2026-06-30, Hanzo Research Paper)
 
 ## Copyright
 

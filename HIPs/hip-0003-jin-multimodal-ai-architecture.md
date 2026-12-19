@@ -176,6 +176,7 @@ This HIP moves to Final only when all of the following hold:
   `receipts/2026-12-15-open-science-jin-ablation.json`, `papers/hanzo-jin-whitepaper.pdf`.
 - Jin 1 upstream: https://github.com/LumenPallidium/jepa (MIT).
 - I-JEPA: https://arxiv.org/abs/2301.08243
+- [Jin 2: Predictive Latent World-Model State and Bounded One-Step Dynamics](https://papers.hanzo.ai/pdfs/hanzo-jin.pdf) (2026-12-15, Hanzo Research Paper)
 
 ## Copyright
 

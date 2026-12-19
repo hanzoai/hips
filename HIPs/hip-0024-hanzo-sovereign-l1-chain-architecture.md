@@ -258,6 +258,8 @@ Hanzo follows the L1 specification defined in LP-0011:
 - [HIP-1482: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)
 - [HIP-1483: Joint Multi-Client Conformance](./hip-1483-joint-multi-client-conformance.md)
 - [ZIP-0015: Zoo Chain Architecture (Sovereign L1)](https://zips.zoo.ngo/zip-0015)
+- [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) (2026-08-18, Hanzo Research Paper)
+- [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) (2024-10-20, Hanzo Research Paper)
 
 ## Copyright
 

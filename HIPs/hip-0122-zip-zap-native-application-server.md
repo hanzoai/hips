@@ -211,6 +211,7 @@ module path forward.
   `adapt.go`, `ctx.go`, `closers.go`, `mcp.go`, `typed.go`)
 - `hanzoai/cloud` — `serve.go`, `subsystems/subsystems.go`,
   `build.go` (the 977-line host; `Register` at build.go:351)
+- Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

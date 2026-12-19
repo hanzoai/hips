@@ -476,6 +476,7 @@ closed.
 - HIP-0105/0116 Extension Runtime
 - HIP-0139 Capability
 - HIP-1334 Research — The Unified Research Runtime
+- [Evolutionary Schedule Search in a One-Source Kernel DSL](https://papers.hanzo.ai/pdfs/evolutionary-schedule-search.pdf) (2026-07-18, Hanzo Research Paper)
 
 ## Copyright
 

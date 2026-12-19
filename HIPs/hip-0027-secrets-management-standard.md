@@ -708,6 +708,7 @@ If a secret is suspected compromised:
 4. [NIST SP 800-57: Key Management](https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final)
 5. [Kubernetes Secrets Best Practices](https://kubernetes.io/docs/concepts/configuration/secret/)
 6. [SOC 2 Trust Services Criteria](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2)
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Conformance status
 

@@ -117,6 +117,9 @@ because the test enumerates what is refused.
 - HIP-0026 — Identity and Access Management
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0139 — Capability
+- [Adaptive Speculative Decoding, Sub-Millisecond Tokenization, and Hot-Path Inference Systems in Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-adaptive-hotpath.pdf) (2026-11-15, Hanzo Research Paper)
+- [Native ROCm Inference on a Consumer RDNA3.5 APU](https://papers.hanzo.ai/pdfs/hanzo-rocm-inference.pdf) (2026-06-15, Hanzo Research Paper)
+- [Edge LLM Inference Across Commodity Accelerators](https://papers.hanzo.ai/pdfs/hanzo-cross-backend-inference.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright
 

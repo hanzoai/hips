@@ -141,6 +141,8 @@ reporting is specified as contract rather than as logging.
 - HIP-0026 — Identity and Access Management
 - HIP-0106 — The Hanzo Plugin Contract
 - HIP-0139 — Capability
+- [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)
+- [Hops Do Not Fix Multi-Hop Retrieval](https://papers.hanzo.ai/pdfs/hanzo-multi-hop-retrieval.pdf) (2026-09-07, Hanzo Research Paper)
 
 ## Copyright
 

@@ -238,6 +238,8 @@ upstream credential.
 - HIP-1065 — Connectors — A User's Own Credentials
 - HIP-1134 — KMS — Secret Custody
 - `hanzoai/egress` — `docs/using-egress.md`, `docs/architecture.md`
+- Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

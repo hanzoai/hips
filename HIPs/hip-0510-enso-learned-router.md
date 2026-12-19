@@ -300,6 +300,11 @@ only narrow to models it can serve, never escalate to another tenant's.
 - Measurements and economics: the Enso paper (`hanzoai/papers/enso`).
 - Model families: HIP-0511. Decisions: HIP-1332. Model API: HIP-1211.
 
+## References
+
+- [Enso 2: Learned Per-Request Routing to Frontier Intelligence, and Enso Ultra's Training-Free Fan-Out Synthesis](https://papers.hanzo.ai/pdfs/enso.pdf) (2026-12-15, Hanzo Research Paper)
+- [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf) (2026-07-07, Hanzo Research Paper)
+
 ## Copyright
 
 This document is placed in the public domain.

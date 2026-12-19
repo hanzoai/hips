@@ -144,6 +144,7 @@ documents and MUST NOT execute them.
 - HIP-0026 — Identity and Access Management
 - HIP-0106 — The Hanzo Plugin Contract
 - HIP-0139 — Capability
+- [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)
 
 ## Copyright
 

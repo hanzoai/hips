@@ -236,6 +236,7 @@ The reference Solidity primitives live in `luxfi/standard`:
 2. [HIP-0001: AI Coin - Hanzo's Native Currency](./hip-0001-ai-coin-hanzos-native-currency.md)
 3. [HIP-0020: Blockchain Node Standard](./hip-0020-blockchain-node-standard.md)
 4. Lux Standard Smart Contracts (`luxfi/standard`): `contracts/amm/AMMV2Pair.sol`, `contracts/amm/libraries/HMMMath.sol`, `contracts/ai/compute/ComputeScarcityPricing.sol`
+- [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) (2024-10-20, Hanzo Research Paper)
 
 ## Copyright
 

@@ -73,6 +73,15 @@ export default function Layout({ children }: { children: ReactNode }) {
               <BookOpen className="size-4" />
               Developer Docs
             </a>
+            <a
+              href="https://papers.hanzo.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <ExternalLink className="size-4" />
+              Research Papers
+            </a>
           </div>
         ),
       }}
@@ -81,6 +90,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           text: 'All HIPs',
           url: '/docs',
           icon: <FileText className="size-4" />,
+        },
+        {
+          text: 'Research Papers',
+          url: '/papers',
+          icon: <BookOpen className="size-4" />,
         },
         {
           text: 'Contribute',

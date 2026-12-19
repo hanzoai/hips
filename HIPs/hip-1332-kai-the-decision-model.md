@@ -506,6 +506,9 @@ MUST rest on demonstrated integrated capability, never on the architecture descr
 - Baselines: Laya 0.3.20 (typed decision models and runtime); Jev (typed decision API).
 - Data: mmBERT; MASSIVE; CLINC150; XNLI; SST-5; UCR/UEA; Monash; CWRU; NASA C-MAPSS; MIMII;
   NASA battery data.
+- [Kai 2: Second-Generation Typed Decision Intelligence](https://papers.hanzo.ai/pdfs/kai2.pdf) (2026-12-15, Hanzo Research Paper)
+- [Kai: Typed Decisions under Deterministic Policy](https://papers.hanzo.ai/pdfs/kai.pdf) (2026-10-22, Hanzo Research Paper)
+- [Kai: Calibrated Discrete Decision Intelligence for Autonomous Agent Loops](https://papers.hanzo.ai/pdfs/kai-decision-model.pdf) (2026-10-28, Hanzo Research Paper)
 
 ## Copyright
 

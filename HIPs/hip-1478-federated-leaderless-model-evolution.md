@@ -561,6 +561,7 @@ Proposed to the owner:
 - Gradient leakage: https://proceedings.neurips.cc/paper/2019/hash/60a6c4002cc7b29142def8871531281a-Abstract.html
 - Practical secure aggregation: https://research.google/pubs/practical-secure-aggregation-for-privacy-preserving-machine-learning/
 - Adaptive holdout reuse: https://proceedings.neurips.cc/paper/2015/hash/bad5f33780c42f2588878a9d07405083-Abstract.html
+- [Continuously-Learning Private AI](https://papers.hanzo.ai/pdfs/hanzo-continuous-learning-privacy.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright
 

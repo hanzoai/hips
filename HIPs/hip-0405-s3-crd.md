@@ -71,3 +71,7 @@ Live production S3 Quasar cutover on `010` replication remains **held** pending
 backup verification and cross-node replica reconciliation. Native operator
 reconciliation enforcement requires runtime evidence. No live resource is
 asserted here.
+
+## References
+
+- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))

@@ -261,6 +261,11 @@ Staking Tiers:
 3. **Dynamic Fees**: Adjust based on network usage
 4. **Fee Burn**: scales with fee volume
 
+## References
+
+- [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) (2026-08-18, Hanzo Research Paper)
+- [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) (2024-10-20, Hanzo Research Paper)
+
 ## Copyright
 
 Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

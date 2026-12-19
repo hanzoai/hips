@@ -766,6 +766,7 @@ radius of a successful injection is exactly the agent's reach.
 - HIP-1141 — Pref — One Document Per Person
 - HIP-1210 — Agents — Define, Run, Keep the Run
 - HIP-1260 — Knowledge — Wiki and Agent Memory
+- [Continuously-Learning Private AI](https://papers.hanzo.ai/pdfs/hanzo-continuous-learning-privacy.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright
 

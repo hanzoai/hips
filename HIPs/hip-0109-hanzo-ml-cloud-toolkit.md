@@ -598,3 +598,4 @@ valid choices for different organizations.
   (https://www.kubeflow.org/docs/components/katib/), KServe
   (https://kserve.github.io), Seldon Core
   (https://github.com/SeldonIO/seldon-core).
+- [Native Training in the Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-native-training.pdf) (2026-06-15, Hanzo Research Paper)

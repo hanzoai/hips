@@ -354,6 +354,8 @@ callers onto it (branch `feat/zap-uds-internal-plane`).
 `/var/log/pods` does not share a filesystem namespace with a central service. That path
 stays network ZAP unless the reader becomes co-located with its consumer. UDS is chosen
 because processes are co-located; it never makes them so.
+- Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
+- Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

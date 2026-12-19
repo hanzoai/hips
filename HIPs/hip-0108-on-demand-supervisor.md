@@ -333,3 +333,4 @@ pattern delivers a **5–10× memory reduction** at the cost of
   suspend)
 - Linux CRIU — https://criu.org
 - cgroups v2 — kernel docs `Documentation/admin-guide/cgroup-v2.rst`
+- [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) (2026-09-07, Hanzo Research Paper)

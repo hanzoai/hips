@@ -446,3 +446,5 @@ change to a route surface:
 - `zap-proto/zip` `typed.go` (`bindPath`), `openapi.go` (`OpenAPISpec`)
 - `hanzoai/ai` `routers/resources.go` — reference table + generator
 - `hanzoai/iam` `internal/rest/rest.go`, `internal/routes/public_test.go`
+- Paper I — *Vertical Composition for Agentic Cloud Systems* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/32))
+- Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)

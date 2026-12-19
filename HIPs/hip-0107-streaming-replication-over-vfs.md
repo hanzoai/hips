@@ -380,3 +380,4 @@ follows the phases below.
   - `~/work/hanzo/vfs` — the sink backends (`vfs.Backend`).
 - Litestream protocol (SQLite WAL framing): https://litestream.io
 - age v1.3.0+ PQ-hybrid recipients: https://age-encryption.org
+- [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) (2026-07-08, Hanzo Research Paper)

@@ -199,6 +199,7 @@ Phase 4: Autonomous Agent Security & MCP Tooling (Q3 2027)
 - [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard
 - NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)
 - NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

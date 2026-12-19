@@ -539,6 +539,7 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - Zoo Improvement Proposals (`zoo-apps/ZIPs`): `ZIP-0822` — *Tri-Network Co-Validation, Shared Open AI Mining (PoAI), and Post-Quantum Public-Goods Security*; `ZIP-0806` — *Zoo AI Desktop (Unified Single-Daemon Auto-Discovery)*; `ZIP-0419` — *Proof of AI (PoAI)*
 - NIST FIPS 203 (ML-KEM) and NIST FIPS 204 (ML-DSA)
 - RFC 5737 — IPv4 Address Blocks Reserved for Documentation
+- [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) (2026-08-18, Hanzo Research Paper)
 
 ## Copyright
 
