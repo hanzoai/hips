@@ -227,6 +227,8 @@ and [HIP-1400](./hip-1400-os-conformance-and-specification-manifest.md).
 - [Hanzo documentation](https://docs.hanzo.ai)
 - [Hanzo standards](https://hips.hanzo.ai)
 - [HIP repository and contribution process](https://github.com/hanzoai/hips)
+- Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
+- [Cloud Economics of a Sovereign OSS Stack](https://papers.hanzo.ai/pdfs/hanzo-cloud-economics.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright
 

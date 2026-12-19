@@ -182,6 +182,7 @@ embedded node on an ephemeral port — no fakes in the path
 - HIP-0119 — Hanzo Service Conventions
 - HIP-1061 — MQ — Queue and Stream Administration
 - HIP-1324 — KV — Buckets of Versioned Values
+- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))
 
 ## Copyright
 

@@ -21,6 +21,8 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 import { STATUSES, statusClass } from '@/lib/status';
+import { RESEARCH_PAPERS, getPaperStats } from '@/lib/papers';
+import { BookOpen, ExternalLink } from 'lucide-react';
 
 const iconComponents: Record<string, React.ComponentType<{ className?: string }>> = {
   brain: Brain,
@@ -72,6 +74,8 @@ export default function HomePage() {
   const stats = source.getStats();
   const allPages = source.getAllPages();
   const recentHIPs = allPages.slice(-6).reverse();
+  const paperStats = getPaperStats();
+  const cloudZapPapers = RESEARCH_PAPERS.filter((p) => p.group === 'cloud-zap');
 
   return (
     <main>
@@ -239,6 +243,83 @@ export default function HomePage() {
                 </Link>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Research Papers */}
+      <section className="py-20 border-b border-border">
+        <div className="container max-w-6xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-primary mb-2">
+                <BookOpen className="size-3.5" />
+                <span>Research &amp; Evidence</span>
+              </div>
+              <h2 className="text-3xl font-bold">Research Papers</h2>
+              <p className="text-muted-foreground mt-2 max-w-2xl">
+                {paperStats.total} Hanzo research papers, engineering reports, and preprints cross-linked to {paperStats.linkedHips} governing HIPs.
+              </p>
+            </div>
+            <div className="flex items-center gap-3 shrink-0">
+              <Link
+                href="/papers"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-foreground/90 transition-colors"
+              >
+                Browse all {paperStats.total} papers
+                <ArrowRight className="size-4" />
+              </Link>
+              <a
+                href="https://papers.hanzo.ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border text-sm font-medium hover:bg-muted transition-colors"
+              >
+                papers.hanzo.ai
+                <ExternalLink className="size-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {cloudZapPapers.map((paper) => (
+              <a
+                key={paper.id}
+                href={paper.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-xl border border-border bg-card p-5 hover:border-foreground/20 transition-colors flex flex-col justify-between gap-3"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary">
+                      {paper.series || 'Paper'}
+                    </span>
+                    <span
+                      className={`text-xs px-2 py-0.5 rounded-full ${
+                        paper.status === 'published'
+                          ? 'bg-emerald-500/10 text-emerald-500'
+                          : 'bg-amber-500/10 text-amber-500'
+                      }`}
+                    >
+                      {paper.status === 'published' ? 'Published' : 'Preprint'}
+                    </span>
+                  </div>
+                  <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">
+                    {paper.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                    {paper.subtitle}
+                  </p>
+                </div>
+                <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border/60">
+                  <span className="font-mono truncate">
+                    {paper.hips.slice(0, 3).map((n) => `HIP-${String(n).padStart(4, '0')}`).join(' · ')}
+                  </span>
+                  <ExternalLink className="size-3.5 shrink-0" />
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>

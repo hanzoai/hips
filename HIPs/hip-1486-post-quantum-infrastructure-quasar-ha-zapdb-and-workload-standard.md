@@ -204,6 +204,9 @@ A Hanzo repository or cluster deployment conforms to HIP-1486 if and only if all
 - [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) — Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts
 - NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (`ML-KEM`)
 - NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard (`ML-DSA`)
+- Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
+- Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)
+- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))
 
 ## Copyright
 

@@ -187,3 +187,8 @@ functional tests under the native profile, not the existence of a binary.
   concern)
 - k3sup, Coder — prior art for fetch-on-bootstrap orchestrator
   installation
+- Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
+- Paper I — *Vertical Composition for Agentic Cloud Systems* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/32))
+- [Economical Serving and the hanzo.ai Platform](https://papers.hanzo.ai/pdfs/hanzo-platform-infra-desktop.pdf) (2026-06-15, Hanzo Research Paper)
+- [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) (2026-07-08, Hanzo Research Paper)
+- [Cloud Economics of a Sovereign OSS Stack](https://papers.hanzo.ai/pdfs/hanzo-cloud-economics.pdf) (2026-06-15, Hanzo Research Paper)

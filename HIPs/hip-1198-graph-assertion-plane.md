@@ -323,6 +323,8 @@ capability exists to keep.
 - HIP-0140 — Proposing a Capability
 - HIP-1260 — Knowledge — Wiki and Agent Memory
 - HIP-1261 — Label — Ground Truth
+- [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)
+- [Retrieval Scoped by Subject](https://papers.hanzo.ai/pdfs/locomo-subject-scope.pdf) (2026-09-09, Hanzo Research Paper)
 
 ## Copyright
 

@@ -129,6 +129,10 @@ Security MUST NOT rely on system-prompt instructions. Every execution call throu
 - Native CDP binds strictly to loopback (`127.0.0.1`) with an ephemeral debugging port and isolated temporary user-data directory unless an explicit authenticated endpoint is supplied.
 - Trajectory recording MUST enforce redaction before writing to disk so training datasets never ingest credentials or PII.
 
+## References
+
+- [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
+
 ## Copyright
 
 Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

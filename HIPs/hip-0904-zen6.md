@@ -254,6 +254,8 @@ it.
 - Upstreams: `RadixArk/Qwen3.8-27B-NVFP4`, `incoai/Qwen3.8-27B-DFlash2`,
   `prism-ml/Ternary-Bonsai-2-27B-gguf`, `ProCreations/Ternary-Bonsai-2-27B-DFlash2`.
 - https://github.com/zenlm/zen6 · https://github.com/zenlm/zen6-flash
+- [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)
+- [Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights](https://papers.hanzo.ai/pdfs/zen6-ternary-qat.pdf) (2026-11-15, Hanzo Research Paper)
 
 ## Copyright
 

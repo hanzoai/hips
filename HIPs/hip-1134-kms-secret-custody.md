@@ -155,6 +155,7 @@ value ever appears.
 - HIP-0027 — Secrets Management Standard
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0139 — Capability
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

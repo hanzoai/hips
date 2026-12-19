@@ -45,6 +45,9 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
           <Link href="/docs" className="text-muted-foreground transition-colors hover:text-foreground">
             Proposals
           </Link>
+          <Link href="/papers" className="text-muted-foreground transition-colors hover:text-foreground">
+            Papers
+          </Link>
           <Link href="/#reading-paths-heading" className="text-muted-foreground hover:text-foreground">Architecture</Link>
           <a href="https://hanzo.ai" className="text-muted-foreground hover:text-foreground">Hanzo AI ↗</a>
           <a

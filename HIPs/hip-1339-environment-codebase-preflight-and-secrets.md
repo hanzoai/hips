@@ -53,3 +53,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 | `DELETE` | `/v1/environment/:repo` | Remove repository environment and purge associated secrets |
 | `PUT` | `/v1/environment/:repo/secrets/:name` | Set or update a repository-scoped secret (sealed in KMS) |
 | `DELETE` | `/v1/environment/:repo/secrets/:name` | Revoke a repository-scoped secret |
+
+## References
+
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)

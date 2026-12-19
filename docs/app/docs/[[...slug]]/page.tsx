@@ -5,8 +5,9 @@ import { notFound } from 'next/navigation';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, ExternalLink, Calendar, User, Tag, FileText, CheckCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ExternalLink, Calendar, User, Tag, FileText, CheckCircle, BookOpen } from 'lucide-react';
 import { STATUSES, statusClass } from '@/lib/status';
+import { getPapersForHip } from '@/lib/papers';
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -129,6 +130,7 @@ export default async function Page({ params }: PageProps) {
   }
 
   const { frontmatter, content, title } = page.data;
+  const relatedPapers = getPapersForHip(Number(frontmatter.hip));
 
   return (
     <main className="container py-8 max-w-4xl mx-auto px-4">
@@ -219,6 +221,41 @@ export default async function Page({ params }: PageProps) {
                 .map((r) => (r.startsWith('HIP-') ? r : `HIP-${r}`))
                 .join(', ')}
             </span>
+          </div>
+        )}
+        {/* Related Research Papers */}
+        {relatedPapers.length > 0 && (
+          <div className="mt-4 p-4 rounded-lg border border-border bg-card">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex items-center gap-2 text-sm font-semibold">
+                <BookOpen className="size-4 text-primary" />
+                <span>Related Research Papers</span>
+              </div>
+              <Link href="/papers" className="text-xs text-muted-foreground hover:text-foreground">
+                All papers →
+              </Link>
+            </div>
+            <ul className="space-y-1.5 text-sm">
+              {relatedPapers.map((paper) => (
+                <li key={paper.id} className="flex items-baseline justify-between gap-3">
+                  <a
+                    href={paper.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline inline-flex items-center gap-1.5 min-w-0"
+                  >
+                    <span className="truncate">
+                      {paper.series ? `${paper.series}: ` : ''}
+                      {paper.title}
+                    </span>
+                    <ExternalLink className="size-3 shrink-0" />
+                  </a>
+                  <span className="text-xs text-muted-foreground font-mono shrink-0">
+                    {paper.status === 'published' ? paper.date : 'Preprint'}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>

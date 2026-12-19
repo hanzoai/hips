@@ -830,6 +830,11 @@ fn test_quantized_load() {
 12. [safetensors format](https://huggingface.co/docs/safetensors/) -- model serialization standard
 13. [GGUF format](https://github.com/ggerganov/ggml/blob/master/docs/gguf.md) -- quantized model format
 14. [Leapfrog integration](https://en.wikipedia.org/wiki/Leapfrog_integration) -- symplectic integrator theory
+- [One Native Stack for Private, Continuously-Learning AI](https://papers.hanzo.ai/pdfs/hanzo-native-stack-thesis.pdf) (2026-06-15, Hanzo Research Paper)
+- [Native ROCm Inference on a Consumer RDNA3.5 APU](https://papers.hanzo.ai/pdfs/hanzo-rocm-inference.pdf) (2026-06-15, Hanzo Research Paper)
+- [Edge LLM Inference Across Commodity Accelerators](https://papers.hanzo.ai/pdfs/hanzo-cross-backend-inference.pdf) (2026-06-15, Hanzo Research Paper)
+- [Refutation-Driven Performance Engineering](https://papers.hanzo.ai/pdfs/refutation-driven-perf.pdf) (2026-07-18, Hanzo Research Paper)
+- [Evolutionary Schedule Search in a One-Source Kernel DSL](https://papers.hanzo.ai/pdfs/evolutionary-schedule-search.pdf) (2026-07-18, Hanzo Research Paper)
 
 ## Copyright
 

@@ -654,6 +654,9 @@ before it is made, and nothing published or in use is ever taken.
 - HIP-1313 — Usage — The Metered Record
 - HIP-1332 — Kai — The Decision Model and the Decision Plane
 - HIP-1334 — Research — The Unified Research Runtime
+- [One Native Stack for Private, Continuously-Learning AI](https://papers.hanzo.ai/pdfs/hanzo-native-stack-thesis.pdf) (2026-06-15, Hanzo Research Paper)
+- [Native Training in the Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-native-training.pdf) (2026-06-15, Hanzo Research Paper)
+- [Continuously-Learning Private AI](https://papers.hanzo.ai/pdfs/hanzo-continuous-learning-privacy.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright
 

@@ -149,6 +149,7 @@ degraded answer when the plane is down.
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0119 — Hanzo Service Conventions
 - HIP-1060 — Pubsub — The Tenant Endpoint on the Bus
+- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))
 
 ## Copyright
 

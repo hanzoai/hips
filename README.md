@@ -487,9 +487,77 @@ Eight spellings came before these three, and every one of them is folded in
   refuses the deletion until every document that pointed at it points at the
   successor instead.
 
+## Research Papers
+
+Technical papers, engineering reports, and preprints published on [papers.hanzo.ai](https://papers.hanzo.ai) (33 papers — 30 published, 3 preprints — cross-linked across 69 governing HIPs). Browse the interactive index at [hips.hanzo.ai/papers](https://hips.hanzo.ai/papers/).
+
+### Cloud & ZAP Research Program
+
+| Paper | Status | Date | Governing HIPs |
+|:------|:-------|:-----|:---------------|
+| **Engineering Report**: [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) | Published | 2026-12-19 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md), [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-0143](./HIPs/hip-0143-egress-outbound-trust-boundary.md), [HIP-0520](./HIPs/hip-0520-serving-topology.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
+| **Paper I**: [Vertical Composition for Agentic Cloud Systems](https://github.com/hanzoai/papers/pull/32) | Preprint (Draft) | 2026-12-19 | [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md), [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md), [HIP-0130](./HIPs/hip-0130-open-core-split.md), [HIP-0520](./HIPs/hip-0520-serving-topology.md) |
+| **Paper II**: [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) | Published | 2026-12-19 | [HIP-0069](./HIPs/hip-0069-service-discovery-and-auto-bridge.md), [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md), [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md), [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
+| **Paper III**: [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) | Published | 2026-12-19 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md), [HIP-0054](./HIPs/hip-0054-zero-trust-architecture-standard.md), [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md), [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md), [HIP-0143](./HIPs/hip-0143-egress-outbound-trust-boundary.md), [HIP-1134](./HIPs/hip-1134-kms-secret-custody.md), [HIP-1339](./HIPs/hip-1339-environment-codebase-preflight-and-secrets.md), [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) |
+| **Paper IV**: [The Cost of Serving Language Model Streams](https://github.com/hanzoai/papers/pull/33) | Preprint (Draft) | 2026-12-19 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1140](./HIPs/hip-1140-ml-model-serving.md), [HIP-1211](./HIPs/hip-1211-ai-the-model-api.md), [HIP-1345](./HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) |
+| **Paper V**: [Resource Efficiency in Integrated Cloud Data Services](https://github.com/hanzoai/papers/pull/36) | Preprint (Draft) | 2026-12-19 | [HIP-0401](./HIPs/hip-0401-datastore-crd.md), [HIP-0405](./HIPs/hip-0405-s3-crd.md), [HIP-1060](./HIPs/hip-1060-pubsub-the-tenant-door-on-the-bus.md), [HIP-1061](./HIPs/hip-1061-mq-queues-and-streams.md), [HIP-1165](./HIPs/hip-1165-s3-buckets-and-objects.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
+
+### Model Families — Jin, Kai, Enso & Zen
+
+| Paper | Status | Date | Governing HIPs |
+|:------|:-------|:-----|:---------------|
+| [Jin 2: Predictive Latent World-Model State and Bounded One-Step Dynamics](https://papers.hanzo.ai/pdfs/hanzo-jin.pdf) | Published | 2026-12-15 | [HIP-0003](./HIPs/hip-0003-jin-multimodal-ai-architecture.md), [HIP-0007](./HIPs/hip-0007-active-inference-integration-for-hamiltonian-llms.md), [HIP-0511](./HIPs/hip-0511-model-families.md) |
+| [Kai 2: Second-Generation Typed Decision Intelligence](https://papers.hanzo.ai/pdfs/kai2.pdf) | Published | 2026-12-15 | [HIP-0511](./HIPs/hip-0511-model-families.md), [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) |
+| [Kai: Typed Decisions under Deterministic Policy](https://papers.hanzo.ai/pdfs/kai.pdf) | Published | 2026-10-22 | [HIP-0511](./HIPs/hip-0511-model-families.md), [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) |
+| [Kai: Calibrated Discrete Decision Intelligence for Autonomous Agent Loops](https://papers.hanzo.ai/pdfs/kai-decision-model.pdf) | Published | 2026-10-28 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md), [HIP-1346](./HIPs/hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md) |
+| [Enso 2: Learned Per-Request Routing to Frontier Intelligence, and Enso Ultra's Training-Free Fan-Out Synthesis](https://papers.hanzo.ai/pdfs/enso.pdf) | Published | 2026-12-15 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-0510](./HIPs/hip-0510-enso-learned-router.md), [HIP-0511](./HIPs/hip-0511-model-families.md) |
+| [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf) | Published | 2026-07-07 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-0510](./HIPs/hip-0510-enso-learned-router.md), [HIP-1350](./HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) |
+| [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) | Published | 2026-12-15 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md), [HIP-0511](./HIPs/hip-0511-model-families.md), [HIP-1476](./HIPs/hip-1476-unified-rust-agent-runtime-and-zen7-native-execution.md) |
+| [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) | Published | 2026-11-20 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md), [HIP-0511](./HIPs/hip-0511-model-families.md), [HIP-0904](./HIPs/hip-0904-zen6.md) |
+| [Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights](https://papers.hanzo.ai/pdfs/zen6-ternary-qat.pdf) | Published | 2026-11-15 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md), [HIP-0904](./HIPs/hip-0904-zen6.md) |
+| [Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)](https://papers.hanzo.ai/pdfs/zen5.pdf) | Published | 2026-06-30 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md), [HIP-0300](./HIPs/hip-0300-unified-mcp.md), [HIP-0511](./HIPs/hip-0511-model-families.md) |
+
+### Hanzo Engine, Kernels & Native Training
+
+| Paper | Status | Date | Governing HIPs |
+|:------|:-------|:-----|:---------------|
+| [Adaptive Speculative Decoding, Sub-Millisecond Tokenization, and Hot-Path Inference Systems in Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-adaptive-hotpath.pdf) | Published | 2026-11-15 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1124](./HIPs/hip-1124-engine-runtime-lens.md), [HIP-1345](./HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) |
+| [One Native Stack for Private, Continuously-Learning AI](https://papers.hanzo.ai/pdfs/hanzo-native-stack-thesis.pdf) | Published | 2026-06-15 | [HIP-0019](./HIPs/hip-0019-tensor-operations-standard.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1140](./HIPs/hip-1140-ml-model-serving.md), [HIP-1333](./HIPs/hip-1333-train-one-endpoint-for-training.md) |
+| [Native ROCm Inference on a Consumer RDNA3.5 APU](https://papers.hanzo.ai/pdfs/hanzo-rocm-inference.pdf) | Published | 2026-06-15 | [HIP-0019](./HIPs/hip-0019-tensor-operations-standard.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1124](./HIPs/hip-1124-engine-runtime-lens.md) |
+| [Edge LLM Inference Across Commodity Accelerators](https://papers.hanzo.ai/pdfs/hanzo-cross-backend-inference.pdf) | Published | 2026-06-15 | [HIP-0019](./HIPs/hip-0019-tensor-operations-standard.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1124](./HIPs/hip-1124-engine-runtime-lens.md) |
+| [Native Training in the Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-native-training.pdf) | Published | 2026-06-15 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-0109](./HIPs/hip-0109-hanzo-ml-cloud-toolkit.md), [HIP-1333](./HIPs/hip-1333-train-one-endpoint-for-training.md) |
+| [Continuously-Learning Private AI](https://papers.hanzo.ai/pdfs/hanzo-continuous-learning-privacy.pdf) | Published | 2026-06-15 | [HIP-0524](./HIPs/hip-0524-the-personal-agent.md), [HIP-1333](./HIPs/hip-1333-train-one-endpoint-for-training.md), [HIP-1478](./HIPs/hip-1478-federated-leaderless-model-evolution.md) |
+| [Economical Serving and the hanzo.ai Platform](https://papers.hanzo.ai/pdfs/hanzo-platform-infra-desktop.pdf) | Published | 2026-06-15 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-1350](./HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) |
+| [Refutation-Driven Performance Engineering](https://papers.hanzo.ai/pdfs/refutation-driven-perf.pdf) | Published | 2026-07-18 | [HIP-0019](./HIPs/hip-0019-tensor-operations-standard.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1145](./HIPs/hip-1145-research-experiment-record.md) |
+| [Evolutionary Schedule Search in a One-Source Kernel DSL](https://papers.hanzo.ai/pdfs/evolutionary-schedule-search.pdf) | Published | 2026-07-18 | [HIP-0019](./HIPs/hip-0019-tensor-operations-standard.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) |
+
+### Sovereign Cloud, Multi-Tenancy & Agent Economics
+
+| Paper | Status | Date | Governing HIPs |
+|:------|:-------|:-----|:---------------|
+| [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) | Published | 2026-07-08 | [HIP-0107](./HIPs/hip-0107-streaming-replication-over-vfs.md), [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md), [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md), [HIP-1104](./HIPs/hip-1104-base-hosted-backend.md) |
+| [Cloud Economics of a Sovereign OSS Stack](https://papers.hanzo.ai/pdfs/hanzo-cloud-economics.pdf) | Published | 2026-06-15 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md), [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0121](./HIPs/hip-0121-byo-compute-fleet-and-metered-billing.md), [HIP-0520](./HIPs/hip-0520-serving-topology.md) |
+| [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) | Published | 2026-09-07 | [HIP-0009](./HIPs/hip-0009-agent-sdk-multi-agent-orchestration-framework.md), [HIP-0108](./HIPs/hip-0108-on-demand-supervisor.md), [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md), [HIP-1210](./HIPs/hip-1210-agents-define-run-keep.md), [HIP-1344](./HIPs/hip-1344-agent-optimized-storage-and-recovery.md) |
+
+### Agent Memory & Retrieval
+
+| Paper | Status | Date | Governing HIPs |
+|:------|:-------|:-----|:---------------|
+| [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) | Published | 2026-09-15 | [HIP-0522](./HIPs/hip-0522-the-context-graph.md), [HIP-0526](./HIPs/hip-0526-semantic-memory.md), [HIP-1147](./HIPs/hip-1147-search-hybrid-retrieval.md), [HIP-1198](./HIPs/hip-1198-graph-assertion-plane.md), [HIP-1260](./HIPs/hip-1260-knowledge.md), [HIP-1346](./HIPs/hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md) |
+| [Hops Do Not Fix Multi-Hop Retrieval](https://papers.hanzo.ai/pdfs/hanzo-multi-hop-retrieval.pdf) | Published | 2026-09-07 | [HIP-0522](./HIPs/hip-0522-the-context-graph.md), [HIP-0526](./HIPs/hip-0526-semantic-memory.md), [HIP-1147](./HIPs/hip-1147-search-hybrid-retrieval.md), [HIP-1346](./HIPs/hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md) |
+| [Retrieval Scoped by Subject](https://papers.hanzo.ai/pdfs/locomo-subject-scope.pdf) | Published | 2026-09-09 | [HIP-0522](./HIPs/hip-0522-the-context-graph.md), [HIP-0526](./HIPs/hip-0526-semantic-memory.md), [HIP-1198](./HIPs/hip-1198-graph-assertion-plane.md), [HIP-1346](./HIPs/hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md) |
+
+### Hanzo Network & Proof-of-AI Chain
+
+| Paper | Status | Date | Governing HIPs |
+|:------|:-------|:-----|:---------------|
+| [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) | Published | 2026-08-18 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md), [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md), [HIP-0096](./HIPs/hip-0096-ai-compute-contribution-rewards.md), [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md), [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) |
+| [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) | Published | 2024-10-20 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md), [HIP-0008](./HIPs/hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md), [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md), [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) |
+
 ## Resources
 
 - Documentation: [docs.hanzo.ai](https://docs.hanzo.ai)
+- Research Papers: [papers.hanzo.ai](https://papers.hanzo.ai)
 - Discord: [discord.gg/XthHQQj](https://discord.gg/XthHQQj)
 - GitHub: [github.com/hanzoai](https://github.com/hanzoai)
 - Twitter: [@hanzoai](https://twitter.com/hanzoai)

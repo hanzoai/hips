@@ -69,6 +69,10 @@ Mixing unpinned model revisions or unsalted task prefixes inside shared collecti
 - HIP-1332 — Kai — The Decision Model
 - HIP-1334 — Research — The Unified Research Runtime
 - `hanzoai/index`, `hanzoai/agents`, `hanzoai/ml`, `hanzoai/brain`, `hanzoai/memory`
+- [Kai: Calibrated Discrete Decision Intelligence for Autonomous Agent Loops](https://papers.hanzo.ai/pdfs/kai-decision-model.pdf) (2026-10-28, Hanzo Research Paper)
+- [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)
+- [Hops Do Not Fix Multi-Hop Retrieval](https://papers.hanzo.ai/pdfs/hanzo-multi-hop-retrieval.pdf) (2026-09-07, Hanzo Research Paper)
+- [Retrieval Scoped by Subject](https://papers.hanzo.ai/pdfs/locomo-subject-scope.pdf) (2026-09-09, Hanzo Research Paper)
 
 ## Copyright
 

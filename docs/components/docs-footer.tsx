@@ -2,9 +2,9 @@ import Link from 'next/link';
 import { LogoStatic } from './logo';
 
 const groups = [
-  ['Standards', [['All proposals','/docs'],['Architecture','/#reading-paths-heading'],['Application ecosystem','/#application-ecosystem'],['Source','https://github.com/hanzoai/hips']]],
+  ['Standards', [['All proposals','/docs'],['Research Papers','/papers'],['Architecture','/#reading-paths-heading'],['Application ecosystem','/#application-ecosystem'],['Source','https://github.com/hanzoai/hips']]],
   ['Explore Hanzo', [['Hanzo AI','https://hanzo.ai'],['Team','https://hanzo.ai/team'],['Dev','https://hanzo.ai/dev'],['Studio','https://hanzo.ai/studio'],['Cloud','https://hanzo.ai/cloud'],['Science','https://hanzo.ai/science']]],
-  ['Developers', [['Documentation','https://docs.hanzo.ai'],['API','https://api.hanzo.ai'],['Research','https://hanzo.ai/research'],['Blog','https://hanzo.blog'],['Contribute','https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md']]],
+  ['Developers', [['Documentation','https://docs.hanzo.ai'],['Papers','https://papers.hanzo.ai'],['API','https://api.hanzo.ai'],['Research','https://hanzo.ai/research'],['Blog','https://hanzo.blog'],['Contribute','https://github.com/hanzoai/hips/blob/main/CONTRIBUTING.md']]],
   ['Community', [['GitHub','https://github.com/hanzoai'],['Discord','https://discord.gg/XthHQQj'],['X / Twitter','https://x.com/hanaboroshi'],['Lux Network','https://lux.network'],['Zoo Labs','https://zoo.ngo']]],
 ] as const;
 
