@@ -33,12 +33,17 @@ to do everything" and drag `google.golang.org/grpc` — a large dependency and
 attack surface — into the graph.
 
 This HIP specifies: the rule and its RFC 2119 force; the three permitted
-protocols; **OTLP-over-ZAP** (the shipped exemplar — OpenTelemetry spans ride
-the ZAP wire to the o11y collector, standard OTLP protobuf payload, ZAP
-transport, never OTLP-HTTP `:4318` or OTLP-gRPC `:4317`); the **pb2zap**
-source-migration path; the design decision that there is **no transparent
-runtime gRPC-over-ZAP shim**; and the **canonical conformance gate** — zero
-first-party `google.golang.org/grpc` imports, enforced by grep over
+protocols for internal Hanzo services; the **sanctioned external-boundary
+bridge** (`github.com/zap-proto/zap2pb` / `zap-proto.io/zap2pb`, mirroring Lux
+MPC's external classical chain bridges, which isolates both protobuf wire and
+`grpcbridge` gRPC↔ZAP adaptors at the external edge so third-party gRPC and
+protobuf systems connect natively and migrate incrementally); **OTLP-over-ZAP**
+(the shipped exemplar — OpenTelemetry spans ride the ZAP wire to the o11y
+collector, standard OTLP protobuf payload, ZAP transport, never OTLP-HTTP
+`:4318` or OTLP-gRPC `:4317`); the **pb2zap** source-migration path; the
+architectural invariant that internal Hanzo services carry **no runtime
+gRPC-over-ZAP shim**; and the **canonical conformance gate** — zero first-party
+`google.golang.org/grpc` imports in internal services, enforced by grep over
 `.go` source, not by `go.mod`.
 
 The standard is already shipped across four repositories — `cloud`,
@@ -96,17 +101,38 @@ The keywords MUST, MUST NOT, SHALL, SHOULD, MAY are used per RFC 2119.
 
 ### 1. The rule
 
-- A Hanzo service **MUST NOT** import `google.golang.org/grpc` (or a generated
-  `*_grpc.pb.go` stub) in first-party source.
-- A Hanzo service **MUST NOT** expose a gRPC server or dial a gRPC client for
-  traffic between Hanzo services.
-- A Hanzo service **MUST** carry inter-service and inter-VM traffic over ZAP,
-  and **MAY** additionally terminate HTTP and WS at the external edge (§2).
-- Where an external dependency is only reachable over a gRPC SDK, the service
-  **MUST** prefer the provider's REST/HTTP surface and hand-roll a
-  `net/http` client when a maintained REST client is unavailable (§Rationale;
-  the `visor`/`ai` GCP compute adapters are the reference). This keeps the
-  gRPC transport out of Hanzo's first-party graph.
+- An internal Hanzo service **MUST NOT** import `google.golang.org/grpc`,
+  `google.golang.org/protobuf`, or a generated `*_grpc.pb.go` / `*.pb.go` stub
+  in first-party source.
+- An internal Hanzo service **MUST NOT** expose a gRPC server or dial a gRPC
+  client for traffic between Hanzo services.
+- An internal Hanzo service **MUST** carry inter-service and inter-VM traffic
+  over ZAP, and **MAY** additionally terminate HTTP and WS at the external edge
+  (§2).
+- **Sanctioned external-boundary bridge (`zap2pb`).** Mirroring Lux MPC's
+  external classical chain bridges (where core MPC remains pure while
+  dedicated edge bridges connect external chains), **`github.com/zap-proto/zap2pb`**
+  (`zap-proto.io/zap2pb`) is the **single sanctioned external interoperability
+  boundary** in the Hanzo/Lux/Zoo stack:
+  - Its root package (`zap-proto.io/zap2pb`) isolates protobuf wire framing
+    (`Marshal`, `Unmarshal`, `Equal`, `AppendMessage`) with zero `grpc`
+    dependency (used at wire-only edges such as OTLP-over-ZAP).
+  - Its `grpcbridge` subpackage (`zap-proto.io/zap2pb/grpcbridge`) provides
+    bidirectional external-gRPC↔ZAP adaptors (`Server` for inbound external
+    gRPC → pure-ZAP handlers; `Client` for outbound pure-ZAP → external gRPC
+    endpoints over TCP or Unix sockets, using a raw-bytes `encoding.Codec` and
+    `grpc.UnknownServiceHandler` with zero generated `.pb.go` stubs).
+  - External gRPC/protobuf partners and third-party systems **MAY** connect
+    natively through `zap2pb` at an edge gateway or sidecar bridge while
+    migrating incrementally to ZAP. Internal Hanzo services behind that edge
+    **MUST** remain 100% pure ZAP and **MUST NOT** use `zap2pb/grpcbridge` for
+    service-to-service traffic inside Hanzo.
+- Where an external cloud provider exposes a REST/HTTP surface alongside a gRPC
+  SDK, services **SHOULD** prefer the REST/HTTP surface (`net/http` client, as
+  in the `visor`/`ai` GCP compute adapters); where an external partner or
+  protocol requires gRPC or protobuf on the wire, that edge **MUST** be
+  confined to `zap2pb` rather than importing `google.golang.org/grpc` or
+  `google.golang.org/protobuf` directly inside internal services.
 
 ### 2. The three permitted protocols
 
@@ -122,7 +148,9 @@ framework* live under `github.com/zap-proto/*`; this is distinct from
 `hanzoai/zap`, the Hanzo SQL/KV/Datastore sidecar, which keeps the `hanzoai`
 namespace and is not a transport.
 
-gRPC appears in none of these rows. There is no fourth row.
+gRPC appears in none of these rows for internal Hanzo services. There is no
+fourth internal transport; external gRPC/protobuf interoperability is confined
+strictly to the edge boundary module `github.com/zap-proto/zap2pb` (§1, §4).
 
 ### 3. OTLP-over-ZAP (shipped exemplar)
 
@@ -171,35 +199,52 @@ Scope note (honest): **traces** ride ZAP today. A ZAP-native metrics/logs
 exporter is roadmap (§Residual & Conformance); the OTLP metrics/logs exporters
 are the current transitive-grpc source, never a dialed gRPC channel.
 
-### 4. The pb2zap migration path
+### 4. Incremental migration: `zap2pb` edge bridge + `pb2zap` codemod
 
-Porting a protobuf/gRPC call site to ZAP is a **source-level** transformation,
-accelerated by `github.com/zap-proto/pb2zap` — a syntactic `go/ast` codemod
-(a one-time migration tool, **not** a runtime bridge). For each construction
-site it:
+Migrating an ecosystem off protobuf and gRPC is a two-step strangler process
+that keeps internal services 100% pure ZAP from day one without breaking
+external gRPC/protobuf callers:
 
-1. Rewrites protobuf construction `&x_pb.Req{F: v}` into the ZAP build-once
-   form `xwire.NewReq(xwire.ReqInput{F: v})`.
-2. Adds the generated `xwire` import and drops the now-unused `x_pb` import.
-3. **Reports — never guesses —** the read and mutate selectors it cannot
-   mechanically transform (a field *read* becomes a `View` accessor; an
-   in-place *mutate* has no ZAP equivalent and must be restructured by hand).
+1. **Bridge external gRPC/protobuf edges with `github.com/zap-proto/zap2pb`.**
+   Deploy `zap2pb/grpcbridge` at the external boundary (edge gateway or
+   sidecar) so stock external gRPC clients (Go, Rust/tonic, Python, Java,
+   Envoy) invoke internal ZAP handlers natively and boundary services can dial
+   external gRPC endpoints without pulling `google.golang.org/grpc` into core
+   services. Wire-only protobuf payloads (such as OTLP) use the grpc-free root
+   `zap2pb` package. As external callers adopt native ZAP over time, retire
+   their bridge routes.
+2. **Migrate internal call sites with `github.com/zap-proto/pb2zap`.**
+   Porting an internal protobuf/gRPC call site to ZAP is a **source-level**
+   transformation, accelerated by `github.com/zap-proto/pb2zap` — a syntactic
+   `go/ast` codemod (a one-time migration tool, **not** an in-service runtime
+   shim). For each construction site it:
+
+   - Rewrites protobuf construction `&x_pb.Req{F: v}` into the ZAP build-once
+     form `xwire.NewReq(xwire.ReqInput{F: v})`.
+   - Adds the generated `xwire` import and drops the now-unused `x_pb` import.
+   - **Reports — never guesses —** the read and mutate selectors it cannot
+     mechanically transform (a field *read* becomes a `View` accessor; an
+     in-place *mutate* has no ZAP equivalent and must be restructured by hand).
 
 pb2zap moves the mechanical 80%; the reported read/mutate sites are finished by
 hand against the ZAP `View`/`Input` types. There is no automatic path for a
-mutate-in-place site because ZAP has no mutable message (§Rationale).
+mutate-in-place site because ZAP has no mutable message (§Motivation).
 
 ### 5. Conformance gate
 
-The **canonical, CI-enforceable gate** is: **zero first-party
-`google.golang.org/grpc` imports.**
+The **canonical, CI-enforceable gate** for every internal Hanzo service repo
+(and for `zap-proto/go` itself) is: **zero first-party
+`google.golang.org/grpc` imports.** The sole sanctioned repository permitted to
+import `google.golang.org/protobuf` and `google.golang.org/grpc` is the
+external boundary module `github.com/zap-proto/zap2pb` (`zap-proto.io/zap2pb`
+and `zap-proto.io/zap2pb/grpcbridge`).
 
 ```sh
-# MUST return no rows for a conforming repo:
+# MUST return no rows for every conforming internal service repo:
 grep -rl '"google.golang.org/grpc' --include='*.go' . | grep -v /vendor/
 ```
 
-Verified empty for `cloud`, `gateway`, `visor`, and `ai`.
+Verified empty for `cloud`, `gateway`, `visor`, `ai`, and `zap-proto/go`.
 
 The gate is deliberately **not** `grep google.golang.org/grpc go.mod`. That
 command is non-empty and **cannot** be driven to zero while Hanzo depends on
@@ -265,6 +310,7 @@ enforceable: **zero first-party gRPC imports.**
 - HIP-0112: Cloud Topology — `ingress → gateway → services`; the external edge where HTTP/WS terminate and identity headers are minted.
 - [HIP-0114: ZAP — Inter-VM Cognitive Transport for Thinking Chains](./hip-0114-zap-inter-vm-cognitive-transport.md) — ZAP as the inter-VM transport; "ZAP transports; proofs commit; receipts settle; VMs execute."
 - `github.com/zap-proto/{go,zip,http,ws,web,zapd,zap-spec}` — the ZAP transport and framework ecosystem.
+- `github.com/zap-proto/zap2pb` (`zap-proto.io/zap2pb`, `zap-proto.io/zap2pb/grpcbridge`) — the single sanctioned external protobuf wire and bidirectional gRPC↔ZAP bridge boundary.
 - `github.com/zap-proto/pb2zap` — the syntactic `go/ast` protobuf→ZAP migration codemod.
 - OpenTelemetry OTLP specification — the span payload format ZAP carries unchanged (transport-substituted, not payload-modified).
 
