@@ -232,8 +232,9 @@ user or org (HIP-1146 §R6); no runner runs on a host and no pool of runners ser
 two owners. A runner is an ephemeral microVM started for its owner's job and gone
 with it. Select a conformant class for the architecture, storage and network
 under HIP-1146 §R2. On Linux KVM clusters, the canonical RuntimeClass is `kvm`
-(`hanzo-kvm` → `hanzo-container`, HIP-1146 §R2.1); legacy `kata-clh` remains
-backward-compatible during node rollout, and `kata-fc` remains gated off in
+(backed solely by native `hanzo-container` over native `ZAP\x01`, HIP-1146 §R2.1;
+transitional `hanzoai/kvm` is retired); legacy `kata-clh` remains
+pre-cutover rollback during live node rollout, and `kata-fc` remains gated off in
 production. A build requiring macOS, Windows,
 Metal or Linux arm64 requires an eligible guest on the native hypervisor.
 Refuse to start if no guest qualifies (HIP-1146 §R6).
