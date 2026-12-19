@@ -688,6 +688,7 @@ locations. Numerical reproducibility does not grant permission to publish data.
 16. HIP-0019 — Tensor Operations Standard; HIP-0043 — Native Inference Engine.
 17. HIP-0510 — Enso; HIP-0522 — Context Graph; HIP-0526 — Semantic Memory.
 18. HIP-1332 — Kai; HIP-1333 — Train; HIP-1334 — Research.
+- [Jin 2: Predictive Latent World-Model State and Bounded One-Step Dynamics](https://papers.hanzo.ai/pdfs/hanzo-jin.pdf) (2026-12-15, Hanzo Research Paper)
 
 ## Copyright
 

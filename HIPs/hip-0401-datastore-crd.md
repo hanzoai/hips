@@ -83,3 +83,7 @@ spec:
 ## Status
 
 Implemented in `hanzoai/operator` v0.3.0+. Backs all stateful workloads in `do-sfo3-hanzo-k8s`.
+
+## References
+
+- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))

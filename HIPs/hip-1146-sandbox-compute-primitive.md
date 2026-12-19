@@ -1045,6 +1045,7 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - Lux Proposals (`luxfi/LPs`): `LP-0185` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `LP-0400` (Blockchain-Native Datastore over Quasar)
 - Zoo Improvement Proposals (`zoo-apps/ZIPs`): `ZIP-0822` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `ZIP-0806` (Zoo AI Desktop Single-Daemon Auto-Discovery), `ZIP-0419` (Proof of AI)
 - RFC 8693 — OAuth 2.0 Token Exchange
+- [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) (2026-09-07, Hanzo Research Paper)
 
 ## Copyright
 

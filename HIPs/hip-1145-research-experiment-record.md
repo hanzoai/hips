@@ -212,6 +212,7 @@ held closed by nothing dialing it.
 - HIP-0139 — Capability
 - HIP-0512 — Experiment — The Evidence Plane
 - HIP-1334 — Research — The Unified Research Runtime
+- [Refutation-Driven Performance Engineering](https://papers.hanzo.ai/pdfs/refutation-driven-perf.pdf) (2026-07-18, Hanzo Research Paper)
 
 ## Copyright
 

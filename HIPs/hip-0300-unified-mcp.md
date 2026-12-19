@@ -187,3 +187,4 @@ writes one to disk and never echoes one in a result.
 - `hanzoai/mcp` `src/door.ts`, `rust/src/door.rs`;
   `hanzoai/python-sdk` `pkg/hanzo-mcp/hanzo_mcp/door.py`
 - RFC 9728 OAuth 2.0 Protected Resource Metadata
+- [Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)](https://papers.hanzo.ai/pdfs/zen5.pdf) (2026-06-30, Hanzo Research Paper)

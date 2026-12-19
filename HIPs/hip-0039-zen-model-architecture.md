@@ -270,6 +270,10 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 - Weights: https://huggingface.co/zenlm
 - Catalog: https://github.com/zenlm/models (`@zenlm/models` 1.0.4)
 - Satori scaffold: https://github.com/zenlm/satori
+- [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
+- [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)
+- [Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights](https://papers.hanzo.ai/pdfs/zen6-ternary-qat.pdf) (2026-11-15, Hanzo Research Paper)
+- [Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)](https://papers.hanzo.ai/pdfs/zen5.pdf) (2026-06-30, Hanzo Research Paper)
 
 ## Copyright
 

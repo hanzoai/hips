@@ -1485,6 +1485,10 @@ customers and are trivially defeated by dishonest ones.
 Steps 1–5 are valuable if the split never happens, which is the property a good
 migration plan has.
 
+## References
+
+- Paper I — *Vertical Composition for Agentic Cloud Systems* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/32))
+
 ## Copyright
 
 Public domain (CC0).

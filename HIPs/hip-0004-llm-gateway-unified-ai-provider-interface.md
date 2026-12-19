@@ -420,6 +420,12 @@ const response = await gateway.chat.completions.create({
 
 5. [LLM Gateway Repository](https://github.com/hanzoai/gateway)
 
+## References
+
+- Paper IV — *The Cost of Serving Language Model Streams* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/33))
+- [Enso 2: Learned Per-Request Routing to Frontier Intelligence, and Enso Ultra's Training-Free Fan-Out Synthesis](https://papers.hanzo.ai/pdfs/enso.pdf) (2026-12-15, Hanzo Research Paper)
+- [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf) (2026-07-07, Hanzo Research Paper)
+
 ## Copyright
 
 Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

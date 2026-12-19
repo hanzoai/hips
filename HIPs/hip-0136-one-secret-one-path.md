@@ -328,3 +328,7 @@ which is not the one that was changed. Sharing an entry makes rotation atomic.
 
 Charts continue to carry references and never values. `templates/kmssecret.yaml`
 has no `stringData` escape hatch, on purpose; this HIP does not add one.
+
+## References
+
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)

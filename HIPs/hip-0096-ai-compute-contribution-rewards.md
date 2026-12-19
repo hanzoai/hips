@@ -707,6 +707,7 @@ Sustainable when:
 9. `PLATFORM_PHASE1_POOLS_DESIGN.md` - UI and API design for pools
 
 ---
+- [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) (2026-08-18, Hanzo Research Paper)
 
 ## Appendix A: Parameter Reference
 

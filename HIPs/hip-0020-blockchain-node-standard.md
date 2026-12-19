@@ -1225,6 +1225,7 @@ cargo build --release
 9. [Gossipsub v1.1 Protocol](https://github.com/libp2p/specs/blob/master/pubsub/gossipsub/gossipsub-v1.1.md)
 10. [Kademlia DHT](https://github.com/libp2p/specs/blob/master/kad-dht/README.md)
 11. [RocksDB](https://rocksdb.org/)
+- [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) (2024-10-20, Hanzo Research Paper)
 
 ## Copyright
 

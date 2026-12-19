@@ -532,6 +532,7 @@ router's code, not by convention.
 - `zap-proto.io/zapd` (`https://git.hanzo.ai/zap-proto/zapd`) — the router library, its Python binding and the
   operator tool.
 - RFC 6455 (WebSocket), RFC 2104 (HMAC), RFC 6762 and RFC 6763 (mDNS, DNS-SD).
+- Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

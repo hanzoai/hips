@@ -568,3 +568,8 @@ Normative desktop and CLI auto-discovery rules:
 2. **Bind, never duplicate.** If any brand daemon is already installed or running on the host, the desktop app or CLI MUST bind to it as the sole host node and MUST NOT install a second service unit, launch a competing daemon process, or mint a duplicate device/validator signing identity.
 3. **One primary menu-bar / tray brand.** Each machine exposes **one** primary menu-bar or system-tray brand corresponding to the user's chosen primary network (`hanzo`, `lux`, or `zoo`) while co-validating all three networks simultaneously when `HANZO_CHAIN_MULTI=1` is enabled.
 4. **Uniform local private AI and peer-mesh exposure.** The single host daemon exposes its embedded/supervised local private AI models and connected peer-mesh models uniformly across Hanzo App, Lux App, Zoo App, and all of the owner's linked devices (`/v1/devices`, `/v1/machines`), preserving the one rule of this HIP: device credentials and private local prompts never leave the owner's machine without explicit `share_scope` opt-in.
+
+## References
+
+- [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf) (2026-07-07, Hanzo Research Paper)
+- [Economical Serving and the hanzo.ai Platform](https://papers.hanzo.ai/pdfs/hanzo-platform-infra-desktop.pdf) (2026-06-15, Hanzo Research Paper)

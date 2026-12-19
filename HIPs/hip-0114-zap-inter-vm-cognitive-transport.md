@@ -223,6 +223,7 @@ governs whether an artifact ever becomes a transaction, independent of how it ar
   `cog.DeliverReceipt` and certified by Merkle proof, not by ZAP.
 - *Thinking Chains* (Zoo paper) — the conceptual treatment and Subsampled Cognitive
   Consensus analysis.
+- Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

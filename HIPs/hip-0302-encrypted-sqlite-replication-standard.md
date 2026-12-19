@@ -208,3 +208,4 @@ This standard is adopted by LP-102 (Lux) and ZIP-0803 (Zoo) with ecosystem-speci
 - HIP-0027: Secrets Management Standard
 - HIP-0065: Backup & Disaster Recovery Standard
 - HIP-0405: S3 CRD
+- [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) (2026-07-08, Hanzo Research Paper)

@@ -586,6 +586,7 @@ The SPIFFE certificates and WireGuard keys used in this architecture are classic
 10. [HIP-0025: Bot Agent Wallet & RPC Billing](./hip-0025-bot-agent-wallet-rpc-billing-protocol.md) - Agent identity and billing
 11. [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) - Pod-level network segmentation
 12. [Hanzo ZT Repository](https://github.com/hanzoai/zt)
+- Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

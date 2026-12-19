@@ -544,6 +544,9 @@ them.
 - `github.com/hanzoai/semantic` — the reference implementation
 - `bench/locomo/README.md` in that repository — §7's tables, sweeps and reproduction
 - `hanzoai/papers`, `hanzo-multi-hop-retrieval` — the multi-hop retrieval result over the same dataset
+- [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)
+- [Hops Do Not Fix Multi-Hop Retrieval](https://papers.hanzo.ai/pdfs/hanzo-multi-hop-retrieval.pdf) (2026-09-07, Hanzo Research Paper)
+- [Retrieval Scoped by Subject](https://papers.hanzo.ai/pdfs/locomo-subject-scope.pdf) (2026-09-09, Hanzo Research Paper)
 
 ## Copyright
 

@@ -86,6 +86,7 @@ Improper cross-tenant deduplication or unauthenticated delta/mirror caches could
 - HIP-1342 — Disk — A Filesystem on an Object Store
 - HIP-1146 — Sandbox
 - `hanzoai/vfs`, `hanzoai/s3`
+- [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) (2026-09-07, Hanzo Research Paper)
 
 ## Copyright
 

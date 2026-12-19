@@ -137,6 +137,7 @@ already-held keys, and the process gives run credentials back at shutdown
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0139 — Capability
 - HIP-1062 — Tasks — The Durable Run
+- [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) (2026-09-07, Hanzo Research Paper)
 
 ## Copyright
 

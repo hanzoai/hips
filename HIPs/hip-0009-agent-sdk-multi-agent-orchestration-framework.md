@@ -426,6 +426,10 @@ const result = await orchestrator.execute({
 4. [HIP-0010: Model Context Protocol (MCP) Integration Standards](./hip-0010-model-context-protocol-mcp-integration-standards.md)
 5. [Agent SDK Repository](https://github.com/hanzoai/agent)
 
+## References
+
+- [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) (2026-09-07, Hanzo Research Paper)
+
 ## Copyright
 
 Copyright and related rights waived via [CC0](https://creativecommons.org/publicdomain/zero/1.0/).

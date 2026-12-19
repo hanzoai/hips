@@ -181,6 +181,9 @@ edited. The graph is an index over facts, never their origin.
 - HIP-0106 — one binary, apps as plugins, the document as the SDK source
 - HIP-0519 — the one identity boundary
 - W3C PROV-O — the provenance vocabulary the export renders
+- [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)
+- [Hops Do Not Fix Multi-Hop Retrieval](https://papers.hanzo.ai/pdfs/hanzo-multi-hop-retrieval.pdf) (2026-09-07, Hanzo Research Paper)
+- [Retrieval Scoped by Subject](https://papers.hanzo.ai/pdfs/locomo-subject-scope.pdf) (2026-09-09, Hanzo Research Paper)
 
 ## Copyright
 
