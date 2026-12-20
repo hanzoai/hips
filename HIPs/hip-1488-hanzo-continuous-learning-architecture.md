@@ -1,5 +1,5 @@
 ---
-hip: "1476"
+hip: 1488
 title: "Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries"
 author: Hanzo AI
 type: Standards Track
