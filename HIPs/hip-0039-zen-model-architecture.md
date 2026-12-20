@@ -30,10 +30,8 @@ Policy  governs     deterministic authority        HIP-1332 §10
 
 HIP-0511 owns that order and maps every family to its HIP, API and host.
 
-Zen 7 is the current open-weight generation (§4.1). Check each hosted model’s access state.
-Zen 6 (HIP-0904) remains available without a waitlist. Zen 8 is a Neural MoE
-research preview. [HIP-1491](./hip-1491-zen8-neural-moe.md) defines its proposed adaptation and infinite context
-contract.
+Zen 7 is the current open-weight **Sparse Hybrid MoE** generation (§4.1; 35B-A3B: 30 GDN + 10 QSA + 256 routed MoE + PLE, initial reasoning teacher for Zen 8 and Satori-1). Check each hosted model’s access state.
+Zen 6 (HIP-0904) remains available without a waitlist. **Zen 8 (∞)** (**Neural MoE**, *Neural Mixture of Experts*, [HIP-1491](./hip-1491-zen8-neural-moe.md)) and **Satori-1** (**SATORI**, *Self-Adaptive Test-time Optimization for Recursive Intelligence* — **Recursive Latent Architecture**, [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)) are **Research Preview Alpha · Researcher Access Only (in training)** with no public checkpoints and no held-out M0 or M0b gains claimed yet.
 
 ## Motivation
 
@@ -153,7 +151,7 @@ even without an entry in today's service catalogue.
 | zen5.8 | retired | none | none |
 | zen6 | Zen 6 · shipped | zen6, zen6-coder, zen6-flash, zen6-max | zen6, zen6-flash, zen6-gguf, zen6-mlx, zen6-nano, zen6-nano-{2b,4b,9b}, and an `-mlx` build of each (HIP-0904) |
 | zen7 | Zen 7 · public weights | zen7, zen7-mini, zen7-coder, zen7-flash, zen7-cyber (waitlist) | zen7-35b-a3b and its GGUF, NVFP4 and MLX (2, 3, 4, 6, 8 bit) builds; zen7-mini-35b-a3b-GGUF and -mlx-2bit; zen7-coder-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-cyber-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-35b-a3b-ternary-loop-lora |
-| zen8 | Zen 8 · Neural MoE Research Preview | none | planned through Zen LM and Zoo Labs Foundation |
+| zen8 | Zen 8 · Neural MoE Research Preview Alpha · Researcher Access Only (in training; [HIP-1491](./hip-1491-zen8-neural-moe.md)) | none | planned through Zen LM and Zoo Labs Foundation |
 
 Notes on the table:
 
@@ -172,16 +170,15 @@ Notes on the table:
     declare `zenlm/zen7-35b-a3b` as base, so they are quantizations or fine-tunes of it, not
     separate pretrains. The coder, cyber and ternary `loop-lora` adapters declare the 3-bit MLX
     build and `Qwen/Qwen4-35B-A3B`.
-- **Zen 8 — Neural MoE.** The preview is exclusive to [Hanzo’s Satori product](https://hanzo.ai).
+- **Zen 8 — Neural MoE.** **Research Preview Alpha · Researcher Access Only (in training)** ([HIP-1491](./hip-1491-zen8-neural-moe.md)), exclusive to [Hanzo’s Satori product](https://hanzo.ai).
   It studies how a stream can continue after
   earlier pages leave the active window. Kai and Nio safeguards apply to all
   staged industry and researcher invitations. The weights remain private during
-  the preview. A stream horizon, a request limit and
+  the preview, and no held-out M0 or M0b gains are claimed yet. A stream horizon, a request limit and
   a measured recall distance MUST be reported separately.
-- **Satori.** The Recursive Latent Architecture studies whether a learning rule
-  can improve its successor. Satori-1 is proprietary. Enterprise customers
+- **Satori-1 — Recursive Latent Architecture.** **Research Preview Alpha · Researcher Access Only (in training)** ([HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)). SATORI (*Self-Adaptive Test-time Optimization for Recursive Intelligence*) layers recursive test-time latent optimization over Zen 8 Neural MoE, bootstrapped from Zen 7 as initial reasoning teacher and Jin 2 JEPA-TTT latent dynamics. Satori-1 is proprietary to Hanzo AI and supersedes the retired, untrained `zenlm/satori` Open-Sora video scaffold (no prior Satori-1 weights were ever released). Enterprise customers
   and vetted researchers access it only through Hanzo’s Satori product with
-  Kai and Nio safeguards. It is outside the Zen release lineage.
+  Kai and Nio safeguards, with no held-out M0 or M0b gains claimed yet. It is outside the Zen open-weight release lineage.
 - **The `zenlm/zen5` repository.** On GitHub it describes a routed "Mixture of Diverse Experts"
   design. No checkpoint of that design is published. The Zen5 open weights are the
   single-upstream repositories listed in the table.
@@ -288,6 +285,7 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 - Weights: https://huggingface.co/zenlm
 - Catalog: https://factory.hanzo.ai/zenlm/models (`@zenlm/models` 1.0.4)
 - [HIP-1491](./hip-1491-zen8-neural-moe.md) — Zen 8 Neural Mixture of Experts
+- [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md) — Satori-1: Recursive Latent Architecture (SATORI)
 - [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
 - [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)
 - [Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights](https://papers.hanzo.ai/pdfs/zen6-ternary-qat.pdf) (2026-11-15, Hanzo Research Paper)

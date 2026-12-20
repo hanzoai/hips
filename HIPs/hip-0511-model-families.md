@@ -149,7 +149,7 @@ serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, exc
 | Zen 5.8 | none | none | retired |
 | Zen 6 | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | shipped; HIP-0904 |
 | Zen 7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-flash`, `zen7-cyber` (waitlist) | HIP-0039 §4.1 |
-| Zen 8 | planned | Satori invitations only | Research Preview, HIP-1491 |
+| Zen 8 | planned (in training) | Satori invitations only | Research Preview Alpha · Researcher Access Only, HIP-1491 |
 | Vision-language | `zenlm/zen-vl-{4b,8b,30b}-{instruct,agent}`, `zenlm/zen3-vl` | `zen-vl` | shipped |
 | Embedding | `zenlm/zen-embedding`, `zen-embedding-2`, `zen-embedding-{0.6B,4B,8B}`, GGUF for 0.6B and 8B | `zen-embedding`, `zen-embedding-3` | shipped |
 | Guard | `zenlm/zen-guard`, `zen-guard-gen`, `zen-guard-gen-8b`, `zen-guard-stream`, `zen-guard-stream-4b`, `zen3-guard` | price catalog only | open weights; not in `/v1/models` |
@@ -160,16 +160,16 @@ serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, exc
 | Earlier lines | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
 
 The [Zen lineage](./hip-0039-zen-model-architecture.md) runs from Zen 1
-through Zen 8. Zen 7 uses a **Sparse Hybrid MoE**. Zen 8 introduces the
+through Zen 8. Zen 7 uses a **Sparse Hybrid MoE** (35B-A3B: 30 GDN + 10 QSA + 256 routed MoE + PLE; initial reasoning teacher for Zen 8 and Satori-1). Zen 8 introduces the
 **Neural MoE** design in [HIP-1491](./hip-1491-zen8-neural-moe.md). Its
-Research Preview opens by invitation to industry and researchers through
+**Research Preview Alpha · Researcher Access Only (in training)** opens by invitation to industry and researchers through
 [Hanzo’s Satori product](https://hanzo.ai) with Kai and Nio safeguards.
 Zen LM and Zoo Labs Foundation plan an eventual open release. Zen 8 weights
-remain private during the preview.
+remain private during the preview and no held-out M0 or M0b gains are claimed yet.
 
-**Satori-1** is Hanzo’s proprietary Recursive Latent Architecture. Enterprise
+**Satori-1** ([HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)) is Hanzo’s proprietary **SATORI** (*Self-Adaptive Test-time Optimization for Recursive Intelligence*) **Recursive Latent Architecture**, powered by Zen 8 Neural MoE and bootstrapped from Zen 7 as initial reasoning teacher plus Jin 2 JEPA-TTT latent dynamics. Satori-1 is **Research Preview Alpha · Researcher Access Only (in training)**; enterprise
 customers and vetted researchers access it exclusively through Satori under
-the same safeguards. Neither preview adds a public API identifier.
+the same Kai and Nio safeguards, with no held-out M0 or M0b gains claimed yet. Satori-1 supersedes the retired, untrained `zenlm/satori` Open-Sora video scaffold (no prior Satori-1 weights were ever released). Neither preview adds a public API identifier.
 
 ### §5.1 Creative intelligence and Studio
 
@@ -276,7 +276,8 @@ payload (HIP-0003 §2) offline, and sends them to these operations.
 - Enso names both the router family and Enso Diffusion, which does not route.
 - Jin names Jin 2 and, in older papers and in the history of `hanzoai/jin`, Jin 1, a different
   and unrelated codebase.
-- Zen 8 and Satori-1 share an access channel. Each has its own release policy.
+- Zen 8 and Satori-1 share an access channel. Each has its own release policy ([HIP-1491](./hip-1491-zen8-neural-moe.md) vs. [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)).
+- `zenlm/satori` is a retired, untrained Open-Sora video-generation scaffold (zero weights were ever released), superseded by **Satori-1** (SATORI Recursive Latent Architecture, [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)).
 
 ## Rationale
 
@@ -294,6 +295,8 @@ it is the direction evidence travels.
 - HIP-0510 — Enso, the router family
 - HIP-1332 — Kai, the decision model and the decision plane
 - HIP-0039 — Zen, the open-weight generative family; HIP-0904 — Zen6
+- HIP-1491 — Zen 8: Neural Mixture of Experts (Neural MoE) Architecture
+- HIP-0369 — Satori-1: Recursive Latent Architecture (SATORI)
 - HIP-1211 — AI, the model API
 - HIP-0002 — HLLM
 - https://github.com/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
