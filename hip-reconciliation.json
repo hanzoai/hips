@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:8037b76888b09276aa9db7a7f939ad9485c454d0c052612077c7657190e29174",
+    "digest": "sha256:86f7f27ddb44822e6ddb5b58b3ab66f560644ef77d1074c8abe3cade9ae0f55b",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 380,
+    "hip_count": 382,
     "status": {
-      "Draft": 130,
+      "Draft": 132,
       "Final": 233,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 360
+      "Standards Track": 362
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 62,
+      "Core": 64,
       "Cryptography": 7,
       "Governance": 14,
       "Infrastructure": 109,
@@ -36,7 +36,7 @@
       "Security": 17
     },
     "architecture_assignment": {
-      "category-inference": 284,
+      "category-inference": 286,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 18,
       "economic-production": 40,
       "execution": 134,
-      "hanzo": 66,
+      "hanzo": 68,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,25 +55,25 @@
         "none": 4,
         "partial": 56,
         "shipped": 147,
-        "unassessed": 173
+        "unassessed": 175
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 375
+        "unassessed": 377
       },
       "rust": {
         "none": 1,
-        "partial": 34,
+        "partial": 35,
         "shipped": 10,
-        "unassessed": 335
+        "unassessed": 336
       }
     },
-    "outstanding_review_hips": 380,
-    "targeted_review_issues": 46,
+    "outstanding_review_hips": 382,
+    "targeted_review_issues": 47,
     "material_discrepancy_count": 15,
-    "dangling_reference_ids": 14,
-    "dangling_reference_occurrences": 28,
+    "dangling_reference_ids": 16,
+    "dangling_reference_occurrences": 35,
     "dependency_cycle_count": 2,
     "dependency_cycle_hips": 32,
     "legacy_term_candidate_hips": 7
@@ -93,7 +93,9 @@
       "HIP-1070": 1,
       "HIP-1071": 1,
       "HIP-1300": 1,
-      "HIP-1328": 4
+      "HIP-1328": 4,
+      "HIP-1489": 5,
+      "HIP-1490": 2
     },
     "dependency_cycles": [
       {
@@ -30582,6 +30584,192 @@
         ],
         "terminology_candidates": [],
         "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1488",
+      "file": "HIPs/hip-1488-hanzo-continuous-learning-architecture.md",
+      "title": "Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0005",
+        "HIP-0006",
+        "HIP-0026",
+        "HIP-0027",
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0063",
+        "HIP-0106",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-0519"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": true,
+          "state": false,
+          "events": true,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "ownership",
+          "dependencies",
+          "state",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1491",
+      "file": "HIPs/hip-1491-zen8-neural-moe.md",
+      "title": "Zen 8: Neural Mixture of Experts (Neural MoE) Architecture",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-0904",
+        "HIP-1332",
+        "HIP-1401",
+        "HIP-1403",
+        "HIP-1476",
+        "HIP-1480",
+        "HIP-1488"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [
+        "HIP-1489",
+        "HIP-1490"
+      ],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": false,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": [
+          {
+            "id": "hip-1491-dangling-references",
+            "title": "Resolve textual references to nonexistent HIP IDs.",
+            "status": "todo",
+            "owner": "Doc",
+            "task_plane": "tasks",
+            "references": [
+              "HIP-1489",
+              "HIP-1490"
+            ]
+          }
+        ]
       }
     }
   ]
