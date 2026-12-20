@@ -315,7 +315,7 @@ cannot escape the bucket the caller was scoped to.
 - HIP-1164 — Provisioning — Stores on Demand
 - HIP-1342 — Disk — A Filesystem on an Object Store
 - RFC 9110 — HTTP Semantics, section 13.1, preconditions
-- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))
+- Paper V — [Resource Efficiency in Integrated Cloud Data Services](https://papers.hanzo.ai/pdfs/cloud-data-services.pdf) (2026-12-20, Hanzo Research Paper)
 
 ## Copyright
 

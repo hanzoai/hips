@@ -422,7 +422,7 @@ const response = await gateway.chat.completions.create({
 
 ## References
 
-- Paper IV — *The Cost of Serving Language Model Streams* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/33))
+- Paper IV — [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) (2026-12-19, Hanzo Research Paper)
 - [Enso 2: Learned Per-Request Routing to Frontier Intelligence, and Enso Ultra's Training-Free Fan-Out Synthesis](https://papers.hanzo.ai/pdfs/enso.pdf) (2026-12-15, Hanzo Research Paper)
 - [Hanzo Router](https://papers.hanzo.ai/pdfs/hanzo-router.pdf) (2026-07-07, Hanzo Research Paper)
 

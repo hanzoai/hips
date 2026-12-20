@@ -146,7 +146,7 @@ GPU work it will never pay for.
 - HIP-0106 — The Hanzo Plugin Contract
 - HIP-0139 — Capability
 - RFC 7386 — JSON Merge Patch
-- Paper IV — *The Cost of Serving Language Model Streams* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/33))
+- Paper IV — [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) (2026-12-19, Hanzo Research Paper)
 - [One Native Stack for Private, Continuously-Learning AI](https://papers.hanzo.ai/pdfs/hanzo-native-stack-thesis.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright

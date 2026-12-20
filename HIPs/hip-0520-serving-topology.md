@@ -141,7 +141,7 @@ forged identity reads another tenant's secret.
 - HIP-0519 — One Identity Boundary (the edge, the header set, capabilities)
 - HIP-0106 — Wire protocol stack
 - Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
-- Paper I — *Vertical Composition for Agentic Cloud Systems* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/32))
+- Paper I — [Vertical Composition for Agentic Cloud Systems](https://papers.hanzo.ai/pdfs/vertical-composition.pdf) (2026-12-20, Hanzo Research Paper)
 - [Cloud Economics of a Sovereign OSS Stack](https://papers.hanzo.ai/pdfs/hanzo-cloud-economics.pdf) (2026-06-15, Hanzo Research Paper)
 
 ## Copyright

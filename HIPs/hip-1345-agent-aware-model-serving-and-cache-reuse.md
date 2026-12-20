@@ -77,7 +77,7 @@ Unsalted prefix caches or off-by-one uncomputed tail tokens can allow one tenant
 - HIP-1334 — Research — The Unified Research Runtime
 - HIP-1146 — Sandbox
 - `hanzoai/engine`, `hanzoai/ml`, `hanzoai/cloud`, `hanzoai/index`
-- Paper IV — *The Cost of Serving Language Model Streams* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/33))
+- Paper IV — [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) (2026-12-19, Hanzo Research Paper)
 - [Adaptive Speculative Decoding, Sub-Millisecond Tokenization, and Hot-Path Inference Systems in Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-adaptive-hotpath.pdf) (2026-11-15, Hanzo Research Paper)
 
 ## Copyright
