@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:88a22149e816d05341cad053a335cc1058fab0bb5ede5678c0128bba928cb33b",
+    "digest": "sha256:154b90cb8473076b08a46fa4db78e45956eea38a6a2a71a3892146c461d76367",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 382,
+    "hip_count": 384,
     "status": {
-      "Draft": 132,
+      "Draft": 134,
       "Final": 233,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 362
+      "Standards Track": 364
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 64,
+      "Core": 66,
       "Cryptography": 7,
       "Governance": 14,
       "Infrastructure": 109,
@@ -36,7 +36,7 @@
       "Security": 17
     },
     "architecture_assignment": {
-      "category-inference": 286,
+      "category-inference": 288,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 18,
       "economic-production": 40,
       "execution": 134,
-      "hanzo": 68,
+      "hanzo": 70,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,25 +55,25 @@
         "none": 4,
         "partial": 56,
         "shipped": 147,
-        "unassessed": 175
+        "unassessed": 177
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 377
+        "unassessed": 379
       },
       "rust": {
         "none": 1,
-        "partial": 35,
+        "partial": 36,
         "shipped": 10,
-        "unassessed": 336
+        "unassessed": 337
       }
     },
-    "outstanding_review_hips": 382,
-    "targeted_review_issues": 47,
+    "outstanding_review_hips": 384,
+    "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
-    "dangling_reference_ids": 16,
-    "dangling_reference_occurrences": 41,
+    "dangling_reference_ids": 14,
+    "dangling_reference_occurrences": 28,
     "dependency_cycle_count": 2,
     "dependency_cycle_hips": 32,
     "legacy_term_candidate_hips": 7
@@ -93,9 +93,7 @@
       "HIP-1070": 1,
       "HIP-1071": 1,
       "HIP-1300": 1,
-      "HIP-1328": 4,
-      "HIP-1489": 8,
-      "HIP-1490": 5
+      "HIP-1328": 4
     },
     "dependency_cycles": [
       {
@@ -30671,6 +30669,177 @@
       }
     },
     {
+      "hip": "HIP-1489",
+      "file": "HIPs/hip-1489-programmable-memory-banks-hmem-and-marketplace.md",
+      "title": "Programmable Memory Banks (.hmem) and Decentralized Marketplace",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0005",
+        "HIP-0026",
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-1479",
+        "HIP-1480",
+        "HIP-1482",
+        "HIP-1486",
+        "HIP-1488"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": true,
+          "state": false,
+          "events": false,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": true,
+          "compatibility": false,
+          "testing": false,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "ownership",
+          "dependencies",
+          "state",
+          "events",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "compatibility",
+          "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1490",
+      "file": "HIPs/hip-1490-open-intelligence-standard-oip.md",
+      "title": "Open Intelligence Standard (OIP) — Private Training, Sanitization, Encryption, Provenance & Resale",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0005",
+        "HIP-0026",
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-1479",
+        "HIP-1480",
+        "HIP-1482",
+        "HIP-1486",
+        "HIP-1488"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": true,
+          "reliability": false,
+          "performance": true,
+          "economics": true,
+          "compatibility": true,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "reliability",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
       "hip": "HIP-1491",
       "file": "HIPs/hip-1491-zen8-neural-moe.md",
       "title": "Zen 8: Neural Mixture of Experts (Neural MoE) Architecture",
@@ -30703,10 +30872,7 @@
         "HIP-1488"
       ],
       "dependency_cycle": null,
-      "dangling_references": [
-        "HIP-1489",
-        "HIP-1490"
-      ],
+      "dangling_references": [],
       "review": {
         "status": "unassessed",
         "applicability": "unassessed",
@@ -30756,19 +30922,7 @@
           "licensing"
         ],
         "terminology_candidates": [],
-        "issues": [
-          {
-            "id": "hip-1491-dangling-references",
-            "title": "Resolve textual references to nonexistent HIP IDs.",
-            "status": "todo",
-            "owner": "Doc",
-            "task_plane": "tasks",
-            "references": [
-              "HIP-1489",
-              "HIP-1490"
-            ]
-          }
-        ]
+        "issues": []
       }
     }
   ]
