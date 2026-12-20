@@ -44,6 +44,15 @@ Hanzo continuous learning separates adaptation across five distinct persistence 
 | **L4** | Durable Sparse Weights | `Neural Edit` + `RLVR` | Tenant-isolated sparse adapters | Independent offline qualification gate | `RSI 1.0` |
 | **L5** | Bounded Recursive Improvement | `Mugen` + `Sekai` | Versioned candidate artifacts | Multi-stage isolated red-team + eval gate | `RSI 2.0` |
 
+#### How Zen 8 maps memory to authority
+
+[HIP-1491](./hip-1491-zen8-neural-moe.md) defines six memory lifetimes. Each operation retains the authority of
+its destination here. Immediate attention, conversation state and session fast
+weights all belong to L1. HMEM episodes require L2 consent. A reusable skill
+requires L3 review. Writing semantic knowledge into weights requires L4
+qualification. Changing the learning rule requires L5 evaluation. In particular,
+evicting a page from the attention window grants no permission to persist it.
+
 #### 1.1 Level 1 — Working Memory (QSA / LSA)
 
 Level 1 operates strictly within an active inference or agent session inside Hanzo Engine (HIP-0043):
@@ -247,6 +256,16 @@ Background learning workers (L3 offline indexing, L4 sparse consolidation, L5 bo
   - **AMD**: ROCm SMI / KFD event notifications plus Hanzo Engine queue-drain events.
 - **Interactive preemption SLA**: Whenever an interactive inference request arrives at Hanzo Engine, any active background consolidation job MUST checkpoint its current micro-step and yield GPU command queues within **25 ms** at the 99th percentile.
 - **Hard budget enforcement**: Every consolidation job MUST strictly respect the tenant's `idle_compute_budget` (`max_gpu_percent`, `max_idle_minutes_per_day`, `require_ac_power`, `min_idle_seconds`). Reaching any budget limit MUST cleanly suspend execution without partial weight corruption.
+
+#### 7.3 Placement of model evaluations
+
+A benchmark declares its host architecture, accelerator backend, memory budget
+and any required checkpoint, configuration, weight and adapter digests. From
+the opted-in pool the scheduler MUST choose a single available compatible
+worker and retain one activity identity across placement retries. Missing
+telemetry cannot count as spare memory. A worker MUST recheck its engine
+identity and capacity before running. A scheduling match alone supplies no
+scientific evidence.
 
 ## Rationale
 

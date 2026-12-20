@@ -124,7 +124,7 @@ The engine implements a model module per architecture, in `hanzo-engine/src/mode
 
 | Zen generation | Engine modules | Notes |
 |:--|:--|:--|
-| Zen 7 | `zen7`, `zen7_adapters`, `zen7_loop` | 35B-A3B mixture of experts; `config.json` declares `Qwen4MoeForConditionalGeneration` |
+| Zen 7 | `zen7`, `zen7_adapters`, `zen7_loop` | 35B-A3B Sparse Hybrid MoE, `config.json` declares `Qwen4MoeForConditionalGeneration` |
 | Zen 6 | `zen6`, `quantized_zen6`, `quantized_zen6_mtp`, `qwen3_dflash` | dense 27B and the ternary GGUF tiers (HIP-0904); drafters through MTP and DFlash 2 |
 | Zen 5 | `zen5`, `quantized_qwen3_5_moe`, `quantized_qwen3_5_mtp`, `qwen3_next`, `gdn` | `Qwen3_5MoeForConditionalGeneration`: hybrid gated-delta-net and mixture of experts |
 | other Qwen3 | `qwen3`, `qwen3_moe`, `quantized_qwen3`, `quantized_qwen3_moe` | embedding, guard and the smaller Zen lines |
@@ -368,6 +368,16 @@ Offloading Strategies:
     cpu_experts: 48       # Remaining experts on CPU/NVMe
     prefetch: true        # Predict and prefetch likely experts
 ```
+
+### Zen 8 stream accounting
+
+The Zen 8 Neural MoE proposal in [HIP-1491](./hip-1491-zen8-neural-moe.md) defines an unbounded logical stream.
+An engine claiming support MUST distinguish the active token window from
+cumulative stream position. It MUST report peak working memory, fast-state
+bytes and persistent storage separately. A request limit remains finite.
+Restoring only fast weights MUST start a fresh window. A complete resume also
+requires the authorized window, recurrent state and cursor from the same
+checkpoint. A session reset MUST remove all three and its adaptive state.
 
 ### GPU Memory Management
 

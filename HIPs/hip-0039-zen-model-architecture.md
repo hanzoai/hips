@@ -30,9 +30,10 @@ Policy  governs     deterministic authority        HIP-1332 §10
 
 HIP-0511 owns that order and maps every family to its HIP, API and host.
 
-The newest generation is Zen7 (§4.1): open weights are public and the served ids are in an
-opt-in alpha. Zen6 (HIP-0904) is the generation served without a waitlist. Satori is not a Zen
-model (§4.1).
+Zen 7 is the current open-weight generation (§4.1). Check each hosted model’s access state.
+Zen 6 (HIP-0904) remains available without a waitlist. Zen 8 is a Neural MoE
+research preview. [HIP-1491](./hip-1491-zen8-neural-moe.md) defines its proposed adaptation and infinite context
+contract.
 
 ## Motivation
 
@@ -51,9 +52,11 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 
 ### §1 Names
 
-1. A generation id is `zen<N>[-<role>]`. The generations are `zen3`, `zen4`, `zen5`,
-   `zen5.8`, `zen6` and `zen7`. `N` orders releases. It says nothing about architecture, size or
-   modality. Prose spells the name with a space, "Zen 7"; the id has none.
+1. The lineage runs from **Zen 1** through **Zen 8**. A generation id follows
+   `zen<N>[-<role>]`. Write "Zen 8" in prose and `zen8` as the id.
+   The number records family history. It implies no shared tensor layout,
+   weight availability, service access or context size. Zen 5.8 was a
+   served revision within the Zen 5 generation.
 2. An unversioned line is `zen-<role>`, for example `zen-embedding`, `zen-guard` or `zen-vl`.
 3. The same id MAY name both an open-weight repository and a served SKU. They are still two
    artifacts (§2.3).
@@ -134,18 +137,26 @@ and `zen6-coder` are not in it: they are private, or gone. A served id may also 
 
 #### §4.1 Generations
 
+The [Zen 1 Omni archive](https://github.com/zenlm/zen-family/blob/main/docs/papers/ZEN1_OMNI.md)
+describes separate reasoning and speech modules. The [Zen 2 program](https://github.com/zenlm/zen/blob/main/content/blog/zoo-foundation-launch.mdx)
+covered language and reasoning at multiple sizes. Both belong in the lineage
+even without an entry in today's service catalogue.
+
 | Generation | Status | Served SKUs | Open weights (`zenlm/…`) |
 |:--|:--|:--|:--|
-| zen3 | open weights only; SKUs retired | none | zen3-asr, zen3-asr-0.6B, zen3-asr-aligner, zen3-guard, zen3-image, zen3-image-fast, zen3-image-ssd, zen3-nano, zen3-omni, zen3-tts, zen3-tts-0.6B, zen3-tts-custom-voice, zen3-tts-voice-design, zen3-vl |
-| zen4 | retired | none | none |
-| zen5 | open weights only; not in `/v1/models` | none (the public price catalog, `GET /v1/pricing/models`, still lists zen5, zen5-coder, zen5-flash, zen5-mini, zen5-pro) | zen5-gguf, zen5-coder-gguf, zen5-mini-gguf, zen5-pro-gguf, zen5-max-gguf, zen5-nano-9B-gguf |
+| zen1 | Zen 1 · historical Omni design | none | none listed |
+| zen2 | Zen 2 · historical language and reasoning family | none | none listed |
+| zen3 | Zen 3 · multimodal and speech | zen3-image, zen3-tts | zen3-asr, zen3-asr-0.6B, zen3-asr-aligner, zen3-guard, zen3-image, zen3-image-fast, zen3-image-ssd, zen3-nano, zen3-omni, zen3-tts, zen3-tts-0.6B, zen3-tts-custom-voice, zen3-tts-voice-design, zen3-vl |
+| zen4 | Zen 4 · retired | none | none |
+| zen5 | Zen 5 · open weights | none (the public price catalog, `GET /v1/pricing/models`, still lists zen5, zen5-coder, zen5-flash, zen5-mini, zen5-pro) | zen5-gguf, zen5-coder-gguf, zen5-mini-gguf, zen5-pro-gguf, zen5-max-gguf, zen5-nano-9B-gguf |
 | zen5.8 | retired | none | none |
-| zen6 | shipped | zen6, zen6-coder, zen6-flash, zen6-max | zen6, zen6-flash, zen6-gguf, zen6-mlx, zen6-nano, zen6-nano-{2b,4b,9b}, and an `-mlx` build of each (HIP-0904) |
-| zen7 | alpha: open weights public, served ids on a waitlist | zen7, zen7-mini, zen7-coder, zen7-cyber, zen7+kai2 (`access.state: waitlist`, 131,072 tokens) | zen7-35b-a3b and its GGUF, NVFP4 and MLX (2, 3, 4, 6, 8 bit) builds; zen7-mini-35b-a3b-GGUF and -mlx-2bit; zen7-coder-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-cyber-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-35b-a3b-ternary-loop-lora |
+| zen6 | Zen 6 · shipped | zen6, zen6-coder, zen6-flash, zen6-max | zen6, zen6-flash, zen6-gguf, zen6-mlx, zen6-nano, zen6-nano-{2b,4b,9b}, and an `-mlx` build of each (HIP-0904) |
+| zen7 | Zen 7 · public weights | zen7, zen7-mini, zen7-coder, zen7-flash, zen7-cyber (waitlist) | zen7-35b-a3b and its GGUF, NVFP4 and MLX (2, 3, 4, 6, 8 bit) builds; zen7-mini-35b-a3b-GGUF and -mlx-2bit; zen7-coder-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-cyber-35b-a3b-nvfp4, -mlx-4bit, -loop-lora; zen7-35b-a3b-ternary-loop-lora |
+| zen8 | Zen 8 · Neural MoE Research Preview | none | planned through Zen LM and Zoo Labs Foundation |
 
 Notes on the table:
 
-- **Zen7.**
+- **Zen 7 — Sparse Hybrid MoE.**
   - `zenlm/zen7-35b-a3b` is the canonical BF16 checkpoint, Apache-2.0, with `LICENSE` and
     `NOTICE`. Its card describes 35B total and 3B active parameters, 40 layers, 256 routed
     experts with top-8 routing, and a 1,048,576-position context; `config.json` agrees on
@@ -154,15 +165,22 @@ Notes on the table:
     bake manifest and a BF16 manifest, and no evaluation receipt, so HIP-0039 §3.6 is not met for
     those numbers. The card does not declare `base_model` (§3.1).
   - A served zen7 id is a different artifact from the repository (§2.3). `/v1/models` reports
-    131,072 tokens for them, not the architecture's 1,048,576.
+    1,048,576 tokens for the listed Zen 7 variants. An advertised window alone
+    cannot establish recall accuracy across that distance.
   - The zen7-mini GGUF and MLX builds and the zen7-coder and zen7-cyber nvfp4 and MLX builds
     declare `zenlm/zen7-35b-a3b` as base, so they are quantizations or fine-tunes of it, not
     separate pretrains. The coder, cyber and ternary `loop-lora` adapters declare the 3-bit MLX
     build and `Qwen/Qwen4-35B-A3B`.
-- **Satori.** Satori is not a Zen model: it has no served id and no public weights. Its GitHub
-  repository `zenlm/satori` is a scaffold over Open-Sora and its README says the model is not
-  trained. hanzo.ai/models lists it as a private research alpha. This HIP specifies nothing
-  about it.
+- **Zen 8 — Neural MoE.** The preview is exclusive to [Hanzo’s Satori product](https://hanzo.ai).
+  It studies how a stream can continue after
+  earlier pages leave the active window. Kai and Nio safeguards apply to all
+  staged industry and researcher invitations. The weights remain private during
+  the preview. A stream horizon, a request limit and
+  a measured recall distance MUST be reported separately.
+- **Satori.** The Recursive Latent Architecture studies whether a learning rule
+  can improve its successor. Satori-1 is proprietary. Enterprise customers
+  and vetted researchers access it only through Hanzo’s Satori product with
+  Kai and Nio safeguards. It is outside the Zen release lineage.
 - **The `zenlm/zen5` repository.** On GitHub it describes a routed "Mixture of Diverse Experts"
   design. No checkpoint of that design is published. The Zen5 open weights are the
   single-upstream repositories listed in the table.
@@ -196,9 +214,8 @@ chat.
 
 | Context (tokens) | SKUs |
 |:--|:--|
-| 1,048,576 | zen6, zen6-coder, zen6-flash, zen6-max, zen-ocr, zen-relational, zen-tabular |
+| 1,048,576 | zen6, zen6-coder, zen6-flash, zen6-max, zen7, zen7-coder, zen7-cyber, zen7-flash, zen7-mini, zen-ocr, zen-relational, zen-tabular |
 | 1,000,000 | zen-bolt, zen-coder, zen-vl, hanzo/zen |
-| 131,072 | zen7, zen7+kai2, zen7-mini, zen7-coder, zen7-cyber |
 | 32,768 | zen-embedding, zen-embedding-3 |
 
 #### §4.4 Catalog
@@ -269,7 +286,7 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 - Zen7 weights: https://huggingface.co/zenlm/zen7-35b-a3b
 - Weights: https://huggingface.co/zenlm
 - Catalog: https://github.com/zenlm/models (`@zenlm/models` 1.0.4)
-- Satori scaffold: https://github.com/zenlm/satori
+- [HIP-1491](./hip-1491-zen8-neural-moe.md) — Zen 8 Neural Mixture of Experts
 - [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
 - [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)
 - [Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights](https://papers.hanzo.ai/pdfs/zen6-ternary-qat.pdf) (2026-11-15, Hanzo Research Paper)

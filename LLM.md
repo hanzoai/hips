@@ -3,6 +3,10 @@
 Hanzo Improvement Proposals: the specs in `HIPs/`, indexed by `README.md`, and
 the site at https://hips.hanzo.ai built from `docs/`.
 
+HIP-0039 and HIP-0511 cover the Zen 1 through Zen 8 lineage and access. HIP-1491
+defines Zen 8 Neural MoE, the infinite stream and the tests for recall after
+eviction. HIP-1488 governs consent and persistence across memory lifetimes.
+
 ## How this ships
 
     push  ->  github.com/hanzoai/hips   main

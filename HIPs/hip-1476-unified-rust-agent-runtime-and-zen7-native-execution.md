@@ -93,6 +93,11 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
    - **Fast lexical/semantic layer**: `hanzo-trigram` + `hanzo-memory` graph/vector retrieval injected selectively at inference time.
    - **Parametric adapter layer**: Hot-swappable per-org / per-workspace LoRA or memory-bank adapters trained asynchronously from verified user trajectories without mutating base Zen 7 weights.
 
+Zen 7 remains the frozen reference in adaptation comparisons. For Zen 8,
+[HIP-1491](./hip-1491-zen8-neural-moe.md) distinguishes session fast weights from authorized HMEM entries and
+independently reviewed neural edits. A tool call MUST observe the same
+permissions before and after any update.
+
 ### 7. Runtime-Enforced Permissions
 
 Security MUST NOT rely on system-prompt instructions. Every execution call through the Rust runtime MUST pass a four-layer deterministic gate:

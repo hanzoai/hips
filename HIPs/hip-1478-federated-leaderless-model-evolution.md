@@ -337,6 +337,14 @@ An initial three-peer demonstration is an engineering acceptance test, not a uni
 
 Reference: https://www.microsoft.com/en-us/research/publication/the-sybil-attack/
 
+#### Neural MoE contributions
+
+Under [HIP-1491](./hip-1491-zen8-neural-moe.md), session fast weights and HMEM entries stay local by default.
+A contributor must explicitly authorize any export. The receiving evaluator
+checks architecture, lineage, provenance and measured behavior before accepting
+a candidate. A recursive improvement claim requires a comparison of learning
+rules on identical fresh starting weights under equal compute.
+
 #### Evaluation contamination
 
 Keep development feedback separate from final qualification. Record how many candidates were tested and what feedback was exposed. Repeatedly tuning against a named holdout makes it part of the development process.

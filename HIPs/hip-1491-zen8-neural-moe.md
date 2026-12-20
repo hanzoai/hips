@@ -39,7 +39,9 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 ### 1. Generation Progression and Scope Boundary
 
-This specification situates Zen 8 between the shipped Zen 7 open-weight generation and the future Satori-1 architecture:
+The [Zen lineage](./hip-0039-zen-model-architecture.md) runs from Zen 1
+through Zen 8. The final row describes a separate proprietary system.
+A research preview and a public release have different access conditions.
 
 | Generation | Architecture | Intelligence Paradigm | Release & Governance | Specification / Artifact Status |
 |:-----------|:-------------|:----------------------|:---------------------|:--------------------------------|
@@ -130,6 +132,18 @@ Zen 8 defines **Infinite Context** operationally and falsifiably:
    - **Information Retention**: downstream task accuracy, state tracking, and multi-turn coherence over streams exceeding the Sliding QSA window;
    - **Exact Recall**: verbatim needle retrieval and exact identifier/span recovery at arbitrary past offsets.
 4. **Epistemic Constraint**: Bounded-state consolidation is lossy in the information-theoretic limit. **Perfect unlimited verbatim recall remains unproven** and MUST NOT be claimed for Zen 8. Workloads requiring exact verbatim historical recovery MUST pair Zen 8 with indexed external or HMEM exact-span retrieval and report recall degradation curves transparently by stream offset.
+
+A conforming runtime MUST accept successive pages without imposing a
+cumulative token ceiling. It MUST account for pinned tokens, retained tensor
+storage, event logs, routing, retrieval and work per page. A request limit or
+lease expiry MUST produce an explicit pause, checkpoint or failure. Replaying
+the entire history each turn violates the resource requirement.
+
+An eviction probe MUST keep the evidence out of the pinned prefix, later
+pages and query. Record the eviction position before scoring. Test a changed
+rule, unrelated skills and a fresh session. Report peak active bytes, external
+storage, latency per page, retention and exact recall at each stream length.
+A stable memory curve alone cannot demonstrate learning.
 
 #### 3.5 Adaptive Depth (Dynamic Compute Allocation)
 

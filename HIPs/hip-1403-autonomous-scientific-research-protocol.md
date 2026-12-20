@@ -110,6 +110,14 @@ Audit exact and normalized duplicates, near duplicates, shared source documents,
 
 Paired comparative claims require sample-aligned predictions from candidate and baseline under the identical evaluation manifest. Use preregistered paired inference appropriate to the metric (e.g. exact McNemar for binary correctness or paired bootstrap with declared resampling unit), confidence intervals and familywise/multiplicity handling across tasks/finalists. Vendor canonical results without paired predictions are references, never qualified head-to-head wins. Independent replication means a distinct execution, credentials and mutable state; it does not require an external human reviewer. Replication acceptance uses a predeclared effect/replication criterion, not merely overlap of confidence intervals.
 
+#### Post-eviction evaluation
+
+For [HIP-1491](./hip-1491-zen8-neural-moe.md), record active window and pinned prefix sizes, eviction positions,
+retention distance, retrieval budget, update counts and scope resets. Compare
+frozen, zero-update, adaptive and retrieval-assisted conditions separately.
+Confirm the tested fact left the window. A loss change, receipt digest or
+successful stream completion alone cannot establish improved behavior.
+
 ### 8. Persistent research service
 
 The research controller MUST be a supervised service under hanzod, backed by HIP-1062 durable workflow execution (hanzoai/tasks), Cloud resource leases, HIP-1334 research records and content-addressed checkpoints. An interactive agent is an optional hypothesis proposer or UI, never the owner of the campaign lifecycle. Use existing Cloud tenancy, IAM, audit, metering and Visor; no parallel scheduler or database.

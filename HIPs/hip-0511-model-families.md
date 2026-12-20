@@ -79,7 +79,7 @@ inferred (Sekai). Every table, diagram and list that names more than one family 
 | Jin | predicts | Jin 2, `jin-2` | a latent state and a one-step candidate ranking, as uncalibrated evidence | HIP-0003 | research preview: schemas, SDK and card in `hanzoai/jin`; no served id |
 | Enso | routes | Enso 1 (a name in the Jin contracts; no id) | a model per request | HIP-0510 | shipped: `model=auto` and the `enso-*` SKUs |
 | Kai | decides | Kai 2, `kai-2`; `kai` is the alias | typed state: choice, score, predicate, defer | HIP-1332 | shipped: `POST /v1/decisions` |
-| Zen | generates | Zen 7, `zen7`; Zen 6, `zen6` | text, code, embeddings, images, audio, video | HIP-0039 | Zen 7 alpha; Zen 6 shipped |
+| Zen | generates | Zen 7, `zen7`; Zen 6, `zen6` | text, code, embeddings, images, audio, video | HIP-0039 | Zen 7 open weights and hosted alpha, Zen 6 shipped |
 | Sekai | models the world | Sekai 1, `sekai-1` | local beliefs, rollouts and candidate-plan terms | HIP-0007 | research alpha: one public plan schema; no served id |
 | Policy | governs | none | allow, ask, deny | HIP-1332 §10 | none of its own |
 
@@ -142,10 +142,14 @@ serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, exc
 
 | Line | Open weights | Hanzo Cloud | Status |
 |---|---|---|---|
-| Zen7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber`, `zen7+kai2` (`access.state: waitlist`) | alpha; HIP-0039 §4.1 |
-| Zen6 | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | shipped; HIP-0904 |
-| Zen5 | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; `zen5`, `zen5-coder`, `zen5-flash`, `zen5-mini`, `zen5-pro` in the price catalog | open weights only |
-| Zen5.8 | none | none | retired |
+| Zen 1 and Zen 2 | historical designs | none | archive |
+| Zen 3 | Zen 3 speech, vision, Omni and Nano | `zen3-image`, `zen3-tts` | earlier generation |
+| Zen 4 | retired | none | archive |
+| Zen 5 | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; `zen5`, `zen5-coder`, `zen5-flash`, `zen5-mini`, `zen5-pro` in the price catalog | open weights only |
+| Zen 5.8 | none | none | retired |
+| Zen 6 | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | shipped; HIP-0904 |
+| Zen 7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-flash`, `zen7-cyber` (waitlist) | HIP-0039 §4.1 |
+| Zen 8 | planned | Satori invitations only | Research Preview, HIP-1491 |
 | Vision-language | `zenlm/zen-vl-{4b,8b,30b}-{instruct,agent}`, `zenlm/zen3-vl` | `zen-vl` | shipped |
 | Embedding | `zenlm/zen-embedding`, `zen-embedding-2`, `zen-embedding-{0.6B,4B,8B}`, GGUF for 0.6B and 8B | `zen-embedding`, `zen-embedding-3` | shipped |
 | Guard | `zenlm/zen-guard`, `zen-guard-gen`, `zen-guard-gen-8b`, `zen-guard-stream`, `zen-guard-stream-4b`, `zen3-guard` | price catalog only | open weights; not in `/v1/models` |
@@ -155,9 +159,17 @@ serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, exc
 | Served only | none | `zen-bolt`, `zen-coder`, `zen-ocr`, `zen-relational`, `zen-tabular`, `hanzo/zen` | no repository of the same name |
 | Earlier lines | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
 
-Satori is not a Zen line. It has no served id and no public weights (`zenlm/satori` is a
-video-generation scaffold, never trained). hanzo.ai/models presents it as a private research
-alpha, and nothing here specifies it.
+The [Zen lineage](./hip-0039-zen-model-architecture.md) runs from Zen 1
+through Zen 8. Zen 7 uses a **Sparse Hybrid MoE**. Zen 8 introduces the
+**Neural MoE** design in [HIP-1491](./hip-1491-zen8-neural-moe.md). Its
+Research Preview opens by invitation to industry and researchers through
+[Hanzo’s Satori product](https://hanzo.ai) with Kai and Nio safeguards.
+Zen LM and Zoo Labs Foundation plan an eventual open release. Zen 8 weights
+remain private during the preview.
+
+**Satori-1** is Hanzo’s proprietary Recursive Latent Architecture. Enterprise
+customers and vetted researchers access it exclusively through Satori under
+the same safeguards. Neither preview adds a public API identifier.
 
 ### §5.1 Creative intelligence and Studio
 
@@ -264,7 +276,7 @@ payload (HIP-0003 §2) offline, and sends them to these operations.
 - Enso names both the router family and Enso Diffusion, which does not route.
 - Jin names Jin 2 and, in older papers and in the history of `hanzoai/jin`, Jin 1, a different
   and unrelated codebase.
-- `zen7+kai2` is a served Zen id, not a Kai model.
+- Zen 8 and Satori-1 share an access channel. Each has its own release policy.
 
 ## Rationale
 
