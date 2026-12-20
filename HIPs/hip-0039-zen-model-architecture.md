@@ -137,8 +137,9 @@ and `zen6-coder` are not in it: they are private, or gone. A served id may also 
 
 #### §4.1 Generations
 
-The [Zen 1 Omni archive](https://github.com/zenlm/zen-family/blob/main/docs/papers/ZEN1_OMNI.md)
-describes separate reasoning and speech modules. The [Zen 2 program](https://github.com/zenlm/zen/blob/main/content/blog/zoo-foundation-launch.mdx)
+[Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) hosts the source and research archive.
+The [Zen 1 Omni archive](https://factory.hanzo.ai/zenlm/zen-family/src/branch/main/docs/papers/ZEN1_OMNI.md)
+describes separate reasoning and speech modules. The [Zen 2 program](https://factory.hanzo.ai/zenlm/zen/src/branch/main/content/blog/zoo-foundation-launch.mdx)
 covered language and reasoning at multiple sizes. Both belong in the lineage
 even without an entry in today's service catalogue.
 
@@ -220,7 +221,7 @@ chat.
 
 #### §4.4 Catalog
 
-`@zenlm/models` 1.0.4 (published 2026-08-15; `github.com/zenlm/models` has moved on to
+`@zenlm/models` 1.0.4 (published 2026-08-15; `factory.hanzo.ai/zenlm/models` has moved on to
 `0467fd2`) calls itself the single source of truth for Zen model definitions. It covers the zen3
 and zen5 generations and the unversioned lines. It has no zen5.8, zen6 or zen7, so it is behind
 §4.1.
@@ -285,7 +286,7 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 - HIP-0510 Enso router; HIP-0511 model families; HIP-0904 Zen6; HIP-1211 model API; HIP-1332 Kai.
 - Zen7 weights: https://huggingface.co/zenlm/zen7-35b-a3b
 - Weights: https://huggingface.co/zenlm
-- Catalog: https://github.com/zenlm/models (`@zenlm/models` 1.0.4)
+- Catalog: https://factory.hanzo.ai/zenlm/models (`@zenlm/models` 1.0.4)
 - [HIP-1491](./hip-1491-zen8-neural-moe.md) — Zen 8 Neural Mixture of Experts
 - [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
 - [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)

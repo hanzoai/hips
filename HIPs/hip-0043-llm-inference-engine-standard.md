@@ -627,7 +627,7 @@ The engine does not modify model weights or tokenizers. Outputs from two runtime
 9. [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
 10. [GGML/GGUF: Tensor Library for Machine Learning](https://github.com/ggerganov/ggml)
 11. [Orca: A Distributed Serving System for Transformer-Based Models](https://www.usenix.org/conference/osdi22/presentation/yu)
-12. [Zen LM Documentation](https://zenlm.org)
+12. [Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) and [model documentation](https://docs.hanzo.ai/docs/models/zen)
 13. [Hanzo Engine Repository](https://github.com/hanzoai/engine)
 14. [Hanzo ML Framework (Candle)](https://github.com/hanzoai/ml)
 15. [HIP-0050: Edge AI Runtime Standard](./hip-0050-edge-computing-standard.md)

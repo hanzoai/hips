@@ -39,6 +39,8 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 ### 1. Generation Progression and Scope Boundary
 
+[Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) hosts the public [papers](https://factory.hanzo.ai/zenlm/papers) and documentation. [Hugging Face](https://huggingface.co/zenlm) hosts released weights.
+
 The [Zen lineage](./hip-0039-zen-model-architecture.md) runs from Zen 1
 through Zen 8. The final row describes a separate proprietary system.
 A research preview and a public release have different access conditions.

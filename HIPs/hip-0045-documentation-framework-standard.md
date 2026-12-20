@@ -166,7 +166,7 @@ The framework consists of 24 packages organized by responsibility:
 |------|-----|---------------|---------|
 | Main Docs | docs.hanzo.ai | `apps/docs` | Primary Hanzo documentation, API reference |
 | HIPs | hips.hanzo.ai | `../hips/docs` | Hanzo Improvement Proposals |
-| Zen LM | zenlm.org | `apps/zen-docs` | Zen model family documentation |
+| Zen LM | zen.hanzo.ai | `apps/zen-docs` | Zen model family documentation and [source](https://factory.hanzo.ai/zenlm) |
 | ZAP Protocol | zap.hanzo.ai | `apps/zap-docs` | ZAP protocol specification |
 | Dev Docs | dev.hanzo.ai | `apps/dev-docs` | Developer guides and tutorials |
 | Bot Docs | bot.hanzo.ai | `apps/bot-docs` | Bot framework documentation |
@@ -664,7 +664,7 @@ github.com/hanzoai/docs/
   .github/
     workflows/
       deploy-docs.yml       # Deploy docs.hanzo.ai
-      deploy-zen-docs.yml   # Deploy zenlm.org
+      deploy-zen-docs.yml   # Deploy zen.hanzo.ai
       deploy-zap-docs.yml   # Deploy zap.hanzo.ai
       deploy-bot-docs.yml   # Deploy bot.hanzo.ai
       lint.yml              # Lint all packages
@@ -672,7 +672,7 @@ github.com/hanzoai/docs/
       release.yml           # Publish to npm via changesets
   apps/
     docs/                   # docs.hanzo.ai
-    zen-docs/               # zenlm.org
+    zen-docs/               # zen.hanzo.ai
     zap-docs/               # zap.hanzo.ai
     bot-docs/               # bot.hanzo.ai
     dev-docs/               # dev.hanzo.ai
