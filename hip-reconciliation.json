@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:8037b76888b09276aa9db7a7f939ad9485c454d0c052612077c7657190e29174",
+    "digest": "sha256:9f762e2988db367231662283e5702205d9e0d52d968ab5a36a948efdfe05e474",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 380,
+    "hip_count": 383,
     "status": {
-      "Draft": 130,
+      "Draft": 133,
       "Final": 233,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 360
+      "Standards Track": 363
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 62,
+      "Core": 65,
       "Cryptography": 7,
       "Governance": 14,
       "Infrastructure": 109,
@@ -36,7 +36,7 @@
       "Security": 17
     },
     "architecture_assignment": {
-      "category-inference": 284,
+      "category-inference": 287,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 18,
       "economic-production": 40,
       "execution": 134,
-      "hanzo": 66,
+      "hanzo": 69,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,21 +55,21 @@
         "none": 4,
         "partial": 56,
         "shipped": 147,
-        "unassessed": 173
+        "unassessed": 176
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 375
+        "unassessed": 378
       },
       "rust": {
         "none": 1,
-        "partial": 34,
+        "partial": 35,
         "shipped": 10,
-        "unassessed": 335
+        "unassessed": 337
       }
     },
-    "outstanding_review_hips": 380,
+    "outstanding_review_hips": 383,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -30579,6 +30579,261 @@
           "editorial",
           "licensing",
           "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1488",
+      "file": "HIPs/hip-1488-hanzo-continuous-learning-architecture.md",
+      "title": "Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0005",
+        "HIP-0006",
+        "HIP-0026",
+        "HIP-0027",
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0063",
+        "HIP-0106",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-0519"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": true,
+          "state": false,
+          "events": true,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "ownership",
+          "dependencies",
+          "state",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1489",
+      "file": "HIPs/hip-1489-programmable-memory-banks-hmem-and-marketplace.md",
+      "title": "Programmable Memory Banks (.hmem) and Decentralized Marketplace",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0005",
+        "HIP-0026",
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-1479",
+        "HIP-1480",
+        "HIP-1482",
+        "HIP-1486",
+        "HIP-1488"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": true,
+          "state": false,
+          "events": false,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": true,
+          "compatibility": false,
+          "testing": false,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "ownership",
+          "dependencies",
+          "state",
+          "events",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "compatibility",
+          "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1490",
+      "file": "HIPs/hip-1490-open-intelligence-standard-oip.md",
+      "title": "Open Intelligence Standard (OIP) — Private Training, Sanitization, Encryption, Provenance & Resale",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0005",
+        "HIP-0026",
+        "HIP-0039",
+        "HIP-0043",
+        "HIP-0118",
+        "HIP-0129",
+        "HIP-0200",
+        "HIP-0210",
+        "HIP-1479",
+        "HIP-1480",
+        "HIP-1482",
+        "HIP-1486",
+        "HIP-1488"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": true,
+          "reliability": false,
+          "performance": true,
+          "economics": true,
+          "compatibility": true,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "reliability",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []
