@@ -20,7 +20,7 @@ This proposal specifies **Zen 8**, the **Neural Mixture of Experts (Neural MoE)*
 
 > *"An intelligent system should be capable of understanding, modifying, and improving its own neural computation through experience."*
 
-Where **Zen 7** establishes a sparse hybrid Mixture of Experts with learned static weights, configurable recurrent depth (`zen7_loop_weights.safetensors`), and foundational sparse memory overlays (`hanzoai/engine@main` `74bf64e5b`), **Zen 8** transitions the architecture from static learned intelligence to **adaptive intelligence** — uniting five normative capabilities over a **Six-Tier Memory Hierarchy**: (1) **Neural Plasticity** via session-scoped, null-space-projected rank-$r$ fast weights isolated under MVCC `RequestMemoryScope`; (2) **Neural Editing** via AlphaEdit null-space projection, incremental Woodbury/RLS updates, and coupled gate-aware EngramEdit ($\Delta E_j + u v^\top$); (3) **Neural Hacking** via fail-closed, statistically qualified self-modification of routing, depth, and memory controllers; (4) **Infinite Context** defined strictly as unbounded stream processing with bounded active compute and memory, with retention and exact recall measured separately; and (5) **Adaptive Depth** combining recurrent depth layers with calibrated halting and learned memory-access gating. This HIP also defines the architectural boundary toward **Satori** (Recursive Latent Architecture) while strictly separating verified Zen 7 empirical receipts from unshipped Zen 8 and Satori targets.
+Where **Zen 7** establishes a sparse hybrid Mixture of Experts with learned static weights, configurable recurrent depth (`zen7_loop_weights.safetensors`), and foundational sparse memory overlays (`hanzoai/engine@main` `74bf64e5b`), **Zen 8** transitions the architecture from static learned intelligence to **adaptive intelligence** — uniting five normative capabilities over a **Six-Tier Memory Hierarchy**: (1) **Neural Plasticity** via session-scoped, null-space-projected rank-$r$ fast weights isolated under MVCC `RequestMemoryScope`; (2) **Neural Editing** via AlphaEdit null-space projection, incremental Woodbury/RLS updates, and coupled gate-aware EngramEdit ($\Delta E_j + u v^\top$); (3) **Neural Hacking** via fail-closed, statistically qualified self-modification of routing, depth, and memory controllers; (4) **Infinite Context** defined strictly as unbounded stream processing with bounded active compute and memory, with retention and exact recall measured separately; and (5) **Adaptive Depth** combining recurrent depth layers with calibrated halting and learned memory-access gating. This HIP also defines the architectural and governance boundary between **Zen 8** — which releases openly as part of **Zen LM** under the **Zoo Labs Foundation**, trained and evolved openly with community participation (HIP-1489 / HIP-1490) — and **Satori-1** (Recursive Latent Architecture), which remains proprietary to Hanzo AI and available exclusively to enterprise customers and vetted researchers via `hanzo.ai`, while strictly separating verified Zen 7 empirical receipts from unshipped Zen 8 and Satori-1 targets.
 
 ## Motivation
 
@@ -39,15 +39,18 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 ### 1. Generation Progression and Scope Boundary
 
-This specification situates Zen 8 between the shipped Zen 7 open-weight generation and the future Satori research architecture:
+This specification situates Zen 8 between the shipped Zen 7 open-weight generation and the future Satori-1 architecture:
 
-| Generation | Architecture | Intelligence Paradigm | Specification / Artifact Status |
-|:-----------|:-------------|:----------------------|:--------------------------------|
-| **Zen 7** | Sparse Hybrid MoE | Learned intelligence | Open-weight foundation (`zenlm/zen7-35b-a3b`, [HIP-0039](./hip-0039-zen-model-architecture.md) §4.1); `hanzoai/engine@main` `74bf64e5b` receipts measured (§7.1) |
-| **Zen 8** | **Neural MoE** | Adaptive intelligence | Architectural specification (this HIP, `Draft`); no shipped Zen 8 checkpoint claimed |
-| **Satori** | Recursive Latent Architecture | Recursive intelligence | Forward research horizon ([HIP-0039](./hip-0039-zen-model-architecture.md) §4.1); no trained checkpoint claimed |
+| Generation | Architecture | Intelligence Paradigm | Release & Governance | Specification / Artifact Status |
+|:-----------|:-------------|:----------------------|:---------------------|:--------------------------------|
+| **Zen 7** | Sparse Hybrid MoE | Learned intelligence | Open weights (**Zen LM** / **Zoo Labs Foundation**, [HIP-0039](./hip-0039-zen-model-architecture.md)) | Open-weight foundation (`zenlm/zen7-35b-a3b`, [HIP-0039](./hip-0039-zen-model-architecture.md) §4.1); `hanzoai/engine@main` `74bf64e5b` receipts measured (§7.1) |
+| **Zen 8** | **Neural MoE** | Adaptive intelligence | Open release (**Zen LM** under **Zoo Labs Foundation**; community-participatory training & evolution via HIP-1489 / HIP-1490) | Architectural specification (this HIP, `Draft`); no shipped Zen 8 checkpoint claimed |
+| **Satori-1** | Recursive Latent Architecture | Recursive intelligence | Proprietary to Hanzo AI; exclusive access for enterprise customers and vetted researchers via `hanzo.ai` | Forward architecture boundary ([HIP-0039](./hip-0039-zen-model-architecture.md) §4.1); no trained checkpoint claimed |
 
-Zen 8 checkpoints MUST satisfy every release-contract requirement of [HIP-0039](./hip-0039-zen-model-architecture.md) §3 (explicit `base_model`, `LICENSE`/`NOTICE`, config-over-card truth, and receipt-backed evaluation metrics) and every safety boundary of [HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md) before transitioning from `Draft` to `Final`.
+#### 1.1 Governance and Release Boundary
+
+1. **Zen 8 (Open Release under Zoo Labs Foundation)**: **Zen 8 (Neural MoE)** MUST release openly as part of **Zen LM** under the **Zoo Labs Foundation**. Its checkpoints, training/evolution protocols, `.hmem` memory-bank interfaces (HIP-1489), and Open Intelligence Standard verification receipts (HIP-1490) are developed, trained, and evolved openly with community participation. Every Zen 8 release MUST satisfy every release-contract requirement of [HIP-0039](./hip-0039-zen-model-architecture.md) §3 (explicit `base_model`, `LICENSE`/`NOTICE`, config-over-card truth, and receipt-backed evaluation metrics) and every safety boundary of [HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md) before transitioning from `Draft` to `Final`.
+2. **Satori-1 (Proprietary Hanzo AI Distribution)**: **Satori-1 (Recursive Latent Architecture)** is not part of the open Zen LM release track. Satori-1 remains proprietary to Hanzo AI and is made available exclusively to enterprise customers and vetted researchers through `hanzo.ai`. Satori-1 weights and internal latent-recursion implementations are outside the open release obligations of this HIP.
 
 ### 2. Neural MoE Architectural Overview
 
@@ -215,16 +218,16 @@ An internal Zen 7 terminal evaluation compared HMEM disabled against uncondition
 
 **Architectural takeaway**: Always-on HMEM helps knowledge-sparse Frontier tasks (`9→10/10`) but interferes with dense structured-reasoning Grid tasks (`6→4/6`) and imposes a `52%` wall-time tax (`898s → 1,365s`). This counterexample is the direct empirical motivation for Zen 8's **learned HMEM write/retrieve/forget controller** (§4.2) and **Adaptive Depth memory-access gating** (§3.5): episodic memory MUST be consulted selectively only when predicted net gain exceeds interference and latency risk.
 
-#### 7.2 Zen 8 and Satori Architectural Targets (Unshipped)
+#### 7.2 Zen 8 and Satori-1 Architectural Targets (Unshipped)
 
-The following components are specified in this HIP as **architectural specifications** and carry **no shipped Zen 8 or Satori checkpoint receipts** as of `2026-12-20`:
+The following components are specified in this HIP as **architectural specifications** and carry **no shipped Zen 8 or Satori-1 checkpoint receipts** as of `2026-12-20`:
 
-- End-to-end trained **Zen 8 Neural MoE** weights with native inference-time fast-weight plasticity ($\Delta W_{\text{fast}}$) and learned Tier 4 write/retrieve/forget controllers;
+- End-to-end trained **Zen 8 Neural MoE** open weights (Zen LM / Zoo Labs Foundation) with native inference-time fast-weight plasticity ($\Delta W_{\text{fast}}$) and learned Tier 4 write/retrieve/forget controllers;
 - Calibrated **Adaptive Depth** halting over recurrent depth layers paired with learned memory-access gating ($g_{\text{mem}}$);
 - Autonomous **Neural Hacking** loops qualifying routing, depth, and controller mutations over multi-generation evolutionary cycles;
-- **Satori** Recursive Latent Architecture checkpoints.
+- **Satori-1** Recursive Latent Architecture checkpoints (proprietary to Hanzo AI via `hanzo.ai`).
 
-No documentation, catalog, or model card MAY cite this HIP as proof that Zen 8 or Satori checkpoints are trained, benchmarked, or live on `/v1/models` ([HIP-0039](./hip-0039-zen-model-architecture.md) §2.2).
+No documentation, catalog, or model card MAY cite this HIP as proof that Zen 8 or Satori-1 checkpoints are trained, benchmarked, or live on `/v1/models` ([HIP-0039](./hip-0039-zen-model-architecture.md) §2.2).
 
 ## Ecosystem Integration & Cross-References
 

@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:86f7f27ddb44822e6ddb5b58b3ab66f560644ef77d1074c8abe3cade9ae0f55b",
+    "digest": "sha256:a0126440bd5ab6c32c0f122a4b48663bec0b5c2a976499dfd0f86a1c4ef9c11e",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -73,7 +73,7 @@
     "targeted_review_issues": 47,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 16,
-    "dangling_reference_occurrences": 35,
+    "dangling_reference_occurrences": 41,
     "dependency_cycle_count": 2,
     "dependency_cycle_hips": 32,
     "legacy_term_candidate_hips": 7
@@ -94,8 +94,8 @@
       "HIP-1071": 1,
       "HIP-1300": 1,
       "HIP-1328": 4,
-      "HIP-1489": 5,
-      "HIP-1490": 2
+      "HIP-1489": 8,
+      "HIP-1490": 5
     },
     "dependency_cycles": [
       {
@@ -30734,7 +30734,7 @@
           "documentation": false,
           "editorial": false,
           "licensing": false,
-          "governance": false
+          "governance": true
         },
         "missing_section_candidates": [
           "terminology",
@@ -30753,8 +30753,7 @@
           "testing",
           "documentation",
           "editorial",
-          "licensing",
-          "governance"
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": [
