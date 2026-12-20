@@ -622,7 +622,7 @@ The engine does not modify model weights or tokenizers. Outputs from two runtime
 14. [Hanzo ML Framework (Candle)](https://github.com/hanzoai/ml)
 15. [HIP-0050: Edge AI Runtime Standard](./hip-0050-edge-computing-standard.md)
 16. [HIP-0068: Ingress Standard](./hip-0068-ingress-standard.md)
-- Paper IV — *The Cost of Serving Language Model Streams* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/33))
+- Paper IV — [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) (2026-12-19, Hanzo Research Paper)
 - [Adaptive Speculative Decoding, Sub-Millisecond Tokenization, and Hot-Path Inference Systems in Hanzo Engine](https://papers.hanzo.ai/pdfs/hanzo-adaptive-hotpath.pdf) (2026-11-15, Hanzo Research Paper)
 - [One Native Stack for Private, Continuously-Learning AI](https://papers.hanzo.ai/pdfs/hanzo-native-stack-thesis.pdf) (2026-06-15, Hanzo Research Paper)
 - [Native ROCm Inference on a Consumer RDNA3.5 APU](https://papers.hanzo.ai/pdfs/hanzo-rocm-inference.pdf) (2026-06-15, Hanzo Research Paper)

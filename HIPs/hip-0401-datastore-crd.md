@@ -86,4 +86,4 @@ Implemented in `hanzoai/operator` v0.3.0+. Backs all stateful workloads in `do-s
 
 ## References
 
-- Paper V — *Resource Efficiency in Integrated Cloud Data Services* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/36))
+- Paper V — [Resource Efficiency in Integrated Cloud Data Services](https://papers.hanzo.ai/pdfs/cloud-data-services.pdf) (2026-12-20, Hanzo Research Paper)

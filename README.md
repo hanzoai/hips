@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 147 | 56 | 4 | 173 |
-| C++ | 1 | 4 | 0 | 375 |
-| Rust | 10 | 34 | 1 | 335 |
+| Go | 147 | 56 | 4 | 174 |
+| C++ | 1 | 4 | 0 | 376 |
+| Rust | 10 | 34 | 1 | 336 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -426,6 +426,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1485](./HIPs/hip-1485-unified-login-and-mfa-ux.md) | Unified Login and Multi-Factor Authentication Standard | Standards Track | Interface | Draft | - | - | - |
 | [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) | Post-Quantum Transport, Quasar HA, ZapDB Storage, an... | Standards Track | Security | Final | shipped | - | - |
 | [HIP-1487](./HIPs/hip-1487-post-quantum-native-bitcoin-bip360-custody.md) | Post-Quantum Native Bitcoin Custody and BIP-360 P2QR... | Standards Track | Core | Draft | - | - | - |
+| [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | Hanzo Continuous Learning Architecture: HMEM 2.0, Ka... | Standards Track | Core | Draft | - | - | - |
 
 ## HIP Process
 
@@ -489,18 +490,18 @@ Eight spellings came before these three, and every one of them is folded in
 
 ## Research Papers
 
-Technical papers, engineering reports, and preprints published on [papers.hanzo.ai](https://papers.hanzo.ai) (33 papers — 30 published, 3 preprints — cross-linked across 69 governing HIPs). Browse the interactive index at [hips.hanzo.ai/papers](https://hips.hanzo.ai/papers/).
+Technical papers and engineering reports published on [papers.hanzo.ai](https://papers.hanzo.ai) (33 published papers cross-linked across 69 governing HIPs). Browse the interactive index at [hips.hanzo.ai/papers](https://hips.hanzo.ai/papers/).
 
 ### Cloud & ZAP Research Program
 
 | Paper | Status | Date | Governing HIPs |
 |:------|:-------|:-----|:---------------|
 | **Engineering Report**: [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) | Published | 2026-12-19 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md), [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-0143](./HIPs/hip-0143-egress-outbound-trust-boundary.md), [HIP-0520](./HIPs/hip-0520-serving-topology.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
-| **Paper I**: [Vertical Composition for Agentic Cloud Systems](https://github.com/hanzoai/papers/pull/32) | Preprint (Draft) | 2026-12-19 | [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md), [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md), [HIP-0130](./HIPs/hip-0130-open-core-split.md), [HIP-0520](./HIPs/hip-0520-serving-topology.md) |
+| **Paper I**: [Vertical Composition for Agentic Cloud Systems](https://papers.hanzo.ai/pdfs/vertical-composition.pdf) | Published | 2026-12-20 | [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md), [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md), [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md), [HIP-0130](./HIPs/hip-0130-open-core-split.md), [HIP-0520](./HIPs/hip-0520-serving-topology.md) |
 | **Paper II**: [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) | Published | 2026-12-19 | [HIP-0069](./HIPs/hip-0069-service-discovery-and-auto-bridge.md), [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md), [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md), [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
 | **Paper III**: [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) | Published | 2026-12-19 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md), [HIP-0054](./HIPs/hip-0054-zero-trust-architecture-standard.md), [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md), [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md), [HIP-0143](./HIPs/hip-0143-egress-outbound-trust-boundary.md), [HIP-1134](./HIPs/hip-1134-kms-secret-custody.md), [HIP-1339](./HIPs/hip-1339-environment-codebase-preflight-and-secrets.md), [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) |
-| **Paper IV**: [The Cost of Serving Language Model Streams](https://github.com/hanzoai/papers/pull/33) | Preprint (Draft) | 2026-12-19 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1140](./HIPs/hip-1140-ml-model-serving.md), [HIP-1211](./HIPs/hip-1211-ai-the-model-api.md), [HIP-1345](./HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) |
-| **Paper V**: [Resource Efficiency in Integrated Cloud Data Services](https://github.com/hanzoai/papers/pull/36) | Preprint (Draft) | 2026-12-19 | [HIP-0401](./HIPs/hip-0401-datastore-crd.md), [HIP-0405](./HIPs/hip-0405-s3-crd.md), [HIP-1060](./HIPs/hip-1060-pubsub-the-tenant-door-on-the-bus.md), [HIP-1061](./HIPs/hip-1061-mq-queues-and-streams.md), [HIP-1165](./HIPs/hip-1165-s3-buckets-and-objects.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
+| **Paper IV**: [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) | Published | 2026-12-19 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md), [HIP-1140](./HIPs/hip-1140-ml-model-serving.md), [HIP-1211](./HIPs/hip-1211-ai-the-model-api.md), [HIP-1345](./HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) |
+| **Paper V**: [Resource Efficiency in Integrated Cloud Data Services](https://papers.hanzo.ai/pdfs/cloud-data-services.pdf) | Published | 2026-12-20 | [HIP-0401](./HIPs/hip-0401-datastore-crd.md), [HIP-0405](./HIPs/hip-0405-s3-crd.md), [HIP-1060](./HIPs/hip-1060-pubsub-the-tenant-door-on-the-bus.md), [HIP-1061](./HIPs/hip-1061-mq-queues-and-streams.md), [HIP-1165](./HIPs/hip-1165-s3-buckets-and-objects.md), [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) |
 
 ### Model Families — Jin, Kai, Enso & Zen
 
@@ -607,8 +608,8 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 138 | Capability |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 135 | Identity & Access Management Standard |
-| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 133 | The Hanzo Plugin Contract |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 136 | Identity & Access Management Standard |
+| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 134 | The Hanzo Plugin Contract |
 | [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 55 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
@@ -616,38 +617,39 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | | Required by | |
 |:--|--:|:--|
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 33 | Hanzo Service Conventions |
-| [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 26 | Secrets Management Standard |
+| [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 27 | Secrets Management Standard |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 18 | Hanzo IAM Authentication Standard |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 17 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 16 | AI Coin - Hanzo Network's Native Currency |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 16 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 15 | Post-Quantum Security for AI Infrastructure |
+| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 16 | Post-Quantum Security for AI Infrastructure |
 | [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 12 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
+| [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 10 | Responsible AI Principles and Commitments |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 9 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 9 | CI/CD Build System Standard |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
-| [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 9 | Responsible AI Principles and Commitments |
+| [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 9 | One Identity Boundary |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 8 | Kai — The Decision Model and the Decision Plane |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 8 | Research — The Unified Research Runtime |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
-| [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 8 | One Identity Boundary |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 7 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
 | [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 7 | Hanzo Software Factory, Decentralized Intelligence Factory & PoUI |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
+| [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 6 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 6 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
 | [HIP-0068](./HIPs/hip-0068-ingress-standard.md) | 6 | Ingress Standard |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
-| [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 5 | Hanzo Engine — LLM Inference Engine Standard |
+| [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md) | 5 | Zen — The Open-Weight Generative Family |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 5 | Payment Processing Standard |
 | [HIP-0101](./HIPs/hip-0101-hanzo-lux-bridge-protocol-integration.md) | 5 | Hanzo-Lux Bridge Protocol Integration |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |
@@ -704,4 +706,3 @@ One capability, one HIP (HIP-0139). 134 of them, grouped as `capabilities.yaml` 
 **Not yet grouped**
 
 [HIP-1001](./HIPs/hip-1001-ledger-double-entry-ledger.md) `finance` · [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) `dev` · [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) `decisions` · [HIP-1350](./HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) `sources`
-| [HIP-1488](HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries | Standards Track | Draft |

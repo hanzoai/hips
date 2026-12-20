@@ -296,7 +296,7 @@ canonical routes guard.
 - HIP-1173 — Network — An Org-Scoped Overlay
 - HIP-1240 — O11y — The Observability Plane
 - HIP-1332 — Kai, the decision model
-- Paper IV — *The Cost of Serving Language Model Streams* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/33))
+- Paper IV — [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright
 

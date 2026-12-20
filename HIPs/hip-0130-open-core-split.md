@@ -1487,7 +1487,7 @@ migration plan has.
 
 ## References
 
-- Paper I — *Vertical Composition for Agentic Cloud Systems* (Preprint / Draft, [hanzoai/papers](https://github.com/hanzoai/papers/pull/32))
+- Paper I — [Vertical Composition for Agentic Cloud Systems](https://papers.hanzo.ai/pdfs/vertical-composition.pdf) (2026-12-20, Hanzo Research Paper)
 
 ## Copyright
 
