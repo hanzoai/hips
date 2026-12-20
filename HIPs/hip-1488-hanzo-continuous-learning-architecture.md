@@ -9,7 +9,7 @@ created: 2026-12-20
 requires: HIP-0005, HIP-0006, HIP-0026, HIP-0027, HIP-0039, HIP-0043, HIP-0063, HIP-0106, HIP-0118, HIP-0129, HIP-0200, HIP-0210, HIP-0519
 ---
 
-# HIP-1476: Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries
+# HIP-1488: Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries
 
 ## Abstract
 
@@ -26,7 +26,7 @@ Static foundation models freeze knowledge at pre-training cutoff, forcing engine
 3. **Uncontrolled self-modification**: if an experimental model or recursive improvement loop can modify its own consent flags, compute budget, permissions, or evaluation harness, it can reward-hack its way past safety checks.
 4. **Device lock-in and resource contention**: tied-to-host state prevents seamless work across laptop, workstation, and cloud nodes, while polling-based background trainers drain batteries, trigger thermal throttling, and degrade interactive inference latency.
 
-The Hanzo corpus already specifies IAM and single-boundary identity (HIP-0026, HIP-0519), per-tenant isolation (HIP-0118), KMS secret custody (HIP-0027), post-quantum cryptography (HIP-0005), Zen models and Hanzo Engine (HIP-0039, HIP-0043), feature flags (HIP-0063), per-user fine-tuning foundations (HIP-0006), and the evaluation and safety planes (HIP-0129, HIP-0200, HIP-0210). HIP-1476 unifies these building blocks into a single falsifiable, consent-first continuous learning standard.
+The Hanzo corpus already specifies IAM and single-boundary identity (HIP-0026, HIP-0519), per-tenant isolation (HIP-0118), KMS secret custody (HIP-0027), post-quantum cryptography (HIP-0005), Zen models and Hanzo Engine (HIP-0039, HIP-0043), feature flags (HIP-0063), per-user fine-tuning foundations (HIP-0006), and the evaluation and safety planes (HIP-0129, HIP-0200, HIP-0210). HIP-1488 unifies these building blocks into a single falsifiable, consent-first continuous learning standard.
 
 ## Specification
 

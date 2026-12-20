@@ -704,3 +704,4 @@ One capability, one HIP (HIP-0139). 134 of them, grouped as `capabilities.yaml` 
 **Not yet grouped**
 
 [HIP-1001](./HIPs/hip-1001-ledger-double-entry-ledger.md) `finance` · [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) `dev` · [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) `decisions` · [HIP-1350](./HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) `sources`
+| [HIP-1488](HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries | Standards Track | Draft |
