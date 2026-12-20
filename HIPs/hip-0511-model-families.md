@@ -6,7 +6,7 @@ type: Informational
 category: Core
 status: Living
 created: 2026-09-25
-updated: 2026-12-16
+updated: 2026-12-20
 requires: HIP-0003, HIP-0007, HIP-0039, HIP-0510, HIP-1211, HIP-1332
 ---
 
@@ -79,7 +79,7 @@ inferred (Sekai). Every table, diagram and list that names more than one family 
 | Jin | predicts | Jin 2, `jin-2` | a latent state and a one-step candidate ranking, as uncalibrated evidence | HIP-0003 | research preview: schemas, SDK and card in `hanzoai/jin`; no served id |
 | Enso | routes | Enso 1 (a name in the Jin contracts; no id) | a model per request | HIP-0510 | shipped: `model=auto` and the `enso-*` SKUs |
 | Kai | decides | Kai 2, `kai-2`; `kai` is the alias | typed state: choice, score, predicate, defer | HIP-1332 | shipped: `POST /v1/decisions` |
-| Zen | generates | Zen 7, `zen7`; Zen 6, `zen6` | text, code, embeddings, images, audio, video | HIP-0039 | Zen 7 alpha; Zen 6 shipped |
+| Zen | generates | Zen 7, `zen7`; Zen 6, `zen6`; Zen 8 (∞), `zen8` (Research Preview Alpha) | text, code, embeddings, images, audio, video | HIP-0039, HIP-1490 | Zen 6 shipped; Zen 7 alpha (open weights + hosted inference); Zen 8 Research Preview Alpha (Researcher Access Only, in training) |
 | Sekai | models the world | Sekai 1, `sekai-1` | local beliefs, rollouts and candidate-plan terms | HIP-0007 | research alpha: one public plan schema; no served id |
 | Policy | governs | none | allow, ask, deny | HIP-1332 §10 | none of its own |
 
@@ -104,8 +104,10 @@ The maintained family roadmaps include the following named generations, as confi
 | Jin | Jin 1, Jin 2 | Jin 2 | HIP-0003 |
 | Enso | Enso 1, Enso 2, Enso 3 | Enso 3 | HIP-0510 |
 | Kai | Kai 1, Kai 2 | Kai 2 | HIP-1332 |
+| Zen | Zen 3, Zen 5, Zen 6, Zen 7, Zen 8 (∞) | Zen 8 (∞) (Research Preview Alpha · Researcher Access Only) | HIP-0039, HIP-1490 |
+| Satori | Satori-1 | Satori-1 (Research Preview Alpha · Researcher Access Only) | HIP-1490 |
 
-Each generation should have a versioned model card, architecture and compatibility notes, implementation reference, evaluation receipt, and independently recorded availability. Enso 2 and Enso 3 release identifiers and generation-specific evidence remain to be reconciled; do not infer them from router SKU names.
+Each generation should have a versioned model card, architecture and compatibility notes, implementation reference, evaluation receipt, and independently recorded availability. Enso 2 and Enso 3 release identifiers and generation-specific evidence remain to be reconciled; do not infer them from router SKU names. Zen 8 (Neural MoE) and Satori-1 (Recursive Latent Architecture) are in training under Researcher Access Only; no held-out M0 or M0b gains are claimed yet (HIP-1490).
 
 ### §2 Jin
 
@@ -137,12 +139,21 @@ Each generation should have a versioned model card, architecture and compatibili
 
 ### §5 Zen
 
+The generative and recursive intelligence progression across Zen 7, Zen 8, and Satori-1 is:
+
+| Line | Architecture | Intelligence Paradigm & Availability |
+|---|---|---|
+| **Zen 7** | **Sparse Hybrid MoE** | Learned intelligence (35B-A3B, 30 GDN + 10 QSA + 256 routed MoE + PLE; open weights + hosted inference; initial reasoning teacher for Zen 8 & Satori-1; HIP-0039 §4.1) |
+| **Zen 8 (∞)** | **Neural MoE** (*Neural Mixture of Experts*) | Adaptive intelligence (**Research Preview Alpha · Researcher Access Only**, still in training; no held-out M0/M0b gain claimed yet; HIP-1490) |
+| **Satori-1** | **SATORI** (*Self-Adaptive Test-time Optimization for Recursive Intelligence* — **Recursive Latent Architecture**) | Recursive intelligence (**Research Preview Alpha · Researcher Access Only**, still in training; powered by Zen 8 Neural MoE, bootstrapped from Zen 7 initial teacher + Jin 2 JEPA-TTT; no held-out M0/M0b gain claimed yet; HIP-1490) |
+
 Open weights live under `zenlm/` on Hugging Face, licence and base per model card. Hanzo Cloud
 serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, except `zen-scribe` and `zen-voice-mini`, which are `hanzo`).
 
 | Line | Open weights | Hanzo Cloud | Status |
 |---|---|---|---|
-| Zen7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber`, `zen7+kai2` (`access.state: waitlist`) | alpha; HIP-0039 §4.1 |
+| Zen 8 (∞) | none (in training; no public weights) | none (Researcher Access Only; not in public `/v1/models`) | Research Preview Alpha · Researcher Access Only (in training); HIP-1490 |
+| Zen7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0; Sparse Hybrid MoE 35B-A3B: 30 GDN + 10 QSA + 256 routed MoE + PLE) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber`, `zen7+kai2` (`access.state: waitlist`) | alpha (open weights + hosted inference; initial reasoning teacher for Zen 8 & Satori-1); HIP-0039 §4.1 |
 | Zen6 | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | shipped; HIP-0904 |
 | Zen5 | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; `zen5`, `zen5-coder`, `zen5-flash`, `zen5-mini`, `zen5-pro` in the price catalog | open weights only |
 | Zen5.8 | none | none | retired |
@@ -155,9 +166,13 @@ serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, exc
 | Served only | none | `zen-bolt`, `zen-coder`, `zen-ocr`, `zen-relational`, `zen-tabular`, `hanzo/zen` | no repository of the same name |
 | Earlier lines | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
 
-Satori is not a Zen line. It has no served id and no public weights (`zenlm/satori` is a
-video-generation scaffold, never trained). hanzo.ai/models presents it as a private research
-alpha, and nothing here specifies it.
+**Satori-1** is not a standard static Zen generation; it is Hanzo's **SATORI** (*Self-Adaptive
+Test-time Optimization for Recursive Intelligence*) **Recursive Latent Architecture** (HIP-1490),
+powered by **Zen 8 Neural MoE** and bootstrapped from **Zen 7** as the initial reasoning teacher
+plus **Jin 2** JEPA-TTT latent dynamics. Satori-1 is **Research Preview Alpha · Researcher Access
+Only** while in training: it has no public served id, no public weights, and no held-out M0/M0b
+gain claimed yet. Satori-1 supersedes the retired, untrained `zenlm/satori` Open-Sora
+video-generation scaffold — no prior Satori-1 weights were ever released.
 
 ### §5.1 Creative intelligence and Studio
 
@@ -265,6 +280,8 @@ payload (HIP-0003 §2) offline, and sends them to these operations.
 - Jin names Jin 2 and, in older papers and in the history of `hanzoai/jin`, Jin 1, a different
   and unrelated codebase.
 - `zen7+kai2` is a served Zen id, not a Kai model.
+- `zenlm/satori` is a retired, untrained Open-Sora video-generation scaffold (zero weights were ever
+  released), superseded by **Satori-1** (SATORI Recursive Latent Architecture, HIP-1490).
 
 ## Rationale
 
@@ -282,6 +299,7 @@ it is the direction evidence travels.
 - HIP-0510 — Enso, the router family
 - HIP-1332 — Kai, the decision model and the decision plane
 - HIP-0039 — Zen, the open-weight generative family; HIP-0904 — Zen6
+- HIP-1490 — Zen 8 (Neural MoE) and Satori-1 (Recursive Latent Architecture)
 - HIP-1211 — AI, the model API
 - HIP-0002 — HLLM
 - https://github.com/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
