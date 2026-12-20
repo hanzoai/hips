@@ -7,14 +7,14 @@ category: Core
 status: Draft
 implementation-rust: partial
 created: 2026-12-20
-requires: HIP-0001, HIP-0005, HIP-0026, HIP-0039, HIP-0043, HIP-0118, HIP-0129, HIP-0200, HIP-0210, HIP-1479, HIP-1482, HIP-1486, HIP-1488
+requires: HIP-0001, HIP-0005, HIP-0026, HIP-0039, HIP-0043, HIP-0118, HIP-0129, HIP-0200, HIP-0210, HIP-1479, HIP-1480, HIP-1482, HIP-1486, HIP-1488
 ---
 
 # HIP-1489: Programmable Memory Banks (.hmem) and Decentralized Marketplace
 
 ## Abstract
 
-This proposal specifies the canonical binary container format, provenance contract, tenant-isolated MVCC serving runtime, and Hanzo L1 (`chainID 36963`) marketplace settlement protocol for **Programmable Memory Banks (`.hmem`)** across `hanzoai/engine` and `hanzoai/contracts`. A `.hmem` bank packages quantized sparse N-gram row deltas, discriminative contextual Mixture-of-Diverse-Experts (`MoDEGate::Contextual`) routing parameters, and optional reversible low-rank value-projection deltas (`ΔW = U V^T`) that compose additively over an immutable pretrained base model table `E_0`. Every bank carries a cryptographic `contentSha256`, a deterministic marketplace identifier `bankId = keccak256(contentSha256, baseModelSha256, namespace, creator)`, and verifiable training/decontamination provenance capped at `candidate_consistent` until independently verified. Serving nodes enforce fail-closed per-request isolation (`RequestMemoryScope`) and monotone MVCC revision keying (`overlay_rev`) across sparse rows, low-rank projections, KV prefix caches, and device decode graphs. On Hanzo L1 (`36963`, RPC `/v1/chain/hanzo/rpc`), `HmemMarket` provides post-quantum-compatible (`ML-DSA-65`, EIP-2718 `0x50`) creator ownership, transferable access passes, prepaid per-call metering escrow, and replay-proof batch Proof-of-AI (PoAI) usage settlement splitting revenue deterministically among creators, data contributors, PoAI serving nodes, and protocol treasury.
+This proposal specifies the canonical binary container format, provenance contract, tenant-isolated MVCC serving runtime, and Hanzo L1 (`chainID 36963`) marketplace settlement protocol for **Programmable Memory Banks (`.hmem`)** across `hanzoai/engine` and `hanzoai/contracts`. A `.hmem` bank packages quantized sparse N-gram row deltas, discriminative contextual Mixture-of-Diverse-Experts (`MoDEGate::Contextual`) routing parameters, and optional reversible low-rank value-projection deltas (`ΔW = U V^T`) that compose additively over an immutable pretrained base model table `E_0`. Every bank carries a cryptographic `contentSha256`, a deterministic marketplace identifier `bankId = keccak256(contentSha256, baseModelSha256, namespace, creator)`, and verifiable training/decontamination provenance capped at `candidate_consistent` until independently verified. Serving nodes enforce fail-closed per-request isolation (`RequestMemoryScope`) and monotone MVCC revision keying (`overlay_rev`) across sparse rows, low-rank projections, KV prefix caches, and device decode graphs. On Hanzo L1 (`36963`, RPC `/v1/chain/hanzo/rpc`), `HmemMarket` enforces a clean dual-token separation (HIP-1480): **`$AI`** settles licensing, prepaid per-call metering escrow, creator/contributor royalties, and PoAI serving node rewards under post-quantum (`ML-DSA-65`, EIP-2718 `0x50`) execution, while **`$SI`** (`veSI` -> `Governor` -> `Timelock`) governs protocol settlers, treasury (`xSI` / DAO Safe), protocol fee caps, verified curation badges, and emergency freezing of poisoned banks without ever blocking buyer credit refunds.
 
 ## Motivation
 
@@ -208,7 +208,8 @@ All on-chain registration, licensing, prepaid metering escrow, and PoAI usage se
 | Parameter | Normative Value |
 |:----------|:----------------|
 | Mainnet `chainID` / `networkID` | `36963` (`36962` testnet, `36964` devnet) |
-| Native Currency | `$AI` (1T hard cap, 0-premine, 100% fair-mined via PoAI per HIP-0001 and HIP-1479) |
+| Settlement Currency (`$AI`) | Native `$AI` (1T hard cap, 0-premine, 100% fair-mined via PoAI per HIP-0001 and HIP-1479) — used exclusively for licensing, prepaid metering escrow, creator/contributor payouts, PoAI node rewards, and protocol fee collection |
+| Protocol Governance (`$SI`) | `$SI` governance token (`veSI` vote-escrow -> `Governor` -> `Timelock`, `xSI` fee vault per HIP-1480; 0-premine) — governs `HmemMarket` settlers, treasury, protocol fee cap, curation badges, and emergency bank freeze |
 | Canonical JSON-RPC Endpoint | `https://api.hanzo.ai/v1/chain/hanzo/rpc` (path MUST be `/v1/chain/hanzo/rpc`; legacy `/ext/` or `/ext/bc/` paths MUST NOT be used) |
 | Consensus & Finality | Quasar v4 finality with strict post-quantum ML-DSA-65 (FIPS 204) and Pulsar-65 Q-Chain (`QUASAR-Q-BLOCK-V1`) per HIP-0005 and HIP-1486 |
 | Transaction Signing | Native EIP-2718 type `0x50` ML-DSA-65 / SLH-DSA EVM transactions; protocol logic MUST NOT depend on classical-only (`ECDSA`/`Ed25519`) signatures or `ecrecover` |
@@ -220,9 +221,19 @@ Because `HmemMarket` authenticates callers through native `msg.sender` (derived 
 The canonical marketplace contract lives at `src/HmemMarket.sol` in `hanzoai/contracts` (Solidity `^0.8.24`, zero external dependencies, explicit CEI + reentrancy lock, pull-payment accounting):
 
 - **`registerBank(bytes32 contentSha256, bytes32 baseModelSha256, string calldata metadataUri, uint256 pricePerCallWei, uint256 licensePriceWei, uint16 nodeShareBps, uint16 protocolFeeBps) -> uint256 bankId`**
-  - Computes deterministic `bankId = uint256(keccak256(abi.encode(contentSha256, baseModelSha256, "", msg.sender)))` (an explicit namespace overload `registerBankWithNamespace` binds a non-empty `namespace`).
-  - Reverts on zero `contentSha256`, zero `baseModelSha256`, duplicate `bankId`, or `nodeShareBps + protocolFeeBps > 10_000`.
+  - Computes deterministic `bankId = uint256(keccak256(abi.encode(contentSha256, baseModelSha256, "", msg.sender)))` (an explicit namespace overload `registerBankWithNamespace` binds a non-empty `namespace`) and appends `bankId` to the on-chain enumeration list.
+  - Reverts on zero `contentSha256`, zero `baseModelSha256`, duplicate `bankId`, `protocolFeeBps > maxProtocolFeeBps`, or `nodeShareBps + protocolFeeBps > 10_000`.
   - Binds immutable `(contentSha256, baseModelSha256)` and emits `BankRegistered`.
+- **On-Chain Enumeration and Access Gate View Helpers** (enabling `hanzo.network` and S3/engine download gates to verify state directly over `/v1/chain/hanzo/rpc` with zero off-chain ledger):
+  - `bankCount() -> uint256` and `bankIdAt(uint256 index) -> uint256` enumerate all registered banks directly from chain storage.
+  - `hasAccess(uint256 bankId, address user) -> bool` returns `false` if the bank is unregistered or frozen (`isBankFrozen[bankId]`); otherwise returns `true` iff `user == bank.creator`, or `(bank.licensePriceWei == 0 && bank.pricePerCallWei == 0)`, or `hasLicense[bankId][user]`, or `(bank.pricePerCallWei > 0 && meteringBalance[bankId][user] >= bank.pricePerCallWei)`.
+- **`$SI` Protocol Governance Controls (`onlyGovernor`, wired to Hanzo `$SI` `Timelock` / `Governor` with immutable `siToken` reference per HIP-1480)**:
+  - `setSettler(address settler, bool allowed)`: manages authorized PoAI A-Chain settlement relays.
+  - `setTreasury(address newTreasury)`: directs protocol fees (e.g., to the DAO Safe or `xSI` fee vault).
+  - `setMaxProtocolFeeBps(uint16 newMaxProtocolFeeBps)`: adjusts the protocol fee ceiling (`DEFAULT_MAX_PROTOCOL_FEE_BPS = 2000`, 20%) enforced on registration.
+  - `setBankCurated(uint256 bankId, bool curated)`: grants or revokes the on-chain `$SI`-governed verified/curated badge (`isBankCurated[bankId]`).
+  - `freezeBank(uint256 bankId, bool frozen, string calldata reason)`: freezes poisoned or fraudulent banks (`isBankFrozen[bankId]`, `bankFreezeReason[bankId]`), immediately blocking `hasAccess`, `purchaseLicense`, `transferLicense`, `depositMeteringCredit`, and `settleUsage` while unconditionally preserving buyers' right to withdraw unused `$AI` escrow via `withdrawUnusedCredit` and already-settled balances via `withdraw`.
+  - `transferGovernor(address newGovernor)`: transfers governance execution authority to an upgraded `$SI` `Timelock`.
 - **`transferBankOwnership(uint256 bankId, address newOwner)`**
   - Creator-only; rejects `address(0)`; transfers ownership and future creator revenue rights without mutating `contentSha256` or `baseModelSha256`; emits `BankOwnershipTransferred`.
 - **`updatePricing(uint256 bankId, uint256 pricePerCallWei, uint256 licensePriceWei)`**
@@ -282,6 +293,7 @@ Batch metering settlements submitted to `settleUsage` commit to a Merkle root `r
 - [HIP-0200 — Responsible AI Principles](./hip-0200-responsible-ai-principles.md)
 - [HIP-0210 — Safety Evaluation Framework](./hip-0210-safety-evaluation-framework.md)
 - [HIP-1479 — Cross-Chain Proof-of-AI Emission and A-Chain Attestation](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)
+- [HIP-1480 — Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md)
 - [HIP-1482 — Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)
 - [HIP-1486 — Post-Quantum Infrastructure, Quasar HA, ZapDB, and Workload Standard](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)
 - [HIP-1488 — Hanzo Continuous Learning Architecture](./hip-1488-hanzo-continuous-learning-architecture.md)
