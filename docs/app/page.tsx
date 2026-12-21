@@ -21,7 +21,7 @@ import {
   Link as LinkIcon,
 } from 'lucide-react';
 import { STATUSES, statusClass } from '@/lib/status';
-import { RESEARCH_PAPERS, getPaperStats } from '@/lib/papers';
+import { getFeaturedPapers, getPaperStats } from '@/lib/papers';
 import { BookOpen, ExternalLink } from 'lucide-react';
 
 const iconComponents: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -75,7 +75,7 @@ export default function HomePage() {
   const allPages = source.getAllPages();
   const recentHIPs = allPages.slice(-6).reverse();
   const paperStats = getPaperStats();
-  const cloudZapPapers = RESEARCH_PAPERS.filter((p) => p.group === 'cloud-zap');
+  const featuredPapers = getFeaturedPapers();
 
   return (
     <main>
@@ -258,7 +258,7 @@ export default function HomePage() {
               </div>
               <h2 className="text-3xl font-bold">Research Papers</h2>
               <p className="text-muted-foreground mt-2 max-w-2xl">
-                {paperStats.total} Hanzo research papers, engineering reports, and preprints cross-linked to {paperStats.linkedHips} governing HIPs.
+                {paperStats.total} published Hanzo research papers across {paperStats.pillars} research pillars, cross-linked to {paperStats.linkedHips} governing HIPs.
               </p>
             </div>
             <div className="flex items-center gap-3 shrink-0">
@@ -282,10 +282,10 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {cloudZapPapers.map((paper) => (
+            {featuredPapers.map((paper) => (
               <a
                 key={paper.id}
-                href={paper.url}
+                href={paper.pageUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group rounded-xl border border-border bg-card p-5 hover:border-foreground/20 transition-colors flex flex-col justify-between gap-3"
@@ -295,14 +295,8 @@ export default function HomePage() {
                     <span className="text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary">
                       {paper.series || 'Paper'}
                     </span>
-                    <span
-                      className={`text-xs px-2 py-0.5 rounded-full ${
-                        paper.status === 'published'
-                          ? 'bg-emerald-500/10 text-emerald-500'
-                          : 'bg-amber-500/10 text-amber-500'
-                      }`}
-                    >
-                      {paper.status === 'published' ? 'Published' : 'Preprint'}
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500">
+                      Published
                     </span>
                   </div>
                   <h3 className="font-semibold text-sm group-hover:text-primary transition-colors">
