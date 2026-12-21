@@ -81,7 +81,7 @@ Satori executes natively on Hanzo's unified infrastructure stack:
 - **Inference & Memory Engine**: **Hanzo Engine** (`hanzoai/engine`) providing Unlimited QSA (`--qsa-unlimited-window`, `--qsa-prefill-chunk`), `--zen8-overlay`, MVCC `LatentState` and `FastWeightState`, and `hanzo-worlds`.
 - **Agent & Gate Harness**: **`hanzoai/gen`** (public, standalone Rust agent/eval/memory harness: `gen solve`, `gen gate`, `gen memory` — zero proprietary RSI internals embedded).
 - **Evolution & RSI Composition (`mugen = gen + rsi`)**: **`hanzoai/mugen`** provides the public educational overview and conceptual stage-gate contracts; Hanzo AI's private Mugen runtime composes open `hanzoai/gen` with the private RSI engine (evolutionary genetics, multi-island QD, joint genome co-evolution, sealed-holdout evaluation), releasing qualified weights and artifacts cleanly as they pass external gates.
-- **Cluster Coordination & Consensus**: **`hanzod`** with native **Quasar** consensus and post-quantum `ML-DSA-65` workload attestation ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)) — zero Raft, zero ZooKeeper.
+- **Cluster Coordination, Edge, Telemetry & Supervision**: **`hanzod`** with native **Quasar** consensus (zero Raft, zero ZooKeeper), supervising `hanzo-engine` as a hot-swappable bare-metal child process ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md)), embedded unprivileged Rust `hanzo-o11y` over Pure-PQ ZAP ([HIP-1499](./hip-1499-unprivileged-native-rust-hanzo-o11y-over-pure-pq-zap.md)), unconditional Pure-PQ `hanzoai/dmz` (`zt://`, [HIP-1496](./hip-1496-pure-pq-dmz-and-composable-tunnel-algebra.md)) + cloud-agnostic `hanzoai/edge` ([HIP-1497](./hip-1497-composable-sovereign-edge-integrator.md)), and native Pure-PQ `SCRAM-SHA-256-PLUS` channel binding ([HIP-1500](./hip-1500-native-pure-pq-scram-sha-256-plus-channel-binding.md)).
 
 ### §4 Shipped & Verified Capabilities vs. Active Research Roadmap
 
@@ -154,6 +154,11 @@ Unifying all ten pillars under one explicit interface specification eliminates f
 - [HIP-1492: Nio — Deterministic Fail-Closed Policy Guard](./hip-1492-nio-deterministic-policy-guard.md)
 - [HIP-1493: HMEM and .mem — Pure-PQ ML-DSA-65 Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md)
 - [HIP-1494: Mugen — Bounded Multi-Timescale Evolution](./hip-1494-mugen-bounded-multi-timescale-evolution.md)
+- [HIP-1496: Unconditional Pure-PQ DMZ and Composable Tunnel Algebra (hanzoai/dmz)](./hip-1496-pure-pq-dmz-and-composable-tunnel-algebra.md)
+- [HIP-1497: Composable Sovereign Edge Integrator (hanzoai/edge)](./hip-1497-composable-sovereign-edge-integrator.md)
+- [HIP-1498: Zero-Raft Native hanzod Quasar HA and Hot-Swappable Bare-Metal hanzo-engine Supervision](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md)
+- [HIP-1499: Unprivileged Native Rust hanzo-o11y Telemetry over Pure-PQ ZAP](./hip-1499-unprivileged-native-rust-hanzo-o11y-over-pure-pq-zap.md)
+- [HIP-1500: Native Pure-PQ SCRAM-SHA-256-PLUS Channel Binding for ML-DSA Certificates](./hip-1500-native-pure-pq-scram-sha-256-plus-channel-binding.md)
 
 ## Copyright
 

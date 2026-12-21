@@ -8312,10 +8312,10 @@
     }
   },
   "coverage_metrics": {
-    "total_hips": 389,
+    "total_hips": 394,
     "hips_by_status": {
-      "Draft": 139,
-      "Final": 233,
+      "Draft": 138,
+      "Final": 239,
       "Living": 17
     },
     "total_apps": 97,

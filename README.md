@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 148 | 57 | 4 | 180 |
-| C++ | 1 | 4 | 0 | 384 |
-| Rust | 11 | 38 | 1 | 339 |
+| Go | 152 | 57 | 4 | 181 |
+| C++ | 1 | 4 | 0 | 389 |
+| Rust | 13 | 38 | 1 | 342 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -432,9 +432,14 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1490](./HIPs/hip-1490-open-intelligence-standard-oip.md) | Open Intelligence Standard (OIP) — Private Training,... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1491](./HIPs/hip-1491-zen8-neural-moe.md) | Zen 8: Neural Mixture of Experts (Neural MoE) Archit... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1492](./HIPs/hip-1492-nio-deterministic-policy-guard.md) | Nio — Deterministic Fail-Closed Policy Guard and Con... | Standards Track | Core | Draft | partial | - | partial |
-| [HIP-1493](./HIPs/hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) | HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance,... | Standards Track | Core | Draft | shipped | - | shipped |
+| [HIP-1493](./HIPs/hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) | HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance,... | Standards Track | Core | Final | shipped | - | shipped |
 | [HIP-1494](./HIPs/hip-1494-mugen-bounded-multi-timescale-evolution.md) | Mugen — Bounded Multi-Timescale Evolution, External ... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1495](./HIPs/hip-1495-satori-unified-cognitive-architecture-interface.md) | Satori — Unified Cognitive Architecture Interface an... | Standards Track | Core | Draft | - | - | - |
+| [HIP-1496](./HIPs/hip-1496-pure-pq-dmz-and-composable-tunnel-algebra.md) | Unconditional Pure-PQ DMZ and Composable Tunnel Alge... | Standards Track | Security | Final | shipped | - | - |
+| [HIP-1497](./HIPs/hip-1497-composable-sovereign-edge-integrator.md) | Composable Sovereign Edge Integrator (hanzoai/edge) | Standards Track | Infrastructure | Final | shipped | - | - |
+| [HIP-1498](./HIPs/hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) | Zero-Raft Native hanzod Quasar HA and Hot-Swappable ... | Standards Track | Infrastructure | Final | shipped | - | shipped |
+| [HIP-1499](./HIPs/hip-1499-unprivileged-native-rust-hanzo-o11y-over-pure-pq-zap.md) | Unprivileged Native Rust hanzo-o11y Telemetry over P... | Standards Track | Infrastructure | Final | - | - | shipped |
+| [HIP-1500](./HIPs/hip-1500-native-pure-pq-scram-sha-256-plus-channel-binding.md) | Native Pure-PQ SCRAM-SHA-256-PLUS Channel Binding fo... | Standards Track | Cryptography | Final | shipped | - | - |
 
 ## HIP Process
 
@@ -688,14 +693,15 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 |:--|--:|:--|
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 33 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 27 | Secrets Management Standard |
+| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 25 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 23 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 21 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 18 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 18 | Hanzo IAM Authentication Standard |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 16 | Responsible AI Principles and Commitments |
-| [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 13 | Hanzo Engine — LLM Inference Engine Standard |
+| [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 14 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 13 | Kai — The Decision Model and the Decision Plane |
+| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 13 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) | 12 | Eval — A Score Over Model Output |
 | [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 12 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 11 | One Identity Boundary |
@@ -704,13 +710,13 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
-| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 9 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 9 | CI/CD Build System Standard |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 8 | Research — The Unified Research Runtime |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 8 | Evolutionary Candidate & Population Protocol |
 | [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | 8 | Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries |
+| [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) | 8 | Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
@@ -725,6 +731,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
+| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 6 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
 | [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | 6 | Safety Evaluation Framework |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 5 | Payment Processing Standard |
 | [HIP-0101](./HIPs/hip-0101-hanzo-lux-bridge-protocol-integration.md) | 5 | Hanzo-Lux Bridge Protocol Integration |
@@ -736,7 +743,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
 | [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 5 | Unified MCP — one endpoint, and local servers that forward to it |
 | [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) | 5 | Dev — The Agent Loop |
-| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 5 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
 
 ### The capabilities
 
