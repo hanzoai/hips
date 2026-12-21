@@ -4,7 +4,7 @@ title: "HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Rec
 author: Hanzo AI
 type: Standards Track
 category: Core
-status: Draft
+status: Final
 implementation-go: shipped
 implementation-rust: shipped
 created: 2026-12-21
