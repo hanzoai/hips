@@ -239,7 +239,7 @@ export default async function Page({ params }: PageProps) {
               {relatedPapers.map((paper) => (
                 <li key={paper.id} className="flex items-baseline justify-between gap-3">
                   <a
-                    href={paper.url}
+                    href={paper.pageUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:underline inline-flex items-center gap-1.5 min-w-0"
@@ -250,8 +250,16 @@ export default async function Page({ params }: PageProps) {
                     </span>
                     <ExternalLink className="size-3 shrink-0" />
                   </a>
-                  <span className="text-xs text-muted-foreground font-mono shrink-0">
-                    {paper.status === 'published' ? paper.date : 'Preprint'}
+                  <span className="inline-flex items-center gap-2 text-xs text-muted-foreground font-mono shrink-0">
+                    <a
+                      href={paper.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-muted-foreground hover:text-foreground underline underline-offset-2"
+                    >
+                      PDF
+                    </a>
+                    <span>{paper.date}</span>
                   </span>
                 </li>
               ))}

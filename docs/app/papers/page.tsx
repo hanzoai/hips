@@ -8,7 +8,7 @@ import { PAPER_GROUPS, RESEARCH_PAPERS, getPaperStats } from '@/lib/papers';
 export const metadata = {
   title: 'Research Papers',
   description:
-    'Hanzo AI research papers, engineering reports, and preprints cross-linked to their governing Hanzo Improvement Proposals (HIPs).',
+    'Hanzo AI research papers and engineering reports organized across 8 research pillars and cross-linked to their governing Hanzo Improvement Proposals (HIPs).',
 };
 
 export default function ResearchPapersPage() {
@@ -36,7 +36,7 @@ export default function ResearchPapersPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm mb-6">
               <BookOpen className="size-4" />
-              <span>{stats.total} Research Papers · {stats.linkedHips} Governing HIPs</span>
+              <span>{stats.total} Research Papers · {stats.pillars} Pillars · {stats.linkedHips} Governing HIPs</span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
               Hanzo Research Papers
@@ -84,8 +84,8 @@ export default function ResearchPapersPage() {
               <div className="text-xs text-muted-foreground mt-1">Published</div>
             </div>
             <div className="rounded-xl border border-border bg-card p-4">
-              <div className="text-2xl font-bold text-amber-500">{stats.preprints}</div>
-              <div className="text-xs text-muted-foreground mt-1">Preprints / Drafts</div>
+              <div className="text-2xl font-bold text-purple-500">{stats.pillars}</div>
+              <div className="text-xs text-muted-foreground mt-1">Research Pillars</div>
             </div>
             <div className="rounded-xl border border-border bg-card p-4">
               <div className="text-2xl font-bold text-blue-500">{stats.linkedHips}</div>
@@ -95,8 +95,8 @@ export default function ResearchPapersPage() {
         </div>
       </section>
 
-      {/* Quick Track Navigation */}
-      <nav aria-label="Research tracks" className="border-b border-border bg-background/80 backdrop-blur">
+      {/* Quick Pillar Navigation */}
+      <nav aria-label="Research pillars" className="border-b border-border bg-background/80 backdrop-blur">
         <div className="container max-w-6xl mx-auto px-4 py-4 flex flex-wrap gap-2">
           {PAPER_GROUPS.map((group) => {
             const count = RESEARCH_PAPERS.filter((p) => p.group === group.id).length;
@@ -121,7 +121,12 @@ export default function ResearchPapersPage() {
           return (
             <section key={group.id} id={group.id} className="scroll-mt-24">
               <div className="mb-6">
-                <h2 className="text-2xl font-bold mb-2">{group.title}</h2>
+                <div className="flex items-baseline gap-3 mb-2">
+                  <h2 className="text-2xl font-bold">{group.title}</h2>
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
+                    {papers.length} {papers.length === 1 ? 'paper' : 'papers'}
+                  </span>
+                </div>
                 <p className="text-sm text-muted-foreground max-w-3xl">{group.description}</p>
               </div>
 
@@ -148,9 +153,14 @@ export default function ResearchPapersPage() {
                             <span className="text-xs text-muted-foreground font-mono">
                               {paper.date}
                             </span>
+                            {paper.pages && (
+                              <span className="text-xs text-muted-foreground font-mono">
+                                · {paper.pages} pp.
+                              </span>
+                            )}
                           </div>
                           <a
-                            href={paper.url}
+                            href={paper.pageUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="font-semibold text-foreground hover:text-primary transition-colors inline-flex items-baseline gap-1.5"
@@ -163,56 +173,54 @@ export default function ResearchPapersPage() {
                         </td>
 
                         <td className="py-4 px-4 whitespace-nowrap">
-                          {paper.status === 'published' ? (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
-                              Published
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                              Preprint (Draft)
-                            </span>
-                          )}
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                            Published
+                          </span>
                         </td>
 
                         <td className="py-4 px-4">
                           <div className="flex flex-wrap gap-1.5">
-                            {paper.hips.map((num) => {
-                              const label = `HIP-${String(num).padStart(4, '0')}`;
-                              const info = hipSlugByNum.get(num);
-                              if (!info) {
+                            {paper.hips.length === 0 ? (
+                              <span className="text-xs text-muted-foreground">—</span>
+                            ) : (
+                              paper.hips.map((num) => {
+                                const label = `HIP-${String(num).padStart(4, '0')}`;
+                                const info = hipSlugByNum.get(num);
+                                if (!info) {
+                                  return (
+                                    <span
+                                      key={num}
+                                      className="text-xs font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground"
+                                    >
+                                      {label}
+                                    </span>
+                                  );
+                                }
                                 return (
-                                  <span
+                                  <Link
                                     key={num}
-                                    className="text-xs font-mono px-2 py-0.5 rounded bg-muted text-muted-foreground"
+                                    href={`/docs/${info.slug}`}
+                                    title={`${label}: ${info.title}`}
+                                    className="text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
                                   >
                                     {label}
-                                  </span>
+                                  </Link>
                                 );
-                              }
-                              return (
-                                <Link
-                                  key={num}
-                                  href={`/docs/${info.slug}`}
-                                  title={`${label}: ${info.title}`}
-                                  className="text-xs font-mono px-2 py-0.5 rounded bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-                                >
-                                  {label}
-                                </Link>
-                              );
-                            })}
+                              })
+                            )}
                           </div>
                         </td>
 
                         <td className="py-4 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex items-center justify-end gap-2">
                             <a
-                              href={paper.url}
+                              href={paper.pdfUrl}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-border text-xs font-medium hover:bg-muted transition-colors"
                             >
                               <FileText className="size-3.5" />
-                              <span>{paper.status === 'published' ? (paper.url.endsWith('.pdf') ? 'PDF' : 'Paper') : 'Draft PR'}</span>
+                              <span>PDF</span>
                               <ExternalLink className="size-3" />
                             </a>
                             {paper.sourceUrl && (
