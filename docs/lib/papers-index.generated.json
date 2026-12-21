@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "site": "https://papers.hanzo.ai",
-  "total": 128,
+  "total": 131,
   "updatedAt": "2026-12-20T00:00:00Z",
   "pillars": [
     {
@@ -23,7 +23,7 @@
       "label": "Foundation Models & Zen",
       "shortLabel": "Foundation Models",
       "description": "Zen open-weight language models, ternary quantization-aware training, and private continual learning.",
-      "count": 19
+      "count": 22
     },
     {
       "id": "cognitive-memory",
@@ -906,6 +906,96 @@
       "url": "https://papers.hanzo.ai/zen5/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen5.pdf",
       "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen5_whitepaper.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "featured": false
+    },
+    {
+      "id": "zen3",
+      "title": "Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite",
+      "subtitle": "Canonical Consolidation, Vertical 8B Adaptation, 12 Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases",
+      "abstract": "Technical specification and architectural audit of Zen 3, a twenty-seven-repository open-weight release suite published under zenlm/* between February 24 and June 17, 2026 (26 Apache-2.0 plus 1 MIT). Covers nine core consolidation models, six homogeneous 8.19B vertical specialists (medical, legal, finance, SQL, multilingual, translation), a seven-model 30-language ASR, 80 ms forced aligner, and 12 Hz 16-RVQ TTS suite, a three-tier safety guard hierarchy (0.60B/5.78B/8.19B), and five 2D image, 3D SLAT, and dual-stage 28.58B/14.29B-active video pipelines.",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [],
+      "pages": 9,
+      "date": "2026-02-24",
+      "authors": [
+        "Zen LM Research",
+        "Hanzo AI",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 3",
+        "Omni",
+        "Domain Specialists",
+        "ASR",
+        "TTS",
+        "Safety Guard",
+        "3D",
+        "Video"
+      ],
+      "url": "https://papers.hanzo.ai/zen3/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/zen3_whitepaper.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen3_whitepaper.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "featured": false
+    },
+    {
+      "id": "zen2",
+      "title": "Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models",
+      "subtitle": "Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases",
+      "abstract": "Architectural specification and repository audit of Zen 2, a seventeen-repository Apache-2.0 open-weight release wave published under zenlm/* between November 4, 2025 and January 12, 2026. Documents six vision-language and GUI agent checkpoints across 4.44B, 8.77B, and 31.07B MoE tiers at 262K context, five world/music/speech/translation repositories (1.93B-14.29B), and a six-repository two-stage retrieval stack pairing a 7.57B last-token dense bi-encoder with quantized GGUF embedding and cross-encoder reranker builds.",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [],
+      "pages": 9,
+      "date": "2025-11-13",
+      "authors": [
+        "Zen LM Research",
+        "Hanzo AI",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 2",
+        "Vision-Language",
+        "GUI Agent",
+        "Speech",
+        "Embeddings",
+        "Reranker",
+        "GGUF"
+      ],
+      "url": "https://papers.hanzo.ai/zen2/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/zen2_whitepaper.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen2_whitepaper.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "featured": false
+    },
+    {
+      "id": "zen1",
+      "title": "Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models",
+      "subtitle": "Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases",
+      "abstract": "Technical specification and architectural audit of Zen 1, the sixteen-repository open-weight genesis series published jointly by Zoo Labs Foundation (zooai/*) and Zen LM (zenlm/*) between September 12 and October 1, 2025. Covers 0.60B and 4.02B dense edge and tool-calling models, 31.72B dense reasoning, 35.26B Thinker-Talker sparse MoE omni-modal, 235.67B (22B active) vision-language design models, 480.15B sparse MoE coding GGUF shards, 5.00B TI2V video diffusion, and 20.43B MMDiT image editing with exact config.json KV-cache bounds and GGUF/MLX storage measurements.",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [],
+      "pages": 10,
+      "date": "2025-09-25",
+      "authors": [
+        "Zen LM Research",
+        "Hanzo AI",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 1",
+        "Edge LM",
+        "Sparse MoE",
+        "GGUF",
+        "MLX",
+        "Open Weights"
+      ],
+      "url": "https://papers.hanzo.ai/zen1/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/zen1_whitepaper.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen1_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
