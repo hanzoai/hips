@@ -1,6 +1,6 @@
 ---
 hip: 1488
-title: "Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries"
+title: "Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries"
 author: Hanzo AI
 type: Standards Track
 category: Core
@@ -9,11 +9,11 @@ created: 2026-12-20
 requires: HIP-0005, HIP-0006, HIP-0026, HIP-0027, HIP-0039, HIP-0043, HIP-0063, HIP-0106, HIP-0118, HIP-0129, HIP-0200, HIP-0210, HIP-0519
 ---
 
-# HIP-1488: Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries
+# HIP-1488: Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries
 
 ## Abstract
 
-This proposal specifies the **Hanzo Continuous Learning Architecture**, an end-to-end standard for safe, tenant-isolated, user-consented continual improvement across the Hanzo AI stack (`hanzoai/cloud`, `hanzoai/engine`, `hanzoai/hmem`, `hanzoai/kai`, and `hanzoai/dev`). It defines a five-level learning hierarchy spanning Working Memory (`QSA`/`LSA`), Persistent Memory (`HMEM 2.0`), Kai-governed Semantic Skills (`Kai` + `Gen`), Durable Sparse Weight Consolidation (`Neural Edit` + `RLVR`), and Bounded Recursive Improvement (`Mugen` + `Sekai`).
+This proposal specifies the **Hanzo Continuous Learning Architecture**, an end-to-end standard for safe, tenant-isolated, user-consented continual improvement across the Hanzo AI stack (`hanzoai/cloud`, `hanzoai/engine`, `hanzoai/hmem`, `hanzoai/kai`, and `hanzoai/dev`). It defines a five-level learning hierarchy spanning Working Memory (`QSA`/`LSA`), Persistent Memory (**Hierarchical Memory (`HMEM`)**), Kai-governed Semantic Skills (`Kai` + `Gen`), Durable Sparse Weight Consolidation (`Neural Edit` + `RLVR`), and Bounded Recursive Improvement (`Mugen` + `Sekai`).
 
 To ensure learning remains auditable, portable, and non-corruptible, this specification normatively establishes: (1) a strict four-scope memory model (`project`, `user`, `organization`, `semantic`) with physical per-tenant isolation and default-off user consent; (2) the **Portable Encrypted Learning Checkpoint** container format (`.hmempkg`) using AEAD encryption, SHA-256 content-addressed manifests, versioned rollback, and cross-device/cross-model portability; (3) an **Immutable Safety Boundary** and **Independent Qualification Promotion Gates** that cryptographically forbid experimental models or autonomous workers from altering permissions, consent, tenant isolation, compute budgets, or promotion gates; (4) the canonical `/v1/learning` HTTP control plane; and (5) progressive release phases (`RSI Alpha`, `RSI Beta`, `RSI 1.0`, `RSI 2.0`), a hardware qualification matrix across Apple Silicon, NVIDIA, and AMD accelerators, and event-driven zero-polling GPU scheduling.
 
@@ -39,7 +39,7 @@ Hanzo continuous learning separates adaptation across five distinct persistence 
 | Level | Name | Mechanism | Persistence | Verification Requirement | Release Phase |
 |:------|:-----|:----------|:------------|:-------------------------|:--------------|
 | **L1** | Working Memory | `QSA` / `LSA` | Ephemeral session RAM/KV | Session-scoped identity binding | `RSI Alpha` |
-| **L2** | Persistent Memory | `HMEM 2.0` | Per-tenant encrypted store | Provenance + decay + conflict check | `RSI Alpha` |
+| **L2** | Persistent Memory | `Hierarchical Memory (HMEM)` | Per-tenant encrypted store | Provenance + decay + conflict check | `RSI Alpha` |
 | **L3** | Semantic Skills | `Kai` + `Gen` | Content-addressed skill ledger | Mandatory SHA-256 `verification_proof_hash` | `RSI Beta` |
 | **L4** | Durable Sparse Weights | `Neural Edit` + `RLVR` | Tenant-isolated sparse adapters | Independent offline qualification gate | `RSI 1.0` |
 | **L5** | Bounded Recursive Improvement | `Mugen` + `Sekai` | Versioned candidate artifacts | Multi-stage isolated red-team + eval gate | `RSI 2.0` |
@@ -61,12 +61,12 @@ Level 1 operates strictly within an active inference or agent session inside Han
 - **Local-State Attention (`LSA`)** maintains structured short-horizon working state (open diffs, compiler diagnostics, active hypothesis trees) in ephemeral session KV buffers.
 - L1 state MUST be zeroized on session termination and MUST NOT cross tenant, user, or project boundaries.
 
-#### 1.2 Level 2 — Persistent Memory (HMEM 2.0)
+#### 1.2 Level 2 — Persistent Memory (Hierarchical Memory / HMEM)
 
-`HMEM 2.0` is the hierarchical, provenance-tracked persistent memory substrate:
+**Hierarchical Memory (`HMEM`)** is the hierarchical, provenance-tracked persistent memory substrate:
 
 - Every memory record MUST carry: `id`, `org`, `scope`, optional `project_id` / `user_id`, `content_sha256`, `source_provenance`, `confidence`, `created_at`, `expires_at` (or decay policy), and `tombstone` state.
-- `HMEM 2.0` MUST support deterministic supersession and conflict resolution: newer verified facts supersede contradictory stale records rather than silently coexisting.
+- `HMEM` MUST support deterministic supersession and conflict resolution: newer verified facts supersede contradictory stale records rather than silently coexisting.
 - Memory writes MUST be encrypted at rest using per-tenant data-encryption keys rooted in KMS (HIP-0027) and stored in physically isolated per-org databases (HIP-0118).
 
 #### 1.3 Level 3 — Semantic Skills (Kai + Gen)
@@ -98,7 +98,7 @@ Level 5 enables bounded autonomous hypothesis generation and capability synthesi
 
 #### 2.1 The Four Scopes
 
-Every learning artifact (HMEM 2.0 record, Semantic Skill, sparse adapter, or `.hmempkg` checkpoint) MUST belong to exactly one of four closed scopes:
+Every learning artifact (HMEM record, Semantic Skill, sparse adapter, or `.hmempkg` checkpoint) MUST belong to exactly one of four closed scopes:
 
 | Scope | Visibility & Binding | Isolation Boundary | Promotion Rule |
 |:------|:---------------------|:-------------------|:---------------|
@@ -126,7 +126,7 @@ Retrieval precedence for conflicting active skills MUST resolve strictly from mo
 
 #### 3.1 Binary & Archive Container Layout
 
-A Portable Encrypted Learning Checkpoint (`.hmempkg`) is a self-contained, versioned, content-addressed archive carrying a tenant's portable learning state (policy snapshot, HMEM 2.0 entries, Kai-verified Semantic Skills, and optional sparse adapter references). Its canonical wire representation (binary envelope or JSON transport projection) comprises:
+A Portable Encrypted Learning Checkpoint (`.hmempkg`) is a self-contained, versioned, content-addressed archive carrying a tenant's portable learning state (policy snapshot, HMEM entries, Kai-verified Semantic Skills, and optional sparse adapter references). Its canonical wire representation (binary envelope or JSON transport projection) comprises:
 
 ```text
 +-------------------------------------------------------------------+
@@ -164,7 +164,7 @@ A Portable Encrypted Learning Checkpoint (`.hmempkg`) is a self-contained, versi
 - Checkpoint versions within a tenant MUST be strictly monotonically increasing (`version = prev + 1`) and link `parent_version` and `parent_manifest_sha256` to form a tamper-evident hash chain.
 - Rollback (`POST /v1/learning/checkpoints/rollback`) MUST: (1) authenticate a human owner/org-admin actor under the Immutable Safety Boundary (§4.1); (2) verify the target checkpoint's `package_sha256`, `manifest_sha256`, and AEAD authentication tag; (3) atomically restore the checkpoint's skill set and policy bounds inside a single database transaction; and (4) advance `checkpoint_head` to the restored target while preserving the full audit history.
 - **Cross-device portability**: `.hmempkg` containers carry no host-specific absolute paths, hardware pointers, or machine-bound secrets, enabling deterministic import across laptops, workstations, and cloud sandboxes after user key unwrap.
-- **Cross-model portability**: L2 (`HMEM 2.0`) and L3 (`Semantic Skills`) layers are completely model-agnostic text/graph artifacts and MUST transfer across Zen model generations without retraining. L4 sparse adapters MUST record `(base_model_id, base_model_sha256, adapter_arch)`; when imported onto a different base model, the runtime MUST skip incompatible binary weights cleanly while retaining all L2/L3 state and optionally queuing re-distillation if consent permits.
+- **Cross-model portability**: L2 (`HMEM`) and L3 (`Semantic Skills`) layers are completely model-agnostic text/graph artifacts and MUST transfer across Zen model generations without retraining. L4 sparse adapters MUST record `(base_model_id, base_model_sha256, adapter_arch)`; when imported onto a different base model, the runtime MUST skip incompatible binary weights cleanly while retaining all L2/L3 state and optionally queuing re-distillation if consent permits.
 
 ### 4. Immutable Safety Boundary & Independent Qualification Promotion Gates
 
@@ -226,7 +226,7 @@ Continuous learning capabilities MUST roll out behind explicit, tenant-controlla
 
 | Phase | Feature Flag | Scope of Capabilities | Default State | Prerequisite Gate |
 |:------|:-------------|:----------------------|:--------------|:------------------|
-| **RSI Alpha** | `rsi_alpha` | L1 (`QSA`/`LSA`), L2 (`HMEM 2.0`), manual `.hmempkg` export/rollback, dry-run skill extraction | `false` | Tenant consent + safety boundary active |
+| **RSI Alpha** | `rsi_alpha` | L1 (`QSA`/`LSA`), L2 (`HMEM`), manual `.hmempkg` export/rollback, dry-run skill extraction | `false` | Tenant consent + safety boundary active |
 | **RSI Beta** | `rsi_beta` | L3 active Semantic Skills (`Kai` + `Gen`) with mandatory `verification_proof_hash` and conflict invalidation | `false` | `rsi_alpha` enabled + Kai verifier online |
 | **RSI 1.0** | `rsi_1_0` | L4 offline consent-gated Sparse Weight Consolidation (`Neural Edit` + `RLVR`) on idle GPU budget | `false` | `rsi_beta` enabled + Gates 1–4 active |
 | **RSI 2.0** | `rsi_2_0` | L5 bounded recursive improvement (`Mugen` + `Sekai`) in isolated sandboxes | `false` | `rsi_1_0` enabled + hardware-attested eval isolation |

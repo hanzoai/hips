@@ -94,7 +94,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
    - **Parametric adapter layer**: Hot-swappable per-org / per-workspace LoRA or memory-bank adapters trained asynchronously from verified user trajectories without mutating base Zen 7 weights.
 
 Zen 7 remains the frozen reference in adaptation comparisons. For Zen 8,
-[HIP-1491](./hip-1491-zen8-neural-moe.md) distinguishes session fast weights from authorized HMEM entries and
+[HIP-1491](./hip-1491-zen8-neural-moe.md) distinguishes session fast weights from authorized Hierarchical Memory (HMEM) entries and
 independently reviewed neural edits. A tool call MUST observe the same
 permissions before and after any update.
 

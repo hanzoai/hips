@@ -427,7 +427,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1485](./HIPs/hip-1485-unified-login-and-mfa-ux.md) | Unified Login and Multi-Factor Authentication Standard | Standards Track | Interface | Draft | - | - | - |
 | [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) | Post-Quantum Transport, Quasar HA, ZapDB Storage, an... | Standards Track | Security | Final | shipped | - | - |
 | [HIP-1487](./HIPs/hip-1487-post-quantum-native-bitcoin-bip360-custody.md) | Post-Quantum Native Bitcoin Custody and BIP-360 P2QR... | Standards Track | Core | Draft | - | - | - |
-| [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | Hanzo Continuous Learning Architecture: HMEM 2.0, Ka... | Standards Track | Core | Draft | - | - | - |
+| [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | Hanzo Continuous Learning Architecture: Hierarchical... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1489](./HIPs/hip-1489-programmable-memory-banks-hmem-and-marketplace.md) | Programmable Memory Banks (.hmem) and Decentralized ... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1490](./HIPs/hip-1490-open-intelligence-standard-oip.md) | Open Intelligence Standard (OIP) — Private Training,... | Standards Track | Core | Draft | - | - | - |
 | [HIP-1491](./HIPs/hip-1491-zen8-neural-moe.md) | Zen 8: Neural Mixture of Experts (Neural MoE) Archit... | Standards Track | Core | Draft | - | - | partial |

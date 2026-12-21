@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:8ebc8cc82a6edb718f1f8d9d0b6ef39d68e6bdb9dd97877aa56d558d5b479744",
+    "digest": "sha256:1189a12bf8e8efe8dffdda98b2d06af6269374e11b20ea1dbcf0b8d117a8f983",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -30676,7 +30676,7 @@
     {
       "hip": "HIP-1488",
       "file": "HIPs/hip-1488-hanzo-continuous-learning-architecture.md",
-      "title": "Hanzo Continuous Learning Architecture: HMEM 2.0, Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries",
+      "title": "Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core",

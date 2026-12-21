@@ -28,7 +28,7 @@ Static Mixture-of-Experts models freeze all neural computation at pre-training a
 
 1. **Inference-time rigidity**: Base expert weights cannot absorb session-local abstractions, novel repository invariants, or domain conventions without stuffing growing prompt prefixes into quadratic attention buffers.
 2. **Brittle knowledge updates**: Full-weight fine-tuning is slow, monolithic, and prone to catastrophic forgetting, whereas naive prompt stuffing or always-on memory injection degrades structured reasoning and inflates wall-clock latency.
-3. **Unselective memory activation**: Measured Zen 7 internal terminal evaluations demonstrate that always-on episodic memory (`HMEM`) improves sparse-knowledge tasks (`Frontier 9→10/10`) while regressing dense structured-reasoning tasks (`Grid 6→4/6`) and increasing wall time by `52%` (`898s → 1,365s`). Memory retrieval and write paths MUST be gated by a learned controller rather than forced unconditionally.
+3. **Unselective memory activation**: Measured Zen 7 internal terminal evaluations demonstrate that always-on episodic **Hierarchical Memory (`HMEM`)** improves sparse-knowledge tasks (`Frontier 9→10/10`) while regressing dense structured-reasoning tasks (`Grid 6→4/6`) and increasing wall time by `52%` (`898s → 1,365s`). Memory retrieval and write paths MUST be gated by a learned controller rather than forced unconditionally.
 4. **Uniform compute allocation**: Applying fixed layer depth to trivial syntax completion and multi-step formal reasoning wastes energy on easy tokens while under-allocating latent computation on hard problems.
 
 Zen 7 (`zenlm/zen7-35b-a3b`, [HIP-0039](./hip-0039-zen-model-architecture.md) §4.1, [HIP-1476](./hip-1476-unified-rust-agent-runtime-and-zen7-native-execution.md)) and `hanzoai/engine@main` (`74bf64e5b`) already prove the mathematical and systems primitives for null-space-projected editing, incremental Woodbury/RLS updates, coupled dual edits, compact Int4 sparse memory overlays, and recurrent loop weights. HIP-1491 specifies how Zen 8 composes these primitives into a unified, fail-closed **Neural MoE** architecture and defines the falsifiable qualification gates required before any Zen 8 checkpoint may ship.
@@ -173,7 +173,7 @@ Zen 8 organizes all state across six strictly scoped memory tiers, ordered from 
 The Six-Tier Memory Hierarchy refines [HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md) §1 inside the Zen 8 neural runtime without weakening any tenant-isolation, consent, or safety invariant:
 
 - Tiers 1–3 refine HIP-1488 Level 1 (Working Memory) into explicit immediate attention, conversation recurrent state, and session fast weights.
-- Tier 4 realizes HIP-1488 Level 2 (Persistent Memory / HMEM 2.0) and serves Kai-governed Level 3 Semantic Skills ([HIP-1332](./hip-1332-kai-the-decision-model.md)) via a learned write/retrieve/forget controller.
+- Tier 4 realizes HIP-1488 Level 2 (Persistent Memory / Hierarchical Memory, `HMEM`) and serves Kai-governed Level 3 Semantic Skills ([HIP-1332](./hip-1332-kai-the-decision-model.md)) via a learned write/retrieve/forget controller.
 - Tier 5 realizes HIP-1488 Level 4 (Durable Sparse Weight Consolidation) via provably bounded neural edits.
 - Tier 6 realizes HIP-1488 Level 5 (Bounded Recursive Improvement) under the Immutable Safety Boundary.
 
