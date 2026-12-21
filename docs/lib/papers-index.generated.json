@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "site": "https://papers.hanzo.ai",
   "total": 128,
-  "updatedAt": "2026-12-21T00:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00Z",
   "pillars": [
     {
       "id": "cloud-systems",
@@ -168,7 +168,7 @@
         "HIP-1146"
       ],
       "pages": 22,
-      "date": "2026-12-20",
+      "date": "2026-12-19",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -229,7 +229,7 @@
         "HIP-1341"
       ],
       "pages": 18,
-      "date": "2026-12-20",
+      "date": "2026-12-19",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -262,7 +262,7 @@
         "HIP-1486"
       ],
       "pages": 19,
-      "date": "2026-12-20",
+      "date": "2026-12-19",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -291,7 +291,7 @@
         "HIP-0120"
       ],
       "pages": 18,
-      "date": "2026-12-20",
+      "date": "2026-12-19",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -322,7 +322,7 @@
         "HIP-1482"
       ],
       "pages": 14,
-      "date": "2026-12-20",
+      "date": "2026-12-19",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -386,7 +386,7 @@
         "HIP-0120"
       ],
       "pages": 15,
-      "date": "2026-12-17",
+      "date": "2026-12-16",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -417,7 +417,7 @@
         "HIP-0107"
       ],
       "pages": 8,
-      "date": "2026-09-24",
+      "date": "2026-07-07",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -449,7 +449,7 @@
         "HIP-1325"
       ],
       "pages": 18,
-      "date": "2026-10-30",
+      "date": "2026-09-05",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -777,7 +777,7 @@
         "HIP-1332"
       ],
       "pages": 10,
-      "date": "2026-10-22",
+      "date": "2026-09-24",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -805,7 +805,7 @@
         "HIP-0004"
       ],
       "pages": 13,
-      "date": "2026-12-15",
+      "date": "2026-07-15",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -827,14 +827,14 @@
       "id": "zen7",
       "title": "Zen 7 (35B-A3B) and learning during use",
       "subtitle": "Fast weights, sparse attention and runtime recurrence",
-      "abstract": "What survives a context reset? We trace the relationship between fast-weight memory, the Transformer and test-time training, then examine which parts of Zen 7 change within a sequence, across tasks and between releases. On a 1,214-question suite, the 8-bit configuration answered 56 more questions correctly than a BF16 Qwen4-Unbound reference. The paper separates this comparison from a proposed test of whether a smaller model can learn enough from feedback to overtake a larger frozen one.",
+      "abstract": "What survives a context reset? We trace the relationship between fast-weight memory, the Transformer and test-time training, then examine which parts of Zen 7 change within a sequence, across tasks and between releases. On a 1,214-question suite, the 8-bit configuration answered 56 more questions correctly than an unadapted BF16 reference model. The paper separates this comparison from a proposed test of whether a smaller model can learn enough from feedback to overtake a larger frozen one.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
         "HIP-0300"
       ],
       "pages": 10,
-      "date": "2026-12-20",
+      "date": "2026-12-15",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research",
@@ -862,7 +862,7 @@
       "series": "Zen Family",
       "hips": [],
       "pages": 5,
-      "date": "2026-11-20",
+      "date": "2026-09-21",
       "authors": [
         "Hanzo AI Research",
         "Zen LM"
@@ -891,7 +891,7 @@
         "HIP-0300"
       ],
       "pages": 4,
-      "date": "2026-06-30",
+      "date": "2026-05-30",
       "authors": [
         "Hanzo AI Research",
         "Zen LM"
@@ -1061,7 +1061,7 @@
         "HIP-0001"
       ],
       "pages": 5,
-      "date": "2026-06-15",
+      "date": "2026-06-17",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1452,7 +1452,7 @@
         "HIP-1479"
       ],
       "pages": 13,
-      "date": "2024-10-20",
+      "date": "2025-10-20",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1512,7 +1512,7 @@
         "HIP-1480"
       ],
       "pages": 5,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1541,7 +1541,7 @@
         "HIP-0121"
       ],
       "pages": 6,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1570,7 +1570,7 @@
         "HIP-0121"
       ],
       "pages": 7,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1599,7 +1599,7 @@
         "HIP-0096"
       ],
       "pages": 6,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1628,7 +1628,7 @@
         "HIP-1475"
       ],
       "pages": 6,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1656,7 +1656,7 @@
         "HIP-1472"
       ],
       "pages": 5,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1684,7 +1684,7 @@
         "HIP-1472"
       ],
       "pages": 5,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1713,7 +1713,7 @@
         "HIP-0097"
       ],
       "pages": 5,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1742,7 +1742,7 @@
         "HIP-1479"
       ],
       "pages": 5,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1770,7 +1770,7 @@
         "HIP-0096"
       ],
       "pages": 4,
-      "date": "2026-07-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -1801,7 +1801,7 @@
         "HIP-0121"
       ],
       "pages": 16,
-      "date": "2026-07-01",
+      "date": "2026-09-04",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -2424,7 +2424,7 @@
       "series": "Autonomous Agents",
       "hips": [],
       "pages": 6,
-      "date": "2026-10-15",
+      "date": "2026-07-02",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -2451,7 +2451,7 @@
       "series": "Continually Improving Fleets",
       "hips": [],
       "pages": 9,
-      "date": "2026-11-10",
+      "date": "2026-07-18",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -2477,7 +2477,7 @@
       "series": "Continually Improving Fleets",
       "hips": [],
       "pages": 8,
-      "date": "2026-11-12",
+      "date": "2026-07-18",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -2503,7 +2503,7 @@
       "series": "Continually Improving Fleets",
       "hips": [],
       "pages": 8,
-      "date": "2026-11-14",
+      "date": "2026-07-18",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -2533,7 +2533,7 @@
         "HIP-1490"
       ],
       "pages": 14,
-      "date": "2026-12-21",
+      "date": "2026-12-20",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -2565,7 +2565,7 @@
         "HIP-0125"
       ],
       "pages": 11,
-      "date": "2026-12-21",
+      "date": "2026-12-20",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -2597,7 +2597,7 @@
         "HIP-0130"
       ],
       "pages": 11,
-      "date": "2026-12-21",
+      "date": "2026-12-20",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -2619,13 +2619,13 @@
     {
       "id": "zenlm-gspo",
       "title": "ZenLM: Group Sequence Policy Optimization and Open-Weight Architecture",
-      "subtitle": "Sequence-Level Policy Gradients, Ring All-Reduce Training, Qwen3-2507 256K Integration, and Post-Quantum Artifact Security",
+      "subtitle": "Sequence-Level Policy Gradients, Ring All-Reduce Training, 256K Long-Context Integration, and Post-Quantum Artifact Security",
       "abstract": "Token-level reinforcement learning algorithms such as Group Relative Policy Optimization (GRPO) exhibit elevated gradient variance and routing instability when applied to sparse Mixture-of-Experts (MoE) language models and long-horizon reasoning trajectories. We present ZenLM, an Apache-2.0 open-weight language model family spanning dense 4B-7B checkpoints (Zen-1-Instruct, Zen-1-Thinking, Zen-1-Coder) and sparse MoE checkpoints (Zen-Next 30B-A3B, 80B-A3B, and 235B-A22B) trained with Group Sequence Policy Optimization (GSPO). Evaluating a single clipped sequence-level importance ratio against group-normalized trajectory advantages reduces optimization steps from 100K to 60K (40% fewer steps) relative to token-level GRPO, while 4-bit QLoRA and Unsloth kernels reduce peak training VRAM by 70% and halve fine-tuning wall time from 72 h to 36 h alongside native 256K RoPE context scaling, q4_1 KV caches, ring all-reduce aggregation, and NIST post-quantum artifact protection (ML-KEM-768, ML-DSA-87, AES-256-GCM). On GSM8K, MMLU, and HumanEval, GSPO fine-tuning adds 1.7 to 3.3 percentage points over Qwen3-2507 base checkpoints across 4B and 30B-A3B tiers.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
       "pages": 14,
-      "date": "2026-12-21",
+      "date": "2025-10-05",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research",
@@ -2636,7 +2636,7 @@
         "GSPO",
         "Mixture of Experts",
         "Ring All-Reduce",
-        "Qwen3-2507",
+        "256K Context",
         "Post-Quantum",
         "Open Weights"
       ],
@@ -2715,7 +2715,7 @@
         "HIP-0106"
       ],
       "pages": 6,
-      "date": "2026-06-15",
+      "date": "2026-07-27",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -2975,7 +2975,7 @@
         "HIP-0528"
       ],
       "pages": 5,
-      "date": "2026-06-15",
+      "date": "2026-07-27",
       "authors": [
         "Zach Kelling"
       ],
@@ -3004,7 +3004,7 @@
         "HIP-0125"
       ],
       "pages": 14,
-      "date": "2026-06-20",
+      "date": "2026-07-09",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -3033,7 +3033,7 @@
         "HIP-0097"
       ],
       "pages": 9,
-      "date": "2026-06-20",
+      "date": "2026-09-05",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -3062,7 +3062,7 @@
         "HIP-0002"
       ],
       "pages": 17,
-      "date": "2026-02-01",
+      "date": "2026-02-27",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"
@@ -3092,7 +3092,7 @@
         "HIP-0002"
       ],
       "pages": 20,
-      "date": "2026-02-01",
+      "date": "2026-03-02",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"
@@ -3121,7 +3121,7 @@
         "HIP-0002"
       ],
       "pages": 18,
-      "date": "2026-02-01",
+      "date": "2026-02-27",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"
@@ -3150,7 +3150,7 @@
         "HIP-0002"
       ],
       "pages": 11,
-      "date": "2026-02-01",
+      "date": "2025-11-27",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"
@@ -3180,7 +3180,7 @@
         "HIP-0511"
       ],
       "pages": 6,
-      "date": "2026-04-01",
+      "date": "2026-07-16",
       "authors": [
         "Zen LM Research",
         "Hanzo AI"
@@ -3267,7 +3267,7 @@
         "HIP-0002"
       ],
       "pages": 11,
-      "date": "2025-09-01",
+      "date": "2025-09-30",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"
@@ -3296,7 +3296,7 @@
         "HIP-0043"
       ],
       "pages": 9,
-      "date": "2026-04-01",
+      "date": "2026-07-09",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -3385,7 +3385,7 @@
         "HIP-0096"
       ],
       "pages": 6,
-      "date": "2026-04-01",
+      "date": "2026-08-26",
       "authors": [
         "Hanzo AI Research"
       ],
@@ -3475,7 +3475,7 @@
         "HIP-1486"
       ],
       "pages": 8,
-      "date": "2026-12-21",
+      "date": "2026-06-17",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -3505,7 +3505,7 @@
         "HIP-0527"
       ],
       "pages": 7,
-      "date": "2026-12-21",
+      "date": "2026-06-17",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -3536,7 +3536,7 @@
         "HIP-1486"
       ],
       "pages": 7,
-      "date": "2026-12-21",
+      "date": "2026-01-28",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -3566,7 +3566,7 @@
         "HIP-0050"
       ],
       "pages": 7,
-      "date": "2026-12-21",
+      "date": "2026-02-28",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -3597,7 +3597,7 @@
         "HIP-1475"
       ],
       "pages": 7,
-      "date": "2026-12-21",
+      "date": "2026-02-28",
       "authors": [
         "Zach Kelling",
         "Hanzo AI Research"
@@ -3628,7 +3628,7 @@
         "HIP-1472"
       ],
       "pages": 7,
-      "date": "2026-12-21",
+      "date": "2026-06-23",
       "authors": [
         "Zoo Labs Foundation",
         "Hanzo AI Research"
@@ -3658,7 +3658,7 @@
         "HIP-1472"
       ],
       "pages": 7,
-      "date": "2026-12-21",
+      "date": "2026-06-24",
       "authors": [
         "Zoo Labs Foundation",
         "Hanzo AI Research"
@@ -3687,7 +3687,7 @@
         "HIP-0024"
       ],
       "pages": 4,
-      "date": "2026-12-21",
+      "date": "2026-04-20",
       "authors": [
         "Zoo Labs Foundation",
         "Hanzo AI Research"
@@ -3717,7 +3717,7 @@
         "HIP-1479"
       ],
       "pages": 6,
-      "date": "2026-12-21",
+      "date": "2026-06-22",
       "authors": [
         "Zoo Labs Foundation",
         "Hanzo AI Research"
@@ -3747,7 +3747,7 @@
         "HIP-1479"
       ],
       "pages": 4,
-      "date": "2026-12-21",
+      "date": "2026-04-20",
       "authors": [
         "Zoo Labs Foundation",
         "Hanzo AI Research"
