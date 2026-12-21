@@ -6,6 +6,7 @@ type: Standards Track
 category: Core
 status: Draft
 created: 2026-12-20
+updated: 2026-12-21
 requires: HIP-0003, HIP-0039, HIP-0043, HIP-0118, HIP-0129, HIP-0200, HIP-0511, HIP-0904, HIP-1332, HIP-1401, HIP-1403, HIP-1476, HIP-1488, HIP-1491
 ---
 
@@ -127,6 +128,10 @@ Before any Satori-1 checkpoint may claim empirical parity or gain over Zen 7 or 
 - [HIP-1476: Unified Rust Agent Runtime, Shell-First Execution, and Zen 7 Native Weights](./hip-1476-unified-rust-agent-runtime-and-zen7-native-execution.md)
 - [HIP-1488: Hanzo Continuous Learning Architecture](./hip-1488-hanzo-continuous-learning-architecture.md)
 - [HIP-1491: Zen 8: Neural Mixture of Experts (Neural MoE) Architecture](./hip-1491-zen8-neural-moe.md)
+- [HIP-1492: Nio — Deterministic Fail-Closed Policy Guard](./hip-1492-nio-deterministic-policy-guard.md)
+- [HIP-1493: HMEM and .mem — Pure-PQ ML-DSA-65 Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md)
+- [HIP-1494: Mugen — Bounded Multi-Timescale Evolution](./hip-1494-mugen-bounded-multi-timescale-evolution.md)
+- [HIP-1495: Satori — Unified Cognitive Architecture Interface](./hip-1495-satori-unified-cognitive-architecture-interface.md)
 - [Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) (note: retired untrained `zenlm/satori` Open-Sora video scaffold had zero weights released and is superseded by Satori-1)
 
 ## Copyright

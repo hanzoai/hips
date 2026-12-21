@@ -6,7 +6,7 @@ type: Informational
 category: Core
 status: Living
 created: 2026-09-25
-updated: 2026-12-16
+updated: 2026-12-21
 requires: HIP-0003, HIP-0007, HIP-0039, HIP-0510, HIP-1211, HIP-1332
 ---
 
@@ -81,7 +81,7 @@ inferred (Sekai). Every table, diagram and list that names more than one family 
 | Kai | decides | Kai 2, `kai-2`; `kai` is the alias | typed state: choice, score, predicate, defer | HIP-1332 | shipped: `POST /v1/decisions` |
 | Zen | generates | Zen 7, `zen7`; Zen 6, `zen6` | text, code, embeddings, images, audio, video | HIP-0039 | Zen 7 open weights and hosted alpha, Zen 6 shipped |
 | Sekai | models the world | Sekai 1, `sekai-1` | local beliefs, rollouts and candidate-plan terms | HIP-0007 | research alpha: one public plan schema; no served id |
-| Policy | governs | none | allow, ask, deny | HIP-1332 §10 | none of its own |
+| Policy (Nio) | governs | `nio/harm@1`, `nio/learning-boundary@1` | allow, ask, deny (`ALLOW < ASK < DENY`) | HIP-1492, HIP-1332 §10 | shipped: deterministic fail-closed policy guard |
 
 A model id is spelled as the surface that serves it spells it: `zen7`, `zen6-flash`, `kai-2`. The
 prose name carries a space ("Zen 7"). The Jin contracts spell the versions Jin 2, Enso 1, Kai 2,
@@ -296,6 +296,10 @@ it is the direction evidence travels.
 - HIP-1332 — Kai, the decision model and the decision plane
 - HIP-0039 — Zen, the open-weight generative family; HIP-0904 — Zen6
 - HIP-1491 — Zen 8: Neural Mixture of Experts (Neural MoE) Architecture
+- HIP-1492 — Nio: Deterministic Fail-Closed Policy Guard and Constitutional Authority Plane
+- HIP-1493 — HMEM and .mem: Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0 Interoperability
+- HIP-1494 — Mugen: Bounded Multi-Timescale Evolution, External Stage-Gate Verification, and Deterministic Rollback
+- HIP-1495 — Satori: Unified Cognitive Architecture Interface and Ten-Pillar Stack Orchestration
 - HIP-0369 — Satori-1: Recursive Latent Architecture (SATORI)
 - HIP-1211 — AI, the model API
 - HIP-0002 — HLLM
