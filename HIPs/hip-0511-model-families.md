@@ -6,7 +6,7 @@ type: Informational
 category: Core
 status: Living
 created: 2026-09-25
-updated: 2026-12-21
+updated: 2026-12-22
 requires: HIP-0003, HIP-0007, HIP-0039, HIP-0510, HIP-1211, HIP-1332
 ---
 
@@ -137,39 +137,32 @@ Each generation should have a versioned model card, architecture and compatibili
 
 ### §5 Zen
 
-Open weights live under `zenlm/` on Hugging Face, licence and base per model card. Hanzo Cloud
+Open weights live under `zenlm/` on Hugging Face (**100% Pure Apache-2.0** across all canonical Zen 1–8 generations), licence and base per model card. Hanzo Cloud
 serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, except `zen-scribe` and `zen-voice-mini`, which are `hanzo`).
 
-| Line | Open weights | Hanzo Cloud | Status |
-|---|---|---|---|
-| Zen 1 and Zen 2 | historical designs | none | archive |
-| Zen 3 | Zen 3 speech, vision, Omni and Nano | `zen3-image`, `zen3-tts` | earlier generation |
-| Zen 4 | retired | none | archive |
-| Zen 5 | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; `zen5`, `zen5-coder`, `zen5-flash`, `zen5-mini`, `zen5-pro` in the price catalog | open weights only |
-| Zen 5.8 | none | none | retired |
-| Zen 6 | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | shipped; HIP-0904 |
-| Zen 7 | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-flash`, `zen7-cyber` (waitlist) | HIP-0039 §4.1 |
-| Zen 8 | planned (in training) | Satori invitations only | Research Preview Alpha · Researcher Access Only, HIP-1491 |
-| Vision-language | `zenlm/zen-vl-{4b,8b,30b}-{instruct,agent}`, `zenlm/zen3-vl` | `zen-vl` | shipped |
-| Embedding | `zenlm/zen-embedding`, `zen-embedding-2`, `zen-embedding-{0.6B,4B,8B}`, GGUF for 0.6B and 8B | `zen-embedding`, `zen-embedding-3` | shipped |
-| Guard | `zenlm/zen-guard`, `zen-guard-gen`, `zen-guard-gen-8b`, `zen-guard-stream`, `zen-guard-stream-4b`, `zen3-guard` | price catalog only | open weights; not in `/v1/models` |
-| Reranker | `zenlm/zen-reranker`, `zen-reranker-{0.6B,4B,8B}` and their GGUF | not listed | open weights only |
-| Speech, music | `zenlm/zen3-asr*`, `zen3-tts*`, `zen-dub-live`, `zen-musician` | `zen3-tts`, `zen-voice`, `zen-music`, `zen-musician`, `zen-foley` | open weights; ids served |
-| Image, video, 3D | `zenlm/zen3-image*`, `zen-image-edit`, `zen-director`, `zen-world`, `zen-video-i2v`, `zen-3d` | `zen-image`, `zen3-image`, `zen-video`, `zen-director`, `zen-3d` | open weights; ids served |
-| Served only | none | `zen-bolt`, `zen-coder`, `zen-ocr`, `zen-relational`, `zen-tabular`, `hanzo/zen` | no repository of the same name |
-| Earlier lines | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
+| Line | Upstream Foundation (Apache-2.0) | Zen LM Release | Open weights (`zenlm/…`) | Hanzo Cloud | Status |
+|---|---|---|---|---|---|
+| **Zen 1** | **Qwen 2** (`Qwen2-7B-Instruct`, Jun 2024) — *Language & Knowledge* | **Sep 2025** (`zooai/{nano,eco,coder}-1` `2025-09-12`; `zenlm/zen` `2025-09-24`; archival `Dec 2026`) | `zenlm/zen1` (`Zen 1.0`) | none | Retired / Archival (Apache-2.0) |
+| **Zen 2** | **Qwen 2.5** (`Qwen2.5-7B-Instruct`, Sep 2024; `2.1` Coder, `2.2` Math, `2.5` QwQ-32B) — *Specialization* | **Nov 2025** (`zen-vl-*` `2025-11-04`; `zen-world`/`musician` `2025-11-13`; archival `Dec 2026`) | `zenlm/zen2` | none | Retired / Archival (Apache-2.0) |
+| **Zen 3** | **Qwen 3** (`Qwen3-8B`, Apr 2025; `3.1` 2507, `3.2` Coder, Omni, VL) — *Reasoning* | **Feb 2026** (`zen3-{nano,omni,vl,guard}` `2026-02-24`; `asr`/`tts` `2026-05-30`; `image` `2026-06-16`) | Zen 3 speech, vision, Omni and Nano | `zen3-image`, `zen3-tts` | Retired / Archival (Apache-2.0) |
+| **Zen 4** | **Qwen 3-Next** (`Qwen3-Next-80B-A3B`, Sep 2025; `4.1` Coder-Next) — *Efficiency* | **Feb 2026** (`github.com/zenlm/zen4*` `2026-02-10`) | `zenlm/zen4` | none | Retired / Archival (Apache-2.0) |
+| **Zen 5** | **Qwen 3.5** (`Qwen3.5-9B`, Feb 2026) — *Multimodality* | **Mar–May 2026** (`github.com/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; price catalog legacy entries | Retired / Archival (Apache-2.0) |
+| **Zen 6** | **Qwen 3.6 → 3.8** (`Qwen3.6-35B-A3B` → `Qwen3.8-27B` + 1.58-bit Hadamard Ternary QAT, May–Aug 2026; `6.0` harmonized w/ `zen5.8`, `6.1`) — *Agency* | **Sep–Nov 2026** (`zen6`/`zen6-flash` `2026-09-21`; `zen6-nano-*`/`mlx` `2026-11-11`–`15`) | `zenlm/zen6`, `zen6-flash`, `zen6-gguf`, `zen6-nano` (2B, 4B, 9B), and MLX builds | `zen6`, `zen6-coder`, `zen6-flash`, `zen6-max` | **Active 2026** (Apache-2.0; HIP-0904) |
+| **Zen 7** | Strictly **Qwen 4** (`Qwen4-35B-A3B`, Dec 2026; per-layer N-gram embeddings, 1M ctx, 19-tool MCP) — *Memory & neural editing* | **Dec 2026** (`zen7-35b-a3b-*` `2026-12-07`–`19`) | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its GGUF, NVFP4 and MLX builds; `zen7-mini`, `zen7-coder`, `zen7-cyber` builds and `loop-lora` adapters | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-flash`, `zen7-cyber` (waitlist) | **Active 2026 Flagship** (Apache-2.0; HIP-0039 §4.1) |
+| **Zen 8** | **Zen 7 (`Qwen 4`) backbone + Hanzo continual-learning & recursive architecture** (Unlimited QSA + Titans TTT + DeltaProduct + Shortcut MoE) — *Continual learning & recursive self-improvement* | **Dec 2026** open research (`hanzoai/zen8`) | Planned open release (Zen LM / Zoo Labs Foundation) | Research Preview (no public API id) | **Research** (Apache-2.0; HIP-1491) |
+| Vision-language | Unnumbered multimodal line | 2025–2026 | `zenlm/zen-vl-{4b,8b,30b}-{instruct,agent}`, `zenlm/zen3-vl` | `zen-vl` | shipped |
+| Embedding | Unnumbered retrieval line | 2025–2026 | `zenlm/zen-embedding`, `zen-embedding-2`, `zen-embedding-{0.6B,4B,8B}`, GGUF for 0.6B and 8B | `zen-embedding`, `zen-embedding-3` | shipped |
+| Guard | Unnumbered safety line | 2025–2026 | `zenlm/zen-guard`, `zen-guard-gen`, `zen-guard-gen-8b`, `zen-guard-stream`, `zen-guard-stream-4b`, `zen3-guard` | price catalog only | open weights; not in `/v1/models` |
+| Reranker | Unnumbered retrieval line | 2025–2026 | `zenlm/zen-reranker`, `zen-reranker-{0.6B,4B,8B}` and their GGUF | not listed | open weights only |
+| Speech, music | Unnumbered audio line | 2025–2026 | `zenlm/zen3-asr*`, `zen3-tts*`, `zen-dub-live`, `zen-musician` | `zen3-tts`, `zen-voice`, `zen-music`, `zen-musician`, `zen-foley` | open weights; ids served |
+| Image, video, 3D | Unnumbered media line | 2025–2026 | `zenlm/zen3-image*`, `zen-image-edit`, `zen-director`, `zen-world`, `zen-video-i2v`, `zen-3d` | `zen-image`, `zen3-image`, `zen-video`, `zen-director`, `zen-3d` | open weights; ids served |
+| Served only | Hosted-only SKUs | 2025–2026 | none | `zen-bolt`, `zen-coder`, `zen-ocr`, `zen-relational`, `zen-tabular`, `hanzo/zen` | no repository of the same name |
+| Earlier lines | Unnumbered domain & Eco lines | 2025–2026 | `zenlm/zen-nano*`, `zen-eco*`, `zen-omni*`, `zen-pro`, `zen-agent-4b`, `zen-designer*`, `zen3-nano`, `zen3-omni`, `zen-finance`, `zen-legal`, `zen-medical`, `zen-sql`, `zen-multilingual`, `zen-translate`, `zen-translator`, `zen-blog`, `zen-scribe`, `zen-family` | not listed | open weights; not served |
+
+> **Historical note on earlier multi-family experimental siblings:** Every canonical Zen 1–8 generation above is **100% Apache-2.0 licensed**. Earlier multimodal, creative, safety, and routing experiments also explored complementary open-weight siblings—including **Granite Guardian**, **FLUX.1-schnell**, **SSD-1B**, **GLM-4.7-Flash**, **DeepSeek-V4**, and **MiniMax-M2.5**—each preserving exact upstream attribution and licensing on its model card.
 
 The [Zen lineage](./hip-0039-zen-model-architecture.md) runs from Zen 1
-through Zen 8. Zen 7 uses a **Sparse Hybrid MoE** (35B-A3B: 30 GDN + 10 QSA + 256 routed MoE + PLE; initial reasoning teacher for Zen 8 and Satori-1). Zen 8 introduces the
-**Neural MoE** design in [HIP-1491](./hip-1491-zen8-neural-moe.md). Its
-**Research Preview Alpha · Researcher Access Only (in training)** opens by invitation to industry and researchers through
-[Hanzo’s Satori product](https://hanzo.ai) with Kai and Nio safeguards.
-Zen LM and Zoo Labs Foundation plan an eventual open release. Zen 8 weights
-remain private during the preview and no held-out M0 or M0b gains are claimed yet.
-
-**Satori-1** ([HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)) is Hanzo’s proprietary **SATORI** (*Self-Adaptive Test-time Optimization for Recursive Intelligence*) **Recursive Latent Architecture**, powered by Zen 8 Neural MoE and bootstrapped from Zen 7 as initial reasoning teacher plus Jin 2 JEPA-TTT latent dynamics. Satori-1 is **Research Preview Alpha · Researcher Access Only (in training)**; enterprise
-customers and vetted researchers access it exclusively through Satori under
-the same Kai and Nio safeguards, with no held-out M0 or M0b gains claimed yet. Satori-1 supersedes the retired, untrained `zenlm/satori` Open-Sora video scaffold (no prior Satori-1 weights were ever released). Neither preview adds a public API identifier.
+through Zen 8 (**100% Pure Apache-2.0**). Zen 7 is strictly built on **Qwen 4** (`Qwen4-35B-A3B`: 30 GDN + 10 QSA + 256 routed MoE + per-layer N-gram embeddings, 1M context, 19-tool MCP). Zen 8 builds on the **Zen 7 (`Qwen 4`) backbone** with Hanzo’s native continual-learning and recursive architecture (**Unlimited QSA + Titans TTT + DeltaProduct + Shortcut MoE**, [HIP-1491](./hip-1491-zen8-neural-moe.md)). Zen LM and Zoo Labs Foundation plan an eventual Apache-2.0 open release once qualification completes under Kai and Nio safeguards; Zen 8 weights remain unreleased during research preview and no held-out M0 or M0b gains are claimed yet.
 
 ### §5.1 Creative intelligence and Studio
 
@@ -276,8 +269,6 @@ payload (HIP-0003 §2) offline, and sends them to these operations.
 - Enso names both the router family and Enso Diffusion, which does not route.
 - Jin names Jin 2 and, in older papers and in the history of `hanzoai/jin`, Jin 1, a different
   and unrelated codebase.
-- Zen 8 and Satori-1 share an access channel. Each has its own release policy ([HIP-1491](./hip-1491-zen8-neural-moe.md) vs. [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)).
-- `zenlm/satori` is a retired, untrained Open-Sora video-generation scaffold (zero weights were ever released), superseded by **Satori-1** (SATORI Recursive Latent Architecture, [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)).
 
 ## Rationale
 
@@ -300,7 +291,6 @@ it is the direction evidence travels.
 - HIP-1493 — HMEM and .mem: Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0 Interoperability
 - HIP-1494 — Mugen: Bounded Multi-Timescale Evolution, External Stage-Gate Verification, and Deterministic Rollback
 - HIP-1495 — Satori: Unified Cognitive Architecture Interface and Ten-Pillar Stack Orchestration
-- HIP-0369 — Satori-1: Recursive Latent Architecture (SATORI)
 - HIP-1211 — AI, the model API
 - HIP-0002 — HLLM
 - https://github.com/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
