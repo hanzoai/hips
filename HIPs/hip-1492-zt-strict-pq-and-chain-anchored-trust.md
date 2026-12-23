@@ -90,6 +90,32 @@ The ZT controller is active on the holder of the hanzod Quasar lease
 stops serving. The lease's committee must tolerate the loss of any two of five
 voters (dgx, evo, van, ra, isis).
 
+### 6. Datastore below the fabric
+
+hanzod's Quasar store holds the ZT controller lease and snapshot, so Quasar
+never runs over ZT: replication between hosts (`:2380`) is direct ML-KEM-1024
+TLS 1.3 with one ML-DSA-65 certificate per host, the subject being the IAM
+principal `host/<name>` and the member id taken from the certificate. A host
+certificate verifies offline against the cluster CA, so the store forms quorum
+with IAM and ZT both down. A k3s guest reaches only its own hanzod, over
+vhost-vsock; it has no IP route to `:2379` or `:2380`.
+
+### 7. Git over ZAP
+
+Factory pushes over SSH get a post-quantum key exchange and classical
+signatures (Ed25519 user certificates and host key; OpenSSH has no ML-DSA key
+type). The fabric path removes SSH from the trust chain:
+
+- `git-upload-pack` and `git-receive-pack` run as a ZAP service hosted by
+  gitd on the fabric; the fabric connection is ML-KEM-1024 TLS 1.3.
+- The caller presents an IAM ML-DSA-65 access token with audience
+  `hanzo-git`; gitd verifies it against IAM's keys and authorizes the
+  repository by the token's subject and org, as it does for HTTPS today.
+- The client is a git remote helper, `git-remote-hanzo`, so `git push
+  hanzo://<org>/<repo>` works unchanged; it dials the service through the
+  local ZT identity and streams the pack protocol in ZAP frames.
+- SSH stays for plain OpenSSH clients.
+
 ## Rationale
 
 One rule per concern: one key-exchange group, one signature algorithm, one
