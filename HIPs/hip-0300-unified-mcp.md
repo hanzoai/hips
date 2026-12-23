@@ -94,9 +94,10 @@ The key words MUST, MUST NOT, SHOULD and MAY are as in RFC 2119.
 
 ### §2 Local servers
 
-1. A local server ships the tools that need the machine: `fs`, `exec`, `git`,
+1. A local server ships the tools that need the machine: `fs`, `shell`, `repl`, `git`,
    `code`, `fetch`, `workspace`, `ui`, and the optional `think`, `memory`,
-   `plan`, `tasks`, `mode`. These need no account.
+   `plan`, `tasks`, `mode`. These need no account. (`exec` remains a silent
+   legacy alias for `shell`.)
 2. A local server MUST NOT implement a cloud operation itself, generate a
    catalogue of them, or describe them in any form. It reaches the cloud by
    forwarding:
