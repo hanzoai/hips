@@ -88,7 +88,7 @@ CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
             "sha256": "0x5354b763a09a18dad685520837ddb5c65c9d7f37415565250a0b768da9607af8",
             "sha3_256": "0x63fdeddb64f32bb3425c49625a457f328b1e9c8e52c9905a7e3c81f6d9601a8e",
         },
-        "publicRpcUrl": "https://api.lux-test.network/v1/bc/C/rpc",
+        "publicRpcUrl": "https://api.lux-test.network/v1/chain/c/rpc",
         "authoritativeSpecs": ["LP-0110", "LP-0117", "LP-0130", "LP-0180", "HIP-1484"],
     },
     {
@@ -135,7 +135,7 @@ CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
             "sha256": "0xe36ff09a2d1805f183ab6e059b1a19e31eef2c13d96307edabb8a51147d4c826",
             "sha3_256": "0x430a7c57389335dd9a2aea6e41c8734714e57141a820c736780f694e9fec6f1c",
         },
-        "publicRpcUrl": "https://api.hanzo.network/v1/bc/hanzo/rpc",
+        "publicRpcUrl": "https://api.hanzo.network/v1/chain/hanzo/rpc",
         "authoritativeSpecs": ["HIP-0001", "HIP-0020", "HIP-0024", "HIP-1479", "HIP-1484", "LP-0180"],
     },
     {
@@ -201,7 +201,7 @@ CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
             "sha256": "0x320c10d1388307bd4b9b146a8a6d6b1f9be89e8510e6e9c17af4d110a0185f8a",
             "sha3_256": "0xda437997057a3116f0a5e685ba5d58af58329de47357d930e114f0fb478d9f09",
         },
-        "publicRpcUrl": "https://api.zoo.network/v1/bc/zoo/rpc",
+        "publicRpcUrl": "https://api.zoo.network/v1/chain/zoo/rpc",
         "authoritativeSpecs": ["ZIP-0015", "ZIP-0804", "ZIP-0820", "ZIP-0821", "HIP-1484", "LP-0180"],
     },
     {

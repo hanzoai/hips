@@ -113,7 +113,7 @@
         "snapshotManifest": "0x3a8d14a0de157b5ca4f5874e35df8bd747ed65ff885612ce2425a263529d9fb6",
         "vmAbiEnvelope": "0x584b96932761afc3c6d4ced21d3654190fb8d341a3c8bb65d38b42738395e98c"
       },
-      "publicRpcUrl": "https://api.lux-test.network/v1/bc/C/rpc",
+      "publicRpcUrl": "https://api.lux-test.network/v1/chain/c/rpc",
       "authoritativeSpecs": [
         "LP-0110",
         "LP-0117",
@@ -216,7 +216,7 @@
         "snapshotManifest": "0xd05e68666829d6910d6766f38ead4163c359511a689c90437b85971767b9bf59",
         "vmAbiEnvelope": "0xaa8009f0cf7ac4426020e7d88a34136e7261f95ef899f08a1a64a92b1601ff9e"
       },
-      "publicRpcUrl": "https://api.hanzo.network/v1/bc/hanzo/rpc",
+      "publicRpcUrl": "https://api.hanzo.network/v1/chain/hanzo/rpc",
       "authoritativeSpecs": [
         "HIP-0001",
         "HIP-0020",
@@ -369,7 +369,7 @@
         "snapshotManifest": "0x83220084c33beb8f65838873cc3239554e07b08cee2e96f842729ef5aea68a4a",
         "vmAbiEnvelope": "0x79b0e3ccf9efa502374abe254f607182c301d02a73dab30e4d0c46bed48fc1be"
       },
-      "publicRpcUrl": "https://api.zoo.network/v1/bc/zoo/rpc",
+      "publicRpcUrl": "https://api.zoo.network/v1/chain/zoo/rpc",
       "authoritativeSpecs": [
         "ZIP-0015",
         "ZIP-0804",
