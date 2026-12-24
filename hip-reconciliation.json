@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:f7bcbd70625323f6514d1d0600be76b340a6cc8c4fdc8947e1e7f249584fd06c",
+    "digest": "sha256:280a61c995cb78c0d7727dca2bbe60aacc62ffdbd719c02c4ea73f112914c5f6",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 394,
+    "hip_count": 395,
     "status": {
-      "Draft": 138,
+      "Draft": 139,
       "Final": 239,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 374
+      "Standards Track": 375
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 71,
+      "Core": 72,
       "Cryptography": 8,
       "Governance": 14,
       "Infrastructure": 112,
@@ -36,7 +36,7 @@
       "Security": 18
     },
     "architecture_assignment": {
-      "category-inference": 298,
+      "category-inference": 299,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 19,
       "economic-production": 41,
       "execution": 137,
-      "hanzo": 75,
+      "hanzo": 76,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,21 +55,21 @@
         "none": 4,
         "partial": 57,
         "shipped": 152,
-        "unassessed": 181
+        "unassessed": 182
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 389
+        "unassessed": 390
       },
       "rust": {
         "none": 1,
-        "partial": 38,
+        "partial": 39,
         "shipped": 13,
         "unassessed": 342
       }
     },
-    "outstanding_review_hips": 394,
+    "outstanding_review_hips": 395,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -8857,6 +8857,88 @@
           "documentation",
           "editorial",
           "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-0310",
+      "file": "HIPs/hip-0310-leaderless-permissionless-open-superintelligence-protocol.md",
+      "title": "Leaderless Permissionless Open Superintelligence Protocol on hanzod",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0129",
+        "HIP-0210",
+        "HIP-1165",
+        "HIP-1344",
+        "HIP-1479",
+        "HIP-1480",
+        "HIP-1482",
+        "HIP-1486",
+        "HIP-1488",
+        "HIP-1489",
+        "HIP-1490",
+        "HIP-1494"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": true,
+          "security": true,
+          "privacy": true,
+          "reliability": false,
+          "performance": false,
+          "economics": true,
+          "compatibility": true,
+          "testing": false,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": true,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "reliability",
+          "performance",
+          "testing",
+          "documentation",
+          "editorial"
         ],
         "terminology_candidates": [],
         "issues": []
