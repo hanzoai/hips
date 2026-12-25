@@ -66,7 +66,7 @@ Normative Client Transport Defaults:
 | **Internal services** | Native ZAP | Native ZAP over PQ TCP/TLS |
 
 1. A dedicated WebTransport origin (`zap.hanzo.ai`) MUST be preserved where CDN proxies do not establish HTTP/3 to origin. Both `/v1/zap` and `/v1/dev/zap/<id>` share the single UDP/443 ML-KEM-1024 WebTransport listener.
-2. WebSocket servers serving `/v1/ws` (and the rolling-upgrade alias `GET /v1/zap`) MUST disable `permessage-deflate` (`EnableCompression: false`) to prevent per-connection zlib sliding-window memory blowup under broadcast fanout.
+2. WebSocket servers serving `/v1/ws` MUST disable `permessage-deflate` (`EnableCompression: false`) to prevent per-connection zlib sliding-window memory blowup under broadcast fanout. `/v1/zap` MUST NOT serve a competing WebSocket alias.
 3. `/v1/sse` MUST set `Content-Type: text/event-stream; charset=utf-8`, `Cache-Control: no-cache, no-transform`, and `X-Accel-Buffering: no`, MUST emit monotonic `id: <seq>` headers on every event, and MUST replay missed events when `Last-Event-ID` or `?cursor=` is supplied.
 4. First-party clients MUST NOT perform application-level HTTP polling or long-polling against ZAP-backed services.
 
@@ -148,10 +148,10 @@ Canonical Method-ID Allocation Table:
 - **Post-quantum transport:** WebTransport sessions pin TLS 1.3 key exchange to `ML-KEM-1024` / `X25519MLKEM768` per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md).
 - **Cross-replica integrity:** Cross-pod `sdk/coord` frames are AES-GCM sealed under the deployment master key with sender sequence/timestamp freshness checks, dropping forged or replayed frames unread.
 
-## Backwards Compatibility
+## Backwards Compatibility & Zero Competing Layers
 
-- Legacy per-service ZAP WebSocket routes (`/v1/network/zap/:device_id`, `/v1/workflow/zap/:worker_id`) remain mounted during rolling fleet upgrades and delegate to the same zero-JSON binary handlers.
-- External third-party REST/JSON and SSE endpoints remain untouched at the external API boundary.
+- **One engine, one route per protocol:** Legacy per-service WebSocket routes (`/v1/network/zap/:device_id`, `/v1/workflow/zap/:worker_id`), the competing `GET /v1/zap` WS alias, and per-worker standalone socket loops in `hanzod` are **removed**. All network (`0x0200..0x0204`) and workflow (`0x0300..0x0302`) ZAP traffic multiplexes strictly over `/v1/zap` (QUIC WebTransport / HTTP/2) and `/v1/ws` (binary WS fallback).
+- External third-party REST/JSON endpoints remain untouched at the external API boundary.
 
 ## References
 
