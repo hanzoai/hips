@@ -442,6 +442,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1498](./HIPs/hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) | Zero-Raft Native hanzod Quasar HA and Hot-Swappable ... | Standards Track | Infrastructure | Final | shipped | - | shipped |
 | [HIP-1499](./HIPs/hip-1499-unprivileged-native-rust-hanzo-o11y-over-pure-pq-zap.md) | Unprivileged Native Rust hanzo-o11y Telemetry over P... | Standards Track | Infrastructure | Final | - | - | shipped |
 | [HIP-1500](./HIPs/hip-1500-native-pure-pq-scram-sha-256-plus-channel-binding.md) | Native Pure-PQ SCRAM-SHA-256-PLUS Channel Binding fo... | Standards Track | Cryptography | Final | shipped | - | - |
+| [HIP-1501](./HIPs/hip-1501-unified-binary-zap-transport-and-event-bus.md) | Unified Binary ZAP Transport, /v1/zap Gateway, and D... | Standards Track | Interface | Final | shipped | shipped | shipped |
 
 ## HIP Process
 
