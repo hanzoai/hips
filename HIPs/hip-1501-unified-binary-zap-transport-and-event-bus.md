@@ -94,6 +94,7 @@ Canonical Method-ID Allocation Table:
 | :--- | :--- | :--- | :--- |
 | `0x0001` | `MethodAuth` | Client → Server | Authenticate shared session once via IAM bearer in `Cap` |
 | `0x0002` | `MethodPing` | Client → Server | Binary keepalive returning `[u8 ver=1][i64 LE server_ns]` |
+| `0x0003` | `MethodTicket` | Client → Server | Mint 5m stateless cross-pod `"ZPT1"` AES-256-GCM session resumption ticket |
 | `0x0010` | `MethodSubscribe` | Client → Server | Subscribe to `topic` from `cursor_seq: u64`; replays missed events |
 | `0x0011` | `MethodUnsubscribe` | Client → Server | Cancel subscription by `sub_id: u32` |
 | `0x0012` | `MethodAck` | Client → Server | Explicit client acknowledgment of event/receipt sequence |
@@ -117,6 +118,20 @@ Canonical Method-ID Allocation Table:
 2. When Pod A publishes an event for `(org, topic)`, it appends the event to its tenant-isolated replay ring, pushes immediately to local subscribers, and publishes one sealed binary frame to `sdk/coord`.
 3. Peer Pod B receives the frame, records the event in its local tenant replay ring (advancing its monotonic sequence watermark and deduplicating by `seq`), and pushes immediately to Pod B's matching subscribers without re-broadcasting.
 4. If a client disconnects from Pod A and reconnects to Pod B passing its last processed `cursor_seq`, Pod B deterministically replays every missed event with `ev.Seq > cursor_seq` for that tenant and topic.
+
+### §6 Stateless Pods: KV-Backed Cold-Pod Replay & Cross-Pod `"ZPT1"` Session Tickets
+
+Production Cloud pods MUST remain **100% stateless** (zero sticky-session requirement, zero lost state across rolling deploys or autoscaling) by riding Hanzo Cloud's existing shared KV (`KV_URL` via `sdk/coord.Values("zapmux")`) and deployment master secret (`sdk/coord.Coord.DeriveKey`):
+
+1. **KV-Backed Cold-Pod Replay Hydration:**
+   - Every `Publish(org, topic, payload)` asynchronously persists the tenant's bounded binary event ring (`EncodeEventRingBin`, up to 256 latest events, 24 h TTL, zero JSON) under `log:<org>` in `KV_URL`.
+   - On `MethodSubscribe(..., cursor_seq > 0)`, warm pods serve replay directly from RAM (0 µs); if a brand-new cold pod lacks events back to `cursor_seq`, it performs ONE binary KV read (`kv.Get("log:" + org)`), hydrates its ring, and replays every missed event in exact sequence order.
+2. **Stateless Cross-Pod AES-256-GCM Session Resumption Tickets (`"ZPT1"`):**
+   - Any authenticated session MAY mint a 5-minute stateless resumption ticket via `MethodTicket (0x0003)` sealed under the deployment-wide 32-byte key derived from `coord.DeriveKey("hanzo zapmux ticket v1")`.
+   - Wire format: `[4B "ZPT1"][12B GCM nonce][AES-256-GCM ciphertext of: ver, exp_unix, session_id, flags, org, subject, user]`.
+   - Presenting a `"ZPT1"` ticket in `call.Cap` on ANY replica (`POST /v1/zap`, `GET /v1/ws`, or QUIC WebTransport `/v1/zap`) authenticates locally in **sub-microsecond** via AES-256-GCM open with zero IAM/OIDC/JWKS or KV roundtrips.
+3. **Zero-Retry Edge Ingress Routing:**
+   - Production ingress (`hanzo-inc/universe/infra/ingress/routes/core.yaml`) MUST mount explicit high-priority routes for `/v1/zap` (`service: cloud-zap`), `/v1/ws` (`service: cloud`), and `/v1/sse` (`service: cloud-zap`) with `never-cache-headers` and **without `api-retry`** so binary streaming, SSE streams, and WebSocket upgrades are never buffered or replayed mid-stream.
 
 ## Benchmarks & Reference Implementation
 
