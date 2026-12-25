@@ -493,7 +493,7 @@ Organizations can choose between two billing modes:
 
 Commerce generates monthly invoices for all users with non-zero activity. Each invoice includes:
 
-- **Header**: Hanzo AI Inc., 548 Market St, Suite 45000, San Francisco, CA 94104
+- **Header**: Hanzo AI, Inc. · San Francisco, CA
 - **Line items**: Subscription fee, credit purchases, overage charges
 - **Usage summary**: Credits consumed by service (LLM Gateway, Cloud, MCP) with request counts
 - **Balance**: Opening balance, credits added, usage consumed, closing balance
