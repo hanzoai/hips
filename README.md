@@ -154,6 +154,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0306](./HIPs/hip-0306-aml-transaction-monitoring.md) | AML Transaction Monitoring, Screening and Case Manag... | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0310](./HIPs/hip-0310-leaderless-permissionless-open-superintelligence-protocol.md) | Leaderless Permissionless Open Superintelligence Pro... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-0311](./HIPs/hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Hanzo Intelligence Index (HII v1.0) and Recursive Se... | Standards Track | Core | Draft | - | - | partial |
+| [HIP-0313](./HIPs/hip-0313-zenlm-dao-genesis-thinking-nodes-and-autonomous-posi-network.md) | ZenLM DAO Genesis, Thinking Nodes & Autonomous PoSI ... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-0369](./HIPs/hip-0369-satori1-recursive-latent-architecture.md) | Satori-1: Recursive Latent Architecture (SATORI) | Standards Track | Core | Draft | - | - | - |
 | [HIP-0400](./HIPs/hip-0400-service-crd.md) | Service CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0401](./HIPs/hip-0401-datastore-crd.md) | Datastore CRD | Standards Track | Operator | Final | - | - | shipped |
