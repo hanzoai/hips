@@ -1,6 +1,6 @@
 ---
 hip: 1501
-title: "Unified Binary ZAP Engine with Explicit /v1/zap, /v1/ws, and /v1/sse Adapters"
+title: "Unified Binary ZAP Engine with /v1/zap, /v1/ws, /v1/sse, /v1/graphql, and /v1/mcp Adapters"
 author: Hanzo AI
 type: Standards Track
 category: Interface
@@ -12,17 +12,19 @@ created: 2026-12-25
 requires: HIP-0005, HIP-1341, HIP-1486
 ---
 
-# HIP-1501: Unified Binary ZAP Engine with Explicit `/v1/zap`, `/v1/ws`, and `/v1/sse` Adapters
+# HIP-1501: Unified Binary ZAP Engine with `/v1/zap`, `/v1/ws`, `/v1/sse`, `/v1/graphql`, and `/v1/mcp` Adapters
 
 ## Abstract
 
-This proposal standardizes Hanzo's **single shared binary ZAP engine** (`sdk/zapmux`) exposed through **three explicit production transport adapters**:
+This proposal standardizes Hanzo's **single shared binary ZAP engine and composed service registry** (`sdk/zapmux` + `zip`) exposed through **five explicit production protocol adapters** on the Cloud host:
 
 - **`/v1/zap`** — Primary native binary ZAP RPC & streaming over HTTP/2 (`POST /v1/zap`, `Content-Type: application/x-zap`) and ML-KEM-1024 QUIC WebTransport (`https://zap.hanzo.ai/v1/zap`).
 - **`/v1/ws`** — Explicit full-duplex TCP fallback carrying raw binary ZAP frames over WebSocket with `permessage-deflate` disabled (zero nested JSON).
 - **`/v1/sse`** — Explicit HTTP/2 Server-Sent Events (`text/event-stream`) compatibility boundary with `Last-Event-ID` / `?cursor=` replay backed by the exact same shared durable event bus.
+- **`/v1/graphql`** — Native host-wide GraphQL engine (`GET` SDL + `POST` query/mutation execution across every composed Cloud capability, plus native `query { zap { wireVersion endpoints { zap ws sse graphql mcp } methods } }` introspection and binary ZAP tunneling via `MethodGraphQL = 0x0020`).
+- **`/v1/mcp`** — Native host-wide Model Context Protocol server (`tools/list`, `tools/call` across every composed Cloud capability, plus `/mcp` 308 signpost and binary ZAP tunneling via `MethodMCP = 0x0021`).
 
-All three endpoints terminate at one shared ZAP dispatcher, one IAM/ACL/metering boundary, one `.zap` schema registry, and one multi-replica HA durable event bus (`seq: uint64`) across Go, Rust, and TypeScript. JSON/text conversion exists strictly at the external `/v1/sse` and third-party API boundaries; application-level polling is retired.
+All five endpoints are owned directly by the Cloud host, advertised in `GET /v1` `_links`, and backed by one IAM/ACL/metering boundary, one `.zap` / `zip` schema registry, and one multi-replica HA durable event bus (`seq: uint64`) across Go, Rust, and TypeScript. JSON/text conversion exists strictly at external compatibility boundaries (`/v1/sse`, `/v1/graphql`, `/v1/mcp`, third-party REST); application-level polling is retired.
 
 ## Motivation
 
@@ -39,15 +41,17 @@ HIP-1501 resolves all four by unifying every first-party client and Cloud servic
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as in RFC 2119.
 
-### §1 Three Explicit Production Endpoints & Client Defaults
+### §1 Five Explicit Production Endpoints & Client Defaults
 
-Every Hanzo Cloud deployment MUST mount all three explicit transport adapters onto the single shared ZAP engine (`sdk/zapmux`), giving ingress, proxies, and observability clean independent routing, timeouts, compression rules, and per-transport metrics while sharing zero-duplication auth, dispatch, and event storage:
+Every Hanzo Cloud deployment MUST mount all five explicit host-owned protocol adapters off the singular ZAP/zip definitions, giving ingress, proxies, and observability independent routing, timeouts, compression policies, and per-transport metrics while sharing zero-duplication auth, dispatch, schema projection, and event storage:
 
 | Endpoint | Protocol | Payload | Purpose |
 | :--- | :--- | :--- | :--- |
 | **`/v1/zap`** | HTTP/2 (`POST`, `application/x-zap`) + QUIC WebTransport (`https://zap.hanzo.ai/v1/zap`, TLS 1.3 + `ML-KEM-1024` / `X25519MLKEM768`) | Binary ZAP v2 | **Primary native RPC and streaming** |
 | **`/v1/ws`** | WebSocket (`wss://api.hanzo.ai/v1/ws`, **`permessage-deflate` MUST be disabled**) | Binary ZAP v2 | **Full-duplex TCP fallback** when UDP/QUIC is unavailable |
 | **`/v1/sse`** | HTTP/2 SSE (`GET /v1/sse?topic=...`, `text/event-stream`, `Last-Event-ID` cursor replay) | Text / JSON | **External compatibility and simple unidirectional subscriptions** |
+| **`/v1/graphql`** | HTTP/2 GraphQL (`GET` SDL + `POST` queries/mutations) + ZAP `MethodGraphQL (0x0020)` | GraphQL JSON / Binary ZAP | **Typed fleet query/mutation surface** projected from one Cloud definition (incl. `query { zap { ... } }`) |
+| **`/v1/mcp`** | HTTP/2 JSON-RPC MCP (`POST /v1/mcp`, `/mcp` → 308) + ZAP `MethodMCP (0x0021)` | MCP JSON-RPC / Binary ZAP | **Agent tool catalog & execution** projected from the same Cloud definition |
 
 Normative Client Transport Defaults:
 
@@ -94,6 +98,8 @@ Canonical Method-ID Allocation Table:
 | `0x0011` | `MethodUnsubscribe` | Client → Server | Cancel subscription by `sub_id: u32` |
 | `0x0012` | `MethodAck` | Client → Server | Explicit client acknowledgment of event/receipt sequence |
 | `0x0013` | `MethodEventPush` | Server → Client | `[u32 0x0013][u8 ver=1][u64 seq][u32 sub_id][str topic][bytes payload]` |
+| `0x0020` | `MethodGraphQL` | Client → Server | `[u8 ver=1][str query][str operationName][bytes variables]` → host `/v1/graphql` |
+| `0x0021` | `MethodMCP` | Client → Server | `[u8 ver=1][str method][bytes params]` → host `/v1/mcp` |
 | `0x0200..0x0204` | `network.*` | Duplex | Community compute attach (`0x0200`), state (`0x0201`), task push (`0x0202`), ACK-confirmed receipt submit (`0x0203`), settle push (`0x0204`) |
 | `0x0300..0x0302` | `workflow.*` | Duplex | Science & fleet GPU worker attach (`0x0300`), ready update (`0x0301`), instant wake push (`0x0302`) |
 
