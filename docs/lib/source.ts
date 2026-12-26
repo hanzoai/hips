@@ -413,9 +413,26 @@ export const source = {
     const filename = `${slugParam.join('/')}.md`;
     const mdxFilename = `${slugParam.join('/')}.mdx`;
 
-    let page = readHIPFile(filename);
-    if (!page) {
+    let page: HIPPage | null = null;
+    if (fs.existsSync(path.join(HIPS_DIR, filename))) {
+      page = readHIPFile(filename);
+    } else if (fs.existsSync(path.join(HIPS_DIR, mdxFilename))) {
       page = readHIPFile(mdxFilename);
+    }
+
+    // Support canonical numeric short slugs (e.g. /docs/hip-0313 -> hip-0313-*.md)
+    if (!page && slugParam.length === 1) {
+      const hipMatch = slugParam[0].match(/^hip-0*(\d+)$/i);
+      if (hipMatch) {
+        const hipNumber = parseInt(hipMatch[1], 10);
+        const matchingFile = getAllHIPFiles().find(file => {
+          const m = file.match(/^hip-0*(\d+)(?:-|\.)/i);
+          return m && parseInt(m[1], 10) === hipNumber;
+        });
+        if (matchingFile) {
+          page = readHIPFile(matchingFile);
+        }
+      }
     }
 
     return page;
@@ -423,9 +440,26 @@ export const source = {
 
   generateParams(): { slug: string[] }[] {
     const files = getAllHIPFiles();
-    return files.map(file => ({
-      slug: file.replace(/\.mdx?$/, '').split('/'),
-    }));
+    const seen = new Set<string>();
+    const params: { slug: string[] }[] = [];
+
+    for (const file of files) {
+      const fullSlug = file.replace(/\.mdx?$/, '');
+      if (!seen.has(fullSlug)) {
+        seen.add(fullSlug);
+        params.push({ slug: fullSlug.split('/') });
+      }
+      const hipMatch = file.match(/^hip-0*(\d+)(?:-|\.)/i);
+      if (hipMatch) {
+        const shortSlug = `hip-${String(parseInt(hipMatch[1], 10)).padStart(4, '0')}`;
+        if (!seen.has(shortSlug)) {
+          seen.add(shortSlug);
+          params.push({ slug: [shortSlug] });
+        }
+      }
+    }
+
+    return params;
   },
 
   getAllPages(): HIPPage[] {
@@ -499,7 +533,7 @@ export const source = {
           children: cat.hips.map(hip => ({
             type: 'page' as const,
             name: `HIP-${String(getHIPNumber(hip)).padStart(4, '0')}: ${hip.data.title.substring(0, 40)}${hip.data.title.length > 40 ? '...' : ''}`,
-            url: `/docs/${hip.slug.join('/')}`,
+            url: `/docs/hip-${String(getHIPNumber(hip)).padStart(4, '0')}`,
           })),
         })),
       ],

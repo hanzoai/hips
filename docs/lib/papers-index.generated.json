@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "site": "https://papers.hanzo.ai",
-  "total": 131,
-  "updatedAt": "2026-12-20T00:00:00Z",
+  "total": 145,
+  "updatedAt": "2026-12-25T00:00:00Z",
   "pillars": [
     {
       "id": "cloud-systems",
@@ -16,21 +16,21 @@
       "label": "Transport & Security",
       "shortLabel": "Transport & Security",
       "description": "Pure post-quantum ZAP RPC, capability-based credential isolation, and hardware-rooted node identity.",
-      "count": 13
+      "count": 14
     },
     {
       "id": "foundation-models",
       "label": "Foundation Models & Zen",
       "shortLabel": "Foundation Models",
       "description": "Zen open-weight language models, ternary quantization-aware training, and private continual learning.",
-      "count": 22
+      "count": 32
     },
     {
       "id": "cognitive-memory",
       "label": "Cognitive & Memory",
       "shortLabel": "Cognitive & Memory",
       "description": "Jin world models, Kai typed decisions, Enso routing, bitemporal assertion graphs, and retrieval.",
-      "count": 21
+      "count": 25
     },
     {
       "id": "inference-runtime",
@@ -51,7 +51,7 @@
       "label": "Economics & Markets",
       "shortLabel": "Economics & Markets",
       "description": "Compute settlement ledgers, sovereign cloud economics, and verifiable compute market mechanisms.",
-      "count": 14
+      "count": 13
     },
     {
       "id": "hardware-tee",
@@ -824,16 +824,338 @@
       "featured": true
     },
     {
+      "id": "zen8-open-intelligence-network",
+      "title": "Zen 8 Open Intelligence Network: PoSI Over PoAI",
+      "subtitle": "Proof of Superintelligence (PoSI) Over Proof of Artificial Intelligence (PoAI), Mugen Autonomous Evolution, and 256 -> 264+ Zero-FLOP Expert Expansion",
+      "abstract": "Apache-2.0 Open Intelligence Network layering Proof of Superintelligence (PoSI) atop Proof of Artificial Intelligence (PoAI) in 100% pure Rust across Triple-Aligned Standards (HIP + ZIP + LP) governed by ZenLM DAO (hanzo.vote, zoo.vote, lux.vote) with Lux sovereign multi-chain L1 (P/X/C/Q/Z-Chains) FIPS 204 ML-DSA-65 settlement. Only the rotating blind SEI holdout panel and validator signing keys remain sealed in-epoch, while Thinking Nodes and Mugen propose harder verifiers, new blind SEI families, upgraded gates, and elastic compute budgets (256 -> 264 -> 512+ expert growth for daily progress) ratified cross-epoch by DAO. Sealed in ML-DSA-65 ledger 4fb270ffe3b0a957 (pqKeyId: efb94deeb2a57b85): blind SEI v1.0 weight_only climbs from Zen 1 (9.00) through Zen 7 Base NVFP4 (69.75) to Zen 8 Dual-Surface NVFP4 (74.62, +4.87, 0/5 regressions); RSI-I v1.0 reaches 95.67 on Grand Pareto; native 256 -> 264+ expert expansion adds 48 MiB BF16 child splits with 0 extra FLOPs, 0.0 step-0 error, and 0.0 exact rollback; and adaptive_zen8 stays strictly separated under HIP-0311 (0.0 GiB VRAM NVMe-mmap ML-DSA-65 .plebank + 1-bit BitDelta).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0311",
+        "HIP-0312"
+      ],
+      "pages": 4,
+      "date": "2026-12-25",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 8",
+        "PoSI",
+        "PoAI",
+        "Mugen",
+        "Apache 2.0",
+        "ZenLM DAO",
+        "HIP",
+        "ZIP",
+        "LP"
+      ],
+      "url": "https://papers.hanzo.ai/zen8-open-intelligence-network/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/zen8-open-intelligence-network.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen8-open-intelligence-network/zen8-open-intelligence-network.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": true
+    },
+    {
+      "id": "zen8-adaptive-intelligence",
+      "title": "Zen 8: Architecture-Native Titans TTT-MLP Upcycling",
+      "subtitle": "Query-Conditioned Gating, Dual-Surface SEI Reasoning, Zero-Contamination Adaptive PLE-Banks, and Post-Quantum DAO Governance (Research Preview)",
+      "abstract": "Zero-LoRA Titans TTT-MLP upcycling atop frozen Zen 7 (35B-A3B) slow weights with bit-exact 0.0 Step-0 identity, 6.00e-8 3-way Metal/ROCm/CUDA sm_121 parity, 18,839.3 tok/s forward throughput on NVIDIA GB10, 560/560 (100%) Kai distractor rejection, Wave Z2 family-disjoint SEI v1.0 RFT (Pass@1 71.88% -> Pass@4 89.50%, +17.62 pp), blind SEI v1.0 weight_only Dual-Surface research candidate 74.62/100 (+4.87 pts vs Zen 7 Base NVFP4 69.75, 137/179, 4/5 domains up, 0/5 regressions, public_release: false), strictly separated adaptive_zen8 zero-contamination .plebank (575 Wave Z2 derivations, 0.00% overlap, 2.09 MiB, 0.0 GiB VRAM, 78.6 us p50 / 11,020 qps), and HIP-0312 / ZIP-0607 DAO governance (ML-DSA-65 0x12202, 123/123 Foundry tests, 42-entry ledger 4fb270ffe3b0a957).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039",
+        "HIP-0311",
+        "HIP-0312"
+      ],
+      "pages": null,
+      "date": "2026-12-25",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 8",
+        "Titans TTT-MLP",
+        "Kai Gate",
+        "HIP-0312",
+        "ZIP-0607",
+        "Research Preview"
+      ],
+      "url": "https://papers.hanzo.ai/zen8-adaptive-intelligence/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen8-adaptive-intelligence.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen8-adaptive-intelligence/zen8-adaptive-intelligence.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen7-technical-report",
+      "title": "Zen 7.0: Hybrid Sparse MoE Technical Report",
+      "subtitle": "Trust-Region Specialist Surgery, Unified-Memory Rust Execution, Pure-Rust QAT, and 12-Gate Release Qualification",
+      "abstract": "Open-weight 35B-A3B 3:1 Gated DeltaNet + Query-Sparse Attention + 256-expert MoE + 16-head Layer-2 PLE + 55-tensor loop sidecar (0 routed experts modified, 0 GiB duplicate expert RAM across 3x35B SKUs, 143.3 ms warm SKU switch, 17.7 s M4 Max boot). Achieves 90.0% standalone AIME 2025 (27/30), 69.75/100 blind SEI v1.0 weight_only on NVIDIA DGX Spark GB10 NVFP4 (+1.61 pts vs MLX 4-bit 68.14, 131/179 = 73.18%, 0 broken graders, 0 timeouts), 73.67% strict IFBench, 83.0% audited AA-LCR, and 77.8% unseen LiveCodeBench v6. Includes Dec 25 ML-DSA-65 ledger (42 entries, 4fb270ffe3b0a957) pure-Rust QAT receipts for Zen 7 2-Bit MLX (R8+0.5xR6: 87.5% HE, 91.7% MCP, 100% 128K Gate 10, 15/15 Gate 11) and Zen 7 Mini True Ternary ONLY (PTQ1_0 9.64 GiB + NVMe-mmap PLE-Q8_0 0 GiB VRAM at 40-61 tok/s GB10; Exact Ternary MLX 0 q==3 lifted to 77.5% HE / 83.3% MCP).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039",
+        "HIP-0300",
+        "HIP-0311"
+      ],
+      "pages": null,
+      "date": "2026-12-25",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 7",
+        "35B-A3B",
+        "MoE",
+        "Rust Engine",
+        "True Ternary Mini",
+        "Apache 2.0"
+      ],
+      "url": "https://papers.hanzo.ai/zen7-technical-report/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen7-technical-report.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen7-technical-report/zen7-technical-report.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen6-hybrid-gdn-ternary",
+      "title": "Zen 6: Hybrid 3:1 Gated DeltaNet & STE Ternary QAT",
+      "subtitle": "Hierarchical Latent Sparse Attention to 10M Context, DFlash2 Drafting, and BF16-Teacher QAT",
+      "abstract": "Standardizes 3:1 Gated DeltaNet + Full Attention across 27.3B Flagship (262K native, 91.6% RULER-1M, 10M D-LSA), Zen 6 27B Ternary 26.9B (5.95 GB PTQ1_0 / 7.21 GB PQ2_0, 84.78 14-test avg, 170.04 tok/s GB10 w/ DFlash2), and Zen 6 Nano (0.8B/2B/4B/9B: BF16-aligned MLX-4bit Gate 4 14/14 on 2B/4B/9B, Gate 2 120/120 on 4B & 119/120 on 0.8B/2B/9B, Gate 6 PASS across all 4; pure-Rust CUDA STE PTQ1_0 recovery -80.3%/-67.4%/KL->0.657/-92.6% KL, 9B 6.0 GiB VRAM 24-41 tok/s Gate 4 14/14 PASS).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039"
+      ],
+      "pages": null,
+      "date": "2026-11-20",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 6",
+        "Gated DeltaNet",
+        "10M Context",
+        "Ternary QAT",
+        "DFlash2"
+      ],
+      "url": "https://papers.hanzo.ai/zen6-hybrid-gdn-ternary/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen6-hybrid-gdn-ternary.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen6-hybrid-gdn-ternary/zen6-hybrid-gdn-ternary.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen5-agentic-coding",
+      "title": "Zen 5: Ultra-Sparse Agentic Coding & MoE++",
+      "subtitle": "Zero-Compute Routing, Asymmetric Single-Node Quantization, and BF16-First Training",
+      "abstract": "Consolidates around ultra-sparse MoE routing (35B-A3B Default, 80B-A3B Coder, 230B-A10B Mini, 284B-A37B Pro) with MoE++ zero-compute experts, ReMoE ReLU routing (~3.1T pool), and 81 GB IQ2_XXS-imatrix single-node compression. Zen5-Mini 230B-A10B lifts SWE-bench Verified by +9.0 pp to 80.2% and reaches 76.3% BrowseComp.",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039"
+      ],
+      "pages": null,
+      "date": "2026-05-15",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 5",
+        "MoE++",
+        "Agentic Coding",
+        "SWE-bench"
+      ],
+      "url": "https://papers.hanzo.ai/zen5-agentic-coding/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen5-agentic-coding.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen5-agentic-coding/zen5-agentic-coding.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen4-frontier-reasoning",
+      "title": "Zen 4: Frontier Reasoning & HHA to 1M Context",
+      "subtitle": "Hierarchical Hybrid Attention, RLVR Thinking, and Sparse Trillion-Parameter Scaling",
+      "abstract": "Introduces Hierarchical Hybrid Attention (-76% 128K KV cache 34 -> 8.1 GB, +48% throughput, 1M context, 87.3% RULER-128K, 91.7% NIAH-1M), RLVR Zen4-Thinking 72B (84.2% AIME 2025, 84.7% GPQA Diamond), Zen4-Coder-Pro 72B-A18B (71.2% SWE-bench Verified), and Zen4-Ultra 1.02T-A96B (95.2% MMLU).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039"
+      ],
+      "pages": null,
+      "date": "2026-02-22",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 4",
+        "HHA",
+        "1M Context",
+        "RLVR",
+        "1T MoE"
+      ],
+      "url": "https://papers.hanzo.ai/zen4-frontier-reasoning/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen4-frontier-reasoning.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen4-frontier-reasoning/zen4-frontier-reasoning.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen3-multimodal-omni",
+      "title": "Zen 3: Unified Multimodal Omni & 128K Scaling",
+      "subtitle": "Streaming Omni 7B, Speech (ASR/TTS), High-Resolution Vision, and 7680-d DSO Embeddings",
+      "abstract": "Unifies 128K dense reasoning (Zen3 14B: 80.2% HumanEval, 88.9% GSM8K, 79.1% MMLU), balanced sub-250 MB edge distillation (Zen3-Nano 0.6B at 2,800 tok/s on A16), streaming Omni 7B (Temporal Sparse Attention + CTC), 11 speech/image models, 6B vision encoder (94.8% DocVQA, 72.1% MMMU), 7680-d DSO embeddings (74.3 MTEB-56), and Guard 8B (99.2% ToxiGen).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039"
+      ],
+      "pages": null,
+      "date": "2026-01-15",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 3",
+        "Multimodal",
+        "Omni",
+        "Vision",
+        "ASR/TTS"
+      ],
+      "url": "https://papers.hanzo.ai/zen3-multimodal-omni/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen3-multimodal-omni.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen3-multimodal-omni/zen3-multimodal-omni.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen2-specialization",
+      "title": "Zen 2: Compact Specialization & MoDE v2 Distillation",
+      "subtitle": "Apache-2.0 Open-Weight Spine, Multimodal Guardrails, and Early Alignment Findings",
+      "abstract": "Establishes the Apache-2.0 open-weight spine and specialized multi-capability suite: MoDE v2 edge distillation lifting Zen2-Nano 0.6B HumanEval by +11.5 pp (22.6% -> 34.1%), Zen2-VL 72B (92.1% DocVQA, 67.8% MMMU), Zen2-Embedding 7B (70.1 MTEB-56), and Zen2-Guard 8B (98.4% ToxiGen, 91.7% WildGuard).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039"
+      ],
+      "pages": null,
+      "date": "2025-11-15",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 2",
+        "Apache 2.0",
+        "MoDE v2",
+        "Distillation",
+        "Guard"
+      ],
+      "url": "https://papers.hanzo.ai/zen2-specialization/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen2-specialization.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen2-specialization/zen2-specialization.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen1-foundation",
+      "title": "Zen 1: Open-Weight Dense & Sparse MoDE Foundation Models",
+      "subtitle": "Six Scaling Tiers from 0.6B Edge to 480B-A48B Sparse MoDE",
+      "abstract": "Inaugural generation of the Zen open-weight family standardizing pre-norm RMSNorm, SwiGLU, Full GQA, and extended-base RoPE up to 200K context across 0.6B–480B-A48B. Zen-Base 7.2B reaches 71.2% HumanEval / 78.9% GSM8K / 72.3% MMLU (156 tok/s INT4); Zen-Next 80B-A3B reaches 84.6% HumanEval at 3B active; Zen-Max 480B reaches 92.7% MMLU and 78.2% GPQA Diamond.",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039"
+      ],
+      "pages": null,
+      "date": "2025-09-18",
+      "authors": [
+        "Antje Worring (CEO, Hanzo AI)",
+        "Zach Kelling (Founding CTO, Hanzo AI)",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 1",
+        "Foundation",
+        "GQA",
+        "MoDE",
+        "Open Weights"
+      ],
+      "url": "https://papers.hanzo.ai/zen1-foundation/",
+      "pdfUrl": "https://papers.hanzo.ai/zen/zen1-foundation.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen1-foundation/zen1-foundation.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": false
+    },
+    {
+      "id": "zen-seven-generations-retrospective",
+      "title": "Seven Generations of Pure Apache-2.0 Open Intelligence",
+      "subtitle": "Deterministic Six-Suite Evaluation, Weight-Space Identity Fusion, and Capability Preservation Across Zen 1–7 (+ Zen 8)",
+      "abstract": "December 2026 retrospective harmonization of the canonical Zen LM lineage (Zen 1 through Zen 7, plus the Zen 8 open research horizon) onto a 100% Pure Apache-2.0 foundation, evaluated under a single deterministic greedy (temp=0.0) six-suite harness (eval_suite_sha256: 9e1a815f09cf). Reports paired pre-to-post receipts for five trained, 8-bit AFQ-fused, and Hugging Face-published generations (Zen 1, Zen 2, Zen 3, Zen 5, Zen 6): 0/50 upstream bleed across all five models, 98%-100% zero-system-prompt Zen self-ID, 90%-100% 19-tool Hanzo MCP and engineering accuracy (20/20 on Zen 6), 90%-100% Suite F anti-propaganda factual neutrality, and +3.33 to +30.00 pp net Suite D gains (20/20 Python pass@1 on Zen 6). Transparently documents the Zen 5 coding_pass_at_1 variance (18->5, 10/15 ast_missing_fn alongside Math 13->20 and STEM 4->19), the live hanzo-engine 1.7.110 audit of Zen 7 35B-A3B-MLX-3bit (19/20 Suite F, 18/20 Math, 43.33 tok/s; Suites A/B/C predating backport), Zen 4 80B-A3B dataset audit (422/36, 0 leaks, 0 overlaps; staged for 128 GB host admission), and Zen 8 open research architecture (Unlimited QSA, Titans TTT, DeltaProduct, Shortcut MoE).",
+      "pillar": "foundation-models",
+      "series": "Zen Family",
+      "hips": [
+        "HIP-0039",
+        "HIP-0300"
+      ],
+      "pages": 10,
+      "date": "2026-12-22",
+      "authors": [
+        "Zach Kelling",
+        "Antje Worring",
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Zen 1-8",
+        "Apache-2.0",
+        "Six-Suite Eval",
+        "Weight-Space Identity",
+        "HIP-0300",
+        "Benchmarks"
+      ],
+      "url": "https://papers.hanzo.ai/zen-seven-generations-retrospective/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-seven-generations-retrospective.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen-seven-generations-retrospective.tex",
+      "githubUrl": "https://huggingface.co/zenlm",
+      "featured": true
+    },
+    {
       "id": "zen7",
-      "title": "Zen 7 (35B-A3B) and learning during use",
-      "subtitle": "Fast weights, sparse attention and runtime recurrence",
-      "abstract": "What survives a context reset? We trace the relationship between fast-weight memory, the Transformer and test-time training, then examine which parts of Zen 7 change within a sequence, across tasks and between releases. On a 1,214-question suite, the 8-bit configuration answered 56 more questions correctly than an unadapted BF16 reference model. The paper separates this comparison from a proposed test of whether a smaller model can learn enough from feedback to overtake a larger frozen one.",
+      "title": "Zen 7 (35B-A3B) and Learning During Use",
+      "subtitle": "Memory & Neural Editing (Active 2026 Flagship) — Fast Weights, PLE, 1M Context, and 19-Tool MCP",
+      "abstract": "Active 2026 Flagship (Memory & neural editing; 100% Pure Apache-2.0 lineage, Upstream Era: Dec 2026; First Zen LM Release: Dec 7-18, 2026 across 14 canonical zen7-35b-a3b-* Hugging Face repos). Examines fast-weight memory, 40-layer hybrid Gated DeltaNet + QSA sparse MoE (35B-A3B), Per-Layer N-Gram Embeddings (PLE), 1M context, 19-tool MCP, null-space orthogonalized weight-space identity (0/803 bleed), and 1-9x runtime recurrence. On a 1,214-question suite, the 8-bit configuration answered 1,086 correctly (+56 over the unadapted BF16 reference).",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
         "HIP-0300"
       ],
-      "pages": 10,
+      "pages": 11,
       "date": "2026-12-15",
       "authors": [
         "Zach Kelling",
@@ -856,12 +1178,12 @@
     {
       "id": "zen6",
       "title": "Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization",
-      "subtitle": "Hadamard-Rotated 1.58-Bit Ternary Checkpoints (2B/4B/9B/27B) and Deterministic Oracle-RL Cyber Defense",
-      "abstract": "Synthesizes the sixth-generation Zen 6 open-weight family across its Apache-2.0 hybrid 3:1 Gated-DeltaNet + GQA ternary checkpoints (Zen 6 Nano 2B/4B/9B and Zen 6 27B across 21 Hugging Face repositories) and the Zen 6 Cyber enclave specialization track (1T-param MoE flagship, 27B Cyber-Edge, and Cyber-Coder trained against deterministic proof, patch, and scope oracles paired with Kai and OpenCyber). Hybrid Muon + AdamW STE-QAT converges CE across 4B/9B/27B while mutating only 0.394%–1.022% of ternary trits, and live NVIDIA GB10 CUDA execution of zen6-nano-4b-PQ2_0-MTP-Q8_0.gguf in Hanzo Engine completes a warm 20-turn developer-agent session in 38.19 s (2.79 ms grounded edit ITL, 49.2% draft acceptance, 1.96× faster than unguarded MTP).",
+      "subtitle": "Agency (Active 2026) — 100% Pure Apache-2.0 Hadamard 1.58-Bit Ternary QAT & Oracle-RL Cyber Defense (Updated Dec 2026)",
+      "abstract": "Synthesizes the sixth-generation Zen 6 open-weight family (Agency; Active 2026; 100% Pure Apache-2.0 lineage, Upstream Era: May-Aug 2026; First Zen LM Release: Sep-Nov 2026, zen6 2026-09-21 and zen6-mlx 2026-11-15; Updated Dec 2026) across hybrid 3:1 Gated-DeltaNet + GQA ternary checkpoints (Zen 6 Nano 2B/4B/9B and Zen 6 27B across 21 Hugging Face repositories) and the Zen 6 Cyber enclave track. Hybrid Muon + AdamW STE-QAT converges CE across 4B/9B/27B while mutating only 0.394%-1.022% of ternary trits, and live NVIDIA GB10 CUDA execution completes a warm 20-turn developer-agent session in 38.19 s (2.79 ms grounded edit ITL).",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
-      "pages": 5,
+      "pages": 6,
       "date": "2026-09-21",
       "authors": [
         "Hanzo AI Research",
@@ -882,15 +1204,15 @@
     },
     {
       "id": "zen5",
-      "title": "Zen 5: Reasoning-Native Frontier MoE and Coding Specialists (zen5.8, zen5.8-coder)",
-      "subtitle": "Generational Architecture Record Bridging Zen 4 to Zen 6",
-      "abstract": "Documents the fifth-generation Zen 5 reasoning-native MoE and agentic coding line (zen5, zen5.8, zen5.8-coder) bridging Zen 4 to Zen 6 and Zen 7. Standardizes structured <think> deliberation, multi-turn HIP-0300 MCP tool fluency, and long-context repository reasoning over sparse MoE backbones. Maintained strictly as an architectural and generational lineage record with zero fabricated retrospective benchmark scores.",
+      "title": "Zen 5: Multimodality, Edge Quantization, and Reasoning-Native Line",
+      "subtitle": "Multimodality (Retired / Archival) — 100% Pure Apache-2.0 Record for zen5 and May 2026 GGUF Distributions (Updated Dec 2026)",
+      "abstract": "Documents the fifth-generation Zen 5 line (Multimodality: native vision/audio and edge inference; Retired / Archival; 100% Pure Apache-2.0 lineage, Upstream Era: Feb 2026; First Zen LM Release: Mar 3, 2026 zen5 and May 29-30, 2026 public GGUF repositories; Archival Update: Dec 2026). Standardizes structured <think> deliberation, multi-turn HIP-0300 MCP tool fluency, and quantized local deployment while noting that historical zen5.8 bridge revisions were harmonized into Zen 6.0.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
         "HIP-0300"
       ],
-      "pages": 4,
+      "pages": 5,
       "date": "2026-05-30",
       "authors": [
         "Hanzo AI Research",
@@ -912,12 +1234,12 @@
     {
       "id": "zen3",
       "title": "Zen 3: Unified Omni, Vision, Speech, Safety Guard, and Domain-Specialist Model Suite",
-      "subtitle": "Canonical Consolidation, Vertical 8B Adaptation, 12 Hz Speech Synthesis, and Multi-Tier Guardrails Across Twenty-Seven Releases",
-      "abstract": "Technical specification and architectural audit of Zen 3, a twenty-seven-repository open-weight release suite published under zenlm/* between February 24 and June 17, 2026 (26 Apache-2.0 plus 1 MIT). Covers nine core consolidation models, six homogeneous 8.19B vertical specialists (medical, legal, finance, SQL, multilingual, translation), a seven-model 30-language ASR, 80 ms forced aligner, and 12 Hz 16-RVQ TTS suite, a three-tier safety guard hierarchy (0.60B/5.78B/8.19B), and five 2D image, 3D SLAT, and dual-stage 28.58B/14.29B-active video pipelines.",
+      "subtitle": "Reasoning (Retired / Archival) — 100% Pure Apache-2.0 Canonical Suite & Vertical 8B Specialists (Updated Dec 2026)",
+      "abstract": "Technical specification and architectural audit of Zen 3 (Reasoning; Retired / Archival; 100% Pure Apache-2.0 canonical lineage, Upstream Era: Apr 2025; First Zen LM Release: Feb 2026, zen3-{nano,omni,vl,guard} 2026-02-24, asr/tts 2026-05-30, image 2026-06-16; Archival Update: Dec 2026). Covers canonical core checkpoints, six homogeneous 8.19B vertical specialists, a seven-model 30-language ASR and 12 Hz TTS speech suite, a three-tier safety guard hierarchy, and multi-scale 2D/3D/video pipelines.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
-      "pages": 9,
+      "pages": 10,
       "date": "2026-02-24",
       "authors": [
         "Zen LM Research",
@@ -943,8 +1265,8 @@
     {
       "id": "zen2",
       "title": "Zen 2: Multimodal Vision-Language, World, Audio, Speech, Translation, and Retrieval Models",
-      "subtitle": "Cross-Modal Architectures, Visual Agents, and Quantized Dense Retrieval Across Seventeen Open-Weight Releases",
-      "abstract": "Architectural specification and repository audit of Zen 2, a seventeen-repository Apache-2.0 open-weight release wave published under zenlm/* between November 4, 2025 and January 12, 2026. Documents six vision-language and GUI agent checkpoints across 4.44B, 8.77B, and 31.07B MoE tiers at 262K context, five world/music/speech/translation repositories (1.93B-14.29B), and a six-repository two-stage retrieval stack pairing a 7.57B last-token dense bi-encoder with quantized GGUF embedding and cross-encoder reranker builds.",
+      "subtitle": "Specialization (Retired / Archival) — 100% Pure Apache-2.0 Cross-Modal & Retrieval Wave (Updated Dec 2026)",
+      "abstract": "Architectural specification and repository audit of Zen 2 (Specialization: coding, mathematics, reasoning, and multimodal expansion; Retired / Archival; 100% Pure Apache-2.0 lineage, Upstream Era: Sep 2024; First Zen LM Release: Nov 2025, zen-vl-* 2025-11-04; Archival Update: Dec 2026). Documents seventeen Apache-2.0 repositories spanning 4.44B/8.77B/31.07B MoE vision-language and GUI agents at 262K context, world/music/speech/translation builds, and a six-repository two-stage quantized retrieval stack.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
@@ -973,13 +1295,13 @@
     {
       "id": "zen1",
       "title": "Zen 1: First-Generation Open Edge, Reasoning, Agent, and Omni Models",
-      "subtitle": "Architectural Specifications, Multi-Runtime Quantization, and Open-Weight Lineage Across Sixteen Genesis Releases",
-      "abstract": "Technical specification and architectural audit of Zen 1, the sixteen-repository open-weight genesis series published jointly by Zoo Labs Foundation (zooai/*) and Zen LM (zenlm/*) between September 12 and October 1, 2025. Covers 0.60B and 4.02B dense edge and tool-calling models, 31.72B dense reasoning, 35.26B Thinker-Talker sparse MoE omni-modal, 235.67B (22B active) vision-language design models, 480.15B sparse MoE coding GGUF shards, 5.00B TI2V video diffusion, and 20.43B MMDiT image editing with exact config.json KV-cache bounds and GGUF/MLX storage measurements.",
+      "subtitle": "Language & Knowledge (Retired / Archival) — 100% Pure Apache-2.0 Genesis Specification (Updated Dec 2026)",
+      "abstract": "Technical specification and architectural audit of Zen 1 (Language & Knowledge; Retired / Archival; 100% Pure Apache-2.0 lineage, Upstream Era: Jun 2024; First Zen LM Release: Sep 2025, zooai/*-1 2025-09-12 and zenlm/zen 2025-09-24; Archival Update: Dec 2026). Covers sixteen genesis repositories spanning 0.60B and 4.02B dense edge and tool-calling models, 31.72B dense reasoning, 35.26B Thinker-Talker sparse MoE omni-modal, 235.67B (22B active) vision-language design models, 480.15B sparse MoE coding GGUF shards, 5.00B video diffusion, and 20.43B image editing with exact KV-cache bounds and GGUF/MLX measurements.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
-      "pages": 10,
-      "date": "2025-09-25",
+      "pages": 11,
+      "date": "2025-09-24",
       "authors": [
         "Zen LM Research",
         "Hanzo AI",
@@ -1031,8 +1353,8 @@
     {
       "id": "zen6-ternary-qat",
       "title": "Zen 6 Nano and Zen 6: Hadamard-Rotated 1.58-Bit Ternary Post-Training and Multi-Runtime Open Weights",
-      "subtitle": "Hybrid 3:1 Gated-DeltaNet and GQA Architecture Across 2B, 4B, 9B, and 27B Open-Weight Releases",
-      "abstract": "We introduce the Zen 6 Nano (2B, 4B, 9B) and Zen 6 (27B) Apache-2.0 open-weight ternary language and multimodal models published across 21 public repositories in the hanzoai and zenlm namespaces. Applying Straight-Through Estimator quantization-aware post-training with a hybrid Muon and AdamW optimizer directly in block Sylvester-Walsh-Hadamard ternary space converges the cross-entropy objective on 4B (3.5585 to 0.2411), 9B (3.5268 to 0.1026), and 27B (2.3220 to 0.9597) checkpoints while mutating only 0.394%-1.022% of discrete ternary trits. Models ship across PTQ1_0 (1.750 bpw), PQ2_0 (2.125 bpw), Q2_0 (2.250 bpw), and MLX-2bit codecs alongside vision projectors and MTP/DFlash2 speculative draft heads.",
+      "subtitle": "Agency (Active 2026) — Hybrid 3:1 Gated-DeltaNet and GQA Across 2B, 4B, 9B, and 27B Open Weights (Updated Dec 2026)",
+      "abstract": "We introduce the Zen 6 Nano (2B, 4B, 9B) and Zen 6 (27B) Apache-2.0 open-weight ternary language and multimodal models published across 21 public repositories in the hanzoai and zenlm namespaces. Applying Straight-Through Estimator quantization-aware post-training with a hybrid Muon and AdamW optimizer directly in block Sylvester-Walsh-Hadamard ternary space converges the cross-entropy objective on 4B (3.5585 to 0.2411), 9B (3.5268 to 0.1026), and 27B (2.3220 to 0.9597) checkpoints while mutating only 0.394%-1.022% of discrete ternary trits across PTQ1_0, PQ2_0, Q2_0, and MLX-2bit codecs.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
@@ -2300,12 +2622,12 @@
     {
       "id": "zen8-neural-moe",
       "title": "Zen 8: Neural Mixture of Experts",
-      "subtitle": "Infinite Context, Continuous Learning, and Recursive Intelligence",
-      "abstract": "Static foundation models separate learning from deployment, leaving parameters frozen while sequences outgrow fixed attention windows. We introduce Zen 8 (Neural MoE), an adaptive-intelligence architecture upcycled from open-weight Zen 7 (35B-A3B) and co-designed with Satori-1, coupling a bounded Sliding Query-Sparse Attention (QSA) ring-eviction window to an O(1) nonlinear Titans / Jin 2 Test-Time Training (TTT-MLP) fast-weight state that consolidates compressible structure causally before KV pages are recycled. Organized across five capabilities—Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context (measuring compressible retention and verbatim recall separately under Shannon limits), and Adaptive Depth—the paper specifies ring-eviction consolidation, spectral collapse guards, bit-exact transactional rollback, and falsifiable M0/M0b qualification criteria (Research Preview Alpha; no held-out gain claimed prior to verified runs).",
+      "subtitle": "Continual Learning & Recursive Self-Improvement (Research) — Infinite Context & Neural MoE on Zen 7 Backbone",
+      "abstract": "Research Preview Alpha (Continual learning & recursive self-improvement; 100% Pure Apache-2.0 open research, hanzoai/zen8, Dec 2026) built on the Zen 7 (35B-A3B) slow-weight backbone plus Hanzo native continual-learning and recursive architecture. Couples a bounded Sliding Query-Sparse Attention (QSA) ring-eviction window to an O(1) nonlinear Titans / Jin 2 Test-Time Training (TTT-MLP) fast-weight state, specifying Neural Plasticity, Neural Editing, Neural Hacking, Infinite Context, Adaptive Depth, spectral collapse guards, bit-exact rollback, and falsifiable M0/M0b gates (no held-out gain claimed prior to verified runs).",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [],
-      "pages": 12,
+      "pages": 13,
       "date": "2026-12-20",
       "authors": [
         "Hanzo AI Research",
@@ -2611,6 +2933,159 @@
       "featured": false
     },
     {
+      "id": "satori1-cognitive-architecture",
+      "title": "Satori: Unified Ten-Pillar Cognitive Architecture, Cryptographic Memory, and Falsifiable M0–M5 Qualification",
+      "subtitle": "Composing Zen 7/8, Jin, Enso, Kai, Sekai, Nio, HMEM/.mem, Mugen, and Zoo over Hanzo Engine and Quasar (HIP-0369, HIP-1495)",
+      "abstract": "Monolithic autoregressive language models conflate prediction, routing, discrete decision-making, world simulation, safety enforcement, memory persistence, and adaptation into a single unconstrained token loop. We specify Satori, Hanzo’s unified ten-pillar cognitive architecture (HIP-0369, HIP-1495) composing Zen 7/8, Jin, Enso, Kai, Sekai, Nio, HMEM/.mem, Mugen, and Zoo over Hanzo ML (hanzoai/ml), Hanzo Engine (hanzoai/engine), hanzoai/gen, and hanzod with native Quasar consensus. Each pillar owns a disjoint responsibility and strict authority boundary, explicitly separating shipped production capabilities from the active M0–M5 research qualification ladder (neither Zen 8 nor Satori-1 has passed Gate M0 or M0b, Jin M0 has not passed, and no AGI claim is made).",
+      "pillar": "cognitive-memory",
+      "series": "Cognitive Stack",
+      "hips": [
+        "HIP-0369",
+        "HIP-1495"
+      ],
+      "pages": 5,
+      "date": "2026-12-21",
+      "authors": [
+        "Hanzo AI Research",
+        "Zoo Labs Foundation"
+      ],
+      "tags": [
+        "Satori",
+        "Cognitive Stack",
+        "Zen 8",
+        "Jin 2",
+        "Enso",
+        "Kai",
+        "Sekai",
+        "Nio",
+        "HMEM",
+        "Mugen",
+        "Zoo"
+      ],
+      "url": "https://papers.hanzo.ai/satori1-cognitive-architecture/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/satori1-cognitive-architecture.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/satori1-cognitive-architecture/satori1-cognitive-architecture.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": true
+    },
+    {
+      "id": "nio-policy-guard",
+      "title": "Nio: Deterministic Fail-Closed Policy Enforcement for Learned Decision and Agentic Systems",
+      "subtitle": "Lattice Composition, Immutable Safety Boundaries, and Post-Quantum Policy Receipts (HIP-1492)",
+      "abstract": "Learned models excel at scoring ambiguous evidence, routing requests, and generating plans, yet delegating authorization or safety enforcement to neural weights fails under adversarial prompting, distribution shift, and continual adaptation. This paper specifies Nio, a deterministic fail-closed policy guard that separates constitutional authority from learned intelligence over a three-element join-semilattice (ALLOW < ASK < DENY) in which deterministic denials act as absorbing elements. We formalize the threat model, prove non-weakening monotonicity under arbitrary adversarial model outputs, specify the Immutable Safety Boundary middleware, and document deployment status.",
+      "pillar": "transport-security",
+      "series": "Cognitive Stack",
+      "hips": [
+        "HIP-1492"
+      ],
+      "pages": 5,
+      "date": "2026-12-21",
+      "authors": [
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "Nio",
+        "Policy Guard",
+        "Safety Boundary",
+        "Kai",
+        "ML-DSA-65",
+        "HIP-1492"
+      ],
+      "url": "https://papers.hanzo.ai/nio-policy-guard/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/nio-policy-guard.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/nio-policy-guard/nio-policy-guard.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": true
+    },
+    {
+      "id": "hmem-pq-provenance",
+      "title": "Cryptographic Provenance for Hierarchical Agent Memory: Pure-PQ ML-DSA-65 Audit Chains, Signed Recall Receipts, Verbatim Quote Firewalls, and MIF 1.0",
+      "subtitle": "Anti-Poisoning .mem Commit DAGs, Deterministic Compilation Firewalls, and Cross-Ecosystem Interchange (HIP-1493)",
+      "abstract": "We present the cryptographic provenance layer of Hanzo Hierarchical Memory (HMEM) and .mem commit DAGs, implemented natively in Go (hanzoai/cloud#459) using Go 1.27.1 standard-library FIPS 204 ML-DSA-65 and in Rust (hanzoai/gen#82). Every episodic mutation appends a signed hash-chain entry and immutable content-addressed commit; every retrieval returns a signed recall receipt verified fail-closed by O11y, Science, and Research ledgers; compiled skills pass a deterministic byte-exact verbatim-span quote gate; and stores exchange schema-valid MIF 1.0 JSON-LD. Measured on Apple M1 Max, ML-DSA-65 recall verification runs at 1,664.1 ops/s, the quote gate validates at 2.02M ops/s with 100% rejection across 2,107,267 adversarial drafts, and the Rust 4-tier .mem harness sustains 827 ops/s with 24/24 MNEMOS 8.0.3 MIF 1.0 round-trips.",
+      "pillar": "cognitive-memory",
+      "series": "Cognitive Stack",
+      "hips": [
+        "HIP-1493"
+      ],
+      "pages": 6,
+      "date": "2026-12-21",
+      "authors": [
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "HMEM",
+        ".mem",
+        "ML-DSA-65",
+        "Post-Quantum",
+        "Verbatim Quote Gate",
+        "MIF 1.0",
+        "HIP-1493"
+      ],
+      "url": "https://papers.hanzo.ai/hmem-pq-provenance/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/hmem-pq-provenance.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hmem-pq-provenance/hmem-pq-provenance.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": true
+    },
+    {
+      "id": "mugen-bounded-evolution",
+      "title": "Mugen: Bounded Multi-Timescale Evolution Under External Stage-Gate Verification and Deterministic Rollback",
+      "subtitle": "Six-Timescale Decomposition, Isolated Verification (gen gate), and Constitutional Containment (HIP-1494)",
+      "abstract": "We specify Mugen, an architecture for bounded multi-timescale evolution composing the standalone open-source Rust harness (hanzoai/gen) with Hanzo’s private recursive-improvement engine while isolating proposal from promotion. Mugen separates adaptation into six timescales and routes durable transitions through a six-stage closed loop gated externally by gen gate and governed fail-closed by Nio constitutional invariants, requiring pre-registered paired McNemar testing (p < 0.01), zero safety regression, decontamination proofs, and sub-5-second signed rollback. No AGI claim and no unverified multi-generation self-improvement gains are claimed.",
+      "pillar": "cognitive-memory",
+      "series": "Cognitive Stack",
+      "hips": [
+        "HIP-1494"
+      ],
+      "pages": 5,
+      "date": "2026-12-21",
+      "authors": [
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "Mugen",
+        "Bounded Evolution",
+        "gen gate",
+        "Nio",
+        "Rollback",
+        "HIP-1494"
+      ],
+      "url": "https://papers.hanzo.ai/mugen-bounded-evolution/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/mugen-bounded-evolution.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/mugen-bounded-evolution/mugen-bounded-evolution.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": true
+    },
+    {
+      "id": "sekai-world-models",
+      "title": "Sekai: Bounded Local-Factor Active Inference and Action-Conditioned World Models for Agentic Systems",
+      "subtitle": "Exact Categorical Filtering, Expected Free Energy Planning, Jin 2 Latent Composition, and Conformance Profiles (HIP-0007)",
+      "abstract": "We present Sekai, Hanzo’s active-inference world-model specification (HIP-0007) and native reference libraries: hanzo-active-inference in Hanzo ML (hanzoai/ml) and hanzo-worlds in Hanzo Engine (hanzoai/engine). Sekai separates exact finite-state Bayesian filtering and Expected Free Energy policy inference from optional action-conditioned latent dynamics supplied by Jin 2 (hanzo.sekai.plan.v1), defines six explicit conformance profiles, and maintains strict separation between simulation and execution authority governed by Kai and Nio.",
+      "pillar": "cognitive-memory",
+      "series": "Cognitive Stack",
+      "hips": [
+        "HIP-0007"
+      ],
+      "pages": 4,
+      "date": "2026-12-21",
+      "authors": [
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "Sekai",
+        "Active Inference",
+        "Expected Free Energy",
+        "World Models",
+        "Jin 2",
+        "HIP-0007"
+      ],
+      "url": "https://papers.hanzo.ai/sekai-world-models/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/sekai-world-models.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/sekai-world-models/sekai-world-models.tex",
+      "githubUrl": "https://github.com/hanzoai/papers",
+      "featured": true
+    },
+    {
       "id": "hanzo-hmem-memory-banks",
       "title": "Programmable Memory Banks (.hmem): Portable, Verifier-Gated Long-Term Memory for Autonomous Agents",
       "subtitle": "Binary Container Format, Context-Sensitive Linkage Retrieval, Kai Non-Regression Admission, and Open Intelligence Portability (HIP-1488, HIP-1489, HIP-1490)",
@@ -2672,38 +3147,6 @@
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-quasar-kine-ha.pdf",
       "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-quasar-kine-ha/hanzo-quasar-kine-ha.tex",
       "githubUrl": "https://github.com/hanzoai/kine",
-      "featured": true
-    },
-    {
-      "id": "hanzo-poui-software-factory",
-      "title": "Proof of Useful Intelligence (PoUI) and Sovereign Open-Core Cloud Architecture",
-      "subtitle": "Verifiable Eight-Class Intelligence Mining, Reproducible Software-Factory Receipts, and Structural Tenancy Boundaries (HIP-1472, HIP-1473, HIP-0130)",
-      "abstract": "Decentralized AI networks and open-core cloud platforms face two coupled structural problems: proving that contributed work reflects verifiable intelligence rather than hash-puzzle waste or gameable activity counters, and structuring a single cloud codebase so open-source single-tenant software and commercial multi-tenant infrastructure coexist without dual-repository drift. We formalize Proof of Useful Intelligence (PoUI, HIP-1472), the decentralized Mesh placement protocol (HIP-1473), and the structural open-core tenancy boundary (HIP-0130). PoUI establishes the invariant that computation alone is not proof, separating ML-DSA-65-signed PoUIReceipt verification across eight mining classes from non-transferable attribution, IAM operational authority, and optional economic settlement, while proving strict negative expected payoff for lazy-evaluator and Sybil-splitting attacks under independent verification and slashing. Within the Software Factory, reproducible builds, deterministic tests, and clean-room scientific replications emit attested receipts while separating state reconciliation from candidate evolution. At the cloud boundary, we formalize the structural single-tenancy predicate—money is wiring, tenancy is structure—enforced at principal.Org and an order-preserving composition root (apps.Order) audited across 109 subsystems of hanzoai/cloud (68 OSS, 24 private, 17 interface-split), grounded alongside published vertical-composition efficiency results.",
-      "pillar": "economics-markets",
-      "series": "Flagship HIP",
-      "hips": [
-        "HIP-1472",
-        "HIP-1473",
-        "HIP-0130"
-      ],
-      "pages": 11,
-      "date": "2026-12-20",
-      "authors": [
-        "Zach Kelling",
-        "Hanzo AI Research"
-      ],
-      "tags": [
-        "PoUI",
-        "Software Factory",
-        "Open-Core",
-        "Hanzo Mesh",
-        "Incentives",
-        "Economics"
-      ],
-      "url": "https://papers.hanzo.ai/hanzo-poui-software-factory/",
-      "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-poui-software-factory.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-poui-software-factory/hanzo-poui-software-factory.tex",
-      "githubUrl": "https://github.com/hanzoai/cloud",
       "featured": true
     },
     {
@@ -3290,16 +3733,16 @@
     },
     {
       "id": "zen4",
-      "title": "Zen4",
-      "subtitle": "Fourth-Generation Language Model",
-      "abstract": "Zen4 is a 14B-parameter fourth-generation language model built on Hierarchical Hybrid Attention (HHA), pairing local sliding-window attention with global cross-attention to support 1M-token contexts at O(n) memory. Native function-calling tokens are integrated directly into the pretraining objective alongside fourth-generation MoDE distillation. Compared to Zen3, Zen4 reduces FLOPs per token by 40% at equivalent quality while scoring 85.4% on MMLU, 81.2% on MATH, 88.3% on HumanEval, 67.4% on GPQA, and 83.1% on IFEval.",
+      "title": "Zen 4: Hierarchical Hybrid Attention Foundation Models",
+      "subtitle": "Efficiency (Retired / Archival) — 100% Pure Apache-2.0 Hybrid Attention & Sparse MoE Line (Updated Dec 2026)",
+      "abstract": "Technical whitepaper for Zen 4 (Efficiency: hybrid attention, Gated DeltaNet, and ultra-sparse MoE; Retired / Archival; 100% Pure Apache-2.0 lineage, Upstream Era: Sep 2025; First Zen LM Release: Feb 10, 2026 via github.com/zenlm/zen4; Archival Update: Dec 2026). Documents Hierarchical Hybrid Attention (HHA) at 1M context with linear O(n) memory and native function-calling pretraining.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
         "HIP-0002"
       ],
       "pages": 10,
-      "date": "2026-01-15",
+      "date": "2026-02-10",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"
@@ -3314,7 +3757,7 @@
       "url": "https://papers.hanzo.ai/zen4/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen4.pdf",
       "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen4_whitepaper.tex",
-      "githubUrl": "https://huggingface.co/zenlm/zen4-14b-instruct",
+      "githubUrl": "https://github.com/zenlm/zen4",
       "featured": false
     },
     {
@@ -3349,15 +3792,15 @@
     {
       "id": "zen-family-overview",
       "title": "The Zen AI Model Family",
-      "subtitle": "Architecture Overview Across Language, Vision, Design, and Speech",
-      "abstract": "This overview documents the Zen AI Model Family across 10 specialized open-weight models: five language models (0.6B to 480B parameters), two Artist models for image generation and editing, two Designer models for visual reasoning, and Scribe for speech recognition. It details shared Mixture-of-Experts routing, extended thinking modes, quantization strategies, benchmark profiles, and deployment patterns from edge devices to enterprise GPU clusters.",
+      "subtitle": "Architecture Overview & December 2026 Canonical 100% Pure Apache-2.0 Zen 1-8 Lineage",
+      "abstract": "Technical overview of the Zen open-weight model family co-developed by Zoo Labs Foundation and Hanzo AI, updated December 2026 with the locked 100% Pure Apache-2.0 Zen 1-8 lineage table and truthful dual timestamps (Upstream Foundation Era vs. First Zen LM Release across Sep 2025-Dec 2026).",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
         "HIP-0002"
       ],
-      "pages": 11,
-      "date": "2025-09-30",
+      "pages": 12,
+      "date": "2025-09-25",
       "authors": [
         "Hanzo AI Research",
         "Zoo Labs Foundation"

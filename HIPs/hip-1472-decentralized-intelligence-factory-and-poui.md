@@ -1,6 +1,6 @@
 ---
 hip: 1472
-title: Hanzo Software Factory, Decentralized Intelligence Factory & PoUI
+title: Hanzo Software Factory, Decentralized Intelligence Factory & PoSI/PoAI
 author: Hanzo AI
 type: Standards Track
 category: Core
@@ -10,7 +10,7 @@ updated: 2026-12-06
 requires: HIP-0000, HIP-0036, HIP-0096, HIP-0097, HIP-1000, HIP-1103, HIP-1122, HIP-1232, HIP-1400, HIP-1401, HIP-1402, HIP-1403, HIP-1414, HIP-1418, LP-5220
 ---
 
-# HIP-1472: Hanzo Software Factory, Decentralized Intelligence Factory & PoUI
+# HIP-1472: Hanzo Software Factory, Decentralized Intelligence Factory & PoSI/PoAI
 
 ## Abstract
 

@@ -18,7 +18,7 @@ export default function ResearchPapersPage() {
     const num = Number(page.data.frontmatter.hip);
     if (!Number.isNaN(num)) {
       hipSlugByNum.set(num, {
-        slug: page.slug.join('/'),
+        slug: `hip-${String(num).padStart(4, '0')}`,
         title: page.data.title,
       });
     }
