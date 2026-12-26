@@ -12,7 +12,7 @@ created: 2026-12-25
 requires: HIP-0005, HIP-1341, HIP-1486
 ---
 
-# HIP-1501: Unified Binary ZAP Engine with `/v1/zap`, `/v1/ws`, `/v1/sse`, `/v1/graphql`, and `/v1/mcp` Adapters
+# HIP-1501: Unified Binary ZAP Engine with /v1/zap, /v1/ws, /v1/sse, /v1/graphql, and /v1/mcp Adapters
 
 ## Abstract
 
@@ -63,7 +63,7 @@ Normative Client Transport Defaults:
 | **CLI** | Binary HTTP/2 streaming (`/v1/zap`) | Binary WSS (`/v1/ws`) for duplex |
 | **`hanzod`** | QUIC WebTransport (`zap.hanzo.ai/v1/zap`) | Binary WSS (`/v1/ws`) |
 | **Third-party integrations** | HTTP/2 SSE (`/v1/sse`) | HTTP |
-| **Internal services** | Native ZAP | Native ZAP over PQ TCP/TLS |
+| **Internal services** (KV, PubSub, SQL, Datastore, HA `:9182`, Base-HA, Cloud) | Native binary ZAP (zero internal gRPC; [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)) | Native binary ZAP over Pure-PQ TLS 1.3 |
 
 1. A dedicated WebTransport origin (`zap.hanzo.ai`) MUST be preserved where CDN proxies do not establish HTTP/3 to origin. Both `/v1/zap` and `/v1/dev/zap/<id>` share the single UDP/443 ML-KEM-1024 WebTransport listener.
 2. WebSocket servers serving `/v1/ws` MUST disable `permessage-deflate` (`EnableCompression: false`) to prevent per-connection zlib sliding-window memory blowup under broadcast fanout. `/v1/zap` MUST NOT serve a competing WebSocket alias.
@@ -108,7 +108,7 @@ Canonical Method-ID Allocation Table:
 
 1. Each authenticated process (`hanzod`, Desktop, browser tab, CLI session) MUST instantiate **one shared ZAP client** (`ZapClient` in Rust, `HanzoZapClient` in TypeScript) multiplexed across all subsystems (`tasks_worker`, `network_worker`, fleet, science, factory, dev).
 2. All outbound RPC calls on a shared connection MUST allocate strictly unique, monotonic `PromiseID`s via atomic counter (`AtomicU32` in Rust, monotonic integer in TypeScript) and resolve explicit server acknowledgments via per-promise correlation (`call_ack` / `call`).
-3. Side-effecting submissions (including compute receipts `0x0203`) MUST NOT be marked submitted or accepted until the matching server `PromiseID` ACK envelope is decoded and verified. Connection drops MUST fail in-flight waiters cleanly so callers perform idempotent retries.
+3. Side-effecting submissions (including PoAI compute receipts `0x0203`, which MUST carry unified `FIPS 204 ML-DSA-65` signatures with zero `Ed25519` split and equal-footing validation across Hanzo production and external/community operators per [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §4.5–§4.6) MUST NOT be marked submitted or accepted until the matching server `PromiseID` ACK envelope is decoded and verified, and MUST be backed by a durable replayable binary outbox when bridging to Hanzo Network L1 (`chainId 36963`). Connection drops MUST fail in-flight waiters cleanly so callers perform idempotent retries.
 4. Reconnect loops MUST use exponential backoff with randomized jitter (500 ms base, 30 s cap) and MUST automatically re-establish all active subscriptions from each subscription's highest received `cursor_seq`.
 
 ### §5 Multi-Replica HA Event Bus & Failover Replay
@@ -131,7 +131,7 @@ Production Cloud pods MUST remain **100% stateless** (zero sticky-session requir
    - Wire format: `[4B "ZPT1"][12B GCM nonce][AES-256-GCM ciphertext of: ver, exp_unix, session_id, flags, org, subject, user]`.
    - Presenting a `"ZPT1"` ticket in `call.Cap` on ANY replica (`POST /v1/zap`, `GET /v1/ws`, or QUIC WebTransport `/v1/zap`) authenticates locally in **sub-microsecond** via AES-256-GCM open with zero IAM/OIDC/JWKS or KV roundtrips.
 3. **Zero-Retry Edge Ingress Routing:**
-   - Production ingress (`hanzo-inc/universe/infra/ingress/routes/core.yaml`) MUST mount explicit high-priority routes for `/v1/zap` (`service: cloud-zap`), `/v1/ws` (`service: cloud`), and `/v1/sse` (`service: cloud-zap`) with `never-cache-headers` and **without `api-retry`** so binary streaming, SSE streams, and WebSocket upgrades are never buffered or replayed mid-stream.
+   - Production ingress (`hanzoai/ingress` core route configuration per [HIP-0068](./hip-0068-ingress-standard.md)) MUST mount explicit high-priority routes for `/v1/zap` (`service: cloud-zap`), `/v1/ws` (`service: cloud`), and `/v1/sse` (`service: cloud-zap`) with `never-cache-headers` and **without `api-retry`** so binary streaming, SSE streams, and WebSocket upgrades are never buffered or replayed mid-stream.
 
 ## Benchmarks & Reference Implementation
 
@@ -171,6 +171,8 @@ Production Cloud pods MUST remain **100% stateless** (zero sticky-session requir
 ## References
 
 - [HIP-0005: Post-Quantum Security for AI Infrastructure](./hip-0005-post-quantum-security-for-ai-infrastructure.md)
+- [HIP-0068: Ingress Standard](./hip-0068-ingress-standard.md)
 - [HIP-1341: Hanzo CA — Post-Quantum PKI and Workload Identity](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md)
+- [HIP-1482: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)
 - [HIP-1486: Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)
 - [HIP-1500: Native Pure-PQ SCRAM-SHA-256-PLUS Channel Binding for ML-DSA Certificates](./hip-1500-native-pure-pq-scram-sha-256-plus-channel-binding.md)
