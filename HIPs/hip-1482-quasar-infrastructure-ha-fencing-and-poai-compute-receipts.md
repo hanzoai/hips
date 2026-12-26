@@ -319,14 +319,14 @@ This section specifies the canonical bridge between [HIP-1240](./hip-1240-o11y-t
 
 ```text
   Inference / Agent / Training Runtime (hanzod / hanzo-engine / enso / cloud)
-       │  1. Execute workload, measure tokens + compute, sign ML-DSA-65 receipt
+       │  1. Execute workload, measure tokens + compute_ms, sign v2 ML-DSA-65 receipt
        ▼
-  O11y Plane (/v1/o11y, event.poai_receipt)
-       │  2. Verify ML-DSA-65 sig, check (node_id, nonce) & receipt_id uniqueness,
-       │     validate epoch window, persist durably in replicated Datastore/S3
+  O11y Plane (/v1/o11y, event.compute_receipt)
+       │  2. Verify v2 ML-DSA-65 sig, check (node_id, nonce) & receipt_id uniqueness,
+       │     validate issued_at_unix skew & epoch window, persist in replicated Datastore/S3
        ▼
   Epoch Aggregator (on epoch close: t >= epoch_end + grace_window)
-       │  3. Sort receipts by receipt_id, build Merkle root + claimsRoot,
+       │  3. Sort receipts by receipt_id, build Merkle root + recordsRoot,
        │     archive bundle to S3, submit EpochCommitment + proofs to A-chain
        ▼
   Lux A-Chain (aivm, HIP-1479)
@@ -340,47 +340,68 @@ This section specifies the canonical bridge between [HIP-1240](./hip-1240-o11y-t
   Settled $AI Balances (1T hard cap, zero double-mint)
 ```
 
-#### 4.1 Canonical Signed Compute Receipt (`hanzo.poai.receipt/v1`)
+#### 4.1 Canonical Signed Compute Receipt (`hanzo-receipt-v2`, `version = 2`)
 
-Every inference, training, embedding, or verifiable agent compute unit eligible for Proof-of-AI accounting MUST emit one canonical receipt record (`schema_version = "hanzo.poai.receipt/v1"`). Binary encoding uses fixed big-endian integers with no trailing bytes; JSON projection over `/v1/o11y/poai/receipts` uses exact snake_case field names with lowercase `0x`-prefixed hex for byte fields:
+Every inference, training, embedding, or verifiable agent compute unit eligible for Proof-of-AI accounting MUST emit one canonical **v2** compute receipt matching `hanzo.ai/o11y/pkg/poaireceipt/receipt.go` byte-for-byte (`version = 2`, `sig_alg = "ml-dsa-65"`):
 
-| Field | Wire Type | Bytes | Normative Requirement |
-|---|---|---|---|
-| `version` | `uint8` | 1 | MUST equal `0x01` (`hanzo.poai.receipt/v1`) |
-| `workload_id` | `bytes32` | 32 | Deterministic `SHA3-256` of tenant/session/request or task execution ID |
-| `node_id` | `bytes32` | 32 | `SHA3-256(mldsa65_pubkey)` bound to a valid [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) workload certificate |
-| `mldsa65_pubkey` | `bytes1952` | 1952 | NIST FIPS 204 ML-DSA-65 public key of the executing compute node |
-| `provider_addr` | `bytes20` | 20 | EVM address receiving the provider emission share ([HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)) |
-| `user_addr` | `bytes20` | 20 | EVM address receiving the user emission share (or zero-address if governed by self-serve policy) |
-| `dest_chain_id` | `uint64` | 8 | Target EVM chain ID (`chainId == networkId`, e.g., `36963` Hanzo Mainnet, `36962` Testnet) |
-| `model_hash` | `bytes32` | 32 | SHA-256 digest of the executed model weights/quantization manifest (OCI/GGUF/safetensors root) |
-| `hardware_class` | `uint16` | 2 | Registry enum identifying attested accelerator class (CPU, Metal, CUDA, ROCm, TEE-GPU) |
-| `compute_units` | `uint64` | 8 | Measured normalized compute work units (must be `>= 1`) |
-| `prompt_tokens` | `uint64` | 8 | Measured input/prompt token count |
-| `completion_tokens` | `uint64` | 8 | Measured output/completion token count |
-| `total_tokens` | `uint64` | 8 | MUST equal `prompt_tokens + completion_tokens`; mismatch MUST reject receipt |
-| `latency_ms` | `uint64` | 8 | Measured wall-clock execution duration in milliseconds (`>= 1`) |
-| `quality_hint` | `uint8` | 1 | Runtime telemetry quality indicator (`0..100`); final `quality` is assigned/validated by A-chain verifiers |
-| `era` | `uint32` | 4 | Emission era index per [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) |
-| `epoch` | `uint32` | 4 | Epoch index within `era` (`epoch < eraEpochs`) |
-| `timestamp_unix` | `uint64` | 8 | Execution completion UTC unix timestamp in seconds; MUST fall inside `[epoch_start, epoch_end]` |
-| `nonce` | `uint64` | 8 | Strictly monotonic per-node sequence counter (`>= 1`) persisted across restarts |
-| `receipt_id` | `bytes32` | 32 | Derived: `SHA3-256("hanzo/poai/receipt/v1" \|\| node_id \|\| workload_id \|\| era \|\| epoch \|\| nonce)` |
-| `signature` | `bytes3309` | 3309 | NIST FIPS 204 ML-DSA-65 signature over `SHA3-256("hanzo/poai/receipt-sig/v1" \|\| canonical_body_bytes)` |
+| Field | Wire Type | Normative Requirement |
+|---|---|---|
+| `version` | `uint32` | MUST equal `2` (canonical v2; v1 and unsigned payloads MUST be rejected) |
+| `sig_alg` | `string` | MUST equal `"ml-dsa-65"` (NIST FIPS 204 ML-DSA-65) |
+| `receipt_id` | `string` | Derived: `"rcpt-" + payload_sha256[:16]` (21 ASCII bytes) |
+| `node_id` | `string` | Derived: `"node-" + hex(sha256(ml_dsa_65_pubkey)[:8])` bound to a valid [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) workload identity |
+| `public_key_b64` | `string` | Standard Base64 encoding of the raw 1,952-byte NIST FIPS 204 ML-DSA-65 public key (`ml_dsa_65_pubkey`) |
+| `network` | `string` | Target network identifier (e.g., `hanzo/mainnet`, `hanzo/testnet`); MUST match verifier network |
+| `workload_id` | `string` | Non-empty deterministic workload/request identifier (`1..128` bytes) |
+| `model` | `string` | Non-empty approved model identifier (`1..256` bytes, trimmed non-empty) |
+| `model_hash` | `string` | Normalized 64-character lowercase hex SHA-256 digest of executed model weights/manifest (`lower(strip_0x(trim(model_hash)))`, 32 bytes) |
+| `input_tokens` | `uint64` | Measured input/prompt token count (`input_tokens + output_tokens >= 1`) |
+| `output_tokens` | `uint64` | Measured output/completion token count (`input_tokens + output_tokens >= 1`) |
+| `compute_ms` | `uint64` | Measured wall-clock compute duration in milliseconds (`>= 1`) |
+| `epoch` | `uint32` | Epoch index within the active emission era ([HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md), [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)) |
+| `issued_at_unix` | `int64` | Execution completion UTC Unix timestamp in seconds (`<= now_unix + 60` s; within bounded `max_age_sec` and active epoch window) |
+| `nonce` | `string` | Non-empty per-node unique replay nonce (`1..128` bytes) persisted across restarts |
+| `payload_sha256` | `string` | Derived: `hex(sha256(preimageV2))` (64 lowercase hex chars) |
+| `signature_b64` | `string` | Standard Base64 encoding of the 3,309-byte FIPS 204 ML-DSA-65 signature over `"hanzo-receipt-v2:" + payload_sha256` with empty context (`ctx = empty`) |
+
+Canonical v2 derivation and signing formulas (byte-for-byte with `hanzo.ai/o11y/pkg/poaireceipt/receipt.go`):
+
+```text
+node_id        = "node-" + hex(sha256(ml_dsa_65_pubkey)[:8])
+preimageV2     = join("\n", [
+                   "hanzo-receipt-v2",
+                   sig_alg,
+                   node_id,
+                   network,
+                   workload_id,
+                   model,
+                   lower(strip_0x(model_hash)),
+                   input_tokens,
+                   output_tokens,
+                   compute_ms,
+                   epoch,
+                   issued_at_unix,
+                   nonce
+                 ])
+payload_sha256 = hex(sha256(preimageV2))
+receipt_id     = "rcpt-" + payload_sha256[:16]
+signature      = ML-DSA-65.Sign(sk, "hanzo-receipt-v2:" + payload_sha256, ctx=empty)
+```
 
 Normative signing rules:
 
-1. **Strict post-quantum identity**: Receipts MUST be signed with `ML-DSA-65` (FIPS 204). Unsigned receipts and classical-only signatures (`Ed25519`, `ECDSA`, `RSA`) MUST be rejected at O11y ingest and by A-chain verifiers.
-2. **Exact body coverage**: `canonical_body_bytes` consists of all fields from `version` through `receipt_id` in exact wire order (2,160 bytes total before `signature`). Modifying any single bit of `model_hash`, token counts, `compute_units`, `dest_chain_id`, `era`, `epoch`, or `nonce` MUST invalidate the signature.
-3. **No secrets or raw prompts**: A compute receipt MUST NEVER include raw prompt text, completion text, API keys, or tenant PII; it carries only cryptographic digests and numeric telemetry measurements.
+1. **Strict post-quantum v2 identity**: Receipts MUST carry `version = 2` and `sig_alg = "ml-dsa-65"` (FIPS 204 ML-DSA-65, 1,952-byte public key, 3,309-byte signature, empty context `ctx = empty`). Version 1 receipts, unsigned receipts, and classical signatures (`Ed25519`, `ECDSA`, `RSA`) MUST be rejected at Cloud ingestion, O11y ingest, epoch aggregation, and A-chain verification.
+2. **Exact preimage & digest binding**: Integers in `preimageV2` (`input_tokens`, `output_tokens`, `compute_ms`, `epoch`, `issued_at_unix`) are formatted in canonical base-10 ASCII with no leading zeros or whitespace, separated by `"\n"` (`0x0a`). Verifiers MUST recompute `node_id`, `payload_sha256`, and `receipt_id` independently from `public_key_b64` and `preimageV2`, and verify `signature_b64` over `"hanzo-receipt-v2:" + payload_sha256` with `ctx = empty`. Modifying any single byte of `model`, `model_hash`, token counts, `compute_ms`, `network`, `epoch`, `issued_at_unix`, or `nonce` MUST fail verification (`ErrTampered` / `ErrInvalidSignature`).
+3. **Fail-closed node & model registries**: When configured with `allowed_nodes` (`node_id -> public_key_b64`) or `approved_models` (`model -> 64-hex model_hash`), O11y MUST fail closed on unknown nodes (`ErrUnknownNode`), unapproved models (`ErrUnapprovedModel`), or mismatched weight digests (`ErrModelHashMismatch`).
+4. **No secrets or raw prompts**: A compute receipt MUST NEVER include raw prompt text, completion text, API keys, or tenant PII; it carries only cryptographic digests, identifiers, and numeric telemetry measurements.
 
 #### 4.2 Replay Protection
 
 Replay attacks MUST be defeated at three independent boundaries:
 
 1. **Node & O11y ingest boundary**:
-   - Each node MUST persist its `nonce` high-water mark to durable local storage before emitting a signed receipt.
-   - O11y ingest (`/v1/o11y/poai/receipts`) MUST reject any receipt with: (a) invalid ML-DSA-65 signature, (b) `receipt_id` already present in `event.poai_receipt`, (c) duplicate `(node_id, nonce)`, (d) `total_tokens != prompt_tokens + completion_tokens`, or (e) `timestamp_unix` outside the active epoch window (beyond bounded clock skew $\le 60$ s) or targeting an already-closed epoch.
+   - Each node MUST persist its `nonce` high-water state to durable local storage before emitting a signed receipt.
+   - O11y ingest (`/v1/o11y/poai/receipts`, writing `event.compute_receipt`) MUST reject any receipt with: (a) `version != 2` or `sig_alg != "ml-dsa-65"` or invalid ML-DSA-65 signature over `"hanzo-receipt-v2:" + payload_sha256` (`ctx = empty`), (b) derived `node_id`, `payload_sha256`, or `receipt_id` mismatch (`ErrTampered`), (c) `receipt_id` already present in `event.compute_receipt` with a conflicting payload or duplicate `(node_id, nonce)`, (d) `compute_ms == 0` or `input_tokens + output_tokens == 0`, or (e) `issued_at_unix > now_unix + 60` (`ErrFutureReceipt`), expired beyond `max_age_sec` (`ErrStaleReceipt`), or targeting an already-closed epoch.
 2. **A-chain verifier boundary ([HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md))**:
    - The A-chain aggregates verified receipts per `(era, epoch, node_id, provider_addr, user_addr, dest_chain_id)` into a deterministic claim identity:
      `claimId = SHA3-256("lux/poai/claim/v1" || node_id || epoch_claim_nonce)`
@@ -393,29 +414,35 @@ Replay attacks MUST be defeated at three independent boundaries:
 
 At epoch close (`now >= epoch_end + grace_window_sec`, default `grace_window_sec = 300`), the O11y PoAI aggregator seals the epoch deterministically:
 
-1. **Canonical ordering**: Collect all valid, deduplicated receipts for `(era, epoch)` and sort them strictly ascending by `receipt_id` (32-byte lexicographic order).
+1. **Canonical ordering**: Collect all valid, deduplicated receipts for `(era, epoch)` and sort them strictly ascending by `receipt_id` (ASCII byte lexicographic order over `"rcpt-" + payload_sha256[:16]`).
 2. **Domain-separated binary Merkle tree**:
    - Leaf hash (`0x00` domain prefix):
-     `leaf_i = SHA3-256(0x00 || receipt_id || node_id || model_hash || compute_units || total_tokens || quality_hint)`
+     `leaf_i = SHA3-256(0x00 || receipt_id || payload_sha256 || node_id || model_hash || input_tokens || output_tokens || compute_ms)`
    - Internal node hash (`0x01` domain prefix, sorted-pair):
      `node = SHA3-256(0x01 || min(left, right) || max(left, right))`
    - Odd leaf promotion: if a level has an odd number of nodes, the trailing node is promoted unchanged to the next level (no duplicate-leaf padding, preventing second-preimage malleability).
    - Empty epoch root: `bytes32(0)`.
-3. **Commitment record**:
+3. **Commitment record (`event.poai_epoch_commitment`)**:
 
 ```text
 EpochCommitment {
-    version              : uint8     // 0x01
+    network              : string    // target network (e.g. "hanzo/mainnet")
     era                  : uint32
     epoch                : uint32
+    dest_chain           : uint64    // target EVM chainId (36963 mainnet / 36962 testnet)
+    merkle_root          : bytes32   // SHA3-256 Merkle root over all v2 receipts in epoch
+    records_root         : bytes32   // keccak256 sorted-pair root aligned with HIP-1479 claimsRoot
     receipt_count        : uint64
-    total_compute_units  : uint64
-    total_prompt_tokens  : uint64
+    total_requests       : uint64
+    total_work           : uint64
+    total_input_tokens   : uint64
     total_output_tokens  : uint64
-    receipts_merkle_root : bytes32   // SHA3-256 Merkle root over all receipts in epoch
-    claims_merkle_root   : bytes32   // keccak256 sorted-pair root aligned with HIP-1479 claimsRoot
+    total_compute_ms     : uint64
+    total_gross_wei      : string
+    total_fee_wei        : string
+    epoch_budget_wei     : string
     archive_s3_sha256    : bytes32   // SHA-256 of canonical compressed receipt bundle in S3
-    sealed_at_unix       : uint64
+    closed_at_unix       : uint64
 }
 ```
 
@@ -432,11 +459,11 @@ Every stage of the O11y $\rightarrow$ A-chain $\rightarrow$ EVM pipeline MUST be
 
 #### 4.5 Production Sign-Off Invariants (Mandatory Pre-Settlement Gates)
 
-Economic `$AI` settlement on Hanzo Network L1 (`chainId 36963`) MUST remain disabled until ALL FOUR of the following production sign-off invariants are implemented, verified by automated conformance tests, and enforced identically across Cloud, `hanzod`, and the Quasar anchor dispatcher:
+**Production mining payouts and automatic slashing remain HELD until end-to-end verification of canonical v2 receipts (`hanzo-receipt-v2`, `version = 2`, `sig_alg = "ml-dsa-65"`), durable replayable outbox, and verified `chainId 36963` finality passes.** Economic `$AI` settlement and automatic slashing on Hanzo Network L1 (`chainId 36963`) MUST remain disabled until ALL FOUR of the following production sign-off invariants are implemented, verified by automated end-to-end conformance tests, and enforced identically across Cloud, O11y, `hanzod`, and the Quasar anchor dispatcher:
 
-1. **Unified FIPS 204 `ML-DSA-65` PoAI Receipt Signatures (Zero `Ed25519` Split)**:
-   - Every PoAI compute receipt (`hanzo.poai.receipt/v1`) emitted by ANY node — Hanzo production clusters AND external/community operators alike — and submitted to Cloud ingestion (`/v1/zap` `MethodNetworkReceiptSubmit = 0x0203` per [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md) or `/v1/o11y/poai/receipts`) MUST carry a valid **NIST FIPS 204 `ML-DSA-65`** signature (`1,952`-byte public key, `3,309`-byte signature).
-   - Maintaining a classical `Ed25519` path for community or legacy nodes alongside `ML-DSA-65` for production nodes is **FORBIDDEN**. Cloud ingestion, O11y ingest, epoch aggregators, and A-chain verifiers MUST unconditionally reject `Ed25519`, `ECDSA`, `RSA`, and unsigned receipts.
+1. **Unified FIPS 204 `ML-DSA-65` Canonical v2 PoAI Receipt Signatures (Zero `Ed25519` Split)**:
+   - Every PoAI compute receipt emitted by ANY node — Hanzo production clusters AND external/community operators alike — and submitted to Cloud ingestion (`/v1/zap` `MethodNetworkReceiptSubmit = 0x0203` per [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md) or `/v1/o11y/poai/receipts`) MUST conform byte-for-byte to canonical **v2** (`hanzo-receipt-v2`, `version = 2`, `sig_alg = "ml-dsa-65"`, §4.1) carrying a valid **NIST FIPS 204 `ML-DSA-65`** signature (`1,952`-byte public key, `3,309`-byte signature, empty context `ctx = empty`) over `"hanzo-receipt-v2:" + payload_sha256`.
+   - Maintaining a classical `Ed25519` path for community or legacy nodes alongside `ML-DSA-65` for production nodes — or accepting v1 receipts — is **FORBIDDEN**. Cloud ingestion, O11y ingest, epoch aggregators, and A-chain verifiers MUST unconditionally reject `Ed25519`, `ECDSA`, `RSA`, v1, and unsigned receipts.
 2. **Verified On-Chain Finality Before Confirmed Settlement**:
    - Receiving a transaction hash from `eth_sendRawTransaction` (or mempool submission acceptance) MUST NEVER mark a PoAI anchor or settlement as confirmed.
    - The Quasar anchor dispatcher, Cloud, and O11y (`event.poai_settlement`) MUST transition a settlement record to `confirmed` ONLY AFTER querying Hanzo Network L1 (`chainId 36963`) and verifying BOTH:
@@ -446,14 +473,14 @@ Economic `$AI` settlement on Hanzo Network L1 (`chainId 36963`) MUST remain disa
    - The Quasar anchor dispatcher MUST write every sealed `EpochCommitment` and L1 settlement envelope into a **durable, `fsync`-backed binary outbox** (persisted in ZapDB / replicated storage with zero JSON serialization) BEFORE attempting L1 submission or acknowledging completion.
    - Under channel saturation, RPC backpressure, WAN/L1 partition, or process crash/restart, the dispatcher MUST drop **zero** outbox records. On restart or reconnect, it MUST replay every unconfirmed outbox entry in deterministic order using its immutable idempotency key `(era, epoch, claimId)` until verified on-chain finality (§4.5.2) is recorded (or `ErrAlreadyClaimed` confirms a previously finalized on-chain execution).
 4. **Verifiable Cryptographic Fault-Proof Slashing (Zero Partition/Timeout Slashing)**:
-   - Slashing an operator's staked `$AI` on Hanzo Network L1 (`chainId 36963`) MUST require an objective, independently verifiable **cryptographic fault proof** validated on-chain — specifically: (a) two conflicting `ML-DSA-65`-signed receipts or equivocating consensus votes for the same `(node_id, nonce)` or `(height, round)`, (b) a cryptographically invalid Merkle commitment or inclusion proof signed by the operator, or (c) a cryptographically attested failure of a deterministic QoS verification challenge ([HIP-0095](./hip-0095-qos-challenge-system.md)).
+   - Slashing an operator's staked `$AI` on Hanzo Network L1 (`chainId 36963`) MUST require an objective, independently verifiable **cryptographic fault proof** validated on-chain — specifically: (a) two conflicting `ML-DSA-65`-signed v2 receipts or equivocating consensus votes for the same `(node_id, nonce)` or `(height, round)`, (b) a cryptographically invalid Merkle commitment or inclusion proof signed by the operator, or (c) a cryptographically attested failure of a deterministic QoS verification challenge ([HIP-0095](./hip-0095-qos-challenge-system.md)).
    - A **network partition, WAN outage, L1 RPC unavailability, or transient heartbeat/settlement timeout alone MUST NEVER slash operator stake**. Partitioned nodes continue local operational service under Domain 1 (`:9182`) and flush their durable binary outbox (§4.5.3) upon reconnection without economic penalty.
 
 #### 4.6 Equal-Footing Operator Principle
 
 **Hanzo production runs as the first operator on the exact same protocol, transport, receipt schema, verification rules, and settlement contract as every external and community operator:**
 
-1. **Identical wire protocol and schema**: Hanzo production nodes emit the exact same `hanzo.poai.receipt/v1` binary payload signed with `FIPS 204 ML-DSA-65` over the same `/v1/zap` (`0x0203`) / `/v1/ws` `ZapClient` transport ([HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md)) as external/community operators.
+1. **Identical wire protocol and schema**: Hanzo production nodes emit the exact same canonical v2 (`hanzo-receipt-v2`, `version = 2`, `sig_alg = "ml-dsa-65"`) receipt signed with `FIPS 204 ML-DSA-65` over the same `/v1/zap` (`0x0203`) / `/v1/ws` `ZapClient` transport ([HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md)) as external/community operators.
 2. **Zero privileged bypasses**: Cloud ingestion, O11y receipt validation, epoch Merkle aggregation, A-chain verification, and the `chainId 36963` settlement contract MUST apply identical signature verification, replay bounds, quality scoring, finality checks, and cryptographic fault-proof slashing rules to Hanzo-operated nodes and external/community nodes alike. Privileged unsigned ingestion routes, allow-listed signature exemptions, or separate settlement contracts for Hanzo production are FORBIDDEN.
 
 ### 5. Local OSS Edition Portability Contract
@@ -493,7 +520,7 @@ The following cutovers and hardening items are **explicitly held** and MUST NOT 
 | **Datastore live cutover to Keeper `LP-0400`** | **HELD** | Shadow-qualified (`8/8` live `ReplicatedMergeTree` pass over Quasar BFT, zero NuRaft, `hanzoai/node#121`); live production cutover held pending multi-arch image publication and production cutover runbook |
 | **`SANDBOX_KATA_FC` production runtime flag** | **HELD OFF** | Pending real-node Firecracker scratch qualification, Zero Trust network profile clearance, and delegated cgroup v2 whole-VM accounting (`hanzoai/cloud#300`, `hanzoai/hips#155`) |
 | **Full-node SQL/KV HA failover qualification** | **IN PROGRESS** | Live failover and ingress connection-draining qualification is actively underway; end-to-end production failover is not yet claimed complete |
-| **Economic `$AI` PoAI settlement on Hanzo Network L1 (`chainId 36963`)** | **HELD** | Mandatory production sign-off invariants (§4.5) and equal-footing operator parity (§4.6) MUST pass before enabling live economic settlement: unified `FIPS 204 ML-DSA-65` receipts (zero `Ed25519` split), verified on-chain finality (`status == 0x1` + finalized block height on `36963`), zero-drop durable binary outbox with idempotent replay, and cryptographic fault-proof-only slashing |
+| **Production `$AI` mining payouts and automatic slashing on Hanzo Network L1 (`chainId 36963`)** | **HELD** | Production mining payouts and automatic slashing remain HELD until end-to-end verification of canonical v2 receipts (`hanzo-receipt-v2`, `version = 2`, `sig_alg = "ml-dsa-65"`, zero `Ed25519` split), durable replayable binary outbox with idempotent settlement, verified `chainId 36963` finality (`status == 0x1` + finalized block height), cryptographic fault-proof-only slashing, and equal-footing operator parity (§4.5–§4.6) passes |
 | **Kata `runtime-rs` guest `Seccomp: 0`** | **OPEN GAP ON LEGACY `kata-clh` (CLOSED IN `hanzo-container`)** | Legacy Kata `runtime-rs` defaults to `disable_guest_seccomp = true`; canonical `hanzo-container` (`hanzoai/vm`, `RuntimeClass: kvm`, native `ZAP\x01`) enforces guest seccomp natively, and legacy `kata-clh` rollback nodes receive the `70-seccomp.toml` drop-in until live k3s cutover completes via `infra/microvm/node/qualify-kvm-r9.sh` |
 
 #### 6.3 Final Single-Track Canonical `kvm` MicroVM RuntimeClass (`hanzo-container`) and `hanzoai/kvm` Retirement
@@ -529,16 +556,16 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 3. **Epoch monotonicity & write-path fencing**: After a failover from epoch $E$ to $E + 1$, (a) Ingress drains active RW connections to the epoch-$E$ holder, and (b) any delayed write carrying epoch $E$ against the storage fence MUST fail deterministically with `ERR_STALE_EPOCH`.
 4. **Fail-closed quorum loss**: Partitioning a writer away from majority quorum MUST cause the writer to halt writes before `expires_at_ms` and Ingress RW listeners to fail closed (`503` / connection close) with zero split-brain commits after partition heal.
 5. **Failure-domain validator lint**: A topology validator MUST reject any configuration claiming $f = 1$ BFT liveness for 4 equal-weight validators mapped onto fewer than 4 distinct failure domains.
-6. **PoAI receipt, unified `ML-DSA-65`, & Merkle determinism**: Re-encoding and verifying a `hanzo.poai.receipt/v1` test vector with `FIPS 204 ML-DSA-65` MUST succeed, any `Ed25519` / classical / unsigned receipt MUST be rejected across both production and external/community operator paths, flipping any body bit MUST fail verification, duplicate `(node_id, nonce)` MUST be rejected, two independent runs over the same receipt set MUST yield byte-identical `receipts_merkle_root`, and duplicate `mint(envelope)` submission MUST revert with `ErrAlreadyClaimed`.
+6. **PoAI canonical v2 receipt, unified `ML-DSA-65`, & Merkle determinism**: Encoding and verifying a canonical v2 (`hanzo-receipt-v2`, `version = 2`, `sig_alg = "ml-dsa-65"`) test vector matching `hanzo.ai/o11y/pkg/poaireceipt/receipt.go` (`node_id = "node-" + hex(sha256(ml_dsa_65_pubkey)[:8])`, `payload_sha256 = hex(sha256(preimageV2))`, `receipt_id = "rcpt-" + payload_sha256[:16]`, `ML-DSA-65.Sign(sk, "hanzo-receipt-v2:" + payload_sha256, ctx=empty)`) MUST succeed, any v1 / `Ed25519` / classical / unsigned receipt MUST be rejected across both production and external/community operator paths, flipping any preimage byte MUST fail verification, duplicate `(node_id, nonce)` MUST be rejected, two independent runs over the same receipt set MUST yield byte-identical `merkle_root`, and duplicate `mint(envelope)` submission MUST revert with `ErrAlreadyClaimed`.
 7. **Unified binary ZAP transport & zero internal gRPC**: Internal KV, PubSub, SQL, Datastore, HA (`:9182`), Base-HA, and Cloud paths MUST run over native binary ZAP with zero internal gRPC; every first-party client MUST use one shared `ZapClient` multiplexed across `/v1/zap`, `/v1/ws` (`permessage-deflate` disabled), and external-compatibility `/v1/sse` ([HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md)).
-8. **Production sign-off invariants & equal-footing settlement**: Before enabling live `$AI` settlement on `chainId 36963`, tests MUST verify: (a) bare tx hashes without `status == 0x1` and finalized block height on `chainId 36963` are NEVER marked confirmed, (b) killing or saturating the Quasar anchor dispatcher drops zero binary outbox entries and replays idempotently after restart, (c) partitioning an operator from `chainId 36963` allows Local Quasar HA (`:9182`) to continue operating and causes zero stake slashing (slashing triggers ONLY on verified cryptographic fault proof), and (d) Hanzo production operator receipts traverse the identical verification and settlement contract path as external/community operators.
+8. **Production sign-off invariants & equal-footing settlement**: Production mining payouts and automatic slashing on `chainId 36963` remain HELD until end-to-end tests verify: (a) canonical v2 `ML-DSA-65` receipts pass byte-for-byte between `hanzod`, Cloud, and O11y, (b) bare tx hashes without `status == 0x1` and finalized block height on `chainId 36963` are NEVER marked confirmed, (c) killing or saturating the Quasar anchor dispatcher drops zero binary outbox entries and replays idempotently after restart, (d) partitioning an operator from `chainId 36963` allows Local Quasar HA (`:9182`) to continue operating and causes zero stake slashing (slashing triggers ONLY on verified cryptographic fault proof), and (e) Hanzo production operator receipts traverse the identical verification and settlement contract path as external/community operators.
 9. **OSS hygiene gate**: Automated static scanning of public OSS templates and tests MUST find zero private cluster hostnames, zero RFC 1918 production IP literals, and zero hardcoded secrets.
 
 ## Backwards Compatibility
 
 - Extends [HIP-0125](./hip-0125-consensus-plugin-placement-platform.md), [HIP-0068](./hip-0068-ingress-standard.md), [HIP-0117](./hip-0117-cloud-in-a-box.md), [HIP-0520](./hip-0520-serving-topology.md), [HIP-1240](./hip-1240-o11y-the-observability-plane.md), [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md), and [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md) without breaking any existing Final API route or wire format.
 - Legacy standalone `hanzo-ha-proxy`, embedded Rust HA proxies in `hanzod`, and compiled-in topology peer lists are retired; configuration keys naming those retired paths MUST be rejected at startup rather than silently ignored.
-- Existing O11y telemetry tables (`event.event`, `event.log`, `event.span`, `event.metric`, `event.error`) remain unchanged; PoAI receipt accounting adds `event.poai_receipt`, `event.poai_epoch_commitment`, and `event.poai_settlement` as additive tables under `/v1/o11y/poai/*`.
+- Existing O11y telemetry tables (`event.event`, `event.log`, `event.span`, `event.metric`, `event.error`) remain unchanged; PoAI receipt accounting adds `event.compute_receipt`, `event.poai_epoch_commitment`, and `event.poai_settlement` as additive tables under `/v1/o11y/poai/*`.
 
 ## References
 
