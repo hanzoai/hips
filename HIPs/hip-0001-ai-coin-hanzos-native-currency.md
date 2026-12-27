@@ -40,12 +40,12 @@ The network ID equals the chain ID on every Hanzo network. Operations signed for
 
 Every network in the Lux / Zoo / Hanzo tri-network architecture (`lux.network` `96369`, `zoo.network` `200200`, `hanzo.network` `36963`) shares the `2T` hard supply cap and an identical **two-Safe custody topology**, with both Safes bootstrapped `1-of-1` under `0x9011E888251AB053B7bD1cdB598Db4f9DEd94714`:
 
-1. **DAO Safe (`1/1 0x9011` bootstrap)**: receives the `50%` (`1T`) DAO allocation and rotates/transfers authority to **Zoo Labs Foundation Inc** / on-chain DAO governance (`Governor` + `Timelock` `0x940fDFaEF5707529f868C777352917850A5F7339` on chain `36963`).
+1. **DAO Safe (`1/1 0x9011` bootstrap)**: receives the `50%` (`1T`) DAO allocation and rotates/transfers authority to **Zoo Labs Foundation Inc.** / on-chain DAO governance (`Governor` + `Timelock` `0x940fDFaEF5707529f868C777352917850A5F7339` on chain `36963`), governed under the 501(c)(3) UPMIFA stewardship, Mission-Steward Veto, and `1%–3%` Fee-Recycle Endowment rules of [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md).
 2. **Company Safe (`1/1 0x9011` bootstrap)**: receives the `5%` (`100B`, `VEST_4Y`) operating-company allocation and rotates/transfers authority to the respective operating company on each network: **Hanzo Industries, Inc.** (`0xf20a4A55C634F793CB69173768Dd948B15A65915` on Hanzo `36963`, `$AI`), **Lux Industries, Inc.** (Lux `96369`, `$LUX`), and **Zoo Industries, Inc.** (Zoo `200200`, `$ZOO`).
 
 | Bucket | Share | Amount (`$AI`) | Contract & Curve | Duration Preset | Beneficiary / Rotation Path |
 | --- | --- | --- | --- | --- | --- |
-| DAO / Ecosystem Vault | `50%` | `1,000,000,000,000` (1T) | `LinearVestingVaultV1` (`Curve.HALVING_4Y_ANNUAL_STEP`) | `VEST_100Y` (`3,155,760,000s`, 25 × 4y eras) | DAO Safe (`1/1 0x9011`) -> Zoo Labs Foundation Inc / DAO (`Governor` + `Timelock`) |
+| DAO / Ecosystem Vault | `50%` | `1,000,000,000,000` (1T) | `LinearVestingVaultV1` (`Curve.HALVING_4Y_ANNUAL_STEP`) | `VEST_100Y` (`3,155,760,000s`, 25 × 4y eras) | DAO Safe (`1/1 0x9011`) -> Zoo Labs Foundation Inc. / DAO (`Governor` + `Timelock`) |
 | Operating Company Vault | `5%` | `100,000,000,000` (100B) | `LinearVestingVaultV1` (`Curve.LINEAR`) | `VEST_4Y` (`126,230,400s`, 1,461 days) | Company Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`, `1/1 0x9011`) -> Hanzo Industries, Inc. (`36963`) / Lux Industries, Inc. (`96369`) / Zoo Industries, Inc. (`200200`) |
 | Fair-Mined PoAI Pool | `45%` | `900,000,000,000` (900B) | A-chain PoAI precompile (`0x0300...0000`) | 4-year halving eras (`Era 0 = 450B`) | Compute users (`70%`) & providers (`30%`), governance-adjustable |
 | **Total Hard Cap** | **`100%`** | **`2,000,000,000,000` (2T)** | Non-upgradeable invariants | Hard-capped | Zero minting above `2T` |
@@ -74,7 +74,7 @@ All vaults are non-upgradeable with no admin override, support beneficiary-only 
 Protocol Supply (Hard Cap: 2,000,000,000,000 $AI):
   DAO / Ecosystem Vault: 50% (1,000,000,000,000 $AI)
     - Non-upgradeable VEST_100Y LinearVestingVaultV1 (Curve.HALVING_4Y_ANNUAL_STEP)
-    - Beneficiary: DAO Safe (1/1 0x9011 bootstrap -> Zoo Labs Foundation Inc / DAO Timelock)
+    - Beneficiary: DAO Safe (1/1 0x9011 bootstrap -> Zoo Labs Foundation Inc. / DAO Timelock; HIP-1503)
   Operating Company Vault: 5% (100,000,000,000 $AI)
     - Non-upgradeable VEST_4Y LinearVestingVaultV1 (Curve.LINEAR)
     - Beneficiary: Company Safe (0xf20a4A55C634F793CB69173768Dd948B15A65915, 1/1 0x9011 -> Hanzo Industries, Inc.)
@@ -303,6 +303,9 @@ Staking Tiers:
 
 ## References
 
+- [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation
+- [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) — Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts
+- [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md) — RSI Banks, Infinite Community DAOs, and Zoo Labs Foundation Inc. Perpetual Public-Goods Stewardship
 - [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) (2026-08-18, Hanzo Research Paper)
 - [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) (2024-10-20, Hanzo Research Paper)
 

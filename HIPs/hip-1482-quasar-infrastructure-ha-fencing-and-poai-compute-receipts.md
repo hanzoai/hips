@@ -600,6 +600,7 @@ An implementation is conformant with HIP-1482 when it passes all of the followin
 - [HIP-1481](./hip-1481-factory-coordination-plane.md) — Factory Coordination Plane
 - [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard
 - [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md) — Unified Binary ZAP Engine with `/v1/zap`, `/v1/ws`, `/v1/sse`, `/v1/graphql`, and `/v1/mcp` Adapters
+- [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md) — RSI Banks, Infinite Community DAOs, and Zoo Labs Foundation Inc. Perpetual Public-Goods Stewardship
 - Zach Kelling, Hanzo AI Research (2026), *Sovereign Quasar Cloud: One Post-Quantum Consensus Substrate, Native MicroVMs, and Tri-Network Co-Validation*, `hanzoai/papers` (`hanzo-sovereign-quasar-cloud.tex`)
 - Lux Proposals (`luxfi/LPs`): `LP-0185` — *Tri-Network Co-Validation, Shared Open AI Mining (PoAI), and Post-Quantum Public-Goods Security*; `LP-0400` — *Blockchain-Native Datastore (Quasar-Coordinated OLAP)*
 - Zoo Improvement Proposals (`zoo-apps/ZIPs`): `ZIP-0822` — *Tri-Network Co-Validation, Shared Open AI Mining (PoAI), and Post-Quantum Public-Goods Security*; `ZIP-0806` — *Zoo AI Desktop (Unified Single-Daemon Auto-Discovery)*; `ZIP-0419` — *Proof of AI (PoAI)*

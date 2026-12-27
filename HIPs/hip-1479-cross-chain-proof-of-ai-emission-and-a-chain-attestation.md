@@ -119,7 +119,7 @@ The A-chain attests an accepted anchor to the chain with a 124-byte `AnchorAttes
 
 ### Supply-Cap Invariant, Vesting Vaults, and Back-Dated Epochs
 
-**Invariant.** Total `$AI` supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), partitioned identically to the LUX/ZOO 2T architecture with exactly two bootstrap `1/1 0x9011` Safes per network (1 DAO Safe rotating to **Zoo Labs Foundation Inc** / on-chain DAO `Governor` + `Timelock`; 1 Company Safe rotating to **Hanzo Industries, Inc.** on `36963`, **Lux Industries, Inc.** on `96369`, and **Zoo Industries, Inc.** on `200200`):
+**Invariant.** Total `$AI` supply is hard-capped at `2,000,000,000,000 $AI` (`2T`, asymptotically bounded by `2T - 1 wei` under finite integer halving), partitioned identically to the LUX/ZOO 2T architecture with exactly two bootstrap `1/1 0x9011` Safes per network (1 DAO Safe rotating to **Zoo Labs Foundation Inc.** / on-chain DAO `Governor` + `Timelock` under the 501(c)(3) UPMIFA stewardship and Fee-Recycle Endowment standard of [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md); 1 Company Safe rotating to **Hanzo Industries, Inc.** on `36963`, **Lux Industries, Inc.** on `96369`, and **Zoo Industries, Inc.** on `200200`):
 
 - **DAO 100-Year Vault (`1T $AI`, `50%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`, outer 4-year halving super-cycle `126,230,400s` with annual `2^(-1/4)` step-down weights `[3182, 2676, 2250, 1892]` bps: Year 1 = `15.91%`, Year 4 = `50.00%`, Year 5 = `57.955%`, Year 8 = `75.00%`, Year 12 = `87.50%`, Year 100 = `100.00%`; also supports `Curve.HALVING_4Y` and `Curve.HALVING_1Y` across `VEST_10Y` / `VEST_100Y`).
 - **Operating Company 4-Year Vault (`100B $AI`, `5%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_4Y`, `Curve.LINEAR`, `126,230,400s`), beneficiary = Hanzo Industries, Inc. Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`), with beneficiary-only `releaseAndAutoStake(IVeLocker)` into `AutoVeLockFactory` 4-year rolling `veSI`.
@@ -299,6 +299,9 @@ None. The selectors and reward unit of the earlier precompile are removed and no
 
 ## References
 
+- [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) — AI Coin - Hanzo Network's Native Currency
+- [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) — Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts
+- [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md) — RSI Banks, Infinite Community DAOs, and Zoo Labs Foundation Inc. Perpetual Public-Goods Stewardship
 - [Hanzo AI Chain (AIVM)](https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf) (2026-08-18, Hanzo Research Paper)
 
 ## Copyright
