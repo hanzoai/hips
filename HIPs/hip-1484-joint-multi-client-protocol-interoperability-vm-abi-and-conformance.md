@@ -9,7 +9,7 @@ implementation-go: partial
 implementation-rust: partial
 implementation-cpp: partial
 created: 2026-12-15
-requires: HIP-0001, HIP-0020, HIP-0024, HIP-0114, HIP-0119, HIP-0120, HIP-0125, HIP-1020, HIP-1479, HIP-1482
+requires: HIP-0001, HIP-0020, HIP-0024, HIP-0085, HIP-0114, HIP-0119, HIP-0120, HIP-0125, HIP-1020, HIP-1189, HIP-1479, HIP-1482
 ---
 
 # HIP-1484: Joint Multi-Client Protocol Interoperability, VM ABI, and Conformance
@@ -139,6 +139,36 @@ Offset  Size  Field
 12      8     logicalNetworkId  (u64be)
 20      8     evmChainId        (u64be)
 ```
+
+#### 2.4 Native Multi-Chain Suite (`Q`, `B`, `M`/`T`, `F`, `Z`, `A`) and Discovery (`GET /v1/chains`)
+
+Alongside the EVM execution chains in §2.1, every conforming multi-client network exposes six live native protocol chains with distinct protocol identifiers, cryptographic profiles, and strict PQ verification boundaries:
+
+| Chain | Protocol Identifier | Domain & Consensus Function | Normative Cryptographic & Verification Rules |
+|---|---|---|---|
+| **`Q`** | `qchain/lp-4015-v1` | Quantum / Post-Quantum finality & anchor chain (`LP-4015`) | Strict-PQ finality certificates (`ML-DSA-65` / Quasar BFT) anchoring cross-chain roots |
+| **`B`** | `bchain/warp-v1` | Bridge / Cross-chain Warp messaging & asset custody | Strict-PQ Warp message verification ([HIP-0103](./hip-0103-bridge-pq-only-profile.md)); zero classical ECDSA/secp256k1 custody overrides |
+| **`M` / `T`** | `mchain/threshold-v1` | MPC / Threshold signing & custody (`M`-Chain / `T`-Chain alias) | Post-quantum threshold signature protocol (`Pulsar` / `ML-DSA-65`, [HIP-0084](./hip-0084-pulsar-m-dkg.md), [HIP-1487](./hip-1487-post-quantum-native-bitcoin-bip360-custody.md)) |
+| **`F`** | `fchain/fhe-v1` | Fully Homomorphic Encryption compute chain | Ciphertext evaluation, threshold FHE key management, and verifiable encrypted execution commitments |
+| **`Z`** | `zchain/stark-pq-v1` | Post-Quantum Zero-Knowledge STARK proof chain | **MUST accept hash-based post-quantum STARK proofs ONLY and MUST unconditionally reject classical pairing-based Groth16 proofs** ([HIP-0104](./hip-0104-contract-auth-via-zchain-proof.md)) |
+| **`A`** | `achain/poai-v1` | Proof-of-AI attestation & emission chain | **FIPS 204 `ML-DSA-65`** verified `hanzo-receipt-v1` / `ReceiptEnvelopeV1` aggregation and 274-byte `lux/poai/record/v2` emission records ([HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md), [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)) |
+
+**Canonical Chain Discovery (`GET /v1/chains`):**
+Node gateways and Cloud chain access ([HIP-1020](./hip-1020-chain-registry.md), [HIP-1189](./hip-1189-web3-chain-access.md)) MUST expose all configured EVM chains and live native protocol chains (`Q`, `B`, `M`/`T`, `F`, `Z`, `A`) through `GET /v1/chains` (returning sorted `{id, name, chainId, protocol, alias}` metadata for declared chains only, never leaking credential-bearing upstream URLs and never fabricating unconfigured entries) and per-chain health/height via `GET /v1/chains/{chain}`.
+
+#### 2.5 Canonical Cross-Client Post-Quantum EVM Transaction Envelope (`0x50`) and Convergence Gate
+
+All Go, Rust, and C++ EVM execution clients targeting strict-PQ networks (`LP-1050`, `pqOnlyTimestamp: 0`) MUST converge on one canonical typed post-quantum EVM transaction envelope:
+
+| Field / Parameter | Canonical Target Standard |
+|---|---|
+| **EIP-2718 Typed Transaction Byte** | **`0x50`** (`LP-1050`) |
+| **Signing Preimage Digest** | **`keccak256`** over canonical RLP transaction payload |
+| **FIPS 204 `ML-DSA-65` Signing Context** | **`"lux-evm-pq-tx-v1"`** (exact 16-byte ASCII domain context) |
+| **Sender Address Derivation** | **[HIP-0085](./hip-0085-wallet-pq-account-type.md)** (`EVMAddress = Keccak-256(mldsa_pubkey)[12:32]`, bound to the canonical 48-byte `AccountID` under `ProfileID = 0x05`) |
+
+**Cross-Client Convergence Requirement (Open Qualification Gate):**
+Current Go EVM client implementations (`luxfi/geth` / `coreth`) emit typed transaction byte **`0x42`** (distinct from the [HIP-0085](./hip-0085-wallet-pq-account-type.md) / [HIP-0086](./hip-0086-tx-auth-envelope.md) `identity_scheme_id = 0x42` for `ML_DSA_65`), and the C++ execution runtime (`luxcpp/cevm`) is aligning its envelope parser and signer. Go (`0x42` → `0x50`), Rust (`hanzoai/node` / `luxfi/node-rs`), and C++ (`luxcpp/cevm`) MUST all converge on the single canonical **`0x50`** (`keccak256`, FIPS 204 context `"lux-evm-pq-tx-v1"`, [HIP-0085](./hip-0085-wallet-pq-account-type.md) sender derivation) wire envelope and pass byte-exact cross-client signing/verification vectors before mixed-client PQ EVM conformance (§5.1) may be marked `Final`.
 
 ### 3. Language-Neutral VM Interfaces and Determinism Parity
 
@@ -353,12 +383,19 @@ This specification introduces new normative multi-client schemas (`schemas/genes
 - [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) — AI Coin: Hanzo's Native Currency
 - [HIP-0020](./hip-0020-blockchain-node-standard.md) — Blockchain Node Standard
 - [HIP-0024](./hip-0024-hanzo-sovereign-l1-chain-architecture.md) — Hanzo Sovereign L1 Chain Architecture
+- [HIP-0084](./hip-0084-pulsar-m-dkg.md) — Pulsar M-DKG Threshold Signing
+- [HIP-0085](./hip-0085-wallet-pq-account-type.md) — Wallet PQ Account Type (`ML-DSA-65`, 48-byte `AccountID`, `Keccak-256(mldsa_pubkey)[12:32]` sender derivation)
+- [HIP-0086](./hip-0086-tx-auth-envelope.md) — Transaction Auth Envelope
+- [HIP-0103](./hip-0103-bridge-pq-only-profile.md) — Bridge PQ-Only Profile
+- [HIP-0104](./hip-0104-contract-auth-via-zchain-proof.md) — Contract Auth via Z-Chain Proof
 - [HIP-0114](./hip-0114-zap-inter-vm-cognitive-transport.md) — ZAP Inter-VM Cognitive Transport
 - [HIP-0119](./hip-0119-hanzo-service-conventions.md) — Hanzo Service Conventions
 - [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md) — ZAP Native Transport and gRPC Elimination
 - [HIP-0125](./hip-0125-consensus-plugin-placement-platform.md) — Consensus Plugin Placement Platform
 - [HIP-1020](./hip-1020-chain-registry.md) — Chain Registry
+- [HIP-1189](./hip-1189-web3-chain-access.md) — Web3 — Chain Access (`GET /v1/chains`)
 - [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation
 - [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) — Quasar Infrastructure HA, Fencing, and PoAI Compute Receipts
+- [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md) — Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified `ReceiptEnvelopeV1`, Universal `hanzod` Roles, and Qualification Matrix
 - Lux `LP-0110` (Quasar Consensus), `LP-0117` (Consensus Finality Signed Message), `LP-0130` (Chain Topology), `LP-0180` (Multi-Client Interoperability), `LP-0260` (Chain VM Wire Format), `LP-4450` (Pulsar), `LP-4900` (Aurora)
 - Zoo `ZIP-0015` (Zoo L2 Chain Architecture), `ZIP-0804` (Zoo L1 Graduation), `ZIP-0820` (Contract Auth via Z-Chain Proof), `ZIP-0821` (Multi-Client Interoperability — Zoo mirror)

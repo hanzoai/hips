@@ -36,18 +36,19 @@ Every consensus, metadata, and leader-leasing plane in a Hanzo cluster MUST run 
 
 | Cluster Plane | Canonical Interface | Quasar Authority | Banned Substitutes |
 | :--- | :--- | :--- | :--- |
-| **K3s Control Plane** | `hanzoai/kine` | Native `hanzod` Quasar | External `etcd`, Raft |
-| **SQL (`hanzoai/sql`)** | Primary lease + epoch fence | Native `hanzod` Quasar (`DomainDataSQL`) | Patroni, Raft, ZooKeeper |
-| **KV (`hanzoai/kv`)** | Writer lease + epoch fence | Native `hanzod` Quasar (`DomainDataKV`) | Redis Sentinel, Raft |
+| **K3s Control Plane** | `hanzoai/kine` (`:2379` etcd-compat shim) | Native `hanzod` Quasar (`:9182`); `:2379` retained strictly until its last upstream K3s consumer migrates | External `etcd`, Raft |
+| **SQL (`hanzoai/sql`)** | Primary lease + epoch fence | Native `hanzod` Quasar (`:9182`, `DomainDataSQL`) | Patroni, Raft, ZooKeeper |
+| **KV (`hanzoai/kv`)** | Writer lease + epoch fence | Native `hanzod` Quasar (`:9182`, `DomainDataKV`) | Redis Sentinel / Redis locks, Raft |
 | **Datastore (`hanzoai/datastore`)** | Keeper wire `:9182` (LP-0400) | Native `hanzod` Quasar (`DomainDataDatastore`) | Apache ZooKeeper, ClickHouse Keeper (`NuRaft`) |
 | **PubSub (`hanzoai/pubsub`)** | Broker & partition leases | Native `hanzod` Quasar (`DomainPubSub`) | ZooKeeper, KRaft |
 | **ZT Controller (`hanzozt/zt`)** | Enrollment & route authority | Native `hanzod` Quasar (`DomainZT`) | Raft, external SQL lock |
 | **Git & OCI (`hanzoai/git`, `oci.hanzo.ai`)** | Ref-write & manifest leases | Native `hanzod` Quasar (`DomainGit`) | Raft, sidecar lock daemons |
 
 Normative constraints:
-- **Zero Raft and zero ZooKeeper**: `hashicorp/raft`, `NuRaft`, Apache ZooKeeper, KRaft, and Redis Sentinel MUST NOT run in any production cluster plane.
-- **Zero consensus sidecars**: Consensus adapters MUST talk directly to `hanzod` over native Pure-PQ ZAP / UDS rather than spawning per-pod consensus sidecar containers.
+- **Sole coordination authority (`:9182`) & zero redundant locks**: Quasar Pure-PQ ZAP (`:9182`) is the sole cluster coordination authority. `hashicorp/raft`, `NuRaft`, Apache ZooKeeper, KRaft, standalone `etcd`, and Redis/Sentinel distributed locks MUST NOT run in any production cluster plane. The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
+- **Zero consensus sidecars & zero internal gRPC**: Consensus adapters MUST talk directly to `hanzod` over native Pure-PQ binary ZAP / UDS (zero internal gRPC, zero JSON inside binary ZAP frames per [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md)) rather than spawning per-pod consensus sidecar containers.
 - **Zero privileged containers**: Neither `hanzod` workloads nor Datastore/SQL/KV/Kine pods MAY request `privileged: true` or host-root capabilities.
+- **Universal 14-role node & `GET /v1/node/capabilities`**: Role activation, stable hardware qualification, and capability discovery for every `hanzod` host are governed by [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md) §3.
 
 ### §2 Hot-Swappable Bare-Metal Child `hanzo-engine` Supervision
 
@@ -99,6 +100,8 @@ Consolidating every HA plane onto native `hanzod` Quasar cuts consensus operatio
 - [HIP-1488: Hanzo Continuous Learning Architecture](./hip-1488-hanzo-continuous-learning-architecture.md)
 - [HIP-1495: Satori — Unified Cognitive Architecture Interface](./hip-1495-satori-unified-cognitive-architecture-interface.md)
 - [HIP-1499: Unprivileged Native Rust hanzo-o11y Telemetry over Pure-PQ ZAP](./hip-1499-unprivileged-native-rust-hanzo-o11y-over-pure-pq-zap.md)
+- [HIP-1501: Unified Binary ZAP Engine with /v1/zap, /v1/ws, /v1/sse, /v1/graphql, and /v1/mcp Adapters](./hip-1501-unified-binary-zap-transport-and-event-bus.md)
+- [HIP-1504: Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified ReceiptEnvelopeV1, Universal hanzod Roles, and Qualification Matrix](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)
 
 ## Copyright
 

@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:117ba45c43a99fd8b95e45395a6fb339ce49e8d84d9af36820d5ffd78b55ab79",
+    "digest": "sha256:c2edec4ca8e3db624d4b584002fd846d2f364742ca344265719a1ea14c31593e",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 401,
+    "hip_count": 402,
     "status": {
-      "Draft": 144,
+      "Draft": 145,
       "Final": 240,
       "Living": 17
     },
@@ -20,7 +20,7 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 381
+      "Standards Track": 382
     },
     "category": {
       "Application": 86,
@@ -28,7 +28,7 @@
       "Core": 74,
       "Cryptography": 8,
       "Governance": 16,
-      "Infrastructure": 113,
+      "Infrastructure": 114,
       "Interface": 58,
       "Meta": 4,
       "Operator": 17,
@@ -36,7 +36,7 @@
       "Security": 18
     },
     "architecture_assignment": {
-      "category-inference": 305,
+      "category-inference": 306,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -44,7 +44,7 @@
       "application-environment": 92,
       "coordination": 19,
       "economic-production": 41,
-      "execution": 138,
+      "execution": 139,
       "hanzo": 80,
       "hanzo-os": 10,
       "intelligence": 16,
@@ -53,23 +53,23 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 58,
+        "partial": 59,
         "shipped": 153,
         "unassessed": 186
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 396
+        "unassessed": 397
       },
       "rust": {
         "none": 1,
-        "partial": 43,
+        "partial": 44,
         "shipped": 14,
         "unassessed": 343
       }
     },
-    "outstanding_review_hips": 401,
+    "outstanding_review_hips": 402,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -30695,11 +30695,13 @@
         "HIP-0001",
         "HIP-0020",
         "HIP-0024",
+        "HIP-0085",
         "HIP-0114",
         "HIP-0119",
         "HIP-0120",
         "HIP-0125",
         "HIP-1020",
+        "HIP-1189",
         "HIP-1479",
         "HIP-1482"
       ],
@@ -32330,6 +32332,90 @@
           "economics",
           "compatibility",
           "implementation",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1504",
+      "file": "HIPs/hip-1504-autonomous-compute-network-architecture-and-qualification.md",
+      "title": "Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified ReceiptEnvelopeV1, Universal hanzod Roles, and Qualification Matrix",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0001",
+        "HIP-0020",
+        "HIP-0085",
+        "HIP-1146",
+        "HIP-1341",
+        "HIP-1479",
+        "HIP-1482",
+        "HIP-1484",
+        "HIP-1486",
+        "HIP-1498",
+        "HIP-1501",
+        "HIP-1502"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": true,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "performance",
+          "economics",
           "documentation",
           "editorial",
           "licensing",
