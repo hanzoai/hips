@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 153 | 60 | 4 | 186 |
-| C++ | 1 | 4 | 0 | 398 |
-| Rust | 14 | 45 | 1 | 343 |
+| Go | 153 | 61 | 4 | 186 |
+| C++ | 1 | 4 | 0 | 399 |
+| Rust | 14 | 46 | 1 | 343 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -449,6 +449,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1503](./HIPs/hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md) | RSI Banks, Infinite Community DAOs, and Zoo Labs Fou... | Standards Track | Governance | Draft | - | - | - |
 | [HIP-1504](./HIPs/hip-1504-autonomous-compute-network-architecture-and-qualification.md) | Autonomous Compute Network Architecture — Quasar Aut... | Standards Track | Infrastructure | Draft | partial | - | partial |
 | [HIP-1505](./HIPs/hip-1505-unified-plugin-sync-flow-and-business-os-architecture.md) | Unified Plugin, Zero-Polling Sync, Flow, and Agentic... | Standards Track | Platform | Draft | partial | - | partial |
+| [HIP-1506](./HIPs/hip-1506-hanzo-factory-recursive-software-factory.md) | Hanzo Factory — Recursive Software Factory | Standards Track | Core | Draft | partial | - | partial |
 
 ## HIP Process
 
@@ -703,42 +704,42 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 34 | Hanzo Service Conventions |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 27 | Secrets Management Standard |
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 26 | Post-Quantum Security for AI Infrastructure |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 23 | SuperAdmin & Tenant Isolation Model |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 24 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 20 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 19 | Hanzo IAM Authentication Standard |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 17 | What Is Public |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 16 | Responsible AI Principles and Commitments |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 15 | ZAP-Native Transport & gRPC Elimination |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 15 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 14 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) | 14 | Eval — A Score Over Model Output |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 14 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md) | 13 | Zen — The Open-Weight Generative Family |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 13 | Kai — The Decision Model and the Decision Plane |
 | [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) | 13 | Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard |
 | [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | 13 | Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries |
 | [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | 12 | Cross-Chain Proof-of-AI Emission and A-Chain Attestation |
-| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 11 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
+| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 12 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 11 | One Identity Boundary |
+| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 10 | Hanzo AI Architecture & Framework |
+| [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 10 | CI/CD Build System Standard |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
-| [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 9 | Hanzo AI Architecture & Framework |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
-| [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 9 | CI/CD Build System Standard |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
+| [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 9 | Evolutionary Candidate & Population Protocol |
+| [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 9 | Hanzo Software Factory, Decentralized Intelligence Factory & PoSI/PoAI |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 8 | Research — The Unified Research Runtime |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 8 | Resource Surface Standard — Generated REST over ZAP |
+| [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 8 | Audit — The Tamper-Evident Trail |
 | [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | 8 | Safety Evaluation Framework |
-| [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 8 | Evolutionary Candidate & Population Protocol |
+| [HIP-1403](./HIPs/hip-1403-autonomous-scientific-research-protocol.md) | 8 | Autonomous Scientific Research Protocol |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 8 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
-| [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 8 | Hanzo Software Factory, Decentralized Intelligence Factory & PoSI/PoAI |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
-| [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 7 | Audit — The Tamper-Evident Trail |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 7 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | 7 | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K |
 | [HIP-1489](./HIPs/hip-1489-programmable-memory-banks-hmem-and-marketplace.md) | 7 | Programmable Memory Banks (.hmem) and Decentralized Marketplace |
-| [HIP-1403](./HIPs/hip-1403-autonomous-scientific-research-protocol.md) | 7 | Autonomous Scientific Research Protocol |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 6 | Blockchain Node Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
@@ -760,6 +761,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0511](./HIPs/hip-0511-model-families.md) | 5 | Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World |
 | [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) | 5 | Dev — The Agent Loop |
 | [HIP-0097](./HIPs/hip-0097-clean-node-identity-did-hanzo-name.md) | 5 | Node Identity and the did:hanzo: DID Method |
+| [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | 5 | Hanzo OS — Reproducible Native and Web Runtime |
 | [HIP-0096](./HIPs/hip-0096-ai-compute-contribution-rewards.md) | 5 | AI Compute Contribution Rewards |
 
 ### The capabilities

@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:ede51b9f93beceaa0fa7b3ad036ef03dbf0761d0d1f794fdcfbe81c3e20b51ff",
+    "digest": "sha256:6e2bf4203b99f88095d0ec8cb7097909b801577bfe41cf118fd9148aac9ddf4d",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 403,
+    "hip_count": 404,
     "status": {
-      "Draft": 146,
+      "Draft": 147,
       "Final": 240,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 383
+      "Standards Track": 384
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 74,
+      "Core": 75,
       "Cryptography": 8,
       "Governance": 16,
       "Infrastructure": 114,
@@ -36,7 +36,7 @@
       "Security": 18
     },
     "architecture_assignment": {
-      "category-inference": 307,
+      "category-inference": 308,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 19,
       "economic-production": 41,
       "execution": 140,
-      "hanzo": 80,
+      "hanzo": 81,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -53,23 +53,23 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 60,
+        "partial": 61,
         "shipped": 153,
         "unassessed": 186
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 398
+        "unassessed": 399
       },
       "rust": {
         "none": 1,
-        "partial": 45,
+        "partial": 46,
         "shipped": 14,
         "unassessed": 343
       }
     },
-    "outstanding_review_hips": 403,
+    "outstanding_review_hips": 404,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -32517,6 +32517,99 @@
           "documentation",
           "editorial",
           "licensing"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1506",
+      "file": "HIPs/hip-1506-hanzo-factory-recursive-software-factory.md",
+      "title": "Hanzo Factory — Recursive Software Factory",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0000",
+        "HIP-0036",
+        "HIP-0118",
+        "HIP-1062",
+        "HIP-1103",
+        "HIP-1122",
+        "HIP-1146",
+        "HIP-1232",
+        "HIP-1401",
+        "HIP-1403",
+        "HIP-1414",
+        "HIP-1452",
+        "HIP-1472",
+        "HIP-1481",
+        "HIP-1482",
+        "HIP-1501",
+        "HIP-1504"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
         ],
         "terminology_candidates": [],
         "issues": []
