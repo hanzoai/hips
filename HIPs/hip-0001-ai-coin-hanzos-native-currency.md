@@ -6,7 +6,7 @@ type: Standards Track
 category: Core
 status: Final
 created: 2024-12-20
-updated: 2026-12-12
+updated: 2026-12-27
 ---
 
 
@@ -16,7 +16,7 @@ updated: 2026-12-12
 
 This proposal defines the `$AI` coin, Hanzo Network's native Layer-1 cryptocurrency that powers the open AI compute economy. `$AI` serves as native gas and settlement currency on Hanzo Network (`Chain ID 36963` mainnet / `36962` testnet), incentivizes compute providers and validators via Proof of AI (PoAI), enables AI service payments, and governs the Hanzo Network protocol.
 
-The canonical native L1 supply is hard-capped at `1,000,000,000,000 $AI` (1T), and 100% of it is fair-mined through Proof of AI. There is no premine, no DAO or treasury allocation at genesis, no ICO, and no auction. This supersedes the earlier 1B L2 ERC-20 draft and the earlier 2T draft that reserved half the supply for a genesis DAO allocation.
+The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), aligned with the `2T` supply architecture of Lux (`96369`, LP-3050) and Zoo (`200200`, ZIP-0035): `1,000,000,000,000 $AI` (`50%`) locked in a 100-year DAO vesting vault (`LinearVestingVaultV1`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`), `100,000,000,000 $AI` (`5%`) locked in a 4-year linear Company / Z Corp vesting vault (`VEST_4Y`, `Curve.LINEAR`), and `900,000,000,000 $AI` (`45%`) reserved for the fair-mined Proof-of-AI pool (`Era 0 = 450B`, 4-year halvings, asymptotic sum = `900B`). Protocol parameters across LUX, ZOO, and HANZO are governed through the canonical `NetworkParamsV1` registry, and vested `$AI` may be claimed in one transaction into a 4-year rolling `veSI` position via `AutoVeLockFactory`.
 
 ## Specification
 
@@ -26,35 +26,68 @@ The canonical native L1 supply is hard-capped at `1,000,000,000,000 $AI` (1T), a
 | --- | --- |
 | Symbol | `$AI` |
 | Asset type | Native Hanzo Network L1 coin (18 decimals) |
-| Maximum protocol supply | `1,000,000,000,000` (1T `$AI`, hard-capped) |
-| Premine / DAO allocation / sale | none |
-| Emission | 100% by Proof of AI, fair-mined |
+| Maximum protocol supply | `2,000,000,000,000` (2T `$AI`, hard-capped) |
+| DAO / Ecosystem allocation (50%) | `1,000,000,000,000` (1T `$AI`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`) |
+| Company / Z Corp allocation (5%) | `100,000,000,000` (100B `$AI`, `VEST_4Y`, `Curve.LINEAR`) |
+| Proof-of-AI fair-mined pool (45%) | `900,000,000,000` (900B `$AI`, Era 0 = `450B`, 4-year halving eras) |
+| Exact hard-cap sum | `1T + 100B + 900B = 2,000,000,000,000 $AI` (zero terminal inflation) |
 | Mainnet network ID = chain ID | `36963` |
 | Testnet network ID = chain ID | `36962` |
 
 The network ID equals the chain ID on every Hanzo network. Operations signed for the A-chain use that network ID, so Hanzo mainnet is `36963` and Hanzo testnet is `36962`.
 
-### Fair Launch
+### Supply Allocation, Vesting Curves, and Two-Safe Custody
 
-There is no genesis sale. The `$AI` Genesis reference-price and daily-supply schedule of earlier drafts is void. The DAO and the treasury own zero `$AI` at genesis and are funded only by their DAO-set share of protocol fees. The genesis Governor and Timelock hold no `$AI` and receive fee flows only.
+Every network in the Lux / Zoo / Hanzo tri-network architecture (`lux.network` `96369`, `zoo.network` `200200`, `hanzo.network` `36963`) shares the `2T` hard supply cap and an identical **two-Safe custody topology**, with both Safes bootstrapped `1-of-1` under `0x9011E888251AB053B7bD1cdB598Db4f9DEd94714`:
 
-**Genesis invariant.** Total supply at genesis equals the replay-minted amount `R` only: the balances reproduced from verified earlier mining, and nothing else. For all later time, `R + sum(all future emission) <= 1T`. The A-chain counts `R` against the eras that the replayed work belongs to, so the invariant follows from the era caps below and is enforced by the ledger of [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
+1. **DAO Safe (`1/1 0x9011` bootstrap)**: receives the DAO allocation and rotates/transfers authority to **Zoo Labs Foundation Inc** / on-chain DAO governance (`Timelock` `0x940fDFaEF5707529f868C777352917850A5F7339` on chain `36963`).
+2. **Z Safe (`1/1 0x9011` bootstrap)**: receives the company treasury allocation (`0xf20a4A55C634F793CB69173768Dd948B15A65915` on chain `36963`) and rotates/transfers authority to **Z Corp** (Hanzo Industries Inc / company treasury).
+
+| Bucket | Share | Amount (`$AI`) | Contract & Curve | Duration Preset | Beneficiary / Rotation Path |
+| --- | --- | --- | --- | --- | --- |
+| DAO / Ecosystem Vault | `50%` | `1,000,000,000,000` (1T) | `LinearVestingVaultV1` (`Curve.HALVING_4Y_ANNUAL_STEP`) | `VEST_100Y` (`3,155,760,000s`, 25 × 4y eras) | DAO Safe (`1/1 0x9011`) -> Zoo Labs Foundation Inc / DAO `Timelock` |
+| Company / Z Corp Vault | `5%` | `100,000,000,000` (100B) | `LinearVestingVaultV1` (`Curve.LINEAR`) | `VEST_4Y` (`126,230,400s`, 1,461 days) | Z Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`, `1/1 0x9011`) -> Z Corp |
+| Fair-Mined PoAI Pool | `45%` | `900,000,000,000` (900B) | A-chain PoAI precompile (`0x0300...0000`) | 4-year halving eras (`Era 0 = 450B`) | Compute users (`70%`) & providers (`30%`), governance-adjustable |
+| **Total Hard Cap** | **`100%`** | **`2,000,000,000,000` (2T)** | Non-upgradeable invariants | Hard-capped | Zero minting above `2T` |
+
+**Vesting Curves and Duration Presets.** `LinearVestingVaultV1` supports four pure-integer curves and three canonical duration presets (`VEST_4Y = 126,230,400s`, `VEST_10Y = 315,576,000s`, `VEST_100Y = 3,155,760,000s`):
+
+- **`Curve.HALVING_4Y_ANNUAL_STEP`** (default for `VEST_100Y` DAO vault): outer 4-year halving super-cycle (`VEST_4Y = 126,230,400s`, Era `k` = `allocation / 2^(k+1)`) nested with 4 annual `2^(-1/4)` step-down sub-cycles (`YEAR_SECONDS = 31,557,600s`) using exact integer basis-point weights `[3182, 2676, 2250, 1892]` (sum = `10,000` bps exact): Year 1 = `15.91%`, Year 2 = `13.38%` (cum `29.29%`), Year 3 = `11.25%` (cum `40.54%`), Year 4 = `9.46%` (cum exact `50.00%`), Year 5 = `7.955%` (exact `0.5x` Year 1, cum `57.955%`), Year 8 = `75.00%`, Year 12 = `87.50%`, with residual dust (`1/2^25`) released cleanly at `START + DURATION` (`100.00%`).
+- **`Curve.HALVING_4Y`**: pure 4-year halving (`allocation / 2^(k+1)` per 4-year era, linear within each era, dust released cleanly at `START + DURATION`).
+- **`Curve.HALVING_1Y`**: annual halving (`0.5x` every `YEAR_SECONDS = 31,557,600s`: Year 1 = `50.00%`, Year 2 = `75.00%`, Year 3 = `87.50%`, Year 4 = `93.75%`, Year 7 = `99.21875%`, with residual dust released cleanly at `START + DURATION` — e.g. `1/1024 = 0.0977%` at `VEST_10Y` or `1/2^100` at `VEST_100Y`, including LUX's `2020-01-01T00:00:00Z` anchor `1577836800`).
+- **`Curve.LINEAR`**: straight-line linear vesting over `DURATION` (used for the `5%` / `VEST_4Y` Z Corp vault).
+
+| Curve / Preset | Duration | Year 1 | Year 2 | Year 3 | Year 4 | Year 7 | Completion (`START + DURATION`) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `HALVING_4Y_ANNUAL_STEP` (100y DAO) | `VEST_100Y` (`3,155,760,000s`) | `15.91%` | `29.29%` | `40.54%` | `50.00%` | `70.27%` | `100.00%` (Year 100 dust released) |
+| `HALVING_1Y` (10y / 100y) | `VEST_10Y` (`315,576,000s`) / `VEST_100Y` | `50.00%` | `75.00%` | `87.50%` | `93.75%` | `99.21875%` | `100.00%` (final `1/1024` dust at `VEST_10Y`) |
+| `HALVING_4Y` (pure 4y halving) | `VEST_100Y` (`25 × 4y` eras) | `12.50%` | `25.00%` | `37.50%` | `50.00%` | `68.75%` | `100.00%` (Year 100 dust released) |
+| `LINEAR` (4y Company / Z Corp) | `VEST_4Y` (`126,230,400s`) | `25.00%` | `50.00%` | `75.00%` | `100.00%` | `100.00%` | `100.00%` at Year 4 |
+
+All vaults are non-upgradeable with no admin override, support beneficiary-only `transferBeneficiary` for Safe rotation, and expose beneficiary-only `releaseAndAutoStake(IVeLocker)` for 1-click claiming directly into an `AutoVeLockFactory` per-account `VeLocker.sweep()` (`AI -> WAI -> SI -> 4-year rolling veSI`).
+
+**Genesis replay invariant.** Replayed historic Proof-of-AI mining balances (`R`) count strictly against Era 0 of the `900B` PoAI pool, so `R + sum(all future PoAI emission) <= 900B` and `DAO (1T) + Company (100B) + PoAI (<= 900B) <= 2T` at all times, enforced jointly by the vesting vaults and the A-chain ledger of [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
 
 ### Protocol Issuance & Distribution
 
 ```yaml
-Protocol Supply (Hard Cap: 1,000,000,000,000 $AI):
-  Proof of AI emission: 100%
+Protocol Supply (Hard Cap: 2,000,000,000,000 $AI):
+  DAO / Ecosystem Vault: 50% (1,000,000,000,000 $AI)
+    - Non-upgradeable VEST_100Y LinearVestingVaultV1 (Curve.HALVING_4Y_ANNUAL_STEP)
+    - Beneficiary: DAO Safe (1/1 0x9011 bootstrap -> Zoo Labs Foundation Inc / DAO Timelock)
+  Company / Z Corp Vault: 5% (100,000,000,000 $AI)
+    - Non-upgradeable VEST_4Y LinearVestingVaultV1 (Curve.LINEAR)
+    - Beneficiary: Z Safe (0xf20a4A55C634F793CB69173768Dd948B15A65915, 1/1 0x9011 -> Z Corp)
+  Proof-of-AI Fair-Mined Pool: 45% (900,000,000,000 $AI)
     - Earned strictly via verifiable compute, training, and validator work
-    - Halving eras (4-year nominal era length; Era k cap = 1T * 2^-(k+1))
-  DAO and treasury: funded only by a DAO-set share of protocol fees
+    - 4-year halving eras (Era k cap = 900B * 2^-(k+1); Era 0 = 450B; asymptotic sum = 900B)
 ```
 
 ### Normative Emission Rules
 
 This section is normative. It governs every `$AI` emitted by Proof of AI on every network; no other HIP, contract, or deployment may define a different pool, rate, split, or era schedule. Mechanism, record formats and cross-chain enforcement are specified by [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md).
 
-**Eras and epochs.** Era `k` (from 0) may emit at most `EraCap(k) = 1T * 2^-(k+1)`, rounded down (era 0 is 500B). Each era is divided into `EraEpochs` epochs. An epoch may emit at most `EpochBudget = EraCap(k) / EraEpochs`, rounded down. Unspent cap never rolls over. Era 0 begins at the network's `GenesisStart`. Each era keeps the `EraSeconds` and `EraEpochs` in force when that era began; a change applies from the next era only. The caps sum to less than 1T.
+**Eras and epochs.** Era `k` (from 0) may emit at most `EraCap(k) = 900B * 2^-(k+1)`, rounded down (Era 0 is `450B $AI`). Each era is divided into `EraEpochs` epochs. An epoch may emit at most `EpochBudget = EraCap(k) / EraEpochs`, rounded down. Unspent cap never rolls over. Era 0 begins at the network's `GenesisStart`. Each era keeps the `EraSeconds` and `EraEpochs` in force when that era began; a change applies from the next era only. The caps sum asymptotically to `900B $AI` (strictly below `900B` in finite eras), keeping total protocol supply at or below `2T $AI`.
 
 **Pro-rata payout.** A verified claim covers `requests` requests at quality `q` in `0..100`, and has `work = requests * q`. When an epoch closes, with `epochWork` the sum of verified work in it:
 
@@ -72,25 +105,27 @@ rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid
 
 **No emission burn.** Emission is never burned. Protocol fees are burned: a DAO-set share of protocol fees is burned, and a DAO-set share funds the DAO and treasury. Both shares are bounded and held in the fee contracts, not in the emission mechanism.
 
-**Parameters.** Defaults marked proposal are proposals for the owner.
+**Parameters.** Every network-wide governance-adjustable parameter across LUX (`96369`), ZOO (`200200`), and HANZO (`36963`) lives in the canonical `NetworkParamsV1` registry (`hanzoai/contracts`, `src/governance/NetworkParamsV1.sol`), updated solely by the DAO `Timelock` with a mandatory `ACTIVATION_DELAY = 1 days`, permissionless `activate()`, and optional `Guardian` veto prior to activation.
 
-| Parameter | Default | Class | Bounds |
+| Parameter | Default (Hanzo 36963) | Class | Bounds |
 | --- | --- | --- | --- |
-| Maximum supply | 1T `$AI` | Constitutional | none; changes only by a new HIP and release |
-| Premine, DAO allocation, sale | none | Constitutional | none |
-| Era cap formula | `1T * 2^-(k+1)` | Constitutional | none |
-| `Ceiling` (per request, per epoch) | 1 `$AI` (the upper bound; proposal) | Governed | 0.001 to 1 `$AI`; zero is not allowed |
-| `QualityMin` | 0 | Governed | 0 to 100 |
-| `UserBps` / `ProviderBps` | 7000 / 3000 | Governed | sum is exactly 10000 |
-| `EraSeconds` | 126,230,400 (4 years) | Governed, forward-only | 1 to 8 years |
-| `EraEpochs` | 1461 (daily epochs; proposal) | Governed, forward-only | 1 to 4096 |
-| `ClaimTTL` | 7 days | Governed | 1 hour to 30 days |
-| Fee-burn share | owner to set | Governed, in the fee contracts | bounded by those contracts |
-| DAO fee share | owner to set | Governed, in the fee contracts | bounded by those contracts |
+| Maximum supply | `2T $AI` (`1T` DAO + `100B` Z Corp + `900B` PoAI) | Constitutional | none; changes only by a new HIP and release |
+| Vesting schedules | `1T` `VEST_100Y` `HALVING_4Y_ANNUAL_STEP`; `100B` `VEST_4Y` `LINEAR` | Constitutional | immutable in `LinearVestingVaultV1` |
+| Era cap formula | `900B * 2^-(k+1)` (`Era 0 = 450B`) | Constitutional | `era0Cap <= 500B` in `NetworkParamsV1` |
+| `Ceiling` (per request, per epoch) | `1 $AI` | Governed (`NetworkParamsV1` / `PoAIParams`) | `0.001` to `1 $AI`; zero rejected |
+| `QualityMin` | `0` | Governed (`NetworkParamsV1` / `PoAIParams`) | `0` to `100` |
+| `UserBps` / `ProviderBps` | `7000` / `3000` | Governed (`NetworkParamsV1` / `PoAIParams`) | sum is exactly `10000` |
+| `EraSeconds` | `126,230,400` (4 years) | Governed, forward-only | `1` to `8` years |
+| `EraEpochs` | `1461` (daily epochs) | Governed, forward-only | `1` to `4096` |
+| `ClaimTTL` | `7 days` | Governed (`NetworkParamsV1` / `PoAIParams`) | `1 hour` to `30 days` |
+| `teeBonusBps` / `availability24hBps` / `availability48hBps` | `1500` / `500` / `1500` | Governed (`NetworkParamsV1`) | `tee <= 5000`; `avail <= 10000` |
+| Fee & Gas (`minBaseFee`, `targetGasPer10s`, `gasLimit`, `baseFeeChangeDenominator`, block gas cost) | `25 gwei`, `500M`, `30M`, `36`, `0..1M / 200K` | Governed (`NetworkParamsV1`) | `minBaseFee > 0`, hard safety bounds |
+| Validator & Staking (`minValidatorStake`, `minDelegatorStake`, `unbondCooldown`, `maxValidators`, `uptimeThresholdBps`) | `1M $AI`, `1K $AI`, `7d`, `2000`, `8000` | Governed (`NetworkParamsV1`) | `unbond 1d..90d`, `uptime 5000..10000` |
+| Protocol Fee & Gov (`protocolFeeBps`, `xSIFeeShareBps`, `feeBurnBps`, `minDailyMintSI`, `mintCapBps`, `veWarmupSeconds`) | `300`, `5000`, `2500`, `10K SI`, `500`, `30d` | Governed (`NetworkParamsV1`) | `feeBurn <= 5000`, `xSI + burn <= 10000` |
 
-Every governed parameter MUST be changed only by an on-chain DAO vote, as HIP-1479 specifies. An implementation MUST reject a parameter set outside the bounds above, even when the vote passed.
+Every governed parameter MUST be changed only by an on-chain DAO vote routed through the `Timelock`, as [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) specifies. `NetworkParamsV1` emits indexed `ParamsScheduled`, `ParamsActivated`, and `ParamsVetoed` events so `hanzod` validators, `lux-bridge`, `explorer`, and Thinking Nodes ([HIP-0113](./hip-0113-cognitive-sidecar-and-hanzo-engine-provider-runtime.md)) read live governance-approved parameters from one canonical contract across LUX, ZOO, and HANZO. An implementation MUST reject any parameter set outside the hard bounds above, even when a vote passed.
 
-**Supersession.** [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) is superseded. Its idea of a fixed pool divided pro-rata among contributors by verified weight is the basis of the epoch-budget mechanism here, and is credited to it. Its emission schedule, 1,000,000 `$AI` per day pool, inflation caps and 70/20/10 split are void. Any 1B-supply, 2T-supply, per-receipt, or per-compute-minute reward schedule in a contract or document is void, as is any DAO allocation, vesting or stream of `$AI`.
+**Supersession.** [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) is superseded. Its idea of a fixed pool divided pro-rata among contributors by verified weight is the basis of the epoch-budget mechanism here, and is credited to it. Its emission schedule, 1,000,000 `$AI` per day pool, inflation caps and 70/20/10 split are void. Any 1B-supply, interim 1T-only draft, per-receipt, or per-compute-minute reward schedule in a contract or document is superseded by the canonical `2T` split (`1T` DAO `VEST_100Y` halving + `100B` Z Corp `VEST_4Y` linear + `900B` PoAI pool).
 
 ### Token Utility
 
@@ -187,23 +222,28 @@ class ProofOfCompute:
 ### Emission Schedule
 
 ```python
-POAI_MINING_POOL = 1_000_000_000_000  # 1T $AI hard cap; all of it is mined
+HARD_CAP = 2_000_000_000_000          # 2T $AI exact hard cap (aligned with LUX & ZOO)
+DAO_ALLOCATION = 1_000_000_000_000    # 1T $AI (50%): VEST_100Y HALVING_4Y_ANNUAL_STEP
+COMPANY_ALLOCATION = 100_000_000_000  # 100B $AI (5%): VEST_4Y LINEAR (Z Corp Safe)
+POAI_MINING_POOL = 900_000_000_000    # 900B $AI (45%): fair-mined PoAI pool
 ERA_YEARS = 4
+
+assert DAO_ALLOCATION + COMPANY_ALLOCATION + POAI_MINING_POOL == HARD_CAP
 
 def calculate_era_and_annual_emission(era: int) -> tuple[float, float]:
     """
-    4-year halving eras bounded strictly by the 1T $AI PoAI pool:
-    Era k cap = POOL * 2^-(k+1); zero terminal inflation beyond the 1T hard cap.
+    4-year halving eras bounded strictly by the 900B $AI PoAI pool:
+    Era k cap = POAI_MINING_POOL * 2^-(k+1); zero terminal inflation beyond the 2T hard cap.
     """
     era_cap = POAI_MINING_POOL * (2 ** -(era + 1))
     return era_cap, era_cap / ERA_YEARS
 
-# Era 0 (Years 1-4):   500B $AI era cap  (~125B $AI/year)
-# Era 1 (Years 5-8):   250B $AI era cap  (~62.5B $AI/year)
-# Era 2 (Years 9-12):  125B $AI era cap  (~31.25B $AI/year)
-# Era 3 (Years 13-16): 62.5B $AI era cap (~15.625B $AI/year)
-# Era 4 (Years 17-20): 31.25B $AI era cap (~7.8125B $AI/year)
-# Asymptotic sum across all eras = 1,000,000,000,000 $AI (no terminal tail emission)
+# Era 0 (Years 1-4):   450B $AI era cap   (~112.5B $AI/year)
+# Era 1 (Years 5-8):   225B $AI era cap   (~56.25B $AI/year)
+# Era 2 (Years 9-12):  112.5B $AI era cap (~28.125B $AI/year)
+# Era 3 (Years 13-16): 56.25B $AI era cap (~14.0625B $AI/year)
+# Era 4 (Years 17-20): 28.125B $AI era cap (~7.03125B $AI/year)
+# Asymptotic sum across all eras = 900,000,000,000 $AI (1T + 100B + 900B == 2T exact)
 ```
 
 ### Burn Mechanisms
@@ -249,17 +289,17 @@ Staking Tiers:
 - Speculation and investment
 
 **Supply Controls:**
-- Fixed maximum supply (1T, fair-mined)
-- Halving emission schedule
-- A DAO-set share of protocol fees is burned
-- Staking locks supply
+- Fixed maximum supply (`2T $AI` hard cap: `1T` DAO `VEST_100Y` halving + `100B` Z Corp `VEST_4Y` linear + `900B` PoAI pool)
+- 4-year halving emission schedule and annual-stepped DAO halving
+- A DAO-set share of protocol fees is burned (`NetworkParamsV1`, capped at `50%`)
+- 1-click rolling 4-year `veSI` staking via `AutoVeLockFactory` (`LinearVestingVaultV1.releaseAndAutoStake`)
 
 ### Price Stability Mechanisms
 
 1. **HMM DEX**: Native liquidity pools
-2. **Treasury**: funded only by the DAO fee share; owns no `$AI` at genesis
-3. **Dynamic Fees**: Adjust based on network usage
-4. **Fee Burn**: scales with fee volume
+2. **DAO & Z Corp Vaults**: Non-upgradeable `LinearVestingVaultV1` vaults plus DAO fee share
+3. **Dynamic Fees**: Governance-adjustable `NetworkParamsV1` fee/gas bounds across LUX, ZOO, and HANZO
+4. **Fee Burn**: Scales with protocol fee volume
 
 ## References
 

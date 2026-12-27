@@ -6,6 +6,7 @@ type: Standards Track
 category: Core
 status: Draft
 created: 2026-12-12
+updated: 2026-12-27
 requires: HIP-0001, HIP-0024, HIP-0096, HIP-0101, HIP-0102
 ---
 
@@ -13,7 +14,7 @@ requires: HIP-0001, HIP-0024, HIP-0096, HIP-0101, HIP-0102
 
 ## Abstract
 
-This HIP specifies how `$AI` emitted by Proof of AI under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) is credited on any EVM chain while one global schedule bounds the total. `$AI` is hard-capped at 1T and 100% fair-mined: there is no premine, no DAO genesis allocation, no sale, and no auction. The Lux A-chain is the single ledger of work and emission: it attests each claim once, to one destination chain, in a post-quantum-signed record. A precompile at `0x0300000000000000000000000000000000000000`, configured per chain and identical on all of them, verifies that record, enforces the era cap and replay protection, and credits balances. Every emission parameter is set by an on-chain DAO vote, with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md).
+This HIP specifies how `$AI` emitted by Proof of AI under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) is credited on any EVM chain while one global schedule bounds the total. Under the canonical `2T` supply split aligned with LUX (`96369`) and ZOO (`200200`), total `$AI` supply is hard-capped at `2,000,000,000,000 $AI`: `1,000,000,000,000 $AI` (`50%`) in a 100-year DAO vesting vault (`LinearVestingVaultV1`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`), `100,000,000,000 $AI` (`5%`) in a 4-year linear Company / Z Corp vault (`LinearVestingVaultV1`, `VEST_4Y`, `Curve.LINEAR`), and `900,000,000,000 $AI` (`45%`) in the fair-mined Proof-of-AI pool (`Era 0 = 450B`, 4-year halvings, asymptotic sum = `900B`). The Lux A-chain is the single ledger of PoAI work and emission: it attests each claim once, to one destination chain, in a post-quantum-signed record. A precompile at `0x0300000000000000000000000000000000000000`, configured per chain and identical on all of them, verifies that record, enforces the era cap and replay protection, and credits balances. Every network and emission parameter is governed on-chain through the canonical `NetworkParamsV1` registry (and `PoAIParams` A-chain bridge), with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) and 4-year rolling `veSI` auto-locking via `AutoVeLockFactory`.
 
 ## Motivation
 
@@ -116,9 +117,13 @@ The two ledger commitments are SHA-256 digests of exact bytes, so anyone holding
 
 The A-chain attests an accepted anchor to the chain with a 124-byte `AnchorAttestation` = `chainId (8) || generation (4) || anchorDigest (32) || seqFloor (8) || era (4) || replayEpochs (4) || claimsRoot (32) || cumulative (32)`, big-endian, fixed width. `seqFloor` is the first record `seq` valid under that generation. A chain MUST reject any record whose `seq` is below its stored `seqFloor`, which is how a superseded generation's records are voided on a destination chain. A chain also refuses `mint` for a record with `era` equal to the attestation's `era` and `epoch < replayEpochs` (`ErrScheduleViolation`), because those epochs are the replay. `applyAnchor` refuses an attestation with a smaller `replayEpochs` within the same era (`ErrVoidedGeneration`). The chain stores the attested era and replay count in the state slots `anchor.era` and `anchor.replay`.
 
-### Fair-launch invariant and back-dated epochs
+### Supply-Cap Invariant, Vesting Vaults, and Back-Dated Epochs
 
-**Invariant.** Total `$AI` supply at genesis equals the replay-minted amount only, held by the Hanzo treasury Safe of the Genesis credit section below. The genesis Governor and Timelock own zero `$AI`. The replay is the emission of the replayed epochs, so the era total is the sum of per-epoch totals, each epoch counted once, and it is at most `EraCap(k)`. Hence `replay + sum(all future emission) <= 1T`, with the sum of all era caps below 1T.
+**Invariant.** Total `$AI` supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), partitioned identically to the LUX/ZOO 2T architecture with exactly two bootstrap `1/1 0x9011` Safes per network (1 DAO Safe rotating to Zoo Labs Foundation Inc / DAO governance, 1 Z Safe rotating to Z Corp / Hanzo Industries Inc):
+
+- **DAO 100-Year Vault (`1T $AI`, `50%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`, outer 4-year halving super-cycle `126,230,400s` with annual `2^(-1/4)` step-down weights `[3182, 2676, 2250, 1892]` bps: Year 1 = `15.91%`, Year 4 = `50.00%`, Year 5 = `57.955%`, Year 8 = `75.00%`, Year 12 = `87.50%`, Year 100 = `100.00%`; also supports `Curve.HALVING_4Y` and `Curve.HALVING_1Y` across `VEST_10Y` / `VEST_100Y`).
+- **Company / Z Corp 4-Year Vault (`100B $AI`, `5%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_4Y`, `Curve.LINEAR`, `126,230,400s`), beneficiary = Hanzo Z Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`), with beneficiary-only `releaseAndAutoStake(IVeLocker)` into `AutoVeLockFactory` 4-year rolling `veSI`.
+- **Fair-Mined PoAI Pool (`900B $AI`, `45%`)**: Era 0 cap = `450B $AI`, 4-year halving eras (`EraCap(k) = 900B * 2^-(k+1)`). Replayed historic PoAI emission (`replay`, credited to the Hanzo treasury Safe at genesis) is counted once inside Era 0, so `replay + sum(all future PoAI emission) <= 900B` and `1T + 100B + replay + sum(all future PoAI emission) <= 2T` at all times.
 
 **Genesis time.** `Params.GenesisStart` is the start of era 0. The proposal for the owner, and the value the Hanzo mainnet genesis uses, is `2026-09-19T00:00:00Z`, unix `1789776000`. With the default `EraSeconds` 126,230,400 and `EraEpochs` 1461 (daily epochs), one epoch lasts 86,400 seconds and epoch `e` of era 0 begins at `GenesisStart + e * 86,400`.
 
@@ -210,7 +215,7 @@ On chains where `$AI` also arrives by the bridge of [HIP-0101](./hip-0101-hanzo-
 
 ### Global cap and double-mint prevention
 
-The A-chain keeps, per epoch, the amount paid (replayed epochs included, each counted once), the era total derived from them, and a gapless `seq`. It signs a record only when the epoch total stays within `EpochBudget` and the era total stays within `EraCap(era)`, and never for an epoch below the era's `replayEpochs`. Therefore the sum of every payout across every chain and every era is bounded by the sum of the era caps, which is below 1T, and total supply is below 1T.
+The A-chain keeps, per epoch, the amount paid (replayed epochs included, each counted once), the era total derived from them, and a gapless `seq`. It signs a record only when the epoch total stays within `EpochBudget` and the era total stays within `EraCap(era)` (where `EraCap(era) = 900B * 2^-(era+1)`, Era 0 = `450B`), and never for an epoch below the era's `replayEpochs`. Therefore the sum of every PoAI payout across every chain and every era is bounded by the sum of the era caps (`< 900B`), and combined with the non-upgradeable `1T` DAO vault and `100B` Company vault, total `$AI` supply never exceeds the `2T` hard cap.
 
 Double minting is closed by three independent controls: one record per `claimId` on the A-chain, one `destChain` inside the signed record, and a per-chain spent set. Their failure is independent: a destination chain with a corrupt spent set can overpay only records addressed to it; a faulty attester set is still bounded by `Check` and the chain's `eraMinted`.
 
@@ -218,14 +223,14 @@ Era and epoch boundaries are decided by the A-chain from its own block time. Era
 
 ### Governance
 
-Every governed parameter of the table in HIP-0001 is set by an on-chain DAO vote. The emission parameters travel as parameter records; the fee-burn share and DAO fee share are set in the fee contracts by the same vote path:
+Every governed parameter of the table in HIP-0001 across LUX (`96369`), ZOO (`200200`), and HANZO (`36963`) is set by an on-chain DAO vote through the canonical `NetworkParamsV1` registry (`hanzoai/contracts`, `src/governance/NetworkParamsV1.sol`) and bridged for PoAI emission records:
 
-1. A proposal changes the parameter set in `AIParams`; the vote uses the Governor and Timelock, with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md). The Timelock is the only writer. No parameter has an owner key or an operator override.
-2. After the timelock, the contract emits the new set with the next `epoch`. The A-chain imports it through the governance bridge (`AIGovernanceBridge`) and validates it against the bounds in HIP-0001. A set outside the bounds is ignored, whatever the vote result.
+1. A proposal schedules the next parameter set in `NetworkParamsV1` (and mirrors emission fields in `PoAIParams`); the vote uses the Governor and Timelock, with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) (`veSI`, including 4-year rolling locks created via `AutoVeLockFactory` and `LinearVestingVaultV1.releaseAndAutoStake`). The Timelock is the only writer. `NetworkParamsV1` enforces a mandatory `ACTIVATION_DELAY = 1 days`, optional `Guardian` veto prior to activation, and permissionless `activate()`.
+2. On activation, `NetworkParamsV1` emits indexed `ParamsActivated` events read by `hanzod` validators, `lux-bridge`, `explorer`, and Thinking Nodes ([HIP-0113](./hip-0113-cognitive-sidecar-and-hanzo-engine-provider-runtime.md)), while the A-chain imports the emission subset through `AIGovernanceBridge` and validates it against the bounds in HIP-0001. A set outside the bounds is rejected regardless of vote outcome.
 3. The A-chain signs the 74-byte parameter record as a warp message. Each chain applies it with `applyParams`. Parameter epochs step by exactly +1, and the A-chain can sign every historic epoch, so a chain that missed one catches up in order.
 4. Every record names the `paramsEpoch` it was computed under, so amounts are reproducible and a late-applied epoch cannot reprice earlier records.
 
-Genesis state of every network carries the HIP-0001 default proposals as epoch 1. The constitutional parameters (1T cap, era formula, no premine) are code constants, not state, and no vote can reach them.
+Genesis state of every network carries the HIP-0001 default presets as epoch 1 (`NetworkParamsPresets.luxMainnet()`, `zooMainnet()`, `hanzoMainnet()`). The constitutional parameters (`2T` hard cap, `1T` DAO + `100B` Z Corp + `900B` PoAI split, vesting curves, and era halving formula) are immutable code constants, not mutable state, and no vote can reach them.
 
 ### Conformance
 
@@ -241,7 +246,7 @@ Recommended payment flow: the requester escrows `Ceiling * requests`, and at epo
 
 ### Genesis credit of the replay
 
-The replay of the proposed Hanzo genesis (`hanzoai/emission-replay`, branch `feat/epoch-pool-model` at `cc283e8`, `ledger/summary.json`, scenario `start_proposed`) has 85 replayed epochs, six of which have no work and pay nothing. It emits 81,314 `$AI` in total: a claims line of 64,353.8 `$AI` and a provider line of 16,960.2 `$AI`. The anchor therefore carries `replayEpochs` = 85 and `cumulative` = 81,314 `$AI`, which is 0.0000081 percent of the 1T cap. These are proposals for the owner until the genesis is signed.
+The replay of the proposed Hanzo genesis (`hanzoai/emission-replay`, branch `feat/epoch-pool-model` at `cc283e8`, `ledger/summary.json`, scenario `start_proposed`) has 85 replayed epochs, six of which have no work and pay nothing. It emits 81,314 `$AI` in total: a claims line of 64,353.8 `$AI` and a provider line of 16,960.2 `$AI`. The anchor therefore carries `replayEpochs` = 85 and `cumulative` = 81,314 `$AI`, which is `0.0000090` percent of the `900B` PoAI pool (`0.0000041` percent of the `2T` hard cap). These are proposals for the owner until the genesis is signed.
 
 All of the historic emission is credited at genesis, in state, directly to one Hanzo treasury Safe whose single owner holds threshold 1; test networks receive the same credit plus a faucet allocation. There is no claim contract, no attestation signer, no daily limit, no pending path and no distributor, so the Guardian of HIP-1480 has nothing to pause here and acts over DAO governance only. The anchor consumes the replay budget of epochs `0..84` at genesis, and the retirement of `claimReplay` with the mint-path guard keeps every historic epoch credited exactly once. Moving to a real multisig is an owner change on that Safe, adding owners and then changing the threshold, with no movement of funds. The Safe's address is recorded in the committed genesis addresses of the network, not in this HIP.
 
@@ -253,11 +258,11 @@ Residuals. The treasury Safe holds the whole historic emission under one owner k
 
 ### Residual risks of attestation
 
-- The fee clause is only as strong as the attesters: a captured quorum can sign any `fee`, including one never burned. The epoch budget, the per-request `Ceiling` and the 1T cap still bound the damage.
+- The fee clause is only as strong as the attesters: a captured quorum can sign any `fee`, including one never burned. The epoch budget, the per-request `Ceiling` and the `900B` PoAI pool cap (`2T` total hard cap) still bound the damage.
 
 - M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
 - Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
-- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound is as tight as the applied parameter history: an era's length and epoch count are those of the set the chain had applied when the era began, so a captured quorum cannot choose among voted values, and a vote applied after an era began does not reach into it. The A-chain accepts a vote that changes `eraSeconds` or `eraEpochs` only at least 30 days (`ParamsEraLead`, `luxfi/chains` v1.7.58) before the next era boundary, on the governance assumption that every destination chain applies the vote within those 30 days; a destination that applies it later derives a different schedule and refuses the records the A-chain signs. It can never exceed the era caps, the epoch budgets or the 1T cap.
+- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound is as tight as the applied parameter history: an era's length and epoch count are those of the set the chain had applied when the era began, so a captured quorum cannot choose among voted values, and a vote applied after an era began does not reach into it. The A-chain accepts a vote that changes `eraSeconds` or `eraEpochs` only at least 30 days (`ParamsEraLead`, `luxfi/chains` v1.7.58) before the next era boundary, on the governance assumption that every destination chain applies the vote within those 30 days; a destination that applies it later derives a different schedule and refuses the records the A-chain signs. It can never exceed the era caps, the epoch budgets or the `900B` PoAI pool cap.
 - The vectors cited under Conformance are those of v0.19.35; a later tag that changes them supersedes the citation.
 
 ## Rationale
@@ -274,7 +279,7 @@ Binding the destination chain inside the signed record, rather than passing it i
 
 **Forged attestation.** Requires forging the Corona threshold or a quorum of ML-DSA-65 signatures, or compromising a pinned validator-set root. Strict post-quantum refuses classical-only forgery. Residual: if the A-chain's validator threshold is captured, the attacker can mint anything `Check` allows, bounded by the epoch budget, the era cap and `eraMinted`, but cannot exceed the epoch budget or the era cap. A destination chain should additionally rate-limit per-block mint in its config; this HIP does not mandate it.
 
-**Governance capture.** Bounds make the damaging moves inexpressible: `Ceiling` from 0.001 to 1 `$AI`, era length 1 to 8 years and epoch count 1 to 4096 and both forward-only, claim lifetime 1 hour to 30 days, split summing to 100%. Because payout is pro-rata inside a fixed epoch budget, a captured vote cannot raise total emission above the schedule: raising `Ceiling` only lets fewer claimants take the same budget, and lowering `QualityMin` only widens who shares it. The timelock is the defence against skewing who is paid; the 1T cap holds regardless. Residual risk is misallocation within the budget, not over-emission.
+**Governance capture.** Bounds make the damaging moves inexpressible: `Ceiling` from 0.001 to 1 `$AI`, era length 1 to 8 years and epoch count 1 to 4096 and both forward-only, claim lifetime 1 hour to 30 days, split summing to 100%, fee burn at most 50%, and `NetworkParamsV1` 1-day activation delay with optional `Guardian` veto. Because payout is pro-rata inside a fixed epoch budget, a captured vote cannot raise total emission above the schedule: raising `Ceiling` only lets fewer claimants take the same budget, and lowering `QualityMin` only widens who shares it. The timelock is the defence against skewing who is paid; the `900B` PoAI pool and `2T` hard cap hold regardless. Residual risk is misallocation within the budget, not over-emission.
 
 **Quality-score gaming.** `quality` is chosen by the work verifiers, so a colluding user and provider can farm a high score, and pro-rata sharing lets a farmer dilute honest claimants by inflating `requests * quality`. Controls: the A-chain validates evidence, `QualityMin`, the per-request `Ceiling` (which bounds what any farmed request earns), and the epoch budget (which bounds the total). They do not prevent wash requests between colluding identities that pay for compute they run themselves; the cost of inference is the only economic barrier, and a low ceiling is the lever. This is the principal residual risk and is not eliminated by this HIP.
 
@@ -286,11 +291,11 @@ Binding the destination chain inside the signed record, rather than passing it i
 
 ## Backwards Compatibility
 
-None. The selectors and reward unit of the earlier precompile are removed and nothing else is accepted in their place. HIP-0096 is superseded by HIP-0001, and the earlier 2T supply with a 1T DAO genesis allocation is void.
+None. The selectors and reward unit of the earlier precompile are removed and nothing else is accepted in their place. HIP-0096 is superseded by HIP-0001, and the interim 1T-only supply draft is reconciled with the canonical `2T` split (`1T` DAO `VEST_100Y` halving + `100B` Z Corp `VEST_4Y` linear + `900B` PoAI pool).
 
 ## Reference Implementation
 
-`github.com/luxfi/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `github.com/luxfi/chains/aivm`: the A-chain ledger. `github.com/luxfi/warp`: envelope and verification.
+`github.com/luxfi/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `github.com/luxfi/chains/aivm`: the A-chain ledger. `github.com/luxfi/warp`: envelope and verification. `hanzoai/contracts`: `src/governance/NetworkParamsV1.sol` and `src/governance/LinearVestingVaultV1.sol`.
 
 ## References
 
