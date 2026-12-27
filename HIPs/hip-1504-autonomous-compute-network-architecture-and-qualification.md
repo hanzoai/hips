@@ -15,13 +15,14 @@ requires: HIP-0001, HIP-0020, HIP-0085, HIP-1146, HIP-1341, HIP-1479, HIP-1482, 
 
 ## Abstract
 
-This specification defines the end-to-end **Autonomous Compute Network Architecture** unifying Hanzo Cloud's mutable control-plane state, verifiable multi-workload compute accounting, universal node capabilities, and release qualification gates across five normative contracts:
+This specification defines the end-to-end **Autonomous Compute Network Architecture** unifying Hanzo Cloud's mutable control-plane state, verifiable multi-workload compute accounting, universal node capabilities, release qualification gates, and open model lineage governance across six normative contracts:
 
 1. **Single Authoritative Writer per Mutable Cloud Resource (§1):** Exclusive Quasar leases and monotonically increasing `uint64` fencing tokens over Pure-PQ binary ZAP (`:9182`) governing every mutable Cloud SQL domain (`reservations`, `fleet`, `gpu_queue`, `placement`, `billing`), with an explicit zero-downtime migration path retiring legacy unfenced writers and redundant locks.
 2. **Unified `ReceiptEnvelopeV1` Across All 16 Workload Types (§2):** One canonical FIPS 204 `ML-DSA-65` signed compute receipt envelope backed by a crash-safe `fsync` binary outbox, strict `receipt_id` idempotency, and deterministic replay into O11y, A-chain (`achain/poai-v1`), and Hanzo Network L1 (`eip155:36963`, `0x50` PQ settlement).
 3. **Universal `hanzod` Node Architecture (§3):** One unified `hanzod` daemon binary per physical host organizing all **14 canonical infrastructure and compute roles**, stable hardware qualification state, and runtime capability discovery via `GET /v1/node/capabilities`.
 4. **20 Non-Negotiable Acceptance Criteria (§4):** Binary pass/fail release gates (`AC-01` through `AC-20`) spanning Quasar fencing, `hanzo-vm` ONLY isolation (`hanzoai/vm` `v2.2.15`, `RuntimeClass/vm` -> `handler: hanzo-vm`, pure-Rust `hanzo-container` CRI), ZAP-native transport, Pure-PQ TLS 1.3, `ReceiptEnvelopeV1`, finalized L1 settlement, native multi-chain (`Q`, `B`, `M`/`T`, `F`, `Z`, `A`), entity/supply custody (`2T` hard cap, `VEST_4Y`, `VEST_100Y`), and OSS hygiene.
 5. **25-Case Failure and Recovery Qualification Matrix (§5):** Deterministic fault-injection and recovery suite (`FR-01` through `FR-25`) required before advancing autonomous compute settlement and cluster cutovers to production.
+6. **Canonical `/v1/zoo` Open Model Evolution & Specimen Lineage API (§6):** Cycle-safe DAG taxonomy and provenance endpoints (`GET /v1/zoo/families`, `GET /v1/zoo/specimens/{id}`, `GET /v1/zoo/specimens/{id}/ancestors`, `GET /v1/zoo/specimens/{id}/descendants?relation=finetune|adapter|merge|quantized`) enforcing fail-closed public redaction, decontamination tracking, and direct binding to Zoo Labs Foundation DAO governance (`zoo.vote`, `ZIP-0410`, `ZIP-0423`) and `PoAI` receipt anchoring.
 
 ## Motivation
 
@@ -278,6 +279,41 @@ Every release candidate MUST execute and archive pass/fail artifacts for all 25 
 | **FR-23** | Rolling restart of all Cloud API pods under active subscriber load | New cold pods validate `"ZPT1"` tickets locally, hydrate tenant binary event rings from shared KV, and replay missed `ev.Seq > cursor_seq` deterministically. |
 | **FR-24** | Simulate `/dev/kvm` or GPU health fault on multi-role `hanzod` host | `GET /v1/node/capabilities` flips affected role `qualified: false`, drains new placements off degraded role while keeping healthy roles online. |
 | **FR-25** | Crash 1 Rust validator and perform live Go -> Rust validator handoff in mixed-client BFT cluster | BFT finality continues across remaining quorum; fenced HWM WAL transfer prevents equivocation (`ERR_DOUBLE_SIGN_HWM_VIOLATION` on stale runtime restart per [HIP-1484](./hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) §5.4). |
+
+### 6. Canonical `/v1/zoo` Open Model Evolution and Specimen Lineage API
+
+Autonomous training (`training_sft`, `training_rl`), evaluation (`evaluation_benchmark`), and open-commons model publication require a deterministic, inspectable lineage graph connecting root architectures, checkpoints, LoRA adapters, merges, quantized variants, pretraining corpora, decontamination audits, and on-chain governance. `hanzoai/cloud` (`apps/zoo`) exposes four canonical read endpoints under `/v1/zoo` with zero duplicated storage, composed directly over the live model catalog (`apps/ai`), research store (`apps/research`), and verified public open-weight root seeds.
+
+#### 6.1 Canonical Lineage & Taxonomy Endpoints
+
+| Endpoint | Query / Path Parameters | Response Contract & Error Semantics |
+|---|---|---|
+| **`GET /v1/zoo/families`** | `org`, `include_private` | Lists all canonical root model families (`zen-7`, `zen-6`, `satori-jin-kai-enso-sekai`, `zoo`, `frontier-baselines`) with `id`, `name`, `root_architecture`, `base_models` (specimen summaries & links), `specimen_count`, `open_weight`, `default_license`, `governance` (DAO Safe, `NetworkParamsV1`, voting URL, ZIP/HIP refs), and `evolution_summary` (`finetune`, `adapter`, `merge`, `quantized`, `verified_runs`). |
+| **`GET /v1/zoo/specimens/{id}`** | Path `id` (URL-unescaped, case-insensitive fallback); `org`, `include_private` | Returns one specimen: `id`, `name`, `family`, `family_id`, `architecture`, `status`, `license`, `parameter_count` (`int64` or explicit `null` when unverified), `active_parameter_count` (MoE or `null`), `parameter_label`, `weights` (`artifact_sha256`, `content_sha256`, `format`, `precision`, `size_bytes`, `uri`), `dataset_tags`, `parents`, `derivation_relation` (`root` \| `finetune` \| `adapter` \| `merge` \| `quantized`), `lineage_policy`, `governance` (including `poai_anchor`), `benchmarks`, `recent_runs`, `shared_memory_banks`, and `visibility`. Returns `404` if unknown or redacted on public read. |
+| **`GET /v1/zoo/specimens/{id}/ancestors`** | Path `id`; `org`, `include_private` | Performs cycle-safe upstream BFS traversal returning `specimen_id`, `visibility`, `ancestors` (`id`, `name`, `kind`: `base_model` \| `merged_parent` \| `pretraining_corpus`, `relation`, `depth`, `direct_parent_of`, `license`, `parameter_count`, `dataset_tags`, `artifact_sha256`), `edges` (`from`, `to`, `relation`, `kind`), `root_base_models`, `pretraining_corpora`, `merged_parents`, `max_depth`, and `lineage_summary` (`transitive_licenses`, `license_compatible`, `decontamination_status`, `cycle_detected`, `total_ancestors`). Returns `404` if unknown or redacted. |
+| **`GET /v1/zoo/specimens/{id}/descendants`** | Path `id`; optional `relation` (`finetune` \| `adapter` \| `merge` \| `quantized`); `org`, `include_private` | Performs cycle-safe downstream BFS traversal returning `specimen_id`, `relation_filter`, `visibility`, `descendants` (`id`, `name`, `family`, `relation`, `depth`, `parent_id`, `license`, `parameter_count`, `weights`, `dataset_tags`), `edges`, `counts_by_relation` (`finetune`, `adapter`, `merge`, `quantized`), and `total`. Non-empty invalid `relation` MUST fail closed with HTTP `422 Unprocessable Entity`; unknown or redacted root returns `404`. |
+
+#### 6.2 Cycle-Safe Directed DAG & Truthfulness Invariants
+
+1. **Consistent directed edge orientation**: Every `ZooLineageEdge` MUST orient `from` as the upstream parent (`base_model`, `merged_parent`, or `pretraining_corpus`) and `to` as the derived downstream specimen, enabling lossless client-side union of `/ancestors` and `/descendants` subgraphs.
+2. **Cycle-safe BFS & diamond merges**: Both `/ancestors` and `/descendants` MUST bound traversal via visited-node sets so cyclic references terminate deterministically in $O(|V| + |E|)$ without infinite loops; `/ancestors` MUST preserve all distinct diamond-merge edges (populating `direct_parent_of` with every direct child and `merged_parents` with every merged branch) and report `lineage_summary.cycle_detected = true` whenever a back-edge exists.
+3. **Strict truthfulness (zero fabrication)**: Unknown `parameter_count` and `active_parameter_count` MUST serialize as explicit JSON `null`. Weight digests (`artifact_sha256`, `content_sha256`), `size_bytes`, benchmark scores, and `poai_anchor` hashes MUST originate strictly from observed catalog, experiment, or research artifacts and MUST NEVER be fabricated.
+
+#### 6.3 Privacy, Fail-Closed Redaction, and Decontamination Invariants
+
+1. **Scope authorization (`403` fail-closed)**: All four endpoints MUST enforce organization/SuperAdmin authorization on `include_private=true`, returning `403 Forbidden` to unauthenticated or cross-organization callers.
+2. **Fail-closed public redaction**: On public reads (`visibility == "public"`), internal redacted base-model identifiers MUST be excluded from `/families`, stripped from `parents`, `edges`, `ancestors`, `descendants`, and `weights.uri`, and MUST return `404 Not Found` when queried directly on `/specimens/{id}`, `/ancestors`, or `/descendants`. All public prose and URIs MUST pass secret, LAN-IP, internal-hostname, and PII sanitization.
+3. **Transitive license & decontamination policy**: Each specimen's `lineage_policy` (`license_compatible`, `decontamination_status`: `verified_clean` \| `flagged` \| `unverified`, `derivation_allowed`) MUST propagate any holdout-leakage or contamination flag across transitive ancestors and enforce open-permissive license compatibility before permitting downstream open derivation.
+
+#### 6.4 Governance and Proof-of-AI Receipt Binding
+
+All `/v1/zoo/families`, `/v1/zoo/specimens/{id}`, `/v1/zoo/chain`, and `/v1/zoo/overview` responses bind model stewardship directly to live on-chain DAO contracts, Zoo Improvement Proposals (`ZIP-0410` DSO, `ZIP-0423` PoAI verification), and `ReceiptEnvelopeV1` (§2) / [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §4 `poai_anchor` receipts:
+
+| Governance Plane | Chain ID | Voting Portal | Live Contract Anchors |
+|---|---|---|---|
+| **Zoo Labs Foundation DAO** | `200200` (`zoo/mainnet`) | `https://zoo.vote` | DAO Safe `0x477e95EED743D6f48d72887dFe23c3d1ba70925a`, `NetworkParamsV1` `0xec54363b76a045b1B4ADeec852351372B5FbBf77` |
+| **Hanzo Governor** | `36963` (`hanzo/mainnet`) | `https://hanzo.vote` | Protocol governance & PoAI settlement (`HIP-1479`, `HIP-1482`, `HIP-1504`) |
+| **Lux DAO** | `96369` (`lux/mainnet`) | `https://lux.vote` | DAO Safe `0x52a11c180d1FC59003F12768e51591F0a5f15CC7`, `NetworkParamsV1` `0x9E93B320372c61b15B2c62051dd210b306E22149` |
 
 ## Rationale
 
