@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:c2edec4ca8e3db624d4b584002fd846d2f364742ca344265719a1ea14c31593e",
+    "digest": "sha256:1f8cc0f448a6f71b057371c7f565aeca832371809f5603e0abf420c5a1b922fc",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -32391,7 +32391,7 @@
           "identity": false,
           "permissions": false,
           "security": true,
-          "privacy": false,
+          "privacy": true,
           "reliability": true,
           "performance": false,
           "economics": false,
@@ -32401,7 +32401,7 @@
           "documentation": false,
           "editorial": false,
           "licensing": false,
-          "governance": false
+          "governance": true
         },
         "missing_section_candidates": [
           "terminology",
@@ -32413,13 +32413,11 @@
           "events",
           "identity",
           "permissions",
-          "privacy",
           "performance",
           "economics",
           "documentation",
           "editorial",
-          "licensing",
-          "governance"
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []
