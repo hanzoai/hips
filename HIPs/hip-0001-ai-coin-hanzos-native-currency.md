@@ -16,7 +16,7 @@ updated: 2026-12-27
 
 This proposal defines the `$AI` coin, Hanzo Network's native Layer-1 cryptocurrency that powers the open AI compute economy. `$AI` serves as native gas and settlement currency on Hanzo Network (`Chain ID 36963` mainnet / `36962` testnet), incentivizes compute providers and validators via Proof of AI (PoAI), enables AI service payments, and governs the Hanzo Network protocol.
 
-The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), aligned with the `2T` supply architecture of Lux (`96369`, LP-3050) and Zoo (`200200`, ZIP-0035): `1,000,000,000,000 $AI` (`50%`) locked in a 100-year DAO vesting vault (`LinearVestingVaultV1`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`), `100,000,000,000 $AI` (`5%`) locked in a 4-year linear Company / Z Corp vesting vault (`VEST_4Y`, `Curve.LINEAR`), and `900,000,000,000 $AI` (`45%`) reserved for the fair-mined Proof-of-AI pool (`Era 0 = 450B`, 4-year halvings, asymptotic sum = `900B`). Protocol parameters across LUX, ZOO, and HANZO are governed through the canonical `NetworkParamsV1` registry, and vested `$AI` may be claimed in one transaction into a 4-year rolling `veSI` position via `AutoVeLockFactory`.
+The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), aligned with the `2T` supply architecture of Lux (`96369`, LP-3050) and Zoo (`200200`, ZIP-0035): `1,000,000,000,000 $AI` (`50%`) locked in a 100-year DAO vesting vault (`LinearVestingVaultV1`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`), `100,000,000,000 $AI` (`5%`) locked in a 4-year linear operating-company vesting vault (`VEST_4Y`, `Curve.LINEAR`, beneficiary **Hanzo Industries, Inc.** on Hanzo `36963`, **Lux Industries, Inc.** on Lux `96369`, **Zoo Industries, Inc.** on Zoo `200200`), and `900,000,000,000 $AI` (`45%`) reserved for the fair-mined Proof-of-AI pool (`Era 0 = 450B`, 4-year halvings, asymptotic sum = `900B`). Protocol parameters across LUX, ZOO, and HANZO are governed through the canonical `NetworkParamsV1` registry, and vested `$AI` may be claimed in one transaction into a 4-year rolling `veSI` position via `AutoVeLockFactory`.
 
 ## Specification
 
@@ -28,7 +28,7 @@ The canonical native L1 supply is hard-capped at `2,000,000,000,000 $AI` (`2T`),
 | Asset type | Native Hanzo Network L1 coin (18 decimals) |
 | Maximum protocol supply | `2,000,000,000,000` (2T `$AI`, hard-capped) |
 | DAO / Ecosystem allocation (50%) | `1,000,000,000,000` (1T `$AI`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`) |
-| Company / Z Corp allocation (5%) | `100,000,000,000` (100B `$AI`, `VEST_4Y`, `Curve.LINEAR`) |
+| Company allocation (5%) | `100,000,000,000` (100B `$AI`, `VEST_4Y`, `Curve.LINEAR` — Hanzo Industries, Inc.) |
 | Proof-of-AI fair-mined pool (45%) | `900,000,000,000` (900B `$AI`, Era 0 = `450B`, 4-year halving eras) |
 | Exact hard-cap sum | `1T + 100B + 900B = 2,000,000,000,000 $AI` (zero terminal inflation) |
 | Mainnet network ID = chain ID | `36963` |
@@ -40,13 +40,13 @@ The network ID equals the chain ID on every Hanzo network. Operations signed for
 
 Every network in the Lux / Zoo / Hanzo tri-network architecture (`lux.network` `96369`, `zoo.network` `200200`, `hanzo.network` `36963`) shares the `2T` hard supply cap and an identical **two-Safe custody topology**, with both Safes bootstrapped `1-of-1` under `0x9011E888251AB053B7bD1cdB598Db4f9DEd94714`:
 
-1. **DAO Safe (`1/1 0x9011` bootstrap)**: receives the DAO allocation and rotates/transfers authority to **Zoo Labs Foundation Inc** / on-chain DAO governance (`Timelock` `0x940fDFaEF5707529f868C777352917850A5F7339` on chain `36963`).
-2. **Z Safe (`1/1 0x9011` bootstrap)**: receives the company treasury allocation (`0xf20a4A55C634F793CB69173768Dd948B15A65915` on chain `36963`) and rotates/transfers authority to **Z Corp** (Hanzo Industries Inc / company treasury).
+1. **DAO Safe (`1/1 0x9011` bootstrap)**: receives the `50%` (`1T`) DAO allocation and rotates/transfers authority to **Zoo Labs Foundation Inc** / on-chain DAO governance (`Governor` + `Timelock` `0x940fDFaEF5707529f868C777352917850A5F7339` on chain `36963`).
+2. **Company Safe (`1/1 0x9011` bootstrap)**: receives the `5%` (`100B`, `VEST_4Y`) operating-company allocation and rotates/transfers authority to the respective operating company on each network: **Hanzo Industries, Inc.** (`0xf20a4A55C634F793CB69173768Dd948B15A65915` on Hanzo `36963`, `$AI`), **Lux Industries, Inc.** (Lux `96369`, `$LUX`), and **Zoo Industries, Inc.** (Zoo `200200`, `$ZOO`).
 
 | Bucket | Share | Amount (`$AI`) | Contract & Curve | Duration Preset | Beneficiary / Rotation Path |
 | --- | --- | --- | --- | --- | --- |
-| DAO / Ecosystem Vault | `50%` | `1,000,000,000,000` (1T) | `LinearVestingVaultV1` (`Curve.HALVING_4Y_ANNUAL_STEP`) | `VEST_100Y` (`3,155,760,000s`, 25 × 4y eras) | DAO Safe (`1/1 0x9011`) -> Zoo Labs Foundation Inc / DAO `Timelock` |
-| Company / Z Corp Vault | `5%` | `100,000,000,000` (100B) | `LinearVestingVaultV1` (`Curve.LINEAR`) | `VEST_4Y` (`126,230,400s`, 1,461 days) | Z Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`, `1/1 0x9011`) -> Z Corp |
+| DAO / Ecosystem Vault | `50%` | `1,000,000,000,000` (1T) | `LinearVestingVaultV1` (`Curve.HALVING_4Y_ANNUAL_STEP`) | `VEST_100Y` (`3,155,760,000s`, 25 × 4y eras) | DAO Safe (`1/1 0x9011`) -> Zoo Labs Foundation Inc / DAO (`Governor` + `Timelock`) |
+| Operating Company Vault | `5%` | `100,000,000,000` (100B) | `LinearVestingVaultV1` (`Curve.LINEAR`) | `VEST_4Y` (`126,230,400s`, 1,461 days) | Company Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`, `1/1 0x9011`) -> Hanzo Industries, Inc. (`36963`) / Lux Industries, Inc. (`96369`) / Zoo Industries, Inc. (`200200`) |
 | Fair-Mined PoAI Pool | `45%` | `900,000,000,000` (900B) | A-chain PoAI precompile (`0x0300...0000`) | 4-year halving eras (`Era 0 = 450B`) | Compute users (`70%`) & providers (`30%`), governance-adjustable |
 | **Total Hard Cap** | **`100%`** | **`2,000,000,000,000` (2T)** | Non-upgradeable invariants | Hard-capped | Zero minting above `2T` |
 
@@ -55,14 +55,14 @@ Every network in the Lux / Zoo / Hanzo tri-network architecture (`lux.network` `
 - **`Curve.HALVING_4Y_ANNUAL_STEP`** (default for `VEST_100Y` DAO vault): outer 4-year halving super-cycle (`VEST_4Y = 126,230,400s`, Era `k` = `allocation / 2^(k+1)`) nested with 4 annual `2^(-1/4)` step-down sub-cycles (`YEAR_SECONDS = 31,557,600s`) using exact integer basis-point weights `[3182, 2676, 2250, 1892]` (sum = `10,000` bps exact): Year 1 = `15.91%`, Year 2 = `13.38%` (cum `29.29%`), Year 3 = `11.25%` (cum `40.54%`), Year 4 = `9.46%` (cum exact `50.00%`), Year 5 = `7.955%` (exact `0.5x` Year 1, cum `57.955%`), Year 8 = `75.00%`, Year 12 = `87.50%`, with residual dust (`1/2^25`) released cleanly at `START + DURATION` (`100.00%`).
 - **`Curve.HALVING_4Y`**: pure 4-year halving (`allocation / 2^(k+1)` per 4-year era, linear within each era, dust released cleanly at `START + DURATION`).
 - **`Curve.HALVING_1Y`**: annual halving (`0.5x` every `YEAR_SECONDS = 31,557,600s`: Year 1 = `50.00%`, Year 2 = `75.00%`, Year 3 = `87.50%`, Year 4 = `93.75%`, Year 7 = `99.21875%`, with residual dust released cleanly at `START + DURATION` — e.g. `1/1024 = 0.0977%` at `VEST_10Y` or `1/2^100` at `VEST_100Y`, including LUX's `2020-01-01T00:00:00Z` anchor `1577836800`).
-- **`Curve.LINEAR`**: straight-line linear vesting over `DURATION` (used for the `5%` / `VEST_4Y` Z Corp vault).
+- **`Curve.LINEAR`**: straight-line linear vesting over `DURATION` (used for the `5%` / `VEST_4Y` operating-company vault: Hanzo Industries, Inc. / Lux Industries, Inc. / Zoo Industries, Inc.).
 
 | Curve / Preset | Duration | Year 1 | Year 2 | Year 3 | Year 4 | Year 7 | Completion (`START + DURATION`) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `HALVING_4Y_ANNUAL_STEP` (100y DAO) | `VEST_100Y` (`3,155,760,000s`) | `15.91%` | `29.29%` | `40.54%` | `50.00%` | `70.27%` | `100.00%` (Year 100 dust released) |
 | `HALVING_1Y` (10y / 100y) | `VEST_10Y` (`315,576,000s`) / `VEST_100Y` | `50.00%` | `75.00%` | `87.50%` | `93.75%` | `99.21875%` | `100.00%` (final `1/1024` dust at `VEST_10Y`) |
 | `HALVING_4Y` (pure 4y halving) | `VEST_100Y` (`25 × 4y` eras) | `12.50%` | `25.00%` | `37.50%` | `50.00%` | `68.75%` | `100.00%` (Year 100 dust released) |
-| `LINEAR` (4y Company / Z Corp) | `VEST_4Y` (`126,230,400s`) | `25.00%` | `50.00%` | `75.00%` | `100.00%` | `100.00%` | `100.00%` at Year 4 |
+| `LINEAR` (4y Operating Company) | `VEST_4Y` (`126,230,400s`) | `25.00%` | `50.00%` | `75.00%` | `100.00%` | `100.00%` | `100.00%` at Year 4 |
 
 All vaults are non-upgradeable with no admin override, support beneficiary-only `transferBeneficiary` for Safe rotation, and expose beneficiary-only `releaseAndAutoStake(IVeLocker)` for 1-click claiming directly into an `AutoVeLockFactory` per-account `VeLocker.sweep()` (`AI -> WAI -> SI -> 4-year rolling veSI`).
 
@@ -75,9 +75,9 @@ Protocol Supply (Hard Cap: 2,000,000,000,000 $AI):
   DAO / Ecosystem Vault: 50% (1,000,000,000,000 $AI)
     - Non-upgradeable VEST_100Y LinearVestingVaultV1 (Curve.HALVING_4Y_ANNUAL_STEP)
     - Beneficiary: DAO Safe (1/1 0x9011 bootstrap -> Zoo Labs Foundation Inc / DAO Timelock)
-  Company / Z Corp Vault: 5% (100,000,000,000 $AI)
+  Operating Company Vault: 5% (100,000,000,000 $AI)
     - Non-upgradeable VEST_4Y LinearVestingVaultV1 (Curve.LINEAR)
-    - Beneficiary: Z Safe (0xf20a4A55C634F793CB69173768Dd948B15A65915, 1/1 0x9011 -> Z Corp)
+    - Beneficiary: Company Safe (0xf20a4A55C634F793CB69173768Dd948B15A65915, 1/1 0x9011 -> Hanzo Industries, Inc.)
   Proof-of-AI Fair-Mined Pool: 45% (900,000,000,000 $AI)
     - Earned strictly via verifiable compute, training, and validator work
     - 4-year halving eras (Era k cap = 900B * 2^-(k+1); Era 0 = 450B; asymptotic sum = 900B)
@@ -109,7 +109,7 @@ rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid
 
 | Parameter | Default (Hanzo 36963) | Class | Bounds |
 | --- | --- | --- | --- |
-| Maximum supply | `2T $AI` (`1T` DAO + `100B` Z Corp + `900B` PoAI) | Constitutional | none; changes only by a new HIP and release |
+| Maximum supply | `2T $AI` (`1T` DAO + `100B` Hanzo Industries, Inc. + `900B` PoAI) | Constitutional | none; changes only by a new HIP and release |
 | Vesting schedules | `1T` `VEST_100Y` `HALVING_4Y_ANNUAL_STEP`; `100B` `VEST_4Y` `LINEAR` | Constitutional | immutable in `LinearVestingVaultV1` |
 | Era cap formula | `900B * 2^-(k+1)` (`Era 0 = 450B`) | Constitutional | `era0Cap <= 500B` in `NetworkParamsV1` |
 | `Ceiling` (per request, per epoch) | `1 $AI` | Governed (`NetworkParamsV1` / `PoAIParams`) | `0.001` to `1 $AI`; zero rejected |
@@ -125,7 +125,7 @@ rounded down. A claim with `q` below `QualityMin` earns nothing. Budget not paid
 
 Every governed parameter MUST be changed only by an on-chain DAO vote routed through the `Timelock`, as [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) specifies. `NetworkParamsV1` emits indexed `ParamsScheduled`, `ParamsActivated`, and `ParamsVetoed` events so `hanzod` validators, `lux-bridge`, `explorer`, and Thinking Nodes ([HIP-0113](./hip-0113-cognitive-sidecar-and-hanzo-engine-provider-runtime.md)) read live governance-approved parameters from one canonical contract across LUX, ZOO, and HANZO. An implementation MUST reject any parameter set outside the hard bounds above, even when a vote passed.
 
-**Supersession.** [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) is superseded. Its idea of a fixed pool divided pro-rata among contributors by verified weight is the basis of the epoch-budget mechanism here, and is credited to it. Its emission schedule, 1,000,000 `$AI` per day pool, inflation caps and 70/20/10 split are void. Any 1B-supply, interim 1T-only draft, per-receipt, or per-compute-minute reward schedule in a contract or document is superseded by the canonical `2T` split (`1T` DAO `VEST_100Y` halving + `100B` Z Corp `VEST_4Y` linear + `900B` PoAI pool).
+**Supersession.** [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) is superseded. Its idea of a fixed pool divided pro-rata among contributors by verified weight is the basis of the epoch-budget mechanism here, and is credited to it. Its emission schedule, 1,000,000 `$AI` per day pool, inflation caps and 70/20/10 split are void. Any 1B-supply, interim 1T-only draft, per-receipt, or per-compute-minute reward schedule in a contract or document is superseded by the canonical `2T` split (`1T` DAO `VEST_100Y` halving + `100B` Hanzo Industries, Inc. `VEST_4Y` linear + `900B` PoAI pool).
 
 ### Token Utility
 
@@ -224,7 +224,7 @@ class ProofOfCompute:
 ```python
 HARD_CAP = 2_000_000_000_000          # 2T $AI exact hard cap (aligned with LUX & ZOO)
 DAO_ALLOCATION = 1_000_000_000_000    # 1T $AI (50%): VEST_100Y HALVING_4Y_ANNUAL_STEP
-COMPANY_ALLOCATION = 100_000_000_000  # 100B $AI (5%): VEST_4Y LINEAR (Z Corp Safe)
+COMPANY_ALLOCATION = 100_000_000_000  # 100B $AI (5%): VEST_4Y LINEAR (Hanzo Industries, Inc.)
 POAI_MINING_POOL = 900_000_000_000    # 900B $AI (45%): fair-mined PoAI pool
 ERA_YEARS = 4
 
@@ -289,7 +289,7 @@ Staking Tiers:
 - Speculation and investment
 
 **Supply Controls:**
-- Fixed maximum supply (`2T $AI` hard cap: `1T` DAO `VEST_100Y` halving + `100B` Z Corp `VEST_4Y` linear + `900B` PoAI pool)
+- Fixed maximum supply (`2T $AI` hard cap: `1T` DAO `VEST_100Y` halving + `100B` Hanzo Industries, Inc. `VEST_4Y` linear + `900B` PoAI pool)
 - 4-year halving emission schedule and annual-stepped DAO halving
 - A DAO-set share of protocol fees is burned (`NetworkParamsV1`, capped at `50%`)
 - 1-click rolling 4-year `veSI` staking via `AutoVeLockFactory` (`LinearVestingVaultV1.releaseAndAutoStake`)
@@ -297,7 +297,7 @@ Staking Tiers:
 ### Price Stability Mechanisms
 
 1. **HMM DEX**: Native liquidity pools
-2. **DAO & Z Corp Vaults**: Non-upgradeable `LinearVestingVaultV1` vaults plus DAO fee share
+2. **DAO & Operating Company Vaults**: Non-upgradeable `LinearVestingVaultV1` vaults plus DAO fee share
 3. **Dynamic Fees**: Governance-adjustable `NetworkParamsV1` fee/gas bounds across LUX, ZOO, and HANZO
 4. **Fee Burn**: Scales with protocol fee volume
 

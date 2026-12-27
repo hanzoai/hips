@@ -14,7 +14,7 @@ requires: HIP-0001, HIP-0024, HIP-0096, HIP-0101, HIP-0102
 
 ## Abstract
 
-This HIP specifies how `$AI` emitted by Proof of AI under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) is credited on any EVM chain while one global schedule bounds the total. Under the canonical `2T` supply split aligned with LUX (`96369`) and ZOO (`200200`), total `$AI` supply is hard-capped at `2,000,000,000,000 $AI`: `1,000,000,000,000 $AI` (`50%`) in a 100-year DAO vesting vault (`LinearVestingVaultV1`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`), `100,000,000,000 $AI` (`5%`) in a 4-year linear Company / Z Corp vault (`LinearVestingVaultV1`, `VEST_4Y`, `Curve.LINEAR`), and `900,000,000,000 $AI` (`45%`) in the fair-mined Proof-of-AI pool (`Era 0 = 450B`, 4-year halvings, asymptotic sum = `900B`). The Lux A-chain is the single ledger of PoAI work and emission: it attests each claim once, to one destination chain, in a post-quantum-signed record. A precompile at `0x0300000000000000000000000000000000000000`, configured per chain and identical on all of them, verifies that record, enforces the era cap and replay protection, and credits balances. Every network and emission parameter is governed on-chain through the canonical `NetworkParamsV1` registry (and `PoAIParams` A-chain bridge), with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) and 4-year rolling `veSI` auto-locking via `AutoVeLockFactory`.
+This HIP specifies how `$AI` emitted by Proof of AI under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) is credited on any EVM chain while one global schedule bounds the total. Under the canonical `2T` supply split aligned with LUX (`96369`) and ZOO (`200200`), total `$AI` supply is hard-capped at `2,000,000,000,000 $AI`: `1,000,000,000,000 $AI` (`50%`) in a 100-year DAO vesting vault (`LinearVestingVaultV1`, `VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`), `100,000,000,000 $AI` (`5%`) in a 4-year linear operating-company vault (`LinearVestingVaultV1`, `VEST_4Y`, `Curve.LINEAR` — **Hanzo Industries, Inc.** on `36963`, **Lux Industries, Inc.** on `96369`, **Zoo Industries, Inc.** on `200200`), and `900,000,000,000 $AI` (`45%`) in the fair-mined Proof-of-AI pool (`Era 0 = 450B`, 4-year halvings, asymptotic sum = `900B`). The Lux A-chain is the single ledger of PoAI work and emission: it attests each claim once, to one destination chain, in a post-quantum-signed record. A precompile at `0x0300000000000000000000000000000000000000`, configured per chain and identical on all of them, verifies that record, enforces the era cap and replay protection, and credits balances. Every network and emission parameter is governed on-chain through the canonical `NetworkParamsV1` registry (and `PoAIParams` A-chain bridge), with voting power defined by [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) and 4-year rolling `veSI` auto-locking via `AutoVeLockFactory`.
 
 ## Motivation
 
@@ -119,10 +119,10 @@ The A-chain attests an accepted anchor to the chain with a 124-byte `AnchorAttes
 
 ### Supply-Cap Invariant, Vesting Vaults, and Back-Dated Epochs
 
-**Invariant.** Total `$AI` supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), partitioned identically to the LUX/ZOO 2T architecture with exactly two bootstrap `1/1 0x9011` Safes per network (1 DAO Safe rotating to Zoo Labs Foundation Inc / DAO governance, 1 Z Safe rotating to Z Corp / Hanzo Industries Inc):
+**Invariant.** Total `$AI` supply is hard-capped at `2,000,000,000,000 $AI` (`2T`), partitioned identically to the LUX/ZOO 2T architecture with exactly two bootstrap `1/1 0x9011` Safes per network (1 DAO Safe rotating to **Zoo Labs Foundation Inc** / on-chain DAO `Governor` + `Timelock`; 1 Company Safe rotating to **Hanzo Industries, Inc.** on `36963`, **Lux Industries, Inc.** on `96369`, and **Zoo Industries, Inc.** on `200200`):
 
 - **DAO 100-Year Vault (`1T $AI`, `50%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`, outer 4-year halving super-cycle `126,230,400s` with annual `2^(-1/4)` step-down weights `[3182, 2676, 2250, 1892]` bps: Year 1 = `15.91%`, Year 4 = `50.00%`, Year 5 = `57.955%`, Year 8 = `75.00%`, Year 12 = `87.50%`, Year 100 = `100.00%`; also supports `Curve.HALVING_4Y` and `Curve.HALVING_1Y` across `VEST_10Y` / `VEST_100Y`).
-- **Company / Z Corp 4-Year Vault (`100B $AI`, `5%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_4Y`, `Curve.LINEAR`, `126,230,400s`), beneficiary = Hanzo Z Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`), with beneficiary-only `releaseAndAutoStake(IVeLocker)` into `AutoVeLockFactory` 4-year rolling `veSI`.
+- **Operating Company 4-Year Vault (`100B $AI`, `5%`)**: non-upgradeable `LinearVestingVaultV1` (`VEST_4Y`, `Curve.LINEAR`, `126,230,400s`), beneficiary = Hanzo Industries, Inc. Safe (`0xf20a4A55C634F793CB69173768Dd948B15A65915`), with beneficiary-only `releaseAndAutoStake(IVeLocker)` into `AutoVeLockFactory` 4-year rolling `veSI`.
 - **Fair-Mined PoAI Pool (`900B $AI`, `45%`)**: Era 0 cap = `450B $AI`, 4-year halving eras (`EraCap(k) = 900B * 2^-(k+1)`). Replayed historic PoAI emission (`replay`, credited to the Hanzo treasury Safe at genesis) is counted once inside Era 0, so `replay + sum(all future PoAI emission) <= 900B` and `1T + 100B + replay + sum(all future PoAI emission) <= 2T` at all times.
 
 **Genesis time.** `Params.GenesisStart` is the start of era 0. The proposal for the owner, and the value the Hanzo mainnet genesis uses, is `2026-09-19T00:00:00Z`, unix `1789776000`. With the default `EraSeconds` 126,230,400 and `EraEpochs` 1461 (daily epochs), one epoch lasts 86,400 seconds and epoch `e` of era 0 begins at `GenesisStart + e * 86,400`.
@@ -230,7 +230,7 @@ Every governed parameter of the table in HIP-0001 across LUX (`96369`), ZOO (`20
 3. The A-chain signs the 74-byte parameter record as a warp message. Each chain applies it with `applyParams`. Parameter epochs step by exactly +1, and the A-chain can sign every historic epoch, so a chain that missed one catches up in order.
 4. Every record names the `paramsEpoch` it was computed under, so amounts are reproducible and a late-applied epoch cannot reprice earlier records.
 
-Genesis state of every network carries the HIP-0001 default presets as epoch 1 (`NetworkParamsPresets.luxMainnet()`, `zooMainnet()`, `hanzoMainnet()`). The constitutional parameters (`2T` hard cap, `1T` DAO + `100B` Z Corp + `900B` PoAI split, vesting curves, and era halving formula) are immutable code constants, not mutable state, and no vote can reach them.
+Genesis state of every network carries the HIP-0001 default presets as epoch 1 (`NetworkParamsPresets.luxMainnet()`, `zooMainnet()`, `hanzoMainnet()`). The constitutional parameters (`2T` hard cap, `1T` DAO + `100B` operating company + `900B` PoAI split, vesting curves, and era halving formula) are immutable code constants, not mutable state, and no vote can reach them.
 
 ### Conformance
 
@@ -291,7 +291,7 @@ Binding the destination chain inside the signed record, rather than passing it i
 
 ## Backwards Compatibility
 
-None. The selectors and reward unit of the earlier precompile are removed and nothing else is accepted in their place. HIP-0096 is superseded by HIP-0001, and the interim 1T-only supply draft is reconciled with the canonical `2T` split (`1T` DAO `VEST_100Y` halving + `100B` Z Corp `VEST_4Y` linear + `900B` PoAI pool).
+None. The selectors and reward unit of the earlier precompile are removed and nothing else is accepted in their place. HIP-0096 is superseded by HIP-0001, and the interim 1T-only supply draft is reconciled with the canonical `2T` split (`1T` DAO `VEST_100Y` halving + `100B` Hanzo Industries, Inc. `VEST_4Y` linear + `900B` PoAI pool).
 
 ## Reference Implementation
 
