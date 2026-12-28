@@ -4,10 +4,11 @@ title: One Manifest, Five Kinds
 author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
-status: Draft
-implementation-go: none
+status: Final
+implementation-go: partial
 created: 2026-08-28
-requires: HIP-0014, HIP-0036
+updated: 2026-12-28
+requires: HIP-0014, HIP-0036, HIP-1122, HIP-1323
 ---
 
 # HIP-0142: One Manifest, Five Kinds
@@ -101,21 +102,19 @@ refused, along with any character outside `[A-Za-z0-9._/-]`, by the same rule an
 for the same reason as `kms.path` (HIP-0136 §1): the value reaches a clone as a
 path segment, and a value that can traverse upward re-addresses the read.
 
-### 3. Each kind is exactly one runtime primitive
+### 3. Each kind compiles to the one `/v1/cd` release primitive ([HIP-1122](./hip-1122-deploy-gitops-plane.md))
 
-| kind | build | release |
+Following the thin-adapter pattern of [HIP-1323](./hip-1323-kafka-the-wire-every-client-speaks.md), all five kinds are pure front-door notations that compile to one canonical Kubernetes object set and execute through the **single** SQL-backed `/v1/cd` release engine ([HIP-1122](./hip-1122-deploy-gitops-plane.md)) — with zero separate Argo/App-CRD operator runtimes:
+
+| kind | build | release (compiled into `/v1/cd` SQL release) |
 |---|---|---|
-| `image` | BuildKit, `dockerfile.v0` frontend, the repo's Dockerfile | operator workload CR — `deploy.target.crd`, default `App` |
-| `fn` | the same door with **no Dockerfile**: `hanzoai/pack` is the gateway frontend and detects the ecosystem | operator `Function` CR, invoked at `/v1/functions/{name}/invoke` |
-| `chart` | nothing | one `HelmChart` — chart bytes and values, both from `path` |
-| `compose` | nothing | the compose file at `path`, converted to that same `HelmChart` |
-| `universe` | nothing | every chart under `path`, one release |
+| `image` | BuildKit, `dockerfile.v0` frontend, the repo's Dockerfile | rendered via `charts/app` into canonical K8s objects (`Deployment`/`StatefulSet`, `Service`, `Ingress`, `PDB`, `HPA`, `KMSSecret`) → `/v1/cd` |
+| `fn` | the same door with **no Dockerfile**: `hanzoai/pack` detects the ecosystem | rendered via `charts/app` function profile, invoked at `/v1/functions/{name}/invoke` → `/v1/cd` |
+| `chart` | nothing | standard Helm v3 render of chart + values at `path` → canonical K8s objects → `/v1/cd` |
+| `compose` | nothing | `compose.yml` at `path` compiled to `charts/app` values → canonical K8s objects → `/v1/cd` |
+| `universe` | nothing | umbrella Helm chart / `releases/lockfile.yaml` under `path` rendered into ordered wave releases (`Wave 0..3`, HIP-1122 §3) → `/v1/cd` |
 
-Two properties hold this together. `compose` is not a second delivery mechanism
-but a *notation* that converts to the chart primitive, so nothing downstream of
-the conversion can tell the difference. And `fn` differs from `image` only in
-which BuildKit frontend runs and which CR receives the result — one build door
-serves both, and `fn` MUST NOT add a second.
+Two properties hold this together. `compose`, `chart`, `image`, and `universe` are not separate delivery engines — they are thin pure-function front-door compilers emitting the exact same canonical Kubernetes object value into `/v1/cd`, so dry-run, ordered rollout, 30s live probes, automatic rollback, and IAM tenant isolation (`tenant-<org>`) behave identically for `hanzo`, `lux`, `zoo`, and external decentralized customers. And `fn` differs from `image` only in which BuildKit frontend runs — one build door serves both.
 
 ### 4. `kind` is not `deploy.target.crd`
 
