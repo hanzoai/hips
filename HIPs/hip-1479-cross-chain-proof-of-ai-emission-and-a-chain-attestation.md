@@ -6,7 +6,7 @@ type: Standards Track
 category: Core
 status: Draft
 created: 2026-12-12
-updated: 2026-12-27
+updated: 2026-12-28
 requires: HIP-0001, HIP-0024, HIP-0096, HIP-0101, HIP-0102
 ---
 
@@ -14,7 +14,9 @@ requires: HIP-0001, HIP-0024, HIP-0096, HIP-0101, HIP-0102
 
 ## Abstract
 
-This proposal specifies how a Proof of AI (PoAI) claim for `$AI` may be credited on a destination chain under a single Hanzo budget. [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) allocates `1,000,000,000,000 $AI` (50%) to the Hanzo DAO and `1,000,000,000,000 $AI` (50%) to fair mining. Together they exhaust the `2,000,000,000,000 $AI` ceiling. There is no additional creator allocation.
+This draft proposes an amendment to the allocation in [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md). It would retain the `2,000,000,000,000 $AI` ceiling and reserve `1,000,000,000,000 $AI` for the Hanzo DAO and `1,000,000,000,000 $AI` for fair mining through Proof of AI (PoAI). All destinations would draw from the same mining allowance.
+
+> **Activation requires a separate decision.** This draft does not change the Final allocation, authorize issuance or establish a live balance. An approved protocol release and independent reconciliation are required before activating either the new schedule or settlement under it.
 
 The A-chain orders claims globally and attests each payout to one destination. The receiving precompile must verify the record, budget and replay controls before crediting it. These requirements govern AI, including AI on another chain. They grant no authority over native LUX or ZOO supply.
 
@@ -25,6 +27,38 @@ The previous precompile returned a reward and credited nothing. Its reward unit 
 ## Specification
 
 The key words MUST, MUST NOT and MAY are used as in RFC 2119. Amounts are `uint256` wei of `$AI`. Integers are big-endian.
+
+### Proposed allocation amendment to HIP-0001
+
+The amendment concerns only the AI coin on Hanzo Network. It would keep the DAO principal unchanged and add the 100B AI company allocation in HIP-0001 to the lifetime mining budget. The table compares protocol limits. Actual balances require independent verification.
+
+| Rule | Final HIP-0001 | Draft HIP-1479 |
+| --- | ---: | ---: |
+| Hanzo DAO | 1T AI | 1T AI |
+| Separate creator or company allocation | 100B AI | 0 AI |
+| Fair mining, including accepted replay | 900B AI | 1T AI |
+| Total ceiling | 2T AI | 2T AI |
+| First mining era, included in fair mining | 450B AI | 500B AI |
+
+One AI equals `10^18` wei. In wei, let `D` be DAO principal counted once, including locked principal, `R` accepted historical credits and `P` later mining credits. Enforce `D <= 10^30`, `R + P <= 10^30` and `D + R + P <= 2 * 10^30`. Reserve capacity for outstanding signed claims before authorizing more. Count each reservation once when reconciling its settlement. No other issuance budget exists under this amendment.
+
+Releasing a vested balance, moving funds between custodians, wrapping AI, burning fees or leaving an award unclaimed MUST NOT create new allowance. A payment for a service transfers existing funds. An invoice alone cannot justify mining credit. The same fee unit cannot fund a grant and count toward a required burn.
+
+#### DAO vesting
+
+Under the proposed rules the DAO would control its own treasury through its Governor and Timelock. A vesting release changes the amount available to spend. A grant requires separate authorization. Stewardship under [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md) gives no automatic claim on DAO principal.
+
+The proposed `VEST_100Y` schedule uses `Curve.HALVING_4Y_ANNUAL_STEP`. A four-year interval spans `126,230,400` seconds. The first interval releases 500B AI, and each successive interval schedules half the prior interval's amount. Within an interval, the four annual weights in basis points are `3182, 2676, 2250, 1892`, which sum to 10,000. At the 100-year endpoint, the residual principal vests. This final release applies exclusively to the DAO budget.
+
+| Elapsed time from vesting start | Share of DAO principal released | Cumulative AI available to the DAO |
+| --- | ---: | ---: |
+| 1 year | 15.91% | 159.1B |
+| 2 years | 29.29% | 292.9B |
+| 3 years | 40.54% | 405.4B |
+| 4 years | 50% | 500B |
+| 8 years | 75% | 750B |
+| 12 years | 87.5% | 875B |
+| 100 years | 100% | 1T |
 
 ### Roles
 
@@ -38,7 +72,7 @@ The key words MUST, MUST NOT and MAY are used as in RFC 2119. Amounts are `uint2
 
 ### Epochs and the attestation record
 
-Use the integer budgets in HIP-0001. Set `M = 10^30` wei of AI, `EraCap(k) = floor(M / 2^(k+1))` and `EpochBudget = floor(EraCap(k) / EraEpochs)`. The A-chain MUST close the epoch and total its eligible work before signing a payout. Zero verified work means zero payout. Unpaid budget expires, including integer division remainders.
+Compute the proposed budgets in integer wei. Set `M = 10^30` wei of AI, `EraCap(k) = floor(M / 2^(k+1))` and `EpochBudget = floor(EraCap(k) / EraEpochs)`. The A-chain MUST close the epoch and total its eligible work before signing a payout. Exclude claims with `quality < QualityMin`. Use full-precision intermediates. Zero verified work means zero payout. Unpaid budget expires, including integer division remainders.
 
 `payout = min(EpochBudget * work / epochWork, Ceiling * requests)`, rounded down, where `work = requests * quality`.
 
@@ -69,7 +103,7 @@ A record is 274 bytes, canonical and strict (exact length, version 2, no trailin
 
 The reference codec is the `poai` package of `github.com/luxfi/precompile`; its test vectors govern. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches; `quality` is within `QualityMin..100`; `requests` is at least 1; `epoch < eraEpochs` and `eraEpochs` is within 1 to 4096; `work` equals `requests * quality`, is nonzero and at most `epochWork`; `epochBudget` equals the recomputed budget; `gross` equals the payout formula and is nonzero; `gross <= cumulativeAfter <= epochBudget`; `fee >= gross` (`poai.ErrFee`, which `mint` returns under its own name); and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past an epoch budget, the per-request ceiling, or a pro-rata share.
 
-Per-chain, the user and provider are credited `user = gross * UserBps / 10000` and `provider = gross - user`. There is no emission burn.
+The destination credits `user = floor(gross * UserBps / 10000)` and `provider = gross - user`. The proposed default uses `UserBps = 7000` and `ProviderBps = 3000`. The separate fee burn leaves this split unchanged.
 
 ### Attestation of a record
 
@@ -121,9 +155,7 @@ The A-chain attests an accepted anchor to the chain with a 124-byte `AnchorAttes
 
 ### Hanzo supply invariant and historical work
 
-The DAO may vest up to `1T $AI` over 100 years under `VEST_100Y` and `Curve.HALVING_4Y_ANNUAL_STEP`. This ledger handles the separate `1T $AI` fair-mining budget. The first mining era has a ceiling of `500B $AI`, followed by `250B`, `125B` and subsequent halvings. A corporate custody address confers no allocation. Operators affiliated with Hanzo follow the same rules as other providers.
-
-Let `R` be accepted historical work credits and `P` all later PoAI credits across destinations. The A-chain MUST enforce `R + P <= 1T $AI` as well as each epoch and era ceiling. Releasing DAO principal or moving tokens between custodians cannot increase available mining capacity.
+The A-chain MUST enforce the proposed lifetime, era and epoch ceilings across all destinations. The mining era ceilings start at `500B $AI`, `250B` and `125B`. A corporate custody address confers no allocation. Hanzo Industries, Inc. must meet the same verification and payout rules as independent providers.
 
 **Epoch origin.** `Params.GenesisStart` determines the beginning of era 0. With the proposed `EraSeconds = 126230400` and `EraEpochs = 1461`, epoch `e` begins at `GenesisStart + e * 86400`. Obtain the adopted origin from the signed network configuration.
 
@@ -232,9 +264,40 @@ The Hanzo DAO governs adjustable AI parameters through `NetworkParamsV1` and bri
 
 An ordinary parameter vote cannot move value between the two Hanzo budgets, create another allocation or change the halving formula. Before adoption, reconcile the Hanzo preset, precompile, ledger, existing balances, reservations and all outstanding signed credits. Hold issuance on any unresolved mismatch. Lux and Zoo govern their own native assets separately.
 
+### Reference calculation
+
+The following Rust example computes the mining ceilings only. It uses the same units as the A-chain. An implementation must additionally check receipts, cumulative spends and finality before awarding any credit.
+
+```rust
+const WEI_PER_AI: u128 = 1_000_000_000_000_000_000;
+const DAO: u128 = 1_000_000_000_000 * WEI_PER_AI;
+const MINING: u128 = 1_000_000_000_000 * WEI_PER_AI;
+const CAP: u128 = 2_000_000_000_000 * WEI_PER_AI;
+const _: () = assert!(DAO + MINING == CAP);
+
+fn budgets(era: u32, epochs: u32) -> Option<(u128, u128)> {
+    if !(1..=4096).contains(&epochs) {
+        return None;
+    }
+    let cap = (MINING / 2).checked_shr(era).unwrap_or(0);
+    Some((cap, cap / u128::from(epochs)))
+}
+```
+
+An implementation MUST reproduce the following values. The last two rows illustrate the difference between a positive era cap and a spendable per-epoch budget.
+
+| Era | Cap in wei | Per-epoch ceiling in wei with 1,461 epochs |
+| ---: | ---: | ---: |
+| 0 | `500000000000000000000000000000` | `342231348391512662559890485` |
+| 1 | `250000000000000000000000000000` | `171115674195756331279945242` |
+| 88 | `1615` | `1` |
+| 89 | `807` | `0` |
+
+The sum of the integer era caps is `10^30 - 37` wei. For any nonnegative integer `M`, each set bit of value `2^j` contributes `2^j - 1` to the sum of its positive right shifts. Here `10^30` has 37 set bits. With a constant 1,461 epochs per era, the sum of the spendable epoch budgets is lower still, at `10^30 - 67,114` wei. This is a ceiling before work and fee checks. No terminal mining payout releases the difference.
+
 ### Conformance
 
-For record compatibility, the reference suite is the set of 49 vectors in `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.35, commit `aae002e8` (SHA-256 `584cd458675f44c3a21dc51d489fd5fa56112317972886e8e79e5a783c2f83c2`). Historical vectors alone cannot establish the supply change. Implementations MUST also reproduce HIP-0001's era and epoch budgets, refuse stale parameter sets and duplicates, reconcile replay against the same budget, and check the pro-rata ceiling and the default 70/30 split with the provider taking the remainder.
+For record compatibility, the reference suite is the set of 49 vectors in `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.35, commit `aae002e8` (SHA-256 `584cd458675f44c3a21dc51d489fd5fa56112317972886e8e79e5a783c2f83c2`). Historical vectors alone cannot establish the supply change. Implementations MUST also reproduce the proposed era and epoch budgets above, refuse stale parameter sets and duplicates, reconcile replay against the same budget, and check the pro-rata ceiling and the default 70/30 split with the provider taking the remainder.
 
 ### Replay credit and the task fee
 
@@ -289,9 +352,13 @@ Binding the destination chain inside the signed record, rather than passing it i
 
 ## Backwards Compatibility
 
-HIP-0001 supersedes the HIP-0096 schedule. A destination MUST refuse a record derived from a different mining principal or schedule. Before switching rules, require a common activation boundary, reconcile consumed work and in-flight attestations, and preserve spent identifiers. Migration cannot create a second claim or reset the epoch counter.
+Until adoption, HIP-0001 remains the settled specification. The amendment would replace its allocation and mining principal while retaining the overall ceiling, DAO vesting curve and bounds on adjustable emission parameters. [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) describes contribution scoring. Its flat daily schedule does not apply to this amendment.
+
+An approved release MUST identify one activation boundary across destinations and reconcile the adopted genesis, all existing principal, accepted work, pending claims and fee burns. If any existing allocation cannot be reconciled to the two proposed budgets, activation MUST stop. A change to this document cannot move funds. Preserve spent identifiers and epoch counters. Reject records that conflict with the schedule in force for the claim. Switching schedules MUST NOT reopen an epoch or authorize another credit for the same work.
 
 ## Reference Implementation
+
+The following components are implementation references. Their presence does not demonstrate conformance with the proposed allocation or finalized settlement.
 
 `github.com/luxfi/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `github.com/luxfi/chains/aivm`: the A-chain ledger. `github.com/luxfi/warp`: envelope and verification. `hanzoai/contracts`: `src/governance/NetworkParamsV1.sol` and `src/governance/LinearVestingVaultV1.sol`.
 

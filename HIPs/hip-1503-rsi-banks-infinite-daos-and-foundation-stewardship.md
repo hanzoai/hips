@@ -13,11 +13,11 @@ requires: HIP-0001, HIP-0311, HIP-0312, HIP-1479, HIP-1480, HIP-1482, HIP-1488, 
 
 ## Abstract
 
-This proposal describes how independent community DAOs can share research through Recursive Self-Improvement Intelligence Banks (RSI Banks). Each DAO governs its own assets. Zoo Labs Foundation Inc. may steward approved public-goods projects. On Hanzo, [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) limit AI issuance to two budgets. Participation creates no additional allocation.
+This proposal describes how independent community DAOs can share research through Recursive Self-Improvement Intelligence Banks (RSI Banks). Each DAO governs its own assets. Zoo Labs Foundation Inc. may steward approved public-goods projects. On Hanzo, [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) proposes amending [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) to limit AI issuance to two budgets. Participation creates no additional allocation.
 
 The standard establishes three coupled pillars:
 
-1. **Public-goods stewardship (§1).** Separate the assets, decisions and accounts of the Foundation, community DAOs and operating companies. The AI proposal reserves 1T for the Hanzo DAO and 1T for fair mining. Hanzo Industries, Inc. has no company allocation.
+1. **Public-goods stewardship (§1).** Separate the assets, decisions and accounts of the Foundation, community DAOs and operating companies. The AI proposal reserves 1T for the Hanzo DAO and 1T for fair mining. The proposal provides no separate allocation for Hanzo Industries, Inc.
 2. **RSI Banks (§2):** Content-addressed, post-quantum attested vaults storing immutable Apache-2.0 base checkpoints alongside composable improvement deltas (`ML-DSA-65`-signed `.plebank` / `.hmem` banks, 1-bit `BitDelta` residuals, orthogonal `LoRA` adapters, and QAT-verified `PTQ1_0` ternary packs) linked by `hanzo-gate` Proof-of-Improvement receipts into an append-only lineage DAG across two tiers: a Foundation-stewarded **Public Commons Vault** and DAO-owned **Sovereign Community Vaults**.
 3. **Community licensing and settlement (§3–§4).** The proposed fee rule distributes proceeds among contributors, compute providers and a public-goods reserve. The reserve can spend only funds actually received.
 
@@ -25,7 +25,7 @@ The standard establishes three coupled pillars:
 
 Open AI ecosystems collapse over multi-decade horizons for three recurring reasons:
 
-1. **Nonprofit capture or commercial entanglement:** Without a hard firewall between tax-exempt public-goods stewardship and for-profit operating companies, charitable treasuries either drift into private inurement (jeopardizing 501(c)(3) status under IRC §4958) or ossify under founder control, while independent community DAOs inherit legal liability from centralized entities.
+1. **Conflicts of interest.** A grant involving an affiliated company needs independent review. A community that accepts a grant must retain control of its own funds.
 2. **Unverified, uncomposable model forks:** Ad-hoc weight uploads lack cryptographic base-model binding, sealed-holdout regression proofs, and lineage tracking. Downstream builders cannot safely compose specialist deltas or attribute economic credit back to upstream discoverers.
 3. **Terminal emission cliffs:** Fixed-supply networks that rely solely on block emission starve public-goods maintenance once halving curves approach zero; conversely, perpetual-inflation models dilute long-term stewards and erode credible scarcity.
 
@@ -35,7 +35,7 @@ The design links verified work, separate treasury authority and a fee-funded res
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as in RFC 2119.
 
-### 1. Zoo Labs Foundation Inc. (501(c)(3)) Stewardship for Infinite DAOs
+### 1. Zoo Labs Foundation Inc. and independent community DAOs
 
 #### 1.1 Charitable/Commercial Firewall and Operating-Company Boundary
 
@@ -51,28 +51,28 @@ The following institutional boundaries apply to the proposed AI allocation. Each
 
 Only the Lux and Zoo company allocations use the four-year linear schedule in this comparison. A corporate Safe is an account, not an AI budget. Commercial work paid by a public-goods steward must undergo independent review and use separately recorded terms.
 
-#### 1.2 IRC §4958 Arm's-Length Safeguards and Independent Board Recusal
+#### 1.2 Independent review of related transactions
 
-Every transaction, research grant, infrastructure reimbursement, or service agreement between **Zoo Labs Foundation Inc.** and any disqualified person or operating C-Corp (**Hanzo Industries, Inc.**, **Lux Industries, Inc.**, or **Zoo Industries, Inc.**) MUST satisfy the IRC §4958 rebuttable-presumption protocol:
+The following controls would apply to Foundation grants, reimbursements and service contracts involving a related person or an affiliated operating company. They draw on [IRS guidance on reasonable compensation](https://www.irs.gov/charities-non-profits/charitable-organizations/rebuttable-presumption-intermediate-sanctions). The draft neither determines the Foundation's tax status nor establishes that any transaction complies with the law.
 
 1. **Disinterested board approval:** Authorized in advance solely by a majority of independent Foundation directors holding zero equity, officer role, or financial conflict in the counterparty.
 2. **Mandatory recusal:** Any director or officer affiliated with an operating C-Corp or grant recipient MUST recuse from deliberation, valuation, and voting on the transaction.
 3. **Arm's-length comparability:** Compensation or contract pricing MUST be supported by independent market comparability data documented prior to execution.
 4. **Contemporaneous public record:** Approval terms, comparability rationale, and recusal rosters MUST be recorded contemporaneously in Foundation minutes and anchored by digest on-chain.
 
-#### 1.3 UPMIFA Perpetual Endowment Spending Discipline
+#### 1.3 Proposed limits on endowment spending
 
 The following proposed spending controls apply only to grants that the DAO has authorized and fees actually assigned to Zoo Labs Foundation Inc. DAO vesting alone gives the Foundation no spending authority. The stewardship policy remains subject to the independent review in §5.
 
-1. **Annual spending cap:** Total charitable disbursements in any fiscal year MUST NOT exceed `4%–5%` of the trailing 12-quarter average net asset value of the endowment (`NAV_endow`), OR MAY draw strictly from realized Fee-Recycle Endowment yield once recurring fee-recycle inflows exceed planned annual public-goods budgets.
+1. **Annual spending cap.** Before approving a draw, the board MUST record a single annual limit from `4%` to `5%` of the trailing 12-quarter average endowment value. A draw requires the underlying valuation history, an adopted policy and any stricter limit imposed by the grant terms or applicable law. An annual grant budget funded entirely by realized fee income MUST use a separate account and exclude any income already counted toward the draw.
 2. **Real-principal preservation:** Distributions MUST NOT invade core endowment principal during adverse market cycles; excess fee-recycle inflows above the annual spending ceiling compound automatically inside the endowment.
 3. **Dedicated Public Commons reserve:** A governance-ratified floor of annual spend MUST fund open Apache-2.0 base checkpoints, `hanzo-gate` verification harnesses, and Public Commons RSI Bank availability.
 
 #### 1.4 Mission-Steward Veto (Negative Power Only)
 
-To guarantee that Foundation-stewarded assets never diverge from 501(c)(3) charitable purposes without creating centralized spend authority, **Zoo Labs Foundation Inc.** holds an asymmetric, on-chain enforceable **Mission-Steward Veto** over Foundation-stewarded disbursement proposals queued through `Governor` + `Timelock` ([HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md)):
+Under this proposal, the Foundation could block a queued payment from a fund it stewards through `Governor` and `Timelock` ([HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md)). The authority would apply only after the review in §5 and verification of the deployed permissions.
 
-- **Permitted action (block only):** The Foundation board (verified via `ML-DSA-65` multisig through precompile `0x0000000000000000000000000000000000012202`, context `"lux-evm-precompile-mldsa-v1"`) MAY veto a queued disbursement from a Foundation-stewarded vault strictly upon a published written finding that the proposal violates 501(c)(3) charitable purpose, IRC §4958 arm's-length rules, UPMIFA spending bounds, or constitutional safety invariants.
+- **Permitted action (block only):** The Foundation board (verified via `ML-DSA-65` multisig through precompile `0x0000000000000000000000000000000000012202`, context `"lux-evm-precompile-mldsa-v1"`) MAY veto a queued disbursement from a Foundation-stewarded vault strictly upon a published written finding that the proposal conflicts with its charitable purpose, approved spending limits, conflict policy, applicable law or documented safety requirements.
 - **Hard negative-power invariant:** The Mission-Steward Veto contract MUST NOT possess `transfer`, `approve`, `propose`, `execute`, or parameter-mutation privileges. **Zoo Labs Foundation Inc.** MUST NEVER unilaterally spend, redirect, or seize any treasury — neither the Foundation DAO vault nor any Sovereign Community DAO vault.
 - **No override of Sovereign DAOs:** The Mission-Steward Veto applies ONLY to Foundation-stewarded charitable funds and MUST NOT extend to sovereign community treasuries funded by community sales or private contributions.
 
@@ -136,7 +136,7 @@ Normative DAG invariants:
 
 | Vault Tier | Custody & Governance | License Floor | Economic Model |
 | --- | --- | --- | --- |
-| **Tier 0 — Public Commons Vault** | Stewarded by **Zoo Labs Foundation Inc.** (501(c)(3)) with Chamber 2 Expert Guilds & Chamber 3 `hanzo-gate` ([HIP-0312](./hip-0312-decentralized-ai-improvement-nfts-and-three-chamber-dao-governance.md)) | Apache-2.0 / CC-BY-4.0 / open public goods | Funded by UPMIFA endowment spend + `1%–3%` Fee-Recycle Endowment; freely mountable and forkable by all communities |
+| **Tier 0 — Public Commons Vault** | Stewarded by **Zoo Labs Foundation Inc.** under approved grant terms with Chamber 2 Expert Guilds & Chamber 3 `hanzo-gate` ([HIP-0312](./hip-0312-decentralized-ai-improvement-nfts-and-three-chamber-dao-governance.md)) | Apache-2.0 / CC-BY-4.0 / open public goods | Eligible for approved endowment draws and `1%–3%` Fee-Recycle Endowment; freely mountable and forkable by all communities |
 | **Tier 1 — Sovereign Community Vaults** | Owned exclusively by an independent **Sovereign Community DAO** (DUNA / UNA / Verein / co-op) | Community-selected open, source-available, or commercial mount license (`ERC-721` / `ERC-1155` / `ERC-2981`) | Community DAO sets inference, mount, and buyout pricing on unified `Market` ([HIP-1489](./hip-1489-programmable-memory-banks-hmem-and-marketplace.md)); pays automatic DAG royalties + `1%–3%` Fee-Recycle Endowment |
 
 ---
@@ -205,7 +205,7 @@ The Fee-Recycle Endowment share `r_endow` MUST remain bounded strictly within `[
 
 #### 4.1 Separate budgets
 
-The proposed ceiling for AI on Hanzo (`eip155:36963`) is `2,000,000,000,000 AI`. Each of the two lifetime budgets is `1,000,000,000,000 AI` or `10^30` wei. The DAO budget vests over 100 years under `HALVING_4Y_ANNUAL_STEP`. The mining budget pays only for eligible work. A participant can earn a payment without receiving an ownership interest in either budget.
+Under Draft HIP-1479, the proposed ceiling for AI on Hanzo (`eip155:36963`) is `2,000,000,000,000 AI`. Each of the two lifetime budgets is `1,000,000,000,000 AI` or `10^30` wei. The DAO budget vests over 100 years under `HALVING_4Y_ANNUAL_STEP`. The mining budget pays only for eligible work. A participant can earn a payment without receiving an ownership interest in either budget.
 
 Let `D` be DAO principal counted once, `R` accepted historical work and `P` later PoAI issuance, all in wei. Require `D <= 10^30`, `R + P <= 10^30` and `D + R + P <= 2 * 10^30`. A grant, fee payment, transfer or unlock moves existing AI. None creates additional issuance capacity.
 
@@ -229,11 +229,11 @@ For an eligible fee of `F` wei, a proposed rate of `r` basis points credits `flo
 
 ### 5. Legal-Counsel Review Requirement
 
-> **Normative Governance Gate (Legal-Counsel Review Required):** Before activating mainnet 501(c)(3) Foundation custody rotation, Mission-Steward Veto keys, or public-goods grant disbursements from **Zoo Labs Foundation Inc.**, qualified independent nonprofit and tax legal counsel MUST review and sign off on: (1) final **Zoo Labs Foundation Inc.** articles of incorporation and 501(c)(3) bylaws, (2) written IRC §4958 conflict-of-interest, recusal, and comparability procedures governing any interaction with **Hanzo Industries, Inc.**, **Lux Industries, Inc.**, and **Zoo Industries, Inc.**, (3) the formal UPMIFA endowment investment and `<= 4%–5%/yr` spending policy resolution, (4) the legal scope and fiduciary limits of the negative-only Mission-Steward Veto charter, and (5) standard non-agency RPGF grant agreements for Sovereign Community DAOs (DUNA, UNA, Swiss Verein, and cooperative wrappers). No normative protocol constant in this HIP constitutes legal or tax advice.
+> **Before activation.** Qualified independent counsel MUST review and sign off on the Foundation's governing documents, applicable tax rules, conflicts and recusals, endowment policy, limits of the veto and grant agreements for each affected jurisdiction. Verify any claimed exemption against a current determination and [IRS records](https://www.irs.gov/charities-non-profits/search-for-tax-exempt-organizations). Until these checks are recorded, the proposed custody change, veto keys and grant disbursements remain inactive.
 
 ## Rationale
 
-1. **Negative-only Mission-Steward Veto over full Foundation custody:** Giving a 501(c)(3) board unilateral spending power over community DAOs creates centralization risk and fiduciary entanglement; giving a token majority unchecked power over charitable funds destroys 501(c)(3) compliance. Restricting the Foundation check to a transparent, negative-only veto over Foundation-stewarded charitable disbursements satisfies both U.S. charitable law and decentralized neutrality.
+1. **Limited veto.** The Foundation could block a payment from a fund it stewards. It could neither redirect the funds nor spend a community DAO’s assets.
 2. **Composable deltas over monolithic forks:** Storing immutable Apache-2.0 base checkpoints once and evolving through `.plebank`, `BitDelta`, `LoRA`, and `PTQ1_0` packs keeps shared routed MoE expert RAM at `0 GiB` duplication, enables sub-second tenant isolation, and allows clean DAG-based lineage royalties without weight-merging conflicts.
 3. **Public-goods funding.** Recycling eligible fees ties the reserve to collected revenue. It does not raise the issuance ceiling or guarantee funding for a future period.
 
@@ -247,10 +247,10 @@ For an eligible fee of `F` wei, a proposed rate of `r` basis points credits `flo
 
 ## References
 
-- [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) — AI Coin - Hanzo Network's Native Currency (`1T` DAO and `1T` fair mining)
+- [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) — AI Coin - Hanzo Network's Native Currency (settled specification)
 - [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) — Hanzo Intelligence Index (`HII v1.0`), Science & Engineering Index (`SEI v1.0`), and Recursive Self-Improvement Index (`RSI-I v1.0`)
 - [HIP-0312](./hip-0312-decentralized-ai-improvement-nfts-and-three-chamber-dao-governance.md) — Decentralized AI Improvement NFTs, Human Expert Curation, and Three-Chamber DAO Governance
-- [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation (`lux/poai/record/v2`, `0x0300…0000`)
+- [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation (proposed `1T` DAO and `1T` fair mining amendment)
 - [HIP-1480](./hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) — Hanzo Governance Token Stack (`AI`, `sAI`, `SI`, `xSI`, `veSI`, `K`)
 - [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) — Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts (`hanzo-receipt-v1`)
 - [HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md) — Hanzo Continuous Learning Architecture

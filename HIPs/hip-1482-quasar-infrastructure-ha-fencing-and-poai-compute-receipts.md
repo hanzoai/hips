@@ -337,7 +337,7 @@ This section specifies the canonical bridge between [HIP-1240](./hip-1240-o11y-t
        │  5. Verify PQ envelope, destChain, era/epoch bounds, unspent claimId;
        │     credit user & provider idempotently (ErrAlreadyClaimed on replay)
        ▼
-  Settled $AI balances under proposed HIP-0001 limits
+  Proposed settlement limits under Draft HIP-1479
   2T AI ceiling = 1T DAO (VEST_100Y) + 1T fair mining (including accepted replay once)
 ```
 
@@ -548,7 +548,7 @@ To eliminate external hypervisor/shim sprawl and disambiguate hardware-virtualiz
 
 - **Split-brain & zombie writers**: Mitigated by durable `fsync` term persistence, non-preemptive bounded leases, active Ingress connection draining on epoch change, and storage-layer `epoch` CAS / `If-Match` rejection. Residual risk: extreme local monotonic-clock drift exceeding $\Delta_{\text{skew}}$; mitigated by enforcing NTP/PTP drift monitors that trigger voluntary step-down if clock skew exceeds threshold.
 - **Quorum compromise**: Voter communication requires 100% Pure-PQ mutual TLS (`TLS 1.3 + MLKEM1024 + ML-DSA-65/87`, zero `P-256`, zero classical fallback per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) and [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md)). Compromising a minority ($< Q$) of voters cannot forge leases or advance epochs.
-- **Sybil and wash-compute farming on PoAI receipts.** A signed receipt alone cannot establish that a job was useful. Check the hardware or node certificate under [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) and apply A-chain quality scoring and challenge audits under [HIP-0095](./hip-0095-qos-challenge-system.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). Require `fee >= gross`, the per-request `Ceiling` and the pro-rata `EpochBudget` across all destinations. Under the proposed [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) amendment, all mining claims together consume at most `1T` AI. Unused DAO principal cannot increase that limit.
+- **Sybil and wash-compute farming on PoAI receipts.** A signed receipt alone cannot establish that a job was useful. Check the hardware or node certificate under [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) and apply A-chain quality scoring and challenge audits under [HIP-0095](./hip-0095-qos-challenge-system.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). Require `fee >= gross`, the per-request `Ceiling` and the pro-rata `EpochBudget` across all destinations. If the HIP-1479 amendment to [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) takes effect, all mining claims together may consume at most `1T` AI. Unused DAO principal cannot increase that limit.
 - **Receipt replay and cross-chain double-mint**: Closed independently by `(node_id, nonce)` uniqueness in O11y, single-record-per-`claimId` indexing on the A-chain, `dest_chain_id` binding inside the signed record, and the permanent `claimId` spent set in the destination precompile.
 - **Privacy of workloads**: Receipts contain only `workload_id` and `model_hash` digests plus numeric counters; no user prompts, completions, or credentials cross into O11y PoAI tables or S3 epoch bundles.
 - **Public/private boundary**: Enforced by CI static audits refusing private-org slugs, internal hostnames, or non-RFC-5737 private IP literals in public OSS specifications and templates.

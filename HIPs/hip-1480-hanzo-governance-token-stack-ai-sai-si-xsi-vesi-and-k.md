@@ -15,7 +15,7 @@ requires: HIP-0001, HIP-1479
 
 This HIP instantiates for hanzo.network the governance token stack of Lux LP-3002, as superseded for naming and the rebasing token by the Lux prefix-convention LP that accompanies this HIP, together with the liquid-staking pattern of LP-3062 and LP-3063 and the `luxfi/standard` contracts `Karma`, `LiquidLUX`, `VeVotes`, `Governor`, `Timelock`, `GaugeController` and `Bond`. It restates none of their mechanics. The prefix convention is `w` wrapped native, `s` liquid stake (exchange-rate, not rebasing), `x` ERC-4626 fee-vault share, and `ve` vote-escrow lock. It fixes the Hanzo names, the roles, the collateral list, the voting-power rule, and the wiring from votes to the Proof-of-AI parameters of [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). HIP-1479 specifies emission and its attestation; this HIP specifies who votes on it. Neither depends on the other's internals.
 
-The proposed HIP-0001 amendment would reserve 1T AI for the Hanzo DAO under its vesting schedule and 1T AI for fair mining. Neither a sale nor a separate company allocation is proposed. Governance may also route collected protocol fees to the treasury. Deposits remain the only way to mint `SI`. Vesting AI principal creates no `SI` balance. All numeric defaults below are proposals. Where LP-3002 or a `luxfi/standard` contract supplies a value, this HIP cites it.
+HIP-1479 proposes amending HIP-0001 to reserve 1T AI for the Hanzo DAO under its vesting schedule and 1T AI for fair mining. Neither a sale nor a separate company allocation is proposed. Governance may also route collected protocol fees to the treasury. Deposits remain the only way to mint `SI`. Vesting AI principal creates no `SI` balance. All numeric defaults below are proposals. Where LP-3002 or a `luxfi/standard` contract supplies a value, this HIP cites it.
 
 ## Specification
 
@@ -23,7 +23,7 @@ The proposed HIP-0001 amendment would reserve 1T AI for the Hanzo DAO under its 
 
 | Token | Role | Lux analogue |
 | --- | --- | --- |
-| `AI` | Native gas and base asset. The proposed `2T` AI cap comprises `1T` for the DAO and `1T` for fair mining, including accepted historical claims (HIP-0001, HIP-1479). | `LUX` |
+| `AI` | Native gas and base asset. The proposed `2T` AI cap comprises `1T` for the DAO and `1T` for fair mining, including accepted historical claims under the draft HIP-1479 amendment to HIP-0001. | `LUX` |
 | `WAI` | Wrapped native `AI` (ERC-20), 1:1. | `WLUX` |
 | `sAI` | Liquid staking for validators and miners. Exchange-rate, not rebasing. Backed by staked `AI` in the miner stake registry. | `sLUX` (LP-3062, LP-3063) plus `MinerStakeRegistry` |
 | `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. The `DLUX` rebase is retired: nothing in this stack rebases a balance. Minted only on deposit of `AI` or other accepted collateral to the DAO; no premine, no emission. | the retired `DLUX` role |

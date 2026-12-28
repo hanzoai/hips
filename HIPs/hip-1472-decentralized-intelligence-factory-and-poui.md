@@ -184,7 +184,7 @@ Every Factory contribution — including co-development across the 97 applicatio
 
 #### 5.1 Non-Promissory Token and Incentive Boundary
 
-The proposed [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) amendment reserves `1T` AI for the Hanzo DAO and `1T` for fair mining under a combined `2T` AI ceiling. [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) specifies cross-chain accounting, including historical claims. [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) covers compute contribution scoring. Issuance on any network remains subject to technical qualification, DAO governance, and applicable legal and regulatory compliance. Nothing in this HIP constitutes an offer, solicitation, investment contract, or guarantee of token issuance, market liquidity, yield, or financial return.
+[HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) proposes amending [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) to reserve `1T` AI for the Hanzo DAO and `1T` for fair mining under a combined `2T` AI ceiling. Accepted historical claims draw from that same mining budget. [HIP-0096](./hip-0096-ai-compute-contribution-rewards.md) covers compute contribution scoring. Issuance on any network remains subject to technical qualification, DAO governance, and applicable legal and regulatory compliance. Nothing in this HIP constitutes an offer, solicitation, investment contract, or guarantee of token issuance, market liquidity, yield, or financial return.
 
 #### 5.2 Strict Separation of Commercial Entitlement, Reputation, and Governance
 
