@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
   "site": "https://papers.hanzo.ai",
-  "total": 145,
-  "updatedAt": "2026-12-25T00:00:00Z",
+  "total": 147,
+  "updatedAt": "2026-12-26T00:00:00Z",
   "pillars": [
     {
       "id": "cloud-systems",
@@ -16,7 +16,7 @@
       "label": "Transport & Security",
       "shortLabel": "Transport & Security",
       "description": "Pure post-quantum ZAP RPC, capability-based credential isolation, and hardware-rooted node identity.",
-      "count": 14
+      "count": 15
     },
     {
       "id": "foundation-models",
@@ -51,7 +51,7 @@
       "label": "Economics & Markets",
       "shortLabel": "Economics & Markets",
       "description": "Compute settlement ledgers, sovereign cloud economics, and verifiable compute market mechanisms.",
-      "count": 13
+      "count": 14
     },
     {
       "id": "hardware-tee",
@@ -62,6 +62,42 @@
     }
   ],
   "papers": [
+    {
+      "id": "hanzo-zap-fabric-case-study",
+      "title": "Zero-Copy Pure-PQ ZAP: Eliminating gRPC, ttrpc, and Serialization Tax Across a Production Cloud, MicroVM Runtime, and Quasar Consensus Fleet",
+      "subtitle": "Full-Stack Native ZAP1 Framing, Pure Post-Quantum TLS 1.3 (ML-KEM-1024 / ML-DSA-65), and Measured Systems Engineering Across Four Production Layers",
+      "abstract": "Modern cloud stacks pay a compounding serialization, framing, and idle-scheduling tax across every process boundary, amplified when NIST post-quantum cryptography (FIPS 203 ML-KEM-1024 and FIPS 204 ML-DSA-65) is layered over unpooled gRPC, ttrpc, and HTTP+JSON stacks. We present the architecture and production case study of Hanzo's 100% pure native ZAP (ZAP1) fabric across four layers: hanzoai/node@3560454f84 (Quasar consensus, Pure-PQ ZAP :9182, WAL, Keeper reaper, and /v1/zt loopback overlay), hanzoai/vm@93b7d44778 (hanzo-container under #![deny(unsafe_code)] with ttrpc/protobuf completely removed, vm-proto, and event-driven vm-proxy), hanzoai/cloud@9de641b5a1 and hanzo-inc/cloud@7d4e383687 (pooled peerPool, cached Pure-PQ mTLS 1.3 HanzoVMClient, 0-alloc manifest.Normalize, bounded admin KV and consolidated JetStream), and hanzo-inc/universe@b3507c6e3 + luxfi/bridge@b4fc3d4d6a (S3-canonical Git HA with epoch 774 automatic failover and S3 staticFiles SPA offloading). On isolated NVIDIA GB10 aarch64 benchmarks (rustc 1.98.1, go 1.27.1, build-slot / hanzo-build.slice), native ZAP delivers 1,984x lower Keeper idle reaper p50 (5,731x less idle CPU), 9.13x lower Quasar :9182 p99 (15x lower write-buf RSS), 3.81x higher Quasar :2380 peer throughput, 2.52x faster ML-DSA-65+BLS12-381 QuasarCert signing, 61.9x faster fresh zap+unix microVM RPC with 0/s idle wakeups (down from 99/s) and -2.82 MB shim deletion, 166.96x faster Pure-PQ ML-KEM-1024 HanzoVMClient RPC (-99.5% B/op), 7.38x faster cross-process sdk/plane Unix RPC (-95.1% B/op), and 4.55x faster 0-alloc canonical route normalization, verified across 382 node tests, 159 VM tests, full Go -race suites, and universe verify.",
+      "pillar": "transport-security",
+      "series": "Flagship HIP",
+      "hips": [
+        "HIP-0120",
+        "HIP-0122",
+        "HIP-1146",
+        "HIP-1482"
+      ],
+      "pages": 13,
+      "date": "2026-12-26",
+      "authors": [
+        "Antje Worring",
+        "Zach Kelling",
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "ZAP",
+        "Post-Quantum",
+        "ML-KEM-1024",
+        "ML-DSA-65",
+        "MicroVM",
+        "Quasar",
+        "Cloud",
+        "Benchmarks"
+      ],
+      "url": "https://papers.hanzo.ai/hanzo-zap-fabric-case-study/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-zap-fabric-case-study.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-zap-fabric-case-study.tex",
+      "githubUrl": "https://github.com/hanzoai/node",
+      "featured": true
+    },
     {
       "id": "hanzo-vm-microvm-isolation",
       "title": "Hardware-Isolated Agent Execution with Native ZAP MicroVMs and Sub-50ms Memory Snapshots",
@@ -827,7 +863,7 @@
       "id": "zen8-open-intelligence-network",
       "title": "Zen 8 Open Intelligence Network: PoSI Over PoAI",
       "subtitle": "Proof of Superintelligence (PoSI) Over Proof of Artificial Intelligence (PoAI), Mugen Autonomous Evolution, and 256 -> 264+ Zero-FLOP Expert Expansion",
-      "abstract": "Apache-2.0 Open Intelligence Network layering Proof of Superintelligence (PoSI) atop Proof of Artificial Intelligence (PoAI) in 100% pure Rust across Triple-Aligned Standards (HIP + ZIP + LP) governed by ZenLM DAO (hanzo.vote, zoo.vote, lux.vote) with Lux sovereign multi-chain L1 (P/X/C/Q/Z-Chains) FIPS 204 ML-DSA-65 settlement. Only the rotating blind SEI holdout panel and validator signing keys remain sealed in-epoch, while Thinking Nodes and Mugen propose harder verifiers, new blind SEI families, upgraded gates, and elastic compute budgets (256 -> 264 -> 512+ expert growth for daily progress) ratified cross-epoch by DAO. Sealed in ML-DSA-65 ledger 4fb270ffe3b0a957 (pqKeyId: efb94deeb2a57b85): blind SEI v1.0 weight_only climbs from Zen 1 (9.00) through Zen 7 Base NVFP4 (69.75) to Zen 8 Dual-Surface NVFP4 (74.62, +4.87, 0/5 regressions); RSI-I v1.0 reaches 95.67 on Grand Pareto; native 256 -> 264+ expert expansion adds 48 MiB BF16 child splits with 0 extra FLOPs, 0.0 step-0 error, and 0.0 exact rollback; and adaptive_zen8 stays strictly separated under HIP-0311 (0.0 GiB VRAM NVMe-mmap ML-DSA-65 .plebank + 1-bit BitDelta).",
+      "abstract": "Apache-2.0 Open Intelligence Network layering Proof of Superintelligence (PoSI) atop Proof of Artificial Intelligence (PoAI) in 100% pure Rust across Triple-Aligned Standards (HIP + ZIP + LP) governed by ZenLM DAO (hanzo.vote, zoo.vote, lux.vote) with Lux sovereign multi-chain L1 (P/X/C/Q/Z-Chains — native sovereign L1 multi-chain architecture) FIPS 204 ML-DSA-65 settlement. Only the rotating blind SEI holdout panel and validator signing keys remain sealed in-epoch, while Thinking Nodes and Mugen propose harder verifiers, new blind SEI families, upgraded gates, and elastic compute budgets (256 -> 264 -> 512+ expert growth for daily progress) ratified cross-epoch by DAO. Sealed in ML-DSA-65 ledger 4fb270ffe3b0a957 (pqKeyId: efb94deeb2a57b85): blind SEI v1.0 weight_only climbs from Zen 1 (9.00) through Zen 7 Base NVFP4 (69.75) to Zen 8 Dual-Surface NVFP4 (74.62, +4.87, 0/5 regressions); RSI-I v1.0 reaches 95.67 on Grand Pareto; native 256 -> 264+ expert expansion adds 48 MiB BF16 child splits with 0 extra FLOPs, 0.0 step-0 error, and 0.0 exact rollback; and adaptive_zen8 stays strictly separated under HIP-0311 (0.0 GiB VRAM NVMe-mmap ML-DSA-65 .plebank + 1-bit BitDelta).",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
@@ -3148,6 +3184,38 @@
       "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-quasar-kine-ha/hanzo-quasar-kine-ha.tex",
       "githubUrl": "https://github.com/hanzoai/kine",
       "featured": true
+    },
+    {
+      "id": "hanzo-poui-software-factory",
+      "title": "Proof of Useful Intelligence (PoUI) and Sovereign Open-Core Cloud Architecture",
+      "subtitle": "Verifiable Eight-Class Intelligence Mining, Reproducible Software-Factory Receipts, and Structural Tenancy Boundaries (HIP-1472, HIP-1473, HIP-0130)",
+      "abstract": "Decentralized AI networks and open-core cloud platforms face two coupled structural problems: proving that contributed work reflects verifiable intelligence rather than hash-puzzle waste or gameable activity counters, and structuring a single cloud codebase so open-source single-tenant software and commercial multi-tenant infrastructure coexist without dual-repository drift. We formalize Proof of Useful Intelligence (PoUI, HIP-1472), the decentralized Mesh placement protocol (HIP-1473), and the structural open-core tenancy boundary (HIP-0130). PoUI establishes the invariant that computation alone is not proof, separating ML-DSA-65-signed PoUIReceipt verification across eight mining classes from non-transferable attribution, IAM operational authority, and optional economic settlement, while proving strict negative expected payoff for lazy-evaluator and Sybil-splitting attacks under independent verification and slashing. Within the Software Factory, reproducible builds, deterministic tests, and clean-room scientific replications emit attested receipts while separating state reconciliation from candidate evolution. At the cloud boundary, we formalize the structural single-tenancy predicate—money is wiring, tenancy is structure—enforced at principal.Org and an order-preserving composition root (apps.Order) audited across 109 subsystems of hanzoai/cloud (68 OSS, 24 private, 17 interface-split), grounded alongside published vertical-composition efficiency results.",
+      "pillar": "economics-markets",
+      "series": "Flagship HIP",
+      "hips": [
+        "HIP-1472",
+        "HIP-1473",
+        "HIP-0130"
+      ],
+      "pages": 11,
+      "date": "2026-12-20",
+      "authors": [
+        "Zach Kelling",
+        "Hanzo AI Research"
+      ],
+      "tags": [
+        "PoUI",
+        "Software Factory",
+        "Open-Core",
+        "Hanzo Mesh",
+        "Incentives",
+        "Economics"
+      ],
+      "url": "https://papers.hanzo.ai/hanzo-poui-software-factory/",
+      "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-poui-software-factory.pdf",
+      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-poui-software-factory/hanzo-poui-software-factory.tex",
+      "githubUrl": "https://github.com/hanzoai/cloud",
+      "featured": false
     },
     {
       "id": "zenlm-gspo",

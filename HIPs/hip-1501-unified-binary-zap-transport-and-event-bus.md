@@ -69,6 +69,7 @@ Normative Client Transport Defaults:
 2. WebSocket servers serving `/v1/ws` MUST disable `permessage-deflate` (`EnableCompression: false`) to prevent per-connection zlib sliding-window memory blowup under broadcast fanout. `/v1/zap` MUST NOT serve a competing WebSocket alias.
 3. `/v1/sse` MUST set `Content-Type: text/event-stream; charset=utf-8`, `Cache-Control: no-cache, no-transform`, and `X-Accel-Buffering: no`, MUST emit monotonic `id: <seq>` headers on every event, and MUST replay missed events when `Last-Event-ID` or `?cursor=` is supplied.
 4. First-party clients MUST NOT perform application-level HTTP polling or long-polling against ZAP-backed services.
+5. **Single Quasar Pure-PQ ZAP coordination authority (`:9182`)**: All cluster coordination, exclusive writer leases, and monotonic fencing epochs run exclusively over Quasar Pure-PQ binary ZAP (`:9182`) with zero internal gRPC and zero redundant `etcd`, ZooKeeper, or Redis/Sentinel distributed locks ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)). The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
 
 ### §2 ZAP v2 Router Envelope Wire Contract
 
@@ -176,3 +177,4 @@ Production Cloud pods MUST remain **100% stateless** (zero sticky-session requir
 - [HIP-1482: Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)
 - [HIP-1486: Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)
 - [HIP-1500: Native Pure-PQ SCRAM-SHA-256-PLUS Channel Binding for ML-DSA Certificates](./hip-1500-native-pure-pq-scram-sha-256-plus-channel-binding.md)
+- [HIP-1504: Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified ReceiptEnvelopeV1, Universal hanzod Roles, and Qualification Matrix](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)

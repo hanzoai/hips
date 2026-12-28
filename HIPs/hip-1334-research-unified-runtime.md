@@ -70,7 +70,7 @@ RFC 2119.
 | §3 | data purpose | decision stage builds: license role `eval`, the barrier | purpose on every item and artifact; the refusals |
 | §4 | Dataset | `/v1/eval/datasets` (mutable, no purpose); research benchmark definitions | `/v1/research/datasets` |
 | §5 | Artifact | research artifacts (≤ 16 MiB, submitted bytes hashed); train artifacts in S3 | one store; canonical uncompressed address; purpose and lineage fields |
-| §6 | Environment, determinism | bit-identical dgx training steps from hanzo-ml a6daf44; resume tested on CPU | the environment artifact, the probe, the report |
+| §6 | Environment, determinism | bit-identical CUDA GPU training steps from hanzo-ml a6daf44; resume tested on CPU | the environment artifact, the probe, the report |
 | §7 | Run | `POST /v1/research/runs` batches; `/v1/train` job events | the event log and its materialized view |
 | §8 | Evaluation | measures on research runs; eval scores; train job results | the Evaluation object, items, server scoring |
 | §9 | Gate | `bench gate` flags; `protect.budget` | stored, hashed, server-evaluated gates |
@@ -440,7 +440,7 @@ items — are never served: `GET /v1/research/artifacts/{sha256}` answers `403 s
 
 ### §6 Environment and determinism
 
-**Live:** a dgx training step is the same bits every run from hanzo-ml a6daf44
+**Live:** a CUDA GPU training step is the same bits every run from hanzo-ml a6daf44
 (`train/tests/cuda.rs`), and `--resume` continues bit-identically on the CPU; research runs
 record a commit. **Not built:** everything in this section.
 

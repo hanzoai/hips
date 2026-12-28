@@ -31,6 +31,8 @@ repository.
 This HIP records the layout of each repository, where each file came from, what is measured and
 what is only claimed, and the defects.
 
+> **Canonical Taxonomy Alignment:** `zen6-flash` is a retired Flash alias and `PQ2_0`/`Q2_0` are retired 2-bit formats. Active Zen 6 serving and open-weight releases standardize exclusively on `zenlm/zen6` (`NVFP4`, `MLX 4-bit`, `GGUF` `Q4_K_M`/`Q8_0`), `zenlm/zen6-nano` (`0.8B`/`2B`/`4B`/`9B`), and True Ternary `PTQ1_0` GGUF (`1.75 bpw`, GGML type `143`) quantized fresh from the canonical 16-bit BF16 master after BF16-teacher QAT recovery passes `hanzo-gate`. Sections §1–§8 below preserve the forensic byte-and-header audit of the initial archived repositories verbatim.
+
 ## Motivation
 
 A reader choosing between the repositories needs the artifacts, not the cards: what each file

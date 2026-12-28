@@ -123,7 +123,7 @@ agent. Every node route answers 403 to any other credential.
 ```json
 {
   "key": "9b1c0e6f2a4d4e0b8c7f3a5d1e2b6c90",
-  "hostname": "evo",
+  "hostname": "worker-1",
   "os": "linux",
   "arch": "x86_64",
   "cpus": 32,
@@ -301,13 +301,13 @@ callable through `api.hanzo.ai` (A7).
 
 ```json
 {
-  "model": "huggingface.co/zenlm/zen6-flash",
+  "model": "huggingface.co/zenlm/zen6",
   "revision": "<40 hex: a commit>",
-  "files": [{"path": "Ternary-Bonsai-2-27B-PQ2_0.gguf", "sha256": "<64 hex>", "size": 7206168928}],
+  "files": [{"path": "zen6-27b-PTQ1_0.gguf", "sha256": "<64 hex>", "size": 7206168928}],
   "ctx": 65536,
   "vram": 17179869184,
   "idleSec": 600,
-  "service": "evo-1"
+  "service": "worker-1"
 }
 ```
 
@@ -465,7 +465,7 @@ engine, a log or the bus, so no record of the activity ever holds it.
 
 **The route.** compute then registers the org route `local/<node>/<name>`, where
 `<name>` is the last segment of `model` folded to lowercase — for the example
-`local/evo/zen6-flash` — with endpoint `http://evo-1.acme.zt/v1`, through
+`local/worker-1/zen6` — with endpoint `http://worker-1.acme.zt/v1`, through
 HIP-1211's route operation. It deletes the route and the sealed token at stop or
 when the node goes offline. HTTP crosses the overlay unchanged: a streamed
 answer is the engine's own server-sent events relayed as they arrive, and a
@@ -570,7 +570,7 @@ charge for the node itself.
    creates no user, launcher or policy, and asks for no root.
 7. A launcher request from any uid but `hanzo-link`, or naming a command line, a
    path outside the store or an environment, is refused.
-8. `engine.serve` of `huggingface.co/zenlm/zen6-flash` at a commit, with correct
+8. `engine.serve` of `huggingface.co/zenlm/zen6` at a commit, with correct
    hashes, reaches `ready`. The engine runs as `hanzo-work` with no capability,
    no network interface but loopback, and only its admitted accelerator's device
    nodes; through the overlay, a request without the token answers 401,
@@ -586,7 +586,7 @@ charge for the node itself.
     `custom_code` before any weight byte is fetched; a redirect off `hosts` or
     into private space fails `source`; weights plus KV cache above `vram` fail
     `capacity`.
-12. A streamed chat completion naming `local/evo/zen6-flash` through
+12. A streamed chat completion naming `local/worker-1/zen6` through
     `api.hanzo.ai` arrives as server-sent events; closing the client ends
     generation on the node within 2 s.
 13. After `idleSec` with no request the workload is `stopped` with reason

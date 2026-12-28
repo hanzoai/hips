@@ -748,7 +748,7 @@ spec:
       labels:
         app: hanzo-functions
     spec:
-      runtimeClassName: kvm
+      runtimeClassName: vm
       automountServiceAccountToken: false
       containers:
       - name: control-plane
@@ -802,7 +802,7 @@ spec:
         app: hanzo-fn-gpu-pool
         app.kubernetes.io/managed-by: hanzo-functions
     spec:
-      runtimeClassName: kvm
+      runtimeClassName: vm
       automountServiceAccountToken: false
       containers:
       - name: gpu-warm
@@ -817,13 +817,13 @@ spec:
             memory: "16Gi"
 ```
 
-The example uses the canonical Linux KVM microVM class (`RuntimeClass: kvm`,
-backed solely by native `hanzo-container` over native `ZAP\x01` per HIP-1146 §R2.1;
-transitional `hanzoai/kvm` is retired; legacy `kata-clh` remains pre-cutover
-rollback during live node rollout and `kata-fc` remains gated off in production). The
-pod mounts no host path and requests no GPU. The
-model cache and the snapshots are the engine's and the object store's, not host
-directories of the pod (HIP-1146 §R4).
+The example uses the sole canonical **`hanzo-vm` ONLY** microVM class
+(`RuntimeClass/vm` -> `handler: hanzo-vm`, backed exclusively by `hanzo-vm`
+`v2.2.15` and pure-Rust `hanzo-container` CRI replacing `containerd`/`runc` over
+native `ZAP1` per HIP-1146 §R2.1; zero Kata/`kata-clh`/`kata-fc`/`cloud-hypervisor`/`vm-ch`/`virtiofsd`/`runsc`;
+deprecated `kvm` alias strictly during live node cutover). The pod mounts no host
+path and requests no GPU. The model cache and the snapshots are the engine's and
+the object store's, not host directories of the pod (HIP-1146 §R4).
 
 ### Docker Development
 

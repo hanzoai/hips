@@ -407,8 +407,8 @@ LAN.
 - **Not leasable.** A node that declares `leasable=false` cannot be leased.
   A node advertised to be seen and never driven declares `leasable=false`,
   `reach=none` for `ROUTE`, and no caps; its router refuses every `ROUTE` and
-  `LEASE` to it in code, whoever asks. The owner's private AI on `dgx` and
-  `flash_serve` on `evo` are such nodes.
+  `LEASE` to it in code, whoever asks. The owner's private AI node and
+  dedicated local inference servers on the overlay are such nodes.
 
 ### 11. One MCP endpoint (phase 3)
 

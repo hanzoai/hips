@@ -44,7 +44,7 @@ demand one control plane for it:
    Kubernetes clusters across providers this cycle — Kubernetes estates
    (`do-sfo3-hanzo-k8s`, `do-sfo3-lux-k8s`, `do-sfo3-bootnode-k8s`,
    the zoo estate, and siblings) plus BYO k3s fleets such as the
-   spark/evo/dbc reference cluster of HIP-0121. No single cluster's
+   multi-architecture reference cluster of HIP-0121. No single cluster's
    autoscaler can see, size, or bill that fabric as one thing.
 2. **Tenancy must reach the node layer.** HIP-0121 gives every org a
    fleet; HIP-0106 makes every service independently packageable. If

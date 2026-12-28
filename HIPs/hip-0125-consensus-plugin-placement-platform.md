@@ -72,7 +72,7 @@ This section governs all deployment profiles and supersedes conflicting historic
 | Local production HA | 3 | 2 | Crash-fault tolerance (CFT), one voter failure |
 | Byzantine production profile | 7 | 5 | HIP-0125 Quasar BFT target, up to two Byzantine voters, subject to protocol qualification |
 
-The operations team reports native Quasar-backed Kine on evo, dgx and van with a 2/3 CFT quorum and successful survival of evo's outage. This is reported operational evidence, not independent qualification of every service or of BFT. The seven-voter design below is the BFT target, not a requirement for every deployment. Never describe the three-voter profile as equivalent to it.
+The operations team reports native Quasar-backed Kine across a 3-node sovereign cluster with a 2/3 CFT quorum and successful survival of a single-node outage. This is reported operational evidence, not independent qualification of every service or of BFT. The seven-voter design below is the BFT target, not a requirement for every deployment. Never describe the three-voter profile as equivalent to it.
 
 ### Ownership, safety and bootstrap
 

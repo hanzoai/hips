@@ -230,14 +230,17 @@ A `runs-on` value names a **capability**, not a machine. Every runner is a
 workload in a microVM on its host's native hypervisor and is owned by exactly one
 user or org (HIP-1146 §R6); no runner runs on a host and no pool of runners serves
 two owners. A runner is an ephemeral microVM started for its owner's job and gone
-with it. Select a conformant class for the architecture, storage and network
-under HIP-1146 §R2. On Linux KVM clusters, the canonical RuntimeClass is `kvm`
-(backed solely by native `hanzo-container` over native `ZAP\x01`, HIP-1146 §R2.1;
-transitional `hanzoai/kvm` is retired); legacy `kata-clh` remains
-pre-cutover rollback during live node rollout, and `kata-fc` remains gated off in
-production. A build requiring macOS, Windows,
-Metal or Linux arm64 requires an eligible guest on the native hypervisor.
-Refuse to start if no guest qualifies (HIP-1146 §R6).
+with it. Select a conformant **`hanzo-vm` ONLY** class for the architecture,
+storage and network under HIP-1146 §R2. The sole canonical RuntimeClass is
+**`RuntimeClass/vm`** (`handler: hanzo-vm`, pure-Rust `hanzo-container` CRI in
+`hanzoai/vm` `v2.2.15` replacing `containerd`/`runc`, native `ZAP1` fabric,
+SHA-384 measured boot, immutable SquashFS/EROFS + `overlayfs`, `io_uring`
+`virtio-blk`, `vm-store` WAL + fenced running generations; zero Kata
+(`kata-clh`, `kata-fc`), `cloud-hypervisor`, `vm-ch`, `virtiofsd`, or
+`runsc`/gVisor; deprecated `kvm` alias strictly during node cutover, HIP-1146
+§R2.1). A build requiring macOS, Windows, Metal or Linux arm64 requires an
+eligible guest on the native hypervisor (Linux KVM, macOS Virtualization.framework,
+or Windows WHPX). Refuse to start if no guest qualifies (HIP-1146 §R6).
 
 A runner may compile CUDA code without a GPU. A CUDA test or benchmark that
 requires device access cannot run until isolated passthrough is specified
