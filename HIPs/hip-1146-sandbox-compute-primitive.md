@@ -812,8 +812,8 @@ profile until a candidate passes its full network tests.
 **`hanzoai/kvm` retirement verdict (§R2.1 — PASSED on live ARM64 `/dev/kvm`, `n = 100`):**
 `hanzo-container` (`hanzoai/vm` `main` @ `6c628b795e`, native `ZAP\x01`
 `zap+unix://` + `zap+vsock://`, zero `ttrpc`, zero `protobuf`, `vm-linux`)
-passed live `n = 100` (`10` warm-up + `100` measured) qualification on `dgx`
-ARM64 (`Linux 7.0.0-1027-nvidia`, NVIDIA GB10, `/dev/kvm`, matched `2 vCPU /
+passed live `n = 100` (`10` warm-up + `100` measured) qualification on a reference
+ARM64 host (`Linux 7.0.0-1027-nvidia`, NVIDIA GB10, `/dev/kvm`, matched `2 vCPU /
 1024 MiB RAM / 8 GiB` sparse ext4 disk, guest kernel `6.12.17`,
 `root_sha384: 9192fbe0918fb042...`, `/bin/echo ok` first-byte milestone,
 `0/100` failures across all 5 operations on both stacks). Offline receipt
@@ -831,7 +831,7 @@ pre-cutover rollback until cutover completes).
 
 **Results.**
 
-Linux arm64 (KVM — `dgx`, `Linux 7.0.0-1027-nvidia`, NVIDIA GB10, `/dev/kvm`, matched `2 vCPU / 1024 MiB RAM / 8 GiB` sparse ext4, guest kernel `6.12.17`, `root_sha384: 9192fbe0918fb042...`, `10` warm-up + `100` measured, `0/100` failures, Science Ledger `canonical: 855`)
+Linux arm64 (KVM — `Linux 7.0.0-1027-nvidia`, NVIDIA GB10, `/dev/kvm`, matched `2 vCPU / 1024 MiB RAM / 8 GiB` sparse ext4, guest kernel `6.12.17`, `root_sha384: 9192fbe0918fb042...`, `10` warm-up + `100` measured, `0/100` failures, Science Ledger `canonical: 855`)
 
 | Metric | Unit | `kvm` (`hanzo-container`, canonical, `hanzoai/vm@6c628b795e`, native `ZAP\x01`) | `hanzo-kvm` + Cloud Hypervisor `v51.1` (retired baseline) | `kata-clh` (legacy rollback) | `kata-fc` | Dragonball |
 |---|---|---|---|---|---|---|
@@ -892,8 +892,8 @@ Windows (native hypervisor): baseline and gap
 
 #### R9.1 Verified `hanzo-container` §R9 ARM64 Receipt, Developer `hanzo-vm` Receipts, and Cloud Gating Evidence
 
-- **Verified §R9 ARM64 live `/dev/kvm` qualification (`hanzo-container` vs retired `hanzo-kvm` + Cloud Hypervisor `v51.1`, `dgx` ARM64, `2026-12-18`/`19`, `10` warm-up + `100` measured, `0/100` failures):**
-  - Host: `dgx` ARM64 (`Linux 7.0.0-1027-nvidia`, NVIDIA GB10, `/dev/kvm`), matched `2 vCPU / 1024 MiB RAM / 8 GiB` sparse ext4 disk, guest kernel `6.12.17`, `root_sha384: 9192fbe0918fb042...`, `/bin/echo ok` first-byte milestone.
+- **Verified §R9 ARM64 live `/dev/kvm` qualification (`hanzo-container` vs retired `hanzo-kvm` + Cloud Hypervisor `v51.1`, reference ARM64, `2026-12-18`/`19`, `10` warm-up + `100` measured, `0/100` failures):**
+  - Host: reference ARM64 (`Linux 7.0.0-1027-nvidia`, NVIDIA GB10, `/dev/kvm`), matched `2 vCPU / 1024 MiB RAM / 8 GiB` sparse ext4 disk, guest kernel `6.12.17`, `root_sha384: 9192fbe0918fb042...`, `/bin/echo ok` first-byte milestone.
   - `hanzo-container` (`hanzoai/vm` `main` @ `6c628b795e`, native `ZAP\x01` `zap+unix://` + `zap+vsock://`, `vm-linux`): `cold_start` `239.67 / 485.36 / 578.49 ms` vs `252.81 / 794.71 / 972.23 ms` (**`1.05×` p50, `1.64×` p95, `1.68×` p99 faster**); `warm_start` `127.97 / 153.57 / 158.24 ms` vs `117.82 / 152.16 / 184.06 ms` (**`1.16×` faster p99**; CH excludes ~7–15 ms Kata shim + `virtiofsd`); `stop` `22.78 / 48.15 / 66.25 ms` vs `14.08 / 24.03 / 31.75 ms`; `pause` `0.14 / 0.37 / 0.71 ms` vs `1.56 / 1.81 / 2.82 ms` (**`11.1×` faster p50**); `resume` (`echo_ok_first_byte`, `memory_preserved=true`) `1.27 / 3.07 / 16.12 ms` vs `2.42 / 3.16 / 4.26 ms` (**`1.91×` faster p50**); host RSS (`VmRSS` p50/p95, `n=200`) `49.78 / 55.29 MiB` (`46.59 MiB` idle, single proc) vs `55.60 / 57.64 MiB` bare CH / `≥ 63.47 MiB` 3-proc Kata stack (**`−21.6%` / `−13.69 MiB` per pod**); binary footprint `1.55 MiB` (`hanzo-container`) / `7.15 MiB` (+`hanzo-vm`) vs `38.60 MiB` stripped `hanzo-kvm` / `524.95 MiB` `/opt/kata` (**`25×–338×` smaller**).
   - Offline receipt validator: `python3 scripts/microvm_lifecycle.py` exited **`0`** on `hanzoai/benchmarks` `sandbox/hanzo-container-r9-arm64-n100-2026-12-18.jsonl` (`SHA-256: 470b4e2901bd9bb02ae8b5af2acceda3e910ae4d87c614779e31202c9d412502`, `hanzoai/benchmarks#14`).
   - Hanzo Science Ledger: Study `hanzo-container-r9-zap-qualification-2026-12`, Run `r9-arm64-zap-20261219T003424Z-8f6883` (`canonical: 855`), Report SHA-256 `5912ada5bdd2519b1ee0e43af3b83f567fc3f1ce5fe162a4add0b8b1adc7d07b`.
@@ -973,10 +973,10 @@ RO direct rootfs on Firecracker):
 
 | Platform | Runtime | Cold Boot → `/bin/true` (p50 / p95 / p99) | Teardown Reclaim (p50 / p99) | Pause / Resume (p50) | Live Snapshot (p50) | Cold Restore Wall (p50) | 8× Parallel Wave Wall (p50 / p99, 10 waves) | 16× Whole-Process PSS (Idle / 64 MiB WS) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Linux arm64 (`dgx`) | `hanzo-vm v2.2.0` (`vm-linux`) | 104.4 / 127.7 / 132.7 ms | 22.9 / 37.7 ms | 0.026 / 0.018 ms | unavailable | unavailable | 182.1 / 237.7 ms | 32.3 / 100.7 MiB/VM |
-| Linux arm64 (`dgx`) | Firecracker `v1.18.0` | 138.2 / 231.6 / 313.0 ms | 20.1 / 89.4 ms | 0.090 / 0.096 ms | 945.1 ms | 29.7 ms | 206.4 / 307.4 ms | 33.1 / 101.2 MiB/VM |
-| Linux x86_64 (`evo`) | `hanzo-vm v2.2.0` (`vm-ch`) | 108.8 / 136.0 / 142.9 ms | 1.4 / 29.5 ms | 1.156 / 1.127 ms | 18.3 ms | 75.0 ms | 176.3 / 187.9 ms | 43.3 / 110.2 MiB/VM |
-| Linux x86_64 (`evo`) | Firecracker `v1.18.0` | 131.2 / 142.4 / 144.8 ms | 26.1 / 36.7 ms | 0.035 / 0.037 ms | 405.0 ms | 40.5 ms | 182.4 / 211.8 ms | 41.8 / 109.4 MiB/VM |
+| Linux arm64 (NVIDIA GB10) | `hanzo-vm v2.2.0` (`vm-linux`) | 104.4 / 127.7 / 132.7 ms | 22.9 / 37.7 ms | 0.026 / 0.018 ms | unavailable | unavailable | 182.1 / 237.7 ms | 32.3 / 100.7 MiB/VM |
+| Linux arm64 (NVIDIA GB10) | Firecracker `v1.18.0` | 138.2 / 231.6 / 313.0 ms | 20.1 / 89.4 ms | 0.090 / 0.096 ms | 945.1 ms | 29.7 ms | 206.4 / 307.4 ms | 33.1 / 101.2 MiB/VM |
+| Linux x86_64 (AMD EPYC/Ryzen) | `hanzo-vm v2.2.0` (`vm-ch`) | 108.8 / 136.0 / 142.9 ms | 1.4 / 29.5 ms | 1.156 / 1.127 ms | 18.3 ms | 75.0 ms | 176.3 / 187.9 ms | 43.3 / 110.2 MiB/VM |
+| Linux x86_64 (AMD EPYC/Ryzen) | Firecracker `v1.18.0` | 131.2 / 142.4 / 144.8 ms | 26.1 / 36.7 ms | 0.035 / 0.037 ms | 405.0 ms | 40.5 ms | 182.4 / 211.8 ms | 41.8 / 109.4 MiB/VM |
 
 Gate status (HIP-1146 remains `Draft`; no allowlist promotion or production cutover):
 

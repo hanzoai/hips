@@ -37,7 +37,7 @@ The Sensei standard defines nine cumulative engineering levels grouped into thre
 
 | Level | Designation | Normative Competency Scope | Marketplace Gate |
 | :--- | :--- | :--- | :--- |
-| **L1** | Associate | Enso workspace state design, Kai calibrated probability decisions (`/v1/decisions`), Zen 6 model selection (`zen6`, `zen6-flash`, `zen6-max`, `zen6-coder`, `zen6-free`, `zen-vl`), and strict JSON Schema prompting | `hanzo.id` L1 credential |
+| **L1** | Associate | Enso workspace state design, Kai calibrated probability decisions (`/v1/decisions`), Zen 6 & Zen 7 model selection (`zen6`, `zen6-nano`, `zen6-coder`, `zen6-max`, `zen7`, `zen7-mini`, `zen7-coder`, `zen-vl`), and strict JSON Schema prompting | `hanzo.id` L1 credential |
 | **L2** | Practitioner | Closed-loop agentic coding (`hanzo dev`), MCP server authoring and security (`npx -y hanzo mcp`), local `hanzod` daemon operation, and automated test verification | Eligible to publish MCP skills on `hanzo.market` |
 | **L3** | **Certified Sensei** | Full-stack Hanzo OS applications, Hanzo Base (`/v1/base`, `/v1/schema`), IAM PKCE integration, multi-channel Bots, and verified domain templates (`job-crm`, `content-crm`, `trade-crm`, `legal-discovery`) | **Unlocks `sensei.group` (`minLevel >= 3`) & `hire_sensei` eligibility** |
 | **L4** | Systems Sensei | High-performance distributed systems, Zero-Copy App Proto (`zap-proto.io`), arena memory layouts, zero-allocation IPC/RPC routing, and polyglot ZAP bindings | `sensei.group` L4+ tier |

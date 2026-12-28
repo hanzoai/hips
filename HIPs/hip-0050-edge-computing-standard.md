@@ -20,23 +20,32 @@ This proposal defines Hanzo Edge, the on-device AI inference runtime for mobile,
 
 Edge is built on the same Rust ML framework (Candle, [github.com/hanzoai/ml](https://github.com/hanzoai/ml)) as Engine. Both share the same model format and quantization pipeline. A model quantized for Engine can be further compressed for Edge deployment. This shared foundation means a single model development workflow produces artifacts for both cloud and on-device inference.
 
-Edge is optimized for small Zen models: zen3-nano (4B parameters) and the zen6-nano tiers (2B, 4B and 9B ternary GGUF and MLX builds, HIP-0904) at 4-bit or lower quantization. It provides streaming inference within fixed memory budgets, local MCP tool execution, and platform-native SDKs for Swift (iOS), Kotlin (Android), JavaScript/WASM (Web), and Rust (embedded).
+Edge is optimized for small Zen models: the `zen6-nano` tiers (0.8B, 2B, 4B, and 9B GGUF `Q4_K_M` / True Ternary `PTQ1_0` and MLX 4-bit builds, HIP-0904) and `zen7-mini` (`PTQ1_0` true ternary GGUF) at 4-bit or lower quantization. It provides streaming inference within fixed memory budgets, local MCP tool execution, and platform-native SDKs for Swift (iOS), Kotlin (Android), JavaScript/WASM (Web), and Rust (embedded).
 
 **Repository**: [github.com/hanzoai/edge](https://github.com/hanzoai/edge) (Rust, built on Engine + ML)
 **ML Framework**: [github.com/hanzoai/ml](https://github.com/hanzoai/ml) (Candle, Rust)
 **Engine**: [github.com/hanzoai/engine](https://github.com/hanzoai/engine) (cloud counterpart)
-**Target Models**: zen3-nano (4B), zen6-nano (2B, 4B, 9B), zen-embedding, zen-guard
+**Target Models**: `zen6-nano` (0.8B, 2B, 4B, 9B), `zen7-mini` (`PTQ1_0`), `zen-embedding`, `zen-guard`
 **Binary**: `hanzo-edge`
 
 
 ## Specification
 
-}
+#### Swift SDK (iOS / macOS)
+
+```swift
+import HanzoEdge
+
+let edge = try HanzoEdge(
+    model: .zen6Nano4B,
+    quantization: .q4KM,
+    maxContextTokens: 4096
+)
 
 // Cloud fallback for complex tasks
 let response = try await edge.chatWithFallback(
     messages: messages,
-    localModel: .zen3Nano,
+    localModel: .zen6Nano4B,
     cloudModel: "zen6",
     fallbackThreshold: .complexity(0.8)
 )
@@ -48,8 +57,8 @@ let response = try await edge.chatWithFallback(
 import ai.hanzo.edge.HanzoEdge
 
 val edge = HanzoEdge.Builder()
-    .model(Model.ZEN3_NANO)
-    .quantization(Quantization.AFQ_4)
+    .model(Model.ZEN6_NANO_4B)
+    .quantization(Quantization.Q4_K_M)
     .maxContextTokens(4096)
     .maxMemoryBytes(3L * 1024 * 1024 * 1024)
     .build()
@@ -71,8 +80,8 @@ edge.chat(
 import { HanzoEdge } from '@hanzo/edge';
 
 const edge = await HanzoEdge.init({
-  model: 'zen3-nano',
-  quantization: 'afq-4',
+  model: 'zen6-nano-4b',
+  quantization: 'q4_k_m',
   maxContextTokens: 2048,
   wasmUrl: '/hanzo-edge.wasm',  // Self-hosted WASM binary
 });
@@ -94,8 +103,8 @@ for await (const token of stream) {
 use hanzo_edge::{Edge, EdgeConfig, Model, Message};
 
 let edge = Edge::new(EdgeConfig {
-    model: Model::Zen3Nano,
-    quantization: Quantization::Afq4,
+    model: Model::Zen6Nano4B,
+    quantization: Quantization::Q4KM,
     max_context_tokens: 4096,
     max_memory_bytes: 3 * 1024 * 1024 * 1024,
     backend: Backend::Cpu,  // or Backend::Metal, Backend::Vulkan
@@ -178,7 +187,7 @@ Metrics exported on the local health endpoint with namespace `hanzo_edge`:
 
 ### Performance Targets
 
-Benchmarks on target hardware with zen3-nano (4B, AFQ-4):
+Historical baseline benchmarks on target hardware with a 4B 4-bit quantized Zen Nano checkpoint (archival `zen3-nano` baseline):
 
 | Device | TTFT | Tokens/sec | Memory | Battery Impact |
 |--------|------|-----------|--------|---------------|
@@ -201,7 +210,7 @@ Edge binaries are signed with Hanzo's code signing keys. Model weights are distr
 | **HIP-4** (LLM Gateway) | Cloud fallback requests route through LLM Gateway for provider selection; Edge uses it when local inference is insufficient. |
 | **HIP-10** (MCP) | Edge implements local MCP for on-device tool use. |
 | **HIP-32** (Object Storage) | Models are downloaded from Hanzo Object Storage. |
-| **HIP-39** (Zen Architecture) | Edge serves Zen models (zen3-nano, zen6-nano, zen-guard, zen-embedding). |
+| **HIP-39** (Zen Architecture) | Edge serves small Zen models (`zen6-nano`, `zen7-mini`, `zen-guard`, `zen-embedding`). |
 
 ## References
 

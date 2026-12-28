@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:6e2bf4203b99f88095d0ec8cb7097909b801577bfe41cf118fd9148aac9ddf4d",
+    "digest": "sha256:20bc464f8ab3379802f9aa5ee40755f14fd4726b8d4ae5fd1e140f06bdb50046",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 404,
+    "hip_count": 406,
     "status": {
-      "Draft": 147,
+      "Draft": 149,
       "Final": 240,
       "Living": 17
     },
@@ -20,7 +20,7 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 384
+      "Standards Track": 386
     },
     "category": {
       "Application": 86,
@@ -28,15 +28,15 @@
       "Core": 75,
       "Cryptography": 8,
       "Governance": 16,
-      "Infrastructure": 114,
+      "Infrastructure": 115,
       "Interface": 58,
       "Meta": 4,
       "Operator": 17,
-      "Platform": 6,
+      "Platform": 7,
       "Security": 18
     },
     "architecture_assignment": {
-      "category-inference": 308,
+      "category-inference": 310,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -44,7 +44,7 @@
       "application-environment": 92,
       "coordination": 19,
       "economic-production": 41,
-      "execution": 140,
+      "execution": 142,
       "hanzo": 81,
       "hanzo-os": 10,
       "intelligence": 16,
@@ -53,23 +53,23 @@
     "implementation": {
       "go": {
         "none": 4,
-        "partial": 61,
+        "partial": 63,
         "shipped": 153,
         "unassessed": 186
       },
       "cpp": {
         "partial": 4,
         "shipped": 1,
-        "unassessed": 399
+        "unassessed": 401
       },
       "rust": {
         "none": 1,
-        "partial": 46,
+        "partial": 48,
         "shipped": 14,
         "unassessed": 343
       }
     },
-    "outstanding_review_hips": 404,
+    "outstanding_review_hips": 406,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -2697,7 +2697,7 @@
           "scope": false,
           "ownership": false,
           "dependencies": false,
-          "interfaces": false,
+          "interfaces": true,
           "semantics": false,
           "state": false,
           "events": false,
@@ -2706,7 +2706,7 @@
           "security": false,
           "privacy": false,
           "reliability": false,
-          "performance": false,
+          "performance": true,
           "economics": false,
           "compatibility": false,
           "testing": false,
@@ -2723,7 +2723,6 @@
           "scope",
           "ownership",
           "dependencies",
-          "interfaces",
           "semantics",
           "state",
           "events",
@@ -2732,7 +2731,6 @@
           "security",
           "privacy",
           "reliability",
-          "performance",
           "economics",
           "compatibility",
           "testing",
@@ -32608,6 +32606,170 @@
           "compatibility",
           "documentation",
           "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1507",
+      "file": "HIPs/hip-1507-rootless-zero-duplication-cloud-infrastructure-standard.md",
+      "title": "Rootless, Zero-Duplication Cloud Infrastructure Standard",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0068",
+        "HIP-0119",
+        "HIP-0135",
+        "HIP-1146",
+        "HIP-1414",
+        "HIP-1486",
+        "HIP-1498",
+        "HIP-1501"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": true,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1508",
+      "file": "HIPs/hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md",
+      "title": "Editorial Publication Gate, Autonomous Science Fleet Attribution, and Native LaTeX/arXiv/CMS Publishing Standard",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Platform",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0026",
+        "HIP-0119",
+        "HIP-0311",
+        "HIP-1116",
+        "HIP-1403",
+        "HIP-1504",
+        "HIP-1505"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": true,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": true,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "compatibility",
+          "documentation",
           "licensing",
           "governance"
         ],

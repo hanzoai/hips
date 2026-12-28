@@ -334,7 +334,7 @@ probabilities, calibration revision, usage and trace link. The request is the De
 clients send.
 
 `model` is `kai`, `kai-2`, or Kai's versioned id `kai-<12 hex of the weights' sha256>`. A chat
-model id other than the Zen ids `zenlm/zen6` and `zenlm/zen6-flash` is refused with 400, naming
+model id other than the Zen ids `zenlm/zen6` and `zenlm/zen7` is refused with 400, naming
 `POST /v1/chat/completions`; those two are answered by a chat completion under a strict schema
 and billed on input and output. `GET /v1/models` lists `kai`, `kai-2` and `hanzo/kai` with
 `endpoint: /v1/decisions`, a 32,768-token context and output `decision`. Corrections to a

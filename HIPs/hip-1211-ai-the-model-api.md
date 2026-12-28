@@ -49,9 +49,9 @@ resolves to an engine on the org's overlay (HIP-1173).
 
 ```json
 {
-  "model": "local/evo/zen6-flash",
-  "upstream": "zen6-flash",
-  "endpoint": "http://evo-1.acme.zt/v1",
+  "model": "local/worker-1/zen6",
+  "upstream": "zen6",
+  "endpoint": "http://worker-1.acme.zt/v1",
   "token": "<bearer the endpoint requires>",
   "price": {"input": 0, "output": 0},
   "fallback": "",
@@ -151,11 +151,11 @@ its model.
 
 ### R5 Acceptance
 
-1. An org admin creates `local/evo/zen6-flash` to `http://evo-1.acme.zt/v1`. The
+1. An org admin creates `local/worker-1/zen6` to `http://worker-1.acme.zt/v1`. The
    same call with `.other.zt`, an IP, `localhost`, a public https URL or a URL
    with userinfo answers 422 and dials nothing. A member who is not an admin
    gets 403.
-2. Org B creating `local/evo/zen6-flash` gets its own route; a request from org
+2. Org B creating `local/worker-1/zen6` gets its own route; a request from org
    A naming that id reaches org A's route, and one from an org with no such
    route gets the unknown-model answer.
 3. No read returns `token`, and no org KMS path holds it.
@@ -171,7 +171,7 @@ its model.
 6. A caller's `x-api-key`, cookies and identity headers never reach the
    endpoint, and a `Set-Cookie` from the endpoint never reaches the caller.
 7. An endpoint answering `text/html` yields 502; one answering
-   `"model": "zen6"` reaches the caller as `"model": "local/evo/zen6-flash"`.
+   `"model": "zen6"` reaches the caller as `"model": "local/worker-1/zen6"`.
 8. `auto`, an Enso id or a hosted id never resolves to a route.
 
 ## Motivation

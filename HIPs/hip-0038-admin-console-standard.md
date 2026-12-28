@@ -571,9 +571,9 @@ Console enforces the strictest access controls in the Hanzo ecosystem:
 Production Console supports IP-based access restriction:
 
 ```yaml
-# Per-organization IP allowlist
-CONSOLE_IP_ALLOWLIST_HANZO: "198.51.100.0/24,10.0.0.0/8"
-CONSOLE_IP_ALLOWLIST_LUX: "203.0.113.0/24,10.0.0.0/8"
+# Per-organization IP allowlist (RFC 5737 documentation CIDRs)
+CONSOLE_IP_ALLOWLIST_HANZO: "198.51.100.0/24,203.0.113.0/24"
+CONSOLE_IP_ALLOWLIST_LUX: "203.0.113.0/24,192.0.2.0/24"
 ```
 
 Requests from non-allowlisted IPs receive a 403 Forbidden response. This is enforced by Hanzo Ingress middleware (HIP-0068), before the request reaches the Console application.
