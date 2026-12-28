@@ -13,13 +13,13 @@ requires: HIP-0001, HIP-0311, HIP-0312, HIP-1479, HIP-1480, HIP-1482, HIP-1488, 
 
 ## Abstract
 
-This specification defines the institutional, cryptographic, and economic protocol uniting **Zoo Labs Foundation Inc.** (a 501(c)(3) tax-exempt nonprofit), **Recursive Self-Improvement Intelligence Banks (RSI Banks)**, and an unbounded federation of **Sovereign Community DAOs** atop the canonical hard-capped `2T` tri-network architecture ([HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md), [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md), [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)) across `hanzoai/contracts`, `hanzoai/engine`, and `hanzoai/zoo`.
+This proposal describes how independent community DAOs can share research through Recursive Self-Improvement Intelligence Banks (RSI Banks). Each DAO governs its own assets. Zoo Labs Foundation Inc. may steward approved public-goods projects. On Hanzo, [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) limit AI issuance to two budgets. Participation creates no additional allocation.
 
 The standard establishes three coupled pillars:
 
-1. **501(c)(3) Perpetual Public-Goods Stewardship (§1):** A strict charitable/commercial firewall separating **Zoo Labs Foundation Inc.** from the three for-profit operating C-Corps (**Hanzo Industries, Inc.**, **Lux Industries, Inc.**, and **Zoo Industries, Inc.**, each bounded to its `5%` / `100B` `VEST_4Y` `2026 -> 2030` linear sprint), enforced via IRC §4958 arm's-length board recusal, UPMIFA `<= 4%–5%/yr` endowment spending discipline, a strictly negative **Mission-Steward Veto**, and legal insulation for unlimited sovereign community DAOs (DUNA, UNA, Swiss Verein, or cooperative).
+1. **Public-goods stewardship (§1).** Separate the assets, decisions and accounts of the Foundation, community DAOs and operating companies. The AI proposal reserves 1T for the Hanzo DAO and 1T for fair mining. Hanzo Industries, Inc. has no company allocation.
 2. **RSI Banks (§2):** Content-addressed, post-quantum attested vaults storing immutable Apache-2.0 base checkpoints alongside composable improvement deltas (`ML-DSA-65`-signed `.plebank` / `.hmem` banks, 1-bit `BitDelta` residuals, orthogonal `LoRA` adapters, and QAT-verified `PTQ1_0` ternary packs) linked by `hanzo-gate` Proof-of-Improvement receipts into an append-only lineage DAG across two tiers: a Foundation-stewarded **Public Commons Vault** and DAO-owned **Sovereign Community Vaults**.
-3. **Community Compile, Evolve & Resell Protocol (§3–§4):** A data-sovereign local compile -> deterministic verification -> recursive lineage royalty -> direct on-chain/Cloud settlement loop splitting fees among community DAOs & lineage contributors, `ML-DSA-65` PoAI compute providers, and a `1%–3%` **Fee-Recycle Endowment** that funds open intelligence across millennia (`3001 -> 10,001+`) with zero token inflation past `2T - 1 wei`.
+3. **Community licensing and settlement (§3–§4).** The proposed fee rule distributes proceeds among contributors, compute providers and a public-goods reserve. The reserve can spend only funds actually received.
 
 ## Motivation
 
@@ -29,7 +29,7 @@ Open AI ecosystems collapse over multi-decade horizons for three recurring reaso
 2. **Unverified, uncomposable model forks:** Ad-hoc weight uploads lack cryptographic base-model binding, sealed-holdout regression proofs, and lineage tracking. Downstream builders cannot safely compose specialist deltas or attribute economic credit back to upstream discoverers.
 3. **Terminal emission cliffs:** Fixed-supply networks that rely solely on block emission starve public-goods maintenance once halving curves approach zero; conversely, perpetual-inflation models dilute long-term stewards and erode credible scarcity.
 
-HIP-1503 closes all three failures by pairing 501(c)(3) UPMIFA endowment governance, cryptographically verified RSI Bank lineage DAGs, and a non-inflationary `1%–3%` Fee-Recycle Endowment under the hard `2T - 1 wei` supply invariant.
+The design links verified work, separate treasury authority and a fee-funded reserve. Its funding depends on actual use and approved spending.
 
 ## Specification
 
@@ -39,15 +39,17 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 #### 1.1 Charitable/Commercial Firewall and Operating-Company Boundary
 
-All protocol treasuries, governance roles, and custody Safes across Hanzo (`eip155:36963`, `$AI`), Lux (`eip155:96369`, `$LUX`), and Zoo (`eip155:200200`, `$ZOO`) MUST enforce a clean two-domain institutional firewall aligned with [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md):
+The following institutional boundaries apply to the proposed AI allocation. Each community must authorize its own spending. Lux and Zoo retain their separate native-asset allocations.
 
 | Institutional Domain | Legal Entity | Supply Vault / Funding Source | Permitted Mandate | Prohibited Actions |
 | --- | --- | --- | --- | --- |
-| **Perpetual Public-Goods Steward** | **Zoo Labs Foundation Inc.** (501(c)(3) nonprofit) | `50%` (`1T`) DAO `VEST_100Y` (`HALVING_4Y_ANNUAL_STEP`) + `1%–3%` Fee-Recycle Endowment | Open Apache-2.0 base models, Public Commons RSI Bank, open standards, neutral infrastructure, academic/scientific RPGF | Commercial equity ownership, private inurement, unilateral spending of sovereign DAO funds |
-| **Operating C-Corps (3 Networks)** | **Hanzo Industries, Inc.** (`36963`), **Lux Industries, Inc.** (`96369`), **Zoo Industries, Inc.** (`200200`) | `5%` (`100B` each) `VEST_4Y` (`Curve.LINEAR`, `2026 -> 2030`) + commercial enterprise revenue | Engineering delivery, enterprise cloud/hardware operations, commercial SLAs, equal-footing PoAI operation ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)) | Controlling Foundation board majority, tapping Foundation endowment without arm's-length contract, altering constitutional supply caps |
+| Hanzo DAO | Governor and Timelock under DAO control | `1T AI` (50%) under `VEST_100Y` | Approve treasury disbursements, including public-goods grants | Minting an additional AI allocation or spending community DAO assets |
+| Public-goods steward | Zoo Labs Foundation Inc. | Approved grants and assigned fee receipts | Open research and shared infrastructure under each grant's terms | Taking ownership of the DAO budget by default or spending community assets unilaterally |
+| Hanzo operator | Hanzo Industries, Inc. (`36963`) | Commercial revenue and eligible work under the same rules as every operator | Engineering and compute provision under [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Reserved AI issuance, preferential rebates or control of the Foundation board |
+| Other operating companies | Lux Industries, Inc. (`96369`) and Zoo Industries, Inc. (`200200`) | Separate 5% (100B) company allocations in LUX and ZOO respectively under `VEST_4Y` linear vesting, plus commercial revenue | Engineering and operations in their respective ecosystems | Claims on Hanzo issuance or control of the Foundation board |
 | **Infinite Sovereign Community DAOs** | Independent community entities (DUNA, UNA, Swiss Verein, co-op, or nonprofit) | Sovereign Community RSI Bank revenue, community treasuries, and neutral Foundation RPGF grants | Domain data stewardship, local compilation, specialist model evolution, licensing, and local governance | Binding Zoo Labs Foundation Inc. or operating C-Corps as legal partners, agents, or co-fiduciaries |
 
-The three operating C-Corps receive strictly their immutable `5%` (`100B`) `VEST_4Y` linear builder-sprint allocation (`126,230,400s`, `2026 -> 2030`). No operating C-Corp MAY receive unvetted post-2030 endowment grants, preferential protocol rebates, or off-protocol minting authority.
+Only the Lux and Zoo company allocations use the four-year linear schedule in this comparison. A corporate Safe is an account, not an AI budget. Commercial work paid by a public-goods steward must undergo independent review and use separately recorded terms.
 
 #### 1.2 IRC §4958 Arm's-Length Safeguards and Independent Board Recusal
 
@@ -60,7 +62,7 @@ Every transaction, research grant, infrastructure reimbursement, or service agre
 
 #### 1.3 UPMIFA Perpetual Endowment Spending Discipline
 
-Assets stewarded by **Zoo Labs Foundation Inc.** inside the perpetual DAO Endowment (`VEST_100Y` releases plus Fee-Recycle Endowment inflows) MUST be governed under Uniform Prudent Management of Institutional Funds Act (UPMIFA) prudence standards:
+The following proposed spending controls apply only to grants that the DAO has authorized and fees actually assigned to Zoo Labs Foundation Inc. DAO vesting alone gives the Foundation no spending authority. The stewardship policy remains subject to the independent review in §5.
 
 1. **Annual spending cap:** Total charitable disbursements in any fiscal year MUST NOT exceed `4%–5%` of the trailing 12-quarter average net asset value of the endowment (`NAV_endow`), OR MAY draw strictly from realized Fee-Recycle Endowment yield once recurring fee-recycle inflows exceed planned annual public-goods budgets.
 2. **Real-principal preservation:** Distributions MUST NOT invade core endowment principal during adverse market cycles; excess fee-recycle inflows above the annual spending ceiling compound automatically inside the endowment.
@@ -199,33 +201,29 @@ The Fee-Recycle Endowment share `r_endow` MUST remain bounded strictly within `[
 
 ---
 
-### 4. Hard-Capped Supply and Millennial Longevity Formula
+### 4. Hanzo supply and public-goods funding
 
-#### 4.1 Exact Supply Bound (`S(t) -> 2T - 1 wei`)
+#### 4.1 Separate budgets
 
-Let $S_{\max} = 2 \times 10^{12} \times 10^{18}\text{ wei}$ (`2T` tokens, 18 decimals) across each aligned tri-network asset (`$AI` on `36963`, `$LUX` on `96369`, `$ZOO` on `200200`). Cumulative circulating plus vested supply at time $t \ge t_0$ (`GenesisStart`, 2026) is:
+The proposed ceiling for AI on Hanzo (`eip155:36963`) is `2,000,000,000,000 AI`. Each of the two lifetime budgets is `1,000,000,000,000 AI` or `10^30` wei. The DAO budget vests over 100 years under `HALVING_4Y_ANNUAL_STEP`. The mining budget pays only for eligible work. A participant can earn a payment without receiving an ownership interest in either budget.
 
-$$S(t) = V_{\text{DAO}}(t) + V_{\text{Corp}}(t) + E_{\text{PoAI}}(t)$$
+Let `D` be DAO principal counted once, `R` accepted historical work and `P` later PoAI issuance, all in wei. Require `D <= 10^30`, `R + P <= 10^30` and `D + R + P <= 2 * 10^30`. A grant, fee payment, transfer or unlock moves existing AI. None creates additional issuance capacity.
 
-where:
+The first mining era permits at most 500B AI including replay. For era `k`, the maximum before epoch rounding is `floor(10^30 / 2^(k+1))` wei. Unused capacity expires. The DAO's final vesting release at 100 years does not release unearned mining funds.
 
-- $V_{\text{DAO}}(t) \le 1\text{T}$ (`50%`): `LinearVestingVaultV1` (`VEST_100Y`, `Curve.HALVING_4Y_ANNUAL_STEP`, `100.00%` released by `t_0 + 100y`).
-- $V_{\text{Corp}}(t) \le 100\text{B}$ (`5%`): `LinearVestingVaultV1` (`VEST_4Y`, `Curve.LINEAR`, `100.00%` released by `t_0 + 4y = 2030` to **Hanzo Industries, Inc.** / **Lux Industries, Inc.** / **Zoo Industries, Inc.**).
-- $E_{\text{PoAI}}(t) \le \sum_{k=0}^{K(t)} \left\lfloor \frac{900\text{B} \cdot 10^{18}}{2^{k+1}} \right\rfloor < 900\text{B} \cdot 10^{18}\text{ wei}$ (`45%`, `HALVING_4Y` eras, unspent epoch budgets permanently unminted per [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md)).
+#### 4.2 Network boundaries
 
-Because integer floor halving over finite eras satisfies $\sum_{k=0}^{K} \lfloor 900\text{B} \cdot 10^{18} \cdot 2^{-(k+1)} \rfloor \le 900\text{B} \cdot 10^{18} - 1\text{ wei}$, total protocol supply obeys the strict invariant for all finite time $t$:
+| Network | Native asset | DAO budget | Operating company | Public work | Total |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Hanzo | AI | 1T | 0 | 1T fair mining | 2T |
+| Lux | LUX | 1T | 100B | 900B | 2T |
+| Zoo | ZOO | 1T | 100B | 900B | 2T |
 
-$$S(t) \le S_{\max} - 1\text{ wei} = 2\text{T} - 1\text{ wei}, \qquad \lim_{t \to \infty} \Delta S_{\text{mint}}(t) = 0$$
+The Lux and Zoo rows retain their own 50% DAO, 5% operating company and 45% public-work allocations. Each row uses only its native unit. A cross-network transfer of AI consumes no LUX or ZOO issuance.
 
-#### 4.2 Three-Horizon Sustainability Schedule (`2026 -> 10,001+`)
+#### 4.3 Funding beyond issuance
 
-| Horizon | Years | Supply Dynamics | Primary Public-Goods & RSI Bank Funding |
-| --- | --- | --- | --- |
-| **Phase 1 — Builder Sprint** | `2026 -> 2030` (Era 0) | Operating C-Corps vest `5%` (`100B`, `VEST_4Y` linear -> `100%` complete in 2030); DAO `VEST_100Y` unlocks `50%` of DAO vault (`500B`); PoAI Era 0 cap `<= 450B` | Genesis DAO endowment + PoAI fair mining (`fee >= gross`) + initial Fee-Recycle inflows |
-| **Phase 2 — Century Endowment Transition** | `2030 -> 2126` (Eras 1–24) | `0` new operating-company unlocks; DAO `VEST_100Y` and PoAI `HALVING_4Y` decay exponentially (`0.5x` per 4-year era) | UPMIFA endowment spend (`<= 4%–5%/yr` of `NAV_endow`) transitioning to `1%–3%` Fee-Recycle Endowment yield |
-| **Phase 3 — Millennial Perpetual Commons** | `2126 -> 3001 -> 10,001+` | `S(t) -> 2T - 1 wei`, strictly **zero** new token minting ($\Delta S(t) = 0$) | Self-sustaining **Fee-Recycle Endowment**: $F_{\text{recycle}}(t) = r_{\text{endow}} \cdot \text{FeeVolume}(t)$, $r_{\text{endow}} \in [0.01, 0.03]$, with $\text{Spend}(t) \le \min\big(0.05 \cdot \text{NAV}_{\text{endow}}(t),\; F_{\text{recycle}}(t) + \text{Yield}(t)\big)$ |
-
-Because every RSI Bank inference call, mount license, and lineage settlement recycles `1%–3%` of real economic velocity back into the perpetual endowment without minting a single wei past `2T - 1 wei`, the Public Commons RSI Bank and open infrastructure remain solvent indefinitely across centuries and millennia.
+For an eligible fee of `F` wei, a proposed rate of `r` basis points credits `floor(F * r / 10000)` wei from the collected amount. Count only the portion actually available after prior obligations. A burned fee cannot also fund a grant. At zero eligible fee volume the reserve receives zero from this source. The DAO must compare available balances with approved commitments before making a disbursement.
 
 ---
 
@@ -237,7 +235,7 @@ Because every RSI Bank inference call, mount license, and lineage settlement rec
 
 1. **Negative-only Mission-Steward Veto over full Foundation custody:** Giving a 501(c)(3) board unilateral spending power over community DAOs creates centralization risk and fiduciary entanglement; giving a token majority unchecked power over charitable funds destroys 501(c)(3) compliance. Restricting the Foundation check to a transparent, negative-only veto over Foundation-stewarded charitable disbursements satisfies both U.S. charitable law and decentralized neutrality.
 2. **Composable deltas over monolithic forks:** Storing immutable Apache-2.0 base checkpoints once and evolving through `.plebank`, `BitDelta`, `LoRA`, and `PTQ1_0` packs keeps shared routed MoE expert RAM at `0 GiB` duplication, enables sub-second tenant isolation, and allows clean DAG-based lineage royalties without weight-merging conflicts.
-3. **Fee-Recycle Endowment over perpetual tail inflation:** Tail inflation taxes every non-participating holder and breaks the `2T` hard-cap commitment of [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md). Recycling `1%–3%` of actual inference and RSI Bank marketplace fees ties public-goods funding directly to realized network utility while preserving `S(t) <= 2T - 1 wei` forever.
+3. **Public-goods funding.** Recycling eligible fees ties the reserve to collected revenue. It does not raise the issuance ceiling or guarantee funding for a future period.
 
 ## Security Considerations
 
@@ -249,7 +247,7 @@ Because every RSI Bank inference call, mount license, and lineage settlement rec
 
 ## References
 
-- [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) — AI Coin - Hanzo Network's Native Currency (`2T` hard cap, `VEST_100Y`, `VEST_4Y`, `NetworkParamsV1`)
+- [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) — AI Coin - Hanzo Network's Native Currency (`1T` DAO and `1T` fair mining)
 - [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) — Hanzo Intelligence Index (`HII v1.0`), Science & Engineering Index (`SEI v1.0`), and Recursive Self-Improvement Index (`RSI-I v1.0`)
 - [HIP-0312](./hip-0312-decentralized-ai-improvement-nfts-and-three-chamber-dao-governance.md) — Decentralized AI Improvement NFTs, Human Expert Curation, and Three-Chamber DAO Governance
 - [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) — Cross-Chain Proof-of-AI Emission and A-Chain Attestation (`lux/poai/record/v2`, `0x0300…0000`)
