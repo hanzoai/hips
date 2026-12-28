@@ -73,8 +73,7 @@ families) and exactly one entry in the ecosystem status map.
 - `hanzo-business-graph` maps to the `graph` capability (HIP-1198) and the
   `business-graph` subsystem; no dedicated application entry exists in
   `app-catalog.json` yet.
-- The `$AI` 1T supply cap and emission are fixed by [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md); `ico.hanzo.network` / `hanzo.network` sale parameters
-  are void: `$AI` has no sale, ICO or auction and is 100% fair-mined (HIP-0001).
+- The proposed amendment to [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) divides a `2T` AI ceiling equally between the Hanzo DAO and fair mining under [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). The prior sale parameters on `ico.hanzo.network` and `hanzo.network` are void. The proposal provides no sale, ICO or auction. Activation requires separate approval and ledger reconciliation.
 
 ### 2. Status Taxonomy
 

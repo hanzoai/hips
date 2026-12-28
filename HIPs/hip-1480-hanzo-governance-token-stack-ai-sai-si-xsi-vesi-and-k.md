@@ -15,7 +15,7 @@ requires: HIP-0001, HIP-1479
 
 This HIP instantiates for hanzo.network the governance token stack of Lux LP-3002, as superseded for naming and the rebasing token by the Lux prefix-convention LP that accompanies this HIP, together with the liquid-staking pattern of LP-3062 and LP-3063 and the `luxfi/standard` contracts `Karma`, `LiquidLUX`, `VeVotes`, `Governor`, `Timelock`, `GaugeController` and `Bond`. It restates none of their mechanics. The prefix convention is `w` wrapped native, `s` liquid stake (exchange-rate, not rebasing), `x` ERC-4626 fee-vault share, and `ve` vote-escrow lock. It fixes the Hanzo names, the roles, the collateral list, the voting-power rule, and the wiring from votes to the Proof-of-AI parameters of [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md) and [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md). HIP-1479 specifies emission and its attestation; this HIP specifies who votes on it. Neither depends on the other's internals.
 
-There is no premine of `AI` or `SI`, no sale, and no DAO vesting or stream. The DAO and the treasury are funded only by a DAO-set share of protocol fees. Every numeric default below is a **proposal for the owner**, not a decision. Where LP-3002 or a `luxfi/standard` contract supplies a value, the value is cited. Where none exists, this HIP gives none.
+The proposed HIP-0001 amendment would reserve 1T AI for the Hanzo DAO under its vesting schedule and 1T AI for fair mining. Neither a sale nor a separate company allocation is proposed. Governance may also route collected protocol fees to the treasury. Deposits remain the only way to mint `SI`. Vesting AI principal creates no `SI` balance. All numeric defaults below are proposals. Where LP-3002 or a `luxfi/standard` contract supplies a value, this HIP cites it.
 
 ## Specification
 
@@ -23,7 +23,7 @@ There is no premine of `AI` or `SI`, no sale, and no DAO vesting or stream. The 
 
 | Token | Role | Lux analogue |
 | --- | --- | --- |
-| `AI` | Native gas and base asset. Emitted only by Proof of AI under HIP-0001 and HIP-1479; fair-mined, 1T cap. | `LUX` |
+| `AI` | Native gas and base asset. The proposed `2T` AI cap comprises `1T` for the DAO and `1T` for fair mining, including accepted historical claims (HIP-0001, HIP-1479). | `LUX` |
 | `WAI` | Wrapped native `AI` (ERC-20), 1:1. | `WLUX` |
 | `sAI` | Liquid staking for validators and miners. Exchange-rate, not rebasing. Backed by staked `AI` in the miner stake registry. | `sLUX` (LP-3062, LP-3063) plus `MinerStakeRegistry` |
 | `SI` | Governance token. A plain fixed-balance, `ERC20Votes`-compatible token, with no rebase and no demurrage. The `DLUX` rebase is retired: nothing in this stack rebases a balance. Minted only on deposit of `AI` or other accepted collateral to the DAO; no premine, no emission. | the retired `DLUX` role |
@@ -47,7 +47,7 @@ The full-word expansion of `SI` is for the owner to supply; this HIP uses the sy
 
 ### Collateral list and weights
 
-`SI` is minted only on deposit of `AI` or other accepted collateral to the DAO, and those deposits are the DAO's liquidity. No reward, grant, airdrop, fee or emission path mints it, and nothing is allocated to the DAO. The accepted list and each asset's weight are DAO parameters.
+`SI` is minted only on deposit of `AI` or other accepted collateral to the DAO. These deposits provide liquidity. There is no separate `SI` allocation for the DAO. No reward, grant, airdrop, fee or emission path mints `SI`. The accepted list and each asset’s weight are DAO parameters.
 
 - `AI` is first and is accepted at weight 1.0. It cannot be removed by vote.
 - Other assets are added, re-weighted or removed only by a vote, with the oracle conditions below.
@@ -81,7 +81,7 @@ votes(account, t) = veSI_power(account, t) * sqrt(K(account, t) / 100)
 ```
 
 - The `Governor` is the sole proposer-of-record to the `Timelock`. The `Timelock` is the sole writer of the HIP-0001 parameters in `AIParams` and of every `SI` parameter setter. No parameter has an owner key, multisig bypass, or operator override.
-- `AIParams` holds the HIP-0001 parameter set (`Ceiling`, `QualityMin`, `UserBps`, `ProviderBps`, `EraSeconds`, `EraEpochs`, `ClaimTTL`) with an `epoch`, and rejects any set outside the bounds of HIP-0001. The constitutional parameters of HIP-0001 (1T cap, era formula, no premine) are not in `AIParams` and cannot be written.
+- `AIParams` holds the HIP-0001 parameter set (`Ceiling`, `QualityMin`, `UserBps`, `ProviderBps`, `EraSeconds`, `EraEpochs`, `ClaimTTL`) with an `epoch`, and rejects any set outside the bounds of HIP-0001. Under the proposed amendment, the `2T` AI ceiling, both `1T` budgets, the DAO vesting schedule and the mining era formula remain outside the write authority of `AIParams`.
 - The `AIParams` of `luxfi/standard` today decides a value by the median of operator-model proposals. That path MUST NOT be able to write any HIP-0001 parameter. A change to a HIP-0001 parameter is a Governor proposal executed through the Timelock only.
 - After the timelock, the new `AIParams` epoch reaches the A-chain through the governance bridge and is attested to every chain as a parameter record, as HIP-1479 specifies.
 - `GaugeController` allocates gauge weights by `veSI` votes, as in LP-3002.
@@ -155,7 +155,7 @@ Reuse of LP-3002 and its contracts avoids a second governance design and a secon
 
 ## Security Considerations
 
-**Vote capture.** A majority of `veSI` power can change HIP-0001 parameters within their bounds, not beyond. It cannot reach the 1T cap, the era formula or the no-premine rule. Locking to 4 years, the snapshot rule and the timelock make short-lived capture expensive and visible. Residual: a long-lived majority can skew who is paid inside a fixed epoch budget (through `Ceiling`, `QualityMin` and the split) or collect fees through `xSI`; it cannot raise total emission.
+**Vote capture.** A majority of `veSI` power can adjust HIP-0001 parameters only within their bounds. Under the proposed amendment, a parameter vote cannot change the lifetime ceiling, redirect one allocation to the other, alter the DAO vesting curve or change the mining era formula. Locking to four years, the snapshot rule and the timelock make short-lived capture expensive and visible. A long-lived majority could still favor recipients within a fixed budget through `Ceiling`, `QualityMin` or the split, or collect fees through `xSI`.
 
 **Flash voting.** `getPastVotes` is read at a snapshot strictly in the past, and delegated power created after it does not count. Flash-loaned `AI` cannot gain votes in the same snapshot.
 

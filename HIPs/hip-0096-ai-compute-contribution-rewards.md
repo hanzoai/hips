@@ -224,7 +224,7 @@ Rewards are distributed in **epochs** (24 hours) to:
 
 #### 4.2 Reward Pool Composition
 
-Superseded by HIP-0001. Each epoch emits `EpochBudget = EraCap(k) / EraEpochs`, shared pro-rata by verified work and capped per request by a governed `Ceiling` (default proposal 0.01 $AI), where `EraCap(k) = 1T * 2^-(k+1)` in 4-year halving eras. There is no daily base emission, no 1,000,000 $AI/day pool and no inflation tail; total supply is hard-capped at 1T $AI, all fair-mined. HMM fee recycling (20% of trading fees) is a fee flow, not emission, and is unchanged.
+The proposed amendment to HIP-0001 supersedes this schedule. It separates the `2T` AI ceiling into `1T` for the Hanzo DAO and `1T` for fair mining. For the mining budget `M = 10^30` wei, use `EraCap(k) = floor(M / 2^(k+1))` and `EpochBudget = floor(EraCap(k) / EraEpochs)`. The proposed default `Ceiling` is one AI per verified request. Pay eligible work pro rata within both limits. Unspent capacity expires. The earlier daily base emission, fixed daily pool and inflation tail do not apply. HMM fee recycling (20% of trading fees) remains a transfer of existing fees.
 
 #### 4.3 Provider Reward Formula
 
@@ -586,7 +586,7 @@ impl RewardDistributor {
 
 #### 8.1 Supply Dynamics
 
-Superseded by HIP-0001: era 0 emits at most 500B $AI over its 4 years, era 1 at most 250B, and so on, summing to less than the 1T cap. The daily-emission projections of earlier drafts are void.
+Under the proposed HIP-0001 schedule, the first four-year mining era permits at most 500B AI including any accepted replay. The second permits 250B AI. The `1T` AI mining limit is one half of the proposed `2T` AI ceiling. The other half vests separately for the Hanzo DAO. Earlier daily-emission projections are superseded.
 
 #### 8.2 Provider Economics
 

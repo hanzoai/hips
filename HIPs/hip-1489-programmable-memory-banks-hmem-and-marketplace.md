@@ -211,7 +211,7 @@ All on-chain registration, licensing, prepaid metering escrow, and PoAI usage se
 | Parameter | Normative Value |
 |:----------|:----------------|
 | Mainnet `chainID` / `networkID` | `36963` (`36962` testnet, `36964` devnet) |
-| Settlement Currency (`$AI`) | Native `$AI` (1T hard cap, 0-premine, 100% fair-mined via PoAI per HIP-0001 and HIP-1479) — used exclusively for licensing, prepaid metering escrow, creator/contributor payouts, PoAI node rewards, and protocol fee collection |
+| Settlement Currency (`$AI`) | Native `$AI` pays for licensing, prepaid metering escrow, creator and contributor compensation, PoAI rewards and protocol fees. The proposed HIP-0001 amendment reserves `1T` AI for the Hanzo DAO and `1T` for fair mining under HIP-1479. Marketplace payments create no additional issuance. |
 | Protocol Governance (`$SI`) | `$SI` governance token (`veSI` vote-escrow -> `Governor` -> `Timelock`, `xSI` fee vault per HIP-1480; 0-premine) — governs `Market` settlers, treasury, protocol fee cap, curation badges, and emergency asset freeze |
 | Canonical JSON-RPC Endpoint | `https://api.hanzo.ai/v1/chain/hanzo/rpc` (path MUST be `/v1/chain/hanzo/rpc`; legacy `/ext/` or `/ext/bc/` paths MUST NOT be used) |
 | Consensus & Finality | Quasar v4 finality with strict post-quantum ML-DSA-65 (FIPS 204) and Pulsar-65 Q-Chain (`QUASAR-Q-BLOCK-V1`) per HIP-0005 and HIP-1486 |
