@@ -146,9 +146,9 @@ The keywords MUST, MUST NOT, SHALL, SHOULD, MAY are used per RFC 2119.
 
 | Protocol | Where it applies | Canonical implementation |
 |----------|------------------|--------------------------|
-| **ZAP** | The one internal wire: inter-subsystem (HIP-0106), inter-VM (HIP-0114), service-to-service RPC. Native binary frames with an X-Wing PQ-KEM handshake; carries build-once `Input` → `[]byte` → read-many zero-copy `View`. | `zap-proto.io/go` (codec/runtime, `v1.9.8+`), `zap-proto.io/zip` (web framework), `zap-proto.io/http` (HTTP semantics over the ZAP wire) |
-| **HTTP** | The external request/response edge (JSON in/out, terminated by `ingress → gateway` per HIP-0112). Internally, HTTP *semantics* ride the ZAP wire via `zap-proto.io/http` — the same request/response shape, ZAP frames underneath. | `zap-proto.io/http`, `zap-proto.io/zip` handlers; stdlib `encoding/json`(/v2) at the edge |
-| **WS** | Long-lived bidirectional client streams at the external edge; the ZAP-carried variant for internal streaming. | `zap-proto.io/ws`, `zap-proto.io/web` |
+| **ZAP** | The one internal wire: inter-subsystem (HIP-0106), inter-VM (HIP-0114), service-to-service RPC, storage/consensus, and discovery. Pure Native Binary PQ ZAP (`[be32 len][ZAP\0 v2]`, `0x82` `OpRequest`, `0x83` `OpResponse`, `0x84` `StreamFrame`) over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`, `NextProtos: nil`) per [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md); carries build-once `Input` → `[]byte` → read-many zero-copy `View`. | `zap-proto.io/go` (codec/runtime, `v1.9.8+`), `zap-proto.io/zip` (web framework) |
+| **HTTP** | The external request/response edge (JSON in/out, terminated by `ingress → gateway` per HIP-0112). Internally, HTTP semantics are eliminated in favor of direct binary ZAP `0x82`/`0x83`/`0x84` frames (retiring `zap-proto.io/http`). | `zap-proto.io/zip` edge handlers; stdlib `encoding/json`(/v2) at the edge |
+| **WS** | Long-lived bidirectional client streams at the browser/client edge via `/v1/ws` carrying RFC 6455 `BinaryMessage` ZAP frames (`0x82`/`0x83`/`0x84`), replacing UTF-8 SSE ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)). | `zap-proto.io/ws`, `zap-proto.io/web`, `/v1/ws` |
 
 The rest of the ZAP family (`zap-proto.io/zapd` router, `https://git.hanzo.ai/zap-proto/zap-spec`) are
 part of the same ecosystem. **Note the namespace:** the ZAP *transport and
@@ -271,6 +271,68 @@ new dependency that imports `google.golang.org/grpc` first-party, or a
 "convenient" gRPC client added to a service — fails the gate deterministically,
 where a human reviewer might miss it in a large diff.
 
+### 6. Same machine is a unix socket, not a network hop
+
+Cloud is one binary running plugins. When two of them sit on the same machine — which is
+the normal case, not the exception — a TCP hop to localhost is pure overhead: a syscall
+path, a checksum, a port, and a loopback round trip to reach a process sharing the same
+kernel.
+
+**ZAP over a unix socket is the PREFERRED transport for any plugin-to-plugin call inside
+cloud.** Network ZAP remains correct where the peer is genuinely on another machine.
+
+The rule, in order:
+
+1. **Same process** — a direct call. No transport at all.
+2. **Same machine** (plugin↔plugin, sidecar↔host) — **ZAP over UDS**.
+3. **Different machine** — ZAP over the network.
+
+A socket path is also an authorization boundary: filesystem permissions gate who may
+connect, with no port to scan and no interface to accidentally bind. A service reachable
+only through a socket in its own namespace cannot be reached from another pod at all.
+
+**Shipped:** `cloud/rpc.go` — the internal plane over `net.Listen("unix", path)` with a
+200ms dial probe to detect a live peer before binding, and `dial.go`/`serve.go` moving
+callers onto it (branch `feat/zap-uds-internal-plane`).
+
+**What UDS cannot do, so it is not claimed:** a per-node DaemonSet reading
+`/var/log/pods` does not share a filesystem namespace with a central service. That path
+stays network ZAP unless the reader becomes co-located with its consumer. UDS is chosen
+because processes are co-located; it never makes them so.
+
+### 7. Final Wire Convergence: Pure Native Binary PQ ZAP and Binary WS
+
+Wire elimination extends beyond `google.golang.org/grpc` to every residual RPC,
+coordination, shim, and text-streaming transport across the entire Hanzo stack.
+
+**Eliminated transports (zero permitted occurrences across the stack):**
+
+- `gRPC` (HTTP/2 + protobuf RPC)
+- `ttrpc` (container/runtime RPC shim)
+- `kine.sock` (gRPC/protobuf storage adapter for `k3s`)
+- `ZooKeeper` and `NuRaft` (external coordination and Raft RPC stacks)
+- `zap-proto.io/http` (transitional HTTP-over-ZAP envelope)
+- `zap-stream/1` (legacy ALPN stream negotiation)
+- UTF-8 Server-Sent Events (`text/event-stream` SSE) at the browser/client edge
+
+**Converged stack scope (22 subsystems):**
+
+`node`, `vm`, `k3s`, `datastore`, `sql`, `orm`, `kv`, `s3`, `cloud`, `ai`,
+`engine`, `git`, `ingress`, `dmz`, `gateway`, `base`, `iam`, `tasks`, `cli`,
+`mcp`, `zip`, and `dns`.
+
+**Single canonical wire contract ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)):**
+
+1. **Internal wire**: Pure Native Binary PQ ZAP (`[be32 len][ZAP\0 v2]`) using
+   **`0x82` (`OpRequest`)**, **`0x83` (`OpResponse`)**, and **`0x84`
+   (`StreamFrame`)** with compact binary `[u16]` KV headers over Strict Pure-PQ
+   TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) and empty ALPN (**`NextProtos: nil`**).
+   No `zap-proto.io/http` wrapper, no `zap-stream/1` ALPN, and no classical or
+   hybrid TLS fallback.
+2. **Browser and client streaming edge**: **`/v1/ws`** carrying RFC 6455
+   **`BinaryMessage`** frames wrapping raw ZAP frames directly, replacing UTF-8
+   SSE re-serialization end-to-end.
+
 ## Residual & Conformance
 
 **Enforceable gate: PASS.** First-party `google.golang.org/grpc` imports across
@@ -347,41 +409,15 @@ As of December 2026, Hanzo Cloud and its entire stateful and stateless control/d
 - [HIP-0114: ZAP — Inter-VM Cognitive Transport for Thinking Chains](./hip-0114-zap-inter-vm-cognitive-transport.md) — ZAP as the inter-VM transport; "ZAP transports; proofs commit; receipts settle; VMs execute."
 - [HIP-0409: KMS CRD](./hip-0409-kms-crd.md) — Cloud HSM auto-unseal and fail-closed KMS grant enforcement over Pure-PQ ZAP.
 - [HIP-0413: MPC CRD](./hip-0413-mpc-crd.md) — Pure-PQ ZAP-HTTP (`:9802`), NetworkPolicy isolation, and per-node HSM backing.
+- [HIP-1341: Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) — Per-org `ML-DSA-87` Name-Constrained Root CAs and Strict Pure-PQ TLS 1.3 profile.
+- [HIP-1512: Pure Native Binary PQ ZAP and Binary WebSocket Transport](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) — Normative wire layout (`0x82`/`0x83`/`0x84`, `NextProtos: nil`), unified `:9182` multiplexer, in-process `k3s` `storage.Interface` + `WatchHub`, and `/v1/ws` Binary WebSocket.
+- [HIP-1513: RNS Cryptographic Discovery and Federated Zero-Trust DNS](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) — Multi-transport cryptographic discovery and `.zt` DNS resolution over `:9182` (`0x55`/`0x56`).
 - [HIP-1509: Sovereign Multi-Cloud & Hardware Post-Quantum HSM Standard for Hanzo Cloud](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md) — Multi-cloud + local M-of-N HSM custody and delegation rules (adopts Lux `LP-7410` & `LP-7420`; aligned with Zoo `ZIP-0822`).
-- [HIP-1510: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) — 3-Tier `ML-DSA-65` PKI and 24h SPIFFE workload certificates for `zap-stream/1` (adopts Lux `LP-7430`; aligned with Zoo `ZIP-0823`).
-- `zap-proto.io/{go,zip,http,ws,web,zapd}` (`https://git.hanzo.ai/zap-proto/*`, including `zap-spec`) — the ZAP transport and framework ecosystem.
+- [HIP-1510: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) — 3-Tier `ML-DSA-65` PKI and 24h SPIFFE workload certificates for Pure-PQ ZAP (adopts Lux `LP-7430`; aligned with Zoo `ZIP-0823`).
+- `zap-proto.io/{go,zip,ws,web,zapd}` (`https://git.hanzo.ai/zap-proto/*`, including `zap-spec`) — the ZAP transport and framework ecosystem.
 - `zap-proto.io/protobuf` & `zap-proto.io/protobuf/grpcbridge` (`https://git.hanzo.ai/zap-proto/protobuf`; backward-compatible alias `zap-proto.io/zap2pb`) — the single sanctioned external protobuf wire and bidirectional gRPC↔ZAP boundary adaptor.
 - `zap-proto.io/pb2zap` (`https://git.hanzo.ai/zap-proto/pb2zap`) — the mechanical CLI conversion tool for `.proto`/Go AST protobuf→ZAP migration.
 - OpenTelemetry OTLP specification — the span payload format ZAP carries unchanged (transport-substituted, not payload-modified).
-
-### 6. Same machine is a unix socket, not a network hop
-
-Cloud is one binary running plugins. When two of them sit on the same machine — which is
-the normal case, not the exception — a TCP hop to localhost is pure overhead: a syscall
-path, a checksum, a port, and a loopback round trip to reach a process sharing the same
-kernel.
-
-**ZAP over a unix socket is the PREFERRED transport for any plugin-to-plugin call inside
-cloud.** Network ZAP remains correct where the peer is genuinely on another machine.
-
-The rule, in order:
-
-1. **Same process** — a direct call. No transport at all.
-2. **Same machine** (plugin↔plugin, sidecar↔host) — **ZAP over UDS**.
-3. **Different machine** — ZAP over the network.
-
-A socket path is also an authorization boundary: filesystem permissions gate who may
-connect, with no port to scan and no interface to accidentally bind. A service reachable
-only through a socket in its own namespace cannot be reached from another pod at all.
-
-**Shipped:** `cloud/rpc.go` — the internal plane over `net.Listen("unix", path)` with a
-200ms dial probe to detect a live peer before binding, and `dial.go`/`serve.go` moving
-callers onto it (branch `feat/zap-uds-internal-plane`).
-
-**What UDS cannot do, so it is not claimed:** a per-node DaemonSet reading
-`/var/log/pods` does not share a filesystem namespace with a central service. That path
-stays network ZAP unless the reader becomes co-located with its consumer. UDS is chosen
-because processes are co-located; it never makes them so.
 - Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
 - Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)
 

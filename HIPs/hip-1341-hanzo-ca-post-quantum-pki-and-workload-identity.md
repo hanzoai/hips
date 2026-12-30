@@ -84,22 +84,25 @@ The system decomposes into six independent, composable layers:
 
 ### 2. Post-Quantum Cryptography (PQC) Standard
 
-Per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), Hanzo CA enforces a strict **Two-Tier Post-Quantum Cryptography Standard** with NIST prime-field curves (`P-256`, `P-384`, `P-521`) and `TLS 1.2` banned across both tiers:
+Per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) and [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md), Hanzo CA enforces a strict **Two-Tier Post-Quantum Cryptography Standard** with NIST prime-field curves (`P-256`, `P-384`, `P-521`) and `TLS 1.2` banned across both tiers:
 
-- **Tier 1 — Internal Infrastructure, ZAP, Quasar HA & Mesh mTLS (100% Pure-PQ)**:
-  - **Key Encapsulation**: Pure FIPS 203 `MLKEM1024` over `TLS 1.3` (`zap-proto.io/go@v1.9.7+` `VerifyPurePQTLSState`).
-  - **Digital Signatures & Certificates**: Pure FIPS 204 `ML-DSA-65` and `ML-DSA-87` (`x509.MLDSA`, `MLDSA65` / `MLDSA87`) for Root CA, Intermediate CA, workload mTLS leaf certificates, and CSR signing (with FIPS 205 `SLH-DSA` optionally permitted for offline cold roots).
-  - **Banned internally**: `P-256`, `P-384`, `P-521`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `ECDSA`, `RSA`, `Ed25519`, `X25519`-only, `X25519MLKEM768`, and `TLS 1.2` or earlier MUST NOT be negotiated or issued for internal links.
+- **Tier 1 — Internal Infrastructure, ZAP, Quasar HA & Mesh mTLS (100% Strict Pure-PQ)**:
+  - **Key Encapsulation**: Pure FIPS 203 `ML-KEM-1024` (`MLKEM1024`) over `TLS 1.3` with empty ALPN (`NextProtos: nil`, `zap-proto.io/go@v1.9.7+` `VerifyPurePQTLSState`).
+  - **Digital Signatures & Certificates**: Pure FIPS 204 `ML-DSA` (`ML-DSA-87` for per-org Root CAs; `ML-DSA-65` for intermediate issuing CAs, workload mTLS leaf certificates, and CSR signing), with FIPS 205 `SLH-DSA` (SPHINCS+) optionally permitted for offline archive signing and cold roots.
+  - **Banned internally**: `P-256`, `P-384`, `P-521`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`, `ECDSA`, `RSA`, `Ed25519`, `X25519`-only, `X25519MLKEM768`, X-Wing, classical-PQ hybrid modes, and `TLS 1.2` or earlier MUST NOT be negotiated or issued for internal PQ ZAP links.
 - **Tier 2 — External Public Internet Edge**:
-  - **Key Encapsulation & TLS**: `TLS 1.3` minimum with `X25519MLKEM768` or `MLKEM1024` only — zero `P-256` (including `SecP256r1MLKEM768`) and zero `TLS 1.2` fallback.
+  - **Key Encapsulation & TLS**: `TLS 1.3` minimum with `X25519MLKEM768` or `MLKEM1024` only — zero `P-256` (including `SecP256r1MLKEM768`) and zero `TLS 1.2` fallback; classical browser-compatible certificates remain isolated strictly to public external ingress edges.
 - **Hardware Integration**: The provider layer MUST interface with PKCS#11 HSMs,
-  cloud KMS (AWS/GCP), and Lux Quantum Core silicon attestation roots.
+  Hanzo KMS, and Lux Quantum Core silicon attestation roots.
 
 ### 3. ZAP Wire & zip Integration
 
-Hanzo CA MUST expose its service interface via `zip.App` (HIP-0122):
-- **Primary Transport**: ZAP zero-copy binary RPC over TCP/Unix sockets (`:9653`).
-- **Edge Transport**: HTTP/JSON via fasthttp on `:8080`.
+Hanzo CA MUST expose its service interface via `zip.App` ([HIP-0122](./hip-0122-zip-zap-native-application-server.md)):
+- **Primary Transport**: Pure Native Binary PQ ZAP (`0x82` `OpRequest`, `0x83`
+  `OpResponse`, `0x84` `StreamFrame`, `NextProtos: nil`) over TCP (`:9653` /
+  multiplexed `:9182`) and Unix sockets ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
+- **Edge Transport**: HTTP/JSON via fasthttp on `:8080` and native Binary
+  WebSocket at `/v1/ws` when explicitly enabled at the edge.
 - **Agent Door**: Native Model Context Protocol (MCP) tool door at `/mcp` and
   socket door, allowing AI agents to issue certificates, query revocation status,
   and inspect trust bundles programmatically.
@@ -125,6 +128,84 @@ Hanzo CA MUST support binding directly to a Hanzo ZT network identity:
   controller or intermediate issuing endpoints.
 - Hanzo ZT controllers bootstrap their own authority certificates from Hanzo CA.
 
+### 5. Per-Org Name-Constrained PQ Root CA Federation
+
+Multi-brand deployments MUST NOT share a single unconstrained Root CA. Hanzo CA
+federates trust across sovereign organizations using independent, strictly
+name-constrained Post-Quantum Root CAs:
+
+#### 5.1 One `ML-DSA-87` Root CA per Sovereign Brand
+
+Each sovereign brand owns a dedicated offline-backed FIPS 204 **`ML-DSA-87`**
+Root CA carrying a `critical` RFC 5280 §4.2.1.10 X.509 `NameConstraints`
+extension restricting `permittedSubtrees` to that brand's exact DNS namespaces:
+
+| Sovereign Brand | Root CA Algorithm | Permitted DNS Name Constraints (`permitted;DNS:...`) | Federated Service Zones |
+| :--- | :--- | :--- | :--- |
+| **Hanzo** | `ML-DSA-87` | `permitted;DNS:.hanzo.zt`, `permitted;DNS:hanzo-pq-zap.internal` | `*.hanzo.zt`, `hanzo-pq-zap.internal` |
+| **Lux** | `ML-DSA-87` | `permitted;DNS:.lux.zt`, `permitted;DNS:lux-pq-zap.internal` | `*.lux.zt`, `lux-pq-zap.internal` |
+| **Zoo** | `ML-DSA-87` | `permitted;DNS:.zoo.zt`, `permitted;DNS:zoo-pq-zap.internal` | `*.zoo.zt`, `zoo-pq-zap.internal` |
+
+Normative isolation guarantees:
+
+1. **Zero Brand Bleed**: Every intermediate issuing CA inherits its parent Root
+   CA's `permitted;DNS:...` constraints. A verifier enforcing RFC 5280 Name
+   Constraints mathematically rejects any certificate issued by one brand's CA
+   that asserts a DNS SAN outside its permitted subtrees.
+2. **Zero Cross-Org Spoofing**: Compromise of an intermediate CA in one brand
+   cannot forge certificates for any peer brand's `.zt` or `-pq-zap.internal`
+   identities.
+3. **Isolated Revocation**: Each sovereign brand maintains independent CRL/OCSP
+   endpoints and root rotation lifecycles; revoking or rotating one brand's CA
+   has zero blast radius on sibling brands.
+
+#### 5.2 Single Strict Pure-PQ TLS 1.3 Profile
+
+All internal PQ ZAP mTLS handshakes MUST conform to one uniform profile:
+
+- **Key Exchange**: Pure FIPS 203 **`ML-KEM-1024`** only.
+- **Certificate Chain**: FIPS 204 **`ML-DSA-65`** leaf certificates signed by
+  **`ML-DSA-65`** intermediate CAs chained to the brand's **`ML-DSA-87`** Root
+  CA.
+- **ALPN**: Empty ALPN (**`NextProtos: nil`**). Protocol negotiation occurs
+  solely via the binary ZAP frame header (`[be32 len][ZAP\0 v2]`) immediately
+  after handshake completion ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
+- **Unconditional Classical & Hybrid Ban**: Implementations MUST reject NIST
+  P-256, P-384, RSA, ECDSA, Ed25519, X25519, and any hybrid cipher or signature
+  construction on internal PQ ZAP listeners and dialers. No downgrade flag or
+  per-node classical fallback is permitted.
+
+#### 5.3 Automated 24-Hour Short-Lived Issuance Over Pure Native Binary PQ ZAP
+
+Static pre-provisioned `hanzo-pq-zap-tls` certificate bundles are eliminated in
+favor of continuous automated issuance via `hanzoai/ca` (and `hanzoai/kubeca`
+for cluster workloads):
+
+- Leaf `ML-DSA-65` certificates MUST be issued with a **24-hour maximum TTL**
+  and renewed proactively at or before 16 hours (two-thirds lifetime).
+- Certificate signing requests, renewals, and trust-bundle refreshes MUST travel
+  exclusively over **Pure Native Binary PQ ZAP** (`0x82` `OpRequest`, `0x83`
+  `OpResponse`, `0x84` `StreamFrame` per [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
+- Nodes hot-swap rotated keypairs and chains atomically in memory without
+  terminating active `:9182` or `:9653` multiplexed ZAP connections.
+
+#### 5.4 Permissionless RNS Peer Isolation
+
+External or permissionless nodes participating in the RNS cryptographic
+discovery mesh ([HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md))
+without an organization CA enrollment operate under a strictly isolated trust
+model:
+
+- A permissionless peer is authenticated solely by pinning its 128-bit
+  cryptographic destination hash:
+  `DestHash = SHA-256(ML-DSA-65 pubkey)[..16]` under `<dest_hash>.rns.zt`.
+- Permissionless RNS peers MUST NEVER be chained to, cross-signed by, or granted
+  implicit trust from any internal organization Root CA (`*.hanzo.zt`,
+  `*.lux.zt`, `*.zoo.zt`).
+- Internal control-plane endpoints gated by an organization Root CA MUST reject
+  RNS-pinned peers that lack a valid name-constrained organization certificate
+  chain.
+
 ## Rationale
 
 Unifying all certificate management under **Hanzo CA** (`hanzoai/ca`) and dropping
@@ -143,12 +224,17 @@ the public internet.
 2. **Short-Lived Workloads**: Workload certificates issued by Hanzo KubeCA MUST
    default to a maximum 24-hour validity period, eliminating the need for complex
    online revocation checks for compromised ephemeral pods.
-3. **Strict Pure-PQ Internal Enforcement**: Internal cluster mTLS, ZAP links, and
-   Quasar HA voters MUST fail closed (`ErrPurePQRequired`) on any non-`MLKEM1024`
-   or classical (`P-256`, `ECDSA`, `RSA`, `Ed25519`, `TLS 1.2`) handshake per
-   [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md).
+3. **Strict Pure-PQ Enforcement & Isolation**: Internal cluster mTLS, PQ ZAP
+   links, and Quasar HA voters MUST enforce `ML-KEM-1024` +
+   `ML-DSA-65`/`ML-DSA-87` with `NextProtos: nil` and MUST fail closed
+   (`ErrPurePQRequired`) on any non-`MLKEM1024`, classical (`P-256`, `ECDSA`,
+   `RSA`, `Ed25519`, `TLS 1.2`), or hybrid handshake per
+   [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)
+   and [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md).
    `X25519MLKEM768` over `TLS 1.3` is confined strictly to the external public
-   internet edge.
+   internet edge. Name-constrained per-org Root CAs prevent cross-brand
+   impersonation, while permissionless `<dest_hash>.rns.zt` peers remain
+   strictly excluded from internal cluster CA trust stores.
 
 ## Acknowledgements & Upstream Inspiration
 
@@ -172,11 +258,12 @@ Phase 1: Rebranding & ZAP-Native Port (Q4 2026)
 ├── Land ZAP wire framing and zip adapter (PR #24, PR #625)
 └── Standardize compose.yml for "hanzo up" local orchestration
 
-Phase 2: Post-Quantum Cryptography & Hardware Roots (Q1 2027)
+Phase 2: Strict Pure-PQ Federation, Hardware Roots & Automated 24h Rotation (Q1 2027)
 ├── Upstream ML-DSA FIPS 204 parameters in Hanzo PKI (PR #568)
-├── Enforce Pure-PQ ML-DSA-65/87 X.509 certificates for all internal mTLS
-├── Integrate Lux Quantum Core / Lux Key hardware attestation
-└── Enforce Pure-PQ TLS 1.3 MLKEM1024 internally and X25519MLKEM768/MLKEM1024 at external edge (HIP-1486)
+├── Enforce ML-DSA-87 per-org Name-Constrained Root CAs (hanzo.zt, lux.zt, zoo.zt)
+├── Enforce Strict Pure-PQ TLS 1.3 (ML-KEM-1024 + ML-DSA-65, NextProtos: nil) internally and X25519MLKEM768/MLKEM1024 at external edge (HIP-1486, HIP-1512)
+├── Replace static hanzo-pq-zap-tls bundles with 24h automated ZAP (0x82/0x83/0x84) issuance
+└── Integrate Lux Quantum Core / Lux Key hardware attestation
 
 Phase 3: Hanzo ZT Dark Mesh Integration (Q2 2027)
 ├── Bind Hanzo CA endpoints exclusively to Hanzo ZT overlay fabric
@@ -191,14 +278,17 @@ Phase 4: Autonomous Agent Security & MCP Tooling (Q3 2027)
 
 ## References
 
-- HIP-0005 — Post-Quantum Security for AI Infrastructure
-- HIP-0114 — ZAP Protocol Specification
-- HIP-0119 — Hanzo Service Conventions
-- HIP-0122 — zip: The ZAP-Native Application Server Core
-- HIP-0134 — One Process, One Socket, One Identity
+- [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) — Post-Quantum Security for AI Infrastructure
+- [HIP-0114](./hip-0114-zap-inter-vm-cognitive-transport.md) — ZAP Protocol Specification
+- [HIP-0119](./hip-0119-hanzo-service-conventions.md) — Hanzo Service Conventions
+- [HIP-0122](./hip-0122-zip-zap-native-application-server.md) — zip: The ZAP-Native Application Server Core
+- [HIP-0134](./hip-0134-one-process-one-socket-one-identity.md) — One Process, One Socket, One Identity
+- [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) — Pure Native Binary PQ ZAP and Binary WebSocket Transport
+- [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) — RNS Cryptographic Discovery and Federated Zero-Trust DNS
 - [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard
 - NIST FIPS 203 — Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)
 - NIST FIPS 204 — Module-Lattice-Based Digital Signature Standard (ML-DSA)
+- RFC 5280 §4.2.1.10 — X.509 Name Constraints
 - Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright

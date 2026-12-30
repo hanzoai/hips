@@ -48,8 +48,10 @@ app.Listen("http://:8080")           // HTTP only (edge/interop shape)
 ```
 
 - `DefaultScheme = "zap"`: the path of least resistance is ZAP-native.
-  ZAP is the primary wire (TLS 1.3 + post-quantum; the gRPC
-  replacement per HIP-0120); HTTP is the interop/edge secondary.
+  ZAP is the primary wire (Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`,
+  `NextProtos: nil`; the gRPC replacement per HIP-0120 and
+  [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)); HTTP is
+  the interop/edge secondary.
 - `RegisterTransport(scheme, fn)` is the ONLY extension point: a
   `TransportFunc` builds a `Server{ListenAndServe, Close}` for an
   address. New protocols never change the `Listen` API — this mirrors
@@ -57,8 +59,10 @@ app.Listen("http://:8080")           // HTTP only (edge/interop shape)
   `ListenTCP`/`ListenUDP` method explosion.
 - Same handler tree, same middleware, same auth, same error handling
   over every transport. Routes ARE the surface; there is no
-  per-transport wiring. Streaming responses ride ZAP through the same
-  framework path (`zap-proto/http` v0.2.0+).
+  per-transport wiring. Streaming responses ride Pure Native Binary PQ ZAP
+  (`0x82` `OpRequest`, `0x83` `OpResponse`, `0x84` `StreamFrame`) internally
+  and `/v1/ws` (`BinaryMessage`) at the browser/client edge, replacing legacy
+  `zap-proto.io/http`, `zap-stream/1`, and UTF-8 SSE.
 
 ### The app surface — routes, groups, mounts, modules
 
@@ -144,6 +148,29 @@ as a mount against a `zip.App` (the HIP-0106 `Mount(app, deps)`
 contract). A service that spins up its own parallel framework — or
 adds a second server core — is nonconformant.
 
+### Final wire convergence: Pure Native Binary PQ ZAP and `/v1/ws`
+
+`zip.App` terminates the single converged binary wire specified in
+[HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md), completing
+the stack-wide elimination of `gRPC`, `ttrpc`, `kine.sock`,
+`ZooKeeper`/`NuRaft`, `zap-proto.io/http`, and `zap-stream/1` across `node`,
+`vm`, `k3s`, `datastore`, `sql`, `orm`, `kv`, `s3`, `cloud`, `ai`, `engine`,
+`git`, `ingress`, `dmz`, `gateway`, `base`, `iam`, `tasks`, `cli`, `mcp`,
+`zip`, and `dns`:
+
+- **Canonical binary RPC wire**: Every `zip.App` ZAP listener (`:9653`,
+  multiplexed `:9182`, or UDS) speaks `[be32 len][ZAP\0 v2]` using **`0x82`
+  (`OpRequest`)**, **`0x83` (`OpResponse`)**, and **`0x84` (`StreamFrame`)**
+  with compact binary `[u16]` KV headers over Strict Pure-PQ TLS 1.3
+  (`ML-KEM-1024` + `ML-DSA-65`) and empty ALPN (**`NextProtos: nil`**).
+  Transitional `zap-proto.io/http` envelopes and `zap-stream/1` ALPN
+  negotiation are retired.
+- **Canonical browser and client streaming edge (`/v1/ws`)**: Long-lived
+  streams exposed to browsers, CLIs, and external clients ride **`/v1/ws`**
+  using RFC 6455 **`BinaryMessage`** carrying raw ZAP frames (`0x82`/`0x83`/
+  `0x84`) directly, replacing UTF-8 SSE (`text/event-stream`) re-serialization
+  at the edge.
+
 ## Rationale
 
 **Why a framework HIP at all.** Because the 76:1 measurement is the
@@ -207,6 +234,14 @@ module path forward.
 - HIP-0106 — Hanzo Plugin & VM Model (the shapes mounted on this core)
 - HIP-0120 — ZAP-Native Transport & gRPC Elimination (the permitted
   protocol set)
+- [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) —
+  Hanzo CA: Per-Org Name-Constrained PQ Root CA Federation & Strict Pure-PQ TLS
+  1.3
+- [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) — Pure
+  Native Binary PQ ZAP and Binary WebSocket Transport (`0x82`/`0x83`/`0x84`,
+  `NextProtos: nil`, `/v1/ws`)
+- [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) —
+  RNS Cryptographic Discovery and Federated Zero-Trust DNS
 - `~/work/zap/zip` — reference implementation (`transport.go`,
   `adapt.go`, `ctx.go`, `closers.go`, `mcp.go`, `typed.go`)
 - `hanzoai/cloud` — `serve.go`, `subsystems/subsystems.go`,

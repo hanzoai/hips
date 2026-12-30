@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 154 | 64 | 3 | 186 |
-| C++ | 1 | 4 | 0 | 402 |
-| Rust | 14 | 49 | 1 | 343 |
+| Go | 154 | 64 | 3 | 188 |
+| C++ | 1 | 4 | 0 | 404 |
+| Rust | 14 | 49 | 1 | 345 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -453,6 +453,8 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1507](./HIPs/hip-1507-rootless-zero-duplication-cloud-infrastructure-standard.md) | Rootless, Zero-Duplication Cloud Infrastructure Stan... | Standards Track | Infrastructure | Draft | partial | - | partial |
 | [HIP-1508](./HIPs/hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md) | Editorial Publication Gate, Autonomous Science Fleet... | Standards Track | Platform | Draft | partial | - | partial |
 | [HIP-1509](./HIPs/hip-1509-worker-bee-isolation-two-plane-trust-split.md) | Worker-Bee Isolation and Two-Plane Trust Split (Plan... | Standards Track | Infrastructure | Draft | shipped | - | partial |
+| [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | Pure Native Binary PQ ZAP and Binary WebSocket Trans... | Standards Track | Core | Draft | - | - | - |
+| [HIP-1513](./HIPs/hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) | RNS Cryptographic Discovery and Federated Zero-Trust... | Standards Track | Infrastructure | Draft | - | - | - |
 
 ## HIP Process
 
