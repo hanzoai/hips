@@ -27,7 +27,7 @@ single canonical PQ account format across Hanzo, Lux, and Zoo.
 
 ## Specification
 
-The canonical reference is `luxfi/consensus/protocol/auth/account_id.go`,
+The canonical reference is `lux.network/consensus/protocol/auth/account_id.go`,
 `DeriveAccountID`. Key fields:
 
 ```
@@ -112,12 +112,12 @@ will run a permissive profile (0x02) for transition operators.
 ## Reference implementation
 
 - Account derivation and KAT vectors:
-  `luxfi/consensus/protocol/auth/account.go`, `luxfi/crypto/mldsa`,
-  `luxfi/crypto/mldsa/testdata/account_v1.json`.
+  `lux.network/consensus/protocol/auth/account.go`, `lux.network/crypto/mldsa`,
+  `lux.network/crypto/mldsa/testdata/account_v1.json`.
 - EIP-2718 `0x50` transaction envelope and golden test vector
   (verified byte-identical across all three runtimes):
   - Rust: `hanzoai/node`
-  - Go: `luxfi/evm`
+  - Go: `luxdao/evm`
   - C++: `lux-cpp/cevm`
 
 ## Security considerations
@@ -144,8 +144,8 @@ the single primitive.
 - NIST FIPS 205 — SLH-DSA primitive.
 - NIST FIPS 202 + SP 800-185 — SHA-3 / cSHAKE / KMAC / TupleHash.
 - NIST SP 800-57 — Key Management.
-- `luxfi/consensus/config/profiles.go` — canonical profile pin.
-- `luxfi/consensus/protocol/auth/` — canonical Go surface.
+- `lux.network/consensus/config/profiles.go` — canonical profile pin.
+- `lux.network/consensus/protocol/auth/` — canonical Go surface.
 
 ## Copyright
 
