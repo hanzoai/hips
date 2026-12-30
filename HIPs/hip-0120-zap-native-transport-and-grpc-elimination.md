@@ -316,11 +316,39 @@ which is a Hanzo gRPC conversation:
 Until then, the standard's conformance is measured where it is real and
 enforceable: **zero first-party gRPC imports.**
 
+## 2026-12 Production Implementation & Security Invariants
+
+As of December 2026, Hanzo Cloud and its entire stateful and stateless control/data plane have completed the cutover to **100% Pure-PQ Binary ZAP (`ML-KEM-1024` + `ML-DSA-65`)** with **zero plaintext internal ports** and **zero gRPC or `ttrpc` inter-service wires**.
+
+### Production Cutover Invariants
+
+1. **`CLOUD_ZAP_ONLY=true` Mandatory Enforcement:** Production `hanzoai/cloud` deployments MUST set `CLOUD_ZAP_ONLY=true`. In ZAP-only mode, `cloud` refuses to bind legacy plaintext internal HTTP listeners and serves all internal traffic exclusively over Pure-PQ mTLS 1.3 `zap-stream/1` (`:9653`).
+2. **Pure-PQ mTLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) Across All Services:** All inter-service and edge-to-origin connections MUST negotiate TLS 1.3 with pure post-quantum key exchange (`ML-KEM-1024`, FIPS 203; classical-only and downgrade handshakes MUST fail closed) and pure `ML-DSA-65` (FIPS 204) mutual certificate authentication backed by the 3-Tier Pure-PQ Internal Network PKI ([HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)).
+3. **Zero Plaintext Internal Ports:** No production pod inside the cluster network MAY expose unencrypted HTTP, raw Redis/RESP, unencrypted PostgreSQL wire, raw ClickHouse HTTP, plaintext S3, plaintext Git RPC, gRPC, or `ttrpc` on cluster-reachable interfaces. External HTTPS/WSS/WebTransport terminates strictly at `hanzoai/ingress` / `hanzoai/edge` and traverses internal hops exclusively over Pure-PQ `zap-stream/1`.
+
+### Canonical Production Pure-PQ ZAP Service Port Matrix
+
+| Service / Subsystem | Canonical Repo | Pure-PQ ZAP Port(s) | Wire Profile & Security Invariants |
+|---|---|---|---|
+| **Cloud Core** | `hanzoai/cloud` | `:9653` | `CLOUD_ZAP_ONLY=true`; Pure-PQ mTLS 1.3 `zap-stream/1` (`ML-KEM-1024` + `ML-DSA-65`); UDS for co-resident plugins (§6) |
+| **MPC Custody & KMS Unseal** | `luxfi/mpc` | `:9653`, `:9801`, `:9802` | `:9653` `mpcrek` KMS unseal ZAP; `:9801` Safe/Vault/Wallet binary ZAP + Quasar HA (`HANZO_ZAP_REQUIRE_PQ=true`); `:9802` Pure-PQ ZAP-HTTP (`zap-stream/1`) for Dashboard UI & API. Edge NetworkPolicy strictly restricted to `:9802` (blocked from `:9653`/`:9801`) |
+| **SQL** | `hanzoai/sql` | `:9651`, `:9655` | `:9651` native binary SQL ZAP opcodes & `zap_fdw`; `:9655` Quasar HA / admin ZAP plane; OpenSSL 3.5+ strict `MLKEM1024`-only (hybrid `X25519MLKEM768` dropped) |
+| **KV** | `hanzoai/kv` | `:9653` | Native Pure-PQ mTLS 1.3 pure-binary ZAP & ZAP-only mode; constant-time ACL AUTH and `READONLY`/`NOREPLICAS` write fences in `zap_module` |
+| **Datastore** | `hanzoai/datastore` | `:9996` | Native Pure-PQ binary ZAP `ZapServer` (binary Native format default, preserved `DB::Exception` codes, mTLS CN session re-auth) |
+| **S3 Object Storage** | `hanzoai/s3` | Pure-PQ ZAP | Binary ZAP object plane with zero plaintext internal HTTP S3 listener |
+| **Git / Factory** | `hanzoai/git` | Pure-PQ ZAP | 100% Pure-PQ binary ZAP upstreams across SQL, KV, S3, and ingress |
+| **Observability** | `hanzoai/o11y` | `:4319` | OTLP-over-ZAP (`zaptrace` / `zapreceiver`) over Pure-PQ mTLS; plaintext `:4317`/`:4318` retired internally |
+| **Rootless MicroVM Runtime** | `hanzoai/vm` | Pure-PQ ZAP / UDS | Least-privilege rootless `userns` workloads inside KVM microVMs; legacy `ttrpc` / containerd shims eliminated |
+
 ## References
 
 - [HIP-0106: The Hanzo Plugin Contract](./hip-0106-hanzo-plugin-contract.md) — ZAP as the inter-subsystem contract; the canonical Hanzo Go stack; the "no `.capnp` in Hanzo-authored source" policy.
 - HIP-0112: Cloud Topology — `ingress → gateway → services`; the external edge where HTTP/WS terminate and identity headers are minted.
 - [HIP-0114: ZAP — Inter-VM Cognitive Transport for Thinking Chains](./hip-0114-zap-inter-vm-cognitive-transport.md) — ZAP as the inter-VM transport; "ZAP transports; proofs commit; receipts settle; VMs execute."
+- [HIP-0409: KMS CRD](./hip-0409-kms-crd.md) — Cloud HSM auto-unseal and fail-closed KMS grant enforcement over Pure-PQ ZAP.
+- [HIP-0413: MPC CRD](./hip-0413-mpc-crd.md) — Pure-PQ ZAP-HTTP (`:9802`), NetworkPolicy isolation, and per-node HSM backing.
+- [HIP-1509: Sovereign Multi-Cloud & Hardware Post-Quantum HSM Standard for Hanzo Cloud](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md) — Multi-cloud + local M-of-N HSM custody and delegation rules (adopts Lux `LP-7410` & `LP-7420`; aligned with Zoo `ZIP-0822`).
+- [HIP-1510: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) — 3-Tier `ML-DSA-65` PKI and 24h SPIFFE workload certificates for `zap-stream/1` (adopts Lux `LP-7430`; aligned with Zoo `ZIP-0823`).
 - `zap-proto.io/{go,zip,http,ws,web,zapd}` (`https://git.hanzo.ai/zap-proto/*`, including `zap-spec`) — the ZAP transport and framework ecosystem.
 - `zap-proto.io/protobuf` & `zap-proto.io/protobuf/grpcbridge` (`https://git.hanzo.ai/zap-proto/protobuf`; backward-compatible alias `zap-proto.io/zap2pb`) — the single sanctioned external protobuf wire and bidirectional gRPC↔ZAP boundary adaptor.
 - `zap-proto.io/pb2zap` (`https://git.hanzo.ai/zap-proto/pb2zap`) — the mechanical CLI conversion tool for `.proto`/Go AST protobuf→ZAP migration.
