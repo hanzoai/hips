@@ -2356,15 +2356,15 @@
       "license": "Apache-2.0; MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "https://forge.hanzo.ai",
+      "live_route": "https://factory.hanzo.ai",
       "beta": {
         "eligible": false
       },
       "verification": {
-        "surface": "forge.hanzo.ai",
+        "surface": "factory.hanzo.ai",
         "source_repo": "hanzoai/git",
         "source_commit": "42ddef93637963c24cc3bf2e1685607c5fcab4fb",
-        "entry_point": "https://forge.hanzo.ai (Hanzo Forge SSR git hosting, code review, packages, and CI/CD; /explore/repos 200; /v1/git/health 200 ok; also https://git.hanzo.ai)"
+        "entry_point": "https://factory.hanzo.ai (Hanzo Factory SSR git hosting, code review, packages, and CI/CD; /explore/repos 200; /v1/git/health 200 ok; also https://git.hanzo.ai)"
       },
       "presentation": {
         "tagline": "Every change. Every possibility.",
