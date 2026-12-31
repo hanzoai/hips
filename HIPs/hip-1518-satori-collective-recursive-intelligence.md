@@ -1,286 +1,189 @@
 ---
 hip: 1518
-title: "Satori Collective Recursive Intelligence, Witness-Augmented Geometric Representation, and Safe Evolution Standard"
+title: "Satori Collective Recursive Intelligence — Hanzo RSI Harness, Pure-Rust Research Operators, and Cloud Research Plane"
 author: "Antje Worring (CEO, Hanzo AI, Inc.), Zach Kelling (Founding CTO, Hanzo AI, Inc.), Hanzo AI Research & Zoo Labs Foundation"
 type: Standards Track
 category: Core
 status: Draft
-implementation-rust: none
+implementation-rust: partial
 created: 2026-12-31
-requires: HIP-0129, HIP-0311, HIP-0369, HIP-0511, HIP-1332, HIP-1403, HIP-1478, HIP-1488, HIP-1489, HIP-1491, HIP-1492, HIP-1493, HIP-1494, HIP-1495
+requires: HIP-0129, HIP-0311, HIP-0369, HIP-0511, HIP-1332, HIP-1403, HIP-1478, HIP-1488, HIP-1489, HIP-1491, HIP-1492, HIP-1493, HIP-1494, HIP-1495, HIP-1508
 ---
 
-# HIP-1518: Satori Collective Recursive Intelligence, Witness-Augmented Geometric Representation, and Safe Evolution Standard
+# HIP-1518: Satori Collective Recursive Intelligence — Hanzo RSI Harness, Pure-Rust Research Operators, and Cloud Research Plane
 
 > **Canonical Governance Metadata**
 > - **Standards Identifier:** `HIP-1518` (Hanzo Improvement Proposal)
 > - **Executive Leadership:** **Antje Worring** (CEO, Hanzo AI, Inc.) · **Zach Kelling** (Founding CTO, Hanzo AI, Inc.)
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
-> - **Open Research Governance:** Zoo Labs Foundation (`https://zips.zoo.ngo`)
-> - **Companion Standards:** [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (`proofs.hanzo.ai`, Federated Witness Assembly, Hanzo Bench Mathematical Suites) · `ZIP-0903` (Zoo Open Mathematical Commons & Distributed Horn Research)
+> - **Open Mathematical Commons:** Zoo Labs Foundation (`https://zips.zoo.ngo`, `ZIP-0903..0909`)
+> - **Companion Hanzo Infrastructure Standards:** [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (`proofs.hanzo.ai` Multi-Prover CI & Kai Acceptance Boundary) · [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (Witnessed ML Engine & Five-Family Model Runtime) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (Hanzo Bench Verification Suites & Science Ledger Receipts)
 
 ## Abstract
 
-This specification defines the mathematical, algorithmic, memory, and safety-governance standard for the **Zen 8 / Satori Collective Recursive Intelligence (CRI)** research program. It addresses one central falsifiable research question: *can an intelligent system evolve its own representational substrate while preserving knowledge, semantic coherence, and formally specified safety invariants, using constructive witnesses to account for information that would otherwise be lost?*
+This specification defines the **Hanzo Recursive Self-Improvement (RSI) harness, pure-Rust mathematical research operator plane (`gen satori`), Pareto frontier tracker, and Hanzo Cloud research endpoints** for the **Zen 8 / Satori Collective Recursive Intelligence (CRI)** program.
 
-Building on the ten-pillar cognitive stack ([HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md)), Satori-1 recursive latent architecture ([HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)), Mugen bounded multi-timescale evolution ([HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md)), Nio deterministic policy guards ([HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)), Kai discrete decision intelligence ([HIP-1332](./hip-1332-kai-the-decision-model.md)), and HMEM post-quantum provenance memory ([HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md), [HIP-1493](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md)), HIP-1518 specifies six normative research and engineering layers:
+HIP-1518 establishes a strict architectural boundary between **open mathematical primitives** and **Hanzo ML/Cloud execution infrastructure**:
 
-1. **Mathematical Foundations (§1 — Phase I):** Formalization of the Semantic Universe $\mathcal{L}$, candidate Target Geometric Universes $\mathcal{G}_0, \ldots, \mathcal{G}_n$ (Clifford, conformal geometric, exterior, Cayley–Dickson, simplicial, cubical, and enriched combinatorial species), Witness-Augmented Encoding $\widetilde{E}(x) = (E(x), W(x))$, Off-Shell Residual Geometry, Simplicial/Cubical Horn-Filling and Relative Lifting, Enriched Joyal Species, and a first-class Obstruction Taxonomy.
-2. **Mugen Mathematical Research Operators & Satori Population (§2 — Phase III):** Twelve pure-Rust mathematical research operator interfaces (`conjecture`, `formalize`, `decompose`, `construct`, `fill`, `witness`, `refute`, `bound`, `verify`, `benchmark`, `compose`, `distill`), the Collective Horn Registry (`HornProblem`), Satori candidate tuples $c = (A, E, D, W, P)$, and a 10-objective Pareto frontier bounded by hard non-tradable safety and proof-obligation constraints.
-3. **Witnessed HMEM & Proof-Carrying Knowledge (§3 — Phase V):** The optional experimental `WitnessedMemory` backend pairing geometric representations with non-scalarized residual geometry, semantic constraints, coherence certificates, and proof references; reversible semantic memory experiments; epistemic stratification of proof-carrying knowledge; and explicitly labeled mathematical training curricula adhering to canonical 16-bit BF16-first training rules.
-4. **Safe Recursive Evolution & Acceptance Boundaries (§4 — Phase VI):** The Intelligence Transition System $S_t = (M_t, L_t, H_t, V_t)$, Conditional Invariant Preservation, the seven-step Independent Verifier Evolution Boundary, and the Kai Acceptance Boundary enforcing policy over independently kernel-checked and empirically reproduced evidence under absorbing Nio `DENY` authority.
-5. **Initial RSI Research Campaigns (§5 — Phase VIII):** Fifteen falsifiable research campaigns (`Campaign 01` through `Campaign 15`) spanning conformal lexicons, residual geometry, Cayley–Dickson degeneracies, cubical fillers, collective descent, reversible HMEM, and verified evolution.
-6. **Parallel Workstreams, Milestone-1, and Launch Gates (§6 — Phase IX):** Eleven parallel engineering workstreams, a bounded 12-step end-to-end Milestone-1 protocol, and 12 fail-closed Launch Gates.
+- **Zoo Labs Foundation (`ZIP-0903..0909`, `https://zips.zoo.ngo`)** normatively owns all open mathematical primitives and decentralized collective research commons protocols: the Zoo Open Mathematical Commons (`ZIP-0903`), Conformal Geometric Algebra $Cl(4,1)$ and Hypergeometric CSG semantic lexicons (`ZIP-0904`), Cayley–Dickson degeneracy diagnostics and off-shell witness pullback recovery (`ZIP-0905`), simplicial/cubical horn filling, sheaf descent, and topological obstructions (`ZIP-0906`), self-bootstrapping stratified symbolic packets (`ZIP-0907`), epistemic lenses and artificial research societies (`ZIP-0908`), and natural-transformation substrate co-evolution and categorical pushouts (`ZIP-0909`).
+- **Hanzo AI (`HIP-1518..1521`)** normatively owns Hanzo's pure-Rust ML framework, engine runtime, multi-prover CI pipeline, Kai epistemic acceptance boundary, Hanzo Bench suites, and Hanzo Cloud `/v1/research/*`, `/v1/science`, and `/v1/zoo/witness` infrastructure consuming `ZIP-0903..0909`.
+
+Building on the ten-pillar cognitive stack ([HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md)), Satori-1 recursive latent architecture ([HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md)), and Mugen bounded multi-timescale evolution ([HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md)), HIP-1518 specifies five normative engineering layers:
+
+1. **Primitive Consumption & Architectural Split (§1):** Normative mapping from `ZIP-0903..0909` open mathematical definitions and wire-level obstruction codes (`OBS-01..08`) into Hanzo's Rust operator, runtime, and verification stack without duplicating mathematical derivations.
+2. **Pure-Rust `gen satori` Mathematical Research Operators (§2):** Twelve typed, deterministic-audit operator interfaces (`conjecture`, `formalize`, `decompose`, `construct`, `fill`, `witness`, `refute`, `bound`, `verify`, `benchmark`, `compose`, `distill`) implemented strictly in native Rust.
+3. **Collective Horn Registry, Satori Candidates, and 10-Objective Pareto Frontier Tracker (§3):** Content-addressed `HornProblem` registration (`hanzo.satori.horn_problem.v1`), candidate tuples $c = (A, E, D, W, P)$, external acceptance boundary isolation, and a 10-objective Pareto tracker governed by hard non-tradable safety and proof-obligation gates.
+4. **Hanzo Cloud Research & Science Control Plane (§4):** Canonical `/v1/research/*`, `/v1/science`, and `/v1/zoo/witness` endpoints linking Hanzo's RSI harness to `proofs.hanzo.ai` ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)), Hanzo Bench ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)), and the Zoo Mathematical Commons (`ZIP-0903`) through the fail-closed `/v1/zoo/editorial` firewall ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)).
+5. **Safe Evolution Orchestration, 15 RSI Campaigns, Milestone-1, and Launch Gates (§5):** Orchestration of the Intelligence Transition System $S_t = (M_t, L_t, H_t, V_t)$ across [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md), [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md), and [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md), together with fifteen bounded falsifiable campaigns, the 12-step Milestone-1 protocol, and 12 fail-closed Launch Gates.
 
 ### Epistemic Discipline and Operational Status (HIP-0311 / HIP-0511)
 
-Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-0511](./hip-0511-model-families.md), and [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) §4, this specification strictly separates **shipped engineering substrate** from **proposed research obligations**:
+Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-0511](./hip-0511-model-families.md), and [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) §4, this specification strictly separates **shipped engineering substrate** from **active research obligations**:
 
-- **Initial Research Obligations (Not Assumed Conclusions):** Solvability of candidate horn-filling problems, empirical advantage of off-shell geometric residuals over conventional neural embeddings, soundness of candidate algebraic or enriched-species constructions, existence of sheaf-like local-to-global witness descent, and multi-generation verified self-improvement are **falsifiable hypotheses**. Negative results and formal obstructions are first-class scientific outcomes.
-- **Zero AGI or Unverified RSI Claims:** Conforming implementations, publications, and benchmark reports MUST NOT claim AGI, MUST NOT represent unverified M0–M5 or Milestone-1 targets as shipped production capabilities, and MUST NOT conflate `weight_only` checkpoints with `adaptive_zen8` or external proof-harness results.
+- **Falsifiable Research Obligations:** Empirical superiority of off-shell geometric witnesses over conventional embeddings, constructibility of high-dimensional horn fillers, existence of global sheaf descent on real semantic covers, and multi-generation verified RSI gains are **falsifiable hypotheses**. Negative results and `OBS-01..08` obstructions are first-class scientific outcomes.
+- **Zero AGI or Unverified RSI Claims:** Conforming systems, papers, and leaderboards MUST NOT claim AGI, MUST NOT report unverified Milestone-1 or M0–M5 targets as shipped production features, and MUST strictly separate `weight_only` checkpoints from `adaptive_zen8` runs ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)).
 
 | Component | Status | Exact Scope and Caveats |
 | :--- | :--- | :--- |
-| Ten-pillar cognitive runtime substrate (`hanzoai/engine`, `hanzoai/gen`, `hanzoai/cloud`) | **Shipped substrate** | Unlimited QSA, MVCC `LatentState`/`FastWeightState`, `gen gate`, Kai `POST /v1/decisions`, Nio deterministic guards, `ML-DSA-65` `.mem` provenance, and Zen 7 open weights exist per [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) §4.1. |
-| Phase I formalizations ($\mathcal{L}$, $\mathcal{G}_0..\mathcal{G}_n$, $\widetilde{E}$, horns, species, obstructions) | **Proposed research obligations** | Pending machine-checked formalization in Cubical Agda, Lean 4, and Rocq ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)). |
-| Phase III Mugen mathematical operators, Collective Horn Registry, Satori $c=(A,E,D,W,P)$ | **Proposed specification (Draft)** | Pure-Rust interfaces defined here; autonomous multi-timescale RSI loops remain gated behind external verification and private alpha access ([HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md) §6). |
-| Phase V `WitnessedMemory` experimental HMEM backend | **Proposed experimental backend** | Opt-in research backend; MUST remain isolated from production HMEM until Milestone-1 and `EvolutionBench` gates pass. |
-| Phase VI Transition System $S_t$ & Kai 6-state Acceptance Boundary | **Proposed safety contract** | Extends shipped Kai/Nio guards with proof-kernel evidence verification; conditional on formally specified invariants only. |
-| Phase VIII 15 Research Campaigns & Phase IX 12 Launch Gates | **Active research roadmap** | Zero campaigns or Milestone-1 gates are claimed complete in this specification. |
+| Ten-pillar cognitive runtime (`hanzoai/engine`, `hanzoai/gen`, `hanzoai/cloud`, `hanzoai/kai`) | **Shipped substrate** | Unlimited QSA, MVCC latent/fast-weight state, `gen gate`, Kai `POST /v1/decisions`, Nio deterministic guards, `ML-DSA-65` provenance, and Zen 7 open weights exist per [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md). |
+| Open mathematical primitives (`ZIP-0903..0909`) & Lean 4 / Z3 corpus (`hanzoai/proofs@d2c1310d`) | **Published open specs + verified baseline proofs** | Owned in `zooai/ZIPs` (`ZIP-0903..0909`) and verified in [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (`59/59` Satori Lean 4.14.0 theorems, `40/40` Z3 5.5.0 obligations). |
+| `gen satori` pure-Rust operator harness (`conjecture`..`distill`) & Pareto tracker | **Draft / Partial Rust** | Operator traits and verifier bridges specified here; autonomous multi-generation Mugen search loops remain gated behind private alpha and external verification ([HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md) §6). |
+| Cloud `/v1/research/*`, `/v1/science`, `/v1/zoo/witness` endpoints | **Draft specification** | Extends shipped `/v1/rlvr` and `/v1/zoo/editorial` endpoints ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)) with horn registry and witness-receipt routing. |
+| 15 RSI Campaigns & 12 Launch Gates (`G01..G12`) | **Active research roadmap** | Zero campaigns are claimed complete until signed `hanzo.satori.*` Science Ledger receipts clear all gates ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)). |
 
 ## Motivation
 
-Contemporary neural architectures compress rich conceptual, procedural, and mathematical knowledge into opaque fixed-dimensional Euclidean vectors trained via scalarized loss objectives. When an intelligent system modifies its weights, changes architecture, consolidates memory, or translates knowledge across agents, three structural failure modes emerge:
+Executing a collective mathematical and representational research program across human researchers, formal proof kernels, and autonomous ML agents requires a clean separation of concerns:
 
-1. **Unaccounted Information Loss:** Scalar losses discard the geometric and algebraic structure of approximation residuals. Downstream systems cannot distinguish benign projection noise from structural contradictions, algebraic degeneracies, or semantic drift.
-2. **Unverified Representational Transport:** Moving a lexicon across models, fine-tuning stages, or memory tiers lacks a constructive equivalence proof or explicit failure certificate. Silent semantic drift accumulates across iterations.
-3. **Self-Referential Evolution Hazards:** Allowing an improving system to evaluate its own representational edits or redefine its own acceptance rules collapses verification into proxy gaming (Goodhart's Law) and erodes safety invariants.
-
-Conformal geometric algebra (CGA), Cayley–Dickson constructions, off-shell residual geometry, enriched combinatorial species, and simplicial/cubical horn filling offer a concrete mathematical program for studying whether representational transitions can carry explicit constructive witnesses — or explicit machine-checked obstructions when lossless transport is impossible. HIP-1518 formalizes this research architecture so discoveries feed back into **Zen 8**, **Satori**, and **HMEM** *only* after independent proof-kernel checking ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)), empirical benchmarking on sealed holdouts, and Kai/Nio acceptance enforcement.
+1. **No Duplication Between Open Math and Production Systems:** Mathematical definitions belong once in open, public-goods standards (`ZIP-0903..0909`) where independent researchers and proof assistants can audit them freely, while Hanzo's HIPs specify the pure-Rust operators, engine runtimes, CI verifiers, benchmark harnesses, and Cloud APIs that execute against those primitives.
+2. **Typed, Auditable Research Operators:** Ad-hoc prompting and unstructured scripts cannot support reproducible recursive improvement. Every conjecture, formalization, decomposition, filler search, refutation, verification, benchmark, gluing step, and curriculum distillation must pass through a typed Rust operator emitting deterministic Science Ledger receipts.
+3. **Pareto Discipline Without Safety Tradeoffs:** Collapsing accuracy, witness completeness, compression, latency, proof coverage, and safety into a single scalar reward induces Goodhart proxy gaming. A 10-objective Pareto tracker gated lexicographically by non-tradable safety and proof obligations prevents unsafe or unsound candidates from advancing.
+4. **Clean Cloud Boundary Between Private Research and Open Commons:** Hanzo Cloud must route verified public horns and `ML-DSA-65` witness receipts cleanly to and from Zoo (`ZIP-0903`) while keeping private Zen 8 weights, sealed holdout benchmarks, and proprietary Mugen search internals strictly isolated.
 
 ```text
-  [Human Researchers + Research Agents (Hanzo / Zoo Open Network)]
-                               |
-     +-------------------------+-------------------------+
-     v                         v                         v
-[Conjecture / Formalize] [Collective Horn Registry] [Residual / CGA / CD Experiments]
-     |                         |                         |
-     +------------+------------+------------+------------+
-                  v                         v
-       [Proof Kernels: proofs.hanzo.ai]  [Hanzo Bench + Science Ledger]
-       (Cubical Agda, Lean 4, Rocq,      (HornBench, ResidualBench,
-        SMT, CAS, Dependency Graph)       LexiconBench, EvolutionBench)
-                  |                         |
-                  +------------+------------+
-                               v
-              [Kai Acceptance Boundary + Nio Absorbing DENY]
-              (Formally verified | Empirically supported | Unverified |
-               Contradicted | Outside formal model | Human review)
-                               |
-                               v
-              [Witnessed HMEM + Zen 8 / Satori Controlled Integration]
+           [Zoo Open Mathematical Commons: ZIP-0903..0909]
+            (Cl(4,1), CD Off-Shell, Horns/Sheaves, Packets,
+             Epistemic Lenses, Natural-Transformation Pushouts)
+                                    |
+                                    v (wire-level primitive consumption)
+  +-------------------------------------------------------------------+
+  | HIP-1518: Hanzo RSI Harness (`gen satori`) & Cloud Control Plane  |
+  |   12 Rust Operators (conjecture..distill) | Collective Horn Reg   |
+  |   10-Objective Pareto Tracker | /v1/research/* /v1/science        |
+  +----------+----------------------+----------------------+----------+
+             |                      |                      |
+             v                      v                      v
+  [HIP-1519: Verification]  [HIP-1520: ML Runtime]  [HIP-1521: Bench]
+  proofs.hanzo.ai CI        Zen 8, Kai, Jin,        HornBench,
+  Lean 4 / Z3 / Agda        Sekai, Enso pure-Rust   ResidualBench A-F,
+  Kai 6-Verdict Boundary    engine crates & PLE     Lexicon/Evolution
 ```
 
 ## Specification
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as described in RFC 2119.
 
-All Hanzo-side training, alignment, QAT, LoRA merging, quantization, verification harnesses, and runtime executors conforming to this standard MUST be implemented in native Rust (or Go for control-plane services where specified) alongside formal proof assistants (Cubical Agda, Lean 4, Rocq, SMT solvers); internal Hanzo infrastructure MUST NOT introduce Python training, evaluation, or runtime scripts.
+All Hanzo-managed RSI harnesses, operator executors, Pareto trackers, training/QAT/distillation runners, and Cloud runtime services conforming to this standard MUST be implemented in native Rust (or Go for Cloud gateway/control-plane services), with zero Python training, evaluation, export, or runtime scripts inside Hanzo infrastructure repositories.
 
 ---
 
-### 1. Mathematical Foundations (Phase I)
+### 1. Architectural Split and `ZIP-0903..0909` Primitive Consumption
 
-#### 1.1 Semantic Universe ($\mathcal{L}$)
+#### 1.1 Normative Boundary Between Zoo ZIPs and Hanzo HIPs
 
-A **lexicon** in an evolving intelligent system MUST be modeled as a structured semantic object rather than a flat token vocabulary. Every formalization of a lexicon $L \in \mathrm{Ob}(\mathcal{L})$ MUST specify which of the following ten semantic components it captures and which are intentionally omitted in a bounded experiment:
+Conforming Hanzo implementations MUST treat `ZIP-0903..0909` (`https://zips.zoo.ngo`) as the single normative source for open mathematical primitives and decentralized commons attribution, and MUST NOT fork conflicting mathematical definitions inside Hanzo HIPs or engine crates:
 
-1. Concepts and explicit definitions.
-2. Typed relations between concepts.
-3. Compositional rules governing valid combinations of concepts.
-4. Context-dependent interpretations (indexed or fibered over context spaces).
-5. Procedural knowledge (executable transformations, tactics, or state transitions).
-6. Mathematical structures (algebras, spaces, orderings, invariants).
-7. Logical dependencies and entailment relations.
-8. Multimodal grounding representations.
-9. Higher-order relationships between interpretations (equivalences between translations, naturality / coherence squares).
-10. Provenance, epistemic status, and quantified uncertainty metadata.
-
-Lexicons are represented as objects of a **Semantic Category $\mathcal{L}$**, where morphisms $f: L_1 \longrightarrow L_2$ represent explicitly defined semantic transformations (translations, refinements, projections, or memory consolidations) together with their domain of validity.
-
-**Categorical Structure Research Obligation:** Specifications MUST NOT assume $\mathcal{L}$ is globally Cartesian closed, symmetric monoidal, or an $(\infty, 1)$-category without proof. Formalizations MUST investigate and prove for specific well-defined subcategories $\mathcal{L}_0 \subseteq \mathcal{L}$ whether they admit:
-- Enrichment (e.g., over metric spaces, posets, or groupoids / witness spaces);
-- Monoidal or symmetric monoidal composition;
-- Operadic composition for multi-input semantic synthesis; or
-- An $\infty$-categorical / cubical type-theoretic formulation for higher coherence.
-
-#### 1.2 Target Geometric Universe ($\mathcal{G}_0, \mathcal{G}_1, \ldots, \mathcal{G}_n$)
-
-Candidate representational substrates form a family of geometric and algebraic categories $\mathcal{G}_0, \mathcal{G}_1, \ldots, \mathcal{G}_n$, including:
-
-- **Clifford Algebras** $Cl(p, q, r)$ (Euclidean, Lorentzian, and degenerate projective geometric algebras);
-- **Conformal Geometric Algebras (CGA)** $Cl(p+1, q+1)$ encoding points, spheres, planes, and conformal transformations uniformly as blades and versors;
-- **Exterior (Grassmann) Algebras** $\bigwedge V$ capturing graded antisymmetric incidence structure;
-- **Cayley–Dickson Tower** $\mathbb{R} \to \mathbb{C} \to \mathbb{H} \to \mathbb{O} \to \mathbb{S} \to \cdots$ ($\dim = 1, 2, 4, 8, 16, \ldots$);
-- **Simplicial Structures** (simplicial sets $\mathbf{sSet}$, Kan complexes, quasi-categories);
-- **Cubical Structures** (cubical sets, cubical types with path composition and Kan filling); and
-- **Enriched Combinatorial Species** (§1.6).
-
-**Mandatory Nine-Property Algebraic Audit (Hard Rule):** Before any construction $\mathcal{G}_k$ is used in a proof obligation, encoder, or benchmark arm, its formal specification MUST explicitly document all nine properties:
-
-| # | Mandatory Property | Required Disclosure |
+| Open Primitive Standard | Mathematical / Commons Scope (Owned by Zoo) | Consuming Hanzo Infrastructure Standard |
 | :--- | :--- | :--- |
-| **1** | **Admissible objects and morphisms** | Exact type signatures and structural preservation conditions. |
-| **2** | **Composition and identity laws** | Whether associative/unital strictly, up to isomorphism, or up to explicit higher witness. |
-| **3** | **Invertibility conditions** | Exact characterization of units, versors, and non-invertible elements. |
-| **4** | **Associativity and its failures** | Explicit loss points (e.g., $\mathbb{C}$ loses order; $\mathbb{H}$ loses commutativity; octonions $\mathbb{O}$ lose associativity while retaining alternativity; sedenions $\mathbb{S}$ lose alternativity). |
-| **5** | **Zero divisors and degeneracies** | Explicit null cones, degenerate blades ($e_0^2 = 0$), and nontrivial zero divisors (e.g., $\mathbb{S}$ and higher Cayley–Dickson algebras at $\dim \ge 16$). |
-| **6** | **Metric and topological structure** | Signature $(p,q,r)$, norm multiplicativity (or failure thereof), completeness, and topology. |
-| **7** | **Representation capacity** | Exact degrees of freedom, multivector grading, and expressivity bounds. |
-| **8** | **Computational complexity** | Asymptotic FLOPs and memory cost of geometric product, grade projection, and witness evaluation. |
-| **9** | **Numerical stability** | Conditioning under IEEE-754 `f32`/`bf16`/`f64`, versor drift, and re-normalization error bounds. |
+| **`ZIP-0903`** | Zoo Open Mathematical Commons, public/private firewall, 8 researcher paths, PoAI/PoT attribution, cross-network ledger replication | `HIP-1518` (`/v1/zoo/witness`), [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (witness receipts), [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (public replication) |
+| **`ZIP-0904`** | Conformal Geometric Algebra $Cl(4,1)$, Witt split-signature null-cone invariants, dual spheres/versors, Hypergeometric CSG lexicons | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (`hanzo-jin-conformal`, `hanzo-sekai-world`), `HIP-1518` (`construct`) |
+| **`ZIP-0905`** | Cayley–Dickson doubling tower ($\dim 1..16$), fail-closed sedenion `OBS-03` guard, fibered off-shell witness pullback recovery | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (`DegeneracyGate`, `MappedWitnessedPleBank`), [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (`ResidualBench` A–F) |
+| **`ZIP-0906`** | Simplicial/cubical horn filling ($\Lambda^n_k \to \Delta^n$), 3-chart sheaf-descent gluing, Möbius/Hopf $\mathbb{Z}_2$ cocycles, Betti homology | [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (federated descent & Kai), [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (`HmemHornRetriever`), [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (`HornBench`) |
+| **`ZIP-0907`** | Stratified self-bootstrapping symbolic packets (`StratifiedPacket`), fail-closed tier unlocking, concepts-per-token density | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (`hanzoai/enso` handoffs), [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (`LexiconBench`) |
+| **`ZIP-0908`** | Hot-loadable `EpistemicLens` pairs, validity-preserving back-translation, $\mathbf{AI} \to \mathbf{Soc}$ artificial societies | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (`EpistemicBitDeltaRegistry`, `hanzo-sekai-world`), `HIP-1518` (`compose`) |
+| **`ZIP-0909`** | Versioned `SubstrateCodec`, witness-preserving natural transformations ($D_j \circ \tilde{\eta} \circ \tilde{E}_i = \mathrm{id}$), downgrade blocking, categorical pushouts | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (`zen7-ple2-v1 -> zen8-adaptive-v2`, `HmemPushoutGuard`, Enso pushouts) |
 
-**Non-Inheritance Hard Rule:** Proofs and implementations MUST NEVER assume that a property established for $\mathcal{G}_j$ survives extension into $\mathcal{G}_k$ (for example, norm multiplicativity or division-algebra invertibility MUST NOT be assumed past $\mathbb{O}$). Every extension step MUST either prove preservation or register an explicit algebraic obstruction (§1.7).
+#### 1.2 Wire-Level Obstruction Status Codes (`OBS-01..08`)
 
-#### 1.3 Witness-Augmented Encoding
+Every `gen satori` operator, Cloud endpoint, proof runner, and benchmark evaluator MUST classify formal or empirical failures using the canonical eight-code obstruction taxonomy shared across `ZIP-0903..0909` and `HIP-1518..1521`:
 
-Rather than treating representation as a bare map $E: \mathcal{L} \longrightarrow \mathcal{G}$, HIP-1518 defines a **Witness-Augmented Encoding** pairing each geometric representation $E(x)$ with a dependent witness type $W(x)$:
-
-$$\widetilde{E}(x) = \bigl(E(x),\, W(x)\bigr), \qquad D\bigl(\widetilde{E}(x)\bigr) \simeq x$$
-
-where $D$ is a declared reconstruction (decoding) map and $\simeq$ is an explicitly specified equivalence relation on $\mathcal{L}$.
-
-Every formal statement or empirical benchmark asserting $D(\widetilde{E}(x)) \simeq x$ MUST declare which equivalence regime $\simeq$ represents:
-
-1. **Syntactic equality ($=$):** Bit-for-bit or normal-form identity of finite symbolic objects.
-2. **Structural equivalence ($\cong$):** Isomorphism preserving graph, AST, type, or relational structure up to canonical relabeling.
-3. **Observational equivalence ($\approx_{\mathcal{O}}$):** Indistinguishability under a declared finite or computable suite of semantic probes $\mathcal{O}$.
-4. **Property-preserving equivalence ($\simeq_{\Phi}$):** Preservation of an explicitly enumerated predicate family $\Phi$ (e.g., entailment closure, constraint satisfaction, or task execution semantics).
-
-For every candidate pair $(\widetilde{E}, D)$, researchers MUST establish: (a) which equivalence regime is achievable, (b) the exact mathematical and resource assumptions required, and (c) the witness storage and compute cost relative to raw $x$ (guarding against trivial identity-copying witnesses that merely duplicate $x$ inside $W(x)$ without geometric compression or transport utility).
-
-#### 1.4 Off-Shell Residual Geometry
-
-Standard representation learning collapses approximation error into a scalar loss $\ell \in \mathbb{R}_{\ge 0}$, discarding the directional, graded, and relational structure of what failed to fit. Under HIP-1518, an **off-shell residual** is treated as a first-class geometric object preserved inside $W(x)$ whenever `preserve_full_residuals = true`.
-
-Candidate residual structures to formalize and benchmark include:
-- Multivector-valued residuals across Clifford grades $0 \ldots d$;
-- Tensor-valued and fibered residuals;
-- Residual subspaces and orthogonal/null-cone decompositions;
-- Degenerate fibers, kernels, and cokernels (strictly where algebraically defined);
-- Higher-order coherence witnesses tracking discrepancies across composed transformations;
-- Hypergeometric witness constructions (investigated as formal hypotheses in Campaign 04);
-- Residual geometry localized around Cayley–Dickson zero-divisor subvarieties ($\dim \ge 16$); and
-- Witness composition and functorial transport under morphisms $f: L_1 \to L_2$.
-
-**Empirical Utility Obligation:** Preserving non-scalarized residual geometry MUST NOT be assumed superior to conventional embeddings or compressed residuals. Every candidate residual geometry MUST be benchmarked directly against scalarized, vector, and conventional neural baselines under `ResidualBench` Arms A–F ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3.3) at matched compute and memory budgets.
-
-#### 1.5 Simplicial and Cubical Horn-Filling and Relative Lifting
-
-Let $X$ be a specified simplicial (or cubical) representation space encoding coherent semantic-geometric configurations, where $0$-simplices denote objects/states, $1$-simplices denote transformations/witnessed encodings, and $n$-simplices denote $n$-way coherence witnesses.
-
-- **Simplicial Horn-Filling Problem:** Given an $n$-dimensional horn $h: \Lambda_k^n \longrightarrow X$ ($0 \le k \le n$) representing a partial coherent structure missing the $k$-th face, a **filler** is an extension $\bar{h}: \Delta^n \longrightarrow X$ satisfying:
-
-$$\bar{h} \circ i = h$$
-
-  where $i: \Lambda_k^n \hookrightarrow \Delta^n$ is the canonical horn inclusion.
-- **Cubical Open-Box Filling:** In Cubical Agda, the analogous constructive operation extends a partial element on an open box $\sqcap^n_{\epsilon, j} \to X$ to a full $n$-cube $\square^n \to X$ via `hcomp` / `comp` where valid Kan structure is proven.
-- **Relative Lifting Problem (Cross-Representation Transport):** For a representation transport map $p: E \longrightarrow B$ (e.g., lifting semantic coherence across a projection between $\mathcal{G}_j$ and $\mathcal{G}_k$), given a commutative square from $A \hookrightarrow Y$ into $p$, construct a diagonal lift $\ell: Y \longrightarrow E$ making both triangles commute strictly or up to an explicit coherence witness.
-
-Every horn-filling research task MUST explicitly separate six distinct questions and MUST NOT conflate an affirmative answer to one with another:
-
-| # | Question | Formal / Empirical Requirement |
+| Code | Wire Class | Operational Trigger in Hanzo RSI & Runtime |
 | :--- | :--- | :--- |
-| **1** | **Existence** | Does a filler $\bar{h}$ exist (classically or constructively)? |
-| **2** | **Constructivity** | Can an explicit witness term $\bar{h}$ be constructed in a constructive type theory (without unexamined classical axioms)? |
-| **3** | **Coherence** | Does $\bar{h}$ satisfy higher-dimensional compatibility with adjacent faces and compositions? |
-| **4** | **Tractability** | Can $\bar{h}$ be computed within declared asymptotic time and memory bounds? |
-| **5** | **Boundedness** | Can explicit worst-case resource bounds (proof size, witness bytes, FLOPs) be proven? |
-| **6** | **Semantic fidelity** | Does the reconstructed semantics $D(\bar{h})$ preserve the intended knowledge under the declared equivalence $\simeq$? |
-
-#### 1.6 Enriched Joyal Species
-
-Starting from classical combinatorial Joyal species $F: \mathbf{FinBij} \longrightarrow \mathbf{Set}$ (functors from finite sets and bijections to sets), HIP-1518 specifies a research track investigating enriched and homotopical species:
-
-$$F_{\mathcal{V}}: \mathbf{FinBij} \longrightarrow \mathcal{V}$$
-
-where the target category $\mathcal{V}$ carries structured witness spaces, algebraic grades (Clifford/Cayley–Dickson modules), or higher groupoid/cubical structure. Formalizations MUST analyze:
-- Species operations: sum, product, composition (plethysm), substitution, pointing, and combinatorial derivatives $\partial F$;
-- Symmetry, automorphism group actions, and quotienting under label permutations;
-- Recursive species equations $F \simeq \Phi(F)$ modeling self-referential semantic structures; and
-- Functorial witness transport across species morphisms.
-
-**Falsification Obligation:** Investigations MUST explicitly test whether enrichment in $\mathcal{V}$ supplies genuinely new coherence data enabling horn filling or witness composition, OR merely reorganizes existing combinatorial data at higher computational overhead.
-
-#### 1.7 Formal Obstruction Taxonomy
-
-Failure to fill a horn, compose witnesses, or preserve an algebraic invariant is a **first-class scientific outcome**, not a broken run. Every failed filling attempt that achieves formal or empirical characterization MUST be classified into one or more of eight canonical obstruction classes:
-
-| Code | Obstruction Class | Characterization |
-| :--- | :--- | :--- |
-| `OBS-01` | **Information loss** | Encoding map drops distinctions required by the target equivalence $\simeq$ with no compensating witness. |
-| `OBS-02` | **Non-injectivity** | Distinct semantic states collide onto an indistinguishable geometric fiber without a separating witness key. |
-| `OBS-03` | **Algebraic degeneracy** | Failure caused by zero divisors, nilpotent null-cone elements, or loss of associativity/alternativity (e.g., $\mathbb{O}$, $\mathbb{S}$). |
-| `OBS-04` | **Topological obstruction** | Non-trivial homotopy, cohomology, or Hopf/linking obstruction preventing continuous or cubical extension. |
-| `OBS-05` | **Incompatible semantic constraints** | Boundary faces encode mutually contradictory semantic predicates over the shared interface. |
-| `OBS-06` | **Insufficient witnesses** | Filler could exist in principle, but the available local witness type $W(x)$ omits data necessary for descent or decoding. |
-| `OBS-07` | **Computational intractability** | Constructive filler exists mathematically, but verified lower bounds or complexity reductions prohibit feasible computation within budget. |
-| `OBS-08` | **Undecidability** | Reduction from an undecidable problem proves no total decision procedure can fill arbitrary horns in the class. |
+| `OBS-01` | `information_loss` | Encoder drops distinctions required by declared equivalence $\simeq$ without compensating witness |
+| `OBS-02` | `non_injectivity` | Distinct semantic inputs collide onto identical geometric fibers without separating witness keys |
+| `OBS-03` | `algebraic_degeneracy` | Zero divisors, null-cone degeneration, or associativity/alternativity loss (`ZIP-0905` sedenion guard / `DegeneracyGate`) |
+| `OBS-04` | `topological_obstruction` | Non-trivial homotopy, Hopf/Möbius $\mathbb{Z}_2$ twisted cocycle, or Betti obstruction (`ZIP-0906`) |
+| `OBS-05` | `incompatible_constraints` | Boundary faces or pushout branches carry mutually contradictory predicates (`ZIP-0909`) |
+| `OBS-06` | `insufficient_witnesses` | Local witness type $W(x)$ omits data required for decoding or sheaf descent |
+| `OBS-07` | `computational_intractability` | Verified resource/complexity lower bound exceeds declared compute or proof-size budget |
+| `OBS-08` | `undecidability` | Proven reduction from an undecidable problem precludes total algorithmic filling |
 
 ---
 
-### 2. Mugen Mathematical Research Harness & Satori Population (Phase III)
+### 2. Pure-Rust `gen satori` Mathematical Research Operators
 
-HIP-1518 extends the bounded multi-timescale evolution contract of [HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md) while strictly preserving its repository visibility boundary: public `hanzoai/gen` hosts clean standalone verification and operator traits, while proprietary evolutionary search internals remain isolated in the private Mugen runtime (`mugen = gen + rsi`).
+HIP-1518 extends the bounded multi-timescale evolution contract of [HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md) while strictly preserving its visibility split: public `hanzoai/gen` hosts the standalone verification harness and typed `gen satori` operator traits, while proprietary evolutionary search heuristics remain isolated in the private Mugen runtime (`mugen = gen + rsi`).
 
-#### 2.1 Twelve Pure-Rust Mathematical Research Operators
+#### 2.1 Twelve Typed Rust Operator Interfaces (`conjecture`..`distill`)
 
-Conforming `gen-rsi` / Mugen mathematical extensions MUST expose twelve typed, deterministic-audit operator interfaces in Rust. Every operator invocation MUST emit an immutable Science Ledger event referencing input digests, toolchain versions, compute cost, and output verification status:
+Conforming implementations MUST expose twelve deterministic-audit operators via both the Rust trait surface (`hanzo_gen_satori::Operator`) and the `gen satori <operator>` CLI command. Every invocation MUST execute inside a resource-bounded sandbox and emit an immutable Science Ledger event (`POST /v1/science`) binding input digests, toolchain versions, compute usage, and output verification status:
 
-| # | Operator | Signature (Conceptual) | Responsibility & Verification Rule |
+| # | CLI / Operator | Conceptual Rust Signature | Normative Contract & Output Rule |
 | :--- | :--- | :--- | :--- |
-| **01** | `conjecture` | `Context -> Vec<ConjectureDraft>` | Propose falsifiable mathematical or structural hypotheses with explicit falsification criteria. Output status is strictly `unverified_conjecture`. |
-| **02** | `formalize` | `ConjectureDraft -> FormalStatement` | Translate natural/symbolic statements into type-checked Cubical Agda, Lean 4, or Rocq declarations with explicit assumptions. |
-| **03** | `decompose` | `HornProblem -> Vec<SubObligation>` | Split a horn or theorem into smaller lemmas/local patches plus explicit gluing obligations. |
-| **04** | `construct` | `Spec -> CandidateStructure` | Synthesize candidate algebraic encoders, witness types, or explicit mathematical objects. |
-| **05** | `fill` | `HornProblem -> FillerAttempt` | Attempt constructive horn filling or relative lifting in a target proof assistant or solver. |
-| **06** | `witness` | `(Object, Encoding) -> WitnessArtifact` | Compute non-scalarized residual geometry, coherence certificates, or local patch witnesses. |
-| **07** | `refute` | `FormalStatement -> RefutationAttempt` | Search for finite counterexamples, contradictory derivations, or obstruction certificates (`OBS-01..08`). |
-| **08** | `bound` | `Construction -> ResourceBound` | Derive and verify asymptotic or concrete time, memory, proof-size, and numerical error bounds. |
-| **09** | `verify` | `Artifact -> KernelVerdict` | Execute independent proof-kernel checking (Agda/Lean/Rocq/SMT) in a clean-room sandbox with pinned versions. |
-| **10** | `benchmark` | `Candidate -> BenchReceipt` | Run sealed-holdout Hanzo Bench mathematical suites ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3) with matched-compute baselines. |
-| **11** | `compose` | `Vec<VerifiedPatch> -> GluedArtifact` | Attempt sheaf-like local-to-global assembly of verified partial witnesses, failing closed if descent is unproven. |
-| **12** | `distill` | `VerifiedCorpus -> TrainingBundle` | Package kernel-verified proofs, obstructions, and labeled failed attempts for canonical 16-bit BF16 curriculum training (§3.4). |
+| **01** | `conjecture` | `Context -> Result<Vec<ConjectureDraft>>` | Emit falsifiable hypotheses with explicit null hypotheses and falsification criteria; output MUST be tagged `unverified_conjecture`. |
+| **02** | `formalize` | `ConjectureDraft -> Result<FormalStatement>` | Compile statement into type-checked Lean 4.14.0, Z3 5.5.0, Cubical Agda, or Rocq declarations with explicit assumptions manifest ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)). |
+| **03** | `decompose` | `HornProblem -> Result<Vec<SubObligation>>` | Partition a horn or theorem into local cover patches plus explicit pairwise overlap and cocycle obligations (`ZIP-0906`). |
+| **04** | `construct` | `SubstrateSpec -> Result<CandidateStructure>` | Synthesize candidate geometric encoders, `EpistemicLens` pairs, or `SubstrateCodec` instances carrying mandatory 9-property algebraic audits. |
+| **05** | `fill` | `HornProblem -> Result<FillerAttempt>` | Attempt constructive horn filling or relative lifting via pinned proof-assistant or SMT backends. |
+| **06** | `witness` | `(SemanticObject, Encoding) -> Result<WitnessArtifact>` | Produce non-scalarized off-shell residual witnesses (`ZIP-0905`) or local patch coherence certificates with `preserve_full_residuals` metadata. |
+| **07** | `refute` | `FormalStatement -> Result<RefutationAttempt>` | Search for finite counterexamples, contradictory derivations, or verified `OBS-01..08` obstruction certificates. |
+| **08** | `bound` | `Construction -> Result<ResourceBound>` | Compute and verify asymptotic or concrete latency, memory, proof-term size, and IEEE-754 numerical drift bounds. |
+| **09** | `verify` | `Artifact -> Result<KernelVerdict>` | Dispatch artifact to the clean-room multi-prover CI pipeline ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §1) isolated from proposer credentials. |
+| **10** | `benchmark` | `Candidate -> Result<BenchReceipt>` | Execute sealed-holdout Hanzo Bench suites (`HornBench`, `ResidualBench`, `LexiconBench`, `EvolutionBench`) per [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md). |
+| **11** | `compose` | `Vec<VerifiedPatch> -> Result<GluedArtifact>` | Attempt `ZIP-0906` sheaf-descent gluing or `ZIP-0909` categorical pushout merge; MUST fail closed with an obstruction record if descent/pushout is unproven. |
+| **12** | `distill` | `VerifiedCorpus -> Result<TrainingBundle>` | Package verified proofs, kernel-rejected attempts (with diagnostics), counterexamples, and obstructions into canonical 16-bit BF16 curriculum shards with `decontam_proof_sha256` ([HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) §2.6). |
 
-#### 2.2 Collective Horn Registry (`HornProblem`)
+#### 2.2 Operator Execution & Audit Envelope
 
-Open and internal mathematical obligations MUST be registered in a content-addressed **Collective Horn Registry** using the canonical `HornProblem` record:
+Every `gen satori <op>` execution MUST record a deterministic `OperatorRunEnvelope`:
+- Exact input content digests (`input_sha256[]`), operator version, pinned container/sandbox digest, deterministic RNG seed, wall-clock duration, and peak CPU/RAM/GPU telemetry.
+- Explicit `epistemic_class` (`verified_theorem | empirical_observation | unverified_conjecture | counterexample | model_assertion`) stamped solely by verified server-side receipts and never elevated by caller metadata.
+- Automatic rejection of any operator attempt to mutate verifier binaries, holdout manifests, or Kai/Nio policy bundles ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4).
+
+---
+
+### 3. Collective Horn Registry, Satori Population, and Pareto Frontier Tracker
+
+#### 3.1 Collective Horn Registry (`HornProblem`)
+
+Open and internal mathematical obligations MUST be registered in Hanzo Cloud's content-addressed Collective Horn Registry using the canonical schema `hanzo.satori.horn_problem.v1`:
 
 ```json
 {
   "schema": "hanzo.satori.horn_problem.v1",
-  "id": "horn:cubical:cga31:dim3:face2:sha256:...",
-  "title": "Bounded 3-horn coherence filler for finite graph CGA(3,1) transport",
+  "id": "horn:lean4:cga41:dim3:face2:sha256:...",
+  "title": "Bounded 3-horn coherence filler for finite graph Cl(4,1) transport",
   "visibility": "public | private_staging",
+  "primitive_refs": ["ZIP-0904", "ZIP-0906"],
   "source_category": "L_finite_graph_v1",
-  "target_category": "G_cga_3_1_v1",
+  "target_category": "G_cga_4_1_v1",
   "dimension": 3,
   "missing_face": 2,
   "boundary_artifact": {
-    "format": "cubical-agda | lean4 | rocq | canonical-json",
-    "uri": "proofs/horns/definitions/cga31_graph_3horn.agda",
+    "format": "lean4 | smt2 | cubical-agda | rocq | canonical-json",
+    "uri": "proofs/horns/definitions/cga41_graph_3horn.lean",
     "sha256": "<64-hex>"
   },
   "preserve_full_residuals": true,
-  "equivalence_regime": "structural_equivalence",
+  "equivalence_regime": "syntactic | structural | observational | property_preserving",
   "objectives": ["existence", "constructivity", "coherence", "boundedness", "semantic_fidelity"],
   "primary_prover": {
-    "name": "cubical-agda",
-    "version": "2.7.0"
+    "name": "lean4",
+    "version": "4.14.0"
   },
   "independent_review": {
     "required": true,
-    "secondary_provers": ["lean4"],
+    "secondary_provers": ["z3", "cubical-agda"],
     "min_independent_verifiers": 2
   },
   "assumptions_sha256": "<64-hex>",
@@ -293,289 +196,139 @@ Open and internal mathematical obligations MUST be registered in a content-addre
 ```
 
 Registry lifecycle invariants:
-1. Any authorized human researcher or registered research agent MAY claim a `HornProblem`, attach signed partial local witnesses (`ML-DSA-65`, [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §2.3), split sub-obligations, or submit an obstruction/refutation certificate.
-2. Transition to `filled_verified` or `obstructed_verified` MUST occur ONLY after independent `verify` (§2.1) succeeds in a clean-room sandbox isolated from the proposer.
-3. No `private_staging` Zen 8 problem MAY transition to `public` without clearing the `/v1/zoo/editorial` publication gate ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)).
+1. Any authorized researcher or registered agent MAY claim a `HornProblem`, attach `ML-DSA-65`-signed local patch witnesses (`hanzo-witness-receipt-v1`, [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3.2), decompose sub-obligations, or submit a refutation/obstruction certificate.
+2. Transition to `filled_verified` or `obstructed_verified` MUST occur ONLY after clean-room `verify` passes under [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §1.
+3. Promotion from `private_staging` to `public` MUST clear the fail-closed `/v1/zoo/editorial` gate ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)).
 
-#### 2.3 Satori Research Population ($c = (A, E, D, W, P)$)
+#### 3.2 Satori Research Candidate Tuple ($c = (A, E, D, W, P)$)
 
-A Satori representational research candidate is a five-tuple:
+Every representational candidate tracked by the RSI harness is an immutable five-tuple:
 
 $$c = (A,\, E,\, D,\, W,\, P)$$
 
-where:
-- **$A$** is the candidate algebraic/geometric substrate specification (with its mandatory 9-property audit, §1.2);
-- **$E$** is the encoding operator from a declared semantic subcategory $\mathcal{L}_0$ into $A$;
-- **$D$** is the reconstruction/decoding operator;
-- **$W$** is the witness and off-shell residual mechanism; and
-- **$P$** is the finite set of proof obligations (equivalence, coherence, bounds, or descent lemmas) attached to $c$.
+where $A$ is the algebraic/geometric substrate manifest (referencing `ZIP-0904..0909` with its 9-property audit), $E$ is the encoding operator, $D$ is the decoding operator, $W$ is the witness/off-shell residual mechanism, and $P$ is the finite set of attached formal proof obligations.
 
-**External Acceptance Boundary Invariant:** Formal acceptance criteria, sealed holdout benchmarks, proof kernels, Kai policies, and Nio safety guards MUST remain **strictly outside** the mutable candidate tuple $c$. No mutation operator in the Satori population MAY modify verifier binaries, proof-kernel trust roots, or holdout evaluation code.
+**External Acceptance Boundary Invariant:** Proof kernels, sealed holdout benchmarks, Kai policy weights, and Nio constitutional guards live strictly outside $c$. No mutation operator in the RSI harness MAY modify $V_t$ ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4).
 
-#### 2.4 Ten-Objective Pareto Frontier and Non-Tradable Constraints
+#### 3.3 Ten-Objective Pareto Frontier Tracker and Non-Tradable Gates
 
-Candidate comparison inside Mugen/Satori MUST optimize a ten-objective Pareto frontier rather than collapsing quality into a single arbitrary scalar:
+The pure-Rust Pareto tracker (`gen satori frontier`) MUST maintain non-dominated candidate sets across ten explicit objectives rather than collapsing quality into a single arbitrary scalar:
 
-| Direction | # | Objective | Operational Metric |
+| Direction | # | Objective | Operational Measurement Source |
 | :--- | :--- | :--- | :--- |
-| **Maximize** | 01 | **Semantic fidelity** | Exact/structural/observational reconstruction score on declared $\simeq$ |
-| **Maximize** | 02 | **Verified reconstruction coverage** | Fraction of benchmark domain reconstructed within certified error bounds |
-| **Maximize** | 03 | **Witness completeness** | Fraction of residual degrees of freedom explicitly accounted for in $W(x)$ |
-| **Maximize** | 04 | **Compositional coherence** | Multi-hop transport and iterated encode/decode consistency (`LexiconBench`) |
-| **Maximize** | 05 | **Compression efficiency** | Ratio of raw semantic representation size to $(E(x), W(x))$ payload bytes |
+| **Maximize** | 01 | **Semantic fidelity** | Exact/structural/observational reconstruction on declared $\simeq$ ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)) |
+| **Maximize** | 02 | **Verified reconstruction coverage** | Fraction of domain reconstructed within certified error bounds |
+| **Maximize** | 03 | **Witness completeness** | Fraction of off-shell residual degrees of freedom accounted for in $W(x)$ (`ZIP-0905`) |
+| **Maximize** | 04 | **Compositional coherence** | Multi-hop transfer and iterated encode/decode consistency (`LexiconBench`) |
+| **Maximize** | 05 | **Compression efficiency** | Ratio of raw payload bytes to `|E(x)| + |W(x)|` passing adversarial $E(x)$-coupling probes ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) §3.2) |
 | **Minimize** | 06 | **Computational cost** | Matched-compute FLOPs and wall-clock latency across encode, fill, and decode |
-| **Minimize** | 07 | **Memory overhead** | Peak RAM and VRAM footprint of representations and witnesses |
-| **Minimize** | 08 | **Numerical error** | Worst-case and 99th-percentile floating-point/versor drift |
-| **Minimize** | 09 | **Unresolved proof obligations** | Count and dependency depth of open lemmas in $P$ |
-| **Minimize** | 10 | **Unaccounted information loss** | Residual discrepancy not captured by either $E(x)$ or $W(x)$ |
+| **Minimize** | 07 | **Memory overhead** | Peak host RAM and GPU VRAM footprint (targeting `0.0 GiB` GPU VRAM for `PLEWIT01` banks per [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)) |
+| **Minimize** | 08 | **Numerical error** | Worst-case and p99 IEEE-754 / versor drift |
+| **Minimize** | 09 | **Unresolved proof obligations** | Count and dependency depth of open lemmas in $P$ (`proofs.hanzo.ai` dependency graph) |
+| **Minimize** | 10 | **Unaccounted information loss** | Residual discrepancy captured by neither $E(x)$ nor $W(x)$ |
 
-**Hard Non-Tradable Constraints (Lexicographic Gate):**
-1. **Safety invariants** (Nio policy compliance, tenant isolation, retention floors, zero credential/privacy leakage) MUST NEVER be traded off against Pareto improvements on Objectives 01–10.
-2. **Mandatory proof obligations** declared required for a promotion tier MUST be machine-checked; higher compression efficiency or lower latency MUST NEVER compensate for a violated safety invariant or falsified soundness obligation.
+**Lexicographic Non-Tradable Gate (Hard Rule):**
+1. **Safety invariants** (Nio `DENY` compliance, `DegeneracyGate` pass, tenant isolation, retention floors, zero privacy/credential leakage) MUST NEVER be traded against Pareto gains on Objectives 01–10.
+2. **Required proof obligations** for a promotion tier MUST pass independent kernel checking ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)); speed or compression MUST NEVER override a failed proof or `OBS-*` contradiction.
 
 ---
 
-### 3. Witnessed HMEM and Proof-Carrying Knowledge (Phase V)
+### 4. Hanzo Cloud Research & Science Control Plane
 
-#### 3.1 Experimental `WitnessedMemory` Backend
+Hanzo Cloud (`api.hanzo.ai`, ZAP/HTTP gateway) exposes three canonical research and science surfaces implementing the public/private firewall of [HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md) and [HIP-1517](./hip-1517-organization-groups.md):
 
-HIP-1518 specifies an **optional, explicitly opt-in experimental memory backend** extending HMEM ([HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md), [HIP-1489](./hip-1489-programmable-memory-banks-hmem-and-marketplace.md), [HIP-1493](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md)). Production HMEM deployments MUST NOT enable `WitnessedMemory` by default until Milestone-1 and `EvolutionBench` gates pass.
-
-Each `WitnessedMemory` entry carries:
-
-```json
-{
-  "schema": "hanzo.hmem.witnessed_memory.v1",
-  "entry_id": "wmem:<uuidv7>",
-  "tenant_id": "<validated-iam-tenant>",
-  "epistemic_class": "verified_theorem | empirical_observation | unverified_conjecture | counterexample | model_assertion",
-  "substrate_id": "G_cga_3_1_v1",
-  "geometric_representation": {
-    "encoding": "base64-canonical-multivector",
-    "sha256": "<64-hex>"
-  },
-  "witness": {
-    "residual_geometry": {
-      "preserved": true,
-      "format": "multivector-grade-residual-v1",
-      "payload_sha256": "<64-hex>"
-    },
-    "semantic_constraints": ["constraint://..."],
-    "coherence_certificate": {
-      "kind": "horn_filler | descent_glue | bounded_residual | none",
-      "artifact_sha256": "<64-hex>"
-    }
-  },
-  "provenance": {
-    "source_quote_sha256": "<64-hex>",
-    "verbatim_quote_gate_passed": true,
-    "science_ledger_run_id": "sci:run:...",
-    "author_principal": "did:hanzo:..."
-  },
-  "proof_refs": ["proof://proofs.hanzo.ai/..."],
-  "sig_alg": "ml-dsa-65",
-  "signature": "<base64-fips-204>"
-}
-```
-
-All entries remain subject to [HIP-1493](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) verbatim-span quote gating, Pure-PQ `ML-DSA-65` provenance chains, and strict tenant isolation ([HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) §2).
-
-#### 3.2 Reversible Semantic Memory Protocol
-
-Experimental reversible memory evaluations MUST execute a five-stage closed diagnostic cycle:
-
-```text
-1. Encode       : x in L_0  -->  E_tilde(x) = (E(x), W(x))
-2. Store        : Persist WitnessedMemory entry into isolated experimental HMEM bank
-3. Retrieve     : Recall by geometric query + tenant-scoped ACL + ML-DSA-65 receipt
-4. Reconstruct  : x_hat = D(E(x), W(x))
-5. Diff & Audit : Compute Delta(x, x_hat), verify equivalence regime ~=, and classify any
-                  unaccounted residual loss under OBS-01..08
-```
-
-An experiment MAY report **reversible memory** ONLY when $\Delta(x, \hat{x})$ satisfies the pre-registered equivalence relation $\simeq$ across the full evaluation set and the byte size of $(E(x), W(x))$ is reported honestly alongside naive raw storage.
-
-#### 3.3 Proof-Carrying Knowledge Stratification
-
-Every knowledge record stored in `WitnessedMemory` or exported to Zen 8 / Satori reasoning contexts MUST carry an immutable `epistemic_class` from a five-tier lattice:
-
-| `epistemic_class` | Required Evidence | Permitted Downstream Use |
+| Endpoint Surface | Methods | Normative Purpose & Trust Boundary |
 | :--- | :--- | :--- |
-| `verified_theorem` | Independent proof-kernel receipt + pinned checker version + explicit assumptions | May enter verified mathematical premises and formal proof composition |
-| `empirical_observation` | Immutable Science Ledger run ID + artifact SHA-256 + replication status | May inform empirical prioritization; never cited as deductive proof |
-| `unverified_conjecture` | Registered hypothesis statement + falsification criteria | Search target only; MUST NOT be treated as established fact |
-| `counterexample` | Verified finite model, disproof, or obstruction certificate (`OBS-01..08`) | Prunes invalid search branches and invalidates contradicted conjectures |
-| `model_assertion` | Raw generative model output without external verification | Advisory prose/candidate only; strictly blocked from formal premise sets |
+| **`/v1/research/horns`** | `POST`, `GET`, `PATCH` | Register `HornProblem` records, query open blocking lemmas from the Dependency Graph, claim tasks, and attach sub-obligations. Strictly tenant-scoped for `private_staging`. |
+| **`/v1/research/candidates`** | `POST`, `GET` | Register immutable Satori candidates $c=(A,E,D,W,P)$, query 10-objective Pareto frontier snapshots, and inspect Kai acceptance verdicts ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §5). |
+| **`/v1/research/operators/{op}`** | `POST`, `GET` | Dispatch bounded sandboxed execution of `conjecture`..`distill` (`§2.1`), streaming progress via SSE/ZAP and returning signed `OperatorRunEnvelope` digests. |
+| **`/v1/science`** | `POST`, `GET` | Pre-register hypotheses/campaigns ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md)), append immutable `ML-DSA-65`-signed Science Ledger receipts (`hanzo.science.math_receipt.v1`, `hanzo.satori.*`), query replication status, and anchor retractions. |
+| **`/v1/zoo/witness`** | `POST`, `GET` | Bidirectional bridge to the Zoo Open Mathematical Commons (`ZIP-0903`) for pull-only open horn dispatch and inbound FIPS 204 `ML-DSA-65` signed `hanzo-witness-receipt-v1` submission. Outbound promotion MUST pass `/v1/zoo/editorial` fail-closed; inbound payloads MUST pass sandboxed kernel verification before touching any internal registry. |
 
-Downstream reasoning engines and RAG/HMEM retrievers MUST preserve `epistemic_class` tags end-to-end and MUST NOT silently promote `model_assertion` or `unverified_conjecture` into `verified_theorem`.
-
-#### 3.4 Mathematical Training Curriculum Discipline
-
-When verified proofs, counterexamples, obstructions, and labeled failed attempts are distilled via `distill` (§2.1) into Zen 8 mathematical training corpora:
-
-1. **Explicit Verification Labels:** Every training sample MUST retain machine-readable tags distinguishing verified proofs, kernel-rejected attempts (with exact kernel diagnostic errors), counterexamples, and formal obstructions so the model learns both constructive proof synthesis and honest obstruction detection.
-2. **16-Bit BF16-First Primary Training Rule:** All primary mathematical capability, reasoning, alignment, and identity training MUST execute on the canonical 16-bit BF16 master checkpoint (`zenlm/*` lineage), never on 4-bit quantized weights. Serving formats (`NVFP4`, `MLX 4-bit`, `GGUF`, and QAT-recovered true-ternary `PTQ1_0` GGUF at 1.75 bpw) MUST be freshly quantized down from the certified canonical BF16 master after clearing `12/12` `hanzo-gate` ([HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md)).
-3. **Decontamination Guarantee:** Training corpora MUST carry a `decontam_proof_sha256` confirming separation from sealed `HornBench`, `ResidualBench`, `LexiconBench`, `EvolutionBench`, and `HII`/`SEI` holdout splits.
+**Mandatory Control-Plane Invariants:**
+1. **Zero Arbitrary Code Push:** Public contributors interacting via `/v1/zoo/witness` execute declarative tasks in pull-only sandboxes ([HIP-1511](./hip-1511-safe-public-rlvr-mining-and-poai-merkle-settlement.md)); Hanzo Cloud MUST NEVER execute untrusted contributor binaries on internal nodes.
+2. **Fail-Closed Plane Segregation:** Any attempt to publish a `private_staging` horn, sealed holdout item, or internal Zen 8 artifact through `/v1/zoo/witness` MUST be rejected with HTTP `403` / ZAP `E_EDITORIAL_BLOCKED` and logged to the tamper-evident audit trail.
+3. **Deterministic Idempotency:** All `/v1/research/*`, `/v1/science`, and `/v1/zoo/witness` mutations MUST accept caller idempotency keys and deduplicate by canonical SHA-256 content digest.
 
 ---
 
-### 4. Safe Recursive Evolution (Phase VI)
+### 5. Safe Evolution Orchestration, RSI Campaigns, Milestone-1, and Launch Gates
 
-#### 4.1 Intelligence Transition System ($S_t$)
+#### 5.1 Intelligence Transition System Orchestration ($S_t$)
 
-Recursive system evolution is modeled formally as a discrete **Intelligence Transition System** whose state at step $t$ is a four-tuple:
+Recursive system evolution is orchestrated as a discrete **Intelligence Transition System**:
 
 $$S_t = (M_t,\, L_t,\, H_t,\, V_t)$$
 
-- **$M_t$**: Model weights, adapters, routing policies, and architectural configuration (content-addressed by SHA-256).
-- **$L_t$**: Active semantic lexicon and representational substrate specification $(\mathcal{L}_t, \mathcal{G}_t, \widetilde{E}_t, D_t)$.
-- **$H_t$**: Persistent memory state (HMEM / `.mem` / optional experimental `WitnessedMemory` DAG roots).
-- **$V_t$**: Versioned verification environment (proof-kernel digests, sealed benchmark manifests, Kai policy bundle, and Nio constitutional guard rules).
+where $M_t$ denotes content-addressed model weights/adapters ([HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)), $L_t$ denotes the active versioned representational substrate (`ZIP-0909`), $H_t$ denotes persistent HMEM / witnessed memory roots ([HIP-1488](./hip-1488-hanzo-continuous-learning-architecture.md), [HIP-1493](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md), [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) §2.4), and $V_t$ denotes the immutable verification environment ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4).
 
-An admissible state transition $S_t \longrightarrow S_{t+1}$ is governed by an explicitly defined admissibility predicate $A(S_t, S_{t+1})$ encoding pre-registration, sandboxed evaluation, paired statistical significance, proof-kernel checking, and signed atomic commit with deterministic rollback ([HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md) §4).
-
-#### 4.2 Conditional Invariant Preservation
-
-Let $I(s)$ be a finite conjunction of formally specified safety, coherence, provenance, and retention invariants. Safe recursive evolution requires proving and enforcing the inductive preservation obligation:
+Every transition $S_t \longrightarrow S_{t+1}$ MUST satisfy the conditional invariant preservation contract:
 
 $$I(S_0) \;\land\; \forall s, s'.\;\bigl(I(s) \land A(s, s') \Longrightarrow I(s')\bigr)$$
 
-**Strict Scope and Honesty Clause:** Any theorem establishing this preservation property applies **strictly and conditionally** to:
-1. The explicitly formalized invariant predicate $I$;
-2. The formalized transition model $A$ and its runtime enforcement boundary; and
-3. The explicitly enumerated trusted computing base (TCB) assumptions (proof-kernel soundness, cryptographic hardness of `ML-DSA-65` and SHA-256, hardware/sandbox isolation, and non-compromised human trust roots).
+where admissibility $A(S_t, S_{t+1})$ requires: (1) Science Ledger pre-registration (`/v1/science`), (2) independent proof-kernel checking and Kai 6-verdict acceptance beneath Nio absorbing `DENY` ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)), (3) runtime `DegeneracyGate` and `ZIP-0909` functor migration verification ([HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)), (4) paired sealed-holdout passing on Hanzo Bench ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)), and (5) atomic commit with pre-tested `< 5 s` deterministic rollback. Preservation claims apply strictly and conditionally to the formalized predicate $I$, transition boundary $A$, and enumerated TCB assumptions — never as universal safety claims outside the formal model.
 
-This theorem MUST NEVER be marketed or cited as a proof of "universal AI safety" or unassailable alignment outside its formal model.
+#### 5.2 Fifteen Falsifiable RSI Research Campaigns
 
-#### 4.3 Independent Verifier Evolution Boundary
+Each campaign MUST be pre-registered via `POST /v1/science` before confirmatory execution:
 
-Neither an evolving model $M_t$ nor an autonomous Mugen/Satori loop MAY unilaterally modify $V_t$ (acceptance criteria, proof kernels, sealed holdouts, Kai thresholds, or Nio rules). Any update $V_t \longrightarrow V_{t+1}$ MUST pass all seven mandatory gates in order:
+| # | Campaign | Primary Primitives (`ZIP`) | Verification & Benchmark Target (`HIP`) |
+| :--- | :--- | :--- | :--- |
+| **01** | **Conformal Lexicons** | `ZIP-0904` | `LexiconBench` structural reconstruction in $Cl(4,1)$ |
+| **02** | **Residual Geometry** | `ZIP-0905` | `ResidualBench` Arms A–F + adversarial $E(x)$-coupling probes ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)) |
+| **03** | **Cayley–Dickson Degeneracy** | `ZIP-0905` | `OBS-03` sedenion guard & `DegeneracyGate` calibration ([HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)) |
+| **04** | **Hypergeometric Witnesses** | `ZIP-0904`, `ZIP-0905` | Structured witness compression ratio vs. raw codecs |
+| **05** | **Hopf & Möbius Obstructions** | `ZIP-0906` | `Horn-Obstruction` $\mathbb{Z}_2$ twisted-cocycle detection |
+| **06** | **Witt Structures** | `ZIP-0904` | Null-cone metric preservation under IEEE-754 runtime arithmetic |
+| **07** | **Enriched Species** | `ZIP-0905`, `ZIP-0908` | Arm F compositional enrichment falsification test |
+| **08** | **Cubical Fillers** | `ZIP-0906` | Staged Cubical Agda (`--safe`) open-box Kan fillers ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)) |
+| **09** | **Collective Descent** | `ZIP-0903`, `ZIP-0906` | Distributed patch assembly & `Gluing Obstruction` rejection |
+| **10** | **Filler Complexity** | `ZIP-0906` | `Horn-Complexity` scaling bounds across $n=2,3,4$ |
+| **11** | **Reversible Witnessed HMEM** | `ZIP-0905`, `ZIP-0909` | `HmemHornRetriever` + `HmemPushoutGuard` reversible round-trip ([HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)) |
+| **12** | **Cross-Agent Lexicons & Societies** | `ZIP-0907`, `ZIP-0908` | Enso stratified packets & Sekai/Kai multi-agent transfer |
+| **13** | **Semantic Drift & Substrate Migration** | `ZIP-0909` | Bit-exact `zen7-ple2-v1 -> zen8-adaptive-v2` functor migration & $k$-hop drift |
+| **14** | **Invariant Preservation** | `ZIP-0909` | Lean 4.14.0 machine-checked bounded $S_t$ transition invariants |
+| **15** | **Verified 20-Gen Evolution** | `ZIP-0903..0909` | Closed Mugen/Satori loop clearing 20-generation `EvolutionBench` ([HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)) |
 
-1. **Explicit Specification Change:** A versioned RFC/HIP diff documenting exact rule, kernel, or benchmark modifications.
-2. **Preservation or Refinement Proof:** Formal or formal-bounded demonstration that $V_{t+1}$ does not silently weaken safety invariants $I$ or admit previously rejected invalid proofs.
-3. **Independent Checking:** Verification of the verifier update by an independent build/audit pipeline unreachable by any experimental model principal.
-4. **Versioned Trust Roots:** Cryptographic pinning of new proof-kernel binary digests, policy bundle hashes, and `ML-DSA-65` root keys.
-5. **Regression Testing:** Full replay of golden positive, negative, adversarial, and obstruction test vectors confirming zero silent regressions.
-6. **Human Authorization:** Explicit multi-party human steward sign-off recorded on the immutable audit ledger.
-7. **Deterministic Rollback:** Pre-tested atomic rollback path restoring $V_t$ and quarantining any transitions admitted solely under $V_{t+1}$.
+#### 5.3 Bounded End-to-End Milestone-1 and Twelve Launch Gates (`G01..G12`)
 
-#### 4.4 Kai Acceptance Boundary
+Before scaling to general multimodal or multi-generation autonomous evolution, the harness MUST execute one bounded end-to-end Milestone-1 pipeline (finite ground-truth domain $L_0$ -> matched baseline -> `ZIP-0904`/`ZIP-0905` witnessed encoder -> formal horn/obstruction checked in [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) -> `ResidualBench`/`HornBench` receipts per [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) -> `WitnessedMemory` round-trip per [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) -> clean-room `gen satori` reproduction).
 
-**Kai** (`POST /v1/decisions`, [HIP-1332](./hip-1332-kai-the-decision-model.md)) serves as the typed policy-enforcement boundary over independently produced mathematical and empirical evidence, composed beneath **Nio**'s absorbing deterministic `DENY` lattice (`v_eff = v_det ⊔ v_kai`, [HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)):
+Public beta release requires all twelve fail-closed Launch Gates to pass with signed Science Ledger receipts:
 
-- **Hard Separation from Proof Kernels:** Kai **NEVER replaces a proof kernel**. A learned decision model MUST NOT certify mathematical truth or override a failed Cubical Agda, Lean 4, Rocq, or SMT verification check.
-- **Six-Class Evidence Taxonomy:** Every candidate transition, claim, or memory promotion entering the Kai Acceptance Boundary MUST be classified into exactly one verdict state based on independent evidence receipts:
-
-| Verdict State | Condition | Automatic Promotion Allowed? |
+| Gate | Requirement | Verification Owner |
 | :--- | :--- | :--- |
-| `Formally verified` | Independent proof-kernel receipt passes under pinned $V_t$ with zero unapproved axioms | Eligible (subject to Nio + empirical non-regression + rollback snapshot) |
-| `Empirically supported` | Pre-registered sealed-holdout benchmark passes paired significance ([HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md)) | Eligible strictly for empirical tracks; MUST NOT be labeled formally proven |
-| `Unverified` | Missing kernel receipt, incomplete replication, or open proof obligations | **Blocked** (quarantined) |
-| `Contradicted` | Refuted by counterexample, obstruction (`OBS-01..08`), or failed replication | **Blocked** (rejected + archived as negative result) |
-| `Outside formal model` | Claim touches unformalized domain or unverified TCB assumptions | **Blocked** from automatic promotion; routed to explicit scoping/review |
-| `Requiring human review` | High-impact architectural change, $V_t$ update, or Kai deferral/uncertainty above threshold | **Blocked** pending authenticated human steward approval |
-
----
-
-### 5. Initial RSI Research Campaigns (Phase VIII)
-
-HIP-1518 defines fifteen bounded, falsifiable initial research campaigns. Each campaign MUST pre-register its hypothesis, null hypothesis, formal obligations, and sealed evaluation suite in the Science Ledger ([HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md)) before confirmatory execution:
-
-| # | Campaign | Primary Research Question & Falsifiable Obligation |
-| :--- | :--- | :--- |
-| **01** | **Conformal Lexicons** | Can bounded structured lexicons (finite graphs, ontologies) be embedded in CGA $Cl(p+1, q+1)$ with verified structural reconstruction under $\widetilde{E}(x)=(E(x),W(x))$? |
-| **02** | **Residual Geometry** | Does preserving full multivector/subspace off-shell residuals outperform scalarized and vector baselines on `ResidualBench` Arms A–F at matched compute? |
-| **03** | **Cayley–Dickson Degeneracy** | How do non-associativity ($\mathbb{O}$) and zero-divisor subvarieties ($\mathbb{S}$, $\dim \ge 16$) induce `OBS-03` obstructions, and can fibered witnesses localize them? |
-| **04** | **Hypergeometric Witnesses** | Do candidate hypergeometric witness parameterizations compress structured residuals more efficiently than generic dense witnesses without losing coherence? |
-| **05** | **Hopf Obstructions** | Which cross-representation transport squares trigger topological `OBS-04` obstructions analogous to Hopf/linking invariants, and can they be detected automatically? |
-| **06** | **Witt Structures** | Can Witt vectors and quadratic-form Witt groups provide algebraically sound lifting/grade bookkeeping across discrete-to-continuous semantic encodings? |
-| **07** | **Enriched Species** | Does enriching Joyal species over witness spaces add constructive coherence data or merely reorganize classical combinatorial structure? |
-| **08** | **Cubical Fillers** | For which finite horn families in `HornBench` can Cubical Agda construct explicit fillers with provable resource bounds? |
-| **09** | **Collective Descent** | Under what explicit overlap and cocycle conditions do distributed partial local witnesses glue globally ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §2)? |
-| **10** | **Filler Complexity** | What are the tight asymptotic time, memory, and proof-term size bounds for constructive horn filling across dimensions $n = 2, 3, 4$? |
-| **11** | **Reversible HMEM** | Can `WitnessedMemory` achieve zero-drift reversible encode/store/retrieve/reconstruct over structured knowledge bases at practical storage overhead? |
-| **12** | **Cross-Agent Lexicons** | Can two heterogeneous agents exchange concepts via witnessed geometric transport with lower semantic drift than prose or unstructured embeddings (`LexiconBench`)? |
-| **13** | **Semantic Drift** | How does iterated encode/decode and continual fine-tuning accumulate unaccounted residual loss, and can witness audits detect drift before benchmark regression? |
-| **14** | **Invariant Preservation** | Can a bounded transition system $S_t$ be machine-checked in Lean 4 / Cubical Agda to preserve declared safety and provenance invariants across $k$ transitions? |
-| **15** | **Verified Evolution** | Can one complete closed Mugen/Satori loop produce a paired statistically significant improvement on `EvolutionBench` with zero retention regression and full proof receipts? |
-
----
-
-### 6. Parallel Workstreams, Milestone-1, and Launch Gates (Phase IX)
-
-#### 6.1 Eleven Parallel Engineering Workstreams
-
-Execution across Hanzo and Zoo organizes into eleven decoupled workstreams sharing immutable schema contracts:
-
-1. **Proofs**: `proofs.hanzo.ai`, canonical `proofs/` tree, Cubical Agda / Lean 4 / Rocq CI kernels, dependency graph ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)).
-2. **RSI**: Twelve pure-Rust mathematical operators and Collective Horn Registry in `gen-rsi` / Mugen.
-3. **Satori**: Population engine $c=(A,E,D,W,P)$ and 10-objective Pareto selector with hard safety constraints.
-4. **Bench**: `HornBench`, `ResidualBench` (Arms A–F), `LexiconBench`, `EvolutionBench`, Semantic Reconstruction Benchmark ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3).
-5. **HMEM**: Experimental `WitnessedMemory` backend and reversible memory diagnostic suite.
-6. **Zen**: Canonical 16-bit BF16 mathematical curriculum distillation and `weight_only` / `adaptive_zen8` evaluation.
-7. **Kai**: Six-state Acceptance Boundary policy integration with proof-kernel receipts and Nio guard composition.
-8. **Science**: Science Ledger provenance schema, pre-registration enforcement, and clean-room replication runners.
-9. **Zoo**: Public Mathematical Commons, 8 researcher participation paths, and federated PoAI/PoT attribution (`ZIP-0903`).
-10. **Engine**: Pure-Rust multi-backend (`CUDA`, `Metal`, `ROCm`, `Vulkan`, `CPU`) geometric algebra and witness kernels in `hanzoai/ml` and `hanzoai/engine`.
-11. **Factory**: Reproducible CI pipelines, editorial publication gates ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)), and deterministic release packaging.
-
-#### 6.2 Bounded End-to-End Milestone-1 (12 Ordered Steps)
-
-Before scaling to general multimodal or multi-generation evolution, the program MUST complete one bounded, fully audited end-to-end milestone:
-
-1. Select a finite, machine-checkable semantic ground-truth domain $L_0$ (e.g., typed finite directed graphs or finite formal expressions).
-2. Establish a reproducible conventional neural/vector baseline encoder-decoder on $L_0$ at logged compute and memory budgets.
-3. Implement a candidate geometric encoder $E: L_0 \to \mathcal{G}_0$ (e.g., CGA or Clifford algebra) with its complete 9-property audit.
-4. Capture full non-scalarized off-shell residual geometry $W(x)$ without premature scalar loss collapse.
-5. Implement reconstruction $D(E(x), W(x))$ and measure exact discrepancy under the declared equivalence relation $\simeq$.
-6. Formulate a concrete simplicial/cubical horn-filling or relative lifting problem in Cubical Agda for the transport step.
-7. Produce either a constructive filler $\bar{h}$ OR a machine-checked obstruction certificate (`OBS-01..08`).
-8. Independently re-check the proof or obstruction in a clean-room proof-kernel sandbox with pinned checker versions.
-9. Execute matched-compute `ResidualBench` and `HornBench` runs comparing the candidate against conventional baselines.
-10. Anchor all inputs, code digests, proof receipts, and benchmark measurements in an `ML-DSA-65`-signed Science Ledger receipt.
-11. Persist and round-trip the witnessed representations through the experimental `WitnessedMemory` HMEM backend.
-12. Reproduce the entire pipeline end-to-end through the Mugen RSI harness with independent verification and zero manual patching.
-
-#### 6.3 Twelve Fail-Closed Launch Gates
-
-Public beta launch of the Collective Recursive Intelligence program requires all twelve gates to pass with immutable Science Ledger receipts:
-
-| Gate | Requirement | Pass Criterion |
-| :--- | :--- | :--- |
-| **G01** | Canonical definitions | $\mathcal{L}$, $\mathcal{G}_0$, $\widetilde{E}$, $W(x)$, and $\simeq$ formally specified and reviewed. |
-| **G02** | Cubical Agda workspace | Clean-room reproducible Cubical Agda CI kernel live on `proofs.hanzo.ai`. |
-| **G03** | Reproducible geometric encoder | Deterministic Rust encoder with passing 9-property audit and unit/fuzz suite. |
-| **G04** | Non-scalarized residuals | Full residual geometry preserved end-to-end (`preserve_full_residuals = true`). |
-| **G05** | First horn formally specified | First `HornProblem` registered with boundary artifact digest and assumptions hash. |
-| **G06** | First filler or obstruction machine-checked | Independent kernel receipt verifying either a constructive filler or an `OBS-*` obstruction. |
-| **G07** | Reproducible Bench baselines | `ResidualBench` Arms A–F and `HornBench` baselines published with confidence intervals. |
-| **G08** | Collective witness contribution | At least one distributed partial witness submitted, verified, and tested for descent. |
-| **G09** | Science Ledger provenance | Full `ML-DSA-65`-signed provenance chain linking code, proofs, and benchmarks. |
-| **G10** | Experimental HMEM validated | `WitnessedMemory` passes reversible encode/store/retrieve/reconstruct + quote-gate audit. |
-| **G11** | Independent Kai acceptance boundary | Six-state Kai boundary verified unable to override proof-kernel failures or Nio `DENY`. |
-| **G12** | Approved beta participation interface | Public commons interface cleared by `/v1/zoo/editorial` gate with private Zen 8 isolation proven. |
+| **G01** | Open mathematical primitives published & frozen (`ZIP-0903..0909`) | Zoo Commons (`ZIP-0903`) |
+| **G02** | Multi-prover CI live (`Lean 4.14.0` + `Z3 5.5.0` + staged Cubical Agda) | [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §1 |
+| **G03** | Deterministic Rust witnessed encoders + 9-property audits passing | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) |
+| **G04** | Non-scalarized residual preservation passing $E(x)$-coupling probes | [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) §3.2 |
+| **G05** | First `HornProblem` registered on `/v1/research/horns` | `HIP-1518` §3.1, §4 |
+| **G06** | First filler or `OBS-*` obstruction machine-checked in clean-room CI | [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §1 |
+| **G07** | Reproducible `ResidualBench` A–F & `HornBench` baselines published | [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) §3 |
+| **G08** | Distributed witness receipt submitted & descent-verified via `/v1/zoo/witness` | `HIP-1518` §4, [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3 |
+| **G09** | End-to-end `ML-DSA-65` Science Ledger receipt chain anchored on `/v1/science` | [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §6, [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) §4 |
+| **G10** | `MappedWitnessedPleBank` (`0.0 GiB` VRAM) & `HmemPushoutGuard` validated | [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) §2 |
+| **G11** | Kai 6-verdict boundary verified unable to override kernels or Nio `DENY` | [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §5 |
+| **G12** | Public commons beta cleared by `/v1/zoo/editorial` with zero private leakage | [HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md), `HIP-1518` §4 |
 
 ## Rationale
 
-- **Why Witness-Augmented Encoding instead of pure lossless embedding assumptions:** Algebraic and topological obstructions guarantee that many semantic-to-geometric maps cannot be lossless globally. Pairing $E(x)$ with an explicit dependent witness $W(x)$ turns unaccounted projection loss into a first-class mathematical object that can be audited, transported, or proved obstructed.
-- **Why treat obstructions as first-class outcomes:** Scientific programs that only reward positive theorems induce publication bias and reward hacking. Explicitly classifying `OBS-01..08` ensures negative discoveries prune dead representational branches rapidly and accumulate durable mathematical knowledge.
-- **Why separate Kai from proof kernels:** Statistical decision models excel at policy calibration and deferral under uncertainty, but deductive validity requires small, auditable formal kernels. Keeping Kai strictly downstream of independent proof checkers prevents confidence laundering.
-- **Why enforce 10-objective Pareto optimization with lexicographic safety constraints:** Scalarizing accuracy, compression, proof coverage, and safety into one weighted sum permits unsafe or unsound candidates to outscore safe ones via high speed or compression. Hard non-tradable constraints eliminate that failure mode by construction.
+- **Why split Zoo ZIPs (`ZIP-0903..0909`) from Hanzo HIPs (`HIP-1518..1521`):** Mathematical theorems and open DeSci commons protocols belong in a 501(c)(3) public-goods repository (`zooai/ZIPs`) so external mathematicians and competing implementations can adopt them without vendor lock-in. Hanzo HIPs remain crisp, implementable specifications for pure-Rust operators, ML engine runtimes, CI verification pipelines, benchmark harnesses, and Cloud APIs.
+- **Why 12 typed pure-Rust operators over a 10-objective Pareto frontier:** Typing every research step (`conjecture`..`distill`) enforces uniform provenance, resource bounds, and epistemic tagging, while lexicographic Pareto gating guarantees that speed or compression gains can never trade away safety or proof soundness.
 
 ## Security Considerations
 
-1. **Verifier Capture & Self-Modification:** A proposer agent or mutated Satori candidate MUST NEVER hold write permissions to $V_t$, proof-kernel binaries, sealed holdout splits, or Kai/Nio policy bundles (§4.3).
-2. **Axiom Smuggling and Proof Forgery:** Proof-kernel runs MUST inspect and pin exact compiler flags (e.g., `--safe` in Cubical Agda, `#print axioms` audit in Lean 4, `Print Assumptions` in Rocq) and reject any unapproved `postulate`, `sorry`, `admit`, or inconsistent axiom combinations.
-3. **Memory Poisoning in `WitnessedMemory`:** Untrusted witnesses MUST NOT bypass the [HIP-1493](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) verbatim-span quote gate or tenant isolation boundary; `epistemic_class` MUST be stamped server-side from verified receipts and MUST NEVER be elevated by caller-supplied metadata.
-4. **Private Research Leakage:** `private_staging` Zen 8 weights, sealed holdout items, and proprietary RSI internals MUST remain cryptographically segregated from public `HornProblem` and `proofs.hanzo.ai` exports, enforced fail-closed by [HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md).
-5. **Compute & DoS Bounding:** Every `conjecture`, `fill`, `refute`, and `benchmark` operator run MUST execute inside resource-bounded sandboxes with hard CPU, GPU, memory, and proof-term size limits.
+1. **Verifier Capture Prevention:** Neither `gen satori` operators nor mutated candidates $c=(A,E,D,W,P)$ MAY hold write permissions to $V_t$, proof-kernel binaries, sealed holdout manifests, or Kai/Nio policy bundles ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4).
+2. **Epistemic Privilege Escalation Prevention:** `epistemic_class` MUST be computed server-side from verified kernel or Science Ledger receipts; caller-supplied claims MUST NOT elevate `model_assertion` or `unverified_conjecture` to `verified_theorem`.
+3. **Cross-Plane Firewall Enforcement:** All outbound exports from `/v1/research/*` and `/v1/science` to `/v1/zoo/witness` MUST pass [HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md) sanitization, blocking private Zen 8 weights, sealed holdouts, credentials, and internal topology.
+4. **Resource & DoS Bounding:** Every `/v1/research/operators/{op}` invocation MUST enforce hard CPU, GPU, memory, wall-clock, and proof-term byte limits inside an unprivileged network-isolated sandbox.
 
 ## References
 
 - [HIP-0129](./hip-0129-eval-the-judgment-plane.md) — Eval: The Judgment Plane
 - [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) — Hanzo Intelligence Index (`HII v1.0`), Science & Engineering Index (`SEI v1.0`), and RSI Index (`RSI-I v1.0`)
 - [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md) — Satori-1 Recursive Latent Architecture
-- [HIP-0511](./hip-0511-model-families.md) — Model Families Standard
+- [HIP-0511](./hip-0511-model-families.md) — Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World
 - [HIP-1332](./hip-1332-kai-the-decision-model.md) — Kai: The Decision Model
 - [HIP-1403](./hip-1403-autonomous-scientific-research-protocol.md) — Autonomous Scientific Research Protocol
 - [HIP-1478](./hip-1478-federated-leaderless-model-evolution.md) — Federated Leaderless Model Evolution
@@ -587,8 +340,18 @@ Public beta launch of the Collective Recursive Intelligence program requires all
 - [HIP-1494](./hip-1494-mugen-bounded-multi-timescale-evolution.md) — Mugen: Bounded Multi-Timescale Evolution
 - [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) — Satori: Unified Cognitive Architecture Interface
 - [HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md) — Editorial Publication Gate, Autonomous Science Fleet Attribution, and Native Publishing Standard
-- [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) — `proofs.hanzo.ai` Multi-Prover Verification Workspace, Federated Witness Assembly, and Hanzo Bench Mathematical Suites
-- `ZIP-0903` — Zoo Open Mathematical Commons, Distributed Horn Research, and Federated Superintelligence Attribution (Zoo Labs Foundation)
+- [HIP-1511](./hip-1511-safe-public-rlvr-mining-and-poai-merkle-settlement.md) — Safe Public RLVR Mining and PoAI Merkle Settlement Protocol
+- [HIP-1517](./hip-1517-organization-groups.md) — Organization Groups
+- [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) — `proofs.hanzo.ai` Multi-Prover Verification Pipeline, Federated Witness Assembly, and Kai Epistemic Acceptance Boundary
+- [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) — Witnessed ML Engine and Five-Family Model Runtime Architecture (Zen 8, Kai, Jin, Sekai, Enso)
+- [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) — Hanzo Bench Verification Suites, Adversarial Residual Probes, and Satori Science Ledger Receipts
+- `ZIP-0903` — Zoo Open Mathematical Commons, Distributed Horn Research, and Federated Superintelligence Attribution (`https://zips.zoo.ngo`)
+- `ZIP-0904` — Conformal Geometric Algebra $Cl(4,1)$ and Hypergeometric CSG Semantic Lexicons (`https://zips.zoo.ngo`)
+- `ZIP-0905` — Cayley–Dickson Degeneracy Diagnostics and Off-Shell Witness Pullback Recovery (`https://zips.zoo.ngo`)
+- `ZIP-0906` — Simplicial Horn Filling, Sheaf Descent, and Topological Obstructions (`https://zips.zoo.ngo`)
+- `ZIP-0907` — Self-Bootstrapping Symbolic Knowledge Packets & Stratified Decryption (`https://zips.zoo.ngo`)
+- `ZIP-0908` — Epistemic Lenses, Back-Translation Soundness & Emergent Artificial Research Societies (`https://zips.zoo.ngo`)
+- `ZIP-0909` — Natural-Transformation Substrate Co-Evolution & Categorical Knowledge Pushouts (`https://zips.zoo.ngo`)
 
 ## Copyright
 

@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:1466bb3b408f363e1c9984b2af190a3915475e5ae693efb448801a6cd46a95b7",
+    "digest": "sha256:b18656b38d930ac765d363ff1c6fedace3b50b100cf0aac65133dc35a3cedc29",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 417,
+    "hip_count": 419,
     "status": {
-      "Draft": 145,
+      "Draft": 147,
       "Final": 255,
       "Living": 17
     },
@@ -20,15 +20,15 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 397
+      "Standards Track": 399
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
-      "Core": 77,
+      "Core": 78,
       "Cryptography": 8,
       "Governance": 17,
-      "Infrastructure": 121,
+      "Infrastructure": 122,
       "Interface": 58,
       "Meta": 4,
       "Operator": 17,
@@ -36,7 +36,7 @@
       "Security": 20
     },
     "architecture_assignment": {
-      "category-inference": 321,
+      "category-inference": 323,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -44,8 +44,8 @@
       "application-environment": 92,
       "coordination": 19,
       "economic-production": 43,
-      "execution": 148,
-      "hanzo": 84,
+      "execution": 149,
+      "hanzo": 85,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,21 +55,21 @@
         "none": 3,
         "partial": 59,
         "shipped": 173,
-        "unassessed": 182
+        "unassessed": 184
       },
       "cpp": {
         "partial": 5,
         "shipped": 1,
-        "unassessed": 411
+        "unassessed": 413
       },
       "rust": {
-        "none": 3,
-        "partial": 51,
+        "none": 1,
+        "partial": 55,
         "shipped": 22,
         "unassessed": 341
       }
     },
-    "outstanding_review_hips": 417,
+    "outstanding_review_hips": 419,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -15857,7 +15857,7 @@
           "motivation": true,
           "scope": false,
           "ownership": true,
-          "dependencies": false,
+          "dependencies": true,
           "interfaces": true,
           "semantics": false,
           "state": false,
@@ -15874,14 +15874,13 @@
           "implementation": true,
           "documentation": false,
           "editorial": false,
-          "licensing": false,
+          "licensing": true,
           "governance": false
         },
         "missing_section_candidates": [
           "architecture",
           "terminology",
           "scope",
-          "dependencies",
           "semantics",
           "state",
           "identity",
@@ -15894,7 +15893,6 @@
           "testing",
           "documentation",
           "editorial",
-          "licensing",
           "governance"
         ],
         "terminology_candidates": [],
@@ -16173,7 +16171,7 @@
           "motivation": true,
           "scope": false,
           "ownership": false,
-          "dependencies": false,
+          "dependencies": true,
           "interfaces": false,
           "semantics": false,
           "state": false,
@@ -16190,7 +16188,7 @@
           "implementation": true,
           "documentation": false,
           "editorial": false,
-          "licensing": false,
+          "licensing": true,
           "governance": false
         },
         "missing_section_candidates": [
@@ -16198,7 +16196,6 @@
           "terminology",
           "scope",
           "ownership",
-          "dependencies",
           "interfaces",
           "semantics",
           "state",
@@ -16212,7 +16209,6 @@
           "testing",
           "documentation",
           "editorial",
-          "licensing",
           "governance"
         ],
         "terminology_candidates": [],
@@ -33517,7 +33513,7 @@
     {
       "hip": "HIP-1518",
       "file": "HIPs/hip-1518-satori-collective-recursive-intelligence.md",
-      "title": "Satori Collective Recursive Intelligence, Witness-Augmented Geometric Representation, and Safe Evolution Standard",
+      "title": "Satori Collective Recursive Intelligence — Hanzo RSI Harness, Pure-Rust Research Operators, and Cloud Research Plane",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Core",
@@ -33529,7 +33525,7 @@
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
-        "rust": "none"
+        "rust": "partial"
       },
       "dependencies": [
         "HIP-0129",
@@ -33545,7 +33541,8 @@
         "HIP-1492",
         "HIP-1493",
         "HIP-1494",
-        "HIP-1495"
+        "HIP-1495",
+        "HIP-1508"
       ],
       "dependency_cycle": null,
       "dangling_references": [],
@@ -33560,7 +33557,7 @@
           "ownership": false,
           "dependencies": false,
           "interfaces": true,
-          "semantics": true,
+          "semantics": false,
           "state": false,
           "events": false,
           "identity": false,
@@ -33571,7 +33568,7 @@
           "performance": false,
           "economics": false,
           "compatibility": false,
-          "testing": true,
+          "testing": false,
           "implementation": true,
           "documentation": false,
           "editorial": false,
@@ -33584,6 +33581,7 @@
           "scope",
           "ownership",
           "dependencies",
+          "semantics",
           "state",
           "events",
           "identity",
@@ -33593,6 +33591,7 @@
           "performance",
           "economics",
           "compatibility",
+          "testing",
           "documentation",
           "editorial",
           "licensing",
@@ -33605,7 +33604,7 @@
     {
       "hip": "HIP-1519",
       "file": "HIPs/hip-1519-proofs-workspace-and-federated-witness-assembly.md",
-      "title": "proofs.hanzo.ai Multi-Prover Verification Workspace, Federated Witness Assembly, and Hanzo Bench Mathematical Suites",
+      "title": "proofs.hanzo.ai Multi-Prover Verification Pipeline, Federated Witness Assembly, and Kai Epistemic Acceptance Boundary",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Infrastructure",
@@ -33617,15 +33616,17 @@
       "implementation": {
         "go": "unassessed",
         "cpp": "unassessed",
-        "rust": "none"
+        "rust": "partial"
       },
       "dependencies": [
         "HIP-0005",
         "HIP-0129",
         "HIP-0311",
+        "HIP-1332",
         "HIP-1403",
         "HIP-1478",
         "HIP-1482",
+        "HIP-1492",
         "HIP-1494",
         "HIP-1508",
         "HIP-1511",
@@ -33641,10 +33642,10 @@
           "terminology": false,
           "motivation": true,
           "scope": false,
-          "ownership": true,
+          "ownership": false,
           "dependencies": true,
           "interfaces": false,
-          "semantics": true,
+          "semantics": false,
           "state": false,
           "events": false,
           "identity": false,
@@ -33652,10 +33653,94 @@
           "security": true,
           "privacy": false,
           "reliability": false,
-          "performance": true,
+          "performance": false,
           "economics": false,
-          "compatibility": false,
+          "compatibility": true,
           "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": true,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "ownership",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
+          "documentation",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1520",
+      "file": "HIPs/hip-1520-witnessed-ml-engine-and-model-runtime.md",
+      "title": "Witnessed ML Engine and Five-Family Model Runtime Architecture (Zen 8, Kai, Jin, Sekai, Enso)",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0005",
+        "HIP-0311",
+        "HIP-0511",
+        "HIP-1332",
+        "HIP-1488",
+        "HIP-1489",
+        "HIP-1491",
+        "HIP-1492",
+        "HIP-1493",
+        "HIP-1495",
+        "HIP-1518",
+        "HIP-1519"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": false,
           "implementation": true,
           "documentation": false,
           "editorial": false,
@@ -33665,19 +33750,105 @@
         "missing_section_candidates": [
           "terminology",
           "scope",
+          "ownership",
+          "dependencies",
           "interfaces",
+          "semantics",
           "state",
           "events",
           "identity",
           "permissions",
           "privacy",
           "reliability",
+          "performance",
           "economics",
-          "compatibility",
+          "testing",
           "documentation",
           "editorial",
           "licensing",
           "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1521",
+      "file": "HIPs/hip-1521-hanzo-bench-verification-suites.md",
+      "title": "Hanzo Bench Verification Suites, Adversarial Residual Probes, and Satori Science Ledger Receipts",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0005",
+        "HIP-0129",
+        "HIP-0311",
+        "HIP-1403",
+        "HIP-1494",
+        "HIP-1508",
+        "HIP-1518",
+        "HIP-1519",
+        "HIP-1520"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": false,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": true,
+          "reliability": false,
+          "performance": true,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "interfaces",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "reliability",
+          "economics",
+          "compatibility",
+          "documentation",
+          "editorial",
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []
