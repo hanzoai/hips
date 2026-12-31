@@ -33,7 +33,7 @@ unrelated service, so this controller needs a different one when it ships.
 Hanzo operates 15+ stateful services across two Kubernetes clusters (hanzo-k8s,
 lux-k8s). Each service adopted its own backup approach:
 
-- **PostgreSQL** runs a CronJob with `pg_dump` every 6 hours (HIP-1104).
+- **Hanzo SQL** runs a CronJob with `sql_dump` every 6 hours (HIP-0402).
 - **KV** relies on RDB snapshots that only persist to the local PVC.
 - **Hanzo Datastore** has no automated backup; operators run manual `BACKUP` commands.
 - **MinIO** replicates buckets between clusters but has no off-site copy.
@@ -120,7 +120,7 @@ The backup controller manages the following data stores:
 ```
 Backup Controller (:8065)
   │
-  ├── PostgreSQL (HIP-1104)  ── pg_basebackup + WAL archiving
+  ├── Hanzo SQL (HIP-0402)   ── sql_basebackup + WAL archiving
   ├── hanzo-kv  (HIP-0403)   ── ZapDB streaming snapshot export (HIP-0107)
   ├── Hanzo Datastore (HIP-1241)  ── BACKUP DATABASE ... TO S3
   ├── MinIO/S3   (HIP-0405)  ── mc mirror (bucket replication)
@@ -143,13 +143,13 @@ Two complementary backup mechanisms run simultaneously:
    any second within the WAL retention window (default: 7 days). Configuration:
 
    ```ini
-   # postgresql.conf additions for PITR
+   # sqld.conf additions for PITR
    archive_mode = on
    archive_command = 'backup-wal-push %p --endpoint s3://hanzo-backups/wal/%f'
    archive_timeout = 60
    ```
 
-2. **Periodic base backups.** A full `pg_basebackup` runs every 24 hours. This
+2. **Periodic base backups.** A full `sql_basebackup` runs every 24 hours. This
    establishes a restore baseline. PITR replays WAL on top of the most recent
    base backup.
 
@@ -157,12 +157,12 @@ Two complementary backup mechanisms run simultaneously:
 
    ```bash
    # Restore base backup
-   backup-pg-restore --base-backup 20260223_000000 \
+   backup-sql-restore --base-backup 20260223_000000 \
      --target-time "2026-02-23 14:30:00 UTC" \
      --endpoint s3://hanzo-backups
    ```
 
-The existing `pg_dump` CronJob (HIP-1104) continues as a logical backup for
+The existing `sql_dump` CronJob (HIP-0402) continues as a logical backup for
 selective per-database restore. It supplements but does not replace PITR.
 
 #### `hanzo-kv` / ZapDB KV (Standard Tier)
@@ -290,16 +290,16 @@ To perform PITR:
 
 ```bash
 # 1. Stop the target SQL instance
-kubectl scale statefulset postgres --replicas=0
+kubectl scale statefulset hanzo-sql --replicas=0
 
 # 2. Restore base backup + replay WAL to target time
-backup-pg-restore \
+backup-sql-restore \
   --cluster hanzo-k8s \
   --target-time "2026-02-23 14:30:00 UTC" \
-  --output /var/lib/postgresql/data
+  --output /var/lib/hanzo/sql/data
 
 # 3. Start SQL (it will replay WAL to the target time)
-kubectl scale statefulset postgres --replicas=1
+kubectl scale statefulset hanzo-sql --replicas=1
 ```
 
 For KV and Hanzo Datastore, PITR is not natively supported. Recovery is to the
@@ -344,10 +344,10 @@ automated restore tests on every backup:
    most recent backup of each Critical-tier service. If the restore succeeds
    and basic health checks pass, the test passes.
 
-3. **Data consistency check**: For PostgreSQL, run `pg_restore --list` to
+3. **Data consistency check**: For Hanzo SQL, run `sql_restore --list` to
    verify the dump TOC is valid. For Hanzo Datastore, run `CHECK TABLE` on
-   restored tables. For KV, load the RDB and run `DBSIZE` to verify
-   non-zero key count.
+   restored tables. For KV, verify the restored ZapDB snapshot key count via
+   `hanzod` (`ZAP_MSG_KV_BIN = 302` on `:9182`).
 
 Verification runs as a CronJob at 04:00 UTC daily (`backup-verify --all-critical`).
 Failures trigger PagerDuty alerts at the same severity as a production outage.
@@ -416,7 +416,7 @@ Scenario: hanzo-k8s is destroyed (provider outage). RTO: 1 hour.
 
 1. Provision new Kubernetes cluster in secondary region.
 2. `velero restore create --from-backup hanzo-cluster-backup-latest`
-3. `backup-pg-restore --cluster hanzo-k8s --latest`
+3. `backup-sql-restore --cluster hanzo-k8s --latest`
 4. `backup-kv-restore --cluster hanzo-k8s --latest`
 5. `backup-ch-restore --cluster hanzo-k8s --latest`
 6. Update DNS (hanzo.id, cloud.hanzo.ai, etc.) to new cluster IP.
