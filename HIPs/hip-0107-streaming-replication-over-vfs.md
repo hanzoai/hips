@@ -5,7 +5,7 @@ author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
 status: Final
-implementation-go: partial
+implementation-go: shipped
 created: 2026-05-18
 requires: HIP-0026, HIP-0027, HIP-0302
 ---
@@ -74,14 +74,17 @@ below.
                 └───────────────────────────────────────────┘
 ```
 
-Four canonical source adapters ship with `hanzoai/replicate`:
+Four canonical source adapters ship with `hanzoai/replicate` and `hanzo.ai/vfs/pkg/stream`:
 
 | Source | Engine | Frame definition |
 |---|---|---|
-| `source/sqlite-wal` | SQLite WAL (the original Litestream surface) | WAL frames, header per Litestream protocol |
+| `pg-wal` | PostgreSQL WAL streaming (`vfs stream archive/restore --source=pg-wal`) | Content-addressed, blake3-verified, PQ-sealed WAL segments with idempotent dedupe + divergent-segment quarantine (`ErrDivergentSegment`) |
+| `source/sqlite-wal` | SQLite WAL / LTX (`hanzo.ai/vfs/pkg/stream.LTXStore` + `hanzoai/replicate`) | WAL / LTX frames over Pure-PQ ZAP (`zap+pq://s3.zt:18901`), zero AWS SDK |
 | `source/zapdb-log` | ZapDB incremental backup | ZAP frame format (magic `0x5A415001`, defined in HIP-0302 §"ZapDB Streaming Replication") |
 | `source/chain-state` | Lux primary network, regulated EVM L1, Z-Chain, Hanzo's L1 | per-block state delta + snapshot frames |
 | `source/generic-log` | Any append-only log file or Unix socket | length-prefixed records |
+
+**Zero duplicate backups rule:** All cluster backups stream incrementally through the single `hanzo.ai/vfs` -> Hanzo S3 (`zap+pq://s3.zt:18901`) content-addressed layer (`PutIfAbsent` dedupe on `chunks/<2hex>/<blake3>`). Bespoke standalone S3 WAL uploaders (`hanzo-wal-archive`) and duplicate full-copy cron dumps on local node disks (`dgx:/home/z/backup/`, `rclone`/`restic` shell wrappers) are superseded by `vfs stream` + `hanzoai/replicate` over `vfs`.
 
 All four implement:
 
@@ -380,4 +383,3 @@ follows the phases below.
   - `~/work/hanzo/vfs` — the sink backends (`vfs.Backend`).
 - Litestream protocol (SQLite WAL framing): https://litestream.io
 - age v1.3.0+ PQ-hybrid recipients: https://age-encryption.org
-- [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) (2026-07-08, Hanzo Research Paper)
