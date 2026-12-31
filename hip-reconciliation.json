@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:ef24d94d631cd5294135d76f330d407ae92c77974edff7265b6e820cc10e36ff",
+    "digest": "sha256:1d7fd0b5aebc3e83238322b9aba3de7bebaa408eb475a02ff2ef7b8fc1da854b",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -33253,7 +33253,7 @@
     {
       "hip": "HIP-1515",
       "file": "HIPs/hip-1515-hanzo-cloud-production-architecture.md",
-      "title": "Hanzo Cloud Production Architecture — 1:1 Service Bijection, Quasar ZapDB KV, and Four-Profile Ephemeral hanzo-vm Isolation",
+      "title": "Hanzo Cloud Production Architecture — 100% Stateless Deployment/cloud, Zero-Raft 5-Workload Quasar ZapDB, and Four-Profile Ephemeral hanzo-vm Isolation",
       "status": "Final",
       "type": "Standards Track",
       "category": "Infrastructure",
@@ -33348,7 +33348,7 @@
     {
       "hip": "HIP-1516",
       "file": "HIPs/hip-1516-unified-cross-architecture-zapdb-storage-engine.md",
-      "title": "Unified Cross-Architecture ZapDB Storage Engine — Pluggable 1x Per-Node Storage Plane for KV, Hanzo SQL (zap_tam), Hanzo Datastore, and Quasar Ledger",
+      "title": "Unified Cross-Architecture ZapDB Storage Engine — Zero-Raft Pluggable 1x Per-Node Storage Plane for KV, Hanzo SQL (zap_tam), Hanzo Datastore, Quasar Ledger, and Hanzo PubSub/Streams",
       "status": "Draft",
       "type": "Standards Track",
       "category": "Infrastructure",

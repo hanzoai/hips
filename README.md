@@ -458,8 +458,8 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | Pure Native Binary PQ ZAP and Binary WebSocket Trans... | Standards Track | Core | Final | shipped | - | shipped |
 | [HIP-1513](./HIPs/hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) | RNS Cryptographic Discovery and Federated Zero-Trust... | Standards Track | Infrastructure | Final | shipped | - | shipped |
 | [HIP-1514](./HIPs/hip-1514-worker-bee-isolation-two-plane-trust-split.md) | Worker-Bee Isolation and Two-Plane Trust Split (Plan... | Standards Track | Infrastructure | Final | shipped | - | shipped |
-| [HIP-1515](./HIPs/hip-1515-hanzo-cloud-production-architecture.md) | Hanzo Cloud Production Architecture — 1:1 Service Bi... | Standards Track | Infrastructure | Final | shipped | - | shipped |
-| [HIP-1516](./HIPs/hip-1516-unified-cross-architecture-zapdb-storage-engine.md) | Unified Cross-Architecture ZapDB Storage Engine — Pl... | Standards Track | Infrastructure | Draft | partial | partial | partial |
+| [HIP-1515](./HIPs/hip-1515-hanzo-cloud-production-architecture.md) | Hanzo Cloud Production Architecture — 100% Stateless... | Standards Track | Infrastructure | Final | shipped | - | shipped |
+| [HIP-1516](./HIPs/hip-1516-unified-cross-architecture-zapdb-storage-engine.md) | Unified Cross-Architecture ZapDB Storage Engine — Ze... | Standards Track | Infrastructure | Draft | partial | partial | partial |
 
 ## HIP Process
 
