@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:1d7fd0b5aebc3e83238322b9aba3de7bebaa408eb475a02ff2ef7b8fc1da854b",
+    "digest": "sha256:8efb08f90e491bf0f005eafa9c6940afbc9f4d830bbcd5f4bec39d9bbbc79e90",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 414,
+    "hip_count": 415,
     "status": {
-      "Draft": 142,
+      "Draft": 143,
       "Final": 255,
       "Living": 17
     },
@@ -20,14 +20,14 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 394
+      "Standards Track": 395
     },
     "category": {
       "Application": 86,
       "Bridge": 2,
       "Core": 76,
       "Cryptography": 8,
-      "Governance": 16,
+      "Governance": 17,
       "Infrastructure": 120,
       "Interface": 58,
       "Meta": 4,
@@ -36,7 +36,7 @@
       "Security": 20
     },
     "architecture_assignment": {
-      "category-inference": 318,
+      "category-inference": 319,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 19,
       "economic-production": 43,
       "execution": 147,
-      "hanzo": 82,
+      "hanzo": 83,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,21 +55,21 @@
         "none": 3,
         "partial": 59,
         "shipped": 173,
-        "unassessed": 179
+        "unassessed": 180
       },
       "cpp": {
         "partial": 5,
         "shipped": 1,
-        "unassessed": 408
+        "unassessed": 409
       },
       "rust": {
         "none": 1,
         "partial": 51,
         "shipped": 22,
-        "unassessed": 340
+        "unassessed": 341
       }
     },
-    "outstanding_review_hips": 414,
+    "outstanding_review_hips": 415,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -33426,6 +33426,89 @@
           "editorial",
           "licensing",
           "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1517",
+      "file": "HIPs/hip-1517-organization-groups.md",
+      "title": "Organization Groups: Hierarchical Multi-Org Billing, Identity, and Namespace Governance",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Governance",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "unassessed"
+      },
+      "dependencies": [
+        "HIP-0026",
+        "HIP-0118",
+        "HIP-0119",
+        "HIP-0519",
+        "HIP-0521",
+        "HIP-1045",
+        "HIP-1232",
+        "HIP-1482",
+        "HIP-1515"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": true,
+          "compatibility": false,
+          "testing": false,
+          "implementation": false,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": true
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "compatibility",
+          "testing",
+          "implementation",
+          "documentation",
+          "editorial",
+          "licensing"
         ],
         "terminology_candidates": [],
         "issues": []
