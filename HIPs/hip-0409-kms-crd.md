@@ -77,7 +77,7 @@ Deployment, Service. KMS itself exposes a CRD (`KMSSecret`) that any other Servi
 - [HIP-1509](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md) (Sovereign Multi-Cloud & Hardware Post-Quantum HSM Standard)
 - [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) (Three-Tier Pure-PQ Internal Network PKI & SPIFFE mTLS)
 - Lux `LP-7410` (Post-Quantum HSM and Cloud KMS Abstraction), `LP-7420` (Sovereign M-of-N Multi-Cloud and Local Threshold HSM Quorum), `LP-7430` (Three-Tier Pure-PQ Internal Network PKI and Zero-Wildcard SPIFFE mTLS), and `LP-7325` (KMS Hardware Security Module Integration)
-- Zoo `ZIP-0014` (Zoo KMS Integration via Lux KMS), `ZIP-0822` (Sovereign Multi-Cloud & Local PQ HSM Custody), and `ZIP-0823` (Three-Tier Pure-PQ Internal Network PKI)
+- Zoo `ZIP-0014` (Zoo KMS Integration via Lux KMS), `ZIP-0825` (Sovereign Multi-Cloud & Local PQ HSM Custody), and `ZIP-0826` (Three-Tier Pure-PQ Internal Network PKI)
 - All services depend on KMS for secret resolution.
 
 ## 2026-12 Production Implementation & Security Invariants

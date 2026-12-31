@@ -193,7 +193,7 @@ All implementations of HIP-1509 MUST enforce the following seven non-negotiable 
 - Lux `LP-7323` — LSS-MPC Dynamic Resharing Extension (`luxdao/lps`)
 - Lux `LP-4700` & `LP-4790` — Threshold MPC Family Umbrella & Pulsar NIST MPTC (`luxdao/lps`)
 - Zoo `ZIP-0014` — Zoo KMS Integration via Lux KMS (`zooai/ZIPs`)
-- Zoo `ZIP-0822` — Sovereign Multi-Cloud & Local PQ HSM Custody for DeAI/DeSci (`zooai/ZIPs`)
+- Zoo `ZIP-0825` — Sovereign Multi-Cloud & Local PQ HSM Custody for DeAI/DeSci (`zooai/ZIPs`)
 - [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) — Post-Quantum Security for AI Infrastructure
 - [HIP-0027](./hip-0027-secrets-management-standard.md) — Secrets Management Standard
 - [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md) — ZAP-Native Transport & gRPC Elimination

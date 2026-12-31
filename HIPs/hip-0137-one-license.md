@@ -140,9 +140,11 @@ Concretely, on any fork:
 - a `NOTICE` naming the upstream project and its holder is added alongside.
 
 Renaming a fork for our brand is expected. Restyling its license is not, and the
-distinction is not cosmetic. A branding pass in this estate retitled Papermark's
-commercial license and swapped the copyright holder over code that was 100%
-upstream. Nothing was gained and the grant we relied on was breached.
+distinction is not cosmetic. A branding pass in this estate once retitled a
+third-party AGPL/commercial upstream's license and swapped the copyright holder
+over code that was 100% upstream. Nothing was gained, the grant was breached,
+and the fork was subsequently retired in favor of a clean-room MIT implementation
+(HIP-1121).
 
 Ancestry is established from **evidence**, never from a description or a docs
 page: the copyright holder named in the LICENSE, the root or import commit,

@@ -38,7 +38,7 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 ### 1. Adoption of Canonical Lux Three-Tier Pure-PQ PKI Standard (`LP-7430`)
 
-Hanzo Cloud (`hanzoai/cloud/internal/pqpki`), Hanzo Ingress/Edge (`hanzoai/ingress`, `hanzoai/edge`), Hanzo ZT (`hanzoai/zt`), and all stateful/stateless Hanzo services (`sql`, `kv`, `datastore`, `s3`, `git`, `mpc`, `o11y`) SHALL adopt the canonical Lux `LP-7430` Three-Tier Pure-PQ PKI architecture (and align cross-ecosystem DeAI/DeSci federation with Zoo `ZIP-0823`):
+Hanzo Cloud (`hanzoai/cloud/internal/pqpki`), Hanzo Ingress/Edge (`hanzoai/ingress`, `hanzoai/edge`), Hanzo ZT (`hanzoai/zt`), and all stateful/stateless Hanzo services (`sql`, `kv`, `datastore`, `s3`, `git`, `mpc`, `o11y`) SHALL adopt the canonical Lux `LP-7430` Three-Tier Pure-PQ PKI architecture (and align cross-ecosystem DeAI/DeSci federation with Zoo `ZIP-0826`):
 
 - **Signature Algorithm:** Pure **FIPS 204 `ML-DSA-65`** (ASN.1 OID `2.16.840.1.101.3.4.3.18`) across all three tiers (Tier 0 Root, Tier 1 Intermediate, Tier 2 Leaf). Mixed classical/PQ chains MUST be rejected by Pure-PQ verifiers (`ErrNotPurePQChain`).
 - **Key Exchange:** Pure **FIPS 203 `ML-KEM-1024`** over TLS 1.3 (`zap-stream/1`) for all internal mTLS connections ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md)).
@@ -164,7 +164,7 @@ Every internal `zap-stream/1` server and client MUST enforce:
 - Lux `LP-7410` — Post-Quantum HSM and Cloud KMS Abstraction (`luxdao/lps`)
 - Lux `LP-7420` — Sovereign M-of-N Multi-Cloud and Local Threshold HSM Quorum (`luxdao/lps`)
 - Lux `LP-7325` — Lux KMS Hardware Security Module Integration (`luxdao/lps`)
-- Zoo `ZIP-0823` — Three-Tier Pure-PQ Internal Network PKI for DeAI & DeSci (`zooai/ZIPs`)
+- Zoo `ZIP-0826` — Three-Tier Pure-PQ Internal Network PKI for DeAI & DeSci (`zooai/ZIPs`)
 - [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) — Post-Quantum Security for AI Infrastructure
 - [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md) — ZAP-Native Transport & gRPC Elimination
 - [HIP-0409](./hip-0409-kms-crd.md) — KMS CRD

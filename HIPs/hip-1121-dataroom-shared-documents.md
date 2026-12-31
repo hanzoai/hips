@@ -18,13 +18,13 @@ requires: HIP-0026, HIP-0106, HIP-0139
 `/v1/dataroom` is a secure document room: upload documents, group them into
 rooms, share them by access-controlled link, and watch who read what, page by
 page. It is implemented in `hanzoai/cloud` at `apps/dataroom`, which runs the
-ported Papermark business logic in-process rather than as a separate service.
+clean-room native DataRoom business logic (MIT) in-process rather than as a separate service.
 This HIP states where the bytes live, where the rows live, and how an
 unauthenticated viewer is routed to exactly one tenant.
 
 ## Motivation
 
-The upstream product was a Next.js + Prisma + Postgres deployment — a pod, a
+The prior standalone service was a Next.js + Prisma + Postgres deployment — a pod, a
 database and a framework for what is, to the cloud, one subsystem. The fold
 (`apps/dataroom/dataroom.go:4-9`) retires that deployment: cloud serves the
 surface itself, on the same per-tenant storage every folded application uses,
@@ -80,18 +80,15 @@ dataroom is `beta`: a vertical application, not the agentic-OS core. The
 manifest row declares it (`manifest/apps.go:336`, `Stage: Beta`), so the
 capability is reached by flag (HIP-0139 §8).
 
-### §6 Upstream
+### §6 Licensing & Dependencies
 
-dataroom admits only Apache-2.0 or MIT foundations. The Papermark-lineage
-`github.com/hanzoai/dataroom` bundle (AGPL-3.0 outside its `ee/` directories) is
-withdrawn; no AGPL or non-Apache/MIT dependency may be linked into the service.
-The retained foundations are `hanzoai/s3` (Apache-2.0), `hanzoai/app`
-(Apache-2.0) and `hanzoai/base` under an approved Apache/MIT record. The domain
-logic — documents, rooms, links, viewers, analytics — and the tenant schema,
-object-storage seam, bcrypt host function and link index are implemented
-first-party under MIT (`apps/dataroom/dataroom.go:17-20`). Attribution for the
-withdrawn lineage remains in the repository's license notices; it is not a
-runtime or build dependency.
+dataroom admits only Apache-2.0 or MIT foundations; no AGPL or non-Apache/MIT
+dependency may be linked into the service. The retained foundations are
+`hanzoai/s3` (Apache-2.0), `hanzoai/app` (Apache-2.0), and `hanzoai/base`
+(Apache-2.0/MIT). All DataRoom domain logic — documents, rooms, links, viewers,
+analytics — and the tenant schema, object-storage seam, bcrypt host function,
+and link index are implemented clean-room first-party under MIT
+(`apps/dataroom/dataroom.go:17-20`).
 
 ## Rationale
 

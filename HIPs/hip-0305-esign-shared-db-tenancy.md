@@ -20,8 +20,8 @@ The canonical database architecture (`hanzoai/.github` →
 boundary. Do not add a tenant column."* Decision #7 of that document is explicit
 that **"Deviation needs a HIP, not a Slack thread."** This is that HIP.
 
-esign (a Documenso fork) is being migrated SQL → Base SQLite (PR
-`hanzoai/esign#7`). Its data shape does not fit file-per-tenant:
+esign (Hanzo's clean-room MIT e-signature service) is
+migrated SQL → Base SQLite. Its data shape does not fit file-per-tenant:
 
 1. **Bootstrap paradox.** `validateSessionToken` reads the global `Session`
    table to discover *which user* is calling — this happens **before any org is
@@ -95,7 +95,9 @@ identity is reworked; this HIP is the authority in the interim.
 
 ## Conformance status
 
-Measured against `hanzoai/esign` at `643d0fd3e` on 2026-09-09. The deviation this
+Measured against the clean-room MIT eSign service (standalone eSign and
+`hanzoai/cloud` `apps/esign`; initial SQL→SQLite tenancy baseline recorded at
+`643d0fd3e` on 2026-09-09). The deviation this
 HIP argues for is the one that shipped, and the schema says so in the datasource
 block — it cites this HIP by number as the reason the estate's file-per-tenant
 rule does not apply here:

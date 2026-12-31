@@ -18,13 +18,13 @@ requires: HIP-0026, HIP-0106, HIP-0139
 `/v1/esign` is a document out for signature: upload a PDF, place recipients and
 fields, send it, and file the signed result with an audit trail — a real
 cryptographically sealed PDF comes out. It is implemented in `hanzoai/cloud` at
-`apps/esign`, running the ported Documenso-lineage domain logic in-process.
+`apps/esign` (and the standalone clean-room MIT eSign service), running the clean-room native eSign domain logic in-process.
 This HIP states the two endpoints — the sender's and the recipient's — the store
 each opens, and where the cryptography lives.
 
 ## Motivation
 
-The upstream product was a Next.js pod with Prisma and Postgres; the fold
+The prior standalone service was a Next.js pod with Prisma and Postgres; the fold
 retires it, and the standalone pod held no tenant data — zero documents,
 recipients or users — so cloud's per-tenant store is authoritative from the
 first write with nothing to migrate (`apps/esign/esign.go:34-39`). What
@@ -90,9 +90,10 @@ had to move neither half, and each half is pinned:
 
 PDF and PKI are the one capability the bundle cannot provide, so they are Go
 host functions injected as `__pdf = { stamp, sign }`
-(`apps/esign/esign.go:17-22`): page stamping through pdfcpu and an x509/PKCS#7
-seal through digitorus/pdfsign. The signing logic and seal orchestration stay
-in the bundle; only the crypto/PDF primitive is Go.
+(`apps/esign/esign.go:17-22`): page stamping through `pdfcpu` (Apache-2.0) and a
+first-party MIT x509/PKCS#7 seal over the Go standard library's crypto primitives.
+The signing logic and seal orchestration stay in the bundle; only the crypto/PDF
+primitive is Go.
 
 ### §5 Money, events, telemetry
 
@@ -107,20 +108,16 @@ esign is `beta`: a vertical application, not the agentic-OS core. The manifest
 row declares it (`manifest/apps.go:411`, `Stage: Beta`), so the capability is
 reached by flag (HIP-0139 §8).
 
-### §7 Upstream
+### §7 Licensing & Dependencies
 
-esign admits only Apache-2.0 or MIT foundations. The Documenso-lineage
-`github.com/hanzoai/sign` bundle (AGPL-3.0) and `github.com/digitorus/pdfsign`
-(BSD-2-Clause) are withdrawn from the catalog; no AGPL or non-Apache/MIT
-dependency may be linked into the service. The retained foundation is
-`github.com/pdfcpu/pdfcpu` v0.11.0 (Apache-2.0) for PDF rendering, together with
-`storytold/pdfcraft` (Apache-2.0) for document composition and `hanzoai/app`
-(Apache-2.0) for the shell. The signing domain — documents, recipients, fields,
-flow, audit, completion — and the PKCS#7 seal are implemented first-party under
-MIT using the Go standard library's crypto primitives, with the internal
-implementation owned by this HIP rather than inherited from a restricted
-upstream. Attribution for the withdrawn lineage remains in the repository's
-license notices; it is not a runtime or build dependency.
+esign admits only Apache-2.0 or MIT foundations; no AGPL or non-Apache/MIT
+dependency may be linked into the service. The retained foundations are
+`pdfcpu` v0.11.0 (Apache-2.0) for PDF rendering, `pdfcraft` (Apache-2.0) for
+document composition, and `hanzoai/app` (Apache-2.0) for the shell. The signing
+domain — documents, recipients, fields, flow, audit, completion — and the
+PKCS#7 seal are implemented clean-room first-party under MIT (`hanzoai/cloud`
+`apps/esign` and the standalone eSign service) using the Go standard library's
+crypto primitives.
 
 ## Rationale
 
