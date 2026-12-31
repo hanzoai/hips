@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:b64f9b92585dbae0d79aa677c15033477f4f462fce33e8ed920fb45cafcb42b0",
+    "digest": "sha256:ef24d94d631cd5294135d76f330d407ae92c77974edff7265b6e820cc10e36ff",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 413,
+    "hip_count": 414,
     "status": {
-      "Draft": 141,
+      "Draft": 142,
       "Final": 255,
       "Living": 17
     },
@@ -20,7 +20,7 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 393
+      "Standards Track": 394
     },
     "category": {
       "Application": 86,
@@ -28,7 +28,7 @@
       "Core": 76,
       "Cryptography": 8,
       "Governance": 16,
-      "Infrastructure": 119,
+      "Infrastructure": 120,
       "Interface": 58,
       "Meta": 4,
       "Operator": 17,
@@ -36,7 +36,7 @@
       "Security": 20
     },
     "architecture_assignment": {
-      "category-inference": 317,
+      "category-inference": 318,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -44,7 +44,7 @@
       "application-environment": 92,
       "coordination": 19,
       "economic-production": 43,
-      "execution": 146,
+      "execution": 147,
       "hanzo": 82,
       "hanzo-os": 10,
       "intelligence": 16,
@@ -53,23 +53,23 @@
     "implementation": {
       "go": {
         "none": 3,
-        "partial": 58,
+        "partial": 59,
         "shipped": 173,
         "unassessed": 179
       },
       "cpp": {
-        "partial": 4,
+        "partial": 5,
         "shipped": 1,
         "unassessed": 408
       },
       "rust": {
         "none": 1,
-        "partial": 50,
+        "partial": 51,
         "shipped": 22,
         "unassessed": 340
       }
     },
-    "outstanding_review_hips": 413,
+    "outstanding_review_hips": 414,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -33336,6 +33336,92 @@
           "economics",
           "compatibility",
           "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1516",
+      "file": "HIPs/hip-1516-unified-cross-architecture-zapdb-storage-engine.md",
+      "title": "Unified Cross-Architecture ZapDB Storage Engine — Pluggable 1x Per-Node Storage Plane for KV, Hanzo SQL (zap_tam), Hanzo Datastore, and Quasar Ledger",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Infrastructure",
+      "architecture_layers": [
+        "execution"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "partial",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0065",
+        "HIP-0107",
+        "HIP-0120",
+        "HIP-0144",
+        "HIP-0401",
+        "HIP-0402",
+        "HIP-0403",
+        "HIP-0405",
+        "HIP-1482",
+        "HIP-1486",
+        "HIP-1498",
+        "HIP-1501",
+        "HIP-1512",
+        "HIP-1515"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": true,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": true,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": false,
+          "economics": false,
+          "compatibility": true,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "performance",
+          "economics",
           "documentation",
           "editorial",
           "licensing",
