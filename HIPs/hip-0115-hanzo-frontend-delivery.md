@@ -4,9 +4,10 @@ title: Hanzo Frontend Delivery
 author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
-status: Draft
+status: Final
+implementation-go: shipped
 created: 2026-06-25
-updated: 2026-12-12
+updated: 2026-12-30
 requires: HIP-0036, HIP-0068, HIP-0119, HIP-0504
 ---
 
@@ -73,7 +74,7 @@ stack:
 |---|---|---|
 | Compiler, bundler, HMR dev server, static runtime | `hanzoai/spa` (`spa build`, `spa dev`, `spa serve`) | HIP-0115 |
 | Developer CLI wrapper | `hanzoai/cli` (`hanzo build`, `hanzo dev --serve`) | [HIP-0041](./hip-0041-cli-standard.md), HIP-0115 |
-| Cross-platform UI substrate & components | `@hanzo/gui` + `@hanzo/ui` (brand overlays `@luxfi/ui`, `@zooai/ui`) | [HIP-0504](./hip-0504-unified-design-system.md) |
+| Cross-platform UI substrate & components | `@hanzo/gui` + `@hanzo/ui` (brand overlays `@luxdao/ui`, `@zooai/ui`) | [HIP-0504](./hip-0504-unified-design-system.md) |
 | Canonical monospace typography | `Zen Mono` (`@hanzo/font`, `@hanzo/font/css`) | [HIP-0504](./hip-0504-unified-design-system.md), HIP-0115 |
 | Hosted & local API plane | Hanzo Cloud (`hanzoai/cloud`) and `hanzod` (`hanzoai/node`) over `/v1/<svc>` | [HIP-0106](./hip-0106-hanzo-plugin-contract.md), [HIP-0119](./hip-0119-hanzo-service-conventions.md), [HIP-0128](./hip-0128-resource-surface-standard.md), [HIP-1325](./hip-1325-node-your-machines-on-a-socket.md) |
 | Edge routing & static delivery | `hanzoai/ingress` + `hanzoai/s3` static plugin or scratch `ghcr.io/hanzoai/spa` | [HIP-0068](./hip-0068-ingress-standard.md), [HIP-0520](./hip-0520-serving-topology.md) |
@@ -99,7 +100,7 @@ Repository topology rules:
 ### §2 Shared design system and typography
 
 - A frontend MUST consume the shared design system as a dependency — `@hanzo/ui`
-  built over `@hanzo/gui` and `@hanzo/design`, themed per brand to `@luxfi/ui`
+  built over `@hanzo/gui` and `@hanzo/design`, themed per brand to `@luxdao/ui`
   or `@zooai/ui` ([HIP-0504](./hip-0504-unified-design-system.md): brand UIs are
   theme values, not component forks).
 - A frontend MUST NOT vendor or re-implement shared primitives, chrome, or
@@ -423,7 +424,7 @@ explicitly permitted:
 
 `hanzo-apps`, `lux-apps`, and `zoo-apps` share this exact specification. Only
 values differ — the org segment (`<org>-apps`), brand domain, theme package
-(`@hanzo/ui`, `@luxfi/ui`, `@zooai/ui`), and runtime `SPA_*` host variables.
+(`@hanzo/ui`, `@luxdao/ui`, `@zooai/ui`), and runtime `SPA_*` host variables.
 LPs and ZIPs adopt HIP-0115 by reference and MUST NOT restate or fork it.
 
 ### §8 11-Subsystem Standalone Architecture Matrix
@@ -689,7 +690,7 @@ COPY --from=build /app/dist /public
 
 1. Standalone sites live in one repository in `<org>-apps`; application
    frontends live in their single owning repository with zero duplicates.
-2. UI consumes `@hanzo/ui` (or brand overlay `@luxfi/ui` / `@zooai/ui`) over
+2. UI consumes `@hanzo/ui` (or brand overlay `@luxdao/ui` / `@zooai/ui`) over
    `@hanzo/gui` + `@hanzo/design` and `Zen Mono` (`@hanzo/font/css`).
 3. Web compilation uses `hanzoai/spa` (`spa build` / `hanzo build`) and
    `spa dev` / `hanzo dev --serve` (unless covered by a documented §6 exception).

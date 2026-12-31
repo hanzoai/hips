@@ -8,7 +8,7 @@ status: Final
 implementation-go: partial
 created: 2026-08-28
 updated: 2026-12-28
-requires: HIP-0014, HIP-0036, HIP-1122, HIP-1323
+requires: HIP-0014, HIP-0036
 ---
 
 # HIP-0142: One Manifest, Five Kinds

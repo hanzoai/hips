@@ -4,8 +4,11 @@ title: Zero Trust Architecture Standard
 author: Hanzo AI Team
 type: Standards Track
 category: Security
-status: Draft
+status: Final
+implementation-go: shipped
+implementation-rust: shipped
 created: 2026-02-23
+updated: 2026-12-30
 requires: HIP-0026, HIP-0027
 ---
 
@@ -23,8 +26,8 @@ The policy engine runs on port 8054 and evaluates every access decision against 
 **Port**: 8054 (policy engine)
 **Image**: digest-pinned via `hanzoai/universe` (never `:latest`)
 
-> **Canonical Topology Alignment (2026-12-10):**
-> References below to DigitalOcean Kubernetes (`hanzo-k8s` and `lux-k8s`) describe the retired DOKS estate. Production runs on the sovereign 3-node k3s cluster (`node-arm64-1`, `node-x86-1`, `node-x86-2`) and provider-agnostic multi-AZ profiles (`profiles/distributed/` in **Universe**), enforcing **Gateway** (`hanzoai/gateway`) as the API trust boundary behind **Ingress** (`hanzoai/ingress`) and in front of **Cloud** (`hanzoai/cloud`).
+> **Canonical Production Topology (2026-12-30):**
+> Production runs on the sovereign **3-node infrastructure Quasar HA** k3s cluster (`dgx`, `evo`, `van`) alongside **5-node consensus validators** and provider-agnostic multi-AZ profiles (`profiles/distributed/` in **Universe**), enforcing **Gateway** (`hanzoai/gateway`) behind **Ingress** (`hanzoai/ingress`) and in front of **Cloud** (`hanzoai/cloud` 3/3 active-active stateless control plane). All internal mTLS and overlay links enforce **Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`)** with Three-Tier zero-wildcard SPIFFE leaf certificates ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)) — retiring legacy ECDSA P-256 certificates, Envoy sidecars, and retired DOKS references below. Operator and developer `.zt` access (including `git@git.hanzo.zt`, cluster RPCs, and mesh hosts) multiplexes over the **unified single-tunnel `hanzo link` ZT SOCKS5 mux**, replacing per-service port-forward tunnels and legacy VPNs.
 
 ## Motivation
 

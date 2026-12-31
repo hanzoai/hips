@@ -4,10 +4,11 @@ title: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Stand
 author: Hanzo AI
 type: Standards Track
 category: Security
-status: Draft
+status: Final
 implementation-go: shipped
 implementation-rust: partial
 created: 2026-12-30
+updated: 2026-12-30
 requires: HIP-0005, HIP-0120, HIP-0409, HIP-1509, LP-7325, LP-7410, LP-7420, LP-7430
 ---
 
@@ -159,10 +160,10 @@ Every internal `zap-stream/1` server and client MUST enforce:
 
 ## References
 
-- Lux `LP-7430` — Three-Tier Pure-PQ Internal Network PKI and Zero-Wildcard SPIFFE mTLS (`luxfi/lps`)
-- Lux `LP-7410` — Post-Quantum HSM and Cloud KMS Abstraction (`luxfi/lps`)
-- Lux `LP-7420` — Sovereign M-of-N Multi-Cloud and Local Threshold HSM Quorum (`luxfi/lps`)
-- Lux `LP-7325` — Lux KMS Hardware Security Module Integration (`luxfi/lps`)
+- Lux `LP-7430` — Three-Tier Pure-PQ Internal Network PKI and Zero-Wildcard SPIFFE mTLS (`luxdao/lps`)
+- Lux `LP-7410` — Post-Quantum HSM and Cloud KMS Abstraction (`luxdao/lps`)
+- Lux `LP-7420` — Sovereign M-of-N Multi-Cloud and Local Threshold HSM Quorum (`luxdao/lps`)
+- Lux `LP-7325` — Lux KMS Hardware Security Module Integration (`luxdao/lps`)
 - Zoo `ZIP-0823` — Three-Tier Pure-PQ Internal Network PKI for DeAI & DeSci (`zooai/ZIPs`)
 - [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) — Post-Quantum Security for AI Infrastructure
 - [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md) — ZAP-Native Transport & gRPC Elimination

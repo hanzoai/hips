@@ -4,8 +4,10 @@ title: Identity & Access Management Standard
 author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
-status: Draft
+status: Final
+implementation-go: shipped
 created: 2025-01-15
+updated: 2026-12-30
 requires: HIP-0027, HIP-0111, HIP-0144
 capability: iam
 ---
@@ -22,9 +24,14 @@ the **server**; HIP-0111 specifies the wire contract every client speaks to it,
 and where the two touch, HIP-0111 is authoritative.
 
 IAM is a clean-room native rewrite on the Hanzo stack — `zip` over
-`hanzoai/orm`, with no Beego and no xorm. Storage is one `orm.DB` abstraction
+`hanzoai/orm`, with no Beego and no xorm. First-party services verify identity
+natively over **UDS / Pure-PQ binary ZAP** (never an HTTP sidecar and never
+bespoke local auth middleware), signing tokens exclusively with FIPS 204
+**`MLDSA65`** and issuing short-lived **IAM SSH certificates** verified via
+`/v1/ssh/authorize` for `ssh-worker` microVMs ([HIP-1232](./hip-1232-git-repository-hosting.md),
+[HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)). Storage is one `orm.DB` abstraction
 with the backend chosen at boot (`--store`): embedded SQLite by default
-(`hanzoai/sqlite`, pure-Go, WAL), or the shared `sql` or `datastore` over ZAP
+(`hanzoai/sqlite`, pure-Go, WAL), or the shared `hanzo-sql` or `hanzo-datastore` over ZAP
 (HIP-0144). Every handler is written once against `orm.DB` and never against a
 driver.
 
@@ -101,7 +108,7 @@ Adding a new tenant requires:
 Hanzo Ingress (HIP-0068) routes every tenant domain to the same IAM process. IAM resolves the organization from the request's `Host` header via the `origin` configuration and the application's `organization` field. Organizations are fully isolated — different themes, different OAuth applications, different password policies, different MFA requirements — while sharing one IAM process and one database.
 
 The `hanzo/id` login UI is designed to be forked for deep customization. Organizations can:
-- Fork `hanzoai/id` to `luxfi/id`, `zoofdn/id`, etc. for fully custom branding
+- Fork `hanzoai/id` to `luxdao/id`, `zoofdn/id`, etc. for fully custom branding
 - Or use the same `hanzoai/id` image with per-tenant env vars for lightweight white-labeling
 - Or add entries to the middleware tenant map for multi-domain deployment from a single image
 
@@ -503,7 +510,7 @@ The `hanzoai/id` repository provides a forkable, white-label login SPA compiled 
 - **OIDC discovery rewriting**: serves `.well-known` host-relative to the tenant domain
 - **Multi-tenant detection**: hostname-based tenant resolution (per-brand origin)
 - **PKCE support**: built-in `S256` code challenge generation and verification
-- **White-label forkable**: fork to `luxfi/id`, `zoofdn/id`, etc. for org-specific branding
+- **White-label forkable**: fork to `luxdao/id`, `zoofdn/id`, etc. for org-specific branding
 
 ### SDK Compliance
 

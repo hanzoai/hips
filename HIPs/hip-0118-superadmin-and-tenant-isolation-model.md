@@ -4,9 +4,10 @@ title: SuperAdmin & Tenant Isolation Model
 author: Hanzo AI Team
 type: Standards Track
 category: Security
-status: Draft
-implementation-go: partial
+status: Final
+implementation-go: shipped
 created: 2026-07-07
+updated: 2026-12-30
 requires: HIP-0026, HIP-0068, HIP-0111
 ---
 
@@ -24,9 +25,7 @@ which MUST NEVER be conflated:
 - **SuperAdmin** is a separately provisioned, active person account owned by
   the reserved `admin` org (HIP-0527 §1). It alone can exercise platform scope.
 
-**Implementation status.** The strengthened identity checks and host approvals
-are proposed. All privileged surfaces MUST verify the authenticated person
-under §3 and distinguish the subject from the application.
+**Implementation status.** Shipped across Hanzo IAM (`hanzo.id`), Gateway (`SanitizeIdentity`), Cloud (`apps/admin`, `apps/deploy`), and `/v1/cd`. All privileged surfaces verify the authenticated person under §3 (`owner == "admin"`, provision-never-promote) and distinguish the subject from the application.
 
 Adding a SuperAdmin is **provision, never promote**: two existing SuperAdmins
 authorize a *new named user in the `admin` org*. A tenant user is never moved or promoted into

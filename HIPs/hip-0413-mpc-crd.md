@@ -8,6 +8,7 @@ status: Final
 implementation-go: shipped
 implementation-rust: partial
 created: 2026-05-19
+updated: 2026-12-30
 ---
 
 
@@ -16,7 +17,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `MPC` CRD describes a Multi-Party Computation cluster (`luxfi/mpc`). It runs an n-of-m threshold signing network for cross-chain wallets and operator-controlled keys. The reconciler emits a StatefulSet of `replicas` peers and a headless Service for peer discovery; optionally adds a dashboard Deployment and a cache Deployment.
+The `MPC` CRD describes a Multi-Party Computation cluster (`luxdao/mpc`). It runs an n-of-m threshold signing network for cross-chain wallets and operator-controlled keys. The reconciler emits a StatefulSet of `replicas` peers and a headless Service for peer discovery; optionally adds a dashboard Deployment and a cache Deployment.
 
 ## Specification
 
@@ -28,7 +29,7 @@ The `MPC` CRD describes a Multi-Party Computation cluster (`luxfi/mpc`). It runs
 
 | Field | Type | Description |
 |---|---|---|
-| `image` | ImageSpec | `luxfi/mpc` (or hanzo-vendored equivalent) |
+| `image` | ImageSpec | `luxdao/mpc` (or hanzo-vendored equivalent) |
 | `replicas` | int | total peers (n) |
 | `threshold` | int | signing threshold (m, where m ≤ n) |
 | `p2pPort` | int | peer-to-peer port |
@@ -56,7 +57,7 @@ spec:
   apiPort: 8080
   dashboard:
     enabled: true
-    image: ghcr.io/luxfi/mpc-dashboard:1.1.3
+    image: ghcr.io/luxdao/mpc-dashboard:1.1.3
 ```
 
 ### Generated K8s resources
@@ -83,7 +84,7 @@ spec:
 
 ## 2026-12 Production Implementation & Security Invariants
 
-Production `MPC` deployments (`luxfi/mpc` across 3-node / 5-node StatefulSets) enforce strict transport isolation, fail-closed post-quantum cryptography, and per-node heterogeneous HSM backing:
+Production `MPC` deployments (`luxdao/mpc` across 3-node / 5-node StatefulSets) enforce strict transport isolation, fail-closed post-quantum cryptography, and per-node heterogeneous HSM backing:
 
 ### 1. Pure-PQ Multi-Port Topology & ZAP-HTTP (`:9802`)
 
@@ -101,9 +102,9 @@ Legacy plaintext HTTP/gRPC ports are retired in production. Each `mpc-node` pod 
 - Edge / ingress pods MUST be explicitly blocked at Layer 3/4 from reaching `:9653` (KMS unseal) and `:9801` (internal Safe/Vault binary ZAP), preventing any compromised edge proxy from invoking root unseal or internal custody RPCs.
 - Peer-to-peer threshold signing traffic is restricted strictly to `mpc-node` StatefulSet members bearing valid 24h SPIFFE `ML-DSA-65` leaf certificates (`spiffe://hanzo.internal/ns/hanzo-mpc/sa/mpc-node`).
 
-### 3. Per-Node Heterogeneous Cloud & Hardware HSM Backing (`luxfi/mpc/pkg/hsm`)
+### 3. Per-Node Heterogeneous Cloud & Hardware HSM Backing (`luxdao/mpc/pkg/hsm`)
 
-- Each MPC node binds its local ZapDB share database to an independent hardware or cloud HSM KEK via pure Go stdlib (zero CGo) providers in `luxfi/mpc/pkg/hsm`:
+- Each MPC node binds its local ZapDB share database to an independent hardware or cloud HSM KEK via pure Go stdlib (zero CGo) providers in `luxdao/mpc/pkg/hsm`:
   - **Cloud HSM / KMS (WIF, zero static keys):** `gcp` (Google Cloud HSM / KMS + CRC32C), `aws` (AWS STS WIF + native FIPS 140-3 Level 3 `ML_DSA_65` / `ML_DSA_SHAKE_256` & ECDSA), `azure` (Azure Key Vault / Managed HSM Entra WIF + `A256KW`/`LUXAAD01` AAD), and `vault` (HashiCorp Vault / OpenBao Transit K8s/OIDC JWT + mandatory context AAD).
   - **Local Physical Hardware HSMs (offline-capable):** `zymbit` (Zymbit SCM / HSM6 local REST + AES-GCM AAD), `tpm2` (Linux `/dev/tpmrm0` PCR-bound `sha256:0,2,7`, persistent SRK `0x81000001`), `yubihsm` (YubiHSM 2 binary wire over `yubihsm-connector` SCP03), and `pkcs11` (universal RFC 5649 `CKM_AES_KEY_WRAP_PAD` + `CKM_AES_GCM` for Nitrokey HSM 2, Thales Luna, Utimaco, Entrust nShield, and AWS CloudHSM).
 - Each node MUST bind its ZapDB KEK unwrap to a distinct canonical 5-part AAD (`hanzo:<env>:<namespace>:<workload>:<purpose>`, e.g., `hanzo:prod:hanzo-mpc:mpc-node-0:zapdb`) so a stolen disk image or volume snapshot from one node is cryptographically useless on any other node.
@@ -117,4 +118,4 @@ Legacy plaintext HTTP/gRPC ports are retired in production. Each `mpc-node` pod 
 
 ## Status
 
-Implemented in `hanzoai/operator` v0.3.0+ and `luxfi/mpc` (December 2026 Pure-PQ `:9653`/`:9801`/`:9802`, hardened NetworkPolicy, 8 zero-CGo HSM providers, and fail-closed `ML-KEM-768+` shipped). CR `hanzo-mpc` active in cluster.
+Implemented in `hanzoai/operator` v0.3.0+ and `luxdao/mpc` (December 2026 Pure-PQ `:9653`/`:9801`/`:9802`, hardened NetworkPolicy, 8 zero-CGo HSM providers, and fail-closed `ML-KEM-768+` shipped). CR `hanzo-mpc` active in cluster.

@@ -7,6 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-05-18
+updated: 2026-12-30
 requires: HIP-0026, HIP-0027, HIP-0302
 ---
 
@@ -17,7 +18,7 @@ requires: HIP-0026, HIP-0027, HIP-0302
 
 This proposal defines the **unified streaming replication contract** for
 every durable state in Hanzo. All sources of incremental updates —
-SQLite WAL, ZapDB log, blockchain state, generic append-only logs —
+SQLite WAL, native **ZapDB** log (`lux.network/zapdb` in Go / `lux-rs/zapdb` in Rust, the sole embedded KV engine across Go and Rust with zero BoltDB, Pebble, LevelDB, or RocksDB per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)), blockchain state, generic append-only logs —
 ship frames through a **single pipeline** built from three orthogonal
 pieces:
 
@@ -25,7 +26,7 @@ pieces:
    frames from a backing engine.
 2. **One sink interface** (`hanzo/vfs.Backend`) — the only object-store
    abstraction in Hanzo. All sink-side bytes are `vfs.Write` calls.
-3. **One encryption layer** (`luxfi/age`) — frames are age-encrypted at
+3. **One encryption layer** (`lux.network/age` / `luxdao/age`) — frames are age-encrypted at
    the boundary; the master key lives in KMS per HIP-0027.
 
 The standalone `hanzoai/zapdb-replicator` sidecar is deprecated and
@@ -69,7 +70,7 @@ below.
                 │                                           │
    ┌─────────┐  │  ┌──────────────┐    ┌─────────────────┐  │  ┌────────────┐
    │ Source  │──┼─▶│ frame-pump   │───▶│ age-encrypt     │──┼─▶│ vfs.Backend│
-   │ adapter │  │  │ (one impl)   │    │ (luxfi/age)     │  │  │   (sink)   │
+   │ adapter │  │  │ (one impl)   │    │ (lux.network/age) │  │  │   (sink)   │
    └─────────┘  │  └──────────────┘    └─────────────────┘  │  └────────────┘
                 └───────────────────────────────────────────┘
 ```

@@ -6,6 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Final
 created: 2025-01-09
+updated: 2026-12-30
 requires: HIP-0026, HIP-0027, HIP-1104
 ---
 
@@ -527,7 +528,7 @@ oci.hanzo.ai/<org>/<app>:<semver>
 Examples:
 - `oci.hanzo.ai/hanzoai/cloud:abc123f`
 - `oci.hanzo.ai/hanzoai/iam:1.33.4`
-- `oci.hanzo.ai/luxfi/gateway:def456a`
+- `oci.hanzo.ai/luxdao/gateway:def456a`
 
 The org prefix never mixes, and a floating tag never reaches a cluster: the
 declared state pins a semver tag (HIP-0036 §Deployment).

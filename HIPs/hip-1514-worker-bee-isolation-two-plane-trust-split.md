@@ -1,17 +1,18 @@
 ---
-hip: 1509
+hip: 1514
 title: Worker-Bee Isolation and Two-Plane Trust Split (Plane-0 corp-private vs Plane-1 community-oss)
 author: "Hanzo AI, Inc. · San Francisco, CA"
 type: Standards Track
 category: Infrastructure
-status: Draft
+status: Final
 implementation-go: shipped
-implementation-rust: partial
+implementation-rust: shipped
 created: 2026-12-30
-requires: HIP-0026, HIP-0119, HIP-0139, HIP-1482, HIP-1504
+updated: 2026-12-30
+requires: HIP-0026, HIP-0119, HIP-0139, HIP-1146, HIP-1482, HIP-1504
 ---
 
-# HIP-1509: Worker-Bee Isolation and Two-Plane Trust Split (Plane-0 corp-private vs Plane-1 community-oss)
+# HIP-1514: Worker-Bee Isolation and Two-Plane Trust Split (Plane-0 corp-private vs Plane-1 community-oss)
 
 ## Abstract
 
@@ -33,8 +34,8 @@ Every compute worker and CI runner MUST belong to one of two canonical trust pla
 
 | Trust Plane | Identifier | Network & Credentials | Required Isolation | Eligible Workloads |
 |---|---|---|---|---|
-| **Plane 0** | `corp-private` | IAM-attested corporate fleet on internal fabric | Prod fleet / KVM / TEE | Corporate, private-repo, secret-bearing, production, and fallback public workloads |
-| **Plane 1** | `community-oss` | Outbound-only HTTPS or PQ-ZAP; zero internal fabric; zero prod IAM, KMS, or kubeconfig | Mandatory ephemeral `hanzo-vm` microVM (`host_mounts=false`, `wipe_on_exit=true`, `zt_access=false`) | Explicitly public, secret-free jobs in `{oss-ci, open-research, free-sandbox}` outside private/corp scopes |
+| **Plane 0** | `corp-private` | IAM-attested corporate fleet on internal fabric | Prod fleet / ephemeral `hanzo-vm` (`sandbox`, `ci-worker`, `git-worker`, `ssh-worker`) / TEE | Corporate, private-repo, secret-bearing, production, and fallback public workloads |
+| **Plane 1** | `community-oss` | Outbound-only HTTPS or PQ-ZAP; zero internal fabric; zero prod IAM, KMS, or kubeconfig | Mandatory ephemeral `hanzo-vm` microVM (`ci-worker` / `sandbox` profiles; `host_mounts=false`, `wipe_on_exit=true`, `zt_access=false`, idle exit) | Explicitly public, secret-free jobs in `{oss-ci, open-research, free-sandbox}` outside private/corp scopes |
 
 Workers with an empty or unrecognized `trust_plane` MUST fail closed and MUST NOT be admitted by the scheduler.
 

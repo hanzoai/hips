@@ -4,10 +4,11 @@ title: "Rootless, Zero-Duplication Cloud Infrastructure Standard"
 author: "Hanzo AI, Inc. · San Francisco, CA"
 type: Standards Track
 category: Infrastructure
-status: Draft
-implementation-go: partial
-implementation-rust: partial
+status: Final
+implementation-go: shipped
+implementation-rust: shipped
 created: 2026-12-28
+updated: 2026-12-30
 requires: HIP-0068, HIP-0119, HIP-0135, HIP-1146, HIP-1414, HIP-1486, HIP-1498, HIP-1501
 ---
 
@@ -21,7 +22,7 @@ Production nodes waste gigabytes of memory and expand attack surface when every 
 
 - **Tier A (Immediate Cluster Diet):** Bounded database and Go runtime memory ceilings, `virtio-balloon` free-page reporting (`MADV_DONTNEED`), `virtiofs` direct I/O (`FOPEN_DIRECT_IO` / `cache=never`) on bulk mounts, and `runAsNonRoot: true` on 100% of pods including a rootless `hanzo-ingress` overlay.
 - **Tier B (Immutable Minimal Images & Guests):** `FROM scratch` static Go and Rust images running as `UID 65532:65532` with `readOnlyRootFilesystem: true` and `capabilities.drop: [ALL]`, backed by immutable `erofs` or `squashfs` guest micro-rootfs images and `zstd`-compressed guest `zram`.
-- **Tier C (Single-Layer Rootless Isolation):** Trusted first-party static binaries run directly as rootless `seccomp` + `landlock` + `userns` processes supervised by `hanzod` sharing the single host page cache (`~1.0–1.5 GiB` total core RSS); ephemeral rootless `hanzo-vm` microVMs (`0 MiB` idle) are reserved strictly for untrusted CI runners, code sandboxes, and unverified plugins.
+- **Tier C (Single-Layer Rootless Isolation):** Trusted first-party static binaries run directly as rootless `seccomp` + `landlock` + `userns` processes supervised by `hanzod` sharing the single host page cache (`~1.0–1.5 GiB` total core RSS), with `hanzod` embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302` on `:9182`) retiring separate Valkey pods; ephemeral rootless `hanzo-vm` microVMs (`runtimeClassName: kvm` / `vm`, scrubbed env, automatic idle exit, `0 MiB` idle) are the sole compute isolation primitive across four least-privilege profiles: **`sandbox`** (agentic coding `/v1/coding` + interactive dev), **`ci-worker`** (`.hanzo/workflows/*.yml`), **`git-worker`** (single-repo pack/repack/gc against S3, retiring `ds/git`), and **`ssh-worker`** (`mlkem768x25519-sha256` + IAM SSH cert verify → `git-worker`, retiring embedded `:2222` in `cloud`).
 
 ## Motivation
 
@@ -130,7 +131,7 @@ Tier C removes nested virtualization and container-daemon duplication for truste
 | Workload Class | Execution Runtime | Isolation Mechanisms | Idle Memory Tax | Page Cache Sharing |
 | --- | --- | --- | --- | --- |
 | **Trusted first-party services** (`hanzod`, `cloud`, `iam`, `dns`, `s3`, `kv`, `ingress`, `sql`, `datastore`, `git`, `edge`) | Direct rootless OS processes supervised by `hanzod` ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md)) | `seccomp` BPF syscall filter + `landlock` LSM path/network rules + unprivileged `userns` (user, mount, PID, IPC, UTS namespaces) + `PR_SET_NO_NEW_PRIVS` + `cap_drop=ALL` | **`0 MiB`** hypervisor/containerd overhead; **`~1.0–1.5 GiB` total RSS** for core stack | Single host page cache (zero duplication) |
-| **Untrusted workloads** (CI runners, user code sandboxes, third-party or unverified plugins) | Ephemeral rootless `hanzo-vm` microVMs ([HIP-1146](./hip-1146-sandbox-compute-primitive.md)) | Hardware KVM boundary, immutable `erofs`/`squashfs` rootfs, `virtio-balloon` (`MADV_DONTNEED`), `virtiofs` `FOPEN_DIRECT_IO` where shared, zero host creds | **`0 MiB` idle** (spawned on lease, destroyed on completion) | Shared read-only rootfs; zero bulk double-caching |
+| **Untrusted & isolated workloads** (`sandbox` agentic coding/dev, `ci-worker` Factory workflows, `git-worker` single-repo S3 pack/repack/gc, `ssh-worker` PQ SSH → `git-worker`, third-party plugins) | Ephemeral rootless `hanzo-vm` microVMs ([HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) | Hardware KVM boundary, immutable `erofs`/`squashfs` rootfs, `virtio-balloon` (`MADV_DONTNEED`), `virtiofs` `FOPEN_DIRECT_IO` where shared, scrubbed env, zero host creds | **`0 MiB` idle** (spawned on lease/request, automatic idle exit) | Shared read-only rootfs; zero bulk double-caching |
 
 #### 3.1 First-Party Rootless Supervision Rules (`hanzod`)
 
@@ -147,7 +148,7 @@ Under Tier C, `hanzod` ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-
 #### 3.2 Strict Ephemeral MicroVM Boundary (`hanzo-vm`)
 
 1. Persistent idle microVMs running first-party control-plane services MUST NOT remain resident once Tier C supervision is active on a node.
-2. Every untrusted execution — CI build jobs, `/v1/sandbox` leases ([HIP-1146](./hip-1146-sandbox-compute-primitive.md)), and unverified third-party plugins — MUST execute inside an ephemeral rootless `hanzo-vm` microVM.
+2. Every untrusted or tenant-isolated execution — `/v1/coding` & `/v1/sandbox` leases (**`sandbox`**), Factory `.hanzo/workflows/*.yml` jobs (**`ci-worker`**), single-repo S3 git pack/repack/gc (**`git-worker`**), and PQ SSH transport (**`ssh-worker`**) ([HIP-1146](./hip-1146-sandbox-compute-primitive.md), [HIP-1232](./hip-1232-git-repository-hosting.md)) — MUST execute inside an ephemeral rootless `hanzo-vm` microVM. Separate Valkey pods, HA `ds/git` DaemonSets, and embedded `:2222` SSH listeners in `cloud` are retired.
 3. Each microVM MUST be torn down immediately on lease expiration or job completion so idle memory consumption returns strictly to **`0 MiB`**.
 4. MicroVMs MUST NOT receive host IAM tokens, KMS root keys, or host filesystem write mounts outside the leased workspace.
 

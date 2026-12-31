@@ -7,7 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-05-19
-updated: 2026-08-04
+updated: 2026-12-30
 requires: HIP-0026, HIP-0027, HIP-0036, HIP-0105, HIP-0111, HIP-0119, HIP-0132, HIP-0134, HIP-0139, HIP-0302, HIP-0400
 ---
 
@@ -39,7 +39,8 @@ router, travels as an artifact verified by the same digest as the binary, and is
 gated by asking the composed ROUTER where each declared path actually goes —
 never by consulting a committed document.
 
-**Every app is a plugin, uniformly, and a plugin is an ordinary repository.**
+**Every app is a plugin, uniformly, and a plugin is an ordinary repository (1:1 `/v1/<svc>` ↔ Repo Bijection).**
+Every `/v1/<svc>` service namespace maps 1:1 to a top-level public repository (`hanzoai/<repo>`) for open-source capabilities or a private enterprise repository (`hanzo-inc` organization) for enterprise-only self-service cloud surfaces, served through unified `api.hanzo.ai/v1` with zero `/api/` prefix and zero `v2` bump ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)).
 The correspondence between apps and plugins is one-to-one and gate-enforced
 (§9); a plugin runs standalone as readily as it composes (§10); an optional or
 paid capability is a separate artifact the host loads at run time, never a build
@@ -96,7 +97,7 @@ plugin declare its own routing, and let the host discover instead of transcribe.
 
 ## Distributed placement
 
-HIP-0125 governs Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`) ownership, fencing and placement for isolated plugin processes; HIP-0520 governs Ingress/Gateway/Cloud serving topology. Rendezvous hashing in `hanzoai/ha` proposes placement preferences only; Quasar/Kine coordination provides fenced writer ownership. The former in-process `cloud.Register` API is not required. Plugin route discovery is independent of writer grants; a route does not authorize a write. Each stateful plugin must integrate and qualify its own durability and fencing contract before claiming HA.
+HIP-0125 governs Hanzo HA (`hanzoai/ha`, backed by `lux.network/consensus/protocol/quasar` / `luxdao`) ownership, fencing and placement for isolated plugin processes; HIP-0520 governs Ingress/Gateway/Cloud serving topology. Rendezvous hashing in `hanzoai/ha` proposes placement preferences only; Quasar/Kine coordination provides fenced writer ownership. The former in-process `cloud.Register` API is not required. Plugin route discovery is independent of writer grants; a route does not authorize a write. Each stateful plugin must integrate and qualify its own durability and fencing contract before claiming HA.
 
 ## Specification
 

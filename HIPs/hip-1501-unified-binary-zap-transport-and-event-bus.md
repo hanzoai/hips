@@ -9,6 +9,7 @@ implementation-go: shipped
 implementation-rust: shipped
 implementation-ts: shipped
 created: 2026-12-25
+updated: 2026-12-30
 requires: HIP-0005, HIP-1341, HIP-1486
 ---
 
@@ -104,6 +105,7 @@ Canonical Method-ID Allocation Table:
 | `0x0021` | `MethodMCP` | Client → Server | `[u8 ver=1][str method][bytes params]` → host `/v1/mcp` |
 | `0x0200..0x0204` | `network.*` | Duplex | Community compute attach (`0x0200`), state (`0x0201`), task push (`0x0202`), ACK-confirmed receipt submit (`0x0203`), settle push (`0x0204`) |
 | `0x0300..0x0302` | `workflow.*` | Duplex | Science & fleet GPU worker attach (`0x0300`), ready update (`0x0301`), instant wake push (`0x0302`) |
+| `302` (`0x012E`, `:9182`) | `ZAP_MSG_KV_BIN` | Duplex | `hanzod` embedded Quasar-replicated ZapDB KV on `:9182` (`GET`/`SET`/`DEL` + native atomic `CASDEL`, `CASEXTEND`, `RATELIMIT`, `PUBLISH`), retiring separate Valkey pods ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) |
 
 ### §4 Single Shared Client, Correlation IDs, and Guaranteed Delivery
 
@@ -122,7 +124,7 @@ Canonical Method-ID Allocation Table:
 
 ### §6 Stateless Pods: KV-Backed Cold-Pod Replay & Cross-Pod `"ZPT1"` Session Tickets
 
-Production Cloud pods MUST remain **100% stateless** (zero sticky-session requirement, zero lost state across rolling deploys or autoscaling) by riding Hanzo Cloud's existing shared KV (`KV_URL` via `sdk/coord.Values("zapmux")`) and deployment master secret (`sdk/coord.Coord.DeriveKey`):
+Production Cloud pods MUST remain **100% stateless** (zero sticky-session requirement, zero lost state across rolling deploys or autoscaling) by riding `hanzod` embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302` on `:9182` via `sdk/coord.Values("zapmux")`, retiring separate Valkey pods) and deployment master secret (`sdk/coord.Coord.DeriveKey`):
 
 1. **KV-Backed Cold-Pod Replay Hydration:**
    - Every `Publish(org, topic, payload)` asynchronously persists the tenant's bounded binary event ring (`EncodeEventRingBin`, up to 256 latest events, 24 h TTL, zero JSON) under `log:<org>` in `KV_URL`.

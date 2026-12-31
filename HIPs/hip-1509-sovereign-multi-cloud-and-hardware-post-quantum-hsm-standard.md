@@ -4,10 +4,11 @@ title: Sovereign Multi-Cloud & Hardware Post-Quantum HSM Standard for Hanzo Clou
 author: Hanzo AI
 type: Standards Track
 category: Security
-status: Draft
+status: Final
 implementation-go: shipped
 implementation-rust: partial
 created: 2026-12-30
+updated: 2026-12-30
 requires: HIP-0005, HIP-0027, HIP-0120, HIP-0409, HIP-0413, LP-7325, LP-7410, LP-7420
 ---
 
@@ -15,11 +16,11 @@ requires: HIP-0005, HIP-0027, HIP-0120, HIP-0409, HIP-0413, LP-7325, LP-7410, LP
 
 ## Abstract
 
-This proposal formally adopts the canonical Lux Post-Quantum Hardware Security Module (HSM) and M-of-N Multi-Cloud Threshold Quorum standards (`LP-7410`, `LP-7420`, `LP-7325`, `LP-7323`, `LP-4700`, `LP-4790`) across **Hanzo Cloud** (`hanzoai/cloud/apps/kms`), **Hanzo MPC Custody** (`luxfi/mpc/pkg/hsm`), and **Hanzo Operator** (`hanzoai/operator`).
+This proposal formally adopts the canonical Lux Post-Quantum Hardware Security Module (HSM) and M-of-N Multi-Cloud Threshold Quorum standards (`LP-7410`, `LP-7420`, `LP-7325`, `LP-7323`, `LP-4700`, `LP-4790`) across **Hanzo Cloud** (`hanzoai/cloud/apps/kms`), **Hanzo MPC Custody** (`luxdao/mpc/pkg/hsm`), and **Hanzo Operator** (`hanzoai/operator`).
 
 Single-vendor trust is an unacceptable failure mode for sovereign AI and cryptographic infrastructure: anchoring root keys inside one hyperscaler KMS creates single-cloud outage, account-lockout, and single-jurisdiction subpoena risk, while anchoring them inside a single on-premises HSM box creates single-site disaster risk and six-figure CapEx lock-in. HIP-1509 specifies:
 
-1. A unified, **zero-CGo pure-Go HSM abstraction** (`luxfi/mpc/pkg/hsm` and `hanzoai/cloud/apps/kms`) supporting **8 heterogeneous Cloud and Hardware HSM backends** (`gcp`, `aws` with native FIPS 140-3 Level 3 `ML_DSA_65`, `azure`, `vault`, `zymbit`, `tpm2`, `yubihsm`, `pkcs11`);
+1. A unified, **zero-CGo pure-Go HSM abstraction** (`luxdao/mpc/pkg/hsm` and `hanzoai/cloud/apps/kms`) supporting **8 heterogeneous Cloud and Hardware HSM backends** (`gcp`, `aws` with native FIPS 140-3 Level 3 `ML_DSA_65`, `azure`, `vault`, `zymbit`, `tpm2`, `yubihsm`, `pkcs11`);
 2. **Zero-secret Workload Identity Federation (WIF)** with SSRF host allowlists and disabled HTTP redirects across all cloud HSM providers;
 3. The **Sovereign 3-of-6 / 4-of-6 Multi-Cloud + Local Fast Threshold Quorum** (3 independent hyperscalers + 3 local physical hardware modules) combining 100% offline reboot survival with 100% cloud disaster recovery;
 4. Strict **Cold-Path vs. Hot-Path Performance Delegation Rules** ensuring Cloud and USB HSMs never sit on per-request serving hot paths; and
@@ -33,7 +34,7 @@ December 2026 marks three simultaneous shifts in production cryptography:
 2. **NIST PQC standards — FIPS 203 (`ML-KEM`), FIPS 204 (`ML-DSA`), and FIPS 205 (`SLH-DSA`) — reached production**, while native physical silicon support across cloud and on-premises HSMs remains uneven (AWS KMS provides GA physical FIPS 140-3 L3 `ML_DSA_65`, Google Cloud KMS provides GA software `PQ_SIGN_ML_DSA_65` alongside FIPS 140-3 L3 Cloud HSM AES-256 KEKs, and compact USB/TPM hardware modules provide quantum-resistant CNSA 2.0 AES-256 wrapping without native lattice signing silicon).
 3. **Adversarial security audits** repeatedly demonstrate that static cloud credentials, unverified KMS responses, missing AAD bindings, permissive fallback modes, and WAN HSM calls on hot paths cause catastrophic production outages or total key compromise.
 
-Hanzo Cloud, Lux Network, and Zoo Labs Foundation share one cryptographic substrate. Formally adopting Lux's canonical PQ HSM and M-of-N threshold quorum specifications in Hanzo HIPs guarantees wire-, policy-, and key-ceremony interoperability across `hanzoai/cloud`, `luxfi/mpc`, `luxfi/kms`, and `zooai/kms` (`ZIP-0014`).
+Hanzo Cloud, Lux Network, and Zoo Labs Foundation share one cryptographic substrate. Formally adopting Lux's canonical PQ HSM and M-of-N threshold quorum specifications in Hanzo HIPs guarantees wire-, policy-, and key-ceremony interoperability across `hanzoai/cloud`, `luxdao/mpc`, `luxdao/kms`, and `zooai/kms` (`ZIP-0014`).
 
 ## Specification
 
@@ -53,7 +54,7 @@ Where Hanzo Cloud introduces multi-tenant SaaS or API surface extensions (BYOK o
 
 ### 2. Supported Cloud & Hardware HSM Backends
 
-Every conforming Hanzo KMS and MPC runtime MUST support the following 8 heterogeneous HSM backends via **pure Go stdlib (`net/http`, `crypto/*`, OS device I/O) with zero CGo dependencies** in `luxfi/mpc/pkg/hsm` and `hanzoai/cloud/apps/kms`:
+Every conforming Hanzo KMS and MPC runtime MUST support the following 8 heterogeneous HSM backends via **pure Go stdlib (`net/http`, `crypto/*`, OS device I/O) with zero CGo dependencies** in `luxdao/mpc/pkg/hsm` and `hanzoai/cloud/apps/kms`:
 
 | Provider ID | Category | Auth / Transport | Wrap / Unseal Primitive | Native Signing Support |
 |---|---|---|---|---|
@@ -185,12 +186,12 @@ All implementations of HIP-1509 MUST enforce the following seven non-negotiable 
 
 ## References
 
-- Lux `LP-7410` — Post-Quantum HSM and Cloud KMS Abstraction (`luxfi/lps`)
-- Lux `LP-7420` — Sovereign M-of-N Multi-Cloud and Local Threshold HSM Quorum (`luxfi/lps`)
-- Lux `LP-7430` — Three-Tier Pure-PQ Internal Network PKI and Zero-Wildcard SPIFFE mTLS (`luxfi/lps`)
-- Lux `LP-7325` — Lux KMS Hardware Security Module Integration (`luxfi/lps`)
-- Lux `LP-7323` — LSS-MPC Dynamic Resharing Extension (`luxfi/lps`)
-- Lux `LP-4700` & `LP-4790` — Threshold MPC Family Umbrella & Pulsar NIST MPTC (`luxfi/lps`)
+- Lux `LP-7410` — Post-Quantum HSM and Cloud KMS Abstraction (`luxdao/lps`)
+- Lux `LP-7420` — Sovereign M-of-N Multi-Cloud and Local Threshold HSM Quorum (`luxdao/lps`)
+- Lux `LP-7430` — Three-Tier Pure-PQ Internal Network PKI and Zero-Wildcard SPIFFE mTLS (`luxdao/lps`)
+- Lux `LP-7325` — Lux KMS Hardware Security Module Integration (`luxdao/lps`)
+- Lux `LP-7323` — LSS-MPC Dynamic Resharing Extension (`luxdao/lps`)
+- Lux `LP-4700` & `LP-4790` — Threshold MPC Family Umbrella & Pulsar NIST MPTC (`luxdao/lps`)
 - Zoo `ZIP-0014` — Zoo KMS Integration via Lux KMS (`zooai/ZIPs`)
 - Zoo `ZIP-0822` — Sovereign Multi-Cloud & Local PQ HSM Custody for DeAI/DeSci (`zooai/ZIPs`)
 - [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md) — Post-Quantum Security for AI Infrastructure
@@ -200,7 +201,7 @@ All implementations of HIP-1509 MUST enforce the following seven non-negotiable 
 - [HIP-0413](./hip-0413-mpc-crd.md) — MPC CRD
 - [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) — Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard
 - Hanzo White Paper — *Beyond Single-Vendor Trust: Cloud HSMs vs. Hardware HSMs in the Post-Quantum Era (2026)* (`hanzoai/papers/cloud-vs-hardware-hsm-2026.md`)
-- Reference Implementations — `luxfi/mpc/pkg/hsm` and `hanzoai/cloud/apps/kms`
+- Reference Implementations — `luxdao/mpc/pkg/hsm` and `hanzoai/cloud/apps/kms`
 
 ## Copyright
 

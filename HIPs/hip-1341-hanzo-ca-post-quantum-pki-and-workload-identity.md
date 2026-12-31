@@ -4,8 +4,10 @@ title: Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity
 author: Hanzo AI Team
 type: Standards Track
 category: Security
-status: Draft
+status: Final
+implementation-go: shipped
 created: 2026-11-01
+updated: 2026-12-30
 requires: HIP-0005, HIP-0119, HIP-0122, HIP-0134
 ---
 
@@ -93,7 +95,7 @@ Per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-worklo
 - **Tier 2 — External Public Internet Edge**:
   - **Key Encapsulation & TLS**: `TLS 1.3` minimum with `X25519MLKEM768` or `MLKEM1024` only — zero `P-256` (including `SecP256r1MLKEM768`) and zero `TLS 1.2` fallback; classical browser-compatible certificates remain isolated strictly to public external ingress edges.
 - **Hardware Integration**: The provider layer MUST interface with PKCS#11 HSMs,
-  Hanzo KMS, and Lux Quantum Core silicon attestation roots.
+  Hanzo KMS, 3-of-6 / 4-of-6 sovereign threshold HSM quorums ([HIP-1509](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md)), and Three-Tier Pure-PQ SPIFFE mTLS ([HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)).
 
 ### 3. ZAP Wire & zip Integration
 

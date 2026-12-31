@@ -9,10 +9,10 @@ status: Final
 implementation-go: shipped
 created: 2026-08-20
 updated: 2026-12-28
-requires: HIP-0026, HIP-0106, HIP-0118, HIP-0139, HIP-0142, HIP-1323, HIP-1501, HIP-1507
+requires: HIP-0026, HIP-0106, HIP-0118, HIP-0139, HIP-0142, HIP-1323, HIP-1501
 ---
 
-# HIP-1122: Deploy — Unified Composable CD Plane
+# HIP-1122: Deploy — Unified Composable CD Plane (Hanzo, Lux, Zoo & Decentralized Cloud)
 
 ## Abstract
 
@@ -75,14 +75,14 @@ Every state transition MUST pass through the single rollout state machine driven
 
 ### §3 Universe Promotion Waves (Hanzo, Lux, Zoo)
 
-Coordinated fleet transitions across `hanzo-inc/universe` (`releases/lockfile.yaml` + `charts/universe` umbrella Helm chart) MUST execute in four protocol-safe waves:
+Coordinated fleet transitions across the canonical desired-state universe (`hanzoai/universe` + private production overlay, `releases/lockfile.yaml` + `charts/universe` umbrella Helm chart) MUST execute via **Factory CI → canary → `cd.hanzo.ai`** in four protocol-safe waves across the 3-node infrastructure Quasar HA topology (`dgx`, `evo`, `van`) and 5-node consensus validators:
 
 | Wave | Scope | Invariant |
 | --- | --- | --- |
-| **Wave 0** | CRDs, RBAC, minimal orthogonal admission policies, PDBs | Never blocks the reconciler; fail-closed on undeclared mutations once enabled |
-| **Wave 1** | Image pre-pull + Data plane (`sql`, `kv`, `s3`, `datastore`) | Pre-pull all nodes while `3/3` healthy; roll StatefulSets one partition at a time (`partition: 2 → 1 → 0`), honoring `hanzo.ai/hold` |
-| **Wave 2** | Stateless services & protocol clients (`dmz`, `cloud`, `dds`, `lux-bridge`, `explorer`) | Upgrade protocol clients/dialers (e.g. Pure-PQ `ML-KEM-1024`) BEFORE tightening strict server listeners; single-leader Deployments MUST NOT use `maxUnavailable: 0` when standbys return `503` on `/readyz` |
-| **Wave 3** | Edge plane (`ds/edge`, `OnDelete` under `edge-pdb`) | Evict 1 non-leader follower via `policy/v1` Eviction, verify public health + IAM + Factory + `0` Pure-PQ TLS errors, then roll remaining follower and ZT leader last |
+| **Wave 0** | CRDs, RBAC, minimal orthogonal admission policies, `AlwaysAllow` PDBs | Never blocks the reconciler; fail-closed on undeclared mutations once enabled; `unhealthyPodEvictionPolicy: AlwaysAllow` prevents deadlocked drains |
+| **Wave 1** | Image pre-pull + Data plane (`hanzo-sql`, `hanzo-kv` / `hanzod` ZapDB KV, `hanzo-s3`, `hanzo-datastore`, `hanzo-base`) | Pre-pull all nodes while `3/3` healthy; roll StatefulSets one partition at a time (`partition: 2 → 1 → 0`), honoring `hanzo.ai/hold`; never touch two machines at once or the sole fresh copy of a database |
+| **Wave 2** | Stateless active-active services & protocol clients (`cloud` 3/3, `dmz`, `dds`, `lux-bridge`, `explorer`) | Enforce `maxUnavailable: 0`, `preStop` connection drain, and `AlwaysAllow` PDBs on stateless active-active Deployments; upgrade protocol clients/dialers (Pure-PQ `ML-KEM-1024`) BEFORE tightening strict server listeners; single-leader Deployments MUST NOT use `maxUnavailable: 0` when standbys return `503` on `/readyz` |
+| **Wave 3** | Edge plane (`ds/edge`, `OnDelete` under `edge-pdb`) | Evict 1 non-leader follower via `policy/v1` Eviction, verify public health + IAM + Hanzo Factory + `0` Pure-PQ TLS errors, then roll remaining follower and ZT leader last |
 
 ### §4 Single-Path Hanzo IAM Auth & Multi-Tenant Isolation
 

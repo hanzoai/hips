@@ -8,6 +8,7 @@ status: Final
 implementation-go: shipped
 implementation-rust: shipped
 created: 2026-12-21
+updated: 2026-12-30
 requires: HIP-0043, HIP-0120, HIP-0125, HIP-1482, HIP-1486, HIP-1495
 ---
 
@@ -38,14 +39,15 @@ Every consensus, metadata, and leader-leasing plane in a Hanzo cluster MUST run 
 | :--- | :--- | :--- | :--- |
 | **K3s Control Plane** | `hanzoai/kine` (`:2379` etcd-compat shim) | Native `hanzod` Quasar (`:9182`); `:2379` retained strictly until its last upstream K3s consumer migrates | External `etcd`, Raft |
 | **SQL (`hanzoai/sql`)** | Primary lease + epoch fence | Native `hanzod` Quasar (`:9182`, `DomainDataSQL`) | Patroni, Raft, ZooKeeper |
-| **KV (`hanzoai/kv`)** | Writer lease + epoch fence | Native `hanzod` Quasar (`:9182`, `DomainDataKV`) | Redis Sentinel / Redis locks, Raft |
+| **KV (`hanzo-kv`, `ZAP_MSG_KV_BIN = 302`)** | Embedded Quasar-replicated ZapDB KV on `:9182` (`CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`) | Native `hanzod` Quasar (`:9182`, `DomainDataKV`) across 3-node infra HA (`dgx`/`evo`/`van`) + 5-node validators | Separate Valkey / Redis pods, Redis Sentinel, Raft |
 | **Datastore (`hanzoai/datastore`)** | Keeper wire `:9182` (LP-0400) | Native `hanzod` Quasar (`DomainDataDatastore`) | Apache ZooKeeper, ClickHouse Keeper (`NuRaft`) |
 | **PubSub (`hanzoai/pubsub`)** | Broker & partition leases | Native `hanzod` Quasar (`DomainPubSub`) | ZooKeeper, KRaft |
 | **ZT Controller (`hanzozt/zt`)** | Enrollment & route authority | Native `hanzod` Quasar (`DomainZT`) | Raft, external SQL lock |
 | **Git & OCI (`hanzoai/git`, `oci.hanzo.ai`)** | Ref-write & manifest leases | Native `hanzod` Quasar (`DomainGit`) | Raft, sidecar lock daemons |
 
 Normative constraints:
-- **Sole coordination authority (`:9182`) & zero redundant locks**: Quasar Pure-PQ ZAP (`:9182`) is the sole cluster coordination authority. `hashicorp/raft`, `NuRaft`, Apache ZooKeeper, KRaft, standalone `etcd`, and Redis/Sentinel distributed locks MUST NOT run in any production cluster plane. The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
+- **Embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302`)**: `hanzod` serves linearizable, Quasar-replicated ZapDB KV directly on `:9182` via binary opcode `ZAP_MSG_KV_BIN = 302` with native atomic `CASDEL`, `CASEXTEND`, `RATELIMIT`, and `PUBLISH`, retiring separate Valkey pods across the 3-node infrastructure Quasar HA topology (`dgx`, `evo`, `van`) + 5-node consensus validators ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)).
+- **Sole coordination authority (`:9182`) & zero redundant locks**: Quasar Pure-PQ ZAP (`:9182`) is the sole cluster coordination authority. `hashicorp/raft`, `NuRaft`, Apache ZooKeeper, KRaft, standalone `etcd`, separate Valkey pods, and Redis/Sentinel distributed locks MUST NOT run in any production cluster plane. The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
 - **Zero consensus sidecars & zero internal gRPC**: Consensus adapters MUST talk directly to `hanzod` over native Pure-PQ binary ZAP / UDS (zero internal gRPC, zero JSON inside binary ZAP frames per [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md)) rather than spawning per-pod consensus sidecar containers.
 - **Zero privileged containers**: Neither `hanzod` workloads nor Datastore/SQL/KV/Kine pods MAY request `privileged: true` or host-root capabilities.
 - **Universal 14-role node & `GET /v1/node/capabilities`**: Role activation, stable hardware qualification, and capability discovery for every `hanzod` host are governed by [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md) §3.

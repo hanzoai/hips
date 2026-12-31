@@ -4,9 +4,10 @@ title: Secrets Management Standard
 author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
-status: Draft
-implementation-go: partial
+status: Final
+implementation-go: shipped
 created: 2025-01-15
+updated: 2026-12-30
 ---
 
 
@@ -27,7 +28,7 @@ authenticates to it, and how the `KMSSecret` CRD gets a value into a pod.
 
 This proposal defines the secrets management standard for the Hanzo ecosystem. Hanzo KMS is the centralized,
 auditable, Kubernetes-native secret store for all Hanzo services, built on the
-canonical `luxfi/kms` primitives. It replaces scattered environment variables,
+canonical `lux.network/kms` (`luxdao/kms`) primitives and backed by Sovereign Multi-Cloud & Hardware Post-Quantum HSM quorums ([HIP-1509](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md)). It replaces scattered environment variables,
 CI/CD secrets, and manual `kubectl create secret` operations with a single
 source of truth.
 
@@ -38,9 +39,9 @@ short-lived bearer token, and fetch secrets at runtime. In Kubernetes, the
 `KMSSecret` custom resource automates syncing secrets from KMS into native
 `Secret` objects, eliminating human involvement in the secret lifecycle.
 
-**Repository**: [github.com/luxfi/kms](https://github.com/luxfi/kms) — `hanzoai/kms` is archived
-**Production**: https://kms.hanzo.ai
-**Docker**: `ghcr.io/luxfi/kms`
+**Repository**: `luxdao/kms` (`lux.network/kms`, `hanzoai/cloud/apps/kms`) — legacy `hanzoai/kms` is archived
+**Production**: https://kms.hanzo.ai · https://api.hanzo.ai/v1/kms
+**OCI Image**: `oci.hanzo.ai/luxdao/kms` (digest-pinned)
 
 ## Motivation
 
@@ -702,7 +703,7 @@ If a secret is suspected compromised:
 
 ## References
 
-1. `luxfi/kms` -- the primitives all server logic lives in
+1. `luxdao/kms` (`lux.network/kms`) -- the primitives all server logic lives in
 2. [HIP-5: Post-Quantum Security for AI Infrastructure](./hip-0005-post-quantum-security-for-ai-infrastructure.md)
 3. [HIP-4: LLM Gateway](./hip-0004-llm-gateway-unified-ai-provider-interface.md)
 4. [NIST SP 800-57: Key Management](https://csrc.nist.gov/publications/detail/sp/800-57-part-1/rev-5/final)

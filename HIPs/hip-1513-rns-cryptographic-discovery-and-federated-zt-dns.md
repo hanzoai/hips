@@ -4,8 +4,11 @@ title: RNS Cryptographic Discovery and Federated Zero-Trust DNS
 author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
-status: Draft
+status: Final
+implementation-go: shipped
+implementation-rust: shipped
 created: 2026-12-30
+updated: 2026-12-30
 requires: HIP-0005, HIP-0049, HIP-0120, HIP-0134, HIP-1341, HIP-1512
 ---
 
@@ -223,11 +226,7 @@ Canonical internal `.zt` bootstrap services (resolved via `hanzo-dns`
 | **CLI IAM SSH Certificates** | **`iam.zt:9653`** | `iam.<org>.zt:9653` | `hanzo` CLI mints short-lived IAM SSH certificates and workload tokens directly over `.zt` Pure-PQ ZAP with zero public proxy dependency. |
 | **DMZ & Node Bootstrap** | **`cloud.zt:9653`** | `cloud.<org>.zt:9653` | DMZ relays and joining cluster nodes fetch bootstrap manifests, policy bundles, and CA endpoints directly over `.zt` Pure-PQ ZAP. |
 
-**Partition Survival Invariant**: Severing all public internet uplinks, public
-DNS root servers, and external CDN/proxy providers MUST NOT disrupt internal
-OCI image pulls (`git.zt:9653`), CLI SSH certificate issuance (`iam.zt:9653`),
-DMZ bootstrap (`cloud.zt:9653`), or `.zt` name resolution across connected LAN
-or mesh segments.
+**Partition Survival & Unified `hanzo link` SOCKS5 Mux Invariant**: Severing all public internet uplinks, public DNS root servers, and external CDN/proxy providers MUST NOT disrupt internal OCI image pulls (`git.zt:9653`), CLI SSH certificate issuance (`iam.zt:9653`), DMZ bootstrap (`cloud.zt:9653`), or `.zt` name resolution across connected LAN or mesh segments. Operator and developer workstations reach `.zt` services (`git@git.hanzo.zt`, internal RPCs, and mesh hosts) through the **unified single-tunnel `hanzo link` ZT SOCKS5 mux** ([HIP-0054](./hip-0054-zero-trust-architecture-standard.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) rather than per-service port forwards or legacy VPNs.
 
 ## Rationale
 

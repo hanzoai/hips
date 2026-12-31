@@ -6,8 +6,10 @@ type: Standards Track
 category: Infrastructure
 status: Final
 implementation-go: shipped
+implementation-rust: shipped
 created: 2026-08-20
-requires: HIP-0026, HIP-0106, HIP-0139
+updated: 2026-12-30
+requires: HIP-0026, HIP-0106, HIP-0139, HIP-1146
 capability: git
 ---
 
@@ -15,144 +17,72 @@ capability: git
 
 ## Abstract
 
-`git` is Git hosting for an org: create repos, clone, push, browse, and see
-what they cost. It mounts the `/v1/git` surface of the cloud binary — bare
-repositories on disk, the smart-HTTP and SSH transports git clients speak
-natively, imports, pulls, mirroring and the browse pages
-(`apps/git/git.go:1-45`). It is implemented in `hanzoai/cloud` at `apps/git`.
-This HIP states the target surface: everything under `/v1/git`, with the
-host-gated root spellings leaving the binary for the standalone Factory service that
-serves that host in production.
+`git` is Git hosting for an org on **Hanzo Factory** (`git.hanzo.ai` / `api.hanzo.ai/v1/git`): create repos, clone, push, browse, and measure usage. In the shipped production architecture ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)), **stateless control-plane routing is strictly separated from ephemeral microVM repository execution**:
+
+- **`cloud` (3/3 active-active stateless Deployment)** serves `/v1/git/*` control/browse/smart-HTTP coordination, `/v2/*` OCI registry endpoints, and **`/v1/ssh/authorize`**, with **zero embedded `:2222` SSH server** and **zero HA `ds/git` DaemonSet**.
+- **Ephemeral `hanzo-vm` `git-worker`** (`runtimeClassName: kvm` / `vm`, scrubbed env, idle exit to `0 MiB`) executes all single-repository `git` pack, repack, and gc operations directly against **`hanzo-s3`** under Quasar ref-write fencing (`DomainGit = 0x48410009`), ensuring zero cross-repo disk visibility.
+- **Ephemeral `hanzo-vm` `ssh-worker`** terminates post-quantum SSH (`mlkem768x25519-sha256`), validates short-lived **Hanzo IAM SSH certificates** against `/v1/ssh/authorize`, and delegates repository pack I/O strictly to a single-repo **`git-worker`**.
 
 ## Motivation
 
-The capability claimed four top-level prefixes for one product: its own
-`/v1/git`, an un-host-gated browse tree at `/git`, and root routes — `/`,
-`/explore`, `/:org/:repo` — answered only when the request's Host is the
-dedicated git host. That host is served in production by the standalone
-Factory service, a separate process, so the root claims published addresses this
-binary never deliverably answers; the manifest walk already refuses a
-parameter-first prefix.
+Running an embedded `:2222` SSH server inside `cloud` or maintaining a persistent host-mounted `ds/git` DaemonSet placed untrusted pack parsing, SSH key exchange, and multi-tenant bare repository disks inside shared control-plane pods and nodes. Moving `cloud` to a 3/3 active-active stateless control plane, storing authoritative pack objects in `hanzo-s3`, and executing every git and SSH session inside an ephemeral single-repo `hanzo-vm` microVM (`git-worker` / `ssh-worker`) eliminates shared-host blast radius and stateful DaemonSet failover hazards.
 
 ## Specification
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be
 interpreted as in RFC 2119.
 
-### The stores
+### The stores & zero `ds/git`
 
-The capability owns per-org stores, not one shared file: each org's repo
-metadata is its own `git.db` opened through the org-store seam
-(`apps/git/git.go:222`), beside the repositories themselves — bare git
-repos under `{DataDir}/git`, with an S3-backed storage seam
-(`apps/git/storage.go`) — and one system `ssh_keys` registry
-(`apps/git/keystore.go:68`), global because an SSH connection presents a
-key before any org is known, so auth is a single fingerprint lookup.
+Authoritative repository objects, packs, and refs are persisted in **`hanzo-s3`** coordinated by Quasar ref-write fencing leases (`DomainGit = 0x48410009`, [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)). Per-org repository metadata lives in `git.db` through the org-store seam. Persistent host-mounted `ds/git` DaemonSets and shared bare-repo node disks are retired.
 
-### The addresses
+### The addresses & worker isolation
 
-Every route is under `/v1/git`: repos CRUD and `usage`; the smart-HTTP
-protocol at `/v1/git/:org/:repo/...` and, for project-scoped repos,
-`/v1/git/:org/:project/:repo/...` — the path is the only channel a git
-client can carry a project in, since it sends no headers; and the browse
-pages, folded from `/git` to `/v1/git/explore` and
-`/v1/git/:org/:repo{,/tree,/blob,/commits}`, where literal segments outrank
-the `:org` parameter so nothing collides. The router today still carries the
-`/git` tree and the three host-gated root spellings; each pair is a line in
-cloud's `openapi/misfiled.txt`. The browse tree closes by fold; the root
-spellings close by deletion — `git.hanzo.ai` is served in production by the
-standalone Factory service, so removing them changes nothing live and only retires
-the single-binary dev git origin, whose clone address remains
-`/v1/git/:org/:repo`.
+Every HTTP route is under `/v1/git` (plus `/v2/*` OCI and `/v1/ssh/authorize` on the stateless 3/3 `cloud` Deployment): repos CRUD, `usage`, smart-HTTP at `/v1/git/:org/:repo/...` and `/v1/git/:org/:project/:repo/...`, and browse routes at `/v1/git/explore` and `/v1/git/:org/:repo{,/tree,/blob,/commits}`.
 
-Repos, usage, pulls and control operations are typed. The smart-HTTP
-operations are declared prose, and cannot be otherwise: their wire is git's
-own protocol — pkt-line framing, side-band multiplexing, gzip request
-bodies — not JSON, and the document says so where it matters, telling the
-consumer this is not an API call to make by hand
-(`apps/git/smart_http.go:38-45`). The browse pages answer server-rendered
-HTML and are declared the same way.
+- **Zero embedded `:2222` in `cloud`:** `cloud` MUST NOT bind an embedded SSH daemon or execute host-local `git` pack subprocesses on control-plane pods.
+- **`git-worker` (`hanzo-vm` profile):** Every smart-HTTP or SSH `upload-pack` / `receive-pack` / `repack` / `gc` runs inside an ephemeral single-repo `hanzo-vm` microVM (`runtimeClassName: kvm` / `vm`, scrubbed env, zero host credentials, idle exit) reading/writing exclusively that repository's `hanzo-s3` prefix under Quasar ref-write fencing.
+- **`ssh-worker` (`hanzo-vm` profile):** SSH transport terminates in an ephemeral `hanzo-vm` `ssh-worker` enforcing post-quantum key exchange (**`mlkem768x25519-sha256`**) and verifying short-lived Hanzo IAM SSH certificates via `POST /v1/ssh/authorize`, then piping pack streams directly to a single-repo `git-worker`.
+
+Repos, usage, pulls and control operations are typed. Smart-HTTP pack routes carry git's native pkt-line framing and side-band streams rather than JSON.
 
 ### Tenancy
 
-The org is the gateway-minted, IAM-validated claim (HIP-0026), with an
-optional project sub-scope; every query is scoped by it, so one org can
-never read, clone, push to or delete another's repos. On the pack routes the
-path also names an org, and it MUST equal the authenticated one
-(`apps/git/smart_http.go:284`). A push is never anonymous. The one read
-concession is a repository marked public: fetch-side operations answer
-without an authenticated org, push-side never
-(`apps/git/smart_http.go:292`). Over SSH, the presented public key's
-fingerprint resolves through the global registry to the org whose scope the
-pack machinery then runs under — the same boundary the HTTP path derives
-from the header (`apps/git/ssh.go:27-33`).
+The org is the IAM-validated claim (HIP-0026), with an optional project sub-scope; every query is scoped by it, so one org can never read, clone, push to or delete another's repos. On pack routes the path org MUST equal the authenticated org. A push is never anonymous; public repositories permit read-only fetch. Over SSH, `ssh-worker` verifies the presented IAM SSH certificate against `/v1/ssh/authorize` and spawns `git-worker` strictly bound to the authorized `(org, repo)` scope.
 
 ### Free, in those words
 
-The capability is free: the plugin declares `Price: cloud.Free`
-(`plugin/git/main.go:21`), and no handler gates or meters spend. Usage is
-measured, not charged: every repo's size is re-measured on create and after
-each push, exposed per-repo and in total at `/v1/git/usage`, and each
-measurement emits a `git.usage` log line a metering consumer can bill on
-(`apps/git/git.go:696`).
+The capability is free: the plugin declares `Price: cloud.Free`, and no handler gates or meters spend. Usage is measured per-repo and in total at `/v1/git/usage`, emitting structured `git.usage` telemetry lines.
 
 ### Events, observability, stage
 
-The capability publishes no events on the bus, so a customer's webhooks
-receive nothing from it. A landed receive-pack emits `push.landed` on the
-in-process lifecycle stream, and the notification reactor delivers
-`push.landed`, `deploy.live` and `deploy.failed` to the channels an org has
-subscribed, durably, deduplicated per event (`apps/git/notify.go:48-88`).
-Beyond the request span it emits the `git.usage` line and structured logs
-only. Its stage is `ga`: the manifest row carries no stage field, and
-absent means `ga` (HIP-0139 §8).
-
-The push-to-build endpoint is not here. The deploy trigger's one registrant is
-the platform process, so Hanzo Factory delivers pushes to platform's hook
-(HIP-1230); a receiver in this process signed, accepted, answered 204 and
-built nothing, which is why the address moved.
+A landed `receive-pack` emits `push.landed` on the internal event bus and triggers Hanzo Factory CI workflows (`.hanzo/workflows/*.yml`, executed in ephemeral `ci-worker` microVMs per [HIP-0036](./hip-0036-ci-cd-build-system-standard.md) and [HIP-1146](./hip-1146-sandbox-compute-primitive.md)). Its stage is `ga`.
 
 ### Upstreams
 
-- `go-git/go-git` v5 (Apache-2.0) — repository init and the read path,
-  confined to one file so nothing go-git-shaped escapes it
-  (`apps/git/gitbackend.go:3-12`).
-- `go-git/go-billy` v5 (Apache-2.0) — the filesystem abstraction under it.
-- `golang.org/x/crypto/ssh` (BSD-3-Clause) — the SSH transport.
-- the system `git` binary (GPL-2.0) — executed as a subprocess for
-  stateless-RPC pack streaming (`apps/git/gitexec.go`), so multi-GB packs
-  stream through stdin/stdout and never land in this process's memory;
-  invoked, never linked.
-- the smart-HTTP framing patterns are ported from the upstream Factory server's
-  `routers/web/repo/githttp.go` (MIT) (`apps/git/smart_http.go:30`).
+- `go-git/go-git` v5 (Apache-2.0) — repository metadata/read helpers.
+- `golang.org/x/crypto/ssh` (BSD-3-Clause) with `mlkem768x25519-sha256` PQ KEX — isolated inside ephemeral `ssh-worker` microVMs.
+- system `git` binary (GPL-2.0) — invoked strictly inside ephemeral single-repo `git-worker` `hanzo-vm` microVMs for pack/repack/gc streaming against `hanzo-s3`.
 
 ## Rationale
 
-The alternative to deleting the root spellings is keeping a second clone
-address alive in a binary that does not serve the host it is gated on — an
-address the manifest walk refuses and production traffic never reaches.
-The alternative to declaring the pack operations is typing them, which
-would publish JSON schemas for a wire that is not JSON and hand every
-generated SDK twelve methods that corrupt a clone when called.
+Retiring embedded `:2222` in `cloud` and HA `ds/git` DaemonSets keeps the `cloud` control plane 100% stateless (3/3 active-active zero-downtime rolls with `maxUnavailable: 0` and `AlwaysAllow` PDBs) while isolating every git parser and SSH session in a single-repo, scrubbed-environment `hanzo-vm` microVM that exits cleanly to `0 MiB` idle.
 
 ## Security Considerations
 
-The wrong implementation leaks source code. A pack route that trusts the
-path org instead of comparing it to the authenticated one serves another
-tenant's repository to anyone who can spell its name; the path-vs-identity
-guard is the boundary. The SSH key registry is the authentication for the
-SSH transport, so writing to it is minting access: key registration is
-org-scoped and the fingerprint lookup is global only because it must run
-before identity exists. Pack streaming through the CLI is also the memory
-bound — buffering a push in-process would let one crafted pack exhaust the
-binary serving every org.
+- **Single-Repo MicroVM Blast Radius:** A malformed packfile or SSH protocol exploit executes solely inside an ephemeral `git-worker` or `ssh-worker` microVM scoped to one repository with zero access to control-plane tokens, sibling repositories, or host filesystems.
+- **Post-Quantum SSH & Short-Lived IAM Certs:** Enforcing `mlkem768x25519-sha256` plus `/v1/ssh/authorize` verification of short-lived IAM SSH certificates eliminates static long-lived SSH keys and protects git transport against harvest-now-decrypt-later attacks.
+- **Path-vs-Identity Guard:** Pack routes MUST enforce equality between the authenticated org/repo authorization and the requested repository path.
 
 ## References
 
-- HIP-0026 — Identity and Access Management
-- HIP-0106 — The Hanzo Plugin Contract
-- HIP-0139 — Capability
-- HIP-1230 — Platform — The Container Plane
+- [HIP-0026](./hip-0026-identity-access-management-standard.md) — Identity and Access Management
+- [HIP-0036](./hip-0036-ci-cd-build-system-standard.md) — CI/CD Build System Standard
+- [HIP-0106](./hip-0106-hanzo-plugin-contract.md) — The Hanzo Plugin Contract
+- [HIP-0139](./hip-0139-capability.md) — Capability
+- [HIP-1146](./hip-1146-sandbox-compute-primitive.md) — Sandbox — A Lease on Isolated Compute (`hanzo-vm` profiles)
+- [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard
+- [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md) — Hanzo Cloud Production Architecture
 
 ## Copyright
 

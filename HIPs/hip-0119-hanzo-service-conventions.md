@@ -7,7 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-06-25
-updated: 2026-12-06
+updated: 2026-12-30
 requires: HIP-0027, HIP-0068, HIP-0111, HIP-0400
 ---
 
@@ -74,14 +74,14 @@ and are out of scope here.
 ```
 
 Every first-party product operation MUST be registered under its owning service's
-canonical namespace: `/v1/<svc>` or `/v1/<svc>/<resource-or-operation>`. `<svc>`
-MUST be an existing, authoritative registered service identifier from the native
+canonical namespace: `/v1/<svc>` or `/v1/<svc>/<resource-or-operation>` on the
+unified **`api.hanzo.ai/v1`** endpoint. `<svc>` MUST satisfy a **1:1 `/v1/<svc>` ↔ repository bijection**: every OSS capability maps 1:1 to a top-level `hanzoai/<repo>`, and every enterprise-only self-service cloud capability maps 1:1 to a private `hanzo-inc` repository ([HIP-0130](./hip-0130-open-core-split.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)). `<svc>` MUST be an existing, authoritative registered service identifier from the native
 service registry, not an execution location, a proxy target or an arbitrary path
 segment. REST routes MUST be generated directly from the native service registry
 (per HIP-0128); arbitrary proxying and duplicated hand-maintained route
 definitions MUST be removed. The resource grammar and structural authorization
 rules of HIP-0128 apply within that namespace. For example, IAM owns `/v1/iam/*`,
-AI owns `/v1/ai/*`, KMS owns `/v1/kms/*`, and Eval owns `/v1/eval/*`. A service
+AI owns `/v1/ai/*`, KMS owns `/v1/kms/*`, and Eval owns `/v1/eval/*`. Chain RPCs MUST be mounted strictly at `/v1/chain/<alias>/rpc` (never `/ext/` or `/ext/bc/`). A service
 root MAY be served only if it is an explicitly registered operation of that
 service.
 
@@ -178,21 +178,11 @@ Authentication and token validation MUST be done exactly as HIP-0111 specifies
 (`@hanzo/iam`, `/v1/iam/oauth/*`, `<org>-<app>` client IDs). Secrets MUST be sourced
 from KMS per HIP-0027. Neither is redefined here.
 
-### §7 Deployment — the operator, through the CRD, and nothing else
+### §7 Deployment — Factory CI → canary → `cd.hanzo.ai`, and nothing else
 
-A first-party service MUST be deployed by the **hanzo-operator** reconciling a
-`Service` or `LLM` custom resource (HIP-0400). The CR is the single source of truth
-for image, ports, probes, env, and ingress; its committed form lives in
-`universe/infra/k8s/operator/crs/<svc>-v1.yaml`. Rolling a new version is one edit
-to `spec.image.tag` (the operator regenerates and rolls the Deployment). The CR's
-probe defaults MUST target the ops listener per §3; a service that follows this HIP
-does not specify probes per-deployment.
+Every first-party service MUST deploy strictly through **Hanzo Factory CI → canary → `cd.hanzo.ai`** ([HIP-1122](./hip-1122-deploy-gitops-plane.md)), declaring desired state in `hanzoai/universe` (`releases/lockfile.yaml` + `charts/app`). Active-active stateless Deployments MUST enforce zero-downtime rollout invariants: `unhealthyPodEvictionPolicy: AlwaysAllow` PodDisruptionBudgets, `maxUnavailable: 0`, and a `preStop` graceful drain hook. The probe defaults MUST target the ops listener per §3.
 
-Out-of-band deploy paths — hand-run `kubectl`, bespoke GitHub Actions that
-`doctl`+`kubectl apply`, or the Dokploy PaaS (which is for *user* applications) —
-MUST NOT be the deploy mechanism for first-party platform services. There is one
-path; drift between a committed manifest and the live cluster is a defect, not a
-state.
+Out-of-band deploy paths — hand-run `kubectl`, bespoke scripts, or ad-hoc host binary swaps — MUST NOT be used for first-party platform services. There is one path; drift between desired state and the live cluster is a defect, not a state.
 
 ### §8 Image & naming
 

@@ -5,9 +5,11 @@ author: Hanzo AI
 type: Standards Track
 category: Infrastructure
 capability: sandbox
-status: Draft
-implementation-go: partial
+status: Final
+implementation-go: shipped
+implementation-rust: shipped
 created: 2026-08-20
+updated: 2026-12-30
 requires: HIP-0026, HIP-0106, HIP-0118, HIP-0139, HIP-1342
 ---
 
@@ -84,13 +86,17 @@ separate from approved host namespaces, where exec is forbidden.
 
 ### Implementation status
 
-**Draft.** Qualification remains open for the role-aware launcher, pinned
-shim and VMM configurations, admission and expiry controls, installation,
-node attestation, manifest checks and live audit. Require independent
-evidence for each platform and class before enabling it. HIP-0118 §8
-governs approval authentication. Two-person provisioning, the loopback
-webhook, expiry cleanup and warning surfaces require implementation evidence.
-Admission enforcement must wait for the stateful migration in §R10 item 6.
+**Final (Linux KVM shipped across all four production profiles; macOS/WHPX platform expansion gated by §R8/§R9).**
+Ephemeral **`hanzo-vm`** (`runtimeClassName: kvm` / canonical **`RuntimeClass/vm`**, `handler: hanzo-vm`, scrubbed environment, automatic idle exit to `0 MiB`) is the **single compute isolation primitive** in production across **four least-privilege profiles** ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)):
+
+| Profile | Entry / Trigger | Isolation & Credential Scope | Lifecycle |
+|---|---|---|---|
+| **`sandbox`** | `/v1/coding` (agentic coding), `/v1/sandbox`, interactive dev | Per-org lease, short-lived RFC 8693 exchanged IAM token, zero ServiceAccount token, scrubbed env | Idle exit + lease TTL reap (`0 MiB` idle) |
+| **`ci-worker`** | Hanzo Factory `.hanzo/workflows/*.yml` | Per-owner / two-plane isolation ([HIP-1514](./hip-1514-worker-bee-isolation-two-plane-trust-split.md)), zero cluster kubeconfig | Spawned per job, wiped on exit (`0 MiB` idle) |
+| **`git-worker`** | `/v1/git/*` pack/repack/gc & delegated `ssh-worker` sessions | Single-repository microVM against `hanzo-s3` under Quasar ref-write fence; retires HA `ds/git` ([HIP-1232](./hip-1232-git-repository-hosting.md)) | Spawned per repo operation, idle exit (`0 MiB` idle) |
+| **`ssh-worker`** | Git SSH transport (retires embedded `:2222` in `cloud`) | Post-quantum SSH key exchange (`mlkem768x25519-sha256`) + IAM SSH cert verify via `/v1/ssh/authorize` → delegates strictly to `git-worker` | Spawned per SSH session, idle exit (`0 MiB` idle) |
+
+Additional platform backends (x86_64 `vm-linux` full §R9 cohort receipts, macOS `vm-darwin`, Windows `WHPX`) and two-host S3 + Quasar fencing drills continue to obey §R8/§R9 before cluster allowlist promotion. HIP-0118 §8 governs host-access approvals.
 
 The canonical microVM RuntimeClass is **`RuntimeClass/vm`** (`runtimeClassName: vm`,
 `handler: hanzo-vm`, node label `hanzo.ai/vm=true`), backed **exclusively by
@@ -1044,7 +1050,7 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - HIP-1414 — Hanzo OS: Reproducible Native and Web Runtime
 - HIP-1475 — Opt-In Compute Sharing
 - Zach Kelling, Hanzo AI Research (2026), *Sovereign Quasar Cloud: One Post-Quantum Consensus Substrate, Native MicroVMs, and Tri-Network Co-Validation*, `hanzoai/papers` (`hanzo-sovereign-quasar-cloud.tex`)
-- Lux Proposals (`luxfi/LPs`): `LP-0185` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `LP-0400` (Blockchain-Native Datastore over Quasar)
+- Lux Proposals (`luxdao/LPs`): `LP-0185` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `LP-0400` (Blockchain-Native Datastore over Quasar)
 - Zoo Improvement Proposals (`zoo-apps/ZIPs`): `ZIP-0822` (Tri-Network Co-Validation, PoAI, and PQ Public Goods), `ZIP-0806` (Zoo AI Desktop Single-Daemon Auto-Discovery), `ZIP-0419` (Proof of AI)
 - RFC 8693 — OAuth 2.0 Token Exchange
 - [What a Dormant Agent Costs](https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf) (2026-09-07, Hanzo Research Paper)

@@ -5,8 +5,9 @@ author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
 status: Final
-implementation-go: partial
+implementation-go: shipped
 created: 2025-01-15
+updated: 2026-12-30
 requires: HIP-0027, HIP-0033, HIP-0142
 capability: ci
 ---
@@ -16,12 +17,7 @@ capability: ci
 
 ## Abstract
 
-CI is **Hanzo Git Actions** at `git.hanzo.ai`, executed by **`act_runner`** —
-runners that each belong to one owner (`hanzoai`, `luxfi`, `zooai`, `parsdao`,
-`zenlm`, ...) and serve only that owner's repositories, capability-routed
-(HIP-1146 §R6). Workflows live in **`.hanzo/workflows/`**. GitHub Actions is not part of
-this path and has no runners here; a workflow left under `.github/workflows/`
-queues forever while looking like CI.
+CI is **Hanzo Factory** (`factory.hanzo.ai` / `git.hanzo.ai`), executed by ephemeral **`hanzo-vm` `ci-worker`** microVMs (`runtimeClassName: kvm` / `vm`, scrubbed environment, idle exit to `0 MiB` per [HIP-1146](./hip-1146-sandbox-compute-primitive.md) and [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) — runners that each belong to one owner (`hanzoai`, `luxdao`, `zooai`, `parsdao`, `zenlm`, ...) and serve only that owner's repositories, capability-routed with two-plane trust isolation ([HIP-1514](./hip-1514-worker-bee-isolation-two-plane-trust-split.md)). Workflows live in **`.hanzo/workflows/`**. GitHub Actions is not part of this path and has no runners here; a workflow left under `.github/workflows/` queues forever while looking like CI.
 
 A repository needs two files: `hanzo.yml` at the root, which declares what to
 test and what images to build (HIP-0142), and a short `.hanzo/workflows/cicd.yml`
@@ -83,7 +79,7 @@ Hanzo infrastructure runs on two architectures:
 |-------------|-------------|----------|
 | Production K8s | AMD64 | DigitalOcean droplets, Kubernetes cluster  |
 | Developer machines | ARM64 | Apple Silicon MacBooks (M1/M2/M3/M4) |
-| CI runners | AMD64 and ARM64 | per-owner ephemeral `act_runner` microVMs (HIP-1146 §R6) |
+| CI runners | AMD64 and ARM64 | per-owner ephemeral `hanzo-vm` `ci-worker` microVMs (HIP-1146, HIP-1514) |
 
 Without multi-arch images, a developer on Apple Silicon pulling a service image gets an amd64 image under emulation -- several times slower, and with behaviour differences that show up as flaky tests rather than as an obvious wrong-architecture error.
 
@@ -108,8 +104,7 @@ on a best-effort push, and the mirror is the problem rather than the fallback �
 "convenience mirror" a build is permitted to fail is a set of tags that disagree
 with the source of truth, at a cadence nobody watches, and a consumer cannot tell
 which one they pulled. HIP-0033 is the one statement of where an image is
-published, and the org prefix never mixes: `hanzoai` for Hanzo, `luxfi` for Lux,
-`zooai` for Zoo.
+published, and the org prefix never mixes: `hanzoai` for Hanzo, `luxdao` for Lux, `zooai` for Zoo.
 
 ### Why a build ends at an image
 

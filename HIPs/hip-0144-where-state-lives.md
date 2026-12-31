@@ -5,8 +5,9 @@ author: Hanzo AI Team
 type: Standards Track
 category: Infrastructure
 status: Final
-implementation-go: partial
+implementation-go: shipped
 created: 2026-09-09
+updated: 2026-12-30
 requires: HIP-0119, HIP-0136
 ---
 
@@ -79,10 +80,7 @@ step down in its own HIP:
    event data, and event data belongs here rather than in a relational table it
    will outgrow. A per-tenant file with rolled-up aggregates in the column store
    is one design, not two.
-3. **The one shared SQL, or the one shared KV.** `hanzoai/sql` and `hanzoai/kv`,
-   one instance each for the whole ecosystem, when a service truly requires a
-   server — a foreign extension, a concurrent writer set a file cannot carry, an
-   upstream that speaks only one wire.
+3. **The one shared SQL, or the one shared KV.** `hanzo-sql` (`hanzoai/sql`) and `hanzo-kv` (`hanzod` embedded Quasar-replicated **ZapDB** KV via `ZAP_MSG_KV_BIN = 302` on `:9182` with native atomic `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`, retiring separate Valkey pods), one shared instance each for the whole ecosystem alongside shared `hanzo-datastore`, `hanzo-s3`, and `hanzo-base`, when a service truly requires a shared server. For local embedded KV state in Go and Rust services, native **ZapDB** (`lux.network/zapdb` / `lux-rs/zapdb`) is the sole permitted engine (zero BoltDB, Pebble, LevelDB, or RocksDB per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)).
 
 "It is what we had" is not a reason to be at rank 3. A service already there that
 is not using what rank 3 provides SHOULD move up.
@@ -110,11 +108,13 @@ every cost of a private instance except the machine.
 The service is `sql`; it is not "postgres" and not "postgresql". The service is
 `kv`; it is not "redis". The service is `datastore`.
 
-| service | repository | image | what it speaks |
+| service | repository | image / host | what it speaks |
 |---|---|---|---|
-| `sql` | `hanzoai/sql` | `ghcr.io/hanzoai/sql` | the PostgreSQL wire protocol |
-| `kv` | `hanzoai/kv` | `ghcr.io/hanzoai/kv` | RESP2 and RESP3 |
-| `datastore` | `hanzoai/datastore` | `ghcr.io/hanzoai/datastore` | the column store's HTTP and native protocols |
+| `hanzo-sql` | `hanzoai/sql` | `oci.hanzo.ai/hanzoai/sql` | the PostgreSQL wire protocol over Pure-PQ ZAP / TLS 1.3 |
+| `hanzo-kv` | `hanzoai/node` (`hanzod` + `lux.network/zapdb` / `lux-rs/zapdb`) | `hanzod` `:9182` (retires separate Valkey pods) | Pure-PQ binary ZAP (`ZAP_MSG_KV_BIN = 302`: `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`) |
+| `hanzo-datastore` | `hanzoai/datastore` | `oci.hanzo.ai/hanzoai/datastore` | the column store's HTTP and native protocols |
+| `hanzo-s3` | `hanzoai/s3` | `oci.hanzo.ai/hanzoai/s3` | S3-compatible object store over VFS |
+| `hanzo-base` | `hanzoai/base` | `oci.hanzo.ai/hanzoai/base` | per-org/per-user SQLite backed by `hanzo-s3` or `hanzo-sql` |
 
 Naming the wire protocol is a fact about interoperation and is correct. Naming
 the upstream vendor as the thing we run is not: it sends a reader to the wrong

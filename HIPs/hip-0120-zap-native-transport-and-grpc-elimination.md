@@ -9,6 +9,7 @@ implementation-rust: shipped
 implementation-cpp: partial
 implementation-go: shipped
 created: 2026-07-07
+updated: 2026-12-30
 requires: HIP-0106, HIP-0114
 ---
 
@@ -393,7 +394,8 @@ As of December 2026, Hanzo Cloud and its entire stateful and stateless control/d
 | Service / Subsystem | Canonical Repo | Pure-PQ ZAP Port(s) | Wire Profile & Security Invariants |
 |---|---|---|---|
 | **Cloud Core** | `hanzoai/cloud` | `:9653` | `CLOUD_ZAP_ONLY=true`; Pure-PQ mTLS 1.3 `zap-stream/1` (`ML-KEM-1024` + `ML-DSA-65`); UDS for co-resident plugins (§6) |
-| **MPC Custody & KMS Unseal** | `luxfi/mpc` | `:9653`, `:9801`, `:9802` | `:9653` `mpcrek` KMS unseal ZAP; `:9801` Safe/Vault/Wallet binary ZAP + Quasar HA (`HANZO_ZAP_REQUIRE_PQ=true`); `:9802` Pure-PQ ZAP-HTTP (`zap-stream/1`) for Dashboard UI & API. Edge NetworkPolicy strictly restricted to `:9802` (blocked from `:9653`/`:9801`) |
+| **MPC Custody & KMS Unseal** | `luxdao/mpc` | `:9653`, `:9801`, `:9802` | `:9653` `mpcrek` KMS unseal ZAP; `:9801` Safe/Vault/Wallet binary ZAP + Quasar HA (`HANZO_ZAP_REQUIRE_PQ=true`); `:9802` Pure-PQ ZAP-HTTP (`zap-stream/1`) for Dashboard UI & API. Edge NetworkPolicy strictly restricted to `:9802` (blocked from `:9653`/`:9801`) |
+| **Quasar ZapDB KV** | `hanzoai/node` (`hanzod`) | `:9182` | Embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302`, native atomic `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`), retiring separate Valkey pods |
 | **SQL** | `hanzoai/sql` | `:9651`, `:9655` | `:9651` native binary SQL ZAP opcodes & `zap_fdw`; `:9655` Quasar HA / admin ZAP plane; OpenSSL 3.5+ strict `MLKEM1024`-only (hybrid `X25519MLKEM768` dropped) |
 | **KV** | `hanzoai/kv` | `:9653` | Native Pure-PQ mTLS 1.3 pure-binary ZAP & ZAP-only mode; constant-time ACL AUTH and `READONLY`/`NOREPLICAS` write fences in `zap_module` |
 | **Datastore** | `hanzoai/datastore` | `:9996` | Native Pure-PQ binary ZAP `ZapServer` (binary Native format default, preserved `DB::Exception` codes, mTLS CN session re-auth) |

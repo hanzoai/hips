@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 154 | 64 | 3 | 188 |
-| C++ | 1 | 4 | 0 | 404 |
-| Rust | 14 | 49 | 1 | 345 |
+| Go | 173 | 58 | 3 | 179 |
+| C++ | 1 | 4 | 0 | 408 |
+| Rust | 22 | 50 | 1 | 340 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -64,10 +64,10 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | Blockchain Node Standard | Standards Track | Core | Final | - | - | partial |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | Hanzo Sovereign L1 Chain Architecture | Standards Track | Core | Final | - | - | - |
 | [HIP-0025](./HIPs/hip-0025-bot-agent-wallet-rpc-billing-protocol.md) | Bot Agent Wallet & RPC Billing Protocol | Standards Track | Core | Final | - | - | - |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | Identity & Access Management Standard | Standards Track | Infrastructure | Draft | - | - | - |
-| [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | Secrets Management Standard | Standards Track | Infrastructure | Draft | partial | - | - |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | Identity & Access Management Standard | Standards Track | Infrastructure | Final | shipped | - | - |
+| [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | Secrets Management Standard | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0033](./HIPs/hip-0033-container-registry-standard.md) | Container Registry Standard | Standards Track | Infrastructure | Final | partial | - | - |
-| [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | CI/CD Build System Standard | Standards Track | Infrastructure | Final | partial | - | - |
+| [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | CI/CD Build System Standard | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0038](./HIPs/hip-0038-admin-console-standard.md) | Admin Console Standard | Standards Track | Interface | Draft | - | - | - |
 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md) | Zen — The Open-Weight Generative Family | Standards Track | Core | Final | - | - | - |
 | [HIP-0040](./HIPs/hip-0040-multi-language-sdk-standard.md) | Multi-Language SDK Standard | Standards Track | Interface | Final | shipped | - | partial |
@@ -78,7 +78,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0049](./HIPs/hip-0049-dns-service-standard.md) | DNS Service Standard | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0050](./HIPs/hip-0050-edge-computing-standard.md) | Hanzo Edge — Edge AI Runtime Standard | Standards Track | Infrastructure | Final | - | - | partial |
 | [HIP-0053](./HIPs/hip-0053-visor-monitoring-standard.md) | Visor Monitoring & Supervision Standard | Standards Track | Infrastructure | Draft | - | - | - |
-| [HIP-0054](./HIPs/hip-0054-zero-trust-architecture-standard.md) | Zero Trust Architecture Standard | Standards Track | Security | Draft | - | - | - |
+| [HIP-0054](./HIPs/hip-0054-zero-trust-architecture-standard.md) | Zero Trust Architecture Standard | Standards Track | Security | Final | shipped | - | shipped |
 | [HIP-0060](./HIPs/hip-0060-serverless-functions-standard.md) | Serverless Functions (FaaS) Standard | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0061](./HIPs/hip-0061-notification-service-standard.md) | Notification & Messaging Service Standard | Standards Track | Interface | Draft | - | - | - |
 | [HIP-0063](./HIPs/hip-0063-feature-flags-standard.md) | Feature Flags Standard | Standards Track | Interface | Final | shipped | - | - |
@@ -102,15 +102,15 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0104](./HIPs/hip-0104-contract-auth-via-zchain-proof.md) | Contract Auth via Z-Chain Proof | Standards Track | Infrastructure | Final | partial | - | - |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | In-Process Extension Runtime Standard | Standards Track | Infrastructure | Final | shipped | - | partial |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | The Hanzo Plugin Contract | Standards Track | Infrastructure | Final | shipped | - | - |
-| [HIP-0107](./HIPs/hip-0107-streaming-replication-over-vfs.md) | Streaming Replication over VFS | Standards Track | Infrastructure | Final | partial | - | - |
+| [HIP-0107](./HIPs/hip-0107-streaming-replication-over-vfs.md) | Streaming Replication over VFS | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0108](./HIPs/hip-0108-on-demand-supervisor.md) | On-Demand Subsystem Supervisor + Warm Pool | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0109](./HIPs/hip-0109-hanzo-ml-cloud-toolkit.md) | Hanzo ML Cloud Toolkit | Standards Track | Infrastructure | Final | - | - | - |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | Hanzo IAM Authentication Standard | Standards Track | Infrastructure | Final | - | - | partial |
 | [HIP-0113](./HIPs/hip-0113-cognitive-sidecar-and-hanzo-engine-provider-runtime.md) | Cognitive Sidecar & Hanzo Engine Provider Runtime fo... | Standards Track | Core | Final | - | - | partial |
 | [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | ZAP — Inter-VM Cognitive Transport for Thinking Chains | Standards Track | Core | Draft | partial | - | partial |
-| [HIP-0115](./HIPs/hip-0115-hanzo-frontend-delivery.md) | Hanzo Frontend Delivery | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-0115](./HIPs/hip-0115-hanzo-frontend-delivery.md) | Hanzo Frontend Delivery | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0117](./HIPs/hip-0117-cloud-in-a-box.md) | Cloud-in-a-Box — One Binary, Three Modes | Standards Track | Infrastructure | Final | partial | - | - |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | SuperAdmin & Tenant Isolation Model | Standards Track | Security | Draft | partial | - | - |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | SuperAdmin & Tenant Isolation Model | Standards Track | Security | Final | shipped | - | - |
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | Hanzo Service Conventions | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | ZAP-Native Transport & gRPC Elimination | Standards Track | Core | Final | shipped | partial | shipped |
 | [HIP-0121](./HIPs/hip-0121-byo-compute-fleet-and-metered-billing.md) | BYO Compute Fleet & Metered Billing | Standards Track | Core | Final | - | - | - |
@@ -134,7 +134,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0141](./HIPs/hip-0141-substitution.md) | Substitution | Standards Track | Core | Final | - | - | - |
 | [HIP-0142](./HIPs/hip-0142-one-manifest-five-kinds.md) | One Manifest, Five Kinds | Standards Track | Infrastructure | Final | partial | - | - |
 | [HIP-0143](./HIPs/hip-0143-egress-outbound-trust-boundary.md) | Egress — The Outbound Trust Boundary | Standards Track | Security | Final | shipped | - | - |
-| [HIP-0144](./HIPs/hip-0144-where-state-lives.md) | Where State Lives | Standards Track | Infrastructure | Final | partial | - | - |
+| [HIP-0144](./HIPs/hip-0144-where-state-lives.md) | Where State Lives | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-0145](./HIPs/hip-0145-go-repository-layout.md) | Go Repository Layout | Standards Track | Infrastructure | Draft | none | - | - |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | Responsible AI Principles and Commitments | Meta | Governance | Living | - | - | - |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | Model Risk Management | Meta | Governance | Living | - | - | - |
@@ -160,17 +160,17 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0400](./HIPs/hip-0400-service-crd.md) | Service CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0401](./HIPs/hip-0401-datastore-crd.md) | Datastore CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0402](./HIPs/hip-0402-sql-crd.md) | SQL CRD | Standards Track | Operator | Final | - | - | shipped |
-| [HIP-0403](./HIPs/hip-0403-kv-crd.md) | KV CRD | Standards Track | Operator | Final | - | - | shipped |
+| [HIP-0403](./HIPs/hip-0403-kv-crd.md) | KV CRD | Standards Track | Operator | Final | shipped | - | shipped |
 | [HIP-0404](./HIPs/hip-0404-docdb-crd.md) | DocDB CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0405](./HIPs/hip-0405-s3-crd.md) | S3 CRD | Standards Track | Operator | Draft | - | - | partial |
 | [HIP-0406](./HIPs/hip-0406-dns-crd.md) | DNS CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0407](./HIPs/hip-0407-base-crd.md) | Base CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0408](./HIPs/hip-0408-iam-crd.md) | IAM CRD | Standards Track | Operator | Final | - | - | partial |
-| [HIP-0409](./HIPs/hip-0409-kms-crd.md) | KMS CRD | Standards Track | Operator | Final | - | - | partial |
+| [HIP-0409](./HIPs/hip-0409-kms-crd.md) | KMS CRD | Standards Track | Operator | Final | shipped | - | partial |
 | [HIP-0410](./HIPs/hip-0410-llm-crd.md) | LLM CRD | Standards Track | Operator | Final | - | - | partial |
 | [HIP-0411](./HIPs/hip-0411-ingress-crd.md) | Ingress CRD | Standards Track | Operator | Final | - | - | shipped |
 | [HIP-0412](./HIPs/hip-0412-gateway-crd.md) | Gateway CRD | Standards Track | Operator | Final | partial | - | partial |
-| [HIP-0413](./HIPs/hip-0413-mpc-crd.md) | MPC CRD | Standards Track | Operator | Final | - | - | partial |
+| [HIP-0413](./HIPs/hip-0413-mpc-crd.md) | MPC CRD | Standards Track | Operator | Final | shipped | - | partial |
 | [HIP-0414](./HIPs/hip-0414-network-crd.md) | Network CRD | Standards Track | Operator | Final | partial | - | partial |
 | [HIP-0418](./HIPs/hip-0418-indexer-crd.md) | Indexer CRD | Standards Track | Operator | Final | partial | - | partial |
 | [HIP-0419](./HIPs/hip-0419-explorer-crd.md) | Explorer CRD | Standards Track | Operator | Final | partial | - | partial |
@@ -262,7 +262,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1143](./HIPs/hip-1143-referral-attribution.md) | Referral — An Edge From Referrer to Referee | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-1144](./HIPs/hip-1144-registry-artifact-control-plane.md) | Registry — The Artifact Control Plane | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1145](./HIPs/hip-1145-research-experiment-record.md) | Research — The Experiment Record | Standards Track | Infrastructure | Final | shipped | - | - |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Standards Track | Infrastructure | Draft | partial | - | - |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | Sandbox — A Lease on Isolated Compute | Standards Track | Infrastructure | Final | shipped | - | shipped |
 | [HIP-1147](./HIPs/hip-1147-search-hybrid-retrieval.md) | Search — Hybrid Retrieval | Standards Track | Interface | Final | partial | - | - |
 | [HIP-1150](./HIPs/hip-1150-seo-search-visibility.md) | SEO — Search Visibility as Data | Standards Track | Interface | Final | shipped | - | - |
 | [HIP-1151](./HIPs/hip-1151-settings-product-configuration.md) | Settings — Per-Product Org Configuration | Standards Track | Infrastructure | Final | shipped | - | - |
@@ -300,7 +300,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1223](./HIPs/hip-1223-agentic-commerce-protocols.md) | Agentic Commerce — Pay-per-Request, Checkout, Mandat... | Standards Track | Application | Draft | partial | - | - |
 | [HIP-1230](./HIPs/hip-1230-platform-the-container-plane.md) | Platform — The Container Plane | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1231](./HIPs/hip-1231-projects-the-site-store.md) | Projects — The Site Store | Standards Track | Application | Final | shipped | - | - |
-| [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) | Git — Repository Hosting | Standards Track | Infrastructure | Final | shipped | - | - |
+| [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) | Git — Repository Hosting | Standards Track | Infrastructure | Final | shipped | - | shipped |
 | [HIP-1240](./HIPs/hip-1240-o11y-the-observability-plane.md) | O11y — The Observability Plane | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1241](./HIPs/hip-1241-metrics-one-store-three-signals.md) | Metrics — One Native Store, Three Signals | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1242](./HIPs/hip-1242-leaderboard-who-leads.md) | Leaderboard — Who Uses AI Most | Standards Track | Application | Final | shipped | - | - |
@@ -334,7 +334,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1338](./HIPs/hip-1338-tax-informational-returns-and-w9-compliance.md) | Tax — Informational Returns, Tax Profiles & Form 109... | Standards Track | Application | Final | shipped | - | - |
 | [HIP-1339](./HIPs/hip-1339-environment-codebase-preflight-and-secrets.md) | Environment — Codebase Pre-Flight Environments, Sand... | Standards Track | Infrastructure | Final | shipped | - | - |
 | [HIP-1340](./HIPs/hip-1340-principal-identity-statements-and-clearance.md) | Principal — Cryptographic Identity Statements & Auth... | Standards Track | Security | Final | shipped | - | - |
-| [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload ... | Standards Track | Security | Draft | - | - | - |
+| [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload ... | Standards Track | Security | Final | shipped | - | - |
 | [HIP-1342](./HIPs/hip-1342-disk-a-filesystem-on-an-object-store.md) | Disk — A Filesystem on an Object Store | Standards Track | Infrastructure | Draft | partial | - | - |
 | [HIP-1344](./HIPs/hip-1344-agent-optimized-storage-and-recovery.md) | Agent-Optimized Storage and Recovery | Standards Track | Infrastructure | Draft | partial | - | - |
 | [HIP-1345](./HIPs/hip-1345-agent-aware-model-serving-and-cache-reuse.md) | Agent-Aware Model Serving and Cache Reuse | Standards Track | Infrastructure | Draft | partial | - | partial |
@@ -450,11 +450,15 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1504](./HIPs/hip-1504-autonomous-compute-network-architecture-and-qualification.md) | Autonomous Compute Network Architecture — Quasar Aut... | Standards Track | Infrastructure | Draft | partial | - | partial |
 | [HIP-1505](./HIPs/hip-1505-unified-plugin-sync-flow-and-business-os-architecture.md) | Unified Plugin, Zero-Polling Sync, Flow, and Agentic... | Standards Track | Platform | Draft | partial | - | partial |
 | [HIP-1506](./HIPs/hip-1506-hanzo-factory-recursive-software-factory.md) | Hanzo Factory — Recursive Software Factory | Standards Track | Core | Draft | partial | - | partial |
-| [HIP-1507](./HIPs/hip-1507-rootless-zero-duplication-cloud-infrastructure-standard.md) | Rootless, Zero-Duplication Cloud Infrastructure Stan... | Standards Track | Infrastructure | Draft | partial | - | partial |
+| [HIP-1507](./HIPs/hip-1507-rootless-zero-duplication-cloud-infrastructure-standard.md) | Rootless, Zero-Duplication Cloud Infrastructure Stan... | Standards Track | Infrastructure | Final | shipped | - | shipped |
 | [HIP-1508](./HIPs/hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md) | Editorial Publication Gate, Autonomous Science Fleet... | Standards Track | Platform | Draft | partial | - | partial |
-| [HIP-1509](./HIPs/hip-1509-worker-bee-isolation-two-plane-trust-split.md) | Worker-Bee Isolation and Two-Plane Trust Split (Plan... | Standards Track | Infrastructure | Draft | shipped | - | partial |
-| [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | Pure Native Binary PQ ZAP and Binary WebSocket Trans... | Standards Track | Core | Draft | - | - | - |
-| [HIP-1513](./HIPs/hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) | RNS Cryptographic Discovery and Federated Zero-Trust... | Standards Track | Infrastructure | Draft | - | - | - |
+| [HIP-1509](./HIPs/hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md) | Sovereign Multi-Cloud & Hardware Post-Quantum HSM St... | Standards Track | Security | Final | shipped | - | partial |
+| [HIP-1510](./HIPs/hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) | Three-Tier Pure-PQ Internal Network PKI & Zero-Wildc... | Standards Track | Security | Final | shipped | - | partial |
+| [HIP-1511](./HIPs/hip-1511-safe-public-rlvr-mining-and-poai-merkle-settlement.md) | Safe Public RLVR Mining and PoAI Merkle Settlement P... | Standards Track | Infrastructure | Draft | partial | - | partial |
+| [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | Pure Native Binary PQ ZAP and Binary WebSocket Trans... | Standards Track | Core | Final | shipped | - | shipped |
+| [HIP-1513](./HIPs/hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) | RNS Cryptographic Discovery and Federated Zero-Trust... | Standards Track | Infrastructure | Final | shipped | - | shipped |
+| [HIP-1514](./HIPs/hip-1514-worker-bee-isolation-two-plane-trust-split.md) | Worker-Bee Isolation and Two-Plane Trust Split (Plan... | Standards Track | Infrastructure | Final | shipped | - | shipped |
+| [HIP-1515](./HIPs/hip-1515-hanzo-cloud-production-architecture.md) | Hanzo Cloud Production Architecture — 1:1 Service Bi... | Standards Track | Infrastructure | Final | shipped | - | shipped |
 
 ## HIP Process
 
@@ -697,38 +701,38 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | | Required by | |
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 141 | Identity & Access Management Standard |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 142 | Identity & Access Management Standard |
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 140 | Capability |
-| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 136 | The Hanzo Plugin Contract |
+| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 138 | The Hanzo Plugin Contract |
 | [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 55 | Hanzo AI — Application Catalog and Launch Contract |
 
 ### Then the invariants
 
 | | Required by | |
 |:--|--:|:--|
-| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 37 | Hanzo Service Conventions |
-| [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 27 | Secrets Management Standard |
-| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 26 | Post-Quantum Security for AI Infrastructure |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 25 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 20 | AI Coin - Hanzo Network's Native Currency |
+| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 38 | Hanzo Service Conventions |
+| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 30 | Post-Quantum Security for AI Infrastructure |
+| [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 29 | Secrets Management Standard |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 26 | SuperAdmin & Tenant Isolation Model |
+| [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 21 | AI Coin - Hanzo Network's Native Currency |
+| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 20 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 19 | Hanzo IAM Authentication Standard |
+| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 19 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 18 | What Is Public |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 16 | Responsible AI Principles and Commitments |
-| [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 16 | Sandbox — A Lease on Isolated Compute |
-| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 15 | ZAP-Native Transport & gRPC Elimination |
+| [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) | 15 | Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 14 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) | 14 | Eval — A Score Over Model Output |
-| [HIP-1486](./HIPs/hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) | 14 | Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard |
+| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 14 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md) | 13 | Zen — The Open-Weight Generative Family |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 13 | Kai — The Decision Model and the Decision Plane |
-| [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 13 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
+| [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | 13 | Cross-Chain Proof-of-AI Emission and A-Chain Attestation |
 | [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | 13 | Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries |
-| [HIP-1479](./HIPs/hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | 12 | Cross-Chain Proof-of-AI Emission and A-Chain Attestation |
+| [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 11 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
 | [HIP-0519](./HIPs/hip-0519-one-identity-boundary.md) | 11 | One Identity Boundary |
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 10 | Hanzo AI Architecture & Framework |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 10 | CI/CD Build System Standard |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
-| [HIP-0114](./HIPs/hip-0114-zap-inter-vm-cognitive-transport.md) | 10 | ZAP — Inter-VM Cognitive Transport for Thinking Chains |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 9 | Evolutionary Candidate & Population Protocol |
@@ -740,25 +744,25 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) | 8 | Audit — The Tamper-Evident Trail |
 | [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | 8 | Safety Evaluation Framework |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 8 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
+| [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | 8 | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 7 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
 | [HIP-0068](./HIPs/hip-0068-ingress-standard.md) | 7 | Ingress Standard |
+| [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md) | 7 | zip — The ZAP-Native Application Server Core |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | 7 | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K |
 | [HIP-1489](./HIPs/hip-1489-programmable-memory-banks-hmem-and-marketplace.md) | 7 | Programmable Memory Banks (.hmem) and Decentralized Marketplace |
+| [HIP-1501](./HIPs/hip-1501-unified-binary-zap-transport-and-event-bus.md) | 7 | Unified Binary ZAP Engine with /v1/zap, /v1/ws, /v1/sse, /v1/graphql, and /v1/mcp Adapters |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 6 | Blockchain Node Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
-| [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md) | 6 | zip — The ZAP-Native Application Server Core |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
 | [HIP-1494](./HIPs/hip-1494-mugen-bounded-multi-timescale-evolution.md) | 6 | Mugen — Bounded Multi-Timescale Evolution, External Stage-Gate Verification, and Deterministic Rollback |
 | [HIP-1493](./HIPs/hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) | 6 | HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0 Interoperability |
 | [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 6 | Unified MCP — one endpoint, and local servers that forward to it |
-| [HIP-1501](./HIPs/hip-1501-unified-binary-zap-transport-and-event-bus.md) | 6 | Unified Binary ZAP Engine with /v1/zap, /v1/ws, /v1/sse, /v1/graphql, and /v1/mcp Adapters |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | 6 | Hanzo OS — Reproducible Native and Web Runtime |
-| [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | 6 | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 5 | Payment Processing Standard |
 | [HIP-0101](./HIPs/hip-0101-hanzo-lux-bridge-protocol-integration.md) | 5 | Hanzo-Lux Bridge Protocol Integration |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |
@@ -766,21 +770,25 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0102](./HIPs/hip-0102-omnichain-bridge.md) | 5 | Omnichain Bridge Integration |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
 | [HIP-0511](./HIPs/hip-0511-model-families.md) | 5 | Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World |
+| [HIP-0311](./HIPs/hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | 5 | Hanzo Intelligence Index (HII v1.0), Science & Engineering Index (SEI v1.0), and Recursive Self-Improvement Index (RSI-I v1.0) Standard |
+| [HIP-1498](./HIPs/hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) | 5 | Zero-Raft Native hanzod Quasar HA and Hot-Swappable Bare-Metal hanzo-engine Supervision |
 | [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) | 5 | Dev — The Agent Loop |
 | [HIP-0097](./HIPs/hip-0097-clean-node-identity-did-hanzo-name.md) | 5 | Node Identity and the did:hanzo: DID Method |
+| [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) | 5 | Git — Repository Hosting |
 | [HIP-0096](./HIPs/hip-0096-ai-compute-contribution-rewards.md) | 5 | AI Compute Contribution Rewards |
+| [HIP-1504](./HIPs/hip-1504-autonomous-compute-network-architecture-and-qualification.md) | 5 | Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified ReceiptEnvelopeV1, Universal hanzod Roles, and Qualification Matrix |
 
 ### The capabilities
 
 One capability, one HIP (HIP-0139). 134 of them, grouped as `capabilities.yaml` groups them.
 
-**Identity & Trust** — who you are · what you may touch · where secrets live
+**Identity & trust** — who you are · what you may touch · where secrets live
 
 [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) `iam` · [HIP-1041](./HIPs/hip-1041-authz.md) `authz` · [HIP-1046](./HIPs/hip-1046-risk.md) `risk` · [HIP-1047](./HIPs/hip-1047-security-scanning.md) `security` · [HIP-1048](./HIPs/hip-1048-team.md) `team` · [HIP-1049](./HIPs/hip-1049-validator.md) `validator` · [HIP-1103](./HIPs/hip-1103-audit-tamper-evident-trail.md) `audit` · [HIP-1115](./HIPs/hip-1115-compliance.md) `compliance` · [HIP-1134](./HIPs/hip-1134-kms-secret-custody.md) `kms` · [HIP-1161](./HIPs/hip-1161-wallet-key-custody.md) `wallet` · [HIP-1167](./HIPs/hip-1167-dataset-the-versioned-snapshot.md) `dataset` · [HIP-1200](./HIPs/hip-1200-account.md) `account` · [HIP-1202](./HIPs/hip-1202-entitlement.md) `entitlement` · [HIP-1261](./HIPs/hip-1261-label.md) `label` · [HIP-1262](./HIPs/hip-1262-reference.md) `reference`
 
-**Intelligence** — models · agent · evaluation — the mind of the cloud
+**Intelligence** — models · agents · evaluation — the mind of the cloud
 
-[HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) `eval` · [HIP-0516](./HIPs/hip-0516-translate.md) `translate` · [HIP-1102](./HIPs/hip-1102-ask-grounded-answer.md) `ask` · [HIP-1105](./HIPs/hip-1105-benchmark-measurement-arena.md) `benchmark` · [HIP-1114](./HIPs/hip-1114-code.md) `code` · [HIP-1124](./HIPs/hip-1124-engine-runtime-lens.md) `engine` · [HIP-1140](./HIPs/hip-1140-ml-model-serving.md) `ml` · [HIP-1142](./HIPs/hip-1142-prompt-versioned-library.md) `prompt` · [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) `sandbox` · [HIP-1210](./HIPs/hip-1210-agents-define-run-keep.md) `agent` · [HIP-1211](./HIPs/hip-1211-ai-the-model-api.md) `ai` · [HIP-1212](./HIPs/hip-1212-exec-the-code-interpreter.md) `exec` · [HIP-1213](./HIPs/hip-1213-tools-the-tool-plane.md) `tool` · [HIP-1214](./HIPs/hip-1214-lsp-live-code-intelligence.md) `lsp`
+[HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) `eval` · [HIP-0506](./HIPs/hip-0506-hanzo-studio-agentic-creative-runtime.md) `studio` · [HIP-0516](./HIPs/hip-0516-translate.md) `translate` · [HIP-1102](./HIPs/hip-1102-ask-grounded-answer.md) `ask` · [HIP-1105](./HIPs/hip-1105-benchmark-measurement-arena.md) `benchmark` · [HIP-1114](./HIPs/hip-1114-code.md) `code` · [HIP-1124](./HIPs/hip-1124-engine-runtime-lens.md) `engine` · [HIP-1140](./HIPs/hip-1140-ml-model-serving.md) `ml` · [HIP-1142](./HIPs/hip-1142-prompt-versioned-library.md) `prompt` · [HIP-1145](./HIPs/hip-1145-research-experiment-record.md) `research` · [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) `sandbox` · [HIP-1210](./HIPs/hip-1210-agents-define-run-keep.md) `agent` · [HIP-1211](./HIPs/hip-1211-ai-the-model-api.md) `ai` · [HIP-1212](./HIPs/hip-1212-exec-the-code-interpreter.md) `exec` · [HIP-1213](./HIPs/hip-1213-tools-the-tool-plane.md) `tool` · [HIP-1214](./HIPs/hip-1214-lsp-live-code-intelligence.md) `lsp` · [HIP-1322](./HIPs/hip-1322-skills-the-discovery-catalogue.md) `skills` · [HIP-1333](./HIPs/hip-1333-train-one-endpoint-for-training.md) `train` · [HIP-1339](./HIPs/hip-1339-environment-codebase-preflight-and-secrets.md) `environment`
 
 **Data** — the stores every capability writes to and reads from
 
@@ -788,23 +796,23 @@ One capability, one HIP (HIP-0139). 134 of them, grouped as `capabilities.yaml` 
 
 **Streams** — messaging · durable tasks · async orchestration
 
-[HIP-0061](./HIPs/hip-0061-notification-service-standard.md) `notify` · [HIP-0523](./HIPs/hip-0523-channels-one-store-two-views-many-bridges.md) `channel` · [HIP-1060](./HIPs/hip-1060-pubsub-the-tenant-door-on-the-bus.md) `pubsub` · [HIP-1061](./HIPs/hip-1061-mq-queues-and-streams.md) `mq` · [HIP-1063](./HIPs/hip-1063-auto-flows-that-run-themselves.md) `auto` · [HIP-1064](./HIPs/hip-1064-flow-the-canvas-plane.md) `flow` · [HIP-1067](./HIPs/hip-1067-destination-conversions-forwarded.md) `destination` · [HIP-1069](./HIPs/hip-1069-tel-numbers-calls-and-messages.md) `tel` · [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) `event` · [HIP-1310](./HIPs/hip-1310-webhook-outbound-delivery.md) `webhook`
+[HIP-0061](./HIPs/hip-0061-notification-service-standard.md) `notify` · [HIP-0523](./HIPs/hip-0523-channels-one-store-two-views-many-bridges.md) `channel` · [HIP-1060](./HIPs/hip-1060-pubsub-the-tenant-door-on-the-bus.md) `pubsub` · [HIP-1061](./HIPs/hip-1061-mq-queues-and-streams.md) `mq` · [HIP-1062](./HIPs/hip-1062-tasks-the-durable-run.md) `workflow` · [HIP-1063](./HIPs/hip-1063-auto-flows-that-run-themselves.md) `auto` · [HIP-1064](./HIPs/hip-1064-flow-the-canvas-plane.md) `flow` · [HIP-1066](./HIPs/hip-1066-transport-one-inbox.md) `transport` · [HIP-1067](./HIPs/hip-1067-destination-conversions-forwarded.md) `destination` · [HIP-1069](./HIPs/hip-1069-tel-numbers-calls-and-messages.md) `tel` · [HIP-1250](./HIPs/hip-1250-integrations-the-connection-registry.md) `provider` · [HIP-1310](./HIPs/hip-1310-webhook-outbound-delivery.md) `webhook` · [HIP-1323](./HIPs/hip-1323-kafka-the-wire-every-client-speaks.md) `kafka` · [HIP-1326](./HIPs/hip-1326-amqp-exchanges-queues-and-bindings.md) `amqp`
 
 **Observability** — see everything — telemetry · analytics · usage
 
-[HIP-1030](./HIPs/hip-1030-openapi-the-served-contract.md) `openapi` · [HIP-1240](./HIPs/hip-1240-o11y-the-observability-plane.md) `o11y` · [HIP-1241](./HIPs/hip-1241-metrics-one-store-three-signals.md) `metrics` · [HIP-1242](./HIPs/hip-1242-leaderboard-who-leads.md) `leaderboard` · [HIP-1313](./HIPs/hip-1313-usage-the-metered-record.md) `usage`
+[HIP-1030](./HIPs/hip-1030-openapi-the-served-contract.md) `openapi` · [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) `event` · [HIP-1240](./HIPs/hip-1240-o11y-the-observability-plane.md) `o11y` · [HIP-1241](./HIPs/hip-1241-metrics-one-store-three-signals.md) `metrics` · [HIP-1242](./HIPs/hip-1242-leaderboard-who-leads.md) `leaderboard` · [HIP-1313](./HIPs/hip-1313-usage-the-metered-record.md) `usage`
 
-**Commerce** — the economy — meter · price · bill · reward
+**Economy** — the economy — meter · price · bill · reward
 
-[HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) `billing` · [HIP-1000](./HIPs/hip-1000-author-royalty.md) `author` · [HIP-1004](./HIPs/hip-1004-licensing.md) `licensing` · [HIP-1100](./HIPs/hip-1100-ad-paid-campaigns.md) `ad` · [HIP-1101](./HIPs/hip-1101-allowance-free-ceiling.md) `allowance` · [HIP-1110](./HIPs/hip-1110-campaign.md) `campaign` · [HIP-1111](./HIPs/hip-1111-captable.md) `captable` · [HIP-1136](./HIPs/hip-1136-marketing-lifecycle-email.md) `marketing` · [HIP-1137](./HIPs/hip-1137-marketplace-listings.md) `marketplace` · [HIP-1143](./HIPs/hip-1143-referral-attribution.md) `referral` · [HIP-1163](./HIPs/hip-1163-x402-pay-per-request.md) `x402` · [HIP-1181](./HIPs/hip-1181-plan-tier-catalog.md) `plan` · [HIP-1203](./HIPs/hip-1203-affiliate.md) `affiliate` · [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) `commerce` · [HIP-1221](./HIPs/hip-1221-treasury-the-reserve-fund.md) `treasury` · [HIP-1222](./HIPs/hip-1222-pricing-the-price-list.md) `pricing` · [HIP-1311](./HIPs/hip-1311-experiment-the-ab-plane.md) `experiment`
+[HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) `billing` · [HIP-1000](./HIPs/hip-1000-author-royalty.md) `author` · [HIP-1004](./HIPs/hip-1004-licensing.md) `licensing` · [HIP-1100](./HIPs/hip-1100-ad-paid-campaigns.md) `ad` · [HIP-1101](./HIPs/hip-1101-allowance-free-ceiling.md) `allowance` · [HIP-1110](./HIPs/hip-1110-campaign.md) `campaign` · [HIP-1111](./HIPs/hip-1111-captable.md) `captable` · [HIP-1136](./HIPs/hip-1136-marketing-lifecycle-email.md) `marketing` · [HIP-1137](./HIPs/hip-1137-marketplace-listings.md) `marketplace` · [HIP-1143](./HIPs/hip-1143-referral-attribution.md) `referral` · [HIP-1163](./HIPs/hip-1163-x402-pay-per-request.md) `x402` · [HIP-1181](./HIPs/hip-1181-plan-tier-catalog.md) `plan` · [HIP-1203](./HIPs/hip-1203-affiliate.md) `affiliate` · [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) `commerce` · [HIP-1221](./HIPs/hip-1221-treasury-the-reserve-fund.md) `treasury` · [HIP-1222](./HIPs/hip-1222-pricing-the-price-list.md) `pricing` · [HIP-1311](./HIPs/hip-1311-experiment-the-ab-plane.md) `experiment` · [HIP-1338](./HIPs/hip-1338-tax-informational-returns-and-w9-compliance.md) `tax` · [HIP-1340](./HIPs/hip-1340-principal-identity-statements-and-clearance.md) `principal`
 
-**Platform** — the cloud fabric — deploy · provision · route · host
+**Fabric** — the cloud fabric — deploy · provision · route · host
 
-[HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) `ci` · [HIP-0063](./HIPs/hip-0063-feature-flags-standard.md) `flag` · [HIP-1113](./HIPs/hip-1113-cloudflare.md) `cloudflare` · [HIP-1122](./HIPs/hip-1122-deploy-gitops-plane.md) `deploy` · [HIP-1123](./HIPs/hip-1123-domain-registration.md) `domain` · [HIP-1127](./HIPs/hip-1127-gateway-edge-policy.md) `gateway` · [HIP-1133](./HIPs/hip-1133-ingress-embedded-edge.md) `ingress` · [HIP-1144](./HIPs/hip-1144-registry-artifact-control-plane.md) `registry` · [HIP-1172](./HIPs/hip-1172-visor-compute-you-rent.md) `compute` · [HIP-1173](./HIPs/hip-1173-network-the-zero-trust-overlay.md) `network` · [HIP-1230](./HIPs/hip-1230-platform-the-container-plane.md) `platform` · [HIP-1231](./HIPs/hip-1231-projects-the-site-store.md) `project` · [HIP-1321](./HIPs/hip-1321-dns-zones-and-records.md) `dns` · [HIP-1325](./HIPs/hip-1325-node-your-machines-on-a-socket.md) `node`
+[HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) `ci` · [HIP-0063](./HIPs/hip-0063-feature-flags-standard.md) `flag` · [HIP-1113](./HIPs/hip-1113-cloudflare.md) `cloudflare` · [HIP-1122](./HIPs/hip-1122-deploy-gitops-plane.md) `deploy` · [HIP-1123](./HIPs/hip-1123-domain-registration.md) `domain` · [HIP-1127](./HIPs/hip-1127-gateway-edge-policy.md) `gateway` · [HIP-1133](./HIPs/hip-1133-ingress-embedded-edge.md) `ingress` · [HIP-1144](./HIPs/hip-1144-registry-artifact-control-plane.md) `registry` · [HIP-1172](./HIPs/hip-1172-visor-compute-you-rent.md) `compute` · [HIP-1173](./HIPs/hip-1173-network-the-zero-trust-overlay.md) `network` · [HIP-1201](./HIPs/hip-1201-admission.md) `admission` · [HIP-1230](./HIPs/hip-1230-platform-the-container-plane.md) `platform` · [HIP-1231](./HIPs/hip-1231-projects-the-site-store.md) `project` · [HIP-1320](./HIPs/hip-1320-admin-the-operator-console.md) `admin` · [HIP-1321](./HIPs/hip-1321-dns-zones-and-records.md) `dns` · [HIP-1325](./HIPs/hip-1325-node-your-machines-on-a-socket.md) `node`
 
 **Applications** — the user-facing surfaces built on all of the above
 
-[HIP-0060](./HIPs/hip-0060-serverless-functions-standard.md) `function` · [HIP-0074](./HIPs/hip-0074-software-bill-of-materials-standard.md) `sbom` · [HIP-1106](./HIPs/hip-1106-blueprint-priced-stack.md) `blueprint` · [HIP-1107](./HIPs/hip-1107-bot-runs-on-a-surface.md) `bot` · [HIP-1116](./HIPs/hip-1116-content.md) `content` · [HIP-1121](./HIPs/hip-1121-dataroom-shared-documents.md) `dataroom` · [HIP-1125](./HIPs/hip-1125-esign-signatures.md) `esign` · [HIP-1126](./HIPs/hip-1126-framework-doctype-engine.md) `framework` · [HIP-1130](./HIPs/hip-1130-guide-launch-journey.md) `guide` · [HIP-1131](./HIPs/hip-1131-help-support-desk.md) `help` · [HIP-1135](./HIPs/hip-1135-legal-documents.md) `legal` · [HIP-1141](./HIPs/hip-1141-pref-personal-settings.md) `pref` · [HIP-1150](./HIPs/hip-1150-seo-search-visibility.md) `seo` · [HIP-1151](./HIPs/hip-1151-settings-product-configuration.md) `settings` · [HIP-1152](./HIPs/hip-1152-share-public-tunnel.md) `share` · [HIP-1153](./HIPs/hip-1153-social-transport-publishing.md) `social` · [HIP-1156](./HIPs/hip-1156-template-starter-gallery.md) `template` · [HIP-1162](./HIPs/hip-1162-world-the-news-feed.md) `world` · [HIP-1180](./HIPs/hip-1180-link-account-registry.md) `link` · [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) `git` · [HIP-1252](./HIPs/hip-1252-meet-the-join-decision.md) `meet` · [HIP-1312](./HIPs/hip-1312-company-the-formation-machine.md) `company`
+[HIP-0060](./HIPs/hip-0060-serverless-functions-standard.md) `function` · [HIP-0074](./HIPs/hip-0074-software-bill-of-materials-standard.md) `sbom` · [HIP-1106](./HIPs/hip-1106-blueprint-priced-stack.md) `blueprint` · [HIP-1107](./HIPs/hip-1107-bot-runs-on-a-surface.md) `bot` · [HIP-1116](./HIPs/hip-1116-content.md) `content` · [HIP-1121](./HIPs/hip-1121-dataroom-shared-documents.md) `dataroom` · [HIP-1125](./HIPs/hip-1125-esign-signatures.md) `esign` · [HIP-1126](./HIPs/hip-1126-framework-doctype-engine.md) `framework` · [HIP-1130](./HIPs/hip-1130-guide-launch-journey.md) `guide` · [HIP-1131](./HIPs/hip-1131-help-support-desk.md) `help` · [HIP-1135](./HIPs/hip-1135-legal-documents.md) `legal` · [HIP-1141](./HIPs/hip-1141-pref-personal-settings.md) `pref` · [HIP-1150](./HIPs/hip-1150-seo-search-visibility.md) `seo` · [HIP-1151](./HIPs/hip-1151-settings-product-configuration.md) `settings` · [HIP-1152](./HIPs/hip-1152-share-public-tunnel.md) `share` · [HIP-1153](./HIPs/hip-1153-social-transport-publishing.md) `social` · [HIP-1156](./HIPs/hip-1156-template-starter-gallery.md) `template` · [HIP-1160](./HIPs/hip-1160-todo-work-item-board.md) `task` · [HIP-1162](./HIPs/hip-1162-world-the-news-feed.md) `world` · [HIP-1180](./HIPs/hip-1180-link-account-registry.md) `link` · [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) `git` · [HIP-1252](./HIPs/hip-1252-meet-the-join-decision.md) `meet` · [HIP-1312](./HIPs/hip-1312-company-the-formation-machine.md) `company` · [HIP-1331](./HIPs/hip-1331-patrol-standing-watch-over-an-estate.md) `patrol` · [HIP-1336](./HIPs/hip-1336-patent-inventorship-conception-provenance.md) `patent`
 
 **Chain** — the networks the cloud speaks to — enumerate · call · read balances
 
@@ -812,4 +820,4 @@ One capability, one HIP (HIP-0139). 134 of them, grouped as `capabilities.yaml` 
 
 **Not yet grouped**
 
-[HIP-0506](./HIPs/hip-0506-hanzo-studio-agentic-creative-runtime.md) `studio` · [HIP-1001](./HIPs/hip-1001-ledger-double-entry-ledger.md) `finance` · [HIP-1062](./HIPs/hip-1062-tasks-the-durable-run.md) `workflow` · [HIP-1066](./HIPs/hip-1066-transport-one-inbox.md) `transport` · [HIP-1145](./HIPs/hip-1145-research-experiment-record.md) `research` · [HIP-1160](./HIPs/hip-1160-todo-work-item-board.md) `task` · [HIP-1201](./HIPs/hip-1201-admission.md) `admission` · [HIP-1250](./HIPs/hip-1250-integrations-the-connection-registry.md) `provider` · [HIP-1320](./HIPs/hip-1320-admin-the-operator-console.md) `admin` · [HIP-1322](./HIPs/hip-1322-skills-the-discovery-catalogue.md) `skills` · [HIP-1323](./HIPs/hip-1323-kafka-the-wire-every-client-speaks.md) `kafka` · [HIP-1326](./HIPs/hip-1326-amqp-exchanges-queues-and-bindings.md) `amqp` · [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) `dev` · [HIP-1331](./HIPs/hip-1331-patrol-standing-watch-over-an-estate.md) `patrol` · [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) `decisions` · [HIP-1333](./HIPs/hip-1333-train-one-endpoint-for-training.md) `train` · [HIP-1336](./HIPs/hip-1336-patent-inventorship-conception-provenance.md) `patent` · [HIP-1338](./HIPs/hip-1338-tax-informational-returns-and-w9-compliance.md) `tax` · [HIP-1339](./HIPs/hip-1339-environment-codebase-preflight-and-secrets.md) `environment` · [HIP-1340](./HIPs/hip-1340-principal-identity-statements-and-clearance.md) `principal` · [HIP-1350](./HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) `sources`
+[HIP-1001](./HIPs/hip-1001-ledger-double-entry-ledger.md) `finance` · [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) `dev` · [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) `decisions` · [HIP-1350](./HIPs/hip-1350-linked-desktops-provider-accounts-usage-and-routing.md) `sources`

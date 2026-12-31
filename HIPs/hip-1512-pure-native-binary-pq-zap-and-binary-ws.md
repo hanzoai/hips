@@ -4,8 +4,11 @@ title: Pure Native Binary PQ ZAP and Binary WebSocket Transport
 author: Hanzo AI Team
 type: Standards Track
 category: Core
-status: Draft
+status: Final
+implementation-go: shipped
+implementation-rust: shipped
 created: 2026-12-30
+updated: 2026-12-30
 requires: HIP-0005, HIP-0106, HIP-0114, HIP-0120, HIP-0122, HIP-1341
 ---
 
@@ -177,6 +180,7 @@ eliminated.
 | **`0x40`–`0x45`** | **Leases** | `0x40` Grant, `0x41` KeepAlive, `0x42` Revoke, `0x43` TTLQuery, `0x44` LeaderCampaign, `0x45` EphemeralBind | `ZooKeeper` ephemeral nodes, `etcd` lease gRPC |
 | **`0x55`–`0x56`** | **RNS Mesh** | `0x55` Signed `RnsAnnounce` multi-hop gossip push/pull; `0x56` `hanzo-dns` `plugin/rnszt` resolution query ([HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md)) | Static IP catalogs, external service registries |
 | **`0x82`–`0x84`** | **Chain & Service RPC** | `0x82` `OpRequest`, `0x83` `OpResponse`, `0x84` `StreamFrame` for chain RPCs, `zip.App` services, CA issuance, and streaming inference | `gRPC`, `ttrpc`, `zap-proto.io/http`, `zap-stream/1` |
+| **`302` (`ZAP_MSG_KV_BIN`)** | **Quasar ZapDB KV** | Linearizable `hanzod` embedded Quasar-replicated ZapDB KV (`GET`/`SET`/`DEL` + native atomic `CASDEL`, `CASEXTEND`, `RATELIMIT`, `PUBLISH`) ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) | Separate Valkey / Redis pods, Redis Sentinel |
 
 Normative multiplexer rules:
 

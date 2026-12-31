@@ -8,6 +8,7 @@ status: Final
 implementation-go: shipped
 implementation-rust: partial
 created: 2026-05-19
+updated: 2026-12-30
 ---
 
 
@@ -16,7 +17,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `KMS` CRD is the facade Kind for the Hanzo secrets manager (`luxfi/kms`; `hanzoai/kms` is archived). It is a Service facade with a thicker reconciler: it also produces `KMSSecret` cross-references and Universal-Auth credentials. See HIP-027 for the KMS design.
+The `KMS` CRD is the facade Kind for the Hanzo secrets manager (`luxdao/kms`; `hanzoai/kms` is archived). It is a Service facade with a thicker reconciler: it also produces `KMSSecret` cross-references and Universal-Auth credentials. See HIP-027 for the KMS design.
 
 ## Specification
 
@@ -28,7 +29,7 @@ The `KMS` CRD is the facade Kind for the Hanzo secrets manager (`luxfi/kms`; `ha
 
 Same shape as `Service` (HIP-400). Conventionally:
 
-- `image.repository`: `ghcr.io/luxfi/kms`
+- `image.repository`: `ghcr.io/luxdao/kms`
 - `ports`: `containerPort: 8080` (HTTP), `containerPort: 9000` (metrics)
 - mounts `kms-encryption-key` for at-rest encryption — the bootstrap set, and
   deliberately not a database connection string: the store keeps per-org
@@ -45,7 +46,7 @@ metadata:
   namespace: hanzo
 spec:
   image:
-    repository: ghcr.io/luxfi/kms
+    repository: ghcr.io/luxdao/kms
     tag: v2.4.1
   replicas: 2
   ports:
@@ -81,7 +82,7 @@ Deployment, Service. KMS itself exposes a CRD (`KMSSecret`) that any other Servi
 
 ## 2026-12 Production Implementation & Security Invariants
 
-Production Hanzo KMS (`hanzoai/cloud/apps/kms` and `luxfi/kms`) enforces four mandatory security invariants beyond the baseline CRD schema:
+Production Hanzo KMS (`hanzoai/cloud/apps/kms` and `luxdao/kms`) enforces four mandatory security invariants beyond the baseline CRD schema:
 
 ### 1. Cloud HSM Auto-Unseal (`CLOUD_KMS_GCP_HSM_KEY` + `CLOUD_KMS_MASTER_KEY_CIPHERTEXT`)
 

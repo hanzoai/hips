@@ -6,6 +6,7 @@ type: Standards Track
 category: Infrastructure
 status: Final
 created: 2026-02-23
+updated: 2026-12-30
 requires: HIP-0027, HIP-1164, HIP-1104, HIP-1241
 ---
 
@@ -16,7 +17,7 @@ requires: HIP-0027, HIP-1164, HIP-1104, HIP-1241
 
 This proposal defines the unified backup and disaster recovery (DR) standard
 for all stateful services in the Hanzo ecosystem. Every data store -- SQL
-(HIP-1104), Valkey/KV (HIP-1164), Hanzo Datastore (HIP-1241), MinIO/S3 (HIP-0405),
+(HIP-1104), `hanzo-kv` / `hanzod` Quasar ZapDB KV (HIP-0403, HIP-1498), Hanzo Datastore (HIP-1241), `hanzo-s3` (HIP-0405),
 model artifacts, training checkpoints, datasets, and configuration secrets --
 MUST be backed up, verified, and recoverable through the single Hanzo Backup
 service defined here.
@@ -106,7 +107,7 @@ Every Hanzo service is assigned one of three tiers:
 | Tier | RPO | RTO | Backup Frequency | Replication | Examples |
 |------|-----|-----|------------------|-------------|----------|
 | **Critical** | 1 minute | 5 minutes | Continuous (WAL/AOF streaming) | Synchronous cross-region | SQL (IAM, Cloud), KMS secrets |
-| **Standard** | 1 hour | 1 hour | Hourly snapshots | Async cross-region | Valkey/KV, Hanzo Datastore, MinIO buckets |
+| **Standard** | 1 hour | 1 hour | Hourly snapshots | Async cross-region | `hanzo-kv` (ZapDB KV), Hanzo Datastore, `hanzo-s3` buckets |
 | **Archival** | 24 hours | 4 hours | Daily snapshots | Async, single copy | Model artifacts, training datasets, logs |
 
 RPO = Recovery Point Objective (maximum acceptable data loss).
@@ -120,7 +121,7 @@ The backup controller manages the following data stores:
 Backup Controller (:8065)
   │
   ├── PostgreSQL (HIP-1104)  ── pg_basebackup + WAL archiving
-  ├── Valkey/KV  (HIP-1164)  ── RDB snapshot export
+  ├── hanzo-kv  (HIP-0403)   ── ZapDB streaming snapshot export (HIP-0107)
   ├── Hanzo Datastore (HIP-1241)  ── BACKUP DATABASE ... TO S3
   ├── MinIO/S3   (HIP-0405)  ── mc mirror (bucket replication)
   ├── Model Weights / Checkpoints / Datasets  ── versioned S3
@@ -164,7 +165,7 @@ Two complementary backup mechanisms run simultaneously:
 The existing `pg_dump` CronJob (HIP-1104) continues as a logical backup for
 selective per-database restore. It supplements but does not replace PITR.
 
-#### Valkey/KV (Standard Tier)
+#### `hanzo-kv` / ZapDB KV (Standard Tier)
 
 KV supports two persistence formats:
 
