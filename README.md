@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 173 | 59 | 3 | 185 |
-| C++ | 1 | 5 | 0 | 414 |
-| Rust | 22 | 54 | 3 | 341 |
+| Go | 173 | 59 | 3 | 182 |
+| C++ | 1 | 5 | 0 | 411 |
+| Rust | 22 | 51 | 3 | 341 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -463,9 +463,6 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1517](./HIPs/hip-1517-organization-groups.md) | Organization Groups: Hierarchical Multi-Org Billing,... | Standards Track | Governance | Draft | - | - | - |
 | [HIP-1518](./HIPs/hip-1518-satori-collective-recursive-intelligence.md) | Satori Collective Recursive Intelligence, Witness-Au... | Standards Track | Core | Draft | - | - | none |
 | [HIP-1519](./HIPs/hip-1519-proofs-workspace-and-federated-witness-assembly.md) | proofs.hanzo.ai Multi-Prover Verification Workspace,... | Standards Track | Infrastructure | Draft | - | - | none |
-| [HIP-1520](./HIPs/hip-1520-conformal-csg-sdf-lexicons.md) | Conformal Geometric Algebra Cl(4,1), Witt Null-Cone ... | Standards Track | Core | Draft | - | - | partial |
-| [HIP-1521](./HIPs/hip-1521-cayley-dickson-degeneracies-and-off-shell-witnesses.md) | Cayley–Dickson Degeneracies, Sedenion Zero-Divisor O... | Standards Track | Core | Draft | - | - | partial |
-| [HIP-1522](./HIPs/hip-1522-simplicial-horns-sheaf-descent-and-topological-obstructions.md) | Simplicial Horn Filling, Federated Sheaf Descent, an... | Standards Track | Core | Draft | - | - | partial |
 
 ## HIP Process
 
@@ -741,7 +738,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | 10 | Hanzo AI Architecture & Framework |
 | [HIP-0036](./HIPs/hip-0036-ci-cd-build-system-standard.md) | 10 | CI/CD Build System Standard |
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
-| [HIP-0311](./HIPs/hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | 10 | Hanzo Intelligence Index (HII v1.0), Science & Engineering Index (SEI v1.0), and Recursive Self-Improvement Index (RSI-I v1.0) Standard |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 9 | Evolutionary Candidate & Population Protocol |
@@ -763,6 +759,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md) | 7 | zip — The ZAP-Native Application Server Core |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | 7 | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K |
 | [HIP-1493](./HIPs/hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) | 7 | HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0 Interoperability |
+| [HIP-0311](./HIPs/hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | 7 | Hanzo Intelligence Index (HII v1.0), Science & Engineering Index (SEI v1.0), and Recursive Self-Improvement Index (RSI-I v1.0) Standard |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 6 | Blockchain Node Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
