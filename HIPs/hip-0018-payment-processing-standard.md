@@ -199,22 +199,7 @@ Bulk purchases receive volume discounts:
 
 #### AI Usage Credit Costs
 
-Credit costs are derived from provider pricing plus a margin. The LLM Gateway publishes a rate card:
-
-| Operation | Model Tier | Credits | Approx. USD |
-|-----------|-----------|---------|-------------|
-| Chat completion (1K input tokens) | Economy (Mixtral, Llama) | 1 | $0.001 |
-| Chat completion (1K input tokens) | Standard (GPT-4-Turbo, Claude Sonnet) | 10 | $0.01 |
-| Chat completion (1K input tokens) | Premium (GPT-4, Claude Opus) | 30 | $0.03 |
-| Chat completion (1K output tokens) | Economy | 2 | $0.002 |
-| Chat completion (1K output tokens) | Standard | 15 | $0.015 |
-| Chat completion (1K output tokens) | Premium | 60 | $0.06 |
-| Image generation (1024x1024) | DALL-E 3 | 40 | $0.04 |
-| Embedding (1K tokens) | text-embedding-3-small | 0.1 | $0.0001 |
-| Audio transcription (1 minute) | Whisper | 6 | $0.006 |
-| Computer use (1 action) | Operative | 5 | $0.005 |
-
-These rates are stored in the LLM Gateway configuration and updated when provider pricing changes. Commerce does not need to know the rates; it only processes the debit transactions that Gateway and Cloud submit to IAM.
+Usage is charged at the published retail price per SKU.
 
 ### Subscription Tiers
 
@@ -229,7 +214,6 @@ tiers:
     features:
       - "1,000 credits/month (~100 GPT-4 messages)"
       - "Community support"
-      - "3 requests/minute rate limit"
       - "Standard models only"
 
   pro:
@@ -241,7 +225,6 @@ tiers:
     features:
       - "50,000 credits/month (~5,000 GPT-4 messages)"
       - "Priority support"
-      - "60 requests/minute rate limit"
       - "All models including Premium tier"
       - "MCP tool access"
       - "Usage analytics dashboard"
@@ -256,7 +239,6 @@ tiers:
       - "150,000 credits/month"
       - "5 team members included ($15/additional)"
       - "Shared org billing"
-      - "120 requests/minute rate limit"
       - "Admin dashboard"
       - "SSO via IAM (HIP-26)"
 
