@@ -233,7 +233,7 @@ person as sender. Nothing is silently reclassified.
 `hanzo.ai` sync, in either direction, ever. Two live views over one store cannot
 disagree; two stores kept in step always eventually do, and the estate has paid
 for that lesson three times — HIP-1107 §1 keeps no second copy of a run for it,
-HIP-1160 §1 forbids mirroring the forge for it, and HIP-1252's Rationale refuses
+HIP-1160 §1 forbids mirroring Factory for it, and HIP-1252's Rationale refuses
 to hold membership of its own for it.
 
 The shape is fixed:

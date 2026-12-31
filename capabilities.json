@@ -2137,7 +2137,7 @@
     {
       "id": "ask",
       "name": "Ask",
-      "description": "`POST /v1/ask` answers a plain-language question with real numbers. A question about the caller's own business is classified to a grounded domain \u2014 books (the ledger), projects, git (the forge inventory), or the live.",
+      "description": "`POST /v1/ask` answers a plain-language question with real numbers. A question about the caller's own business is classified to a grounded domain \u2014 books (the ledger), projects, git (the Factory inventory), or the live.",
       "layer": "L05",
       "system": "S01",
       "openapi_domain": "intelligence",
@@ -5617,7 +5617,7 @@
     {
       "id": "task",
       "name": "Task",
-      "description": "`/v1/task` is the one work-item surface: boards, the issues on them, and the filters that make a board. Its defining fact is that the forge is the store \u2014 a board is a repository on the deployment's forge and an issue.",
+      "description": "`/v1/task` is the one work-item surface: boards, the issues on them, and the filters that make a board. Its defining fact is that Hanzo Factory is the store \u2014 a board is a repository on the deployment's Factory and an issue.",
       "layer": "L11",
       "system": "S03",
       "openapi_domain": "applications",

@@ -19,13 +19,13 @@ requires: HIP-0026, HIP-0106, HIP-0139
 step, on a webhook, on a schedule, or on demand. Git — GitHub/GitLab in either
 direction with native Hanzo Git — is the one provider registered today; another
 kind is another Provider, with nothing in the engine to change. It is implemented
-in `hanzoai/cloud` at `apps/sync`, and its safety property is a single rule: the
-forge is canonical and an inbound sync may only fast-forward it.
+in `hanzoai/cloud` at `apps/sync`, and its safety property is a single rule: Hanzo
+Factory is canonical and an inbound sync may only fast-forward it.
 
 ## Motivation
 
 Customers arrive with their code on a host they are not leaving on day one, and
-the forge is only useful if it holds the same history without anyone pushing
+Hanzo Factory is only useful if it holds the same history without anyone pushing
 twice. Before this capability the pieces were scattered: triggers synced
 directly, the git hardening lived beside a retired object store, and no record
 existed of what an advance had done. Routing every trigger through one engine
@@ -41,7 +41,7 @@ in RFC 2119.
 Per-org SQLite files through the org-store registry: `storeFor` is the one way
 the package reaches a store, naming the database through the single entry point a
 validated org walks through (`apps/sync/sync.go`, storeFor). The store holds the
-sync intent, the engine's cursor, and the two facts the forge cannot hold — what
+sync intent, the engine's cursor, and the two facts Factory cannot hold — what
 an advance did, and where a repo replicates to. A sync is org-scoped, not
 project-scoped: a link binds two endpoints within one org.
 
@@ -50,7 +50,7 @@ project-scoped: a link binds two endpoints within one org.
 Six operations under `/v1/sync`: list, create, get, patch, delete, and
 `POST /v1/sync/{id}/run` for a manual reconcile. All are typed except the
 delete, which answers 204 with no body — there is no value to type. Triggers
-(the GitHub App webhook, the forge push webhook) resolve to Syncs and call the
+(the GitHub App webhook, the Factory push webhook) resolve to Syncs and call the
 registered reconcile — they never sync directly, so the engine is the single
 seam. The same reconcile and the git object seams are offered on the internal
 plane to the processes the triggers actually land in
@@ -67,8 +67,8 @@ deployment (`apps/sync/scheduler.go`).
 ### Fast-forward only
 
 An advance moves one ref from one git host to another and MUST refuse to move it
-any way but forward: if the upstream's tip is not a descendant of what the forge
-holds, the two have diverged and the answer is a CONFLICT with the forge
+any way but forward: if the upstream's tip is not a descendant of what Factory
+holds, the two have diverged and the answer is a CONFLICT with Factory
 untouched — never an overwrite (`apps/sync/advance.go`). Getting this wrong is
 silent — a force-push that eats a colleague's commits leaves a repository that
 looks fine — so the rule is enforced by the transfer itself, a non-forcing
@@ -86,7 +86,7 @@ It is free — the surface declares `cloud.Free` (`plugin/sync/main.go`). It
 publishes nothing on the bus: webhooks are its inputs, not its outputs. It emits
 nothing beyond the request span every route gets; the advance record in the
 store is the durable account of what a reconcile did. The stage is `ga`: it is
-developer-tools core, the mechanism that keeps the forge in step with the hosts
+developer-tools core, the mechanism that keeps Factory in step with the hosts
 customers already use.
 
 ### Upstream
@@ -103,7 +103,7 @@ second engine when the second kind arrives. The Provider seam costs one
 indirection and buys the loop-guard, cursor dedupe and hop bound being written
 once. The alternative to fast-forward-only is conflict resolution, which for a
 source of truth is a euphemism for choosing whose commits to destroy; refusing
-with the forge untouched leaves the decision to a person holding both histories.
+with Factory untouched leaves the decision to a person holding both histories.
 
 ## Security Considerations
 

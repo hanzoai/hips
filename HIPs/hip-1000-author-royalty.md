@@ -37,7 +37,7 @@ in RFC 2119.
 ### Attribution proves control of code, not identity of a person
 
 A repository earns only after a verification that demonstrates control over it:
-either a forge token showing admin or push permission, or a file on the default
+either a Factory token showing admin or push permission, or a file on the default
 branch carrying the author's minted verify code (`apps/author/authors.go:20-23`).
 Both prove the same fact — that the claimant can change what that repository
 deploys. Neither is a claim about who the claimant is, and the program MUST NOT

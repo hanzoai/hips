@@ -18,7 +18,7 @@ Zen 8 Neural MoE. HIP-1488 governs consent and persistence across memory lifetim
       ->  hips.hanzo.ai
 
 Both workflows run on GitHub Actions, on the hanzoai org runner labelled
-`linux-amd64`. The forge mirror runs no actions for hanzoai repos. **Actions must
+`linux-amd64`. The Factory mirror runs no actions for hanzoai repos. **Actions must
 be enabled on the repo** (`gh api repos/hanzoai/hips/actions/permissions`): with
 it off nothing runs and nothing fails.
 

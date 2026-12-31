@@ -54,7 +54,7 @@ nothing in it. A separate instance multiplies that by an operator, a
 StatefulSet, a volume and a recovery time.
 
 The recovery time is the part that is not theoretical. Measured on the running
-forge on 2026-09-08 ([HIP-1232](./hip-1232-git-repository-hosting.md)), a Postgres crash-recovery took about eleven
+Factory instance on 2026-09-08 ([HIP-1232](./hip-1232-git-repository-hosting.md)), a Postgres crash-recovery took about eleven
 minutes to fsync its data directory before it accepted a single connection.
 During that window the service answered `424` on its health route, never became
 Ready, and the edge returned `503`. No data was at risk; availability was, and

@@ -57,7 +57,7 @@ its local part so the org reads as the person and not their address
 A closed set of slugs MUST NOT become a customer org
 (`apps/account/onboarding.go:19`): the identity system's own owners, the brand
 and staff orgs that route to the platform's admin surface, and the namespaces the
-estate's own code lives under on the forge and in registries.
+estate's own code lives under on Hanzo Factory and in registries.
 
 The last group is the one that was missing, and the reason is worth stating: the
 first two read as "our brands", the third reads as somebody's username. An org

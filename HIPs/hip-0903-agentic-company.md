@@ -322,7 +322,7 @@ alternative was four copies disagreeing and `402`-ing funded customers.
 `/v1/entitlement`, `/v1/marketplace`, `/v1/referral`, `/v1/affiliate`. Price,
 meter, invoice, collect, gate on entitlement, pay partners.
 
-**Product.** `/v1/git` (native, no forge dependency), `/v1/build`, `/v1/deploy`,
+**Product.** `/v1/git` (native, no external git-host dependency), `/v1/build`, `/v1/deploy`,
 `/v1/platform`, `/v1/project/sites`, `/v1/function`, `/v1/compute/clusters`,
 `/v1/compute/machines`. Code enters at `/v1/git` and leaves as something serving
 traffic, with no vendor in the path.

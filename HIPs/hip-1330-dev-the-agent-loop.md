@@ -292,7 +292,7 @@ last module has moved, and is then deleted.
 | program | repo | what it is | where it listens |
 |---|---|---|---|
 | `hanzod` 0.2.0 | `hanzoai/node` | L1 validator, ~950 lines over `lux-rs/node` (a private dependency fetched with a credential) | `:9630` RPC, `:9631` mesh, `~/.hanzod` |
-| `hanzo-node` (its crate also builds a binary named `hanzod`) | `hanzoai/node-v1` (its forge remote is still `hanzoai/node`) | the old agent node: ~334k lines in 40 crates, a sidecar of `Hanzo.app` (`ai.hanzo.desktop`) | `127.0.0.1:3690`, 27 MiB RSS |
+| `hanzo-node` (its crate also builds a binary named `hanzod`) | `hanzoai/node-v1` (its Factory remote is still `hanzoai/node`) | the old agent node: ~334k lines in 40 crates, a sidecar of `Hanzo.app` (`ai.hanzo.desktop`) | `127.0.0.1:3690`, 27 MiB RSS |
 | `hanzo-cloud` host | `hanzoai/cloud` (Go) | the local cloud: a router that starts each subsystem as a process on the first request to its prefix (cold ~15 ms, warm ~0.5 ms) | ZAP on `<data>/hanzo/host/host.zap.sock`, HTTP on loopback |
 
 Identity (`~/.hanzo/identities.json`, `{active, identities}`) belongs to the CLI

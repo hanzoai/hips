@@ -1771,7 +1771,7 @@ APP_MARKETING_SPECS: dict[str, dict[str, Any]] = {
             "Open-source maintainers",
             "Regulated organizations requiring sovereign code hosting",
         ],
-        "alternative_categories": ["Git Hosting Platforms", "Code Review & Source Forges"],
+        "alternative_categories": ["Git Hosting Platforms", "Code Review & Source Hosting"],
         "familiar_alternatives": ["GitHub", "GitLab", "Gitea"],
         "icon_concept": "Branching Git graph",
         "research_objectives": [

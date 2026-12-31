@@ -135,7 +135,7 @@ question, and conflating them produces a bad default.
 | **Default** | Should it be ON at boot? | the developer's first run (§6.1) |
 
 `git`, `deploy`, and `platform` are OSS-legal and should **not** be default-on.
-A developer already has GitHub; an embedded git forge and a build pipeline on
+A developer already has GitHub; an embedded git factory and a build pipeline on
 their laptop is *our* infrastructure, not their product. Legal to ship, wrong to
 boot.
 
@@ -242,7 +242,7 @@ the other way. **Pull any of them forward if there is a sales reason.**
 
 - **`git`, `code`, `index`, `analytics`, `websearch`, `graph`, `world`,
   `translate`** — plausibly developer primitives. `git` in particular: an
-  embedded forge is a real differentiator, but a developer already has GitHub
+  embedded git factory is a real differentiator, but a developer already has GitHub
   (§1.4), so it earns nothing in OSS while being substantial work to publish.
 - **`deploy`, `cron`** — single-tenant by the k8s sub-analysis and defensible as
   cluster-gated OSS. Held back because both reach production infrastructure and
@@ -927,7 +927,7 @@ merely gated off today, which §7.3 fixes.
 
 Everything else lazy-mounts on first use. In particular `git`, `deploy`, and
 `platform` are **OSS-legal but not default-on**: a developer already has GitHub,
-and an embedded forge plus a build pipeline on their laptop is our
+and an embedded git factory plus a build pipeline on their laptop is our
 infrastructure, not their product.
 
 #### 6.2 Four ways in, one route table — already true

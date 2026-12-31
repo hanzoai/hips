@@ -21,7 +21,7 @@ application reconciled as an operator Service CR into the caller's own
 `tenant-<org>` Kubernetes namespace (`apps/platform/platform.go:1-27`). It is
 implemented in `hanzoai/cloud` at `apps/platform`. This HIP states the target
 surface — one address, `/v1/platform` — and carries two pieces previously
-specified apart: the forge push endpoint (formerly HIP-1070) and the pipelines
+specified apart: the Factory push endpoint (formerly HIP-1070) and the pipelines
 board (formerly HIP-1071), both platform addresses because their
 implementation is this package.
 
@@ -65,22 +65,22 @@ is parsed, and a typed operation decodes first (`apps/platform/hook.go:19-22`).
 
 ### The push endpoint
 
-`POST /v1/platform/hook` is where the forge delivers a push. The receiver
+`POST /v1/platform/hook` is where Hanzo Factory delivers a push. The receiver
 MUST live in this process because the deploy trigger has exactly one
 registrant, and it is platform's: the endpoint once lived in git's process, where
 that registrant is nil, so every delivery was signed, accepted, answered 204
 and built nothing (`apps/platform/hook.go:1-17`).
 
-The forge holds no platform session, so the address is public at the identity
+Factory holds no platform session, so the address is public at the identity
 layer and authenticated by the HMAC signature; the bytes verified MUST be the
 bytes acted on, and the event kind is taken from the payload, never a header.
 Four bounds keep an unauthenticated endpoint from being a lever: an encoded body
 is refused 415 before it is touched, a body cap bounds what is hashed, the
 verifying secret refreshes on a bounded window from KMS (HIP-0027), and that
-key-store read times out below the forge's delivery timeout. An unreadable
+key-store read times out below Factory's delivery timeout. An unreadable
 secret answers 503, not 401 — the fault is ours. Duplicates are remembered by
 fact (namespace, repository, ref, commit) for a bounded window, and a failed
-dispatch gives the memory back. The forge half is one forge-wide system
+dispatch gives the memory back. The Factory half is one Factory-wide system
 webhook signed with the value at the configured KMS reference; a repository
 opts in by having an application that tracks it, not by owning a hook.
 

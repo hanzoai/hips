@@ -405,7 +405,7 @@ revokes — one authority, per HIP-0111 — and a build never holds a credential
 a registry it does not itself push to.
 
 Rotation therefore happens in one place and takes effect on the next build. No
-forge settings to edit, no manifests to re-sync, no secret in source.
+Factory settings to edit, no manifests to re-sync, no secret in source.
 
 ### Image Signing with Sigstore
 

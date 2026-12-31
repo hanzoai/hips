@@ -4450,7 +4450,7 @@
       "suite_display": "Development",
       "suite_tagline": "Build anything. Deploy anywhere.",
       "tagline": "Every change. Every possibility.",
-      "description": "Self-hosted git repository forge with code review, branches, and signed commits.",
+      "description": "Self-hosted Hanzo Factory git host with code review, branches, and signed commits.",
       "extended_description": "Hanzo Git is a sovereign source-code hosting, code-review, and repository management platform (HIP-1232). Host repositories, review pull requests, enforce branch protections, sign commits, and trigger Hanzo CI pipelines with full IAM and KMS integration.",
       "customer_outcomes": [
         "Host private and public Git repositories with fine-grained IAM permissions and audit logs",
@@ -4464,7 +4464,7 @@
       ],
       "alternative_categories": [
         "Git Hosting Platforms",
-        "Code Review & Source Forges"
+        "Code Review & Source Hosting"
       ],
       "familiar_alternatives": [
         "GitHub",

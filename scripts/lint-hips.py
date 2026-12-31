@@ -7,7 +7,7 @@ One implementation, run two ways:
     python3 scripts/lint-hips.py --list     # print the checks and exit
 
 `.hanzo/workflows/ci.yml` calls this file. It used to carry its own copy of
-these checks inline, which meant the gate could only ever run on the forge and
+these checks inline, which meant the gate could only ever run on Hanzo Factory and
 nobody could reproduce a failure without pushing. Two implementations of one
 rule is the defect this repository exists to name, so there is now one.
 

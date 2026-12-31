@@ -60,7 +60,7 @@ fix a build step, and one place secrets are fetched.
 
 ## Design Philosophy
 
-### Why our own forge runs our own CI
+### Why Hanzo Factory runs our own CI
 
 Secret rotation is the concrete reason. With a per-repository secret store, one
 rotated credential is an edit in every repository that holds it; miss one and its
@@ -161,7 +161,7 @@ jobs:
 
 **The caller's directory and the callee's path are governed by different rules,
 and conflating them breaks the build.** The caller sits in this repository's one
-workflow directory, which the forge *scans* (§2). The `uses:` line is a reference
+workflow directory, which Hanzo Factory *scans* (§2). The `uses:` line is a reference
 into another repository at a pinned tag — resolved by path at that tag, never
 scanned — so it names whatever path the reusable workflow occupies there. Today
 that is `hanzoai/ci/.github/workflows/build.yml@v2`. Copy the line from
@@ -285,7 +285,7 @@ Builds MUST cache dependency downloads and image layers.
 Layer caching is the one that matters: a build that changes only the application
 layer reuses the base image, the dependency install and the compilation layers,
 which is the difference between a build measured in minutes and one measured in
-tens of seconds. The cache backend is the forge's, reached the same way through
+tens of seconds. The cache backend is Factory's, reached the same way through
 `act_runner`'s GitHub-Actions-compatible surface.
 
 ### 7. Image tagging
@@ -415,7 +415,7 @@ promotion. Two readings it depends on are worth knowing, because both were wrong
 before they were fixed. A run's **jobs** are read rather than its single
 conclusion — a run that fails at the gate built nothing, a run that fails at the
 receipt has already built, pinned and proved the release live, and both report
-`failure`. And a commit the forge never constructed a run for is **absent**, not
+`failure`. And a commit Factory never constructed a run for is **absent**, not
 failed: there is no log to open, so it is not drawn as a failure.
 
 ## Security
@@ -435,7 +435,7 @@ failed: there is no log to open, so it is not drawn as a failure.
 ### Secret Hygiene Rules
 
 1. **No secrets in git**: Not in code, not in config files, not in `.env` files. All secrets come from KMS.
-2. **One stored identity**: the machine identity the build authenticates to KMS with. Everything else is fetched at build time. It is set **on the forge**, which is what executes these workflows; GitHub's secret store is not in this path even for a repository whose workflows live under `.github/workflows/`.
+2. **One stored identity**: the machine identity the build authenticates to KMS with. Everything else is fetched at build time. It is set **on Hanzo Factory**, which is what executes these workflows; GitHub's secret store is not in this path even for a repository whose workflows live under `.github/workflows/`.
 3. **Mask all secrets**: Every fetched secret MUST be masked with `::add-mask::` before use.
 4. **Short-lived tokens**: KMS access tokens expire in 15 minutes. If a build takes longer, re-authenticate.
 5. **Audit trail**: KMS logs every secret access. Anomalous patterns (unusual repo, unusual time) trigger alerts.
@@ -501,7 +501,7 @@ runbook and teardown live in `hanzoai/universe`. What remains is per-repository:
 every repository that still carries workflow files under `.github/workflows/`
 must sort them into revive / rewrite / drop and delete the directory (§2). Until
 a repository has done that, one of two things is true of it — either it is still
-running its GitHub-era pipeline on the forge by accident, or it landed one file
+running its GitHub-era pipeline on Hanzo Factory by accident, or it landed one file
 in `.hanzo/workflows/` and silently stopped running everything else.
 
 ## References

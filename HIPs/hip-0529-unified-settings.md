@@ -291,7 +291,7 @@ for integrations and data migration where available.
 
 Coding harness, default coding model, branch prefix, default branch/repo,
 workdir, transcript (Normal/Thinking/Verbose), sandbox, labels and progress.
-Git providers, Forge, automatic branches, commits, pushes, draft/ready PRs,
+Git providers, Factory, automatic branches, commits, pushes, draft/ready PRs,
 auto-fix, test-required gate, response to review and merge approvals.
 Automatic review toggle, triggers (PR open/update/manual), exhaustive mode,
 repository overrides and budget. Cloud environments: repository, setup
@@ -354,7 +354,7 @@ unmasked secrets after creation.
 
 Environments, regions and residency, quotas, CPU/GPU, microVM runtimes,
 versions, volumes, object storage, network and egress, domain allowlists,
-KMS references, sandbox leases, Forge hosting, preview deployments,
+KMS references, sandbox leases, Factory hosting, preview deployments,
 logs/metrics, backup, retention and decommission. Distinguish policy governing
 environments from the environments' actual lifecycle state.
 
@@ -393,7 +393,7 @@ services. The ownership map is:
 | Model IDs and supported capabilities | Live model catalog |
 | Credentials and connector tokens | KMS and connection-plane custody |
 | Agent identity, authority, schedules and runs | Agent/task services |
-| Sandboxes, git and hosting | Sandbox/Forge/cloud services |
+| Sandboxes, git and hosting | Sandbox/Factory/cloud services |
 | Usage, credits and subscriptions | Billing and usage services |
 
 Every setting descriptor names: ID, label, description, value type, default,
@@ -471,7 +471,7 @@ Recommended implementation order:
 4. **Customize:** reuse existing plugins/skills/connectors/marketplace contracts,
    add personal scope and grants where backend supports it.
 5. **Computer and coding:** browser pairing, site policy, cloud runtime,
-   Forge/git, sandbox environment and PR review settings.
+   Factory/git, sandbox environment and PR review settings.
 6. **Organization consolidation:** members/roles, developer, infrastructure,
    product directory, governance. Preserve existing API/role checks.
 7. **Hardening:** audits, security validation, accessibility and browser QA.

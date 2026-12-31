@@ -787,7 +787,7 @@ jobs:
   Registries never mix. `ghcr.io/<org>` remains only for already-published OSS
   deps external users pull.
 - The only stored secret is the machine identity the build authenticates to KMS
-  with, set on the forge, since `.hanzo/workflows/` is what the forge reads.
+  with, set on Hanzo Factory, since `.hanzo/workflows/` is what Factory reads.
   Registry and IAM credentials come from KMS at run time; the build holds no
   cluster credential at all, because it does not deploy (HIP-0036 §Deployment).
 - Binaries build on every push (an arm64 cross-compile that breaks fails the PR

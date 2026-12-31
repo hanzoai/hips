@@ -61,7 +61,7 @@ No store. The tenant is resolved from the validated principal on every request
 and is the daemon's isolation key; a caller supplies a repository slug, never
 an owner and never a URL, so there is no input from which one tenant could name
 another's repository (`apps/lsp/lsp.go:21-25,60-66`). The revision and tree
-come from the forge, read as the caller, so the forge's own ACL decides which
+come from Hanzo Factory, read as the caller, so Factory's own ACL decides which
 repositories answer; the daemon holds no git credential — the tree is pushed to
 it, never pulled by it (`apps/lsp/lsp.go:26-30`).
 
@@ -115,7 +115,7 @@ their bytes next to another tenant's code. The design splits the two: the
 daemon that runs toolchains holds no tenant mapping, no git credential and no
 ledger, and the side that holds those runs no toolchain. Tenancy has no
 caller-writable input — org from the principal, repository by slug within that
-org, tree by the forge's ACL as the caller — so the cross-tenant read has no
+org, tree by Factory's ACL as the caller — so the cross-tenant read has no
 parameter to arrive through. The billing subject is read from the request's
 validated identity, never from the body, so a caller cannot bill somebody else
 (`apps/lsp/meter.go:60-63`).

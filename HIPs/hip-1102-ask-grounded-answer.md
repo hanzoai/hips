@@ -17,7 +17,7 @@ requires: HIP-0026, HIP-0106, HIP-0139
 
 `POST /v1/ask` answers a plain-language question with real numbers. A question
 about the caller's own business is classified to a grounded domain — books (the
-ledger), projects, git (the forge inventory), or the live web — that domain's
+ledger), projects, git (the Factory inventory), or the live web — that domain's
 read runs in-process under the caller's own credentials, and the model narrates
 the figures it is handed, never sourcing one. It is implemented in
 `hanzoai/cloud` at `apps/ask`, over the answer engine in `apps/answer`.
@@ -62,7 +62,7 @@ nothing else, leaving the fleet's research loop invisible to every agent in it
 A validated principal is required — 401 without one — and the gather runs AS THE
 CALLER: `cloud.As(c, "")` carries this request's principal onto the peer call
 with no widening, so a question is only ever asked about the asker
-(`apps/ask/ask.go:180,223`). The git domain reads the forge inventory as the
+(`apps/ask/ask.go:180,223`). The git domain reads the Factory inventory as the
 caller too, because a machine read would count private repositories the member
 may not open (`apps/ask/git.go`).
 

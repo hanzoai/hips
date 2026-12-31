@@ -225,7 +225,7 @@ Builds run on Hanzo Git Actions now (HIP-0036), which is not that issuer.
 GitHub's OIDC trusted-publishing surface is one of the GitHub-only surfaces that
 has no equivalent in this path, so the chain below is written with the issuer and
 identity as placeholders rather than as values that would verify. Closing this
-means either a signing identity the forge can present and a verifier can pin, or
+means either a signing identity Hanzo Factory can present and a verifier can pin, or
 signing with a key held in KMS — a decision, not a substitution, and it belongs
 in its own proposal.
 

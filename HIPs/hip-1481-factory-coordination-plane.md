@@ -15,7 +15,7 @@ requires: HIP-0036, HIP-0119, HIP-1452, HIP-1472, HIP-1478
 
 Every build, test, benchmark, eval and experiment the Hanzo, Lux and Zoo orgs
 run is a job on one queue: the Factory's (`factory.hanzo.ai`, served by
-[hanzoai/git](https://github.com/hanzoai/git), the `gitd` forge of HIP-0036).
+[hanzoai/git](https://github.com/hanzoai/git), the `gitd` Factory of HIP-0036).
 This HIP specifies how that queue is shared: which job runs next, when a newer
 commit supersedes queued work, how a run is cancelled over `/v1`, and how
 results come back as `hanzo.verification-receipt/1` receipts. Decisions that
@@ -36,7 +36,7 @@ And the decisions that need the owner were asked for in chat, where nothing
 binds the answer to what was reviewed, nobody else can see it is pending, and
 nothing records it.
 
-The pieces to fix this already exist: Actions in the forge, the HIP-1452
+The pieces to fix this already exist: Actions in Hanzo Factory, the HIP-1452
 approval record in `/v1/auto` with its `/v1/inbox` projection, the
 `/v1/ci` read plane, and one receipt schema across engine, cli and app. This
 HIP wires them into one plane instead of adding another.
@@ -60,8 +60,8 @@ MUST fail before entering the queue. For example, a class requiring GPU
 access in the runner (`gpu-nvfp4`) stays unregistered until isolated
 passthrough is specified and qualified under HIP-1146 §R7.
 
-1.3. **Priority.** When a runner asks for work (`POST /v1/runner/task`), the
-forge MUST offer the waiting job it is able to run with the highest class, and
+1.3. **Priority.** When a runner asks for work (`POST /v1/runner/task`),
+Factory MUST offer the waiting job it is able to run with the highest class, and
 the oldest within a class:
 
 | Class | Event |
@@ -92,14 +92,14 @@ Cancelling is reversible (rerun), so it is not an approval kind.
 1.6. **Capacity.** Each runner registers the slots it serves. The read plane
 (`/v1/ci`, HIP-1472) MUST expose the queue — waiting jobs with their class,
 labels and age — beside `/v1/ci/runners`, so a person or agent can see why a
-job waits without reading the forge's database.
+job waits without reading Factory's database.
 
 ### 2. Receipts
 
 2.1. A benchmark, eval or experiment job MUST emit its result as a
 `hanzo.verification-receipt/1` document uploaded as a run artifact named
 `receipt.json`. Receipts are uploaded with the v3 artifact protocol: the v4
-client refuses hosts other than GitHub's, so v4 uploads do not reach this forge
+client refuses hosts other than GitHub's, so v4 uploads do not reach Factory
 (see hanzoai/git `LLM.md`).
 
 2.2. `/v1/ci` MUST index receipts by run, commit and subject so the dashboard
@@ -168,7 +168,7 @@ returns the first receipt. A `403` or `409` MUST be shown on the card in words.
 
 ## Security Considerations
 
-- Priority and supersession are derived from the event and ref the forge
+- Priority and supersession are derived from the event and ref Hanzo Factory
   recorded, never from workflow input, so a workflow cannot jump the queue or
   cancel another repository's work. Supersession is scoped to one repository,
   ref, workflow source and trigger event.

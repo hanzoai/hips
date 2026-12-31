@@ -21,7 +21,7 @@ repositories on disk, the smart-HTTP and SSH transports git clients speak
 natively, imports, pulls, mirroring and the browse pages
 (`apps/git/git.go:1-45`). It is implemented in `hanzoai/cloud` at `apps/git`.
 This HIP states the target surface: everything under `/v1/git`, with the
-host-gated root spellings leaving the binary for the standalone forge that
+host-gated root spellings leaving the binary for the standalone Factory service that
 serves that host in production.
 
 ## Motivation
@@ -30,7 +30,7 @@ The capability claimed four top-level prefixes for one product: its own
 `/v1/git`, an un-host-gated browse tree at `/git`, and root routes — `/`,
 `/explore`, `/:org/:repo` — answered only when the request's Host is the
 dedicated git host. That host is served in production by the standalone
-forge, a separate process, so the root claims published addresses this
+Factory service, a separate process, so the root claims published addresses this
 binary never deliverably answers; the manifest walk already refuses a
 parameter-first prefix.
 
@@ -61,8 +61,8 @@ the `:org` parameter so nothing collides. The router today still carries the
 `/git` tree and the three host-gated root spellings; each pair is a line in
 cloud's `openapi/misfiled.txt`. The browse tree closes by fold; the root
 spellings close by deletion — `git.hanzo.ai` is served in production by the
-standalone forge, so removing them changes nothing live and only retires
-the single-binary dev forge origin, whose clone address remains
+standalone Factory service, so removing them changes nothing live and only retires
+the single-binary dev git origin, whose clone address remains
 `/v1/git/:org/:repo`.
 
 Repos, usage, pulls and control operations are typed. The smart-HTTP
@@ -108,7 +108,7 @@ only. Its stage is `ga`: the manifest row carries no stage field, and
 absent means `ga` (HIP-0139 §8).
 
 The push-to-build endpoint is not here. The deploy trigger's one registrant is
-the platform process, so the forge delivers pushes to platform's hook
+the platform process, so Hanzo Factory delivers pushes to platform's hook
 (HIP-1230); a receiver in this process signed, accepted, answered 204 and
 built nothing, which is why the address moved.
 
@@ -123,7 +123,7 @@ built nothing, which is why the address moved.
   stateless-RPC pack streaming (`apps/git/gitexec.go`), so multi-GB packs
   stream through stdin/stdout and never land in this process's memory;
   invoked, never linked.
-- the smart-HTTP framing patterns are ported from the upstream forge's
+- the smart-HTTP framing patterns are ported from the upstream Factory server's
   `routers/web/repo/githttp.go` (MIT) (`apps/git/smart_http.go:30`).
 
 ## Rationale

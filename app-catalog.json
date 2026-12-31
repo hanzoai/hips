@@ -2343,7 +2343,7 @@
       "id": "git",
       "name": "Hanzo Git",
       "suite": "Development",
-      "summary": "Self-hosted git repository forge with code review, branches, and signed commits.",
+      "summary": "Self-hosted Hanzo Factory git host with code review, branches, and signed commits.",
       "hip": "HIP-1232",
       "issue": "https://github.com/hanzo-inc/app/issues/637",
       "route": "/git",
@@ -2368,7 +2368,7 @@
       },
       "presentation": {
         "tagline": "Every change. Every possibility.",
-        "description": "Self-hosted git repository forge with code review, branches, and signed commits.",
+        "description": "Self-hosted Hanzo Factory git host with code review, branches, and signed commits.",
         "alternatives": [
           "GitHub",
           "GitLab",
