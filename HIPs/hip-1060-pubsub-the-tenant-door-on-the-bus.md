@@ -8,6 +8,7 @@ capability: pubsub
 status: Final
 implementation-go: shipped
 created: 2026-08-20
+updated: 2026-12-31
 requires: HIP-0026, HIP-0106, HIP-0119, HIP-0139
 ---
 
@@ -104,12 +105,25 @@ Three families are refused by decision, each pinned to a route-level 404 by
 Queue and stream administration is likewise absent here: it is the sibling
 capability specified in HIP-1061. No operation appears on both.
 
-### The bus address is one knob
+### The bus address is one knob (`zap://pubsub.zt`, Pure-PQ ZAP only)
 
 Every app in the process reaches the bus through one resolver, which defaults to
-the loopback address of the server this same binary bound. There is deliberately
-no per-app address variable and no way to run with the bus off: mount fails
-closed, so a cloud that is up has a bus.
+in-process / local UDS when co-resident and to **`zap://pubsub.zt`** (default
+TCP port **`:9999`**, zero port numbers in URLs) across the Zero-Trust `.zt`
+mesh ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md),
+[HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md)).
+There is deliberately no per-app address variable and no way to run with the bus
+off: mount fails closed, so a cloud that is up has a bus.
+
+- **Native PubSub over Pure-PQ ZAP**: Networked bus traffic runs exclusively
+  over the single canonical **`zap://`** scheme (`0x82`/`0x83`/`0x84` and
+  ZapDB `0x05` `ZAP1` `310..=315` per [HIP-1516](./hip-1516-unified-cross-architecture-zapdb-storage-engine.md))
+  over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + FIPS 204 `ML-DSA-65`,
+  `NextProtos: nil`, fail-closed, zero plaintext, zero classical fallback, zero
+  `zap+pq://` / `zap+purepq://` / `zap+native+pq://` scheme soup).
+- **Eliminated Legacy Broker Wires**: Legacy `nats://`, `nats-route://`, and
+  plaintext `:8222` monitoring listeners are **MUST NOT / FORBIDDEN** across
+  all Hanzo deployments.
 
 ### What it owns, charges and emits
 
@@ -139,10 +153,12 @@ observability beyond the request span every route gets.
 The stage is `ga` — the manifest row declares none, and absent is `ga`
 (HIP-0139 §8).
 
-The node is `hanzoai/pubsub` (pinned in cloud's go.mod), a derivative of NATS
-Server (Apache 2.0); the broker core, the stream layer and the key-value layer
-survive in HEAD. In-process callers reach it over the `nats.go` client
-(Apache 2.0).
+The canonical runtime is **Native Hanzo PubSub & Hanzo Streams** over Pure-PQ
+ZAP (`zap://pubsub.zt`, default `:9999`, backed by ZapDB Workload `0x05` under
+Quasar `HZQ2` per [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)
+and [HIP-1516](./hip-1516-unified-cross-architecture-zapdb-storage-engine.md)),
+retiring legacy `nats://`, `nats-route://`, and plaintext `:8222` broker wires
+while preserving the exact `/v1/pubsub` tenant contract above.
 
 ## Rationale
 
@@ -182,6 +198,9 @@ embedded node on an ephemeral port — no fakes in the path
 - HIP-0119 — Hanzo Service Conventions
 - HIP-1061 — MQ — Queue and Stream Administration
 - HIP-1324 — KV — Buckets of Versioned Values
+- [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) — Pure Native Binary PQ ZAP and Binary WebSocket Transport (`zap://`, default `:9999`, `ML-KEM-1024` + `ML-DSA-65`, `NextProtos: nil`)
+- [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) — RNS Cryptographic Discovery and Federated Zero-Trust DNS (`~zt` split-DNS → `zap://dns.zt`)
+- [HIP-1516](./hip-1516-unified-cross-architecture-zapdb-storage-engine.md) — Unified Cross-Architecture ZapDB Storage Engine (Workload `0x05` Hanzo PubSub & Streams)
 - Paper V — [Resource Efficiency in Integrated Cloud Data Services](https://papers.hanzo.ai/pdfs/cloud-data-services.pdf) (2026-12-20, Hanzo Research Paper)
 
 ## Copyright

@@ -8,6 +8,7 @@ status: Draft
 implementation-rust: partial
 implementation-go: partial
 created: 2026-06-21
+updated: 2026-12-31
 requires: HIP-0113
 ---
 
@@ -42,13 +43,14 @@ operator publishes a health alert. The dangerous failure mode is treating a
 before it is committed and certified.
 
 Hanzo already runs ZAP as its service-to-service RPC surface (dot-prefixed
-procedures like `kms.Get`, `tasks.ExecuteWorkflow`, `notify.Send`; the native RPC
-that parallels the HTTP routes, default port 9999). This HIP carves out the
-*cognitive* procedure set on that same transport and makes one property binding:
-**ZAP transports; proofs commit; receipts settle; VMs execute.** Pulling the
-transport into its own HIP lets the proof/receipt layer (HIP-0113, the Zoo PoT
-receipt ZIP) be specified and audited without entangling it with the wire that
-delivers it — orthogonal separation of concerns.
+procedures like `kms.Get`, `tasks.ExecuteWorkflow`, `notify.Send`; the native
+`zap://` RPC defaulting to TCP port `:9999` over Pure-PQ TLS 1.3 `ML-KEM-1024` +
+FIPS 204 `ML-DSA-65` per [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
+This HIP carves out the *cognitive* procedure set on that same transport and
+makes one property binding: **ZAP transports; proofs commit; receipts settle;
+VMs execute.** Pulling the transport into its own HIP lets the proof/receipt
+layer (HIP-0113, the Zoo PoT receipt ZIP) be specified and audited without
+entangling it with the wire that delivers it — orthogonal separation of concerns.
 
 ## Specification
 
@@ -139,16 +141,28 @@ from a `cog.AgentArtifact` / `cog.OperatorAction` message to the chain is throug
 the HIP-0113 signer firewall: ZAP delivers the artifact to the firewall's inbound
 queue; the firewall, not ZAP, decides whether it becomes a transaction.
 
-### 5. Framing and authentication
+### 5. Framing, URI scheme, and transport security
 
-- **Framing.** Each message is length-prefixed and ordered within an endpoint pair;
-  the channel is reliable and at-least-once. (On the existing Hanzo transport this
-  is the native ZAP RPC framing that parallels the HTTP routes; on a local socket it
-  is the same envelope over a length-delimited stream.)
-- **Transport authentication.** The `Auth` tag authenticates sender and integrity at
-  the transport layer (consensus-native, mnemonic-derived authorization as used
-  elsewhere in the Hanzo ZAP stack). Transport auth proves *who sent the bytes*; it
-  does NOT make the content a proof. A receipt is trusted because its Merkle proof
+- **Canonical `zap://` scheme and default port `:9999`.** Networked ZAP
+  endpoints use the single canonical **`zap://`** URI scheme, which defaults
+  unconditionally to **Pure Native Binary PQ ZAP (`0x82`/`0x83`/`0x84`,
+  `NextProtos: nil`)** over **TLS 1.3 `ML-KEM-1024` + FIPS 204 `ML-DSA-65`**
+  on default port **`:9999`** (fail-closed, zero plaintext, zero classical
+  fallback, zero `zap+pq://` / `zap+purepq://` / `zap+native+pq://` scheme
+  soup; [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §1.1).
+  Service URLs carry zero port numbers over global `.zt` split-DNS (`~zt` →
+  `hanzo-dns` / `zap://dns.zt`, zero public DNS leakage;
+  [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md)),
+  e.g. `zap://cloud.zt`, `zap://chain.zt`, `zap://dds.zt`, `zap://mpc.zt`,
+  `zap://pubsub.zt`.
+- **Framing.** Each message is length-prefixed (`[be32 len][ZAP\0 v2]`) and
+  ordered within an endpoint pair; the channel is reliable and at-least-once.
+  (On networked links this rides Pure-PQ TLS 1.3 TCP on default `:9999`; on a
+  local same-host Unix socket it is the exact same binary envelope.)
+- **Transport authentication.** Peer identity is enforced by mutual `ML-DSA-65`
+  TLS 1.3 plus the envelope `Auth` tag authenticating sender and integrity at
+  the transport layer. Transport auth proves *who sent the bytes*; it does NOT
+  make the content a proof. A receipt is trusted because its Merkle proof
   verifies against a committed root, not because the ZAP frame authenticated.
 - **Anti-replay.** `(Origin, Nonce)` is unique per message; a receiver drops a
   repeat. Idempotency by `ContentID` makes a re-delivered-but-distinct-nonce message
@@ -207,7 +221,7 @@ governs whether an artifact ever becomes a transaction, independent of how it ar
 
 | Component | Path | Role |
 |-----------|------|------|
-| ZAP RPC surface (existing) | `hanzo/notify/internal/zaprpc` and the Hanzo ZAP service-to-service stack | dot-prefixed procedures, native RPC paralleling HTTP routes (default `:9999`) |
+| ZAP RPC surface (existing) | `hanzo/notify/internal/zaprpc` and the Hanzo ZAP service-to-service stack | canonical `zap://` (default `:9999`, Pure-PQ `ML-KEM-1024` + `ML-DSA-65`, `NextProtos: nil`, portless `.zt` URLs) |
 | Cognitive procedures (this HIP) | dispatch to the VM / Cognitive Sidecar handlers (HIP-0113) | `cog.SubmitIntent` / `cog.DeliverReceipt` / `cog.AgentArtifact` / … |
 | Proof / receipt layer (certifies content) | `hanzo/chains/hanzo-evm/precompile/aiquorum`; the Zoo PoT receipt ZIP | the committed artifacts ZAP carries but never replaces |
 | Signer firewall (artifact → tx) | HIP-0113 §5 | the only path from a `cog.*` artifact to a transaction |
@@ -215,6 +229,8 @@ governs whether an artifact ever becomes a transaction, independent of how it ar
 ## References
 
 - [HIP-0113: Cognitive Sidecar & Hanzo Engine Provider Runtime for Thinking Chains](./hip-0113-cognitive-sidecar-and-hanzo-engine-provider-runtime.md)
+- [HIP-1512: Pure Native Binary PQ ZAP and Binary WebSocket Transport](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) — canonical `zap://` scheme, default port `:9999`, Pure-PQ `ML-KEM-1024` + `ML-DSA-65`, `NextProtos: nil`
+- [HIP-1513: RNS Cryptographic Discovery and Federated Zero-Trust DNS](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) — global `.zt` split-DNS (`~zt` → `hanzo-dns` / `zap://dns.zt`)
 - *Thinking Chains* (Lux Proposal) — the L0/consensus-layer primitive and the C→A
   bridge precompiles ZAP carries between.
 - *Beluga L3 Thinking-Chain Architecture* (Zoo ZIP) — the first deployment; states

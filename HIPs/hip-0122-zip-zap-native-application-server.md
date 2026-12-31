@@ -7,7 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-07-07
-updated: 2026-07-08
+updated: 2026-12-31
 requires: HIP-0026, HIP-0105, HIP-0114, HIP-0120
 ---
 
@@ -18,8 +18,8 @@ requires: HIP-0026, HIP-0105, HIP-0114, HIP-0120
 
 **zip** is the one Hanzo application server core: a high-performance
 Go framework (Fiber v3 / fasthttp derived) whose primary transport is
-**ZAP** (HIP-0114) and whose secondary transport is HTTP, selected as
-a *value* on one verb — `app.Listen(":9653", "http://:8080")`. Every
+**ZAP** (HIP-0114, HIP-1512) and whose secondary transport is HTTP, selected as
+a *value* on one verb — `app.Listen(":9999", "http://:8080")`. Every
 Hanzo Go service is a thin composition over a `zip.App`; the unified
 `cloud` binary (HIP-0106) is itself the proof: its core is a measured
 **977 lines** (`serve.go` 260 + `subsystems/subsystems.go` 312 +
@@ -42,14 +42,17 @@ The transport is selected by the address **scheme**, never by a method
 name (`transport.go`):
 
 ```go
-app.Listen(":9653")                  // ZAP — bare address = ZAP (the primary)
-app.Listen(":9653", "http://:8080")  // ZAP primary + HTTP secondary, one call
+app.Listen(":9999")                  // ZAP — bare address = ZAP (the primary, default port :9999)
+app.Listen(":9999", "http://:8080")  // ZAP primary + HTTP secondary, one call
 app.Listen("http://:8080")           // HTTP only (edge/interop shape)
 ```
 
-- `DefaultScheme = "zap"`: the path of least resistance is ZAP-native.
-  ZAP is the primary wire (Strict Pure-PQ TLS 1.3 `ML-KEM-1024` + `ML-DSA-65`,
-  `NextProtos: nil`; the gRPC replacement per HIP-0120 and
+- `DefaultScheme = "zap"` and `DefaultPort = 9999`: the path of least
+  resistance is ZAP-native. `zap://` defaults unconditionally to Pure Native
+  Binary PQ ZAP (`0x82`/`0x83`/`0x84`, `NextProtos: nil`) over Strict Pure-PQ
+  TLS 1.3 (`ML-KEM-1024` + FIPS 204 `ML-DSA-65`, fail-closed, zero plaintext,
+  zero classical fallback, zero `zap+pq://` / `zap+purepq://` /
+  `zap+native+pq://` scheme soup; per HIP-0120 and
   [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)); HTTP is
   the interop/edge secondary.
 - `RegisterTransport(scheme, fn)` is the ONLY extension point: a
@@ -158,13 +161,14 @@ the stack-wide elimination of `gRPC`, `ttrpc`, `kine.sock`,
 `git`, `ingress`, `dmz`, `gateway`, `base`, `iam`, `tasks`, `cli`, `mcp`,
 `zip`, and `dns`:
 
-- **Canonical binary RPC wire**: Every `zip.App` ZAP listener (`:9653`,
-  multiplexed `:9182`, or UDS) speaks `[be32 len][ZAP\0 v2]` using **`0x82`
-  (`OpRequest`)**, **`0x83` (`OpResponse`)**, and **`0x84` (`StreamFrame`)**
-  with compact binary `[u16]` KV headers over Strict Pure-PQ TLS 1.3
-  (`ML-KEM-1024` + `ML-DSA-65`) and empty ALPN (**`NextProtos: nil`**).
-  Transitional `zap-proto.io/http` envelopes and `zap-stream/1` ALPN
-  negotiation are retired.
+- **Canonical binary RPC wire**: Every `zip.App` ZAP listener (default
+  `:9999` for portless `zap://<svc>.zt`, multiplexed `:9182`, or UDS) speaks
+  `[be32 len][ZAP\0 v2]` using **`0x82` (`OpRequest`)**, **`0x83`
+  (`OpResponse`)**, and **`0x84` (`StreamFrame`)** with compact binary `[u16]`
+  KV headers over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) and
+  empty ALPN (**`NextProtos: nil`**). Transitional `zap-proto.io/http`
+  envelopes, `zap-stream/1` ALPN negotiation, legacy `:9653` bindings, and
+  `zap+pq://` scheme variants are retired.
 - **Canonical browser and client streaming edge (`/v1/ws`)**: Long-lived
   streams exposed to browsers, CLIs, and external clients ride **`/v1/ws`**
   using RFC 6455 **`BinaryMessage`** carrying raw ZAP frames (`0x82`/`0x83`/
@@ -185,7 +189,7 @@ identity parsers.
 Hanzo's internal traffic is ZAP (HIP-0106, HIP-0114, HIP-0120); HTTP
 exists for the external edge and interop. A server core whose default
 is the internal wire makes the correct thing the effortless thing —
-`app.Listen(":9653")` is conformant by default. The reverse default
+`app.Listen(":9999")` is conformant by default. The reverse default
 would make every service opt in to its own platform's transport.
 
 **Why transport-as-value.** Decomplecting "what the handler does" from

@@ -9,7 +9,7 @@ implementation-rust: shipped
 implementation-cpp: partial
 implementation-go: shipped
 created: 2026-07-07
-updated: 2026-12-30
+updated: 2026-12-31
 requires: HIP-0106, HIP-0114
 ---
 
@@ -314,22 +314,33 @@ coordination, shim, and text-streaming transport across the entire Hanzo stack.
 - `ZooKeeper` and `NuRaft` (external coordination and Raft RPC stacks)
 - `zap-proto.io/http` (transitional HTTP-over-ZAP envelope)
 - `zap-stream/1` (legacy ALPN stream negotiation)
+- `nats://`, `nats-route://`, and plaintext `:8222` (replaced by Native PubSub over Pure-PQ ZAP at `zap://pubsub.zt`)
+- `zap+pq://`, `zap+purepq://`, `zap+native+pq://` scheme soup (replaced by the single fail-closed `zap://` scheme defaulting to `:9999`)
 - UTF-8 Server-Sent Events (`text/event-stream` SSE) at the browser/client edge
 
-**Converged stack scope (22 subsystems):**
+**Converged stack scope (25 subsystems):**
 
-`node`, `vm`, `k3s`, `datastore`, `sql`, `orm`, `kv`, `s3`, `cloud`, `ai`,
-`engine`, `git`, `ingress`, `dmz`, `gateway`, `base`, `iam`, `tasks`, `cli`,
-`mcp`, `zip`, and `dns`.
+`node`, `vm`, `k3s`, `datastore`, `sql`, `orm`, `kv`, `s3`, `pubsub`, `dds`,
+`mpc`, `chain`, `cloud`, `ai`, `engine`, `git`, `ingress`, `dmz`, `gateway`,
+`base`, `iam`, `tasks`, `cli`, `mcp`, `zip`, and `dns`.
 
 **Single canonical wire contract ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)):**
 
-1. **Internal wire**: Pure Native Binary PQ ZAP (`[be32 len][ZAP\0 v2]`) using
-   **`0x82` (`OpRequest`)**, **`0x83` (`OpResponse`)**, and **`0x84`
-   (`StreamFrame`)** with compact binary `[u16]` KV headers over Strict Pure-PQ
-   TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) and empty ALPN (**`NextProtos: nil`**).
-   No `zap-proto.io/http` wrapper, no `zap-stream/1` ALPN, and no classical or
-   hybrid TLS fallback.
+1. **Single scheme `zap://` and single default port `:9999`**: Every networked
+   internal endpoint uses **`zap://`** defaulting unconditionally to Pure
+   Native Binary PQ ZAP (`[be32 len][ZAP\0 v2]`, **`0x82` `OpRequest`**,
+   **`0x83` `OpResponse`**, **`0x84` `StreamFrame`** with compact binary
+   `[u16]` KV headers) over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + FIPS 204
+   `ML-DSA-65`) and empty ALPN (**`NextProtos: nil`**) on default port
+   **`:9999`**. Fail-closed: zero plaintext, zero classical fallback, zero
+   `zap+pq://` / `zap+purepq://` / `zap+native+pq://` scheme soup, zero
+   `zap-proto.io/http` wrapper, and zero `zap-stream/1` ALPN. Service URLs over
+   global `.zt` split-DNS (`~zt` → `hanzo-dns` / `zap://dns.zt`, zero public
+   DNS leakage; [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md))
+   carry **zero port numbers**: `zap://cloud.zt`, `zap://s3.zt`,
+   `zap://sql.zt`, `zap://kv.zt`, `zap://datastore.zt`, `zap://pubsub.zt`,
+   `zap://dns.zt`, `zap://git.zt`, `zap://dds.zt`, `zap://mpc.zt`,
+   `zap://chain.zt`.
 2. **Browser and client streaming edge**: **`/v1/ws`** carrying RFC 6455
    **`BinaryMessage`** frames wrapping raw ZAP frames directly, replacing UTF-8
    SSE re-serialization end-to-end.
@@ -385,23 +396,46 @@ As of December 2026, Hanzo Cloud and its entire stateful and stateless control/d
 
 ### Production Cutover Invariants
 
-1. **`CLOUD_ZAP_ONLY=true` Mandatory Enforcement:** Production `hanzoai/cloud` deployments MUST set `CLOUD_ZAP_ONLY=true`. In ZAP-only mode, `cloud` refuses to bind legacy plaintext internal HTTP listeners and serves all internal traffic exclusively over Pure-PQ mTLS 1.3 `zap-stream/1` (`:9653`).
-2. **Pure-PQ mTLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) Across All Services:** All inter-service and edge-to-origin connections MUST negotiate TLS 1.3 with pure post-quantum key exchange (`ML-KEM-1024`, FIPS 203; classical-only and downgrade handshakes MUST fail closed) and pure `ML-DSA-65` (FIPS 204) mutual certificate authentication backed by the 3-Tier Pure-PQ Internal Network PKI ([HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)).
-3. **Zero Plaintext Internal Ports:** No production pod inside the cluster network MAY expose unencrypted HTTP, raw Redis/RESP, unencrypted PostgreSQL wire, raw ClickHouse HTTP, plaintext S3, plaintext Git RPC, gRPC, or `ttrpc` on cluster-reachable interfaces. External HTTPS/WSS/WebTransport terminates strictly at `hanzoai/ingress` / `hanzoai/edge` and traverses internal hops exclusively over Pure-PQ `zap-stream/1`.
+1. **`CLOUD_ZAP_ONLY=true` & Canonical `zap://` Default (`:9999`):** Production
+   `hanzoai/cloud` deployments MUST set `CLOUD_ZAP_ONLY=true`. In ZAP-only mode,
+   `cloud` refuses to bind legacy plaintext internal HTTP listeners and serves
+   all internal traffic exclusively over Pure Native Binary PQ ZAP
+   (`0x82`/`0x83`/`0x84`, `NextProtos: nil`, default port **`:9999`**,
+   canonical URL **`zap://cloud.zt`**; legacy `:9653` and `zap-stream/1` ALPN
+   are retired).
+2. **Pure-PQ mTLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) Across All Services:** All
+   inter-service and edge-to-origin connections MUST negotiate TLS 1.3 with pure
+   post-quantum key exchange (`ML-KEM-1024`, FIPS 203; classical-only, hybrid,
+   and downgrade handshakes MUST fail closed) and pure `ML-DSA-65` (FIPS 204)
+   mutual certificate authentication backed by the 3-Tier Pure-PQ Internal
+   Network PKI ([HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)).
+   Because `zap://` is unconditionally fail-closed Pure-PQ, scheme variants
+   (`zap+pq://`, `zap+purepq://`, `zap+native+pq://`) MUST NOT be used.
+3. **Zero Plaintext Internal Ports & Native PubSub over Pure-PQ ZAP:** No
+   production pod inside the cluster network MAY expose unencrypted HTTP, raw
+   Redis/RESP, unencrypted PostgreSQL wire, raw ClickHouse HTTP, plaintext S3,
+   plaintext Git RPC, `nats://`, `nats-route://`, plaintext `:8222`, gRPC, or
+   `ttrpc` on cluster-reachable interfaces. External HTTPS/WSS/WebTransport
+   terminates strictly at `hanzoai/ingress` / `hanzoai/edge` and traverses
+   internal hops exclusively over portless `zap://<svc>.zt` Pure-PQ ZAP
+   (`0x82`/`0x83`/`0x84`, `NextProtos: nil`, default `:9999`).
 
-### Canonical Production Pure-PQ ZAP Service Port Matrix
+### Canonical Production Pure-PQ ZAP Service Matrix (Default Port `:9999`, Zero Port Numbers in URLs)
 
-| Service / Subsystem | Canonical Repo | Pure-PQ ZAP Port(s) | Wire Profile & Security Invariants |
+| Service / Subsystem | Canonical Repo | Canonical Portless URL | Wire Profile & Security Invariants |
 |---|---|---|---|
-| **Cloud Core** | `hanzoai/cloud` | `:9653` | `CLOUD_ZAP_ONLY=true`; Pure-PQ mTLS 1.3 `zap-stream/1` (`ML-KEM-1024` + `ML-DSA-65`); UDS for co-resident plugins (§6) |
-| **MPC Custody & KMS Unseal** | `luxdao/mpc` | `:9653`, `:9801`, `:9802` | `:9653` `mpcrek` KMS unseal ZAP; `:9801` Safe/Vault/Wallet binary ZAP + Quasar HA (`HANZO_ZAP_REQUIRE_PQ=true`); `:9802` Pure-PQ ZAP-HTTP (`zap-stream/1`) for Dashboard UI & API. Edge NetworkPolicy strictly restricted to `:9802` (blocked from `:9653`/`:9801`) |
-| **Quasar ZapDB KV** | `hanzoai/node` (`hanzod`) | `:9182` | Embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302`, native atomic `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`), retiring separate Valkey pods |
-| **SQL** | `hanzoai/sql` | `:9651`, `:9655` | `:9651` native binary SQL ZAP opcodes & `zap_fdw`; `:9655` Quasar HA / admin ZAP plane; OpenSSL 3.5+ strict `MLKEM1024`-only (hybrid `X25519MLKEM768` dropped) |
-| **KV** | `hanzoai/kv` | `:9653` | Native Pure-PQ mTLS 1.3 pure-binary ZAP & ZAP-only mode; constant-time ACL AUTH and `READONLY`/`NOREPLICAS` write fences in `zap_module` |
-| **Datastore** | `hanzoai/datastore` | `:9996` | Native Pure-PQ binary ZAP `ZapServer` (binary Native format default, preserved `DB::Exception` codes, mTLS CN session re-auth) |
-| **S3 Object Storage** | `hanzoai/s3` | Pure-PQ ZAP | Binary ZAP object plane with zero plaintext internal HTTP S3 listener |
-| **Git / Factory** | `hanzoai/git` | Pure-PQ ZAP | 100% Pure-PQ binary ZAP upstreams across SQL, KV, S3, and ingress |
-| **Observability** | `hanzoai/o11y` | `:4319` | OTLP-over-ZAP (`zaptrace` / `zapreceiver`) over Pure-PQ mTLS; plaintext `:4317`/`:4318` retired internally |
+| **Cloud Core** | `hanzoai/cloud` | **`zap://cloud.zt`** | Default `:9999`; `CLOUD_ZAP_ONLY=true`; Pure-PQ mTLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`, `NextProtos: nil`, `0x82`–`0x84`); UDS for co-resident plugins (§6) |
+| **S3 Object Storage** | `hanzoai/s3` | **`zap://s3.zt`** | Default `:9999`; binary ZAP object plane with zero plaintext internal HTTP S3 listener |
+| **SQL** | `hanzoai/sql` | **`zap://sql.zt`** | Default `:9999`; native binary SQL ZAP opcodes & `zap_fdw`; OpenSSL 3.5+ strict `MLKEM1024`-only (hybrid `X25519MLKEM768` dropped) |
+| **KV** | `hanzoai/kv` | **`zap://kv.zt`** | Default `:9999` (and `hanzod` Quasar ZapDB `:9182` `ZAP_MSG_KV_BIN = 302`); native Pure-PQ mTLS 1.3 pure-binary ZAP, atomic `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH` |
+| **Datastore** | `hanzoai/datastore` | **`zap://datastore.zt`** | Default `:9999`; native Pure-PQ binary ZAP `ZapServer` (binary Native format default, preserved `DB::Exception` codes, mTLS CN session re-auth) |
+| **Native PubSub & Streams** | `hanzoai/pubsub` / `hanzod` | **`zap://pubsub.zt`** | Default `:9999` (ZapDB `0x05` `ZAP1` `310..=315` over Pure-PQ ZAP); zero `nats://`, zero `nats-route://`, zero plaintext `:8222` |
+| **Federated `.zt` DNS** | `hanzoai/dns` | **`zap://dns.zt`** | Default `:9999` (`0x56` `plugin/rnszt` + global `~zt` split-DNS; zero public DNS leakage; [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md)) |
+| **Git / Factory** | `hanzoai/git` | **`zap://git.zt`** | Default `:9999`; 100% Pure-PQ binary ZAP upstreams across SQL, KV, S3, and ingress |
+| **Distributed Data Service** | `hanzoai/dds` | **`zap://dds.zt`** | Default `:9999`; Pure-PQ binary ZAP (`0x82`–`0x84`, `NextProtos: nil`) |
+| **MPC Custody & KMS Unseal** | `luxdao/mpc` | **`zap://mpc.zt`** | Default `:9999`; Safe/Vault/Wallet & KMS unseal Pure-PQ binary ZAP + Quasar HA (`ML-KEM-1024` + `ML-DSA-65`); strict SPIFFE allowlist & NetworkPolicy isolation |
+| **Chain RPC & Quasar HA** | `hanzoai/node` (`hanzod`) | **`zap://chain.zt`** | Default `:9999` for Chain RPC (`0x82`–`0x84`) and `:9182` for node-local Quasar Tree/Leases/RNS/ZapDB multiplexer |
+| **Observability** | `hanzoai/o11y` | **`zap://o11y.zt`** | Default `:9999` (with `:4319` OTLP-over-ZAP compatibility alias); plaintext `:4317`/`:4318` retired internally |
 | **Rootless MicroVM Runtime** | `hanzoai/vm` | Pure-PQ ZAP / UDS | Least-privilege rootless `userns` workloads inside KVM microVMs; legacy `ttrpc` / containerd shims eliminated |
 
 ## References

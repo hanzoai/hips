@@ -8,7 +8,7 @@ status: Final
 implementation-go: shipped
 implementation-rust: shipped
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 requires: HIP-0005, HIP-0106, HIP-0114, HIP-0120, HIP-0122, HIP-1341
 ---
 
@@ -22,13 +22,21 @@ transport and service repositories (`zap-proto/go`, `zap-proto/zip`,
 `hanzoai/node`, `hanzoai/k3s`, `hanzoai/gateway`, and `hanzoai/ingress`). It
 completes wire convergence across the entire stack by replacing all legacy
 `gRPC`, `ttrpc`, `kine.sock`, `ZooKeeper`/`NuRaft`, `zap-proto.io/http`,
-`zap-stream/1`, and UTF-8 Server-Sent Events (SSE) transports with one uniform
-binary frame protocol (`[be32 len][ZAP\0 v2]`) carrying `0x82` (`OpRequest`),
-`0x83` (`OpResponse`), and `0x84` (`StreamFrame`) over Strict Pure-PQ TLS 1.3
-(`ML-KEM-1024` + `ML-DSA-65`, empty ALPN `NextProtos: nil`).
+`zap-stream/1`, `nats://` / `nats-route://` / plaintext `:8222`, and UTF-8
+Server-Sent Events (SSE) transports with one uniform binary frame protocol
+(`[be32 len][ZAP\0 v2]`) carrying `0x82` (`OpRequest`), `0x83` (`OpResponse`),
+and `0x84` (`StreamFrame`) over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + FIPS
+204 `ML-DSA-65`, empty ALPN `NextProtos: nil`).
 
-It further specifies the unified `:9182` Pure-PQ ZAP multiplexer uniting Quasar
-Tree (`0x39`–`0x3D`), Leases (`0x40`–`0x45`), RNS Mesh (`0x55`–`0x56`), and
+It locks in the **single canonical URI scheme `zap://`** defaulting
+unconditionally to fail-closed Pure Native Binary PQ ZAP on the **single
+default port `:9999`** (analogous to `https://` defaulting to `:443`), so
+canonical Zero-Trust service URLs carry **zero port numbers** and **zero scheme
+soup** (`zap://cloud.zt`, `zap://s3.zt`, `zap://sql.zt`, `zap://kv.zt`,
+`zap://datastore.zt`, `zap://pubsub.zt`, `zap://dns.zt`, `zap://git.zt`,
+`zap://dds.zt`, `zap://mpc.zt`, `zap://chain.zt`). It further specifies the
+unified `:9182` Pure-PQ ZAP node multiplexer uniting Quasar Tree
+(`0x39`–`0x3D`), Leases (`0x40`–`0x45`), RNS Mesh (`0x55`–`0x56`), and
 Chain/Service RPC (`0x82`–`0x84`) on a single mTLS connection, the direct
 in-process `k3s` `storage.Interface` + `WatchHub` eliminating `kine.sock`, and
 `/v1/ws` carrying raw ZAP frames in RFC 6455 `BinaryMessage` packets at the
@@ -87,6 +95,50 @@ Pure-PQ TLS 1.3 profile defined in
   Unix Domain Sockets (UDS) per
   [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md) §6 with
   the exact same `[be32 len][ZAP\0 v2]` binary framing.
+
+#### 1.1 Canonical `zap://` URI Scheme, Default Port `:9999`, and Zero Scheme Soup
+
+1. **Single Scheme (`zap://`) — Fail-Closed Pure-PQ by Default**:
+   - **`zap://`** is the **sole** networked ZAP URI scheme across the Hanzo,
+     Lux, and Zoo ecosystems.
+   - `zap://` defaults **unconditionally** to Pure Native Binary PQ ZAP
+     (`0x82`/`0x83`/`0x84`, `NextProtos: nil`) over Strict Pure-PQ TLS 1.3
+     (`ML-KEM-1024` + FIPS 204 `ML-DSA-65`). Connections MUST fail closed on
+     any plaintext, classical TLS, or hybrid KEM peer; there is zero plaintext
+     mode and zero classical fallback.
+   - **Zero Scheme Soup**: Variant schemes including `zap+pq://`,
+     `zap+purepq://`, `zap+native+pq://`, `zaps://`, and `zap+tls://` are
+     **MUST NOT / FORBIDDEN**. Every networked ZAP endpoint is simply `zap://`
+     (local same-host sockets MAY use `zap+unix://` solely to name a filesystem
+     UDS path).
+2. **Single Default Port (`:9999`) — Portless Service URLs**:
+   - TCP port **`:9999`** is the single canonical default port for **`zap://`**
+     (just as `https://` defaults to `:443`). Any `zap://<host>` URI without an
+     explicit port MUST resolve to `<host>:9999`, and every first-party ZAP
+     service listener MUST bind `:9999` by default.
+   - Legacy per-service port sprawl (`:9653`, `:9651`, `:9996`, `:18901`,
+     `:4222`, `:8222`) is retired from service URLs; canonical internal `.zt`
+     URLs carry **zero port numbers**:
+
+| Service | Canonical Portless URL | Default Wire & Port | Replaced Legacy Surface |
+| :--- | :--- | :--- | :--- |
+| Cloud Control Plane | **`zap://cloud.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `:9653`, plaintext HTTP |
+| Object Storage (S3) | **`zap://s3.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `zap+pq://s3.zt:18901`, plaintext S3 HTTP |
+| SQL | **`zap://sql.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `:9651`, plaintext `:5432` |
+| Key-Value (KV) | **`zap://kv.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `:9653`, plaintext RESP `:6379` |
+| Datastore (OLAP) | **`zap://datastore.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `zap+pq://datastore-zap.zt:9996`, plaintext HTTP |
+| Native PubSub / Streams | **`zap://pubsub.zt`** | Pure-PQ ZAP (`0x82`–`0x84` / `ZAP1` `310..=315`, `:9999`) | `nats://`, `nats-route://`, plaintext `:8222` |
+| Federated `.zt` DNS | **`zap://dns.zt`** | Pure-PQ ZAP (`0x56` / `0x82`–`0x84`, `:9999`) + split-DNS `~zt` | Public DNS leakage, static hosts |
+| Git / Factory | **`zap://git.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `git.zt:9653`, plaintext Git RPC |
+| Distributed Data Service | **`zap://dds.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | Legacy RPC / custom TCP |
+| MPC Custody & Signing | **`zap://mpc.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | `:9653` / `:9801` / `:9802` |
+| Chain RPC & Consensus | **`zap://chain.zt`** | Pure-PQ ZAP (`0x82`–`0x84`, `:9999`) | Legacy HTTP/gRPC chain ports |
+
+3. **Native PubSub Over Pure-PQ ZAP**: PubSub and streaming messaging run
+   natively over Pure-PQ ZAP at **`zap://pubsub.zt`** (default `:9999`, backed
+   by ZapDB `0x05` per [HIP-1516](./hip-1516-unified-cross-architecture-zapdb-storage-engine.md)).
+   Legacy `nats://`, `nats-route://`, and plaintext `:8222` monitoring
+   endpoints are **MUST NOT / FORBIDDEN**.
 
 ### 2. Wire Frame Layout (`[be32 len][ZAP\0 v2]`)
 
@@ -267,12 +319,13 @@ All 22 canonical Hanzo subsystems converge on Pure Native Binary PQ ZAP and
 
 | Subsystem | Canonical Wire | Eliminated Legacy Wire(s) |
 | :--- | :--- | :--- |
-| `node`, `vm`, `k3s` | `:9182` Pure-PQ ZAP (`0x39`–`0x3D`, `0x40`–`0x45`, `0x55`–`0x56`, `0x82`–`0x84`) + in-process `storage.Interface` / `WatchHub` | `gRPC`, `ttrpc`, `kine.sock`, `ZooKeeper`, `NuRaft` |
-| `datastore`, `sql`, `orm`, `kv`, `s3`, `base` | `:9653` / `:9182` / UDS Pure-PQ ZAP (`0x82`–`0x84`) | `gRPC`, `ZooKeeper`, `NuRaft`, `zap-proto.io/http` |
-| `cloud`, `ai`, `engine`, `git`, `iam`, `tasks`, `mcp`, `zip` | `:9653` / UDS Pure-PQ ZAP (`0x82`–`0x84`, `NextProtos: nil`) + `/v1/ws` (`BinaryMessage`) | `gRPC`, `zap-proto.io/http`, `zap-stream/1`, UTF-8 SSE |
-| `ingress`, `dmz`, `gateway` | Public TLS edge (`/v1/ws` `BinaryMessage` + REST) → internal Pure-PQ ZAP (`0x82`–`0x84`, `NextProtos: nil`) | `gRPC`, `zap-proto.io/http`, `zap-stream/1`, UTF-8 SSE |
-| `cli` | `.zt` Pure-PQ ZAP (`0x82`–`0x84`) + `/v1/ws` (`BinaryMessage`) | `gRPC`, UTF-8 SSE |
-| `dns` | `:9182` Pure-PQ ZAP (`0x56` `plugin/rnszt`) + standard DNS (`:53`) | Static hosts / external control-plane RPCs |
+| `node`, `vm`, `k3s`, `chain` | `zap://chain.zt` (`:9999`) & `:9182` Pure-PQ ZAP (`0x39`–`0x3D`, `0x40`–`0x45`, `0x55`–`0x56`, `0x82`–`0x84`) + in-process `storage.Interface` / `WatchHub` | `gRPC`, `ttrpc`, `kine.sock`, `ZooKeeper`, `NuRaft` |
+| `datastore`, `sql`, `orm`, `kv`, `s3`, `base`, `dds` | `zap://{datastore,sql,kv,s3,dds}.zt` (default `:9999`) / `:9182` / UDS Pure-PQ ZAP (`0x82`–`0x84`) | `gRPC`, `ZooKeeper`, `NuRaft`, `zap-proto.io/http`, `zap+pq://` |
+| `pubsub` | `zap://pubsub.zt` (default `:9999`, `0x82`–`0x84` & ZapDB `0x05` `310..=315`) | `nats://`, `nats-route://`, plaintext `:8222` |
+| `cloud`, `ai`, `engine`, `git`, `iam`, `mpc`, `tasks`, `mcp`, `zip` | `zap://{cloud,git,iam,mpc}.zt` (default `:9999`) / UDS Pure-PQ ZAP (`0x82`–`0x84`, `NextProtos: nil`) + `/v1/ws` (`BinaryMessage`) | `gRPC`, `zap-proto.io/http`, `zap-stream/1`, UTF-8 SSE, `:9653` |
+| `ingress`, `dmz`, `gateway` | Public TLS edge (`/v1/ws` `BinaryMessage` + REST) → internal `zap://<svc>.zt` (`:9999`, `0x82`–`0x84`, `NextProtos: nil`) | `gRPC`, `zap-proto.io/http`, `zap-stream/1`, UTF-8 SSE |
+| `cli` | Portless `.zt` `zap://` (`:9999`, `0x82`–`0x84`) + `/v1/ws` (`BinaryMessage`) | `gRPC`, UTF-8 SSE, `zap+pq://` |
+| `dns` | `zap://dns.zt` (default `:9999`) + `:9182` Pure-PQ ZAP (`0x56` `plugin/rnszt`) + global `~zt` split-DNS (`hanzo-dns`) | Public DNS `.zt` leakage, static hosts / external control-plane RPCs |
 
 ## Rationale
 
@@ -300,10 +353,13 @@ All 22 canonical Hanzo subsystems converge on Pure Native Binary PQ ZAP and
 
 1. **Pre-Allocation Frame Size Enforcement**: Receivers MUST check `frame_len`
    against the configured hard cap before allocating buffers to prevent
-   single-packet memory exhaustion DoS on `:9182`, `:9653`, and `/v1/ws`.
-2. **Protocol & Cipher Downgrade Prevention**: Enforcing `NextProtos: nil` and
-   Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`/`ML-DSA-87`) prevents
-   cross-protocol confusion and classical downgrade attacks.
+   single-packet memory exhaustion DoS on `:9999`, `:9182`, and `/v1/ws`.
+2. **Protocol & Cipher Downgrade Prevention**: Making `zap://` unconditionally
+   fail-closed with `NextProtos: nil` and Strict Pure-PQ TLS 1.3
+   (`ML-KEM-1024` + `ML-DSA-65`/`ML-DSA-87`) — while banning `zap+pq://` /
+   `zap+purepq://` / `zap+native+pq://` scheme variants that imply an insecure
+   plaintext `zap://` default — prevents cross-protocol confusion, accidental
+   plaintext misconfiguration, and classical downgrade attacks.
 3. **Header Spoofing on `/v1/ws`**: Because external clients construct raw
    `0x82` binary frames on `/v1/ws`, `gateway` MUST strip all trusted identity
    keys (`x-org-id`, `x-user-id`, `x-user-email`, `x-user-isadmin`) from

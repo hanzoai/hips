@@ -7,7 +7,7 @@ category: Security
 status: Final
 implementation-go: shipped
 created: 2026-11-01
-updated: 2026-12-30
+updated: 2026-12-31
 requires: HIP-0005, HIP-0119, HIP-0122, HIP-0134
 ---
 
@@ -100,9 +100,11 @@ Per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-worklo
 ### 3. ZAP Wire & zip Integration
 
 Hanzo CA MUST expose its service interface via `zip.App` ([HIP-0122](./hip-0122-zip-zap-native-application-server.md)):
-- **Primary Transport**: Pure Native Binary PQ ZAP (`0x82` `OpRequest`, `0x83`
-  `OpResponse`, `0x84` `StreamFrame`, `NextProtos: nil`) over TCP (`:9653` /
-  multiplexed `:9182`) and Unix sockets ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
+- **Primary Transport**: Pure Native Binary PQ ZAP (`zap://`, `0x82`
+  `OpRequest`, `0x83` `OpResponse`, `0x84` `StreamFrame`, `NextProtos: nil`,
+  fail-closed `ML-KEM-1024` + `ML-DSA-65`, zero `zap+pq://` scheme soup) over
+  default TCP port **`:9999`** (and multiplexed `:9182`) and Unix sockets
+  ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
 - **Edge Transport**: HTTP/JSON via fasthttp on `:8080` and native Binary
   WebSocket at `/v1/ws` when explicitly enabled at the edge.
 - **Agent Door**: Native Model Context Protocol (MCP) tool door at `/mcp` and
@@ -189,7 +191,7 @@ for cluster workloads):
   exclusively over **Pure Native Binary PQ ZAP** (`0x82` `OpRequest`, `0x83`
   `OpResponse`, `0x84` `StreamFrame` per [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
 - Nodes hot-swap rotated keypairs and chains atomically in memory without
-  terminating active `:9182` or `:9653` multiplexed ZAP connections.
+  terminating active `:9999` or `:9182` multiplexed ZAP connections.
 
 #### 5.4 Permissionless RNS Peer Isolation
 

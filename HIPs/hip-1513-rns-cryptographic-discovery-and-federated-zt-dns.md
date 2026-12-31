@@ -8,7 +8,7 @@ status: Final
 implementation-go: shipped
 implementation-rust: shipped
 created: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 requires: HIP-0005, HIP-0049, HIP-0120, HIP-0134, HIP-1341, HIP-1512
 ---
 
@@ -28,13 +28,20 @@ transports: LAN multicast (`224.0.0.252:9185`), mDNS (`_hanzo-zap._tcp.local`),
 Pure-PQ ZAP `:9182` gossip (`0x55`), and `hanzo-dns` `plugin/rnszt` resolution
 queries (`0x56`).
 
-`hanzo-dns` (`plugin/rnszt`) projects verified route state into four federated
-Zero-Trust zones — `*.hanzo.zt`, `*.lux.zt`, `*.zoo.zt`, and permissionless
-`<dest_hash>.rns.zt` — with stale-while-revalidate caching and strict
-organization CA isolation. Internal OCI pulls (`git.zt:9653`), CLI short-lived
-IAM SSH certificate issuance (`iam.zt:9653`), and DMZ control-plane bootstrap
-(`cloud.zt:9653`) resolve locally over `.zt` with zero public DNS or Cloudflare
-hairpinning.
+`hanzo-dns` (`plugin/rnszt`, reachable at **`zap://dns.zt`**) projects verified
+route state into four federated Zero-Trust zones — `*.hanzo.zt`, `*.lux.zt`,
+`*.zoo.zt`, and permissionless `<dest_hash>.rns.zt` — with global `.zt`
+Zero-Trust split-DNS (`~zt` → `hanzo-dns` / `zap://dns.zt`, zero public DNS
+leakage), stale-while-revalidate caching, and strict organization CA isolation.
+Because the single canonical **`zap://`** scheme defaults unconditionally to
+Pure Native Binary PQ ZAP (`0x82`/`0x83`/`0x84`, `NextProtos: nil`, TLS 1.3
+`ML-KEM-1024` + FIPS 204 `ML-DSA-65`) on default port **`:9999`**
+([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)), all
+internal service URLs carry **zero port numbers** and resolve locally over
+`.zt` with zero public DNS or CDN hairpinning: `zap://cloud.zt`, `zap://s3.zt`,
+`zap://sql.zt`, `zap://kv.zt`, `zap://datastore.zt`, `zap://pubsub.zt`,
+`zap://dns.zt`, `zap://git.zt`, `zap://dds.zt`, `zap://mpc.zt`,
+`zap://chain.zt`, and `zap://iam.zt`.
 
 ## Motivation
 
@@ -191,11 +198,36 @@ federated names directly from `RnsRouteTable` over Pure-PQ ZAP opcode `0x56`:
 | **`*.zoo.zt`** | Verified against Zoo `ML-DSA-87` Root CA (`permitted;DNS:.zoo.zt`) | `A`, `AAAA`, `SRV`, `TXT` (`dest=<hex32>`) |
 | **`<dest_hash>.rns.zt`** | Verified strictly by `DestHash == SHA-256(ML-DSA-65 pubkey)[..16]` (zero org CA trust) | `A`, `AAAA`, `SRV`, `TXT` (`dest=<hex32>`) |
 
-Short alias resolution (e.g., `git.zt`, `iam.zt`, `cloud.zt`) maps deterministically
-within the local node's configured home organization zone (e.g., `hanzo.zt`)
-without ever crossing brand boundaries.
+Short alias resolution (e.g., `cloud.zt`, `s3.zt`, `sql.zt`, `kv.zt`,
+`datastore.zt`, `pubsub.zt`, `dns.zt`, `git.zt`, `dds.zt`, `mpc.zt`,
+`chain.zt`, `iam.zt`) maps deterministically within the local node's configured
+home organization zone (e.g., `hanzo.zt`) without ever crossing brand
+boundaries.
 
-#### 4.2 Stale-While-Revalidate (SWR) Caching
+#### 4.2 Global `.zt` Zero-Trust Split-DNS (`~zt` → `hanzo-dns` / `zap://dns.zt`)
+
+Every cluster node, microVM, container namespace, and enrolled workstation MUST
+enforce global `.zt` split-DNS so `.zt` queries route exclusively to
+`hanzo-dns` (`zap://dns.zt`) and NEVER leak to public recursive resolvers:
+
+1. **Routing Domain `~zt`**: OS and container stub resolvers (e.g.,
+   `systemd-resolved` `Domains=~zt`, macOS `/etc/resolver/zt`, Kubernetes
+   CoreDNS/NodeLocalDNS `zt` server block) MUST pin the `~zt` routing-only
+   domain strictly to `hanzo-dns` (local stub or `zap://dns.zt` over Pure-PQ
+   ZAP `:9999` / `:9182` `0x56`).
+2. **Zero Public DNS Leakage**: Resolvers MUST fail closed (`NXDOMAIN` /
+   `SERVFAIL`) if `hanzo-dns` cannot answer a `.zt` query; forwarding any
+   `*.zt` query to public DNS upstreams (`1.1.1.1`, `8.8.8.8`, ISP resolvers,
+   or public DoH/DoT endpoints) is **MUST NOT / FORBIDDEN**.
+3. **Portless `zap://<svc>.zt` Resolution**: Combined with
+   [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §1.1
+   (default port `:9999`, single scheme `zap://`), every service resolves cleanly
+   without embedded port numbers (`zap://cloud.zt`, `zap://s3.zt`,
+   `zap://sql.zt`, `zap://kv.zt`, `zap://datastore.zt`, `zap://pubsub.zt`,
+   `zap://dns.zt`, `zap://git.zt`, `zap://dds.zt`, `zap://mpc.zt`,
+   `zap://chain.zt`).
+
+#### 4.3 Stale-While-Revalidate (SWR) Caching
 
 To guarantee sub-millisecond local DNS resolution and resilience during
 transient peer churn, `plugin/rnszt` MUST implement stale-while-revalidate
@@ -217,16 +249,19 @@ Internal cluster infrastructure, developer CLIs, and DMZ nodes MUST bootstrap
 and operate autonomously using `.zt` cryptographic discovery without ever
 hairpinning through public DNS resolvers, external CDNs, or Cloudflare proxies.
 
-Canonical internal `.zt` bootstrap services (resolved via `hanzo-dns`
-`plugin/rnszt` and dialed over Pure-PQ ZAP `0x82`/`0x83`/`0x84`):
+Canonical internal `.zt` bootstrap and core services (resolved via `hanzo-dns`
+`~zt` split-DNS / `zap://dns.zt` and dialed over portless `zap://` Pure-PQ ZAP
+`0x82`/`0x83`/`0x84`, default port `:9999`, `NextProtos: nil`, `ML-KEM-1024` +
+`ML-DSA-65`, zero `zap+pq://` scheme soup):
 
-| Bootstrap Function | Canonical `.zt` Endpoint | Org-Qualified Equivalent | Normative Requirement |
+| Bootstrap / Core Function | Canonical Portless URL | Org-Qualified Equivalent | Normative Requirement |
 | :--- | :--- | :--- | :--- |
-| **Internal OCI & Git Pulls** | **`git.zt:9653`** | `git.<org>.zt:9653` | Cluster runtimes, `k3s` image pulls, and BuildKit runners pull OCI layers and Git repositories directly over `.zt` Pure-PQ ZAP without traversing public internet edges. |
-| **CLI IAM SSH Certificates** | **`iam.zt:9653`** | `iam.<org>.zt:9653` | `hanzo` CLI mints short-lived IAM SSH certificates and workload tokens directly over `.zt` Pure-PQ ZAP with zero public proxy dependency. |
-| **DMZ & Node Bootstrap** | **`cloud.zt:9653`** | `cloud.<org>.zt:9653` | DMZ relays and joining cluster nodes fetch bootstrap manifests, policy bundles, and CA endpoints directly over `.zt` Pure-PQ ZAP. |
+| **Internal OCI & Git Pulls** | **`zap://git.zt`** | `zap://git.<org>.zt` | Cluster runtimes, `k3s` image pulls, and BuildKit runners pull OCI layers and Git repositories directly over `.zt` Pure-PQ ZAP (`:9999`) without traversing public internet edges. |
+| **CLI IAM SSH Certificates** | **`zap://iam.zt`** | `zap://iam.<org>.zt` | `hanzo` CLI mints short-lived IAM SSH certificates and workload tokens directly over `.zt` Pure-PQ ZAP (`:9999`) with zero public proxy dependency. |
+| **DMZ & Node Bootstrap** | **`zap://cloud.zt`** | `zap://cloud.<org>.zt` | DMZ relays and joining cluster nodes fetch bootstrap manifests, policy bundles, and CA endpoints directly over `.zt` Pure-PQ ZAP (`:9999`). |
+| **Data, PubSub, DNS, MPC & Chain Plane** | **`zap://{s3,sql,kv,datastore,pubsub,dns,dds,mpc,chain}.zt`** | `zap://<svc>.<org>.zt` | All storage, native PubSub (zero `nats://`/`nats-route://`/`:8222`), split-DNS (`~zt` → `zap://dns.zt`), DDS, MPC, and Chain RPC endpoints resolve over `.zt` with zero port numbers and zero public DNS leakage. |
 
-**Partition Survival & Unified `hanzo link` SOCKS5 Mux Invariant**: Severing all public internet uplinks, public DNS root servers, and external CDN/proxy providers MUST NOT disrupt internal OCI image pulls (`git.zt:9653`), CLI SSH certificate issuance (`iam.zt:9653`), DMZ bootstrap (`cloud.zt:9653`), or `.zt` name resolution across connected LAN or mesh segments. Operator and developer workstations reach `.zt` services (`git@git.hanzo.zt`, internal RPCs, and mesh hosts) through the **unified single-tunnel `hanzo link` ZT SOCKS5 mux** ([HIP-0054](./hip-0054-zero-trust-architecture-standard.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) rather than per-service port forwards or legacy VPNs.
+**Partition Survival & Unified `hanzo link` SOCKS5 Mux Invariant**: Severing all public internet uplinks, public DNS root servers, and external CDN/proxy providers MUST NOT disrupt internal OCI image pulls (`zap://git.zt`), CLI SSH certificate issuance (`zap://iam.zt`), DMZ bootstrap (`zap://cloud.zt`), or `.zt` split-DNS resolution (`~zt` → `hanzo-dns` / `zap://dns.zt`) across connected LAN or mesh segments. Operator and developer workstations reach `.zt` services (`git@git.hanzo.zt`, internal `zap://<svc>.zt` RPCs, and mesh hosts) through the **unified single-tunnel `hanzo link` ZT SOCKS5 mux** ([HIP-0054](./hip-0054-zero-trust-architecture-standard.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) rather than per-service port forwards or legacy VPNs.
 
 ## Rationale
 
