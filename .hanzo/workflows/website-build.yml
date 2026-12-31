@@ -2,27 +2,27 @@ name: website build
 
 on:
   pull_request:
-    paths: ['HIPs/**', 'docs/**', 'reading-paths.json', 'app-catalog.json', 'vocabulary.json', '.hanzo/workflows/website-build.yml']
+    paths: ["HIPs/**", "docs/**", "reading-paths.json", "app-catalog.json", "vocabulary.json", ".hanzo/workflows/website-build.yml"]
   workflow_dispatch:
 
 jobs:
   website-build:
-    runs-on: linux-amd64
+    runs-on: [linux-amd64]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - uses: oven-sh/setup-bun@v2
       - name: Validate static export before deployment
         run: |
           set -euo pipefail
-          corepack enable
           cd docs
-          pnpm install --frozen-lockfile
-          pnpm build
+          bun install
+          bun ../scripts/sync-papers.mjs
+          bunx hanzo-mdx
+          bun scripts/generate-search-index.mjs
+          TURBOPACK=0 bunx next build
           test -f out/index.html
-          grep -Fq 'Everything works together' out/index.html
-          count=$(node -p "require('../app-catalog.json').apps.length")
+          grep -Fq "Everything works together" out/index.html
+          count=$(jq -r ".apps | length" ../app-catalog.json)
           test "$count" -gt 0
           grep -Eq ">${count}(<!-- -->)? applications[.]" out/index.html
