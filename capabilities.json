@@ -8312,9 +8312,9 @@
     }
   },
   "coverage_metrics": {
-    "total_hips": 417,
+    "total_hips": 420,
     "hips_by_status": {
-      "Draft": 145,
+      "Draft": 148,
       "Final": 255,
       "Living": 17
     },
