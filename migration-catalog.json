@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "source": {
     "path": "app-catalog.json",
-    "digest": "sha256:d728dde678e34d8a51b30e3ec007911ab4f51d77611dfa74442808de62060ef1"
+    "digest": "sha256:29d1b40b8fde0535efd0ba448a9630ef989d6909eb7824a7cb1cf99d38449dd1"
   },
   "policy": "Compatibility aliases preserve existing IDs and routes. They are not evidence of a completed catalog migration.",
   "records": [
