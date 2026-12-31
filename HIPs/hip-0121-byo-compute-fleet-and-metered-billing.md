@@ -260,7 +260,7 @@ every billable unit is guarded by an insert-once-wins lease:
 
 | Surface | Audience | Scope | Backing |
 |---|---|---|---|
-| **console.hanzo.ai** | Any org (self-service) | Its OWN fleet, usage, schedules, billing | `/v1/clusters` + `/vm/v1/machines`, org-scoped |
+| **platform.hanzo.ai** | Any org (self-service) | Its OWN fleet, usage, schedules, billing | `/v1/clusters` + `/vm/v1/machines`, org-scoped |
 | **admin.hanzo.ai** | SuperAdmin (`owner == "admin"`) | ALL orgs' fleets + usage + revenue, one board | `/v1/admin/*` cross-tenant aggregates |
 
 Per the SuperAdmin standard: the unified all-org overview is gated on membership

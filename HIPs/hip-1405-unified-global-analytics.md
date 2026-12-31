@@ -327,7 +327,7 @@ All Hanzo surfaces and autonomous bots MUST consume metrics exclusively through 
 - **Product Surfaces**:
   - **Admin** (`admin.hanzo.ai`): Fleet-wide `global` overview across all 20 domains, org drill-downs, reconciliation health, and real-time operational SSE streams.
   - **Cloud** (`cloud.hanzo.ai`): Org-scoped `cloud`, `compute`, `storage`, `networking`, `ai`, and `commerce` usage and billing overview.
-  - **Console** (`console.hanzo.ai`): Developer-focused `ai`, `enso`, `kai`, `developer`, `bots`, and `sandboxes` telemetry and cost analytics.
+  - **Platform Console** (`platform.hanzo.ai`): Developer-focused `ai`, `enso`, `kai`, `developer`, `bots`, and `sandboxes` telemetry and cost analytics.
   - **Insights** (`insights.hanzo.ai`): Deep `product`, `marketing`, `infrastructure`, and `event.*` funnel/cohort/SLO exploration.
   - **Commerce** (`commerce.hanzo.ai`): Merchant `commerce`, `finance`, `sales`, and `product_performance` views.
   - **Science** (`science.hanzo.ai`): `research`, `compute`, `ai`, and `bots` experimental yield and cost analytics.

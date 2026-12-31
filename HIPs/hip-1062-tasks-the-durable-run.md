@@ -136,7 +136,7 @@ here because it decides the ROUTING rather than the code. The studio reads
 arrangement `task` and `meet` use — a static host and a cross-origin API —
 would send no credential at all. So the host is split at the edge instead: the
 bundle from its own pods, `/v1/workflow` to cloud, which is the shape
-`console.hanzo.ai` already runs. The browser sees one origin, and nothing about
+`platform.hanzo.ai` already runs. The browser sees one origin, and nothing about
 the requests cloud receives changes.
 
 That split carves ONE prefix, measured against the built bundle rather than

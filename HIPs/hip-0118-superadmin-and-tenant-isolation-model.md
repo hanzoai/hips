@@ -86,7 +86,7 @@ membership or an explicitly scoped workload grant. Reject unresolved scope.
 
 | Scope | Predicate | Means | Surface | Who |
 |-------|-----------|-------|---------|-----|
-| **Org admin** | `isAdmin == true` (per-user, in that user's own org) | "admin OF YOUR OWN org" — manage your org's users, apps, and sub-orgs | `console.hanzo.ai` (self-service) | Every self-service customer. The 99% path. |
+| **Org admin** | `isAdmin == true` (per-user, in that user's own org) | "admin OF YOUR OWN org" — manage your org's users, apps, and sub-orgs | `platform.hanzo.ai` (self-service) | Every self-service customer. The 99% path. |
 | **SuperAdmin** | Verified active person account owned by the reserved org (§3) | Hanzo **platform** sudo — the only cross-tenant scope | `admin.hanzo.ai` + every raw admin surface | A small, named, separately-provisioned set. |
 
 The two are **orthogonal**, and conflating them is a defect:
@@ -149,21 +149,21 @@ identity (e.g. the seeded `z@hanzo.ai`, an org admin) and a separate SuperAdmin 
 in `admin`. This dual identity is a feature — routine work carries only tenant scope;
 platform scope is a deliberate, separate login.
 
-### 6. Surfaces — `admin.hanzo.ai` vs `console.hanzo.ai`
+### 6. Surfaces — `admin.hanzo.ai` vs `platform.hanzo.ai`
 
 Two surfaces, one predicate deciding between them:
 
 - **`admin.hanzo.ai` and every raw admin surface** — the platform-operator surfaces:
-  `platform.hanzo.ai`, studio, commerce-admin, the raw KMS admin UI, the IAM management
+  studio, commerce-admin, the raw KMS admin UI, the IAM management
   UI. These are admitted to **SuperAdmin only**, gated by the admin-guard ForwardAuth
   middleware (§7) in front of `hanzoai/ingress` (HIP-0068). No raw admin surface is
   ever exposed without the gate.
-- **`console.hanzo.ai`** — the unified client surface for *everyone*: org admins and
+- **`platform.hanzo.ai`** — the unified canonical cloud console for *everyone*: org admins and
   ordinary members alike, each scoped to their own org. This is where self-service
-  lives.
+  lives (retired `console.hanzo.ai` redirects 301 here).
 
 The routing rule is total and dead-end-free: an authenticated identity that is **not**
-a SuperAdmin is sent to `console.hanzo.ai`, never shown a `403` wall on a raw admin
+a SuperAdmin is sent to `platform.hanzo.ai`, never shown a `403` wall on a raw admin
 surface (browser clients). Only a non-browser API caller receives a status code
 (`403`/`401`) instead of a redirect, so automation gets a clean signal. An anonymous
 browser is sent to interactive IAM PKCE login (HIP-0111), not to a dead end.

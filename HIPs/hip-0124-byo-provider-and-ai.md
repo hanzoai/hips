@@ -18,7 +18,7 @@ requires: HIP-0004, HIP-0018, HIP-0121, HIP-0123
 This HIP specifies the customer-facing composition of the Hanzo cloud:
 a customer **brings their own cloud provider**, **brings their own AI
 models and keys**, and sees **one dashboard with one metered usage
-ledger** at `console.hanzo.ai`. It defines no new machinery — each leg
+ledger** at `platform.hanzo.ai`. It defines no new machinery — each leg
 is an existing HIP, referenced not duplicated:
 
 1. **BYO provider** — attach compute (HIP-0121), scale it elastically
@@ -26,7 +26,7 @@ is an existing HIP, referenced not duplicated:
 2. **BYO AI** — connect any model provider and key through the ONE
    unified AI provider interface, the gateway (HIP-0004).
 3. **One console** — per-model and per-product metered usage, credit
-   drawdown, and balance-floor gating in `console.hanzo.ai`
+   drawdown, and balance-floor gating in `platform.hanzo.ai`
    (HIP-0018 billing; HIP-0118 for the SuperAdmin
    cross-tenant board).
 
@@ -62,7 +62,7 @@ an attribute of the usage record, never a separate code path.
 
 ### Leg 3 — One dashboard, one usage ledger
 
-`console.hanzo.ai` is the single self-service pane (per-org); its
+`platform.hanzo.ai` is the single self-service pane (per-org); its
 admin sibling is the SuperAdmin-gated cross-tenant board (HIP-0118).
 Verified live this cycle:
 

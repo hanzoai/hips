@@ -13,7 +13,7 @@ requires: HIP-0026, HIP-0027
 
 ## Abstract
 
-Hanzo Console is the administrative dashboard for Hanzo platform operators, serving production traffic at **console.hanzo.ai**. It provides a unified interface for managing organizations, users, projects, API keys, quotas, billing oversight, and infrastructure health across the entire Hanzo ecosystem.
+Hanzo Platform Console is the administrative dashboard for Hanzo platform operators and org admins, serving production traffic at **platform.hanzo.ai**. It provides a unified interface for managing organizations, users, projects, API keys, quotas, billing oversight, and infrastructure health across the entire Hanzo ecosystem.
 
 Console is a clean-room implementation on `@hanzo/gui` over the unified `/v1`
 backend, with multi-organization administration, IAM integration (HIP-26), KMS
@@ -43,8 +43,8 @@ org is the only way to sign one in.
 | Host | Source | Audience | Gate |
 |---|---|---|---|
 | admin.hanzo.ai | hanzoai/admin | Hanzo staff: the company across every org, and the fleet (HIP-1320) | SuperAdmin |
-| console.hanzo.ai | hanzoai/console | Hanzo staff: every module | SuperAdmin |
-| platform.hanzo.ai | hanzoai/console, platform shell | customers | any account |
+| platform.hanzo.ai | hanzoai/platform (sole canonical cloud console) | customers (org-scoped) and SuperAdmin modules | any account / SuperAdmin |
+| console.hanzo.ai | retired — 301 redirect to `platform.hanzo.ai` | none (legacy host) | 301 redirect |
 
 The target is one console, minimal by default. It lives in hanzoai/platform, takes
 platform's design (one product root and a short rail), and exposes little until an
@@ -168,7 +168,7 @@ This is simpler than fine-grained RBAC (which Hanzo IAM supports but Console doe
 Console does not own data. It is a management proxy that delegates to specialized services:
 
 ```
-Console (console.hanzo.ai)
+Platform Console (platform.hanzo.ai)
     |
     |-- IAM (hanzo.id, HIP-26)
     |     |-- Organization CRUD
@@ -315,7 +315,7 @@ Monitored services:
 | KMS | `https://api.hanzo.ai/v1/kms/healthz` | `{"status": "ok"}` |
 | LLM Gateway | `https://llm.hanzo.ai/health` | `{"status": "ok"}` |
 | Cloud | `https://cloud.hanzo.ai/healthz` | `{"status": "ok"}` |
-| Console | `https://console.hanzo.ai/healthz` | `{"status": "ok"}` |
+| Platform Console | `https://platform.hanzo.ai/healthz` | `{"status": "ok"}` |
 
 ### Billing Oversight
 
@@ -379,7 +379,7 @@ Per-organization configuration managed through Console:
                   | (TLS termination) |
                   +---------+---------+
                             |
-                  console.hanzo.ai
+                  platform.hanzo.ai
                             |
               +-------------+-------------+
               |    Hanzo Console           |
@@ -482,10 +482,10 @@ If `HANZO_INIT_USER_EMAIL` matches an existing user (even one created through a 
 Console uses NextAuth.js with a custom IAM provider:
 
 ```
-1. User visits console.hanzo.ai
+1. User visits platform.hanzo.ai
 2. NextAuth redirects to hanzo.id/oauth/authorize
-   ?client_id=hanzo-console-client-id
-   &redirect_uri=console.hanzo.ai/api/auth/callback/hanzo-iam
+   ?client_id=hanzo-platform-client-id
+   &redirect_uri=platform.hanzo.ai/callback
    &scope=openid profile email
 3. User authenticates at hanzo.id
 4. IAM redirects back with authorization code

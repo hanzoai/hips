@@ -168,8 +168,7 @@ spec:
 | `zoo.id` | Hanzo IAM | 8000 | hanzo-k8s |
 | `pars.id` | Hanzo IAM | 8000 | hanzo-k8s |
 | `kms.hanzo.ai` | KMS (Hanzo KMS) | 8080 | hanzo-k8s |
-| `platform.hanzo.ai` | Platform (Dokploy) | 3000 | hanzo-k8s |
-| `console.hanzo.ai` | Console | 3001 | hanzo-k8s |
+| `platform.hanzo.ai` | Platform Console (canonical; `console.hanzo.ai` retired → 301) | 3000 | hanzo-k8s |
 | `cloud.hanzo.ai` | Cloud | 3002 | hanzo-k8s |
 | `hanzo.app` | Main App | 3000 | hanzo-k8s |
 | `api.lux.network` | Lux Gateway (KrakenD) | 8080 | lux-k8s |
