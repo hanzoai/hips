@@ -173,7 +173,7 @@ Candidate residual structures to formalize and benchmark include:
 - Residual geometry localized around Cayley–Dickson zero-divisor subvarieties ($\dim \ge 16$); and
 - Witness composition and functorial transport under morphisms $f: L_1 \to L_2$.
 
-**Empirical Utility Obligation:** Preserving non-scalarized residual geometry MUST NOT be assumed superior to conventional embeddings or compressed residuals. Every candidate residual geometry MUST be benchmarked directly against scalarized, vector, and conventional neural baselines under `ResidualBench` Arms A–F ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4.3) at matched compute and memory budgets.
+**Empirical Utility Obligation:** Preserving non-scalarized residual geometry MUST NOT be assumed superior to conventional embeddings or compressed residuals. Every candidate residual geometry MUST be benchmarked directly against scalarized, vector, and conventional neural baselines under `ResidualBench` Arms A–F ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3.3) at matched compute and memory budgets.
 
 #### 1.5 Simplicial and Cubical Horn-Filling and Relative Lifting
 
@@ -248,7 +248,7 @@ Conforming `gen-rsi` / Mugen mathematical extensions MUST expose twelve typed, d
 | **07** | `refute` | `FormalStatement -> RefutationAttempt` | Search for finite counterexamples, contradictory derivations, or obstruction certificates (`OBS-01..08`). |
 | **08** | `bound` | `Construction -> ResourceBound` | Derive and verify asymptotic or concrete time, memory, proof-size, and numerical error bounds. |
 | **09** | `verify` | `Artifact -> KernelVerdict` | Execute independent proof-kernel checking (Agda/Lean/Rocq/SMT) in a clean-room sandbox with pinned versions. |
-| **10** | `benchmark` | `Candidate -> BenchReceipt` | Run sealed-holdout Hanzo Bench mathematical suites ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4) with matched-compute baselines. |
+| **10** | `benchmark` | `Candidate -> BenchReceipt` | Run sealed-holdout Hanzo Bench mathematical suites ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3) with matched-compute baselines. |
 | **11** | `compose` | `Vec<VerifiedPatch> -> GluedArtifact` | Attempt sheaf-like local-to-global assembly of verified partial witnesses, failing closed if descent is unproven. |
 | **12** | `distill` | `VerifiedCorpus -> TrainingBundle` | Package kernel-verified proofs, obstructions, and labeled failed attempts for canonical 16-bit BF16 curriculum training (§3.4). |
 
@@ -293,7 +293,7 @@ Open and internal mathematical obligations MUST be registered in a content-addre
 ```
 
 Registry lifecycle invariants:
-1. Any authorized human researcher or registered research agent MAY claim a `HornProblem`, attach signed partial local witnesses (`ML-DSA-65`, [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3.3), split sub-obligations, or submit an obstruction/refutation certificate.
+1. Any authorized human researcher or registered research agent MAY claim a `HornProblem`, attach signed partial local witnesses (`ML-DSA-65`, [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §2.3), split sub-obligations, or submit an obstruction/refutation certificate.
 2. Transition to `filled_verified` or `obstructed_verified` MUST occur ONLY after independent `verify` (§2.1) succeeds in a clean-room sandbox isolated from the proposer.
 3. No `private_staging` Zen 8 problem MAY transition to `public` without clearing the `/v1/zoo/editorial` publication gate ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)).
 
@@ -491,7 +491,7 @@ HIP-1518 defines fifteen bounded, falsifiable initial research campaigns. Each c
 | **06** | **Witt Structures** | Can Witt vectors and quadratic-form Witt groups provide algebraically sound lifting/grade bookkeeping across discrete-to-continuous semantic encodings? |
 | **07** | **Enriched Species** | Does enriching Joyal species over witness spaces add constructive coherence data or merely reorganize classical combinatorial structure? |
 | **08** | **Cubical Fillers** | For which finite horn families in `HornBench` can Cubical Agda construct explicit fillers with provable resource bounds? |
-| **09** | **Collective Descent** | Under what explicit overlap and cocycle conditions do distributed partial local witnesses glue globally ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3)? |
+| **09** | **Collective Descent** | Under what explicit overlap and cocycle conditions do distributed partial local witnesses glue globally ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §2)? |
 | **10** | **Filler Complexity** | What are the tight asymptotic time, memory, and proof-term size bounds for constructive horn filling across dimensions $n = 2, 3, 4$? |
 | **11** | **Reversible HMEM** | Can `WitnessedMemory` achieve zero-drift reversible encode/store/retrieve/reconstruct over structured knowledge bases at practical storage overhead? |
 | **12** | **Cross-Agent Lexicons** | Can two heterogeneous agents exchange concepts via witnessed geometric transport with lower semantic drift than prose or unstructured embeddings (`LexiconBench`)? |
@@ -510,7 +510,7 @@ Execution across Hanzo and Zoo organizes into eleven decoupled workstreams shari
 1. **Proofs**: `proofs.hanzo.ai`, canonical `proofs/` tree, Cubical Agda / Lean 4 / Rocq CI kernels, dependency graph ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md)).
 2. **RSI**: Twelve pure-Rust mathematical operators and Collective Horn Registry in `gen-rsi` / Mugen.
 3. **Satori**: Population engine $c=(A,E,D,W,P)$ and 10-objective Pareto selector with hard safety constraints.
-4. **Bench**: `HornBench`, `ResidualBench` (Arms A–F), `LexiconBench`, `EvolutionBench`, Semantic Reconstruction Benchmark ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §4).
+4. **Bench**: `HornBench`, `ResidualBench` (Arms A–F), `LexiconBench`, `EvolutionBench`, Semantic Reconstruction Benchmark ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §3).
 5. **HMEM**: Experimental `WitnessedMemory` backend and reversible memory diagnostic suite.
 6. **Zen**: Canonical 16-bit BF16 mathematical curriculum distillation and `weight_only` / `adaptive_zen8` evaluation.
 7. **Kai**: Six-state Acceptance Boundary policy integration with proof-kernel receipts and Nio guard composition.
