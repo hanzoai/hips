@@ -178,7 +178,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | Unified Cross-Platform Design System | Standards Track | Interface | Final | - | - | - |
 | [HIP-0506](./HIPs/hip-0506-hanzo-studio-agentic-creative-runtime.md) | Hanzo Studio — Agentic Multi-Modal Creative Runtime | Standards Track | Application | Final | - | - | - |
 | [HIP-0510](./HIPs/hip-0510-enso-learned-router.md) | Enso — The Router Family, Learned Per-Request Routin... | Standards Track | Core | Final | shipped | - | shipped |
-| [HIP-0511](./HIPs/hip-0511-model-families.md) | Model Families — Jin Predicts, Enso Routes, Kai Deci... | Informational | Core | Living | - | - | - |
+| [HIP-0511](./HIPs/hip-0511-model-families.md) | Model Families and Seven Research Programs — Satori,... | Informational | Core | Living | - | - | - |
 | [HIP-0512](./HIPs/hip-0512-experiment-the-evidence-plane.md) | Experiment — The Evidence Plane | Standards Track | Infrastructure | Final | partial | - | - |
 | [HIP-0516](./HIPs/hip-0516-translate.md) | Translate — One Endpoint, Two Tiers, Permissive Weights | Standards Track | Core | Final | shipped | - | - |
 | [HIP-0517](./HIPs/hip-0517-branch-naming.md) | Branch Naming — main is the Trunk, Everywhere | Process | Meta | Living | - | - | - |
@@ -768,7 +768,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 7 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
 | [HIP-0068](./HIPs/hip-0068-ingress-standard.md) | 7 | Ingress Standard |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | 7 | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K |
-| [HIP-0511](./HIPs/hip-0511-model-families.md) | 7 | Model Families — Jin Predicts, Enso Routes, Kai Decides, Zen Generates, Sekai Models the World |
+| [HIP-0511](./HIPs/hip-0511-model-families.md) | 7 | Model Families and Seven Research Programs — Satori, Zen 8, HMEM, Jin, Sekai, Enso, and Kai |
 | [HIP-1498](./HIPs/hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) | 7 | Zero-Raft Native hanzod Quasar HA and Hot-Swappable Bare-Metal hanzo-engine Supervision |
 | [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) | 7 | Git — Repository Hosting |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
