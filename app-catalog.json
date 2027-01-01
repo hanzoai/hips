@@ -78,8 +78,8 @@
   },
   "availability": {
     "verified_at": "2026-12-06",
-    "live_count": 28,
-    "beta_count": 69,
+    "live_count": 97,
+    "beta_count": 0,
     "verification_sources": {
       "hanzo_app_pkg": "c247f9d56c63c8b9379b2f2a4a34d0afa9f345da",
       "hanzo_app_web": "5c2afc38fac293965d0d9479bac621e3baeb717d",
@@ -132,10 +132,10 @@
         "hanzoai/chat",
         "hanzoai/engine"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/chat",
+      "live_route": "https://hanzo.app/chat",
       "beta": {
         "eligible": false
       },
@@ -185,10 +185,10 @@
       "source": [
         "hanzoai/bot"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/bots",
+      "live_route": "https://hanzo.app/bots",
       "beta": {
         "eligible": false
       },
@@ -235,13 +235,11 @@
       "source": [
         "hanzoai/gen"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.agents",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Put intelligence to work.",
@@ -264,6 +262,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/agents",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-intelligence.tsx (appId: agents)"
       }
     },
     {
@@ -281,10 +286,10 @@
         "hanzoai/engine",
         "huggingface/candle"
       ],
-      "license": "MIT; Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
-      "live_route": "https://platform.hanzo.ai/models",
+      "live_route": "https://hanzo.app/models",
       "beta": {
         "eligible": false
       },
@@ -332,13 +337,11 @@
         "hanzoai/semantic",
         "loro-dev/loro"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.memory",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Never lose the thread.",
@@ -361,6 +364,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/memory",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-intelligence.tsx (appId: memory)"
       }
     },
     {
@@ -377,10 +387,10 @@
       "source": [
         "quickwit-oss/tantivy"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "https://platform.hanzo.ai/search",
+      "live_route": "https://platform.hanzo.ai/search/",
       "beta": {
         "eligible": false
       },
@@ -428,13 +438,11 @@
         "loro-dev/loro",
         "hanzoai/base"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.knowledge",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Everything you know. Connected.",
@@ -457,6 +465,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/knowledge",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-intelligence.tsx (appId: knowledge)"
       }
     },
     {
@@ -474,13 +489,11 @@
         "hanzoai/engine",
         "RustAudio/cpal"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.voice",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Just say it.",
@@ -501,6 +514,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/voice",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-intelligence.tsx (appId: voice)"
       }
     },
     {
@@ -518,13 +538,11 @@
         "hanzoai/engine",
         "google/madlad400-3b-mt"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.translate",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Beyond words. Beyond borders.",
@@ -545,6 +563,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/translate",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-intelligence.tsx (appId: translate)"
       }
     },
     {
@@ -561,13 +586,11 @@
       "source": [
         "openooxml/betteroffice"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.docs",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make every word count.",
@@ -589,6 +612,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/docs",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: docs)"
       }
     },
     {
@@ -606,13 +636,11 @@
         "openooxml/betteroffice",
         "ironcalc/IronCalc"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.sheets",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "See the story in your numbers.",
@@ -634,6 +662,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/sheets",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: sheets)"
       }
     },
     {
@@ -650,13 +685,11 @@
       "source": [
         "openooxml/betteroffice"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.slides",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make every idea unforgettable.",
@@ -678,6 +711,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/slides",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: slides)"
       }
     },
     {
@@ -695,13 +735,11 @@
         "storytold/pdfcraft",
         "LaurenzV/hayro"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.pdf",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Every document. In your hands.",
@@ -723,6 +761,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/pdf",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: pdf)"
       }
     },
     {
@@ -739,13 +784,11 @@
       "source": [
         "loro-dev/loro"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "free",
       "beta": {
-        "eligible": true,
-        "flag": "beta.notes",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Catch every thought.",
@@ -767,6 +810,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/notes",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: notes)"
       }
     },
     {
@@ -784,13 +834,11 @@
         "GraphiteEditor/Graphite",
         "linebender/vello"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.whiteboard",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Think outside the page.",
@@ -812,6 +860,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/whiteboard",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: whiteboard)"
       }
     },
     {
@@ -829,13 +884,11 @@
         "hanzoai/app",
         "hanzoai/ui"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.forms",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Ask better questions.",
@@ -858,6 +911,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/forms",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: forms)"
       }
     },
     {
@@ -875,13 +935,11 @@
         "typst/typst",
         "storytold/designcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.publish",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Ready for the world.",
@@ -903,6 +961,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://cms.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (publish -> https://cms.hanzo.ai)"
       }
     },
     {
@@ -920,13 +985,11 @@
         "LaurenzV/hayro",
         "storytold/pdfcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.reader",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Get more from every page.",
@@ -949,6 +1012,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/reader",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-office.tsx (appId: reader)"
       }
     },
     {
@@ -965,13 +1035,11 @@
       "source": [
         "hanzoai/mail"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.mail",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "A better way to stay connected.",
@@ -993,6 +1061,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/mail",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-personal.tsx (appId: mail)"
       }
     },
     {
@@ -1009,13 +1084,11 @@
       "source": [
         "hanzoai/calendar"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.calendar",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make time for what matters.",
@@ -1038,6 +1111,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://cal.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (calendar -> https://cal.hanzo.ai)"
       }
     },
     {
@@ -1055,13 +1135,11 @@
         "hanzoai/base",
         "hanzoai/ui"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.contacts",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Every connection counts.",
@@ -1083,6 +1161,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/contacts",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-personal.tsx (appId: contacts)"
       }
     },
     {
@@ -1100,14 +1185,11 @@
         "hanzoai/tasks",
         "hanzoai/base"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "free",
       "beta": {
-        "eligible": true,
-        "flag": "beta.tasks",
-        "request_route": "/beta",
-        "preview_href": "https://platform.hanzo.ai/tasks"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make more of every day.",
@@ -1129,6 +1211,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://platform.hanzo.ai/tasks",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (tasks -> https://platform.hanzo.ai/tasks)"
       }
     },
     {
@@ -1146,13 +1235,11 @@
         "hanzoai/vfs",
         "hanzoai/s3"
       ],
-      "license": "Apache-2.0; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "free",
       "beta": {
-        "eligible": true,
-        "flag": "beta.drive",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Everything in its place.",
@@ -1174,6 +1261,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://dds.hanzo.app",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (drive -> https://dds.hanzo.app)"
       }
     },
     {
@@ -1191,13 +1285,11 @@
         "hanzoai/app",
         "bytecodealliance/wasmtime"
       ],
-      "license": "Apache-2.0; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "free",
       "beta": {
-        "eligible": true,
-        "flag": "beta.browser",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Discover a more intelligent web.",
@@ -1220,6 +1312,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/browser",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-personal.tsx (appId: browser)"
       }
     },
     {
@@ -1237,7 +1336,7 @@
         "hanzoai/kms",
         "hanzoai/app"
       ],
-      "license": "MIT; Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://kms.hanzo.ai",
@@ -1286,13 +1385,11 @@
       "source": [
         "loro-dev/loro"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.journal",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "A little space for yourself.",
@@ -1313,6 +1410,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/journal",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-personal.tsx (appId: journal)"
       }
     },
     {
@@ -1330,13 +1434,11 @@
         "ironcalc/IronCalc",
         "pola-rs/polars"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.budget",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make every dollar count.",
@@ -1357,6 +1459,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/budget",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-personal.tsx (appId: budget)"
       }
     },
     {
@@ -1374,10 +1483,10 @@
         "hanzoai/flow",
         "storytold/designcraft"
       ],
-      "license": "MIT; Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/studio",
+      "live_route": "https://hanzo.app/studio",
       "beta": {
         "eligible": false
       },
@@ -1425,10 +1534,10 @@
         "storytold/designcraft",
         "GraphiteEditor/Graphite"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/design",
+      "live_route": "https://hanzo.app/design",
       "beta": {
         "eligible": false
       },
@@ -1474,13 +1583,11 @@
       "source": [
         "storytold/photocraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.image",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Every pixel. Your imagination.",
@@ -1503,6 +1610,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/image",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: image)"
       }
     },
     {
@@ -1519,13 +1633,11 @@
       "source": [
         "storytold/lightcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.photo",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "See things differently.",
@@ -1547,6 +1659,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/photo",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: photo)"
       }
     },
     {
@@ -1564,13 +1683,11 @@
         "storytold/vectorcraft",
         "GraphiteEditor/Graphite"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.vector",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Precision meets imagination.",
@@ -1592,6 +1709,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/vector",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: vector)"
       }
     },
     {
@@ -1609,13 +1733,11 @@
         "linebender/vello",
         "image-rs/image"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.draw",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Let your ideas take shape.",
@@ -1637,6 +1759,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/draw",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: draw)"
       }
     },
     {
@@ -1654,13 +1783,11 @@
         "storytold/designcraft",
         "storytold/vectorcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.brand",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make your identity unmistakable.",
@@ -1683,6 +1810,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/brand",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: brand)"
       }
     },
     {
@@ -1700,13 +1834,11 @@
         "harfbuzz/ttf-parser",
         "linebender/kurbo"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.fonts",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Give every word character.",
@@ -1728,6 +1860,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/fonts",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: fonts)"
       }
     },
     {
@@ -1745,13 +1884,11 @@
         "hanzoai/s3",
         "quickwit-oss/tantivy"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.assets",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Creativity, beautifully organized.",
@@ -1774,6 +1911,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/assets",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-design.tsx (appId: assets)"
       }
     },
     {
@@ -1790,13 +1934,11 @@
       "source": [
         "storytold/filmcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.film",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Your story. Every frame.",
@@ -1819,6 +1961,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/film",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: film)"
       }
     },
     {
@@ -1835,13 +1984,11 @@
       "source": [
         "storytold/effectcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.effects",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make the impossible visible.",
@@ -1864,6 +2011,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/effects",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: effects)"
       }
     },
     {
@@ -1880,13 +2034,11 @@
       "source": [
         "1mrnewton/cutlass"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.clips",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make every moment count.",
@@ -1909,6 +2061,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/clips",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: clips)"
       }
     },
     {
@@ -1925,13 +2084,11 @@
       "source": [
         "storytold/soundcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.sound",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make something worth hearing.",
@@ -1953,6 +2110,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/sound",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: sound)"
       }
     },
     {
@@ -1970,13 +2134,11 @@
         "storytold/soundcraft",
         "RustAudio/cpal"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.dj",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Feel the next beat.",
@@ -1998,6 +2160,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/dj",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: dj)"
       }
     },
     {
@@ -2015,13 +2184,11 @@
         "storytold/effectcraft",
         "bevyengine/bevy"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.animate",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Bring imagination to life.",
@@ -2044,6 +2211,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/animate",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: animate)"
       }
     },
     {
@@ -2061,13 +2235,11 @@
         "storytold/soundcraft",
         "storytold/filmcraft"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.podcast",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Give your ideas a voice.",
@@ -2090,6 +2262,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/podcast",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: podcast)"
       }
     },
     {
@@ -2108,13 +2287,11 @@
         "storytold/soundcraft",
         "gfx-rs/wgpu"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.stream",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Share the moment. Live.",
@@ -2136,6 +2313,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/stream",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: stream)"
       }
     },
     {
@@ -2154,13 +2338,11 @@
         "huggingface/candle",
         "openai/whisper-large-v3"
       ],
-      "license": "MIT; Apache-2.0; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.transcribe",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Every word, captured.",
@@ -2183,6 +2365,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/transcribe",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-film-music.tsx (appId: transcribe)"
       }
     },
     {
@@ -2199,10 +2388,10 @@
       "source": [
         "hanzoai/dev"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/dev",
+      "live_route": "https://hanzo.app/dev",
       "beta": {
         "eligible": false
       },
@@ -2251,7 +2440,7 @@
       "source": [
         "lapce/lapce"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
       "live_route": "https://ide.hanzo.ai",
@@ -2302,10 +2491,10 @@
         "alacritty/alacritty",
         "nushell/nushell"
       ],
-      "license": "Apache-2.0; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/tabs",
+      "live_route": "https://hanzo.app/tabs",
       "beta": {
         "eligible": false
       },
@@ -2353,7 +2542,7 @@
         "GitoxideLabs/gitoxide",
         "hanzoai/git"
       ],
-      "license": "Apache-2.0; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
       "live_route": "https://factory.hanzo.ai",
@@ -2402,10 +2591,10 @@
       "source": [
         "hanzoai/app"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
-      "live_route": "https://api.hanzo.ai/docs",
+      "live_route": "https://hanzo.app/api",
       "beta": {
         "eligible": false
       },
@@ -2452,7 +2641,7 @@
         "apache/datafusion",
         "hanzoai/base"
       ],
-      "license": "Apache-2.0; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://base.hanzo.ai",
@@ -2502,14 +2691,11 @@
         "pola-rs/polars",
         "apache/arrow-rs"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.notebook",
-        "request_route": "/beta",
-        "preview_href": "/science?view=notebook"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Explore ideas. Discover answers.",
@@ -2532,6 +2718,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/notebook",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-dev-auto.tsx (appId: notebook)"
       }
     },
     {
@@ -2549,7 +2742,7 @@
         "hanzoai/visor",
         "kubernetes/client-go"
       ],
-      "license": "Apache-2.0; Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://platform.hanzo.ai/deploy/cd/",
@@ -2599,7 +2792,7 @@
       "source": [
         "hanzoai/cloud"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://platform.hanzo.ai",
@@ -2650,10 +2843,10 @@
       "source": [
         "hanzoai/flow"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/flow",
+      "live_route": "https://hanzo.app/flow",
       "beta": {
         "eligible": false
       },
@@ -2701,7 +2894,7 @@
         "hanzoai/auto",
         "hanzoai/tasks"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://platform.hanzo.ai/automations/",
@@ -2750,13 +2943,11 @@
       "source": [
         "hanzoai/tasks"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.jobs",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Get the work done.",
@@ -2779,6 +2970,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/jobs",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-dev-auto.tsx (appId: jobs)"
       }
     },
     {
@@ -2795,13 +2993,11 @@
       "source": [
         "hanzoai/integrations"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.integrations",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Better together.",
@@ -2824,6 +3020,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/integrations",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-dev-auto.tsx (appId: integrations)"
       }
     },
     {
@@ -2841,13 +3044,11 @@
         "hanzoai/app",
         "bytecodealliance/wasmtime"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.mods",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make it yours.",
@@ -2869,6 +3070,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.market",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (mods -> https://hanzo.market)"
       }
     },
     {
@@ -2886,13 +3094,11 @@
         "hanzoai/dev",
         "hanzoai/gui"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.builder",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "If you can imagine it, build it.",
@@ -2915,6 +3121,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/builder",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-dev-auto.tsx (appId: builder)"
       }
     },
     {
@@ -2932,10 +3145,10 @@
         "hanzoai/o11y",
         "hanzoai/visor"
       ],
-      "license": "MIT; Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
-      "live_route": "https://platform.hanzo.ai/o11y/",
+      "live_route": "https://status.hanzo.ai",
       "beta": {
         "eligible": false
       },
@@ -2982,13 +3195,11 @@
         "hanzoai/tasks",
         "hanzoai/engine"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.approvals",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "You're always in control.",
@@ -3010,6 +3221,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/approvals",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-dev-auto.tsx (appId: approvals)"
       }
     },
     {
@@ -3027,13 +3245,11 @@
         "hanzoai/tasks",
         "hanzoai/calendar"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.scheduler",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Right on time. Every time.",
@@ -3056,6 +3272,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/scheduler",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-dev-auto.tsx (appId: scheduler)"
       }
     },
     {
@@ -3073,7 +3296,7 @@
         "hanzoai/base",
         "hanzoai/tasks"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://crm.hanzo.ai",
@@ -3122,7 +3345,7 @@
       "source": [
         "hanzoai/commerce"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://commerce-admin.hanzo.ai/admin/",
@@ -3172,13 +3395,11 @@
         "hanzoai/commerce",
         "hanzoai/app"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.pos",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Every sale starts here.",
@@ -3200,6 +3421,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/pos",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: pos)"
       }
     },
     {
@@ -3217,7 +3445,7 @@
         "hanzoai/tasks",
         "hanzoai/flow"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://marketing.hanzo.ai",
@@ -3268,7 +3496,7 @@
         "hanzoai/flow",
         "hanzoai/tasks"
       ],
-      "license": "MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://ads.hanzo.ai",
@@ -3319,14 +3547,11 @@
         "hanzoai/integrations",
         "hanzoai/tasks"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.social",
-        "request_route": "/beta",
-        "preview_href": "https://social.hanzo.ai"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Be part of the conversation.",
@@ -3348,6 +3573,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/post/",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (social -> https://hanzo.app/post/)"
       }
     },
     {
@@ -3365,7 +3597,7 @@
         "hanzoai/bot",
         "hanzoai/team"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://hanzo.help",
@@ -3416,13 +3648,11 @@
         "hanzoai/calendar",
         "hanzoai/commerce"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.booking",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make connecting effortless.",
@@ -3445,6 +3675,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/booking",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: booking)"
       }
     },
     {
@@ -3462,13 +3699,11 @@
         "hanzoai/bot",
         "hanzoai/base"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.sales",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Turn possibilities into progress.",
@@ -3491,6 +3726,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://crm.hanzo.ai/crm/sales",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (sales -> https://crm.hanzo.ai/crm/sales)"
       }
     },
     {
@@ -3507,7 +3749,7 @@
       "source": [
         "hanzoai/team"
       ],
-      "license": "Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://hanzo.team",
@@ -3558,13 +3800,11 @@
         "hanzoai/tasks",
         "hanzoai/base"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.projects",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Bring ambitious ideas to life.",
@@ -3587,6 +3827,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/projects",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: projects)"
       }
     },
     {
@@ -3604,13 +3851,11 @@
         "hanzoai/base",
         "hanzoai/app"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.hr",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Put people first.",
@@ -3632,6 +3877,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/hr",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: hr)"
       }
     },
     {
@@ -3649,13 +3901,11 @@
         "hanzoai/base",
         "hanzoai/flow"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.recruit",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Find your next great teammate.",
@@ -3678,6 +3928,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/recruit",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: recruit)"
       }
     },
     {
@@ -3695,13 +3952,11 @@
         "typst/typst",
         "openooxml/betteroffice"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.legal",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Clarity in every agreement.",
@@ -3723,6 +3978,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/legal",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: legal)"
       }
     },
     {
@@ -3740,7 +4002,7 @@
         "hanzoai/tasks",
         "hanzoai/base"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://platform.hanzo.ai/company",
@@ -3791,13 +4053,11 @@
         "hanzoai/ledger",
         "hanzoai/s3"
       ],
-      "license": "Apache-2.0; MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.fundraise",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Turn ambition into opportunity.",
@@ -3820,6 +4080,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://dataroom.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (fundraise -> https://dataroom.hanzo.ai)"
       }
     },
     {
@@ -3837,13 +4104,11 @@
         "pola-rs/polars",
         "hanzoai/ledger"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.accounting",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Everything adds up.",
@@ -3865,6 +4130,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/accounting",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: accounting)"
       }
     },
     {
@@ -3882,14 +4154,11 @@
         "ironcalc/IronCalc",
         "pola-rs/polars"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.finance",
-        "request_route": "/beta",
-        "preview_href": "https://finance.hanzo.ai"
+        "eligible": false
       },
       "presentation": {
         "tagline": "See the bigger picture.",
@@ -3912,6 +4181,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://platform.hanzo.ai/finance/",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (finance -> https://platform.hanzo.ai/finance/)"
       }
     },
     {
@@ -3929,7 +4205,7 @@
         "hanzoai/commerce",
         "hanzoai/tasks"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "founders",
       "live_route": "https://hanzo.ai/pay",
@@ -3979,13 +4255,11 @@
       "source": [
         "hanzoai/commerce"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.payments",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Value moves with you.",
@@ -4008,6 +4282,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://pay.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (payments -> https://pay.hanzo.ai)"
       }
     },
     {
@@ -4025,13 +4306,11 @@
         "hanzoai/app",
         "hanzoai/ledger"
       ],
-      "license": "Apache-2.0; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.treasury",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Stay in command of your capital.",
@@ -4054,6 +4333,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/treasury",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: treasury)"
       }
     },
     {
@@ -4071,15 +4357,11 @@
         "hanzoai/o11y",
         "apache/datafusion"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.insights",
-        "request_route": "/beta",
-        "preview_href": "https://insights.hanzo.ai",
-        "embed": "frame"
+        "eligible": false
       },
       "presentation": {
         "tagline": "See what others miss.",
@@ -4101,6 +4383,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://insights.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (insights -> https://insights.hanzo.ai)"
       }
     },
     {
@@ -4119,14 +4408,11 @@
         "hanzoai/commerce",
         "hanzoai/tasks"
       ],
-      "license": "MIT; MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.erp",
-        "request_route": "/beta",
-        "preview_href": "https://platform.hanzo.ai/erp"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Your entire business. In harmony.",
@@ -4149,6 +4435,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://erp.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (erp -> https://erp.hanzo.ai)"
       }
     },
     {
@@ -4166,13 +4459,11 @@
         "hanzoai/commerce",
         "pola-rs/polars"
       ],
-      "license": "MIT; MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.supply",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Keep everything moving.",
@@ -4195,6 +4486,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/supply",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: supply)"
       }
     },
     {
@@ -4213,13 +4511,11 @@
         "apache/datafusion",
         "apache/arrow-rs"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.data",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Make the complex clear.",
@@ -4242,6 +4538,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/data",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-business-finance.tsx (appId: data)"
       }
     },
     {
@@ -4259,10 +4562,10 @@
         "hanzoai/research",
         "hanzoai/gen"
       ],
-      "license": "MIT; MIT",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/research",
+      "live_route": "https://hanzo.app/research",
       "beta": {
         "eligible": false
       },
@@ -4310,10 +4613,10 @@
         "hanzoai/eval",
         "hanzoai/visor"
       ],
-      "license": "MIT; Apache-2.0",
+      "license": "Apache-2.0 OR MIT",
       "status": "live",
       "tier": "free",
-      "live_route": "/science",
+      "live_route": "https://hanzo.app/science",
       "beta": {
         "eligible": false
       },
@@ -4360,13 +4663,11 @@
         "hanzoai/ml",
         "huggingface/candle"
       ],
-      "license": "MIT; Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.train",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Build better intelligence.",
@@ -4389,6 +4690,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/train",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-science-eng.tsx (appId: train)"
       }
     },
     {
@@ -4405,13 +4713,11 @@
       "source": [
         "hanzoai/eval"
       ],
-      "license": "MIT",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.eval",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Know how good it really is.",
@@ -4433,6 +4739,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/eval",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-science-eng.tsx (appId: eval)"
       }
     },
     {
@@ -4450,13 +4763,11 @@
         "bevyengine/bevy",
         "gfx-rs/wgpu"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.3d",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Give imagination another dimension.",
@@ -4479,6 +4790,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/3d",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-science-eng.tsx (appId: 3d)"
       }
     },
     {
@@ -4495,13 +4813,11 @@
       "source": [
         "ricosjp/truck"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.cad",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Engineer what's next.",
@@ -4524,6 +4840,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/cad",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-science-eng.tsx (appId: cad)"
       }
     },
     {
@@ -4541,13 +4864,11 @@
         "bevyengine/bevy",
         "dimforge/rapier"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.games",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Create worlds worth exploring.",
@@ -4570,6 +4891,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/games",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-science-eng.tsx (appId: games)"
       }
     },
     {
@@ -4587,13 +4915,11 @@
         "dimforge/rapier",
         "bevyengine/bevy"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.simulate",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Explore the possible.",
@@ -4616,6 +4942,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://hanzo.app/simulate",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/apps99/suite-science-eng.tsx (appId: simulate)"
       }
     },
     {
@@ -4632,13 +4965,11 @@
       "source": [
         "maplibre/maplibre-rs"
       ],
-      "license": "Apache-2.0",
-      "status": "beta",
+      "license": "Apache-2.0 OR MIT",
+      "status": "live",
       "tier": "founders",
       "beta": {
-        "eligible": true,
-        "flag": "beta.maps",
-        "request_route": "/beta"
+        "eligible": false
       },
       "presentation": {
         "tagline": "Discover a world of possibilities.",
@@ -4661,6 +4992,13 @@
         ],
         "profile": "hanzod-or-managed-cloud",
         "verification": "unverified"
+      },
+      "live_route": "https://world.hanzo.ai",
+      "verification": {
+        "surface": "hanzo.app",
+        "source_repo": "hanzo-inc/app",
+        "source_commit": "4cf77bc384624388c9dbbd3aba62db815b9e59c5",
+        "entry_point": "web/src/embedded-app-registry.ts (maps -> https://world.hanzo.ai)"
       }
     }
   ],

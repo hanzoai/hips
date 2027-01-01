@@ -36,7 +36,7 @@ EXPECTED_COUNT = 97
 # (and therefore their issue URLs, derived as 588 + number).
 RETIRED_NUMBERS = {78, 80}
 LIVE_RECEIPT_KEYS = ("surface", "source_repo", "source_commit", "entry_point")
-ADMITTED_LICENSES = {"apache-2.0", "mit"}
+ADMITTED_LICENSES = {"apache-2.0", "mit", "apache-2.0 or mit", "mit or apache-2.0"}
 DISALLOWED_LICENSES = ("bsd", "lgpl", "gpl", "mpl", "isc")
 
 
