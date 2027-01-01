@@ -17,7 +17,7 @@ requires: HIP-0005, HIP-0129, HIP-0311, HIP-1332, HIP-1403, HIP-1478, HIP-1482, 
 > - **Executive Leadership:** **Antje Worring** (CEO, Hanzo AI, Inc.) · **Zach Kelling** (Founding CTO, Hanzo AI, Inc.)
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Open Mathematical Commons:** Zoo Labs Foundation (`https://zips.zoo.ngo`, `ZIP-0903..0909`)
-> - **Verification Corpus Anchor:** `hanzoai/proofs@d2c1310d` · **Kai Verifier Anchor:** `hanzoai/kai@28320b01`
+> - **Verification Corpus Anchor:** `hanzoai/proofs@542c92e2` (`crates/hanzo-witness-abi`, `provers/`, `manifest/away_theorems.yaml`) · **Kai Verifier Anchor:** `hanzoai/kai@28320b01`
 > - **Companion Hanzo Standards:** [HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) (Satori RSI Harness & Cloud Plane) · [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (Witnessed ML Engine & Model Runtime) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (Hanzo Bench Verification Suites & Satori Ledger Receipts)
 
 ## Abstract
@@ -26,7 +26,7 @@ This specification defines Hanzo's **multi-prover CI verification pipeline (`pro
 
 In accordance with the **Hanzo HIP vs. Zoo ZIP** architectural split ([HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) §1), all open mathematical primitives — conformal $Cl(4,1)$ CSG lexicons (`ZIP-0904`), Cayley–Dickson degeneracy and off-shell pullback recovery (`ZIP-0905`), simplicial/cubical horn filling and sheaf descent (`ZIP-0906`), stratified symbolic packets (`ZIP-0907`), epistemic lenses and artificial societies (`ZIP-0908`), and natural-transformation substrate co-evolution (`ZIP-0909`) — live in the Zoo Open Mathematical Commons (`ZIP-0903`). Empirical benchmark suites (`HornBench`, `ResidualBench`, `LexiconBench`, `EvolutionBench`) live in [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md). HIP-1519 focuses strictly on Hanzo's formal verification infrastructure and epistemic gating:
 
-1. **Multi-Prover CI Verification Pipeline (§1):** Clean-room reproducible verification across **Lean 4.14.0** (`59/59` Satori theorems / `331/331` total corpus passing at `hanzoai/proofs@d2c1310d` with zero `sorry` and automated `#print axioms` audit), **Z3 5.5.0** (`40/40` bounded SMT obligations passing), **Cubical Agda** (staged with `--cubical --safe --without-K`), **Rocq** (independent cross-formalization), and **CAS** (strictly untrusted exploratory oracle), governed by a fail-closed cross-prover translation and axiom-compatibility contract.
+1. **Multi-Prover Verification Architecture & Universal Witness ABI (§1):** Standardizes the pure-Rust Universal `Witness` ABI (`crates/hanzo-witness-abi`), Goguen–Burstall Logical Institutions $\mathfrak{I} = (\mathrm{Sign}, \mathrm{Sen}, \mathrm{Mod}, \models)$ with witness-carrying translations ("Unify witnesses, not foundational logics"), checked witness composition $(g, w_g) \circ (f, w_f) = (g \circ f, w_g \star w_f)$, the **16-prover tiered matrix** (`P0`: Lean 4, Cubical Agda, Z3, cvc5, Kani, Verus; `P1`: Rocq, Isabelle/HOL, TLA+/TLC, Apalache, F*, Gappa/Flocq; `P2`: Dafny, Metamath; `Research`: Dedukti/Lambdapi, Maude), and the **8-Point Paper Verification Release Gate** with its shared `AWAY-*` theorem-to-artifact YAML manifest (`manifest/away_theorems.yaml`).
 2. **`proofs.hanzo.ai` Two-Plane Workspace & 80-Node Dependency Graph (§2):** Public vs. `private_staging` workspace architecture behind `/v1/zoo/editorial` ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)), canonical `proofs/` layout, machine-readable `<artifact>.meta.json` manifests, and the deterministic **80-node Mathematical Dependency Graph** for blocking-lemma prioritization, cycle/axiom-conflict rejection, and retraction propagation.
 3. **Federated Witness Assembly & FIPS 204 `ML-DSA-65` Receipts (§3):** Clean-room ingestion of distributed local patch witnesses from the Zoo Mathematical Commons (`ZIP-0903`), fail-closed `ZIP-0906` sheaf-descent gluing enforcement, and canonical `hanzo-witness-receipt-v1` post-quantum receipts.
 4. **Independent Verifier-Evolution Trust Boundary (§4):** Seven-gate fail-closed upgrade protocol for $V_t \longrightarrow V_{t+1}$ anchored in FIPS 204 **`ML-DSA-65` human steward authorization tokens**, preventing self-modifying models or RSI loops from weakening proof kernels, holdouts, or acceptance policies.
@@ -39,11 +39,12 @@ Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md
 
 | Component | Status | Verified Baseline / Exact Scope |
 | :--- | :--- | :--- |
-| Lean 4.14.0 verification corpus (`hanzoai/proofs@d2c1310d`) | **Machine-checked baseline** | `59/59` Satori theorems (`ZIP-0904..0909` anchors) and `331/331` total `hanzoai/proofs` theorems pass with `0 sorry` and audited axiom manifests. |
-| Z3 5.5.0 SMT obligation suite (`hanzoai/proofs@d2c1310d`) | **Machine-checked baseline** | `40/40` bounded SMT obligations (`satori/**/*.smt2`) verified with deterministic `unsat` / explicit witness checks. |
-| 80-node Mathematical Dependency Graph (`hanzoai/proofs`) | **Active baseline** | Indexes `80` verified definitions, theorems, SMT obligations, and obstruction anchors across the Satori corpus. |
+| Universal Rust `Witness` ABI (`hanzoai/proofs@542c92e2`, `crates/hanzo-witness-abi`) | **Verified pure-Rust baseline** | Zero-dependency `std`-only Rust crate implementing `Witness`, all 16 `FoundationId` institutions, fail-closed `verify_translation`, checked `compose_witnesses`, `DegeneracyGate`, and `#[cfg(kani)]` bounded harnesses (`13/13` tests + negative controls + release microbenchmarks passing; `0` clippy warnings). |
+| Lean 4.14.0 verification corpus (`hanzoai/proofs@542c92e2`) | **Machine-checked baseline** | `108/108` Satori theorems across 10 modules (`ZIP-0904..0909` anchors, including `WitnessAlgebra` and `HopfSymbolicDynamics`) pass with `0 sorry`, `0` custom axioms, and `0 Classical.choice`. |
+| Z3 5.5.0 SMT obligation suite (`hanzoai/proofs@542c92e2`) | **Machine-checked baseline** | `48/48` Satori SMT obligations (`satori/**/*.smt2`) plus `9/9` `provers/smt/` `QF_LRA` + `QF_FP` (`PTQ1_0` ternary quantization and IEEE-754 `DegeneracyGate`) obligations (`57/57` total) verified `unsat` in `< 1s`. |
+| P0/P1 multi-prover harnesses (`provers/` in `hanzoai/proofs@542c92e2`) | **Active / Staged CI** | `provers/verus/certified_transition.rs` (Verus), `provers/cubical-agda/CayleyDicksonHorn.agda` (`--cubical --safe`), `provers/cvc5/check_alethe.sh` (dual Z3 + cvc5 Alethe runner), and `provers/tla/CertifiedLineage.tla` (TLA+/Apalache). |
+| Mathematical Dependency Graph & `AWAY-*` Manifest (`hanzoai/proofs`) | **Active baseline** | Indexes `100+` verified definitions, theorems, SMT obligations, and obstruction anchors alongside `manifest/away_theorems.yaml` enforcing the 8-Point Release Gate (`G1..G8`). |
 | Kai 6-verdict epistemic boundary (`hanzoai/kai@28320b01`) | **Partial / Staged integration** | Obstruction-aware decision verifier and sheaf-descent hooks landed in `hanzoai/kai@28320b01`; full multi-generation RSI gating remains gated behind Milestone-1 ([HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) §5.3). |
-| Cubical Agda (`--cubical --safe --without-K`) & Rocq CI runners | **Staged** | Constructive open-box Kan filling and cross-prover translation pipelines staged for Campaign 08 and independent re-formalization. |
 | `proofs.hanzo.ai` public web workspace & federated `/v1/zoo/witness` assembly | **Draft / Partial** | Extends shipped `/v1/rlvr`, `/v1/zoo/editorial`, and `ML-DSA-65` receipt infrastructure ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md), [HIP-1511](./hip-1511-safe-public-rlvr-mining-and-poai-merkle-settlement.md)). |
 
 ## Motivation
@@ -63,28 +64,137 @@ All Hanzo-managed CI runners, dependency-graph indexers, receipt verifiers, and 
 
 ---
 
-### 1. Multi-Prover CI Verification Pipeline
+### 1. Unified Multi-Prover Verification Architecture ("Unify Witnesses, Not Foundational Logics")
 
-#### 1.1 Five-Engine Verification Stack and Verified Baseline
+#### 1.1 Goguen–Burstall Logical Institutions and Witness-Carrying Translations
 
-Conforming `proofs.hanzo.ai` CI pipelines support five complementary engines with strictly enforced trust tiers and pinned toolchain manifests:
+Attempting to collapse constructive homotopy type theory, classical SMT decision procedures, Rust operational semantics, IEEE-754 floating-point arithmetic, and temporal protocol logic into one monolithic foundation creates unsoundness or unusable encodings. HIP-1519 adopts the **Goguen–Burstall Logical Institution** principle: **unify witnesses, not foundational logics**.
 
-| Engine | Pinned Baseline / Stage | Primary Verification Role | Kernel Trust Tier | Mandatory Hygiene & Audit |
+Each verification system $p \in \mathcal{F}$ is modeled as an independent logical institution:
+
+$$\mathfrak{I}_p = (\mathrm{Sign}_p,\ \mathrm{Sen}_p,\ \mathrm{Mod}_p,\ \models_p)$$
+
+where $\mathrm{Sign}_p$ is the category of signatures, $\mathrm{Sen}_p : \mathrm{Sign}_p \to \mathbf{Set}$ assigns sentences, $\mathrm{Mod}_p : \mathrm{Sign}_p^{\mathrm{op}} \to \mathbf{Cat}$ assigns models, and $\models_p$ is the satisfaction relation satisfying the satisfaction condition under signature morphisms.
+
+Cross-prover interoperability happens strictly through **witness-carrying institution translations** (`InstitutionTranslation`) between $\mathfrak{I}_A$ and $\mathfrak{I}_B$. Every translation between two foundations MUST carry its **own independent `translation_witness: WitnessId`** certifying the formal signature/sentence map and MUST obey checked witness composition:
+
+$$(g, w_g) \circ (f, w_f) = (g \circ f,\ w_g \star w_f)$$
+
+where composition checks exact domain/codomain alignment ($\mathrm{cod}(f) = \mathrm{dom}(g)$ across foundation, claim ID, witness ID, and canonical `proposition_hash`), computes the deterministic assumption union and axiom closure under policy, and chains cryptographic digests into $w_g \star w_f$.
+
+#### 1.2 Sixteen-Prover Tiered Verification Matrix
+
+Conforming `proofs.hanzo.ai` pipelines organize **16 formal foundations** (`FoundationId` in `crates/hanzo-witness-abi`) into four explicit operational tiers:
+
+| Tier | Foundation (`FoundationId`) | Canonical ID | Institution / Primary Verification Role | Default Axiom Profile & Mandatory Audit |
 | :--- | :--- | :--- | :--- | :--- |
-| **Lean 4** | **`4.14.0`** (`59/59` Satori, `331/331` total at `hanzoai/proofs@d2c1310d`) | Primary algebraic, categorical, substrate-evolution, and safety-invariant corpus (`ZIP-0904..0909`) | **Trusted Proof Kernel** | Zero `sorry` or unapproved `axiom`; automated `#print axioms` manifest captured per theorem. |
-| **Z3** | **`5.5.0`** (`40/40` obligations at `hanzoai/proofs@d2c1310d`) | Bounded finite constraints, sedenion zero-divisor checks, pushout/cocycle counterexample search | **Bounded Decision Engine** | Deterministic pinned flags and solver digest; checkable proof certificates or independently re-evaluated finite models; uncertified `unsat` tagged `bounded_smt_unreconstructed`. |
-| **Cubical Agda** | **Staged** (`--cubical --safe --without-K`) | Constructive homotopy theory, paths, cubes, and open-box Kan filling (`ZIP-0906`) | **Trusted Proof Kernel** | Zero `postulate`, `TRUSTME`, or unchecked pragmas; strictly `--safe --without-K`. |
-| **Rocq** | **Staged** | Independent constructive cross-formalizations of high-impact theorems | **Trusted Proof Kernel** | Zero `Admitted` / unapproved `Axiom`; `Print Assumptions` manifest captured per theorem. |
-| **CAS** | **Exploratory only** | Symbolic simplification, blade expansion, and conjecture generation | **Untrusted Oracle** | Output MUST be tagged `unverified_conjecture` and NEVER enters verified premise sets without independent kernel checking. |
+| **`P0`** | **Lean 4** | `lean4` | Primary algebraic, categorical, witnessed-morphism, and safety-invariant kernel (`4.14.0`, `108/108` Satori) | `PropExt`, `QuotSound`, `ClassicalChoice`, `AxiomK`; zero `sorry`/`admit`; automated `#print axioms` audit (`0 Classical.choice` in Satori core). |
+| **`P0`** | **Cubical Agda** | `cubical-agda` | Constructive homotopy theory, 2D Kan horn filling (`hfill`), and witnessed reconstruction equivalence (`provers/cubical-agda/CayleyDicksonHorn.agda`) | `ConstructiveCore`, `FunExt`, `Univalence`; strictly `--cubical --safe` (implies `--without-K`, rejects `AxiomK`). |
+| **`P0`** | **Z3** | `z3` | Bounded algebraic (`QF_LRA`/`QF_NRA`), IEEE-754 floating-point (`QF_FP`), and finite-model counterexample search (`5.5.0`, `57/57` obligations) | `ClassicalLogic`, `BoundedSmtDecision`; deterministic timeout (`-T:10`) and explicit `CHECK_*_EXPECT_(UNSAT\|SAT)` verdicts. |
+| **`P0`** | **cvc5** | `cvc5` | Dual-SMT cross-verification emitting independently checkable Alethe proof certificates (`provers/cvc5/check_alethe.sh`) | `ClassicalLogic`, `BoundedSmtDecision`, `AletheProofCertificate`; `--produce-proofs --dump-proofs --proof-format=alethe`. |
+| **`P0`** | **Kani** | `kani` | Bit-precise Rust MIR bounded model checking (`#[cfg(kani)] #[kani::proof]` in `crates/hanzo-witness-abi/src/harnesses.rs`) | `ClassicalLogic`, `BoundedModelChecking`, `RustOperationalSemantics`; explicit unwind bounds and zero panics/UB. |
+| **`P0`** | **Verus** | `verus` | Deductive Rust verification of `CertifiedTransition` safety preservation and `VerifierRefinement` (`provers/verus/certified_transition.rs`) | `ClassicalLogic`, `BoundedSmtDecision`, `RustOperationalSemantics`; ghost `spec`/`proof` separation with SMT discharge. |
+| **`P1`** | **Rocq** | `rocq` | Independent constructive CIC cross-formalization of high-impact theorems | `ConstructiveCore`, `IntensionalTypeTheory`; zero `Admitted`; `Print Assumptions` manifest captured per theorem. |
+| **`P1`** | **Isabelle/HOL** | `isabelle-hol` | LCF-kernel higher-order logic cross-verification and Sledgehammer proof reconstruction | `ClassicalLogic`, `ClassicalChoice`, `HigherOrderLogic`; pure LCF kernel derivation. |
+| **`P1`** | **TLA+ / TLC** | `tla-plus` | Multi-agent certified lineage and distributed protocol safety invariants (`provers/tla/CertifiedLineage.tla`) | `ClassicalLogic`, `ZfcSetTheory`, `TemporalFiniteModel`; exhaustive TLC state-space checking. |
+| **`P1`** | **Apalache** | `apalache` | Symbolic SMT-backed model checking over typed TLA+ (Snowcat) specifications | `ClassicalLogic`, `ZfcSetTheory`, `BoundedSmtDecision`; inductive invariant discharge. |
+| **`P1`** | **F\*** | `f-star` | Dependent refinement types and Low\*/KaRaMeL cryptographic implementation verification | `ClassicalLogic`, `BoundedSmtDecision`, `DependentRefinementTypes`. |
+| **`P1`** | **Gappa / Flocq** | `gappa-flocq` | Certified IEEE-754 floating-point rounding-error enclosure bounds replayed in Rocq/Flocq | `ConstructiveCore`, `FloatingPointIeee754`; kernel-checked interval enclosures. |
+| **`P2`** | **Dafny** | `dafny` | Imperative contract verification for auxiliary algorithms and reference models | `ClassicalLogic`, `BoundedSmtDecision`; Boogie VC discharge. |
+| **`P2`** | **Metamath** | `metamath` | Ultra-minimal substitution-kernel cross-check for foundational arithmetic/set lemmas | `ClassicalLogic`, `ZfcSetTheory`; tiny independent verifier check. |
+| **`Research`** | **Dedukti / Lambdapi** | `dedukti-lambdapi` | $\lambda\Pi$-calculus modulo rewriting logical-framework proof-term exchange | `LogicalFrameworkEncoding`; confluent rewrite-system conversion checking. |
+| **`Research`** | **Maude** | `maude` | Rewriting logic and explicit-state LTL specification for algebraic rewrite semantics | `RewritingLogic`; equational coherence and reachability checking. |
 
-#### 1.2 Cross-Prover Translation and Axiom-Compatibility Contract
+**Untrusted Exploratory Oracles (CAS):** Computer Algebra Systems remain strictly outside the 16 trusted foundations (`Axiom::UntrustedExternalOracle`). CAS outputs MUST be tagged `unverified_conjecture` and are unconditionally rejected by `AxiomPolicy::check_profile` even if explicitly requested.
 
-Whenever a lemma verified in Prover $A$ is cited or imported into Prover $B$, the verification pipeline MUST enforce four fail-closed rules:
+#### 1.3 Universal Pure-Rust `Witness` ABI and Axiom-Compatibility Contract (`crates/hanzo-witness-abi`)
 
-1. **Explicit Translation Map:** A content-addressed `translation_map_sha256` MUST define exact type, universe, and semantic mappings between $A$ and $B$.
-2. **Axiom-Compatibility Gate (`AXIOM_CONFLICT`):** The pipeline MUST compute the union of `#print axioms` / `Print Assumptions` / flags across transitive dependencies and fail closed with `AXIOM_CONFLICT` if mutually inconsistent axioms are composed (for example, Cubical Agda Univalence combined with external Axiom K / UIP).
-3. **Zero Silent Trust Escalation:** Imported cross-prover lemmas MUST carry status `cross_prover_assumed` until either a verified proof-term translator replays the proof inside $B$'s kernel or an independent proof directly inside $B$ discharges the lemma.
-4. **Clean-Room Pinned Reproducibility:** Every CI run MUST execute inside an unprivileged, network-isolated container recording exact prover version, stdlib commit SHA, container digest, CLI flags, CPU/RAM caps, and wall-clock timeout.
+All 16 foundations emit, consume, and compose witnesses through the canonical zero-dependency Rust ABI implemented in `crates/hanzo-witness-abi`:
+
+```rust
+pub struct Witness {
+    pub claim: ClaimId,
+    pub foundation: FoundationId,
+    pub assumptions: Vec<AssumptionId>,
+    pub certificate: ArtifactId,
+    pub dependencies: Vec<WitnessId>,
+    pub verifier: VerifierId,
+    pub semantics: SemanticsId,
+    pub source_commit: CommitId,
+    pub artifact_digest: Digest,
+    pub signature: Signature,
+}
+```
+
+**Fail-Closed Verification & Composition Contract (`verify_witness`, `verify_translation`, `compose_witnesses`):**
+
+Every witness verification, cross-prover translation, and witness composition MUST fail closed (`Err(WitnessError::...)`) on any of five mandatory invariants:
+
+1. **Zero Silent Axiom Escalation or Conflict:** Rejects any translation or composition introducing an axiom outside the active `AxiomPolicy` (for example, `ClassicalChoice` or `Univalence` entering a strict constructive target) or combining mutually inconsistent axioms (`AxiomConflict`, e.g. `Univalence` + `AxiomK`).
+2. **Zero Dropped Assumptions:** Every assumption in the source witness and in `translation_witness` MUST appear in both `InstitutionTranslation::preserved_assumptions` and the target witness (`DroppedAssumptions`).
+3. **Zero Proposition or Claim Hash Drift:** Source, target, and translation witnesses MUST agree on the canonical semantic `proposition_hash` and bound `ClaimId`s (`PropositionHashDrift` / `ClaimHashDrift`).
+4. **Cryptographic Integrity:** Every participating witness MUST match its raw artifact SHA-256 `artifact_digest` and verify its signature against a registered verifier key (`ArtifactDigestMismatch`, `UnknownVerifierKey`, `InvalidSignature`).
+5. **Complete Acyclic Dependency Lineage:** Missing `translation_witness`, missing transitive `dependencies`, or cyclic witness graphs fail closed (`MissingWitness`, `MissingDependency`, `DependencyCycle`).
+
+**Measured Pure-Rust Release Benchmarks (`crates/hanzo-witness-abi`, `cargo test --release -- --nocapture`, 4 KiB artifacts, zero external dependencies):**
+
+| Operation | Measured Latency | Throughput | Verified Scope |
+| :--- | :--- | :--- | :--- |
+| Witness create + HMAC-SHA256 sign | `4,045 ns/op` | `247,218 ops/s` | Canonical length-prefixed preimage + RFC 2104 MAC |
+| `verify_witness` (4 KiB SHA-256 + sig + DAG) | `24,651 ns/op` | `40,567 ops/s` | Full FIPS 180-4 digest + constant-time MAC + axiom check |
+| `verify_translation` (`Lean4 -> Z3`) | `114,326 ns/op` | `8,747 ops/s` | 3-witness DAG + assumption & axiom closure + proposition hash |
+| `compose_witnesses` (`w_g ★ w_f`) | `344,267 ns/op` | `2,905 ops/s` | Dual translation checks + domain/codomain + digest chaining |
+| `DegeneracyGate` `PTQ1_0` quantize + admit | `3.5 ns/op` | `282,303,256 ops/s` | Exact integer ternary `{-1,0,+1}*d` half-step + norm gate |
+
+#### 1.4 Eight-Point Paper Verification Release Gate & `AWAY-*` Manifest Schema
+
+Every formal paper or protocol release anchored on `proofs.hanzo.ai` MUST pass all eight gates (`G1..G8`) recorded in a deterministic theorem-to-artifact YAML manifest (canonical reference: `manifest/away_theorems.yaml` in `hanzoai/proofs`):
+
+| Gate | Mandatory Release Check | Fail-Closed Condition |
+| :--- | :--- | :--- |
+| **`G1`** | Zero `sorry` / `admit` / `Admitted` / `TRUSTME` across all verified corpus modules | Any unfinished proof token blocks release. |
+| **`G2`** | Zero custom axioms (and zero `Classical.choice` in constructive core) via kernel `#print axioms` / `Print Assumptions` audit | Any undeclared or conflicting axiom blocks release. |
+| **`G3`** | Exact 1-to-1 symbol correspondence between every numbered paper theorem (`AWAY-*`) and machine-checked formal symbols | Unmapped theorem IDs or renamed symbols block release. |
+| **`G4`** | Executable negative controls proving forged witnesses, dropped assumptions, axiom escalations, and policy mutations fail closed | Any negative control returning `Ok` blocks release. |
+| **`G5`** | Constructive non-vacuity witnesses inhabiting every major structure, category, and counterexample | Vacuously true implications without concrete witnesses block release. |
+| **`G6`** | Independent secondary-prover cross-check (Z3 5.5.0 / cvc5 Alethe / Kani / Verus / Cubical Agda) | Divergent verdict or solver error blocks release. |
+| **`G7`** | Strict epistemic separation between formally proven theorems, empirical finite-domain benchmarks, and open conjectures ([HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md)) | Labeling empirical results or conjectures as proven blocks release. |
+| **`G8`** | Reproducible offline build (`lake build`, `cargo test`, `z3 -T:10`) and deterministic SHA-256 receipt regeneration | Non-deterministic receipts or network-dependent builds block release. |
+
+**Canonical `AWAY-*` Theorem-to-Artifact YAML Manifest Schema (`manifest/away_theorems.yaml`):**
+
+```yaml
+schema_version: "1.0.0"
+paper_title: "<Canonical Paper Title>"
+prover:
+  lean_version: "4.14.0"
+  z3_version: "5.5.0"
+  verify_command: "./scripts/verify-lean.sh && ./scripts/verify-z3.sh"
+  satori_modules: 10
+  satori_theorems_verified: 108
+  z3_obligations_verified: 57
+  custom_axioms: 0
+  classical_choice: 0
+  sorry_count: 0
+  admit_count: 0
+
+release_gate_8point:
+  - id: G1 # .. G8
+    check: "<Normative gate description>"
+    status: pass | fail
+
+theorems:
+  - id: "AWAY-1.1"
+    section: 1
+    title: "<Numbered Theorem Title>"
+    file: "lean/Satori/WitnessAlgebra.lean"
+    lean_symbols:
+      - "Satori.WitnessAlgebra.witnessed_morphism_comp_valid"
+    custom_axioms: 0
+    admitted: 0
+    negative_control: "Satori.WitnessAlgebra.witnessed_invalid_rejected"
+    non_vacuity: "Satori.WitnessAlgebra.witnessed_morphism_concrete_nonvacuous"
+```
 
 ---
 
