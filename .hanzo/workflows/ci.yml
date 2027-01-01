@@ -27,6 +27,8 @@ jobs:
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.9
 
       - name: the lint fails when it should
         run: python3 scripts/test-lint-hips.py
