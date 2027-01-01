@@ -40,7 +40,7 @@
       },
       "storageNamespace": "lux/mainnet",
       "genesis": {
-        "sourceRepo": "luxfi/genesis",
+        "sourceRepo": "luxdao/genesis",
         "artifactPath": "configs/mainnet/cchain.json",
         "primaryNetworkArtifactPath": "configs/mainnet/network.json",
         "primaryNetworkSha256": "0xf58fd1424440edf083871af50ca7df54d9dbbcc11d138f69977e25ce99594cf4",
@@ -93,7 +93,7 @@
       },
       "storageNamespace": "lux/testnet",
       "genesis": {
-        "sourceRepo": "luxfi/genesis",
+        "sourceRepo": "luxdao/genesis",
         "artifactPath": "configs/testnet/cchain.json",
         "primaryNetworkArtifactPath": "configs/testnet/network.json",
         "primaryNetworkSha256": "0xc5322400e49acce0aff316b87649dc2666e3bf590530623c3f6b1d17e7cc78a8",
@@ -146,7 +146,7 @@
       },
       "storageNamespace": "lux/devnet",
       "genesis": {
-        "sourceRepo": "luxfi/genesis",
+        "sourceRepo": "luxdao/genesis",
         "artifactPath": "configs/devnet/cchain.json",
         "primaryNetworkArtifactPath": "configs/devnet/network.json",
         "primaryNetworkSha256": "0x9cc9e8e203221352f6063a031ec325ba3fbe387028dfc88633f6f2deab04f943",

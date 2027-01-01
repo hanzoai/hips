@@ -28,9 +28,9 @@ most first-party workloads still resolve from GHCR and 13 resolve from
 `oci.hanzo.ai`; the counts are in §Conformance status. What is settled is the
 direction and the rules below, not the current distribution.
 
-**Repository**: [github.com/hanzoai/registry](https://github.com/hanzoai/registry)
+**Repository**: [factory.hanzo.ai/hanzoai/registry](https://factory.hanzo.ai/hanzoai/registry)
 
-The org prefix never mixes. Hanzo publishes under `hanzoai`, Lux under `luxfi`,
+The org prefix never mixes. Hanzo publishes under `hanzoai`, Lux under `luxdao`,
 Zoo under `zooai`, on whichever of the two hosts applies. A Lux image under a
 Hanzo prefix is a defect regardless of which registry it sits in.
 
@@ -120,7 +120,7 @@ org. Examples:
 |---|---|---|
 | `hanzoai/iam` | `oci.hanzo.ai/hanzoai/iam` | `ghcr.io/hanzoai/iam` |
 | `hanzoai/cloud` | `oci.hanzo.ai/hanzoai/cloud` | `ghcr.io/hanzoai/cloud` |
-| `luxfi/node` | `oci.hanzo.ai/luxfi/node` | `ghcr.io/luxfi/node` |
+| `luxdao/node` | `oci.hanzo.ai/luxdao/node` | `ghcr.io/luxdao/node` |
 | `zooai/<app>` | `oci.hanzo.ai/zooai/<app>` | `ghcr.io/zooai/<app>` |
 
 There is no Docker Hub target. A "convenience mirror" a build is permitted to
@@ -421,7 +421,7 @@ cosign sign --yes \
 # Verify before pull (in cluster)
 cosign verify \
   --certificate-oidc-issuer=https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp="github.com/hanzoai/.*" \
+  --certificate-identity-regexp="factory.hanzo.ai/hanzoai/.*" \
   ghcr.io/hanzoai/iam@sha256:${DIGEST}
 ```
 
@@ -531,7 +531,7 @@ Measured against the running cluster on 2026-09-09.
 
 **GHCR, still the majority pull source.** Every first-party image running in the cluster resolves from
 GHCR under its own org, and the orgs do not mix: 189 `ghcr.io/hanzoai`, 73
-`ghcr.io/luxfi`, 13 `ghcr.io/zooai`. The remainder are upstream base images
+`ghcr.io/luxdao`, 13 `ghcr.io/zooai`. The remainder are upstream base images
 (`python`, `docker.io/library`, `rancher/*`, `quay.io/jetstack`, `registry.k8s.io/*`),
 which is what the standard expects — third-party images are pulled, not published.
 

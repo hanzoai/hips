@@ -19,7 +19,7 @@ requires: HIP-0026, HIP-0106, HIP-0139
 records, access rules and sign-in — one engine instance per org, each on its own
 SQLite. It also serves the platform's public waitlist at `/v1/waitlist`. It is
 implemented in `hanzoai/cloud` at `apps/base`, embedding the
-`github.com/hanzoai/base` engine in-process.
+`factory.hanzo.ai/hanzoai/base` engine in-process.
 
 ## Motivation
 
@@ -87,7 +87,7 @@ a health-only no-op, so linking this subsystem everywhere changes nothing until
 a single-writer deployment opts in. Free (`plugin/base/main.go`, `cloud.Free`).
 It publishes nothing to the bus. Beyond the request span it emits structured
 log lines only. Stage `ga`: the hosted backend is the data plane of the
-self-service core. Its upstream is `github.com/hanzoai/base` v1.5.65
+self-service core. Its upstream is `factory.hanzo.ai/hanzoai/base` v1.5.65
 (`go.mod:691`), MIT-licensed with the original author's notice preserved in its
 LICENSE; the engine survives whole — this app adds the pool, the tenancy
 resolution and the mount, not a fork of the engine's internals.

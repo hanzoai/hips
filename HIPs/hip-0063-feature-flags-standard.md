@@ -30,7 +30,7 @@ wraps the generated SDK rather than defining the wire.
 The A/B plane that composes this primitive — the experiment registry, its
 analysis and its decision — is the separate `experiment` capability, HIP-1311.
 
-**Evaluator**: [github.com/hanzoai/flags](https://github.com/hanzoai/flags) — the
+**Evaluator**: [factory.hanzo.ai/hanzoai/flags](https://factory.hanzo.ai/hanzoai/flags) — the
 stateless Go engine (`flags/go`) compiled into the cloud binary
 **Serving**: `apps/flags` in `hanzoai/cloud`, at `/v1/flags` — there is no
 standalone flags service, port or image; SDK access is the generated cloud SDKs
@@ -64,7 +64,7 @@ PostHog-shaped clients; `GET /v1/flags/defs`, `GET|PUT|DELETE
 audit log; `GET /v1/flags/health` probes. Definitions live in per-(org,
 project) encrypted SQLite — `{DataDir}/orgs/{org}/projects/{project}/flags.db`
 via `cloud.OrgDB` (`apps/flags/store.go:3-6`) — and evaluation runs in-process
-through the embedded evaluator `github.com/hanzoai/flags/go`, a pure function
+through the embedded evaluator `factory.hanzo.ai/hanzoai/flags/go`, a pure function
 of (definitions JSON, context JSON) answering in microseconds
 (`apps/flags/engine.go:1-13`). **No KV, no sync protocol, no network hop**:
 every pod evaluates from its own hot copy, which is what makes the p99 targets
@@ -84,7 +84,7 @@ It publishes **no events** on the bus, so a customer's webhooks (HIP-1310)
 receive nothing from it, and it emits nothing to observability beyond the
 request span. It is **ga** (HIP-0139 §8): flags is the mechanism stage-gating
 itself rides, so it cannot sit behind a flag. Upstream: it embeds
-`github.com/hanzoai/flags/go`, our own implementation of PostHog-compatible
+`factory.hanzo.ai/hanzoai/flags/go`, our own implementation of PostHog-compatible
 evaluation semantics, pinned to the prior implementation's answers by a
 621-case parity table (`apps/flags/engine.go:11-13`).
 
@@ -377,7 +377,7 @@ capability-local exporter.
 4. [OpenFeature Specification](https://openfeature.dev/specification/)
 5. [OpenFeature Go SDK](https://github.com/open-feature/go-sdk)
 6. [Thompson Sampling for Multi-Armed Bandits](https://arxiv.org/abs/1707.02038)
-7. [Hanzo Flags Repository](https://github.com/hanzoai/flags)
+7. [Hanzo Flags Repository](https://factory.hanzo.ai/hanzoai/flags)
 8. [HIP-1311: Experiment — Arms, Assignment, a Verdict](./hip-1311-experiment-the-ab-plane.md)
 
 ## Copyright

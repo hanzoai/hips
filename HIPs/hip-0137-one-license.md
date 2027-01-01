@@ -230,7 +230,7 @@ months.
 ### 8. BSD-3-Clause is out of scope for `hanzoai`
 
 `BSD-3-Clause` and `BSD-3-Eco` are not used for original Hanzo work. They remain
-available to `luxfi` and `zoo`, which is where the estate's BSD lineage lives.
+available to `luxdao` and `zoo`, which is where the estate's BSD lineage lives.
 This is a scoping decision, not a judgement about BSD.
 
 BSD-3-Clause appearing on a `hanzoai` repository means one of two things, and
@@ -253,7 +253,7 @@ tracked file name a license"*, then classify what it finds. A confident zero is
 worse than a noisy positive, because nobody runs it twice.
 
 There is a third case, and it resolves to the second. A `hanzoai` repository may
-hold a copy of code that originated in `luxfi` or `zoo` — same estate, different
+hold a copy of code that originated in `luxdao` or `zoo` — same estate, different
 entity, and those orgs are BSD by standard. Its LICENSE names Lux or Zoo as the
 holder, not Hanzo. **That is an upstream like any other and §4 governs: leave the
 license alone.** Being able to reach the copyright holder over lunch does not

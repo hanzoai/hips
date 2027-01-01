@@ -27,7 +27,7 @@ the transaction boundary.
 
 ## Specification
 
-Canonical reference: `luxfi/consensus/protocol/auth/tx_envelope.go`
+Canonical reference: `luxdao/consensus/protocol/auth/tx_envelope.go`
 (auth-pq-surface branch).
 
 ```
@@ -79,9 +79,9 @@ during operator-controlled transition windows.
 
 ## Reference implementation
 
-`luxfi/consensus/protocol/auth/tx_envelope.go` (auth-pq-surface).
-Encoders / decoders: `luxfi/wallet/pq/tx.go`. KAT vectors:
-`luxfi/consensus/protocol/auth/testdata/tx_envelope_v1.json`.
+`luxdao/consensus/protocol/auth/tx_envelope.go` (auth-pq-surface).
+Encoders / decoders: `luxdao/wallet/pq/tx.go`. KAT vectors:
+`luxdao/consensus/protocol/auth/testdata/tx_envelope_v1.json`.
 
 ## Security considerations
 
@@ -100,8 +100,8 @@ is prevented by the profile_id binding. ML-DSA-65 signatures are
 - NIST FIPS 204 — verifier target.
 - NIST SP 800-185 — TupleHash256.
 - NIST SP 800-57 — key management.
-- `luxfi/consensus/config/profiles.go` — profile pin.
-- `luxfi/consensus/protocol/auth/` — canonical implementation.
+- `luxdao/consensus/config/profiles.go` — profile pin.
+- `luxdao/consensus/protocol/auth/` — canonical implementation.
 
 ## Copyright
 

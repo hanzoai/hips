@@ -101,7 +101,7 @@ For bare metal / VM fleets with no existing Kubernetes:
    verifies its checksum before executing anything. The pin lives in
    the cloud release, so `cloud` version N always bootstraps a known
    orchestrator version — reproducible clusters, no `latest`.
-2. **Bootstrap.** Establish independent Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`) durable state and authenticated membership for HA profiles (HIP-0125); expose `hanzoai/kine` as the Kubernetes etcd-compatible adapter before starting dependent k3s servers. For single-node mode use the local substrate. Write the kubeconfig.
+2. **Bootstrap.** Establish independent Hanzo HA (`hanzoai/ha`, backed by `factory.hanzo.ai/luxdao/consensus/protocol/quasar`) durable state and authenticated membership for HA profiles (HIP-0125); expose `hanzoai/kine` as the Kubernetes etcd-compatible adapter before starting dependent k3s servers. For single-node mode use the local substrate. Write the kubeconfig.
 3. **Install the operator.** Apply `hanzoai/operator` and the
    `services.hanzo.ai` CRDs (HIP-0400 family).
 4. **Reconcile.** Apply the deployment's CRs; the operator pulls
@@ -110,7 +110,7 @@ For bare metal / VM fleets with no existing Kubernetes:
    From here on, day-2 is GitOps against CRs — `cluster init` is a
    bootstrapper, not a parallel management plane.
 
-HA and scale-out follow HIP-0125: native Quasar coordination through Hanzo HA (`hanzoai/ha`, `github.com/luxfi/consensus/protocol/quasar`), `hanzoai/kine` as the Kubernetes compatibility adapter, storage-native replication, fenced promotion and Operator reconciliation. Replica counts alone do not constitute HA. Canonical `hanzoai/ingress` (`quasarHA` provider) owns all L4/L7 HA listeners and failover routing; the legacy `hanzo-ha-proxy` and embedded Rust HA proxy are retired. Profiles are composable (`local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`).
+HA and scale-out follow HIP-0125: native Quasar coordination through Hanzo HA (`hanzoai/ha`, `factory.hanzo.ai/luxdao/consensus/protocol/quasar`), `hanzoai/kine` as the Kubernetes compatibility adapter, storage-native replication, fenced promotion and Operator reconciliation. Replica counts alone do not constitute HA. Canonical `hanzoai/ingress` (`quasarHA` provider) owns all L4/L7 HA listeners and failover routing; the legacy `hanzo-ha-proxy` and embedded Rust HA proxy are retired. Profiles are composable (`local`, `sovereign`, `ha`, `distributed`, `mining`, `proving`, `validator`, `reseller`).
 
 **Airgapped variant:** an optional **`cloud-fat`** build `go:embed`s
 the pinned k3s binary for networks that cannot fetch. It is a separate

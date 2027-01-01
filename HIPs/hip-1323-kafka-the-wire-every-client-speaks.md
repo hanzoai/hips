@@ -18,7 +18,7 @@ requires: HIP-0106, HIP-0139
 `kafka` is the Kafka binary protocol spoken on `:9092` and translated to and
 from the JetStream that `pubsub` serves. A standard producer or consumer points
 at the port and works unchanged. It is implemented in `hanzoai/cloud` at
-`apps/kafka` (HIP-0106) over the adaptor at `github.com/hanzoai/kafka`.
+`apps/kafka` (HIP-0106) over the adaptor at `factory.hanzo.ai/hanzoai/kafka`.
 
 It is an ADAPTOR, not a broker. There is one bus; this is one of the wires onto
 it.

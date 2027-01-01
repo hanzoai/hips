@@ -26,16 +26,16 @@ under the strict-PQ profile. Four precompiles are pinned in the EVM
 - `0x0304` `pq_verify_z_auth_proof` — STARK_FRI_SHA3_PQ Z-Chain auth proof
 
 Each precompile returns `(bool ok, bytes payload)` per the canonical Go
-function-pointer interface in `luxfi/consensus/protocol/auth/precompile.go`.
+function-pointer interface in `luxdao/consensus/protocol/auth/precompile.go`.
 Contracts call these precompiles to gate sensitive functions on
 PQ identity without re-implementing the verifier.
 
 ## Specification
 
 Canonical references:
-- `luxfi/consensus/protocol/auth/precompile.go` — function-pointer types
+- `luxdao/consensus/protocol/auth/precompile.go` — function-pointer types
   and the four `PrecompileAddrPQVerify*` constants.
-- `luxfi/coreth/core/vm/contracts_pq.go` — EVM wiring (gas schedule
+- `luxdao/coreth/core/vm/contracts_pq.go` — EVM wiring (gas schedule
   lives here, not in consensus).
 
 ### Precompile 0x0301 — `pq_verify_mldsa65`
@@ -90,7 +90,7 @@ that lives on Z-Chain proving an action to a contract on the EVM side.
 
 Gas-schedule numbers live in the coreth wiring
 (`core/vm/contracts_pq.go`) and are calibrated against the canonical
-verifier benchmark in `luxfi/consensus`. Operators MUST re-benchmark on
+verifier benchmark in `luxdao/consensus`. Operators MUST re-benchmark on
 each major release to prevent under-pricing attacks.
 
 Contracts call these via standard EVM `staticcall`:
@@ -116,16 +116,16 @@ transition.
 
 ## Reference implementation
 
-`luxfi/consensus/protocol/auth/precompile.go`. EVM binding:
-`luxfi/coreth/core/vm/contracts_pq.go`. Test vectors:
-`luxfi/coreth/core/vm/testdata/precompile_pq_v1.json`.
+`luxdao/consensus/protocol/auth/precompile.go`. EVM binding:
+`luxdao/coreth/core/vm/contracts_pq.go`. Test vectors:
+`luxdao/coreth/core/vm/testdata/precompile_pq_v1.json`.
 
 ## Security considerations
 
 The precompile returns the authenticated `AccountID`; contracts MUST
 compare against an expected value, not trust the precompile's success
 flag alone for authorisation. Gas schedule is calibrated against the
-luxfi reference verifier benchmark (1.2 M gas for STARK verify, 0.8 M
+luxdao reference verifier benchmark (1.2 M gas for STARK verify, 0.8 M
 gas for direct ML-DSA-65 verify); operators MUST re-benchmark on
 each major release to prevent under-pricing attacks. The 48-byte
 AccountID format prevents collision attacks against EVM-form 20-byte
@@ -138,8 +138,8 @@ addresses that would otherwise cause auth-skirting.
 - HIP-0086 — TxAuthEnvelope (transcript convention).
 - HIP-0087 — PQ Permit (direct verify consumer).
 - NIST FIPS 204, FIPS 202, SP 800-185, SP 800-57.
-- `luxfi/consensus/protocol/auth/precompile.go`.
-- `luxfi/coreth/core/vm/contracts_pq.go`.
+- `luxdao/consensus/protocol/auth/precompile.go`.
+- `luxdao/coreth/core/vm/contracts_pq.go`.
 
 ## Copyright
 

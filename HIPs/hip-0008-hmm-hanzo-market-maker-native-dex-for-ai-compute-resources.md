@@ -21,7 +21,7 @@ Decentralized AI networks fail when a single contract conflates spot token liqui
 
 Separating the economic layer into four orthogonal primitives yields a minimal, auditable, and mathematically sound foundation:
 
-1. **Pure Spot Exchange (HMM)**: A single-invariant constant-product market maker ($xy = k$) providing continuous price discovery and permissionless liquidity in Lux (`luxfi/standard`).
+1. **Pure Spot Exchange (HMM)**: A single-invariant constant-product market maker ($xy = k$) providing continuous price discovery and permissionless liquidity in Lux (`luxdao/standard`).
 2. **Decentralized Compute Scarcity Pricing (Compute Market)**: A bounded, monotone utilization curve $V(u) = -\ln(1 - u)$ with a hard admission cap ($u_{\max} = 95\%$) and provider minimum price floors.
 3. **Verification and Rewards (Proof of AI)**: Cryptographic, optimistic, and TEE-attested work verification and emission settlement, completely isolated from swap pools.
 4. **Parameter Governance (DAO)**: Timelocked global parameter governance with zero ad-hoc price overrides.
@@ -57,7 +57,7 @@ The generic exchange primitive lives in Lux and is consumed natively across the 
 +-------------------------------------------------------------------+
 ```
 
-- **Lux (`luxfi/standard`)**: Implements the canonical constant-product AMM (`AMMV2Factory`, `AMMV2Pair`, `AMMV2Router`, `HMMMath`) and checked compute scarcity math (`ComputeScarcityPricing`).
+- **Lux (`luxdao/standard`)**: Implements the canonical constant-product AMM (`AMMV2Factory`, `AMMV2Pair`, `AMMV2Router`, `HMMMath`) and checked compute scarcity math (`ComputeScarcityPricing`).
 - **Hanzo Network**: Runs the Compute Market using `ComputeScarcityPricing` over real-time cluster utilization and settles payments against HMM-quoted assets.
 - **Hanzo Cloud**: Routes user inference and training demand to available clusters using scarcity quotes and provider floors.
 - **Hanzo Tasks**: Executes metered compute jobs and emits verifiable receipts.
@@ -199,9 +199,9 @@ The following mechanisms are explicitly **excluded** from HIP-0008 genesis:
 - **Admin price overrides**: No privileged key may set, clamp, or override pool prices or scarcity quotes.
 - **Virtual or synthetic liquidity**: Every unit of liquidity in an HMM pool is backed 1:1 by real deposited token reserves.
 
-### 7. Canonical On-Chain Interface (`luxfi/standard`)
+### 7. Canonical On-Chain Interface (`luxdao/standard`)
 
-The reference Solidity primitives live in `luxfi/standard`:
+The reference Solidity primitives live in `luxdao/standard`:
 
 - **`contracts/amm/AMMV2Pair.sol` / `AMMV2Factory.sol` / `AMMV2Router.sol`**: Canonical symmetric 50/50 constant-product two-asset pool (`xy = k`, `30 bps` LP fee, `MINIMUM_LIQUIDITY = 1000`, zero token minting).
 - **`contracts/amm/libraries/HMMMath.sol`**: Checked wide-integer (`Math.mulDiv`) swap quotes (`amountOut`, `amountIn`, `spotPrice`, `checkInvariant`) supporting parameterized `feeBps` and enforcing conservative rounding and `minAmountOut`.
@@ -235,7 +235,7 @@ The reference Solidity primitives live in `luxfi/standard`:
 1. [HIP-0000: Hanzo AI Architecture Framework](./hip-0000-hanzo-ai-architecture-framework.md)
 2. [HIP-0001: AI Coin - Hanzo's Native Currency](./hip-0001-ai-coin-hanzos-native-currency.md)
 3. [HIP-0020: Blockchain Node Standard](./hip-0020-blockchain-node-standard.md)
-4. Lux Standard Smart Contracts (`luxfi/standard`): `contracts/amm/AMMV2Pair.sol`, `contracts/amm/libraries/HMMMath.sol`, `contracts/ai/compute/ComputeScarcityPricing.sol`
+4. Lux Standard Smart Contracts (`luxdao/standard`): `contracts/amm/AMMV2Pair.sol`, `contracts/amm/libraries/HMMMath.sol`, `contracts/ai/compute/ComputeScarcityPricing.sol`
 - [Hanzo Network Whitepaper](https://papers.hanzo.ai/network-whitepaper) (2024-10-20, Hanzo Research Paper)
 
 ## Copyright

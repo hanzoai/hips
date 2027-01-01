@@ -1,6 +1,6 @@
 # Hanzo — Open Intelligence: architecture atlas
 
-Non-normative reading guide and audit snapshot, 2026-12-06. Source: [369-HIP consolidation candidate](https://github.com/hanzoai/hips/pull/95), commit `9987dc3fe3ed7f932c59309484a97e1e55ad3131`, and its generated `hip-reconciliation.json` and `app-catalog.json`. Main at review time indexed 374; this candidate indexes 369 unique IDs. The source branch is unmerged. The atlas introduces no HIP, runtime, repository or public API. Counts reflect the source declarations, not independently reproduced production evidence.
+Non-normative reading guide and audit snapshot, 2026-12-06. Source: [369-HIP consolidation candidate](https://factory.hanzo.ai/hanzoai/hips/pull/95), commit `9987dc3fe3ed7f932c59309484a97e1e55ad3131`, and its generated `hip-reconciliation.json` and `app-catalog.json`. Main at review time indexed 374; this candidate indexes 369 unique IDs. The source branch is unmerged. The atlas introduces no HIP, runtime, repository or public API. Counts reflect the source declarations, not independently reproduced production evidence.
 
 ## First principles
 
@@ -26,7 +26,7 @@ People / organizations
             Zoo research policies | Lux proof and settlement primitives
 ```
 
-Identity, authorization, tenant separation, KMS, placement and audit apply across layers; no inferred remote fallback. First-party native release profiles must not require Node.js/Next.js/Python backend servers or standalone Base. Optional research tooling, frontend assets and confined user workloads are allowed. Native backend target is elaborated in [HIPs #96](https://github.com/hanzoai/hips/pull/96), not yet integrated into this pinned snapshot. Use canonical registered `/v1/<svc>` operations and stable ZAP identities; Git/OAuth/MCP and other explicit protocol boundaries retain compatible adapters.
+Identity, authorization, tenant separation, KMS, placement and audit apply across layers; no inferred remote fallback. First-party native release profiles must not require Node.js/Next.js/Python backend servers or standalone Base. Optional research tooling, frontend assets and confined user workloads are allowed. Native backend target is elaborated in [HIPs #96](https://factory.hanzo.ai/hanzoai/hips/pull/96), not yet integrated into this pinned snapshot. Use canonical registered `/v1/<svc>` operations and stable ZAP identities; Git/OAuth/MCP and other explicit protocol boundaries retain compatible adapters.
 
 ### Factory flywheel
 
@@ -628,7 +628,7 @@ Generated reconciliation reports 15 material discrepancies, 15 dangling IDs (29 
 - Reconcile HIP-0512 Experiment evidence and HIP-1311 Experiment A/B semantics; HIP-1160 Task board and HIP-1062 durable Workflow/Tasks semantics; HIP-1145 research record and HIP-1334 research runtime; no name-based merging.
 - Do not remove the legally held legacy hanzoai/bot repository; hanzo-inc/bot is authoritative product. Prove zero live legacy gateway dependencies before archive with legal clearance.
 - Canonical source and deployment target is Factory per operator direction; this GitHub snapshot is a review mirror and does not prove Factory ancestry or production deployment.
-- Current Qwen4/Zen 7 research is an example of the loop: fix multi-turn tool results ([Engine #192](https://github.com/hanzoai/engine/issues/192)), qualify Metal ([#193](https://github.com/hanzoai/engine/issues/193)), reuse existing GDN/QSA/MTP and memory work ([#63](https://github.com/hanzoai/engine/issues/63)), measure real matched agent tasks ([Gen #37](https://github.com/hanzoai/gen/issues/37)). Preserve upstream reference and permissive license; no unverified speedups or model-quality claims.
+- Current Qwen4/Zen 7 research is an example of the loop: fix multi-turn tool results ([Engine #192](https://factory.hanzo.ai/hanzoai/engine/issues/192)), qualify Metal ([#193](https://factory.hanzo.ai/hanzoai/engine/issues/193)), reuse existing GDN/QSA/MTP and memory work ([#63](https://factory.hanzo.ai/hanzoai/engine/issues/63)), measure real matched agent tasks ([Gen #37](https://factory.hanzo.ai/hanzoai/gen/issues/37)). Preserve upstream reference and permissive license; no unverified speedups or model-quality claims.
 
 ### Execution order
 

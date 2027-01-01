@@ -100,7 +100,7 @@ the SEV-SNP and TDX report request paths exist in \code{hanzoai/vm}
 evidence type exist in \code{hanzoai/node} (\code{hanzo-libs/hanzo-attest}); the
 wallet custody backends exist in \code{hanzoai/cloud} (\code{apps/wallet}) and
 \code{hanzoai/cli} (\code{hanzo wallet}); the validator manager exists in
-\code{luxfi/standard}. The identity binding between them, the epoch statement,
+\code{luxdao/standard}. The identity binding between them, the epoch statement,
 cluster admission by address, and forfeiture do not exist and are proposed here.
 \end{abstract}
 
@@ -505,7 +505,7 @@ event.
 
 \emph{Observed:} the vendored validator manager sets
 \code{\_posValidatorInfo[validationID].owner = \_msgSender()} at registration
-(\code{luxfi/standard}, \code{contracts/validators/PoSValidatorManager.sol}:440)
+(\code{luxdao/standard}, \code{contracts/validators/PoSValidatorManager.sol}:440)
 and authorizes end-of-validation, reward withdrawal and recipient changes against
 that one address (lines 196, 261, 303). There is no second address field. The
 registration therefore knows $A_o$ and does not know $A_n$; supplying the binding
@@ -706,7 +706,7 @@ think they were being careful:
 
 \emph{Observed} for the KMS envelope this relies on: secrets are sealed as
 AES-256-GCM over a per-secret data key with the data key wrapped by ML-KEM
-(\code{luxfi/kms}, \code{pkg/store/secrets.go}, \code{ModeStandard = "aead+mlkem"}),
+(\code{luxdao/kms}, \code{pkg/store/secrets.go}, \code{ModeStandard = "aead+mlkem"}),
 the additional authenticated data binds path, name, environment and version, and
 \code{pkg/store/crypto\_test.go:TestAADBindingPreventsSwap} demonstrates that
 swapping one secret's wrapped data key into another fails. Transport is a ZAP
@@ -1129,7 +1129,7 @@ to one identifier. It is \hyperref[sec:req]{IR-6}.
 
 \subsection{What exists}
 
-\emph{Observed}, in \code{luxfi/standard}, \code{contracts/validators/} --- the
+\emph{Observed}, in \code{luxdao/standard}, \code{contracts/validators/} --- the
 vendored ACP-77 validator manager, renamed to Network/L1 nomenclature with the ABI
 preserved:
 
@@ -1568,7 +1568,7 @@ What this design does not fix, stated plainly so nobody has to discover it later
   \code{nodeID}'s uniqueness, and verifies possession of neither. Uniqueness
   prevents two registrations of one \code{nodeID} on the same manager; it does not
   establish that the registrant holds the corresponding secrets. The primitive
-  already exists (\code{luxfi/keys}, \code{pop.go}, \code{ProofOfPossession}).
+  already exists (\code{luxdao/keys}, \code{pop.go}, \code{ProofOfPossession}).
 \item \textbf{A coordinated operator can run copies undetected.} \S\ref{sec:equiv}
   says exactly what the detector does and does not see, and
   Claim~\ref{cl:nomoney} bounds the gain. It does not remove it.
@@ -1606,10 +1606,10 @@ KMS/MPC, and local custody in the OS keychain. EVM address derivation at
 \code{treasury}, \code{safe}), key rotation, audit emission, a \code{TierValidator}
 tier, EIP-2 low-$S$ normalization, and fail-closed behavior when the MPC cluster
 is absent. \\[3pt]
-\code{luxfi/kms} &
+\code{luxdao/kms} &
 AES-256-GCM with an ML-KEM-wrapped data key, AAD bound to path/name/environment/version,
 with a test that a swapped data key fails; hybrid X25519 + ML-KEM-768 transport. \\[3pt]
-\code{luxfi/standard},\newline \code{contracts/validators} &
+\code{luxdao/standard},\newline \code{contracts/validators} &
 ACP-77 validator manager: bonded registration, \code{owner}, uptime-conditioned
 rewards, churn limits, end-of-validation. No slashing. \\[3pt]
 \code{hanzoai/cloud},\newline \code{cli/link.go} &

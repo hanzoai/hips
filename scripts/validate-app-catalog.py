@@ -89,7 +89,7 @@ def validate(catalog: dict, root: Path, require_hip_files: bool = False) -> tupl
         if a.get("route") != f"/{aid}":
             errors.append(f"{where}: route is not /{aid}")
 
-        issue = f"https://github.com/hanzo-inc/app/issues/{ISSUE_BASE + n - 1}"
+        issue = f"https://factory.hanzo.ai/hanzo-inc/app/issues/{ISSUE_BASE + n - 1}"
         if a.get("issue") != issue:
             errors.append(f"{where}: issue should be {issue}")
 

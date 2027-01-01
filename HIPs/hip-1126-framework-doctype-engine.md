@@ -18,8 +18,8 @@ requires: HIP-0026, HIP-0106, HIP-0139
 `/v1/framework` is document types an org defines: describe a record once — its
 fields, naming rule, lifecycle, and which role may do what — then create, list,
 submit and cancel documents against it. The engine is
-`github.com/hanzoai/framework`, built on the metadata model
-`github.com/hanzoai/doctype`; neither knows what HTTP is, and the cloud
+`factory.hanzo.ai/hanzoai/framework`, built on the metadata model
+`factory.hanzo.ai/hanzoai/doctype`; neither knows what HTTP is, and the cloud
 subsystem at `apps/framework` is the adapter — the "place" in the engine's
 layering (`apps/framework/framework.go:6-14`). This HIP states the store the
 place opens, how a request becomes an engine caller, and the one surface that

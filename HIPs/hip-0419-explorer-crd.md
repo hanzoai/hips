@@ -16,7 +16,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `Explorer` CRD is a Service facade for `luxfi/explorer`, the block explorer UI + API. It reads indexed chain data from a backing `Indexer` and presents a web UI for blocks, transactions, accounts, and contracts.
+The `Explorer` CRD is a Service facade for `luxdao/explorer`, the block explorer UI + API. It reads indexed chain data from a backing `Indexer` and presents a web UI for blocks, transactions, accounts, and contracts.
 
 ## Specification
 
@@ -28,7 +28,7 @@ The `Explorer` CRD is a Service facade for `luxfi/explorer`, the block explorer 
 
 Same shape as `Service` (HIP-400). Conventionally:
 
-- `image.repository`: `ghcr.io/luxfi/explorer`
+- `image.repository`: `ghcr.io/luxdao/explorer`
 - two containers in some deployments: API + frontend, or one image serving both
 - env: `INDEXER_URL`, `RPC_URL`
 
@@ -42,7 +42,7 @@ metadata:
   namespace: hanzo
 spec:
   image:
-    repository: ghcr.io/luxfi/explorer
+    repository: ghcr.io/luxdao/explorer
     tag: 1.2.2
   replicas: 2
   env:

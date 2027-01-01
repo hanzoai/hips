@@ -23,7 +23,7 @@ no predicate that says a commit is worth including at all.
 This proposal supplies both.
 
 **Agreement** comes from running ref updates — not commits — through
-`luxfi/consensus`. A push stops being an operation one machine performs and
+`luxdao/consensus`. A push stops being an operation one machine performs and
 becomes a proposal a quorum accepts.
 
 **Worth** comes from **Proof of Code**: a commit is valid when it builds and its
@@ -303,7 +303,7 @@ because one model was confident, it is merged because independent machines built
 it, independent judges failed to fault it, and a quorum signed. That is a
 stronger claim than any single reviewer — human or model — can make alone.
 
-### 8. Mapping to `luxfi/consensus`
+### 8. Mapping to `luxdao/consensus`
 
 The engine is already generic over the decided value:
 
@@ -428,7 +428,7 @@ want it. Reject-only from the first commit — never as a later hardening.
 
 - `LP-5220` / [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) — Proof of AI verification and PoUI execution
 - HIP-0005 — Post-quantum security
-- `luxfi/consensus` — `NewDAG`, `NewBlock`, `pkg/c`
+- `luxdao/consensus` — `NewDAG`, `NewBlock`, `pkg/c`
 - `76ba365e128` — QuasarKeeperConsensus on consensus2
 - Incidents, 2026-07-25 — `hanzoai/ml` 7,843→6,261 (4,953 trees both sides);
   `hanzoai/engine` `181fb61f`→`1df24461`

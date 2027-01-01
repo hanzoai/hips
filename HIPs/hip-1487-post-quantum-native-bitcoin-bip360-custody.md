@@ -97,7 +97,7 @@ there is no "chain profile" or downgrade switch:
 
 ## Reference Implementation
 
-Canonical Go implementation in `luxfi/bridge`:
+Canonical Go implementation in `luxdao/bridge`:
 - `internal/pqbtc` (`types.go`, `address.go`, `sighash.go`, `crypto.go`, `witness.go`, `bridge_policy.go`)
 - `internal/mchain/btc_pq_address.go`
 - `internal/txassembler/btc_pq.go`

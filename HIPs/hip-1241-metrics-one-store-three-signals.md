@@ -52,7 +52,7 @@ serves `/v1/o11y/logs` and `/v1/o11y/traces` against a different store
 (HIP-1240).
 
 Every operation is value-shaped, and none is typed in cloud: the module
-registers its own routes and imports only `zap-proto/zip` and `luxfi` —
+registers its own routes and imports only `zap-proto/zip` and `luxdao` —
 deliberately, it depends on what it uses — so it cannot reach the prose
 registry. The prose is therefore declared beside the mount
 (`build.go:1197`, `describeMetrics`), keyed to the addresses, registered only
@@ -62,7 +62,7 @@ when the routes are.
 
 The capability owns its own store and nothing else: a per-tenant, WAL-durable
 native store under `Deps.DataDir` (`hanzoai/metrics` `mount.go`), ingesting
-`luxfi/metric.MetricBatch` — the same shape the ZAP `MsgMetricBatch` transport
+`luxdao/metric.MetricBatch` — the same shape the ZAP `MsgMetricBatch` transport
 carries — behind a deliberately tiny storage API (Append, Query, SeriesCount).
 It shares nothing with the `event.*` warehouse plane.
 

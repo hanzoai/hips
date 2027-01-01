@@ -32,7 +32,7 @@ This proposal defines the standard for Hanzo Node (`hanzod`), a Rust-based block
 
 All nodes participating in the Hanzo compute network MUST implement the active normative contracts in `LP-0045`, `LP-10600..10603`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), and [HIP-1483](./hip-1483-joint-multi-client-conformance.md).
 
-**Repository**: [github.com/hanzoai/node](https://github.com/hanzoai/node)
+**Repository**: [factory.hanzo.ai/hanzoai/node](https://factory.hanzo.ai/hanzoai/node)
 **Language**: Rust (`hanzod`, interoperable with Go `luxd` and C++ `zood`)
 **Networking**: ZAP + `NODE_PQ_HANDSHAKE_V1` (`LP-10600`, `LP-10602`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md); supersedes legacy `libp2p`/`gossipsub`)
 **Consensus**: Quasar (`LP-0100`/`LP-0110`, `lux-rs/node`) + PoAI A-chain attestation ([HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md))
@@ -101,7 +101,7 @@ Lux L1 (Settlement) 2-4s        4500 TPS      Economic (staked LUX)
 Hanzo Node (Coord)   200ms       10000+ TPS    Compute (PoAI)
 ```
 
-Settlement occurs via periodic checkpoints. Every N Hanzo blocks (configurable, default 100 -- approximately every 20 seconds), the node posts a state root and payment summary to Lux L1 via the luxfi bridge. This gives Lux-level finality to economic outcomes while keeping coordination latency independent.
+Settlement occurs via periodic checkpoints. Every N Hanzo blocks (configurable, default 100 -- approximately every 20 seconds), the node posts a state root and payment summary to Lux L1 via the luxdao bridge. This gives Lux-level finality to economic outcomes while keeping coordination latency independent.
 
 ## Specification
 
@@ -139,7 +139,7 @@ A Hanzo Node consists of four major subsystems, each responsible for a distinct 
           |                    |                      |
           v                    v                      v
    JSON-RPC API         Lux Settlement         Metrics/Logs
-   (port 8545)          (luxfi bridge)         (Prometheus)
+   (port 8545)          (luxdao bridge)         (Prometheus)
 ```
 
 #### Networking Subsystem (Legacy libp2p — Superseded by ZAP + `NODE_PQ_HANDSHAKE_V1`)
@@ -996,7 +996,7 @@ pub struct LuxCheckpoint {
 
 #### Bridge Contract
 
-The checkpoint is submitted to a bridge contract on Lux C-Chain using the luxfi Rust SDK.
+The checkpoint is submitted to a bridge contract on Lux C-Chain using the luxdao Rust SDK.
 
 ```rust
 use luxfi_sdk::bridge::{BridgeClient, CheckpointSubmission};
@@ -1053,7 +1053,7 @@ Client Response (streaming)
 
 Token exchange and compute pricing are separated per [HIP-0008](./hip-0008-hmm-hanzo-market-maker-native-dex-for-ai-compute-resources.md):
 
-- **HMM (`xy = k`)** provides pure constant-product spot liquidity and 30-minute TWAP price discovery in Lux (`luxfi/standard`). It never mints `$AI` and never directly adjusts compute schedules.
+- **HMM (`xy = k`)** provides pure constant-product spot liquidity and 30-minute TWAP price discovery in Lux (`luxdao/standard`). It never mints `$AI` and never directly adjusts compute schedules.
 - **Compute Market Scarcity Potential** ($V(u) = -\ln(1 - u)$) adjusts real-time compute prices against cluster utilization $u$ relative to target utilization $u_* = 80\%$ with a hard admission ceiling $u_{\max} = 95\%$ and provider minimum floor $P_{\min}$:
 
 ```
@@ -1077,7 +1077,7 @@ Candle is used in two contexts within Hanzo Node:
 
 #### Lux Network (Settlement)
 
-All economic settlement uses luxfi packages. The node never imports go-ethereum or ava-labs libraries.
+All economic settlement uses luxdao packages. The node never imports go-ethereum or ava-labs libraries.
 
 ```toml
 # Cargo.toml dependencies for Lux integration
@@ -1174,7 +1174,7 @@ The SHA-256 hash of the canonical JSON encoding of this genesis block header is 
 
 ## Reference Implementation
 
-**Repository**: [github.com/hanzoai/node](https://github.com/hanzoai/node)
+**Repository**: [factory.hanzo.ai/hanzoai/node](https://factory.hanzo.ai/hanzoai/node)
 
 **Crate Structure**:
 - `hanzo-node` -- Binary entry point and CLI
@@ -1182,7 +1182,7 @@ The SHA-256 hash of the canonical JSON encoding of this genesis block header is 
 - `hanzo-network` -- libp2p networking layer
 - `hanzo-storage` -- RocksDB state management
 - `hanzo-rpc` -- JSON-RPC API server
-- `hanzo-bridge` -- Lux L1 settlement bridge (luxfi packages)
+- `hanzo-bridge` -- Lux L1 settlement bridge (luxdao packages)
 - `hanzo-types` -- Shared types (blocks, transactions, inventory)
 
 **Build and Run**:

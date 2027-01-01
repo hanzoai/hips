@@ -26,7 +26,7 @@ every listed control exists. It composes existing personal preferences
 interface MUST NOT manufacture a second source of truth for any of them.
 
 The target application is the Hanzo web app; the public app contract lives at
-https://github.com/hanzoai/app. It must have the same semantics on desktop and
+https://factory.hanzo.ai/hanzoai/app. It must have the same semantics on desktop and
 mobile, allowing device-only controls to remain device-only.
 
 ## Motivation

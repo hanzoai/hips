@@ -377,7 +377,7 @@ class EcosystemTests(unittest.TestCase):
         campaigns = deepcopy(self.campaigns)
         campaign = campaigns["campaigns"][0]
         complete_campaign(campaign)
-        campaign["demonstration"]["url"] = "https://github.com/hanzoai/hips"
+        campaign["demonstration"]["url"] = "https://factory.hanzo.ai/hanzoai/hips"
         target = next(
             t
             for t in self.registry["targets"]
@@ -391,7 +391,7 @@ class EcosystemTests(unittest.TestCase):
             hits = ecosystem.find_forbidden_catalog_terms({"alternatives": [bad]}, allow_private_org=True)
             self.assertTrue(hits, f"expected {bad!r} to be flagged")
         leak = ecosystem.find_forbidden_catalog_terms(
-            {"issue": "https://github.com/hanzo-inc/app/issues/589"},
+            {"issue": "https://factory.hanzo.ai/hanzo-inc/app/issues/589"},
             allow_private_org=False,
         )
         self.assertTrue(leak, "expected hanzo-inc/ leak to be flagged in public projections")

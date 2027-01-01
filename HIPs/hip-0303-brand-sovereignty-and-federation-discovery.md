@@ -17,7 +17,7 @@ tags: [brand, white-label, federation, governance, pointer]
 
 ## Abstract
 
-Hanzo adopts [LP-0010](https://github.com/luxfi/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) verbatim. The Lux Proposal is the canonical spec for the schema, the per-org sovereignty rule, the white-label-by-fork model, the `/.well-known/<appId>.json` discovery endpoint (IETF RFC 8615), and the ConfigMap peer overlay. Hanzo's `hanzoai/*` repos carry only Hanzo brand data; HTTP federation discovery for Hanzo apps happens at `/.well-known/<appId>.json` per the shared spec.
+Hanzo adopts [LP-0010](https://factory.hanzo.ai/luxdao/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) verbatim. The Lux Proposal is the canonical spec for the schema, the per-org sovereignty rule, the white-label-by-fork model, the `/.well-known/<appId>.json` discovery endpoint (IETF RFC 8615), and the ConfigMap peer overlay. Hanzo's `hanzoai/*` repos carry only Hanzo brand data; HTTP federation discovery for Hanzo apps happens at `/.well-known/<appId>.json` per the shared spec.
 
 This document records Hanzo-specific adoption details and the commit log; the normative text lives in LP-0010.
 
@@ -25,7 +25,7 @@ This document records Hanzo-specific adoption details and the commit log; the no
 
 - **Canonical brand package**: `@hanzo/brand@1.3.0` (npm, source at `hanzoai/brand`). Deprecated alias `@hanzoai/brand` 404s on npm — do not use; any remaining references MUST migrate to `@hanzo/brand`.
 - **Hanzo sovereign L1 branding**: Hanzo Mainnet is a sovereign L1 (`networkId == chainId == 36963`) running Lux Consensus (Quasar algorithms). Hanzo apps that surface chain identity (block explorers, bridges) MAY display the chain name "Hanzo Mainnet" — chain identity is network metadata, not brand identity, and is therefore exempt from LP-0010's cross-brand pollution rule. The inverse also holds: Lux's canonical explorer displaying "Hanzo Mainnet" or a Hanzo chain logo is network metadata, not cross-brand pollution.
-- **Hanzo source-tree scope**: `hanzoai/*` GitHub repos host Hanzo brand data only. No Lux / Zoo / Pars brand presets, k8s manifests, or federation peer URLs in source. Cross-org image references (`ghcr.io/luxfi/node` pulled as an upstream OSS dep) are exempt per LP-0010 §7.
+- **Hanzo source-tree scope**: `hanzoai/*` GitHub repos host Hanzo brand data only. No Lux / Zoo / Pars brand presets, k8s manifests, or federation peer URLs in source. Cross-org image references (`ghcr.io/luxdao/node` pulled as an upstream OSS dep) are exempt per LP-0010 §7.
 - **IAM white-labeling**: `hanzoai/iam` is white-labeled by domain at runtime (same code, brand resolved from the JWKS issuer config) rather than by fork.
 
 ## Reference implementation (Hanzo)
@@ -40,8 +40,8 @@ This document records Hanzo-specific adoption details and the commit log; the no
 
 ## See also
 
-- [LP-0010](https://github.com/luxfi/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) — canonical spec
-- [ZIP-0031](https://github.com/zooai/zips/blob/main/ZIPs/zip-0031-brand-sovereignty-and-federation-discovery.md) — Zoo's adoption pointer
+- [LP-0010](https://factory.hanzo.ai/luxdao/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) — canonical spec
+- [ZIP-0031](https://factory.hanzo.ai/zooai/zips/blob/main/ZIPs/zip-0031-brand-sovereignty-and-federation-discovery.md) — Zoo's adoption pointer
 - HIP-0005 — Post-Quantum Security for AI Infrastructure
 - HIP-0010 — Model Context Protocol (MCP) Integration Standards
 - HIP-0014 — Application Deployment Standard

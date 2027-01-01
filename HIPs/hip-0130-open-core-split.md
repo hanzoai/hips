@@ -671,12 +671,12 @@ routing intelligence is a hosted service, because it could not be anything else.
 #### 3.0 Excluding Enso and Zen is a dependency drop, not an extraction
 
 Verified: **no scoring or selection algorithm is in this repo.** The router
-lives entirely in `github.com/hanzoai/ai`. The git history proves it — the
+lives entirely in `factory.hanzo.ai/hanzoai/ai`. The git history proves it — the
 v1.801.140 release that shipped the allowlist and the dial (`db2e9284`) touches
 `go.mod` and `go.sum` and nothing else, three lines changed. Every Enso commit
 in this repo's history has that shape.
 
-Zen is the same: `github.com/hanzoai/zen v1.4.4`, mounted through clean
+Zen is the same: `factory.hanzo.ai/hanzoai/zen v1.4.4`, mounted through clean
 interfaces (`zen.Config{Logger, Key, Tenant, Gate, Meter}`, `apps/zen.go:62`).
 `apps/zen.go` is billing and tenancy glue; the serving stack is elsewhere.
 
@@ -805,7 +805,7 @@ transfer.
 
 1. **The release gate — silent, and the worst of these.**
    `clients/platform/release.go:46` pins
-   `releaseRepoURL = "https://github.com/hanzoai/cloud"`;
+   `releaseRepoURL = "https://factory.hanzo.ai/hanzoai/cloud"`;
    `clients/platform/push.go:107` gates every release on
    `sameRepo(releaseRepoURL, ev.CloneURL)`. There is **no `else` branch** on
    `if isReleasePush(ev)` in `buildFromPush` (`push.go:28`) — no log, no metric,
@@ -847,7 +847,7 @@ transfer.
    very tree, `cloud-wt`, is one). Deduplicated by gitdir: **12 distinct repos**
    require or replace `hanzoai/cloud` — `ai, vm, licensing, kms, commerce, o11y,
    mpc, visor, gateway, iam, ml, mcp` — and **8** reference `hanzoai/commerce`.
-   The OSS module keeps the path `github.com/hanzoai/cloud`, so all 12 need **no
+   The OSS module keeps the path `factory.hanzo.ai/hanzoai/cloud`, so all 12 need **no
    edit**. That is the point of importing rather than forking. The private build
    takes a new path. Go modules stay v1.x.x; this is not a v2.
 
@@ -1218,9 +1218,9 @@ a follow-up.
 
 Stated here because it changes what this HIP is for.
 
-**The Enso router is already public.** `github.com/hanzoai/ai` is a public
+**The Enso router is already public.** `factory.hanzo.ai/hanzoai/ai` is a public
 repository. As of this writing the following are readable without
-authentication at `raw.githubusercontent.com/hanzoai/ai/main/`, all returning
+authentication at `factory.hanzo.ai/hanzoai/ai/raw/branch/main/`, all returning
 HTTP 200:
 
 ```
@@ -1403,11 +1403,11 @@ cluster is configured.
 
 #### 11.1 The house pattern already exists — mirror it
 
-`luxfi/aml` carries the **Lux Ecosystem License v1.2**, documented in its
+`luxdao/aml` carries the **Lux Ecosystem License v1.2**, documented in its
 `LICENSING.md` as the patent-protected tier of a three-tier IP strategy: free
 for Authorized Networks, free for Research Use (explicitly including
 *evaluation*), commercial use outside that requires a paid license, with a
-canonical strategy doc in `luxfi/.github` and a `licensing@` contact.
+canonical strategy doc in `luxdao/.github` and a `licensing@` contact.
 
 Hanzo has no equivalent — `hanzoai/.github` documents Zen but no licensing
 tiers. We draft the **Hanzo Ecosystem License** mirroring Lux structurally, with
@@ -1439,7 +1439,7 @@ charging them converts a advocate into an evaluator who leaves.
 LICENSE            Apache-2.0. MUST explicitly carve out ee/.
 ee/LICENSE         Hanzo Ecosystem License v1.
 ee/LICENSING.md    Plain-language tier explanation + licensing@hanzo.ai.
-hanzoai/.github    Canonical strategy doc, mirroring luxfi/.github.
+hanzoai/.github    Canonical strategy doc, mirroring luxdao/.github.
 ```
 
 Every file under `ee/` carries a header identifying it as licensed, not Apache.

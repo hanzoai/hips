@@ -108,7 +108,7 @@ wins and the per-connection budget — 8.02 KiB and 1.00 goroutine per
 connection, 100k conns per 1 GiB replica — are documented in HIP-0106
 "Per-replica capacity budget" and are not restated here).
 
-Logging is `luxfi/log` via `c.Log()` — never `slog`, never `uber/zap`.
+Logging is `luxdao/log` via `c.Log()` — never `slog`, never `uber/zap`.
 
 ### Lifecycle
 

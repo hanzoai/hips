@@ -17,7 +17,7 @@ requires: HIP-0001, HIP-0002, HIP-0004
 
 This proposal defines the Agent SDK specification, Hanzo's multi-agent systems framework with orchestration, network routing, shared state management, and MCP support. The SDK enables building, deploying, and managing autonomous AI agents that can collaborate to solve complex tasks.
 
-**Repository**: [github.com/hanzoai/agent](https://github.com/hanzoai/agent)  
+**Repository**: [factory.hanzo.ai/hanzoai/agent](https://factory.hanzo.ai/hanzoai/agent)  
 **PyPI**: `hanzoai-agent`  
 **NPM**: `@hanzoai/agent`
 
@@ -424,7 +424,7 @@ const result = await orchestrator.execute({
 ```
 
 4. [HIP-0010: Model Context Protocol (MCP) Integration Standards](./hip-0010-model-context-protocol-mcp-integration-standards.md)
-5. [Agent SDK Repository](https://github.com/hanzoai/agent)
+5. [Agent SDK Repository](https://factory.hanzo.ai/hanzoai/agent)
 
 ## References
 

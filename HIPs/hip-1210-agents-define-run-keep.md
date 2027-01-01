@@ -99,7 +99,7 @@ gets, it emits the per-run trace: an `agent.run` root span with nested
 
 ### Upstreams
 
-The conversation orchestrator embeds `github.com/hanzoai/agent` v1.0.6 (MIT;
+The conversation orchestrator embeds `factory.hanzo.ai/hanzoai/agent` v1.0.6 (MIT;
 its LICENSE carries OpenAI's copyright — the agents-SDK lineage the module
 forks), which registers the conversation routes and owns their per-org
 history (`apps/agents/conversation.go`). The module composes those four routes

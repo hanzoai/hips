@@ -110,7 +110,7 @@ own log lines; no additional spans or metrics.
 It forks and embeds nothing. It is a client of the deployment's Hanzo Factory,
 speaking Factory's REST dialect, and the recipient of GitHub issues the
 integrations feeder mirrors in through the sink in §2. The per-tenant index
-rides `github.com/hanzoai/sqlite` (MIT / Apache-2.0 dual).
+rides `factory.hanzo.ai/hanzoai/sqlite` (MIT / Apache-2.0 dual).
 
 ### §7 Stage
 

@@ -189,7 +189,7 @@ HIP-0139 §8.4 names.
 ### §8 Upstream
 
 It derives from no upstream project: nothing here is forked, embedded or
-mirrored. Persistence links `github.com/hanzoai/sqlite` (MIT / Apache-2.0 dual),
+mirrored. Persistence links `factory.hanzo.ai/hanzoai/sqlite` (MIT / Apache-2.0 dual),
 the one SQLite driver cloud links. Provider identifiers match the ids the Hanzo
 usage collector registers, by value — a shared vocabulary, not shared code.
 

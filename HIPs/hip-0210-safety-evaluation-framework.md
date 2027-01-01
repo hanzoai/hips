@@ -4,7 +4,7 @@ title: Safety Evaluation Framework
 tags: [ai-ethics, safety, evaluation, testing]
 description: Framework for evaluating AI system safety through comprehensive testing and red teaming.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://github.com/hanzoai/hips/discussions
+discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

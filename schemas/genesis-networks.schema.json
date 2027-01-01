@@ -161,7 +161,7 @@
           "properties": {
             "sourceRepo": {
               "type": "string",
-              "pattern": "^(luxfi|hanzoai|zooai)/[a-z0-9-]+$"
+              "pattern": "^(luxdao|hanzoai|zooai)/[a-z0-9-]+$"
             },
             "artifactPath": {
               "type": "string",

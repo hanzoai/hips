@@ -267,10 +267,10 @@ The bridge reads P-Chain state to:
 - Coordinate validator rotation by reading stake rankings from both networks.
 
 ```go
-// Bridge validator eligibility check (uses luxfi packages, NOT go-ethereum)
+// Bridge validator eligibility check (uses luxdao packages, NOT go-ethereum)
 import (
-    "github.com/luxfi/node/vms/platformvm"
-    "github.com/luxfi/node/ids"
+    "lux.network/node/vms/platformvm"
+    "lux.network/node/ids"
 )
 
 func IsEligibleBridgeValidator(nodeID ids.NodeID, chainID ids.ID) (bool, error) {

@@ -101,7 +101,7 @@ A record is 274 bytes, canonical and strict (exact length, version 2, no trailin
 | `issued` | 8 | unix seconds |
 | `expiry` | 8 | unix seconds; `issued + ClaimTTL` |
 
-The reference codec is the `poai` package of `github.com/luxfi/precompile`; its test vectors govern. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches; `quality` is within `QualityMin..100`; `requests` is at least 1; `epoch < eraEpochs` and `eraEpochs` is within 1 to 4096; `work` equals `requests * quality`, is nonzero and at most `epochWork`; `epochBudget` equals the recomputed budget; `gross` equals the payout formula and is nonzero; `gross <= cumulativeAfter <= epochBudget`; `fee >= gross` (`poai.ErrFee`, which `mint` returns under its own name); and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past an epoch budget, the per-request ceiling, or a pro-rata share.
+The reference codec is the `poai` package of `factory.hanzo.ai/luxdao/precompile`; its test vectors govern. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches; `quality` is within `QualityMin..100`; `requests` is at least 1; `epoch < eraEpochs` and `eraEpochs` is within 1 to 4096; `work` equals `requests * quality`, is nonzero and at most `epochWork`; `epochBudget` equals the recomputed budget; `gross` equals the payout formula and is nonzero; `gross <= cumulativeAfter <= epochBudget`; `fee >= gross` (`poai.ErrFee`, which `mint` returns under its own name); and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past an epoch budget, the per-request ceiling, or a pro-rata share.
 
 The destination credits `user = floor(gross * UserBps / 10000)` and `provider = gross - user`. The proposed default uses `UserBps = 7000` and `ProviderBps = 3000`. The separate fee burn leaves this split unchanged.
 
@@ -187,7 +187,7 @@ Every signed emission operation is bound to the A-chain's own network id, which 
 
 ### Post-quantum attestation
 
-A record, an anchor attestation and a parameter record are each the payload of a `luxfi/warp` `Message` carried in a warp `Envelope` whose source chain is the A-chain. The signed subject is the keccak256 digest `D` over the message, as warp defines it. The chain config sets the warp profile to strict post-quantum. Under that profile a chain MUST refuse an envelope that has no post-quantum lane, and MUST NOT accept the classical BLS lane alone. The post-quantum lanes warp provides are:
+A record, an anchor attestation and a parameter record are each the payload of a `luxdao/warp` `Message` carried in a warp `Envelope` whose source chain is the A-chain. The signed subject is the keccak256 digest `D` over the message, as warp defines it. The chain config sets the warp profile to strict post-quantum. Under that profile a chain MUST refuse an envelope that has no post-quantum lane, and MUST NOT accept the classical BLS lane alone. The post-quantum lanes warp provides are:
 
 1. the Corona Ringtail Module-LWE threshold signature, an O(1) aggregate over `D`, which alone satisfies strict post-quantum; and
 2. the ML-DSA-65 (FIPS 204) per-validator attestation set, an O(n) fallback.
@@ -196,7 +196,7 @@ The Pulsar threshold ML-DSA lane is reserved and fail-closed in warp today and M
 
 ### Precompile interface
 
-Address `0x0300000000000000000000000000000000000000`, one implementation, registered on any luxfi EVM by chain config key `aiMiningConfig`. Selectors are the first four bytes of the input, as 32-bit big-endian values.
+Address `0x0300000000000000000000000000000000000000`, one implementation, registered on any luxdao EVM by chain config key `aiMiningConfig`. Selectors are the first four bytes of the input, as 32-bit big-endian values.
 
 | Selector | Method | Input | Output |
 | --- | --- | --- | --- |
@@ -297,11 +297,11 @@ The sum of the integer era caps is `10^30 - 37` wei. For any nonnegative integer
 
 ### Conformance
 
-For record compatibility, the reference suite is the set of 49 vectors in `poai/testdata/vectors.json` at `luxfi/precompile` v0.19.35, commit `aae002e8` (SHA-256 `584cd458675f44c3a21dc51d489fd5fa56112317972886e8e79e5a783c2f83c2`). Historical vectors alone cannot establish the supply change. Implementations MUST also reproduce the proposed era and epoch budgets above, refuse stale parameter sets and duplicates, reconcile replay against the same budget, and check the pro-rata ceiling and the default 70/30 split with the provider taking the remainder.
+For record compatibility, the reference suite is the set of 49 vectors in `poai/testdata/vectors.json` at `luxdao/precompile` v0.19.35, commit `aae002e8` (SHA-256 `584cd458675f44c3a21dc51d489fd5fa56112317972886e8e79e5a783c2f83c2`). Historical vectors alone cannot establish the supply change. Implementations MUST also reproduce the proposed era and epoch budgets above, refuse stale parameter sets and duplicates, reconcile replay against the same budget, and check the pro-rata ceiling and the default 70/30 split with the provider taking the remainder.
 
 ### Replay credit and the task fee
 
-`claimReplay` (`0x0f000000`) is retired: it always reverts with `ErrReplayInGenesis` and credits nothing. Each historic epoch is credited exactly once, by genesis state alone, and the mint path keeps its guard: `mint` refuses any record whose epoch is below the anchor's `replayEpochs` for the anchor's era (`ErrScheduleViolation`), so no path credits replay value a second time. The anchor's `claimsRoot` remains only as the verification root of the ledger. The reference implementation is `luxfi/precompile` v0.19.35 (`aae002e8`): `claimReplay` returns `ErrReplayInGenesis` after the same 200,000 gas charge a refused claim paid, and `ErrOutOfGas` below that, with no condition on the replay count. A conforming chain behaves the same.
+`claimReplay` (`0x0f000000`) is retired: it always reverts with `ErrReplayInGenesis` and credits nothing. Each historic epoch is credited exactly once, by genesis state alone, and the mint path keeps its guard: `mint` refuses any record whose epoch is below the anchor's `replayEpochs` for the anchor's era (`ErrScheduleViolation`), so no path credits replay value a second time. The anchor's `claimsRoot` remains only as the verification root of the ledger. The reference implementation is `luxdao/precompile` v0.19.35 (`aae002e8`): `claimReplay` returns `ErrReplayInGenesis` after the same 200,000 gas charge a refused claim paid, and `ErrOutOfGas` below that, with no condition on the replay count. A conforming chain behaves the same.
 
 **Fee rule.** A claim mints only if the fee burned for it covers its gross emission, user and provider together: `fee >= gross`. A requester that is also its own provider therefore gets back at most what it burned, and emission is a rebate on paid compute, never a subsidy. The burn is an entry of the A-chain task ledger keyed by `claimId`; the destination enforces only the signed `fee` in the record, and the precompile has no fee selector. There is no minimum task fee and no parameter for one.
 
@@ -315,7 +315,7 @@ Before accepting a replay, independently recompute every epoch under the approve
 
 A historical credit is consumed once. The remaining era-0 allowance follows from the count of unused epochs, even if the historical amount was smaller than the maximum allowed for those epochs.
 
-**Chain configuration.** The chain config MUST carry `"mldsaConfig":{"blockTimestamp":0}` so the ML-DSA precompile at `0x0000000000000000000000000000000000012202` exists for the Guardian of HIP-1480; without it every Guardian verify reads invalid. The Rust chain (`hanzo-chain`) needs `lux-rs/node` at v0.2.11 or later (tag `v0.2.11`, commit `5235c751`) on `lux-rs/evm` at v0.1.12 or later (tag `v0.1.12`, commit `aa212a37`), because the node needed a code change to accept `mldsaConfig` in an `upgrade.json`. A chain that is already running MUST activate it by an `upgrade.json` entry at a future timestamp; putting it at 0 in genesis changes the genesis hash, which is acceptable only for a new genesis such as the Hanzo re-genesis. `hanzo-chain` also depends on the `luxfi/hanzod-node` mirror, whose tags stop at v0.2.9, so that dependency MUST be repointed at `lux-rs/node` or the mirror MUST be updated.
+**Chain configuration.** The chain config MUST carry `"mldsaConfig":{"blockTimestamp":0}` so the ML-DSA precompile at `0x0000000000000000000000000000000000012202` exists for the Guardian of HIP-1480; without it every Guardian verify reads invalid. The Rust chain (`hanzo-chain`) needs `lux-rs/node` at v0.2.11 or later (tag `v0.2.11`, commit `5235c751`) on `lux-rs/evm` at v0.1.12 or later (tag `v0.1.12`, commit `aa212a37`), because the node needed a code change to accept `mldsaConfig` in an `upgrade.json`. A chain that is already running MUST activate it by an `upgrade.json` entry at a future timestamp; putting it at 0 in genesis changes the genesis hash, which is acceptable only for a new genesis such as the Hanzo re-genesis. `hanzo-chain` also depends on the `luxdao/hanzod-node` mirror, whose tags stop at v0.2.9, so that dependency MUST be repointed at `lux-rs/node` or the mirror MUST be updated.
 
 ### Residual risks of attestation
 
@@ -323,7 +323,7 @@ A historical credit is consumed once. The remaining era-0 allowance follows from
 
 - M colluding attester operators can attest a false settled task. The epoch budget, the per-request `Ceiling`, `Check` and the era cap bound the damage; they do not detect it.
 - Derivation from the settled task moves trust to the integrity of task settlement on the A-chain; a defect there is a defect here.
-- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound is as tight as the applied parameter history: an era's length and epoch count are those of the set the chain had applied when the era began, so a captured quorum cannot choose among voted values, and a vote applied after an era began does not reach into it. The A-chain accepts a vote that changes `eraSeconds` or `eraEpochs` only at least 30 days (`ParamsEraLead`, `luxfi/chains` v1.7.58) before the next era boundary, on the governance assumption that every destination chain applies the vote within those 30 days; a destination that applies it later derives a different schedule and refuses the records the A-chain signs. It can never exceed the era caps, the epoch budgets or the `1T` PoAI pool cap.
+- `EarliestEpochEnd` is a lower bound only. A chain cannot prove that an epoch closed, so it trusts the A-chain not to sign for an open epoch. The bound is as tight as the applied parameter history: an era's length and epoch count are those of the set the chain had applied when the era began, so a captured quorum cannot choose among voted values, and a vote applied after an era began does not reach into it. The A-chain accepts a vote that changes `eraSeconds` or `eraEpochs` only at least 30 days (`ParamsEraLead`, `luxdao/chains` v1.7.58) before the next era boundary, on the governance assumption that every destination chain applies the vote within those 30 days; a destination that applies it later derives a different schedule and refuses the records the A-chain signs. It can never exceed the era caps, the epoch budgets or the `1T` PoAI pool cap.
 - The vectors cited under Conformance are those of v0.19.35; a later tag that changes them supersedes the citation.
 
 ## Rationale
@@ -360,7 +360,7 @@ An approved release MUST identify one activation boundary across destinations an
 
 The following components are implementation references. Their presence does not demonstrate conformance with the proposed allocation or finalized settlement.
 
-`github.com/luxfi/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `github.com/luxfi/chains/aivm`: the A-chain ledger. `github.com/luxfi/warp`: envelope and verification. `hanzoai/contracts`: `src/governance/NetworkParamsV1.sol` and `src/governance/LinearVestingVaultV1.sol`.
+`factory.hanzo.ai/luxdao/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `factory.hanzo.ai/luxdao/chains/aivm`: the A-chain ledger. `factory.hanzo.ai/luxdao/warp`: envelope and verification. `hanzoai/contracts`: `src/governance/NetworkParamsV1.sol` and `src/governance/LinearVestingVaultV1.sol`.
 
 ## References
 

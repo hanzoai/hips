@@ -22,7 +22,7 @@ Hanzo ZT replaces traditional perimeter security (firewalls, VPNs, trusted inter
 
 The policy engine runs on port 8054 and evaluates every access decision against a declarative policy set. All decisions --- allow and deny --- are logged to an immutable audit trail.
 
-**Repository**: [github.com/hanzoai/zt](https://github.com/hanzoai/zt)
+**Repository**: [factory.hanzo.ai/hanzoai/zt](https://factory.hanzo.ai/hanzoai/zt)
 **Port**: 8054 (policy engine)
 **Image**: digest-pinned via `hanzoai/universe` (never `:latest`)
 
@@ -588,7 +588,7 @@ The SPIFFE certificates and WireGuard keys used in this architecture are classic
 9. [HIP-0009: Agent SDK](./hip-0009-agent-sdk-multi-agent-orchestration-framework.md) - Agent authentication patterns
 10. [HIP-0025: Bot Agent Wallet & RPC Billing](./hip-0025-bot-agent-wallet-rpc-billing-protocol.md) - Agent identity and billing
 11. [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) - Pod-level network segmentation
-12. [Hanzo ZT Repository](https://github.com/hanzoai/zt)
+12. [Hanzo ZT Repository](https://factory.hanzo.ai/hanzoai/zt)
 - Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright

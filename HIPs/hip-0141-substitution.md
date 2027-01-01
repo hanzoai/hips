@@ -156,7 +156,7 @@ question it does not: what may be linked into a plugin binary.
    an empty one, so absence reported as data is the one failure nothing
    downstream can catch.
 5. **Data survives an exchange when the capability states the RECORD instead of
-   the store.** `kms` is the worked example. Its envelope is `luxfi/kms`'s — Seal
+   the store.** `kms` is the worked example. Its envelope is `luxdao/kms`'s — Seal
    and Open run in the client, so plaintext never reaches persistence — while the
    sealed records sit one file per org in the fleet's own encrypted SQLite rather
    than in the upstream's embedded ZapDB. The record is what makes that possible:

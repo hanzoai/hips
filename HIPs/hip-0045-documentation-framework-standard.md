@@ -18,7 +18,7 @@ This proposal defines the documentation framework standard for the Hanzo ecosyst
 
 The framework ships as 24 independently versioned packages in a pnpm monorepo. Applications compose only the packages they need. A single unified wrapper (`@hanzo/docs`) re-exports everything for convenience.
 
-**Repository**: [github.com/hanzoai/docs](https://github.com/hanzoai/docs)
+**Repository**: [factory.hanzo.ai/hanzoai/docs](https://factory.hanzo.ai/hanzoai/docs)
 **Primary Package**: `@hanzo/docs` (unified wrapper)
 **Build Toolchain**: tsdown for packages, Turbo for monorepo orchestration
 **Runtime**: `hanzoai/spa` native Go static builder + MDX ([HIP-0115](./hip-0115-hanzo-frontend-delivery.md)) for new first-party docs sites; `@hanzo/docs` Fumadocs/Next.js SSG retained as a documented compatibility exception for existing multi-brand docs apps.
@@ -303,7 +303,7 @@ Each site configures its brand identity through CSS custom properties and layout
     banner: <Logo brand="hanzo" />,
   }}
   links={[
-    { text: 'GitHub', url: 'https://github.com/hanzoai' },
+    { text: 'GitHub', url: 'https://factory.hanzo.ai/hanzoai' },
     { text: 'Discord', url: 'https://discord.gg/XthHQQj' },
   ]}
 >
@@ -659,7 +659,7 @@ Note: `packages/radix-ui` publishes as `@hanzo/docs-ui` (the primary UI package)
 ### Repository Structure
 
 ```
-github.com/hanzoai/docs/
+factory.hanzo.ai/hanzoai/docs/
   .changeset/               # Changeset configuration for versioning
   .github/
     workflows/
@@ -942,7 +942,7 @@ supersession note.
 ## References
 
 1. [Fumadocs Documentation](https://fumadocs.dev) -- Upstream framework
-2. [Hanzo Docs Repository](https://github.com/hanzoai/docs) -- Source code
+2. [Hanzo Docs Repository](https://factory.hanzo.ai/hanzoai/docs) -- Source code
 3. [Next.js App Router Documentation](https://nextjs.org/docs/app)
 4. [MDX Documentation](https://mdxjs.com/)
 5. [Radix UI Primitives](https://www.radix-ui.com/)

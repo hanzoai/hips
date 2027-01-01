@@ -41,7 +41,7 @@ organization registered in IAM can be assigned a branded login page and identity
 domain; the default deployment ships hanzo.id, lux.id, zoo.id, pars.id and
 id.ad.nexus.
 
-**Repository**: [github.com/hanzoai/iam](https://github.com/hanzoai/iam)
+**Repository**: [factory.hanzo.ai/hanzoai/iam](https://factory.hanzo.ai/hanzoai/iam)
 **Image**: `ghcr.io/hanzoai/iam`
 **Retired**: the Beego/xorm fork this replaced is `hanzoai/iam-v1`, out of every
 graph. A description of Beego, xorm, or a Postgres schema is a description of
@@ -371,7 +371,7 @@ The client contract is **HIP-0111**. JS/TS applications integrate only through `
 #### Go SDK
 
 ```go
-import "github.com/hanzoai/iam/iamsdk"
+import "hanzo.ai/iam/iamsdk"
 
 func init() {
     iamsdk.InitConfig(
@@ -518,7 +518,7 @@ The client contract is **HIP-0111**. JS/TS uses `@hanzo/iam`; Go uses `iamsdk`. 
 | SDK | Package | Authorize | Token |
 |-----|---------|-----------|-------|
 | JS/TS | `@hanzo/iam` | `/v1/iam/oauth/authorize` | `/v1/iam/oauth/token` |
-| Go | `github.com/hanzoai/iam/iamsdk` | `/v1/iam/oauth/authorize` | `/v1/iam/oauth/token` |
+| Go | `factory.hanzo.ai/hanzoai/iam/iamsdk` | `/v1/iam/oauth/authorize` | `/v1/iam/oauth/token` |
 
 ### No Backward Compatibility
 
@@ -576,7 +576,7 @@ The key design principle: **IAM authenticates users and issues scoped tokens. Se
 
 ## References
 
-1. [Hanzo IAM](https://github.com/hanzoai/iam) - Open-source identity and access management platform
+1. [Hanzo IAM](https://factory.hanzo.ai/hanzoai/iam) - Open-source identity and access management platform
 2. [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749) - The OAuth 2.0 Authorization Framework
 3. [RFC 7636](https://datatracker.ietf.org/doc/html/rfc7636) - Proof Key for Code Exchange (PKCE)
 4. [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519) - JSON Web Token (JWT)

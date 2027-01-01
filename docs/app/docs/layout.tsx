@@ -47,7 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         footer: (
           <div className="flex flex-col gap-2 p-4 text-xs border-t border-border">
             <a
-              href="https://github.com/hanzoai/hips"
+              href="https://factory.hanzo.ai/hanzoai/hips"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
@@ -104,7 +104,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         },
         {
           text: 'GitHub',
-          url: 'https://github.com/hanzoai/hips',
+          url: 'https://factory.hanzo.ai/hanzoai/hips',
           icon: <ExternalLink className="size-4" />,
           external: true,
         },

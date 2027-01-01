@@ -24,7 +24,7 @@ This HIP fixes the address. Across Hanzo, Lux, and Zoo the trunk is **`main`**.
 ## The state this was written from
 
 A survey of 1,190 non-archived repositories across `hanzoai`, `hanzo-apps`,
-`hanzo-templates`, `luxfi`, `lux-apps`, `zooai`, `zoo-apps`, `zenlm`, `luxcpp`
+`hanzo-templates`, `luxdao`, `lux-apps`, `zooai`, `zoo-apps`, `zenlm`, `luxcpp`
 and `hanzo-js`:
 
 | default branch | repos |
@@ -36,9 +36,9 @@ and `hanzo-js`:
 | none (empty repo) | 2 |
 
 The tail is the part that matters. Five repositories have a **transient branch as
-their default** — `luxfi/pqclean` on `fix-sphincs-duplicate-consistency`,
+their default** — `luxdao/pqclean` on `fix-sphincs-duplicate-consistency`,
 `zenlm/zen-private` on `fix-ci-1782365623`, `luxcpp/papers` on
-`fix-ci-1782355258`, `luxfi/cggmp21.rs` on `m`, `luxfi/verkle` on
+`fix-ci-1782355258`, `luxdao/cggmp21.rs` on `m`, `luxdao/verkle` on
 `account-leaf`. A throwaway branch became the thing every clone, every CI run and
 every dependency resolution reads first. Nobody chose that; it is what happens
 when the trunk has no name the tooling can assume.

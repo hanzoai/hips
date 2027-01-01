@@ -32,7 +32,7 @@ Specifies how all Hanzo Base-powered services achieve durable state persistence 
 
 ## Coordination contract
 
-HIP-0125 defines Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`), writer grants and fencing; `hanzoai/kine` is retained as its Kubernetes compatibility adapter. Replication and encrypted mirrors remain the data plane. An asynchronous S3 mirror does not prove zero RPO or fence local acknowledged writes; enforce ownership at the mutation boundary and qualify restore and promotion separately. A live three-node 2/3 CFT deployment does not establish the seven-voter 5/7 BFT profile.
+HIP-0125 defines Hanzo HA (`hanzoai/ha`, backed by `factory.hanzo.ai/luxdao/consensus/protocol/quasar`), writer grants and fencing; `hanzoai/kine` is retained as its Kubernetes compatibility adapter. Replication and encrypted mirrors remain the data plane. An asynchronous S3 mirror does not prove zero RPO or fence local acknowledged writes; enforce ownership at the mutation boundary and qualify restore and promotion separately. A live three-node 2/3 CFT deployment does not establish the seven-voter 5/7 BFT profile.
 
 ## Specification
 
@@ -196,7 +196,7 @@ This standard is adopted by LP-102 (Lux) and ZIP-0803 (Zoo) with ecosystem-speci
 | Ecosystem | HKDF Prefix | S3 Bucket | Sidecar Image |
 |-----------|-------------|-----------|---------------|
 | Hanzo | `hanzo:replicate:` | `hanzo-replicate-{env}` | `ghcr.io/hanzoai/replicate` |
-| Lux | `lux:replicate:` | `lux-replicate-{env}` | `ghcr.io/luxfi/replicate` |
+| Lux | `lux:replicate:` | `lux-replicate-{env}` | `ghcr.io/luxdao/replicate` |
 | Zoo | `zoo:replicate:` | `zoo-replicate-{env}` | `ghcr.io/zooai/replicate` |
 
 ## References

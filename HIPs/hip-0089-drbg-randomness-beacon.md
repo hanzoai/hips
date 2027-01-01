@@ -30,7 +30,7 @@ strict-PQ.
 
 ## Specification
 
-Canonical reference: `luxfi/consensus/protocol/auth/beacon.go`
+Canonical reference: `luxdao/consensus/protocol/auth/beacon.go`
 (auth-pq-surface branch).
 
 ```
@@ -167,9 +167,9 @@ read from the PQ beacon directly under strict-PQ.
 
 ## Reference implementation
 
-`luxfi/consensus/protocol/auth/beacon.go` (auth-pq-surface).
-QRNG source binding: `luxfi/qrng` adapter. KAT vectors:
-`luxfi/consensus/protocol/auth/testdata/hash_drbg_v1.json`. The
+`luxdao/consensus/protocol/auth/beacon.go` (auth-pq-surface).
+QRNG source binding: `luxdao/qrng` adapter. KAT vectors:
+`luxdao/consensus/protocol/auth/testdata/hash_drbg_v1.json`. The
 generator passes the NIST CAVP DRBGVS test vectors for Hash-DRBG /
 SHA-3 family.
 
@@ -192,7 +192,7 @@ invalidating Pulsar-M-65 finality.
 - NIST FIPS 202 + SP 800-185 — SHA-3 family.
 - `LP-4015` (formerly `LP-2300`), HIP-0084 — Q-Chain transcript (`QUASAR-Q-BLOCK-V1`) and Pulsar-M.
 - LP-131 — ECVRF (classical, explicitly NOT used under strict-PQ).
-- `luxfi/consensus/protocol/auth/beacon.go`.
+- `luxdao/consensus/protocol/auth/beacon.go`.
 
 ## Copyright
 

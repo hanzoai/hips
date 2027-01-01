@@ -66,7 +66,7 @@
       "id": "hanzo-zap-fabric-case-study",
       "title": "Zero-Copy Pure-PQ ZAP: Eliminating gRPC, ttrpc, and Serialization Tax Across a Production Cloud, MicroVM Runtime, and Quasar Consensus Fleet",
       "subtitle": "Full-Stack Native ZAP1 Framing, Pure Post-Quantum TLS 1.3 (ML-KEM-1024 / ML-DSA-65), and Measured Systems Engineering Across Four Production Layers",
-      "abstract": "Modern cloud stacks pay a compounding serialization, framing, and idle-scheduling tax across every process boundary, amplified when NIST post-quantum cryptography (FIPS 203 ML-KEM-1024 and FIPS 204 ML-DSA-65) is layered over unpooled gRPC, ttrpc, and HTTP+JSON stacks. We present the architecture and production case study of Hanzo's 100% pure native ZAP (ZAP1) fabric across four layers: hanzoai/node@3560454f84 (Quasar consensus, Pure-PQ ZAP :9182, WAL, Keeper reaper, and /v1/zt loopback overlay), hanzoai/vm@93b7d44778 (hanzo-container under #![deny(unsafe_code)] with ttrpc/protobuf completely removed, vm-proto, and event-driven vm-proxy), hanzoai/cloud@9de641b5a1 and hanzo-inc/cloud@7d4e383687 (pooled peerPool, cached Pure-PQ mTLS 1.3 HanzoVMClient, 0-alloc manifest.Normalize, bounded admin KV and consolidated JetStream), and hanzo-inc/universe@b3507c6e3 + luxfi/bridge@b4fc3d4d6a (S3-canonical Git HA with epoch 774 automatic failover and S3 staticFiles SPA offloading). On isolated NVIDIA GB10 aarch64 benchmarks (rustc 1.98.1, go 1.27.1, build-slot / hanzo-build.slice), native ZAP delivers 1,984x lower Keeper idle reaper p50 (5,731x less idle CPU), 9.13x lower Quasar :9182 p99 (15x lower write-buf RSS), 3.81x higher Quasar :2380 peer throughput, 2.52x faster ML-DSA-65+BLS12-381 QuasarCert signing, 61.9x faster fresh zap+unix microVM RPC with 0/s idle wakeups (down from 99/s) and -2.82 MB shim deletion, 166.96x faster Pure-PQ ML-KEM-1024 HanzoVMClient RPC (-99.5% B/op), 7.38x faster cross-process sdk/plane Unix RPC (-95.1% B/op), and 4.55x faster 0-alloc canonical route normalization, verified across 382 node tests, 159 VM tests, full Go -race suites, and universe verify.",
+      "abstract": "Modern cloud stacks pay a compounding serialization, framing, and idle-scheduling tax across every process boundary, amplified when NIST post-quantum cryptography (FIPS 203 ML-KEM-1024 and FIPS 204 ML-DSA-65) is layered over unpooled gRPC, ttrpc, and HTTP+JSON stacks. We present the architecture and production case study of Hanzo's 100% pure native ZAP (ZAP1) fabric across four layers: hanzoai/node@3560454f84 (Quasar consensus, Pure-PQ ZAP :9182, WAL, Keeper reaper, and /v1/zt loopback overlay), hanzoai/vm@93b7d44778 (hanzo-container under #![deny(unsafe_code)] with ttrpc/protobuf completely removed, vm-proto, and event-driven vm-proxy), hanzoai/cloud@9de641b5a1 and hanzo-inc/cloud@7d4e383687 (pooled peerPool, cached Pure-PQ mTLS 1.3 HanzoVMClient, 0-alloc manifest.Normalize, bounded admin KV and consolidated JetStream), and hanzo-inc/universe@b3507c6e3 + luxdao/bridge@b4fc3d4d6a (S3-canonical Git HA with epoch 774 automatic failover and S3 staticFiles SPA offloading). On isolated NVIDIA GB10 aarch64 benchmarks (rustc 1.98.1, go 1.27.1, build-slot / hanzo-build.slice), native ZAP delivers 1,984x lower Keeper idle reaper p50 (5,731x less idle CPU), 9.13x lower Quasar :9182 p99 (15x lower write-buf RSS), 3.81x higher Quasar :2380 peer throughput, 2.52x faster ML-DSA-65+BLS12-381 QuasarCert signing, 61.9x faster fresh zap+unix microVM RPC with 0/s idle wakeups (down from 99/s) and -2.82 MB shim deletion, 166.96x faster Pure-PQ ML-KEM-1024 HanzoVMClient RPC (-99.5% B/op), 7.38x faster cross-process sdk/plane Unix RPC (-95.1% B/op), and 4.55x faster 0-alloc canonical route normalization, verified across 382 node tests, 159 VM tests, full Go -race suites, and universe verify.",
       "pillar": "transport-security",
       "series": "Flagship HIP",
       "hips": [
@@ -94,8 +94,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-zap-fabric-case-study/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-zap-fabric-case-study.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-zap-fabric-case-study.tex",
-      "githubUrl": "https://github.com/hanzoai/node",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-zap-fabric-case-study.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/node",
       "featured": true
     },
     {
@@ -125,8 +125,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-vm-microvm-isolation/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-vm-microvm-isolation.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-vm-microvm-isolation/hanzo-vm-microvm-isolation.tex",
-      "githubUrl": "https://github.com/hanzoai/vm",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-vm-microvm-isolation/hanzo-vm-microvm-isolation.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/vm",
       "featured": true
     },
     {
@@ -156,8 +156,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-mcp-code-mode/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-mcp-code-mode.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-mcp-code-mode/hanzo-mcp-code-mode.tex",
-      "githubUrl": "https://github.com/hanzoai/mcp",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-mcp-code-mode/hanzo-mcp-code-mode.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/mcp",
       "featured": true
     },
     {
@@ -187,8 +187,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-distributed-ai-billing/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-distributed-ai-billing.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-distributed-ai-billing/hanzo-distributed-ai-billing.tex",
-      "githubUrl": "https://github.com/hanzoai/ai",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-distributed-ai-billing/hanzo-distributed-ai-billing.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/ai",
       "featured": true
     },
     {
@@ -218,8 +218,8 @@
       ],
       "url": "https://papers.hanzo.ai/vertical-composition/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/vertical-composition.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/vertical-composition/vertical-composition.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/vertical-composition/vertical-composition.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -248,8 +248,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-vertical-agentic-cloud/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-vertical-agentic-cloud/hanzo-vertical-agentic-cloud.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-vertical-agentic-cloud/hanzo-vertical-agentic-cloud.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -280,7 +280,7 @@
       ],
       "url": "https://papers.hanzo.ai/zap-binary-transport/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zap-binary-transport/zap-binary-transport.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zap-binary-transport/zap-binary-transport.tex",
       "githubUrl": "https://github.com/zap-proto/go",
       "featured": false
     },
@@ -312,8 +312,8 @@
       ],
       "url": "https://papers.hanzo.ai/credential-isolation/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/credential-isolation.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/credential-isolation/credential-isolation.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/credential-isolation/credential-isolation.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -342,8 +342,8 @@
       ],
       "url": "https://papers.hanzo.ai/llm-stream-serving/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/llm-stream-serving/llm-stream-serving.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/llm-stream-serving/llm-stream-serving.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -373,8 +373,8 @@
       ],
       "url": "https://papers.hanzo.ai/cloud-data-services/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/cloud-data-services.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/cloud-data-services/cloud-data-services.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/cloud-data-services/cloud-data-services.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -403,8 +403,8 @@
       ],
       "url": "https://papers.hanzo.ai/quasar-unified-ha/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/quasar-unified-ha.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/quasar-unified-ha/quasar-unified-ha.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/quasar-unified-ha/quasar-unified-ha.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -436,8 +436,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-sovereign-quasar-cloud/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-sovereign-quasar-cloud.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-sovereign-quasar-cloud.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-sovereign-quasar-cloud.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -466,8 +466,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-consensus-plugin-platform/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-consensus-plugin-platform.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-consensus-plugin-platform/main.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-consensus-plugin-platform/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -498,8 +498,8 @@
       ],
       "url": "https://papers.hanzo.ai/hip-compute-settlement/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hip-compute-settlement.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hip-compute-settlement/hip-compute-settlement.tex",
-      "githubUrl": "https://github.com/hanzoai/hips",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hip-compute-settlement/hip-compute-settlement.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/hips",
       "featured": false
     },
     {
@@ -531,8 +531,8 @@
       ],
       "url": "https://papers.hanzo.ai/hip-node-identity-wallet/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hip-node-identity-wallet.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hip-node-identity-wallet/hip-node-identity-wallet.tex",
-      "githubUrl": "https://github.com/hanzoai/hips",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hip-node-identity-wallet/hip-node-identity-wallet.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/hips",
       "featured": false
     },
     {
@@ -564,8 +564,8 @@
       ],
       "url": "https://papers.hanzo.ai/hip-confidential-tier/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hip-confidential-tier.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hip-confidential-tier/hip-confidential-tier.tex",
-      "githubUrl": "https://github.com/hanzoai/hips",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hip-confidential-tier/hip-confidential-tier.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/hips",
       "featured": false
     },
     {
@@ -593,8 +593,8 @@
       ],
       "url": "https://papers.hanzo.ai/hip-measured-boot/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hip-measured-boot.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hip-measured-boot/hip-measured-boot.tex",
-      "githubUrl": "https://github.com/hanzoai/hips",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hip-measured-boot/hip-measured-boot.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/hips",
       "featured": false
     },
     {
@@ -625,8 +625,8 @@
       ],
       "url": "https://papers.hanzo.ai/attestation/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/attestation.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/attestation/attestation.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/attestation/attestation.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -654,8 +654,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-temporal-assertion-graph/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-temporal-assertion-graph.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-temporal-assertion-graph/hanzo-temporal-assertion-graph.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-temporal-assertion-graph/hanzo-temporal-assertion-graph.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -682,8 +682,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-sparse-basis-routing/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-sparse-basis-routing.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-sparse-basis-routing/hanzo-sparse-basis-routing.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-sparse-basis-routing/hanzo-sparse-basis-routing.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -712,8 +712,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-datastore/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-datastore.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-datastore/hanzo-datastore.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-datastore/hanzo-datastore.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -742,8 +742,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-proof-of-ai/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-proof-of-ai.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-proof-of-ai/hanzo-proof-of-ai.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-proof-of-ai/hanzo-proof-of-ai.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -770,8 +770,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-jin/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-jin.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/jin/jin.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/jin/jin.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -798,8 +798,8 @@
       ],
       "url": "https://papers.hanzo.ai/kai2/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/kai2.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/kai2/kai2.tex",
-      "githubUrl": "https://github.com/hanzoai/kai",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/kai2/kai2.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/kai",
       "featured": true
     },
     {
@@ -826,8 +826,8 @@
       ],
       "url": "https://papers.hanzo.ai/kai/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/kai.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/kai/kai.tex",
-      "githubUrl": "https://github.com/hanzoai/kai",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/kai/kai.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/kai",
       "featured": false
     },
     {
@@ -855,8 +855,8 @@
       ],
       "url": "https://papers.hanzo.ai/enso/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/enso.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/enso/main.tex",
-      "githubUrl": "https://github.com/hanzoai/enso",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/enso/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/enso",
       "featured": true
     },
     {
@@ -891,8 +891,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen8-open-intelligence-network/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen8-open-intelligence-network.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen8-open-intelligence-network/zen8-open-intelligence-network.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen8-open-intelligence-network/zen8-open-intelligence-network.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -925,8 +925,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen8-adaptive-intelligence/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen8-adaptive-intelligence.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen8-adaptive-intelligence/zen8-adaptive-intelligence.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen8-adaptive-intelligence/zen8-adaptive-intelligence.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -959,8 +959,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen7-technical-report/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen7-technical-report.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen7-technical-report/zen7-technical-report.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen7-technical-report/zen7-technical-report.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -990,8 +990,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen6-hybrid-gdn-ternary/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen6-hybrid-gdn-ternary.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen6-hybrid-gdn-ternary/zen6-hybrid-gdn-ternary.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen6-hybrid-gdn-ternary/zen6-hybrid-gdn-ternary.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1020,8 +1020,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen5-agentic-coding/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen5-agentic-coding.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen5-agentic-coding/zen5-agentic-coding.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen5-agentic-coding/zen5-agentic-coding.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1051,8 +1051,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen4-frontier-reasoning/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen4-frontier-reasoning.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen4-frontier-reasoning/zen4-frontier-reasoning.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen4-frontier-reasoning/zen4-frontier-reasoning.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1082,8 +1082,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen3-multimodal-omni/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen3-multimodal-omni.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen3-multimodal-omni/zen3-multimodal-omni.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen3-multimodal-omni/zen3-multimodal-omni.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1113,8 +1113,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen2-specialization/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen2-specialization.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen2-specialization/zen2-specialization.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen2-specialization/zen2-specialization.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1144,8 +1144,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen1-foundation/",
       "pdfUrl": "https://papers.hanzo.ai/zen/zen1-foundation.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen1-foundation/zen1-foundation.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen1-foundation/zen1-foundation.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1177,7 +1177,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen-seven-generations-retrospective/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-seven-generations-retrospective.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen-seven-generations-retrospective.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen-seven-generations-retrospective.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": true
     },
@@ -1207,7 +1207,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen7/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen7.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen7_whitepaper.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen7_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": true
     },
@@ -1234,7 +1234,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen6/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen6.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen6_whitepaper.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen6_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
@@ -1263,7 +1263,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen5/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen5.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen5_whitepaper.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen5_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
@@ -1294,7 +1294,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen3/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen3_whitepaper.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen3_whitepaper.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen3_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
@@ -1324,7 +1324,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen2/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen2_whitepaper.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen2_whitepaper.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen2_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
@@ -1353,7 +1353,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen1/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen1_whitepaper.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen1_whitepaper.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen1_whitepaper.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
@@ -1382,8 +1382,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-adaptive-hotpath/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-adaptive-hotpath.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-adaptive-hotpath/hanzo-adaptive-hotpath.tex",
-      "githubUrl": "https://github.com/hanzoai/engine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-adaptive-hotpath/hanzo-adaptive-hotpath.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/engine",
       "featured": false
     },
     {
@@ -1409,7 +1409,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen6-ternary-qat/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen6-ternary-qat.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen6-ternary-qat/zen6-ternary-qat.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen6-ternary-qat/zen6-ternary-qat.tex",
       "githubUrl": "https://huggingface.co/zenlm",
       "featured": false
     },
@@ -1436,8 +1436,8 @@
       ],
       "url": "https://papers.hanzo.ai/kai-decision-model/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/kai-decision-model.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/kai-decision-model/kai-decision-model.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/kai-decision-model/kai-decision-model.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -1465,8 +1465,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-context-memory/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-context-memory.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-context-memory.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -1494,8 +1494,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-ai-chain/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-ai-chain.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-ai-chain/hanzo-ai-chain.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-ai-chain/hanzo-ai-chain.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -1521,8 +1521,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-cloud-economics/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-cloud-economics.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/defense/hanzo-cloud-economics.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/defense/hanzo-cloud-economics.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1548,8 +1548,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-native-stack-thesis/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-native-stack-thesis.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-native-stack-thesis.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-native-stack-thesis.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1575,8 +1575,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-rocm-inference/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-rocm-inference.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-rocm-inference.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-rocm-inference.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1602,8 +1602,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-cross-backend-inference/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-cross-backend-inference.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-cross-backend-inference.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-cross-backend-inference.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1629,8 +1629,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-native-training/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-native-training.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-native-training.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-native-training.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -1656,8 +1656,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-continuous-learning-privacy/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-continuous-learning-privacy.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-continuous-learning-privacy.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-continuous-learning-privacy.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1683,8 +1683,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-platform-infra-desktop/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-platform-infra-desktop.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-platform-infra-desktop.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-platform-infra-desktop.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1714,8 +1714,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-unified-tenant-cloud/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-unified-tenant-cloud.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-unified-tenant-cloud.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -1742,8 +1742,8 @@
       ],
       "url": "https://papers.hanzo.ai/refutation-driven-perf/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/refutation-driven-perf.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/refutation-driven-perf.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/refutation-driven-perf.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1770,8 +1770,8 @@
       ],
       "url": "https://papers.hanzo.ai/evolutionary-schedule-search/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/evolutionary-schedule-search.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/evolutionary-schedule-search.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/evolutionary-schedule-search.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1798,8 +1798,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-router/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-router.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-router/main.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-router/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1826,8 +1826,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-dormant-agents/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-dormant-agents.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-dormant-agents/hanzo-dormant-agents.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-dormant-agents/hanzo-dormant-agents.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -1854,8 +1854,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-multi-hop-retrieval/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-multi-hop-retrieval.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-multi-hop-retrieval/hanzo-multi-hop-retrieval.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-multi-hop-retrieval/hanzo-multi-hop-retrieval.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1882,8 +1882,8 @@
       ],
       "url": "https://papers.hanzo.ai/locomo-subject-scope/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/locomo-subject-scope.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/locomo-subject-scope/main.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/locomo-subject-scope/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1912,8 +1912,8 @@
       ],
       "url": "https://papers.hanzo.ai/network-whitepaper/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-network-whitepaper.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-network-whitepaper.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-network-whitepaper.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1944,8 +1944,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-hmm/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-hmm.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-hmm/hanzo-hmm.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-hmm/hanzo-hmm.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -1973,8 +1973,8 @@
       ],
       "url": "https://papers.hanzo.ai/mechanism/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/mechanism.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/mechanism/mechanism.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/mechanism/mechanism.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2002,8 +2002,8 @@
       ],
       "url": "https://papers.hanzo.ai/clearing/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/clearing.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/clearing/clearing.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/clearing/clearing.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2031,8 +2031,8 @@
       ],
       "url": "https://papers.hanzo.ai/residency/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/residency.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/residency/residency.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/residency/residency.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2059,8 +2059,8 @@
       ],
       "url": "https://papers.hanzo.ai/surplus/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/surplus.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/surplus/surplus.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/surplus/surplus.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2088,8 +2088,8 @@
       ],
       "url": "https://papers.hanzo.ai/soundness/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/soundness.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/soundness/soundness.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/soundness/soundness.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2116,8 +2116,8 @@
       ],
       "url": "https://papers.hanzo.ai/equality/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/equality.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/equality/equality.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/equality/equality.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2144,8 +2144,8 @@
       ],
       "url": "https://papers.hanzo.ai/search/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/search.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/search/search.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/search/search.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2173,8 +2173,8 @@
       ],
       "url": "https://papers.hanzo.ai/retrofit/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/retrofit.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/retrofit/retrofit.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/retrofit/retrofit.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2202,8 +2202,8 @@
       ],
       "url": "https://papers.hanzo.ai/coinage/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/coinage.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/coinage/coinage.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/coinage/coinage.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2231,8 +2231,8 @@
       ],
       "url": "https://papers.hanzo.ai/custody/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/custody.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/custody/custody.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/custody/custody.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2262,8 +2262,8 @@
       ],
       "url": "https://papers.hanzo.ai/settlement/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/settlement.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/settlement/settlement.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/settlement/settlement.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2291,8 +2291,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-kernel-dsl/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-kernel-dsl.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-kernel-dsl.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-kernel-dsl.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2321,8 +2321,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-kernel-optimization/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-kernel-optimization.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-kernel-optimization.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-kernel-optimization.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2348,8 +2348,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-fusion-is-composition/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-fusion-is-composition.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-fusion-is-composition.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-fusion-is-composition.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2375,8 +2375,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-comptime-autotune/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-comptime-autotune.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-comptime-autotune.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-comptime-autotune.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2402,8 +2402,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-bitexact-oracle/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-bitexact-oracle.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-bitexact-oracle.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-bitexact-oracle.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2429,8 +2429,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-intrinsic-islands/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-intrinsic-islands.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-intrinsic-islands.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-intrinsic-islands.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2456,8 +2456,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-collapse-methodology/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-collapse-methodology.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-collapse-methodology.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-collapse-methodology.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2483,8 +2483,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-int8-mmq-negative-result/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-int8-mmq-negative-result.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-int8-mmq-negative-result.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-int8-mmq-negative-result.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2512,8 +2512,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-inference-stack/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-inference-stack.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-inference-stack.tex",
-      "githubUrl": "https://github.com/hanzoai/engine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-inference-stack.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/engine",
       "featured": false
     },
     {
@@ -2543,8 +2543,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-engine/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-engine.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-engine/main.tex",
-      "githubUrl": "https://github.com/hanzoai/engine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-engine/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/engine",
       "featured": false
     },
     {
@@ -2572,8 +2572,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-heterogeneous-distributed-inference/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-heterogeneous-distributed-inference.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-heterogeneous-distributed-inference.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-heterogeneous-distributed-inference.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2599,8 +2599,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-distributed-decode-latency/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-distributed-decode-latency.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-distributed-decode-latency.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-distributed-decode-latency.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2625,8 +2625,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-longform-media/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-longform-media.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-longform-media.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-longform-media.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2651,8 +2651,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-generative-games/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-generative-games.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-generative-games.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-generative-games.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2678,8 +2678,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen8-neural-moe/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen8-neural-moe.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen8-neural-moe/zen8-neural-moe_whitepaper.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen8-neural-moe/zen8-neural-moe_whitepaper.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -2704,8 +2704,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-self-improving-agents/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-self-improving-agents.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-self-improving-agents/hanzo-self-improving-agents.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-self-improving-agents/hanzo-self-improving-agents.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2731,8 +2731,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-federated-agents/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-federated-agents.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-federated-agents/hanzo-federated-agents.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-federated-agents/hanzo-federated-agents.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2756,8 +2756,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-harness-hacking/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-harness-hacking.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-harness-hacking/hanzo-harness-hacking.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-harness-hacking/hanzo-harness-hacking.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2782,8 +2782,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-agent-grpo/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-agent-grpo.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-agent-grpo/hanzo-agent-grpo.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-agent-grpo/hanzo-agent-grpo.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2807,8 +2807,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-unified-harness/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-unified-harness.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-unified-harness/hanzo-unified-harness.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-unified-harness/hanzo-unified-harness.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2833,8 +2833,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-aso/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-aso.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-aso/hanzo-aso.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-aso/hanzo-aso.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2859,8 +2859,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-dso/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-dso.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-dso/hanzo-dso.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-dso/hanzo-dso.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2886,8 +2886,8 @@
       ],
       "url": "https://papers.hanzo.ai/code-trajectory/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/code-trajectory.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/code-trajectory/code-trajectory.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/code-trajectory/code-trajectory.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2912,8 +2912,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-mean-field-alignment/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-mean-field-alignment.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-mean-field-alignment.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-mean-field-alignment.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2938,8 +2938,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-evolutionary-orchestration/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-evolutionary-orchestration.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-evolutionary-orchestration.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-evolutionary-orchestration.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -2964,8 +2964,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-adversarial-mean-field-feedback/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-adversarial-mean-field-feedback.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-adversarial-mean-field-feedback.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-adversarial-mean-field-feedback.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -3000,8 +3000,8 @@
       ],
       "url": "https://papers.hanzo.ai/satori1-cognitive-architecture/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/satori1-cognitive-architecture.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/satori1-cognitive-architecture/satori1-cognitive-architecture.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/satori1-cognitive-architecture/satori1-cognitive-architecture.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -3029,8 +3029,8 @@
       ],
       "url": "https://papers.hanzo.ai/nio-policy-guard/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/nio-policy-guard.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/nio-policy-guard/nio-policy-guard.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/nio-policy-guard/nio-policy-guard.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -3059,8 +3059,8 @@
       ],
       "url": "https://papers.hanzo.ai/hmem-pq-provenance/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hmem-pq-provenance.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hmem-pq-provenance/hmem-pq-provenance.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hmem-pq-provenance/hmem-pq-provenance.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -3088,8 +3088,8 @@
       ],
       "url": "https://papers.hanzo.ai/mugen-bounded-evolution/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/mugen-bounded-evolution.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/mugen-bounded-evolution/mugen-bounded-evolution.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/mugen-bounded-evolution/mugen-bounded-evolution.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -3117,8 +3117,8 @@
       ],
       "url": "https://papers.hanzo.ai/sekai-world-models/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/sekai-world-models.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/sekai-world-models/sekai-world-models.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/sekai-world-models/sekai-world-models.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": true
     },
     {
@@ -3149,8 +3149,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-hmem-memory-banks/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-hmem-memory-banks.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-hmem-memory-banks/hanzo-hmem-memory-banks.tex",
-      "githubUrl": "https://github.com/hanzoai/hips",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-hmem-memory-banks/hanzo-hmem-memory-banks.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/hips",
       "featured": true
     },
     {
@@ -3181,8 +3181,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-quasar-kine-ha/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-quasar-kine-ha.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-quasar-kine-ha/hanzo-quasar-kine-ha.tex",
-      "githubUrl": "https://github.com/hanzoai/kine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-quasar-kine-ha/hanzo-quasar-kine-ha.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/kine",
       "featured": true
     },
     {
@@ -3213,8 +3213,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-poui-software-factory/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-poui-software-factory.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-poui-software-factory/hanzo-poui-software-factory.tex",
-      "githubUrl": "https://github.com/hanzoai/cloud",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-poui-software-factory/hanzo-poui-software-factory.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/cloud",
       "featured": false
     },
     {
@@ -3243,8 +3243,8 @@
       ],
       "url": "https://papers.hanzo.ai/zenlm-gspo/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zenlm-gspo.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zenlm-gspo/zenlm-gspo.tex",
-      "githubUrl": "https://github.com/zenlm/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zenlm-gspo/zenlm-gspo.tex",
+      "githubUrl": "https://factory.hanzo.ai/zenlm/papers",
       "featured": false
     },
     {
@@ -3272,8 +3272,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-base-runtime/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-base-runtime.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-base-runtime/hanzo-base-runtime.tex",
-      "githubUrl": "https://github.com/hanzoai/base",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-base-runtime/hanzo-base-runtime.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/base",
       "featured": false
     },
     {
@@ -3300,8 +3300,8 @@
       ],
       "url": "https://papers.hanzo.ai/hip-0302-replicate/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hip-0302-replicate.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hip-0302-replicate/hip-0302-replicate.tex",
-      "githubUrl": "https://github.com/hanzoai/replicate",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hip-0302-replicate/hip-0302-replicate.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/replicate",
       "featured": false
     },
     {
@@ -3330,8 +3330,8 @@
       ],
       "url": "https://papers.hanzo.ai/native-object-store-vfs/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/native-object-store-vfs.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/native-object-store-vfs.tex",
-      "githubUrl": "https://github.com/hanzoai/s3",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/native-object-store-vfs.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/s3",
       "featured": false
     },
     {
@@ -3360,8 +3360,8 @@
       ],
       "url": "https://papers.hanzo.ai/ntt-transform/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/ntt-transform.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/ntt-transform/ntt-transform.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/ntt-transform/ntt-transform.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -3388,8 +3388,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-fhe-inference/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-fhe-inference.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-fhe-inference/hanzo-fhe-inference.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-fhe-inference/hanzo-fhe-inference.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -3417,8 +3417,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-threshold-signing/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-threshold-signing.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-threshold-signing/hanzo-threshold-signing.tex",
-      "githubUrl": "https://github.com/hanzoai/kms",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-threshold-signing/hanzo-threshold-signing.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/kms",
       "featured": false
     },
     {
@@ -3444,8 +3444,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-formal-verification/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-formal-verification.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-formal-verification/hanzo-formal-verification.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-formal-verification/hanzo-formal-verification.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -3472,15 +3472,15 @@
       ],
       "url": "https://papers.hanzo.ai/composable-capability-runtime/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/composable-capability-runtime.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/composable-capability-runtime/main.tex",
-      "githubUrl": "https://github.com/hanzoai/cloud",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/composable-capability-runtime/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/cloud",
       "featured": false
     },
     {
       "id": "zero-json-edge-ingress",
       "title": "Zero-JSON Edge",
       "subtitle": "Schema-Driven ZAP Transcoding and Composable Stateless Ingress",
-      "abstract": "Cloud AI edge tiers commonly suffer from a double reverse-proxy hop, repeated JSON encode/decode churn, and EOF-buffered streaming proxies that inflate time-to-first-token (TTFT). Zero-JSON Edge uses .zap schemas as the single API definition—generating typed binary codecs and deriving external OpenAPI contracts automatically—while extracting framework-free edge policy (CORS, IAM JWKS verification, forged-header stripping, single-charge rate limiting, billing) into github.com/hanzoai/gateway/v2/edge composed in-process inside hanzoai/ingress over incremental Pure-PQ ZAP streaming. Microbenchmarks lift throughput 3.34x–3.60x, reduce allocations by 75.9% and GC pause time by 81.1%, and drop SSE TTFT from 51,256 us to 52 us (-99.9%). Live cutover on api.hanzo.ai reduced 3-node ingress RSS by 88.7% (1,969 to 223 MiB), raised /v1/models throughput 3.19x, and cut live SSE TTFT p50 by 75.2%.",
+      "abstract": "Cloud AI edge tiers commonly suffer from a double reverse-proxy hop, repeated JSON encode/decode churn, and EOF-buffered streaming proxies that inflate time-to-first-token (TTFT). Zero-JSON Edge uses .zap schemas as the single API definition—generating typed binary codecs and deriving external OpenAPI contracts automatically—while extracting framework-free edge policy (CORS, IAM JWKS verification, forged-header stripping, single-charge rate limiting, billing) into factory.hanzo.ai/hanzoai/gateway/v2/edge composed in-process inside hanzoai/ingress over incremental Pure-PQ ZAP streaming. Microbenchmarks lift throughput 3.34x–3.60x, reduce allocations by 75.9% and GC pause time by 81.1%, and drop SSE TTFT from 51,256 us to 52 us (-99.9%). Live cutover on api.hanzo.ai reduced 3-node ingress RSS by 88.7% (1,969 to 223 MiB), raised /v1/models throughput 3.19x, and cut live SSE TTFT p50 by 75.2%.",
       "pillar": "cloud-systems",
       "series": "Core Infrastructure",
       "hips": [
@@ -3501,8 +3501,8 @@
       ],
       "url": "https://papers.hanzo.ai/zero-json-edge-ingress/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zero-json-edge-ingress.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zero-json-edge-ingress/main.tex",
-      "githubUrl": "https://github.com/hanzoai/ingress",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zero-json-edge-ingress/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/ingress",
       "featured": false
     },
     {
@@ -3531,8 +3531,8 @@
       ],
       "url": "https://papers.hanzo.ai/sovereign-zt-distroless-cloud/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/sovereign-zt-distroless-cloud.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/sovereign-zt-distroless-cloud/main.tex",
-      "githubUrl": "https://github.com/hanzoai/egress",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/sovereign-zt-distroless-cloud/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/egress",
       "featured": false
     },
     {
@@ -3560,8 +3560,8 @@
       ],
       "url": "https://papers.hanzo.ai/unified-facts-o11y-science/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/unified-facts-o11y-science.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/unified-facts-o11y-science/main.tex",
-      "githubUrl": "https://github.com/hanzoai/o11y",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/unified-facts-o11y-science/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/o11y",
       "featured": false
     },
     {
@@ -3589,8 +3589,8 @@
       ],
       "url": "https://papers.hanzo.ai/cloud-plugin-decomposition/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/cloud-plugin-decomposition.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/cloud-plugin-decomposition/main.tex",
-      "githubUrl": "https://github.com/hanzoai/cloud",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/cloud-plugin-decomposition/main.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/cloud",
       "featured": false
     },
     {
@@ -3618,8 +3618,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-consensus-zap-compute/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-consensus-zap-compute.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-consensus-zap-compute.tex",
-      "githubUrl": "https://github.com/hanzoai/engine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-consensus-zap-compute.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/engine",
       "featured": false
     },
     {
@@ -3648,8 +3648,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzod-attested-compute/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzod-attested-compute.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzod-attested-compute.tex",
-      "githubUrl": "https://github.com/hanzoai/node",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzod-attested-compute.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/node",
       "featured": false
     },
     {
@@ -3678,8 +3678,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen-reasoning/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-reasoning.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen-reasoning.tex",
-      "githubUrl": "https://github.com/hanzoai/zen-reasoning",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen-reasoning.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/zen-reasoning",
       "featured": false
     },
     {
@@ -3707,8 +3707,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen-medical/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-medical.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen-medical.tex",
-      "githubUrl": "https://github.com/hanzoai/zen-medical",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen-medical.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/zen-medical",
       "featured": false
     },
     {
@@ -3736,8 +3736,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen-voice-clone/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-voice-clone.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen-voice-clone.tex",
-      "githubUrl": "https://github.com/hanzoai/zen-voice",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen-voice-clone.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/zen-voice",
       "featured": false
     },
     {
@@ -3765,7 +3765,7 @@
       ],
       "url": "https://papers.hanzo.ai/zen-translator/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-translator.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen-translator.tex",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen-translator.tex",
       "githubUrl": "https://huggingface.co/hanzoai/zen-translator",
       "featured": false
     },
@@ -3795,15 +3795,15 @@
       ],
       "url": "https://papers.hanzo.ai/training-without-retention/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/training-without-retention.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/training-without-retention.tex",
-      "githubUrl": "https://github.com/hanzoai/muen",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/training-without-retention.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/muen",
       "featured": false
     },
     {
       "id": "zen4",
       "title": "Zen 4: Hierarchical Hybrid Attention Foundation Models",
       "subtitle": "Efficiency (Retired / Archival) — 100% Pure Apache-2.0 Hybrid Attention & Sparse MoE Line (Updated Dec 2026)",
-      "abstract": "Technical whitepaper for Zen 4 (Efficiency: hybrid attention, Gated DeltaNet, and ultra-sparse MoE; Retired / Archival; 100% Pure Apache-2.0 lineage, Upstream Era: Sep 2025; First Zen LM Release: Feb 10, 2026 via github.com/zenlm/zen4; Archival Update: Dec 2026). Documents Hierarchical Hybrid Attention (HHA) at 1M context with linear O(n) memory and native function-calling pretraining.",
+      "abstract": "Technical whitepaper for Zen 4 (Efficiency: hybrid attention, Gated DeltaNet, and ultra-sparse MoE; Retired / Archival; 100% Pure Apache-2.0 lineage, Upstream Era: Sep 2025; First Zen LM Release: Feb 10, 2026 via factory.hanzo.ai/zenlm/zen4; Archival Update: Dec 2026). Documents Hierarchical Hybrid Attention (HHA) at 1M context with linear O(n) memory and native function-calling pretraining.",
       "pillar": "foundation-models",
       "series": "Zen Family",
       "hips": [
@@ -3824,8 +3824,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen4/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen4.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen4_whitepaper.tex",
-      "githubUrl": "https://github.com/zenlm/zen4",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen4_whitepaper.tex",
+      "githubUrl": "https://factory.hanzo.ai/zenlm/zen4",
       "featured": false
     },
     {
@@ -3853,8 +3853,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen4-thinking/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen4-thinking.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen4-thinking_whitepaper.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen4-thinking_whitepaper.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -3882,8 +3882,8 @@
       ],
       "url": "https://papers.hanzo.ai/zen-family-overview/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zen-family-overview.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/zen/zen_family_overview.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/zen/zen_family_overview.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -3910,8 +3910,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-distributed-open-problems/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-distributed-open-problems.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-distributed-open-problems.tex",
-      "githubUrl": "https://github.com/hanzoai/engine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-distributed-open-problems.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/engine",
       "featured": false
     },
     {
@@ -3940,8 +3940,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-deepseek-v4-dspark/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-deepseek-v4-dspark.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-deepseek-v4-dspark.tex",
-      "githubUrl": "https://github.com/hanzoai/engine",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-deepseek-v4-dspark.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/engine",
       "featured": false
     },
     {
@@ -3970,8 +3970,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-operative/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-operative.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-operative/hanzo-operative.tex",
-      "githubUrl": "https://github.com/hanzoai/operative",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-operative/hanzo-operative.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/operative",
       "featured": false
     },
     {
@@ -3999,8 +3999,8 @@
       ],
       "url": "https://papers.hanzo.ai/training/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/training.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/training/training.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/training/training.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4028,8 +4028,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-tokenomics/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-tokenomics.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-tokenomics/hanzo-tokenomics.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-tokenomics/hanzo-tokenomics.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4059,8 +4059,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-aci/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-aci.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/hanzo-aci/hanzo-aci.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/hanzo-aci/hanzo-aci.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4091,8 +4091,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-security/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-security.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/defense/hanzo-security.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/defense/hanzo-security.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4121,8 +4121,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-compliance/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-compliance.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/defense/hanzo-compliance.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/defense/hanzo-compliance.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4152,8 +4152,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-assured-networking/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-assured-networking.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/defense/hanzo-assured-networking.tex",
-      "githubUrl": "https://github.com/hanzoai/zap",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/defense/hanzo-assured-networking.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/zap",
       "featured": false
     },
     {
@@ -4182,8 +4182,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-quantum-sensing-qkd/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-quantum-sensing-qkd.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/defense/hanzo-quantum-sensing-qkd.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/defense/hanzo-quantum-sensing-qkd.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4213,8 +4213,8 @@
       ],
       "url": "https://papers.hanzo.ai/hanzo-cross-domain/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/hanzo-cross-domain.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/defense/hanzo-cross-domain.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/defense/hanzo-cross-domain.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4243,8 +4243,8 @@
       ],
       "url": "https://papers.hanzo.ai/proof-of-inference-soundness/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/proof-of-inference-soundness.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/proofs/proof-of-inference-soundness/proof-of-inference-soundness.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/proofs/proof-of-inference-soundness/proof-of-inference-soundness.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4273,8 +4273,8 @@
       ],
       "url": "https://papers.hanzo.ai/proof-of-inference-emission/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/proof-of-inference-emission.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/proofs/proof-of-inference-emission/proof-of-inference-emission.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/proofs/proof-of-inference-emission/proof-of-inference-emission.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4302,8 +4302,8 @@
       ],
       "url": "https://papers.hanzo.ai/zoo-dao-governance-soundness/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zoo-dao-governance-soundness.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/proofs/zoo-dao-governance-soundness/zoo-dao-governance-soundness.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/proofs/zoo-dao-governance-soundness/zoo-dao-governance-soundness.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4332,8 +4332,8 @@
       ],
       "url": "https://papers.hanzo.ai/thinking-chains-soundness/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/thinking-chains-soundness.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/proofs/thinking-chains-soundness/thinking-chains-soundness.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/proofs/thinking-chains-soundness/thinking-chains-soundness.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     },
     {
@@ -4362,8 +4362,8 @@
       ],
       "url": "https://papers.hanzo.ai/zoo-per-llm-chain-soundness/",
       "pdfUrl": "https://papers.hanzo.ai/pdfs/zoo-per-llm-chain-soundness.pdf",
-      "latexUrl": "https://github.com/hanzoai/papers/blob/main/proofs/zoo-per-llm-chain-soundness/zoo-per-llm-chain-soundness.tex",
-      "githubUrl": "https://github.com/hanzoai/papers",
+      "latexUrl": "https://factory.hanzo.ai/hanzoai/papers/blob/main/proofs/zoo-per-llm-chain-soundness/zoo-per-llm-chain-soundness.tex",
+      "githubUrl": "https://factory.hanzo.ai/hanzoai/papers",
       "featured": false
     }
   ]

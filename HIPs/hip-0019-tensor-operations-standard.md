@@ -17,7 +17,7 @@ created: 2025-01-09
 
 This proposal defines the tensor operations standard for all ML computations in the Hanzo ecosystem. It specifies the data types, device backends, operation primitives, model formats, quantization strategies, memory management, custom operations, WebAssembly compilation pipeline, and API surface that every inference workload MUST use. The reference implementation is Hanzo Candle, a fork of HuggingFace's Candle Rust ML framework extended with Apple Silicon Metal support, custom quantization kernels, Hamiltonian dynamics operations, and integration with the Hanzo model serving pipeline.
 
-**Repository**: [github.com/hanzoai/ml](https://github.com/hanzoai/ml)
+**Repository**: [factory.hanzo.ai/hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml)
 **Crates**: `hanzo-ml` (tensor core), `hanzo-nn`, `hanzo-transformers`, `hanzo-metal-kernels` -- the fork publishes under the `hanzo-*` prefix; the `candle-*` names used below follow the upstream layout.
 **NPM Package**: none yet -- the WASM build described below is proposed, not published.
 
@@ -599,7 +599,7 @@ let next_token = logits.argmax(D::Minus1)?;
 
 ### Repository
 
-[github.com/hanzoai/ml](https://github.com/hanzoai/ml) -- fork of [huggingface/candle](https://github.com/huggingface/candle) with Hanzo extensions.
+[factory.hanzo.ai/hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml) -- fork of [huggingface/candle](https://github.com/huggingface/candle) with Hanzo extensions.
 
 ### Build
 

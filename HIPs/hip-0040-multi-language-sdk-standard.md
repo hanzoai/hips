@@ -23,9 +23,9 @@ The API surface is OpenAI-compatible by design. Existing OpenAI SDK users can sw
 
 | Language | Package | Repository | Registry |
 |----------|---------|------------|----------|
-| Python | `hanzoai` | [github.com/hanzoai/python-sdk](https://github.com/hanzoai/python-sdk) | [PyPI](https://pypi.org/project/hanzoai/) |
-| TypeScript/JS | `hanzoai` | [github.com/hanzoai/js-sdk](https://github.com/hanzoai/js-sdk) | [npm](https://www.npmjs.com/package/hanzoai) |
-| Go | `github.com/hanzoai/go-sdk` | [github.com/hanzoai/go-sdk](https://github.com/hanzoai/go-sdk) | [pkg.go.dev](https://pkg.go.dev/github.com/hanzoai/go-sdk) |
+| Python | `hanzoai` | [factory.hanzo.ai/hanzoai/python-sdk](https://factory.hanzo.ai/hanzoai/python-sdk) | [PyPI](https://pypi.org/project/hanzoai/) |
+| TypeScript/JS | `hanzoai` | [factory.hanzo.ai/hanzoai/js-sdk](https://factory.hanzo.ai/hanzoai/js-sdk) | [npm](https://www.npmjs.com/package/hanzoai) |
+| Go | `hanzo.ai/go-sdk` | [factory.hanzo.ai/hanzoai/go-sdk](https://factory.hanzo.ai/hanzoai/go-sdk) | [pkg.go.dev](https://pkg.go.dev/hanzo.ai/go-sdk) |
 | Rust | `hanzo-client` | `hanzo-rs/sdk` | [crates.io](https://crates.io/crates/hanzo-client) |
 
 The Rust repository is not public. The crate is: [docs.rs/hanzo-client](https://docs.rs/hanzo-client).
@@ -516,8 +516,8 @@ import (
     "fmt"
     "log"
 
-    "github.com/hanzoai/go-sdk"         // imported as hanzoai
-    "github.com/hanzoai/go-sdk/option"
+    "hanzo.ai/go-sdk"         // imported as hanzoai
+    "hanzo.ai/go-sdk/option"
 )
 
 func main() {
@@ -670,9 +670,9 @@ Through the LLM Gateway (HIP-4), the SDKs provide access to 100+ AI providers in
 6. [OpenAI API Reference](https://platform.openai.com/docs/api-reference) - Wire-compatible API specification
 7. [Server-Sent Events](https://html.spec.whatwg.org/multipage/server-sent-events.html) - Streaming protocol specification
 8. [RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750) - Bearer Token Usage (authentication scheme)
-9. [Hanzo Python SDK](https://github.com/hanzoai/python-sdk) - Python client library
-10. [Hanzo JS SDK](https://github.com/hanzoai/js-sdk) - TypeScript/JavaScript client library
-11. [Hanzo Go SDK](https://github.com/hanzoai/go-sdk) - Go client library
+9. [Hanzo Python SDK](https://factory.hanzo.ai/hanzoai/python-sdk) - Python client library
+10. [Hanzo JS SDK](https://factory.hanzo.ai/hanzoai/js-sdk) - TypeScript/JavaScript client library
+11. [Hanzo Go SDK](https://factory.hanzo.ai/hanzoai/go-sdk) - Go client library
 12. [Hanzo Rust SDK](https://crates.io/crates/hanzo-client) - Rust client library (`hanzo-client`)
 13. [Hanzo API Docs](https://docs.hanzo.ai) - Full API documentation
 

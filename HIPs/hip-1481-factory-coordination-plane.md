@@ -15,7 +15,7 @@ requires: HIP-0036, HIP-0119, HIP-1452, HIP-1472, HIP-1478
 
 Every build, test, benchmark, eval and experiment the Hanzo, Lux and Zoo orgs
 run is a job on one queue: the Factory's (`factory.hanzo.ai`, served by
-[hanzoai/git](https://github.com/hanzoai/git), the `gitd` Factory of HIP-0036).
+[hanzoai/git](https://factory.hanzo.ai/hanzoai/git), the `gitd` Factory of HIP-0036).
 This HIP specifies how that queue is shared: which job runs next, when a newer
 commit supersedes queued work, how a run is cancelled over `/v1`, and how
 results come back as `hanzo.verification-receipt/1` receipts. Decisions that

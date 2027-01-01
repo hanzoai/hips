@@ -22,8 +22,8 @@ governs.** World modeling and planning use `/v1/worlds`; bounded judgments remai
 `/v1/decisions`.
 
 The mathematical reference is the `hanzo-active-inference` crate in
-[hanzoai/ml](https://github.com/hanzoai/ml), with the native host boundary
-`hanzo-worlds` in [hanzoai/engine](https://github.com/hanzoai/engine).
+[hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml), with the native host boundary
+`hanzo-worlds` in [hanzoai/engine](https://factory.hanzo.ai/hanzoai/engine).
 The categorical core implements exact finite-state inference and finite-horizon
 open-loop planning. Sparse world-state scheduling, learned latent dynamics,
 capability adaptation and domain qualification are separate conformance profiles.
@@ -65,9 +65,9 @@ free-energy terms are in nats unless a response declares another unit.
 | `domain-qualified-v1` | §12–§13: application-specific gates, external authorization and execution safety | Not established by mathematical or synthetic smoke tests |
 
 The public reference snapshots are ML commit
-[`9775f7482747769737ce18ce41cbb7dd6ce4c989`](https://github.com/hanzoai/ml/tree/9775f7482747769737ce18ce41cbb7dd6ce4c989/hanzo-active-inference)
+[`9775f7482747769737ce18ce41cbb7dd6ce4c989`](https://factory.hanzo.ai/hanzoai/ml/tree/9775f7482747769737ce18ce41cbb7dd6ce4c989/hanzo-active-inference)
 and native engine commit
-[`b32563d8cbba510720ff3efde6c7bec1c87e15e3`](https://github.com/hanzoai/engine/tree/b32563d8cbba510720ff3efde6c7bec1c87e15e3/hanzo-worlds).
+[`b32563d8cbba510720ff3efde6c7bec1c87e15e3`](https://factory.hanzo.ai/hanzoai/engine/tree/b32563d8cbba510720ff3efde6c7bec1c87e15e3/hanzo-worlds).
 They are reviewable source, not evidence of a released registry dependency or a
 running public world service. An independent implementation needs no private
 repository, model weights, service credential or managed training allocation to
@@ -594,10 +594,10 @@ NOT be presented as verification of the registry release or its lockfile.
 The source fixtures can be reproduced without publishing either crate:
 
 ```sh
-git clone https://github.com/hanzoai/ml.git ml
+git clone https://factory.hanzo.ai/hanzoai/ml.git ml
 git -C ml checkout 9775f7482747769737ce18ce41cbb7dd6ce4c989
 cargo test --manifest-path ml/Cargo.toml -p hanzo-active-inference
-git clone https://github.com/hanzoai/engine.git engine
+git clone https://factory.hanzo.ai/hanzoai/engine.git engine
 git -C engine checkout b32563d8cbba510720ff3efde6c7bec1c87e15e3
 cargo test --manifest-path engine/Cargo.toml -p hanzo-worlds \
   --config "patch.crates-io.hanzo-active-inference.path=\"$(pwd)/ml/hanzo-active-inference\""
@@ -684,7 +684,7 @@ locations. Numerical reproducibility does not grant permission to publish data.
 12. Tschannen et al. [SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features](https://arxiv.org/abs/2502.14786).
 13. [Qwen3-VL-Embedding and Qwen3-VL-Reranker](https://arxiv.org/abs/2601.04720).
 14. IEEE [2874-2025: Standard for Spatial Web Protocol, Architecture and Governance](https://standards.ieee.org/ieee/2874/11717/).
-15. [Hanzo ML mathematical reference](https://github.com/hanzoai/ml/pull/20) and [native world host boundary](https://github.com/hanzoai/engine/pull/41).
+15. [Hanzo ML mathematical reference](https://factory.hanzo.ai/hanzoai/ml/pull/20) and [native world host boundary](https://factory.hanzo.ai/hanzoai/engine/pull/41).
 16. HIP-0019 — Tensor Operations Standard; HIP-0043 — Native Inference Engine.
 17. HIP-0510 — Enso; HIP-0522 — Context Graph; HIP-0526 — Semantic Memory.
 18. HIP-1332 — Kai; HIP-1333 — Train; HIP-1334 — Research.

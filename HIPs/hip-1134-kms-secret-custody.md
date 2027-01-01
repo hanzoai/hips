@@ -17,7 +17,7 @@ requires: HIP-0026, HIP-0106, HIP-0139
 
 `/v1/kms` is secret custody: an org's secrets sealed at rest, read and written
 over one REST surface, plus threshold signing through the MPC ring. It embeds
-the `luxfi/kms` primitives in-process in the one cloud binary, implemented in
+the `luxdao/kms` primitives in-process in the one cloud binary, implemented in
 `hanzoai/cloud` at `apps/kms` (HIP-0106). This HIP states the custody
 invariants: plaintext never touches disk, the master key exists only in the
 environment, and with either one absent the capability fails closed rather than
@@ -124,7 +124,7 @@ and errors are value-free. Stage `ga`: secrets are identity-plane core.
 
 ### §6 Upstream
 
-It embeds `github.com/luxfi/kms` v1.12.22 (Lux Ecosystem License 1.2): the
+It embeds `factory.hanzo.ai/luxdao/kms` v1.12.22 (Lux Ecosystem License 1.2): the
 secret store and client primitives survive in HEAD as the library face behind
 both the in-process client and the REST surface. HIP-0027 describes the earlier
 standalone deployment of the same lineage; this HIP specifies the embedded

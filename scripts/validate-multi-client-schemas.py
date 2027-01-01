@@ -37,7 +37,7 @@ def from_hex(s: str) -> bytes:
 
 
 # Canonical 9-environment genesis definitions sourced from:
-# - luxfi/genesis (configs/{mainnet,testnet,devnet}/{network,cchain}.json)
+# - luxdao/genesis (configs/{mainnet,testnet,devnet}/{network,cchain}.json)
 # - hanzoai/node (chain/genesis/{mainnet,testnet,devnet}.json)
 # - zooai/universe (configs/genesis/{mainnet,testnet,devnet}/genesis.json)
 CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
@@ -55,7 +55,7 @@ CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
         "consensusEngine": "quasar",
         "ports": {"httpRpc": 9630, "p2pStaking": 9631, "zapControl": 9632, "metrics": 9633},
         "genesis": {
-            "sourceRepo": "luxfi/genesis",
+            "sourceRepo": "luxdao/genesis",
             "artifactPath": "configs/mainnet/cchain.json",
             "primaryNetworkArtifactPath": "configs/mainnet/network.json",
             "primaryNetworkSha256": "0xf58fd1424440edf083871af50ca7df54d9dbbcc11d138f69977e25ce99594cf4",
@@ -80,7 +80,7 @@ CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
         "consensusEngine": "quasar",
         "ports": {"httpRpc": 9640, "p2pStaking": 9641, "zapControl": 9642, "metrics": 9643},
         "genesis": {
-            "sourceRepo": "luxfi/genesis",
+            "sourceRepo": "luxdao/genesis",
             "artifactPath": "configs/testnet/cchain.json",
             "primaryNetworkArtifactPath": "configs/testnet/network.json",
             "primaryNetworkSha256": "0xc5322400e49acce0aff316b87649dc2666e3bf590530623c3f6b1d17e7cc78a8",
@@ -105,7 +105,7 @@ CANONICAL_NETWORK_SPECS: list[dict[str, Any]] = [
         "consensusEngine": "quasar",
         "ports": {"httpRpc": 9650, "p2pStaking": 9651, "zapControl": 9652, "metrics": 9653},
         "genesis": {
-            "sourceRepo": "luxfi/genesis",
+            "sourceRepo": "luxdao/genesis",
             "artifactPath": "configs/devnet/cchain.json",
             "primaryNetworkArtifactPath": "configs/devnet/network.json",
             "primaryNetworkSha256": "0x9cc9e8e203221352f6063a031ec325ba3fbe387028dfc88633f6f2deab04f943",

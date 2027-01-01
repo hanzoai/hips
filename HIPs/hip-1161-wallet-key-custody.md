@@ -60,11 +60,11 @@ somebody else's wallet must produce it and a retry will not change it.
 `Kind` selects the backend, and swapping a wallet's custody is a config value
 on one row, not a code path (`apps/wallet/custody.go`):
 
-- `kms` — in-process single-sig via the embedded `luxfi/kms` client. The
+- `kms` — in-process single-sig via the embedded `luxdao/kms` client. The
   fully-exercised spine: a real secp256k1 key, sealed private bytes, every
   Sign recovers to the wallet address.
 - `mpc`, `treasury`, `safe` — thin typed HTTP clients of the deployed
-  `luxfi/mpc` cluster. cloud MUST NOT import that module (it drags its whole
+  `luxdao/mpc` cluster. cloud MUST NOT import that module (it drags its whole
   server stack into the binary); it is a faithful client of the real service.
 
 When the cluster is not configured those Kinds MUST fail closed
@@ -104,10 +104,10 @@ best-effort (`apps/wallet/wallets.go:839-855`).
 
 ### §6 Upstream
 
-`github.com/luxfi/kms` v1.12.22 and `github.com/luxfi/crypto` v1.20.5 (both
+`factory.hanzo.ai/luxdao/kms` v1.12.22 and `factory.hanzo.ai/luxdao/crypto` v1.20.5 (both
 Lux Ecosystem License 1.2) are embedded — envelope custody and
-secp256k1/Keccak respectively. `luxfi/mpc` is a deployed service spoken to
-over HTTP, not a dependency. Persistence is `github.com/hanzoai/sqlite`
+secp256k1/Keccak respectively. `luxdao/mpc` is a deployed service spoken to
+over HTTP, not a dependency. Persistence is `factory.hanzo.ai/hanzoai/sqlite`
 (MIT / Apache-2.0 dual).
 
 ### §7 Stage

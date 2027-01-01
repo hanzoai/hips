@@ -160,8 +160,8 @@ own. The seal of a generated credential is recorded by the custody plane
 ### §8 Upstream
 
 It derives from no upstream code: it forks nothing, embeds no engine and mirrors
-no project. It persists through `github.com/hanzoai/sqlite` and
-`github.com/hanzoai/cek`, seals through the custody client, and reaches each
+no project. It persists through `factory.hanzo.ai/hanzoai/sqlite` and
+`factory.hanzo.ai/hanzoai/cek`, seals through the custody client, and reaches each
 engine over that engine's own protocol — an index create, a collection put, a
 bucket make, or a CR the operator reconciles. The engines themselves are
 specified where they are deployed; nothing of them is linked into this app.

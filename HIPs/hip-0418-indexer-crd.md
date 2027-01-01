@@ -16,7 +16,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `Indexer` CRD is a Service facade for `luxfi/indexer`, the chain-data indexer that builds queryable SQL tables from raw EVM blocks. Used in combination with `Explorer` (HIP-419) to power block-explorer UIs.
+The `Indexer` CRD is a Service facade for `luxdao/indexer`, the chain-data indexer that builds queryable SQL tables from raw EVM blocks. Used in combination with `Explorer` (HIP-419) to power block-explorer UIs.
 
 ## Specification
 
@@ -28,7 +28,7 @@ The `Indexer` CRD is a Service facade for `luxfi/indexer`, the chain-data indexe
 
 Same shape as `Service` (HIP-400). Conventionally:
 
-- `image.repository`: `ghcr.io/luxfi/indexer`
+- `image.repository`: `ghcr.io/luxdao/indexer`
 - env: `RPC_URL`, `DATABASE_URL`, `CHAIN_ID`
 - backing store: `SQL` CR
 
@@ -42,7 +42,7 @@ metadata:
   namespace: hanzo
 spec:
   image:
-    repository: ghcr.io/luxfi/indexer
+    repository: ghcr.io/luxdao/indexer
     tag: v1.2.2
   replicas: 1
   env:

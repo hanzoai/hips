@@ -500,8 +500,8 @@ public repositories and zero private production infrastructure.
 
 - Node.js 22+ and `pnpm` (or `npm`) solely for installing npm dependencies from
   the public registry.
-- `spa` installed either from source (`go install github.com/hanzoai/spa@latest`
-  or `git clone https://github.com/hanzoai/spa && go build -o spa .`) or via
+- `spa` installed either from source (`go install hanzo.ai/spa@latest`
+  or `git clone https://factory.hanzo.ai/hanzoai/spa && go build -o spa .`) or via
   `hanzoai/cli` (`npm i -g hanzo`, which exposes `hanzo build` and
   `hanzo dev --serve`).
 - No private registry credentials, cluster access, KMS account, or external

@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Schema-driven forms, conditional fields, validation and submission records. Its candidate source foundations are [hanzoai/app](https://github.com/hanzoai/app), [hanzoai/ui](https://github.com/hanzoai/ui). Repository-level license indications: Apache-2.0; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Schema-driven forms, conditional fields, validation and submission records. Its candidate source foundations are [hanzoai/app](https://factory.hanzo.ai/hanzoai/app), [hanzoai/ui](https://factory.hanzo.ai/hanzoai/ui). Repository-level license indications: Apache-2.0; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

@@ -145,8 +145,8 @@ serves the ids in the third column (`GET /v1/models`; `owned_by` is `zenlm`, exc
 | **Zen 1** | **Qwen 2** (`Qwen2-7B-Instruct`, Jun 2024) — *Language & Knowledge* | **Sep 2025** (`zooai/{nano,eco,coder}-1` `2025-09-12`; `zenlm/zen` `2025-09-24`; archival `Dec 2026`) | `zenlm/zen1` (`Zen 1.0`) | none | Retired / Archival (Apache-2.0) |
 | **Zen 2** | **Qwen 2.5** (`Qwen2.5-7B-Instruct`, Sep 2024; `2.1` Coder, `2.2` Math, `2.5` QwQ-32B) — *Specialization* | **Nov 2025** (`zen-vl-*` `2025-11-04`; `zen-world`/`musician` `2025-11-13`; archival `Dec 2026`) | `zenlm/zen2` | none | Retired / Archival (Apache-2.0) |
 | **Zen 3** | **Qwen 3** (`Qwen3-8B`, Apr 2025; `3.1` 2507, `3.2` Coder, Omni, VL) — *Reasoning* | **Feb 2026** (`zen3-{nano,omni,vl,guard}` `2026-02-24`; `asr`/`tts` `2026-05-30`; `image` `2026-06-16`) | Zen 3 speech, vision, Omni and Nano | `zen3-image`, `zen3-tts` | Retired / Archival (Apache-2.0) |
-| **Zen 4** | **Qwen 3-Next** (`Qwen3-Next-80B-A3B`, Sep 2025; `4.1` Coder-Next) — *Efficiency* | **Feb 2026** (`github.com/zenlm/zen4*` `2026-02-10`) | `zenlm/zen4` | none | Retired / Archival (Apache-2.0) |
-| **Zen 5** | **Qwen 3.5** (`Qwen3.5-9B`, Feb 2026) — *Multimodality* | **Mar–May 2026** (`github.com/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; price catalog legacy entries | Retired / Archival (Apache-2.0) |
+| **Zen 4** | **Qwen 3-Next** (`Qwen3-Next-80B-A3B`, Sep 2025; `4.1` Coder-Next) — *Efficiency* | **Feb 2026** (`factory.hanzo.ai/zenlm/zen4*` `2026-02-10`) | `zenlm/zen4` | none | Retired / Archival (Apache-2.0) |
+| **Zen 5** | **Qwen 3.5** (`Qwen3.5-9B`, Feb 2026) — *Multimodality* | **Mar–May 2026** (`factory.hanzo.ai/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; price catalog legacy entries | Retired / Archival (Apache-2.0) |
 | **Zen 6** | **Qwen 3.6 → 3.8** (`Qwen3.6-35B-A3B` → `Qwen3.8-27B` + True Ternary `PTQ1_0` QAT, May–Aug 2026; `6.0` harmonized w/ `zen5.8`, `6.1`) — *Agency* | **Sep–Nov 2026** (`zen6` `2026-09-21`; `zen6-nano-*`/`mlx` `2026-11-11`–`15`) | `zenlm/zen6`, `zen6-gguf`, `zen6-nano` (0.8B, 2B, 4B, 9B), and MLX 4-bit builds | `zen6`, `zen6-coder`, `zen6-max` | **Active 2026** (Apache-2.0; HIP-0904; Flash aliases retired) |
 | **Zen 7** | Strictly **Qwen 4** (`Qwen4-35B-A3B`, Dec 2026; per-layer N-gram embeddings, 1M ctx, 19-tool MCP) — *Memory & neural editing* | **Dec 2026** (`zen7-35b-a3b-*` `2026-12-07`–`19`) | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0) and its `NVFP4`, `MLX 4-bit`, and `GGUF` (`Q4_K_M`/`Q8_0`) builds; `zen7-mini-35b-a3b-GGUF` (True Ternary `PTQ1_0`), `zen7-coder`, `zen7-cyber` | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber` (waitlist) | **Active 2026 Flagship** (Apache-2.0; HIP-0039 §4.1) |
 | **Zen 8** | **Zen 7 (`Qwen 4`) backbone + Hanzo continual-learning & recursive architecture** (Unlimited QSA + Titans TTT + DeltaProduct + Shortcut MoE) — *Continual learning & recursive self-improvement* | **Dec 2026** open research (`hanzoai/zen8`) | Planned open release (Zen LM / Zoo Labs Foundation) | Research Preview (no public API id) | **Research** (Apache-2.0; HIP-1491) |
@@ -167,7 +167,7 @@ through Zen 8 (**100% Pure Apache-2.0**). Zen 7 is strictly built on **Qwen 4** 
 ### §5.1 Creative intelligence and Studio
 
 Studio exposes named creative model selections alongside the Zen media lines. The
-following names and operation mappings are present in [Studio's executor source](https://github.com/hanzoai/cloud/blob/1df19a9aed08f353a0c1a1c9e5f6841776a8ff9b/apps/studio/exec.go).
+following names and operation mappings are present in [Studio's executor source](https://factory.hanzo.ai/hanzoai/cloud/blob/1df19a9aed08f353a0c1a1c9e5f6841776a8ff9b/apps/studio/exec.go).
 
 | Name | Versioned selection | Studio operation |
 |---|---|---|
@@ -293,7 +293,7 @@ it is the direction evidence travels.
 - HIP-1495 — Satori: Unified Cognitive Architecture Interface and Ten-Pillar Stack Orchestration
 - HIP-1211 — AI, the model API
 - HIP-0002 — HLLM
-- https://github.com/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
+- https://factory.hanzo.ai/hanzoai/jin — the public Jin 2 contracts, SDK, card and receipt
 - [Jin 2: Predictive Latent World-Model State and Bounded One-Step Dynamics](https://papers.hanzo.ai/pdfs/hanzo-jin.pdf) (2026-12-15, Hanzo Research Paper)
 - [Kai 2: Second-Generation Typed Decision Intelligence](https://papers.hanzo.ai/pdfs/kai2.pdf) (2026-12-15, Hanzo Research Paper)
 - [Kai: Typed Decisions under Deterministic Policy](https://papers.hanzo.ai/pdfs/kai.pdf) (2026-10-22, Hanzo Research Paper)

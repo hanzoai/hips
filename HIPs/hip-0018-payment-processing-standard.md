@@ -21,7 +21,7 @@ This proposal defines the payment processing standard for the Hanzo ecosystem. H
 
 The system is designed around a single invariant: **IAM is the source of truth for user balances**. Commerce writes credits in; Cloud and Gateway write credits out. No service other than IAM may directly mutate a user's balance. All mutations flow through IAM's transaction API.
 
-**Repository**: [github.com/hanzoai/commerce](https://github.com/hanzoai/commerce) (mounted in-process inside `hanzoai/cloud` at `apps/commerce`, `/v1/commerce`)
+**Repository**: [factory.hanzo.ai/hanzoai/commerce](https://factory.hanzo.ai/hanzoai/commerce) (mounted in-process inside `hanzoai/cloud` at `apps/commerce`, `/v1/commerce`)
 **Historical standalone port/image (retired)**: port `8090`, `ghcr.io/hanzoai/commerce:latest`
 
 > **Canonical Deployment Alignment (2026-12-10):**
@@ -666,11 +666,11 @@ When a user's balance reaches zero during an API request:
 7. [HIP-1060: Pubsub — The Tenant Endpoint on the Bus](./hip-1060-pubsub-the-tenant-door-on-the-bus.md) - billing event distribution
 8. [HIP-1165: S3 — Buckets and Objects](./hip-1165-s3-buckets-and-objects.md) - invoice PDF storage
 9. [HIP-101: Hanzo-Lux Bridge Protocol](./hip-0101-hanzo-lux-bridge-protocol-integration.md) - Cross-chain payment acceptance
-10. [Hanzo Pay (native PSP) — `github.com/lux-pay`](https://github.com/lux-pay) (white-labeled `lux-pay` on Lux)
-11. [Hanzo Vault — PCI CDE / card tokenization](https://github.com/hanzoai/vault)
+10. [Hanzo Pay (native PSP) — `factory.hanzo.ai/luxdao/pay`](https://factory.hanzo.ai/luxdao/pay) (white-labeled `lux-pay` on Lux)
+11. [Hanzo Vault — PCI CDE / card tokenization](https://factory.hanzo.ai/hanzoai/vault)
 12. [PCI DSS v4.0 — SAQ A / SAQ D scoping](https://www.pcisecuritystandards.org/)
 13. [PCI DSS Quick Reference Guide](https://www.pcisecuritystandards.org/document_library)
-14. [Hanzo Commerce Repository](https://github.com/hanzoai/commerce)
+14. [Hanzo Commerce Repository](https://factory.hanzo.ai/hanzoai/commerce)
 
 ## Copyright
 

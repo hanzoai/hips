@@ -4,7 +4,7 @@ title: Model Risk Management
 tags: [ai-ethics, risk, governance, compliance]
 description: Framework for managing risks associated with AI model development and deployment.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://github.com/hanzoai/hips/discussions
+discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

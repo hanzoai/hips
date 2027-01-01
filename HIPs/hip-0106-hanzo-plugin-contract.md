@@ -131,17 +131,17 @@ A plugin's non-test import graph MUST contain, from first-party code, exactly:
 |---|---|---|
 | `zap-proto.io/zip` | the framework: router, typed ops, transports, caller, call plane | required |
 | `zap-proto.io/zip/middleware` | `Recover`, `RequestID`, `Logger`, `Telemetry`, `RateLimit`, … | optional |
-| `github.com/hanzoai/plane` | the internal call contract: op-name constants and their In/Out types | only if it calls or answers a peer |
-| `github.com/hanzoai/money` | exact decimal amounts | only if it handles money |
+| `factory.hanzo.ai/hanzoai/plane` | the internal call contract: op-name constants and their In/Out types | only if it calls or answers a peer |
+| `factory.hanzo.ai/hanzoai/money` | exact decimal amounts | only if it handles money |
 | one `zip/<lang>` adaptor | a non-Go handler runtime (§5) | only if it mounts one |
 
-The third row is the one forward reference in the table. `github.com/hanzoai/plane`
+The third row is the one forward reference in the table. `factory.hanzo.ai/hanzoai/plane`
 is the path §1.3(a) extracts the contract to, and that extraction has not landed:
 the module does not resolve, and the constants still live in package `plane` of
 the `hanzoai/cloud` module. The row names the destination anyway, because a
 plugin that spells the import any other way gets edited twice.
 
-It MUST NOT import `github.com/hanzoai/cloud`, any `hanzoai/cloud/...`
+It MUST NOT import `factory.hanzo.ai/hanzoai/cloud`, any `hanzoai/cloud/...`
 subpackage, or any other host package. That is the entire rule, and it is
 checked by a gate, not by review (§8.1).
 
@@ -191,7 +191,7 @@ handler is the shape).
 
 **(a) The plane contract — a contract module, and one function in zip.**
 
-`github.com/hanzoai/plane` is `hanzoai/cloud/plane` extracted verbatim to its
+`factory.hanzo.ai/hanzoai/plane` is `hanzoai/cloud/plane` extracted verbatim to its
 own module: 74 packages, no host imports, already correct. The extraction is a
 module-path change and nothing else — and it is the part still to be done. There
 is no `hanzoai/plane` module to fetch yet; the package is one directory of
@@ -766,7 +766,7 @@ test:
   - name: go-test
     run: |
       set -e
-      export GOPRIVATE='github.com/hanzoai/*' GOWORK=off
+      export GOPRIVATE='factory.hanzo.ai/hanzoai/*' GOWORK=off
       make test
 ```
 
@@ -834,7 +834,7 @@ Each gate names the failure it catches. All of them run from `make test`, and
 `hanzo.yml`'s `test:` block MUST invoke `make test` — not a bare `go test`.
 
 **§8.1 `plugin-is-a-leaf`.** `go list -deps ./... | grep -E
-'^github.com/hanzoai/(cloud|base)($|/)'` MUST be empty.
+'^factory.hanzo.ai/hanzoai/(cloud|base)($|/)'` MUST be empty.
 *Catches:* one stray import of a host package dragging 316 packages back into
 the plugin, whose only symptom is a slow build. A grep over source is NOT this
 gate: the dangerous break is the one that still compiles, so the check is over

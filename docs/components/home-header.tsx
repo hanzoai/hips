@@ -89,7 +89,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
           )}
           {showFork && (
             <a
-              href="https://github.com/hanzoai/hips/fork"
+              href="https://factory.hanzo.ai/hanzoai/hips/fork"
               target="_blank"
               rel="noopener noreferrer"
               className="hidden h-8 w-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:bg-muted hover:text-foreground xl:inline-flex"
@@ -99,7 +99,7 @@ export function SiteHeader({ showBrowse = true, showFork = false, showDiscuss = 
             </a>
           )}
           <a
-            href="https://github.com/hanzoai/hips"
+            href="https://factory.hanzo.ai/hanzoai/hips"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"

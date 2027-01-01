@@ -27,7 +27,7 @@ loss of one cryptanalytic assumption does not lose the upgrade path.
 
 ## Specification
 
-Canonical reference: `luxfi/consensus/protocol/auth/governance.go`
+Canonical reference: `luxdao/consensus/protocol/auth/governance.go`
 (auth-pq-surface branch).
 
 ### Warm governance (frequent)
@@ -102,10 +102,10 @@ HIP-0098 verifiers before profile activation.
 
 ## Reference implementation
 
-`luxfi/consensus/protocol/auth/governance.go` (auth-pq-surface).
-ML-DSA-87 binding: `luxfi/crypto/mldsa/level5`. SLH-DSA binding:
-`luxfi/crypto/slhdsa`. KAT vectors:
-`luxfi/consensus/protocol/auth/testdata/governance_v1.json`.
+`luxdao/consensus/protocol/auth/governance.go` (auth-pq-surface).
+ML-DSA-87 binding: `luxdao/crypto/mldsa/level5`. SLH-DSA binding:
+`luxdao/crypto/slhdsa`. KAT vectors:
+`luxdao/consensus/protocol/auth/testdata/governance_v1.json`.
 
 ## Security considerations
 
@@ -128,7 +128,7 @@ warm-governance rights.
 - NIST SP 800-57 — key-management guidance.
 - LP-070, LP-071, LP-073 — primitive specs.
 - HIP-0084 — Pulsar-M-87 high-value mode.
-- `luxfi/consensus/protocol/auth/governance.go`.
+- `luxdao/consensus/protocol/auth/governance.go`.
 
 ## Copyright
 

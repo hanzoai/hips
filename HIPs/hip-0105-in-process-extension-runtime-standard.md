@@ -26,7 +26,7 @@ an `extension.json` manifest. The Runtime interface is one type with four
 implementations; switching engines is a one-line manifest change.
 
 **Reference implementation**: `~/work/hanzo/base/plugins/{extruntime,gojavm,wasmvm,v8vm}`
-([hanzoai/base/plugins](https://github.com/hanzoai/base/tree/main/plugins),
+([hanzoai/base/plugins](https://factory.hanzo.ai/hanzoai/base/tree/main/plugins),
 landed 2026-05-19). Full benchmark write-up at
 `~/work/hanzo/base/docs/EXTENSIONS_BENCHMARK.md`.
 
@@ -126,7 +126,7 @@ Fields:
 #### Go-native
 
 A native extension is a Go file that imports
-`github.com/hanzoai/base/plugins/extruntime` and registers itself at
+`factory.hanzo.ai/hanzoai/base/plugins/extruntime` and registers itself at
 `init()`:
 
 ```go
@@ -513,7 +513,7 @@ extension runtime is **additive** — opt in by writing an `extension.json`.
 
 ## References
 
-- Reference implementation: [hanzoai/base/plugins](https://github.com/hanzoai/base/tree/main/plugins)
+- Reference implementation: [hanzoai/base/plugins](https://factory.hanzo.ai/hanzoai/base/tree/main/plugins)
 - Benchmark writeup: `~/work/hanzo/base/docs/EXTENSIONS_BENCHMARK.md`
 - wazero: https://github.com/tetratelabs/wazero
 - goja: https://github.com/dop251/goja

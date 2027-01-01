@@ -28,7 +28,7 @@ strict-PQ chain refuses any classical `permit`.
 
 ## Specification
 
-Canonical reference: `luxfi/consensus/protocol/auth/permit.go`
+Canonical reference: `luxdao/consensus/protocol/auth/permit.go`
 (auth-pq-surface branch).
 
 ```
@@ -85,9 +85,9 @@ disable the classical method on profile activation.
 
 ## Reference implementation
 
-`luxfi/consensus/protocol/auth/permit.go` (auth-pq-surface). EVM
-precompile binding: `luxfi/coreth/core/vm/contracts_pq.go`. KAT
-vectors: `luxfi/consensus/protocol/auth/testdata/permit_v1.json`.
+`luxdao/consensus/protocol/auth/permit.go` (auth-pq-surface). EVM
+precompile binding: `luxdao/coreth/core/vm/contracts_pq.go`. KAT
+vectors: `luxdao/consensus/protocol/auth/testdata/permit_v1.json`.
 
 ## Security considerations
 
@@ -106,7 +106,7 @@ gas-schedule update (HIP-0104 §"Gas schedule").
 - HIP-0085, HIP-0086 — AccountID and TxAuthEnvelope.
 - HIP-0104 — Z-Chain auth precompile.
 - NIST FIPS 204, FIPS 202, SP 800-185, SP 800-57.
-- `luxfi/consensus/protocol/auth/permit.go`.
+- `luxdao/consensus/protocol/auth/permit.go`.
 
 ## Copyright
 

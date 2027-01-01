@@ -2221,7 +2221,7 @@
     {
       "id": "authz",
       "name": "Authorization (AuthZ)",
-      "description": "`/v1/authz` is the access decision as a service: one question \u2014 may this subject take this action at this path \u2014 answered yes or no. The decision itself is `github.com/hanzoai/authz`, a pure library every Hanzo Go.",
+      "description": "`/v1/authz` is the access decision as a service: one question \u2014 may this subject take this action at this path \u2014 answered yes or no. The decision itself is `factory.hanzo.ai/hanzoai/authz`, a pure library every Hanzo Go.",
       "layer": "L02",
       "system": "S06",
       "openapi_domain": "identity",
@@ -2564,7 +2564,7 @@
     {
       "id": "ci",
       "name": "CI/CD Pipelines",
-      "description": "CI is **Hanzo Git Actions** at `git.hanzo.ai`, executed by **`act_runner`** \u2014 runners that each belong to one owner (`hanzoai`, `luxfi`, `zooai`, `parsdao`, `zenlm`, ...) and serve only that owner's repositories.",
+      "description": "CI is **Hanzo Git Actions** at `git.hanzo.ai`, executed by **`act_runner`** \u2014 runners that each belong to one owner (`hanzoai`, `luxdao`, `zooai`, `parsdao`, `zenlm`, ...) and serve only that owner's repositories.",
       "layer": "L08",
       "system": "S06",
       "openapi_domain": "platform",
@@ -3174,7 +3174,7 @@
     {
       "id": "engine",
       "name": "Engine",
-      "description": "`/v1/engine` reports what the serving runtime behind Hanzo's models has loaded and the hardware under it. The product is `github.com/hanzoai/engine` \u2014 the Rust inference engine \u2014 and the cloud subsystem at `apps/engine`.",
+      "description": "`/v1/engine` reports what the serving runtime behind Hanzo's models has loaded and the hardware under it. The product is `factory.hanzo.ai/hanzoai/engine` \u2014 the Rust inference engine \u2014 and the cloud subsystem at `apps/engine`.",
       "layer": "L05",
       "system": "S02",
       "openapi_domain": "intelligence",
@@ -3870,7 +3870,7 @@
     {
       "id": "kms",
       "name": "Key Management & Secrets (KMS)",
-      "description": "`/v1/kms` is secret custody: an org's secrets sealed at rest, read and written over one REST surface, plus threshold signing through the MPC ring. It embeds the `luxfi/kms` primitives in-process in the one cloud binary.",
+      "description": "`/v1/kms` is secret custody: an org's secrets sealed at rest, read and written over one REST surface, plus threshold signing through the MPC ring. It embeds the `luxdao/kms` primitives in-process in the one cloud binary.",
       "layer": "L02",
       "system": "S06",
       "openapi_domain": "identity",
@@ -5479,7 +5479,7 @@
     {
       "id": "space",
       "name": "Space",
-      "description": "Package `space` (`/v1/space`) establishes a multi-tenant workspace, drive, and file abstraction layered over Hanzo's S-Chain distributed object store ([`hanzoai/s3`](https://github.com/hanzoai/s3)). While Hanzo IAM.",
+      "description": "Package `space` (`/v1/space`) establishes a multi-tenant workspace, drive, and file abstraction layered over Hanzo's S-Chain distributed object store ([`hanzoai/s3`](https://factory.hanzo.ai/hanzoai/s3)). While Hanzo IAM.",
       "layer": "L03",
       "system": "S01",
       "openapi_domain": "data",

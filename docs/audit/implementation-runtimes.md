@@ -165,7 +165,7 @@ That is one instance of a pattern the Go pass hit repeatedly: the
 implementations mostly exist and the pointers rotted. HIP-0004 names
 `hanzoai/llm`, absent, while the LLM gateway is pure Go in `hanzoai/ai`;
 HIP-0027 names `hanzoai/kms`, whose `DEPRECATED.md` retires it in favour of
-`luxfi/kms`; HIP-0036 names `hanzoai/build`, absent; HIP-0033 names
+`luxdao/kms`; HIP-0036 names `hanzoai/build`, absent; HIP-0033 names
 `hanzoai/registry`, empty, for a surface served by `cloud/apps/registry`;
 HIP-0111 names `hanzoai/iam2`, which does not exist, for a surface in
 `hanzoai/iam`. HIP-0122 is the one that would mislead a reader most: it names
@@ -196,7 +196,7 @@ and 0419 carry both a Go and a Rust row, each `partial` for a different reason.
 ## A compliance surface that is built, required, and not mounted
 
 HIP-0518 (Final) specifies `/v1/aml`. It is fully served in Go by
-`~/go/pkg/mod/github.com/luxfi/aml@v0.3.5/pkg/api/routes.go:201-211` — the
+`~/go/pkg/mod/lux.network/aml@v0.3.5/pkg/api/routes.go:201-211` — the
 transaction post, the case lifecycle, the rule list and the rule test — in a
 module `cloud/go.mod` pins at v0.3.5. Cloud references it only in comments, and
 `cloud/apps/risk/determine.go:39` states it plainly: "This binary does not link

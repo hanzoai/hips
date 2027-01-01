@@ -23,7 +23,7 @@ the studio the run history is read in.
 The address is the engine's own word: a run here is a workflow made of
 activities. It answered at `/v1/tasks`, beside a `/v1/task` that is the work-item
 board (HIP-1160), so one word named two planes and neither name was the thing.
-The Go module keeps its own spelling — `github.com/hanzoai/tasks`, imported by
+The Go module keeps its own spelling — `factory.hanzo.ai/hanzoai/tasks`, imported by
 dozens of modules — because a module path is not a surface.
 
 This HIP specifies the endpoint: which engine answers, how a request becomes a

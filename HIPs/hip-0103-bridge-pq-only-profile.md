@@ -27,7 +27,7 @@ CGGMP21) are refused.
 
 ## Specification
 
-Canonical reference: `luxfi/consensus/protocol/auth/bridge_profile.go`
+Canonical reference: `luxdao/consensus/protocol/auth/bridge_profile.go`
 (auth-pq-surface branch).
 
 ```
@@ -85,11 +85,11 @@ that instance MUST NOT be reachable from a strict-PQ chain.
 
 ## Reference implementation
 
-`luxfi/consensus/protocol/auth/bridge_profile.go` (auth-pq-surface).
+`luxdao/consensus/protocol/auth/bridge_profile.go` (auth-pq-surface).
 Existing bridge contracts under LP-017 / HIP-0101 / HIP-0102 are
 extended with the profile-equality precondition before any inbound
 state transition is applied. KAT vectors:
-`luxfi/consensus/protocol/auth/testdata/bridge_profile_v1.json`.
+`luxdao/consensus/protocol/auth/testdata/bridge_profile_v1.json`.
 
 ## Security considerations
 
@@ -109,7 +109,7 @@ value is permissive-grade, hence the strict refusal.
 - HIP-0101, HIP-0102 — Hanzo↔Lux bridge baseline.
 - LP-017 — classical bridge programs (refused under strict-PQ).
 - NIST FIPS 204, FIPS 202, SP 800-185.
-- `luxfi/consensus/protocol/auth/bridge_profile.go`.
+- `luxdao/consensus/protocol/auth/bridge_profile.go`.
 
 ## Copyright
 

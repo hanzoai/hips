@@ -108,9 +108,9 @@ startup reconcile logs what it completed.
 
 It implements the x402 specification version 2 (`x402-foundation/x402`) — a
 wire specification, not a code fork; no upstream implementation is embedded.
-Signature recovery rides `github.com/luxfi/crypto` v1.20.5 (Lux Ecosystem
+Signature recovery rides `factory.hanzo.ai/luxdao/crypto` v1.20.5 (Lux Ecosystem
 License 1.2), the same primitive wallets custody signs with. Persistence is
-`github.com/hanzoai/sqlite` (MIT / Apache-2.0 dual).
+`factory.hanzo.ai/hanzoai/sqlite` (MIT / Apache-2.0 dual).
 
 ### §7 Stage
 

@@ -240,10 +240,10 @@ this HIP does not modify HIP-0134.
 
 ## Reference implementation
 
-- **Connectors:** `github.com/hanzoai/cloud` `clients/automations`
+- **Connectors:** `factory.hanzo.ai/hanzoai/cloud` `clients/automations`
   (`connector.go`, `connector_core.go`, catalogue at `/v1/automations/connectors`).
 - **Integration credentials:** `clients/integrations` (KMS-sealed, per-org).
-- **Extension Runtime:** `github.com/hanzoai/base` `plugins/{extruntime,gojavm,wasmvm,v8vm}`;
+- **Extension Runtime:** `factory.hanzo.ai/hanzoai/base` `plugins/{extruntime,gojavm,wasmvm,v8vm}`;
   cloud seams `clients/gojahost`, `clients/plugin` (the `CLOUD_PLUGINS` manifest),
   `clients/framework/hook.go`.
 

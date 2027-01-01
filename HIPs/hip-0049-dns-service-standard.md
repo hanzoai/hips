@@ -19,7 +19,7 @@ This proposal defines the DNS service standard for the Hanzo ecosystem. Hanzo DN
 
 The system is built on **CoreDNS**, a Go-based, plugin-chained DNS server originally created for cloud-native environments. CoreDNS replaces the default `kube-dns` in both Hanzo Kubernetes clusters and doubles as the authoritative nameserver for public-facing domains. Custom Hanzo plugins extend CoreDNS with API-driven record management, ACME certificate orchestration, and health-aware geo-routing.
 
-**Repository**: [github.com/hanzoai/dns](https://github.com/hanzoai/dns)
+**Repository**: [factory.hanzo.ai/hanzoai/dns](https://factory.hanzo.ai/hanzoai/dns)
 **Ports**: 53 (DNS), 8053 (Management API)
 **Docker**: `ghcr.io/hanzoai/dns:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **Authoritative NS**: `ns1.hanzo.ai`, `ns2.hanzo.ai`
@@ -217,10 +217,10 @@ ready:ready
 prometheus:metrics
 
 // Hanzo plugins
-hanzo_records:github.com/hanzoai/dns/plugin/records
-hanzo_geo:github.com/hanzoai/dns/plugin/geo
-hanzo_acme:github.com/hanzoai/dns/plugin/acme
-hanzo_sync:github.com/hanzoai/dns/plugin/sync
+hanzo_records:hanzo.ai/dns/plugin/records
+hanzo_geo:hanzo.ai/dns/plugin/geo
+hanzo_acme:hanzo.ai/dns/plugin/acme
+hanzo_sync:hanzo.ai/dns/plugin/sync
 ```
 
 | Plugin | Lines of Go | Purpose |
@@ -328,7 +328,7 @@ The DNS server enforces per-source rate limits to mitigate DNS amplification att
 10. [HIP-26: Identity & Access Management Standard](./hip-0026-identity-access-management-standard.md)
 11. [HIP-27: Secrets Management Standard](./hip-0027-secrets-management-standard.md)
 12. HIP-44: API Gateway Standard
-13. [Hanzo DNS Repository](https://github.com/hanzoai/dns)
+13. [Hanzo DNS Repository](https://factory.hanzo.ai/hanzoai/dns)
 
 ## Copyright
 

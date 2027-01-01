@@ -207,7 +207,7 @@
       "title": "Catalog AGPL exclusion and permissive foundation audit (2026-11-30)",
       "status": "verified",
       "owner": "Law",
-      "source": {"path": "app-catalog.json", "url": "https://github.com/hanzoai/hips/blob/main/app-catalog.json"},
+      "source": {"path": "app-catalog.json", "url": "https://factory.hanzo.ai/hanzoai/hips/blob/main/app-catalog.json"},
       "observed_at": "2026-11-30",
       "artifacts": ["app-catalog.json", "scripts/validate-app-catalog.py", "https://github.com/Rafail-Vasilakis/opensign", "https://github.com/Open-Cap-Stack/opencap"],
       "methodology": "Validate zero AGPL/GPL license claims across all 99 entries in app-catalog.json and app-marketing-catalog.json via scripts/validate-app-catalog.py and verify permissive upstream replacements Rafail-Vasilakis/opensign (MIT) and Open-Cap-Stack/opencap (Apache-2.0).",

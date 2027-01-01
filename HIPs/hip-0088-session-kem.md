@@ -39,9 +39,9 @@ end-to-end PQ posture.
 ## Specification
 
 Canonical references:
-- `luxfi/consensus/config/pq_mode.go` — `KeyExchangeID` enum (canonical wire bytes).
-- `luxfi/node/network/kem/scheme.go` — ML-KEM session primitives (FIPS 203).
-- `luxfi/node/network/peer/handshake.go` — handshake state machine.
+- `luxdao/consensus/config/pq_mode.go` — `KeyExchangeID` enum (canonical wire bytes).
+- `luxdao/node/network/kem/scheme.go` — ML-KEM session primitives (FIPS 203).
+- `luxdao/node/network/peer/handshake.go` — handshake state machine.
 
 The KEM `auth/session_kem.go` path named in earlier drafts does not exist;
 session-KEM lives in `node/network/kem/` (encapsulate/decapsulate +
@@ -108,9 +108,9 @@ boundary. A peer that cannot speak ML-KEM does not connect.
 
 ## Reference implementation
 
-ML-KEM primitive + session derivation: `luxfi/node/network/kem/`.
-Handshake state machine: `luxfi/node/network/peer/handshake.go`.
-Canonical wire byte registry: `luxfi/consensus/config/pq_mode.go`
+ML-KEM primitive + session derivation: `luxdao/node/network/kem/`.
+Handshake state machine: `luxdao/node/network/peer/handshake.go`.
+Canonical wire byte registry: `luxdao/consensus/config/pq_mode.go`
 (`KeyExchangeID`).
 
 ## Security considerations
@@ -129,8 +129,8 @@ paths in the strict-PQ stack.
 - NIST FIPS 204 — ML-DSA mutual auth.
 - NIST FIPS 202 + SP 800-185 — KMAC256, TupleHash256.
 - NIST SP 800-57 — key management.
-- `luxfi/consensus/config/pq_mode.go` — canonical `KeyExchangeID`.
-- `luxfi/node/network/kem/scheme.go`, `luxfi/node/network/peer/handshake.go`.
+- `luxdao/consensus/config/pq_mode.go` — canonical `KeyExchangeID`.
+- `luxdao/node/network/kem/scheme.go`, `luxdao/node/network/peer/handshake.go`.
 
 ## Copyright
 

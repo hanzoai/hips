@@ -35,7 +35,7 @@ contract debuggable in a browser DevTools panel.
 
 ### 1.2 Between services: ZAP only
 
-Every Hanzo-authored service-to-service call uses [ZAP](https://github.com/luxfi/zap)
+Every Hanzo-authored service-to-service call uses [ZAP](https://factory.hanzo.ai/luxdao/zap)
 binary envelopes. No JSON between subsystems, no gRPC between
 subsystems, no Cap'n Proto anywhere. ZAP is zero-copy on parse, has
 typed in-process and over-wire dispatch from the same generated code,
@@ -50,7 +50,7 @@ Profile-gating wire formats by direction is the single decision; nobody
 designing a new service has to decide what protocol to use for the
 internal call. The decision is already made. This is the same
 "one obvious way" principle that picks `zip` for the framework, `orm`
-for the persistence layer, and `luxfi/log` for logging.
+for the persistence layer, and `luxdao/log` for logging.
 
 ## 2. JSON impl rule
 
@@ -248,7 +248,7 @@ gate.
 ## 7. Rust nodes (hanzo.network)
 
 The equivalent rule for Rust nodes (the Hanzo compute mesh at
-`~/work/hanzo/node-go/` and downstream luxfi/luxd builds):
+`~/work/hanzo/node-go/` and downstream luxdao/luxd builds):
 
 - **One `tokio::task` per accepted connection**.
 - **Per-task heap budget ≤ 4 KiB.**

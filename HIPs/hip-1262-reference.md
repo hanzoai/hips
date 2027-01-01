@@ -91,7 +91,7 @@ already drifted from it.
 
 ### Upstreams
 
-It forks no code; the refusal discipline generalises what `luxfi/aml`
+It forks no code; the refusal discipline generalises what `luxdao/aml`
 `pkg/reference` states (`apps/reference/reference.go:25-28`). What it MIRRORS
 is published data, and the catalog declares each source's licence as a fact
 beside its origin (`apps/reference/set.go`):

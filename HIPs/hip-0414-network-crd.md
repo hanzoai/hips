@@ -16,7 +16,7 @@ created: 2026-05-19
 
 ## Abstract
 
-The `Network` CRD describes a complete blockchain network: validators, chains, optional indexer, explorer, bridge, and bootnode services. It is the top-level Kind that wraps `luxfi/node` operation. The reconciler emits a StatefulSet for validators plus optional sub-services. Sibling Kinds (`Chain`, `Validator`, `Subnet`) are no-op stubs that exist only for `kubectl` ergonomics — the `Network` reconciler owns materialization.
+The `Network` CRD describes a complete blockchain network: validators, chains, optional indexer, explorer, bridge, and bootnode services. It is the top-level Kind that wraps `luxdao/node` operation. The reconciler emits a StatefulSet for validators plus optional sub-services. Sibling Kinds (`Chain`, `Validator`, `Subnet`) are no-op stubs that exist only for `kubectl` ergonomics — the `Network` reconciler owns materialization.
 
 ## Specification
 
@@ -31,8 +31,8 @@ The `Network` CRD describes a complete blockchain network: validators, chains, o
 | `networkID` | string | "1" (mainnet), "2" (testnet), "3" (local), "1337" (dev) |
 | `validator` | ValidatorSpec | image, replicas, resources, storage, bootstrapNodes, ports |
 | `chains` | []ChainSpec | name, vmID, genesis, optional subnetID |
-| `indexer` | SubServiceSpec | optional luxfi/indexer |
-| `explorer` | ExplorerSpec | optional luxfi/explorer |
+| `indexer` | SubServiceSpec | optional luxdao/indexer |
+| `explorer` | ExplorerSpec | optional luxdao/explorer |
 | `bridge` | SubServiceSpec | optional bridge |
 | `bootnode` | SubServiceSpec | optional bootnode |
 
@@ -48,7 +48,7 @@ spec:
   networkID: "1"
   validators:
     image:
-      repository: ghcr.io/luxfi/node
+      repository: ghcr.io/luxdao/node
       tag: v1.23.6
     replicas: 5
     bootstrapNodes:
@@ -64,8 +64,8 @@ spec:
       genesis: "..."
   explorer:
     enabled: true
-    backendImage: ghcr.io/luxfi/explorer:1.2.2
-    frontendImage: ghcr.io/luxfi/explorer:1.2.2
+    backendImage: ghcr.io/luxdao/explorer:1.2.2
+    frontendImage: ghcr.io/luxdao/explorer:1.2.2
 ```
 
 ### Generated K8s resources

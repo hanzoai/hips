@@ -39,8 +39,8 @@ as in RFC 2119.
 ### §1 The store
 
 The capability owns none. Chain state is owned by its two upstreams — the
-per-network block indexer (`luxfi/indexer`, its explorer REST) and the GraphQL
-query layer over the O-Chain price-feed registry (`luxfi/graph`) — reached over
+per-network block indexer (`luxdao/indexer`, its explorer REST) and the GraphQL
+query layer over the O-Chain price-feed registry (`luxdao/graph`) — reached over
 one HTTP client (`apps/explorer/client.go`), based at `INDEXER_URL` and
 `GRAPH_URL`.
 
@@ -95,7 +95,7 @@ chain-operations vertical, not part of the agentic-OS `ga` set; per HIP-0139
 ### §6 Upstream
 
 The capability forks, embeds and mirrors none. Its two upstreams are reached
-over the wire only — `luxfi/indexer` and `luxfi/graph`, both public
+over the wire only — `luxdao/indexer` and `luxdao/graph`, both public
 repositories — and none of their code survives in this package.
 
 ## Rationale

@@ -384,7 +384,7 @@ Pre-installed: ONNX Runtime C bindings, Hanzo SDK
 package main
 
 import (
-    "github.com/hanzoai/functions/sdk"
+    "hanzo.ai/functions/sdk"
 )
 
 func Classify(ctx *sdk.Context) *sdk.Response {
@@ -1028,7 +1028,7 @@ User function code is injected into these base images at deployment time. The co
 8. [HIP-50: Edge Computing Standard](./hip-0050-edge-computing-standard.md)
 9. HIP-57: ML Pipeline & Training Standard
 11. [AWS Lambda Execution Environment](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtime-environment.html)
-12. [Hanzo Functions Repository](https://github.com/hanzoai/functions)
+12. [Hanzo Functions Repository](https://factory.hanzo.ai/hanzoai/functions)
 
 ## Copyright
 

@@ -17,7 +17,7 @@ requires: HIP-0026, HIP-0139, HIP-0519
 
 `/v1/authz` is the access decision as a service: one question — may this subject
 take this action at this path — answered yes or no. The decision itself is
-`github.com/hanzoai/authz`, a pure library every Hanzo Go service links; the HTTP
+`factory.hanzo.ai/hanzoai/authz`, a pure library every Hanzo Go service links; the HTTP
 surface is that library's `serve` package, mounted by `hanzoai/cloud`.
 
 The surface is STATELESS. It holds no policy store, and a check carries the grants
@@ -111,7 +111,7 @@ The capability owns no store (§3 is why). It is FREE — no meter, no debit
 through any plane (`plugin/authz/main.go`, `Price: cloud.Free`). It publishes
 no event, so a customer's webhooks receive nothing from it. It emits nothing to
 observability beyond the request span every route already gets. Its stage is
-`ga`. It derives from no outside project: `github.com/hanzoai/authz` is our own
+`ga`. It derives from no outside project: `factory.hanzo.ai/hanzoai/authz` is our own
 leaf, and nothing in it forks, embeds or mirrors an upstream.
 
 ### 6. The registry predicate is a different question

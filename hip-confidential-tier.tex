@@ -175,7 +175,7 @@ and is covered by the platform's signature. Written $\mathrm{rd}$.
 
 \begin{definition}[Claim]
 The 32-byte value an on-chain evidence backend judges: the thing a voucher vouches
-for. Observed: \code{luxfi/standard} at \code{contracts/ai/compute/} names this
+for. Observed: \code{luxdao/standard} at \code{contracts/ai/compute/} names this
 parameter \code{reportData} in both \code{CCEvidence} and \code{TEEEvidence}.
 \end{definition}
 
@@ -1030,7 +1030,7 @@ partial & Simulation and development modes fabricate reports; production falls b
 to simulation \\
 \req{V0}--\req{V15} & \code{hanzo-pqc}, \code{hanzo-kbs}, \code{hanzo-crypto} &
 absent & Three mock verifiers return success for any input \\
-\req{V0}--\req{V15} & \code{luxfi/precompile} \code{0x0301} & partial & Validates a
+\req{V0}--\req{V15} & \code{luxdao/precompile} \code{0x0301} & partial & Validates a
 chain to an embedded root over a 48-byte header carrying no measurement, policy, TCB
 or report-data field \\
 \req{L1} one enumeration & \code{hanzo-pqc} & partial & \code{PrivacyTier} and
@@ -1040,7 +1040,7 @@ features \\
 \req{M1}--\req{M4} log & --- & absent & No build-to-measurement mapping is published \\
 \req{R1}--\req{R3} receipt & \code{hanzo-engine} transcript & absent & Transcript
 machinery present; no receipt emitted from a live forward pass \\
-\req{S1}--\req{S5} & \code{luxfi/standard} \code{contracts/ai/compute/} & partial &
+\req{S1}--\req{S5} & \code{luxdao/standard} \code{contracts/ai/compute/} & partial &
 Backends present and fail closed; voucher set empty, threshold zero \\
 \req{A1}--\req{A5} audit & --- & absent & No canary traffic, no reference check, no
 batch-invariant audit path \\

@@ -48,7 +48,7 @@ for app in apps:
     assert app.get("route") == f"/{app_id}", f"invalid route: {app_id}"
     assert app.get("site_url") == f"https://hanzo.ai/{app_id}", f"invalid site_url: {app_id}"
     assert app.get("app_url") == f"https://hanzo.app/{app_id}", f"invalid app_url: {app_id}"
-    assert app.get("issue") == f"https://github.com/hanzo-inc/app/issues/{588 + num}", f"invalid issue: {app_id}"
+    assert app.get("issue") == f"https://factory.hanzo.ai/hanzo-inc/app/issues/{588 + num}", f"invalid issue: {app_id}"
     assert app.get("tier") in {"free", "founders"}, f"invalid tier: {app_id}"
     assert app["status"] in {"live", "beta", "unverified", "planned", "preview", "available"}, app
 

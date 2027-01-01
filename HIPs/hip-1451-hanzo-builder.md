@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Prompt-to-application projects, preview, signed build and approved install; Mod runtime remains canonical. Its candidate source foundations are [hanzoai/dev](https://github.com/hanzoai/dev), [hanzoai/gui](https://github.com/hanzoai/gui). Repository-level license indications: MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Prompt-to-application projects, preview, signed build and approved install; Mod runtime remains canonical. Its candidate source foundations are [hanzoai/dev](https://factory.hanzo.ai/hanzoai/dev), [hanzoai/gui](https://factory.hanzo.ai/hanzoai/gui). Repository-level license indications: MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

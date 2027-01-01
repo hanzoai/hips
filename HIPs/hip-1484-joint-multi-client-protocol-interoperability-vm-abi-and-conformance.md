@@ -46,7 +46,7 @@ The three standards corpora partition normative authority cleanly without duplic
 
 | Corpus | Authority Scope | Canonical Anchors Reused | Joint Interop Anchor |
 |---|---|---|---|
-| **LPs (`luxfi/lps`)** | L0 consensus (Quasar), finality votes, ten-chain topology, ZAP wire format, PQ cryptography and cert profiles, primary network primitives | LP-0100, LP-0110, LP-0117, LP-0118, LP-0120, LP-0121, LP-0122, LP-0130, LP-0210, LP-0230, LP-0260, LP-4450, LP-4900, LP-4910 | LP-0180 |
+| **LPs (`luxdao/lps`)** | L0 consensus (Quasar), finality votes, ten-chain topology, ZAP wire format, PQ cryptography and cert profiles, primary network primitives | LP-0100, LP-0110, LP-0117, LP-0118, LP-0120, LP-0121, LP-0122, LP-0130, LP-0210, LP-0230, LP-0260, LP-4450, LP-4900, LP-4910 | LP-0180 |
 | **HIPs (`hanzoai/hips`)** | Sovereign L1 compute/AI chain, PoAI work receipts and cross-chain `$AI` emission, governance token stack, HA fencing, ZAP cognitive transport, canonical `/v1/<svc>` APIs, multi-client schemas and vectors | [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md), [HIP-0020](./hip-0020-blockchain-node-standard.md), [HIP-0024](./hip-0024-hanzo-sovereign-l1-chain-architecture.md), [HIP-0114](./hip-0114-zap-inter-vm-cognitive-transport.md), [HIP-0119](./hip-0119-hanzo-service-conventions.md), [HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-0125](./hip-0125-consensus-plugin-placement-platform.md), [HIP-1020](./hip-1020-chain-registry.md), [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md), [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | HIP-1484 (this document) |
 | **ZIPs (`zooai/zips`)** | Zoo anchored L2 chain (with L1 graduation path), DeAI/DeSci protocols, Zoo DAO governance, `ZOO_STRICT_PQ` profile bindings | ZIP-0012, ZIP-0015, ZIP-0017, ZIP-0804, ZIP-0811, ZIP-0820 | ZIP-0821 |
 
@@ -72,7 +72,7 @@ Every conforming runtime MUST pin the exact identifiers, genesis artifact digest
 | `zoo-testnet` | `zoo` | `testnet` | `anchored-l2` | `2` | `200201` | `200201` (`eip155:200201`) | `ZOO` | `9840 / 9841 / 9842 / 9843` | `0x183ea0332bb4eb85...` |
 | `zoo-devnet` | `zoo` | `devnet` | `anchored-l2` | `3` | `200202` | `200202` (`eip155:200202`) | `ZOO` | `9850 / 9851 / 9852 / 9853` | `0x9713b5659000643c...` |
 
-Full 32-byte `sha256` and `sha3_256` genesis artifact digests, primary network artifact digests (`luxfi/genesis/configs/{mainnet,testnet,devnet}/network.json`), and security/certificate profiles (`LUX_STRICT_PQ`, `HANZO_STRICT_PQ`, `ZOO_STRICT_PQ`; `aurora` for mainnet/testnet, `pulsar` for devnet) are pinned in [schemas/genesis-networks.json](../schemas/genesis-networks.json).
+Full 32-byte `sha256` and `sha3_256` genesis artifact digests, primary network artifact digests (`luxdao/genesis/configs/{mainnet,testnet,devnet}/network.json`), and security/certificate profiles (`LUX_STRICT_PQ`, `HANZO_STRICT_PQ`, `ZOO_STRICT_PQ`; `aurora` for mainnet/testnet, `pulsar` for devnet) are pinned in [schemas/genesis-networks.json](../schemas/genesis-networks.json).
 
 All 36 default TCP/UDP ports across the nine environments MUST remain mutually disjoint so a single multi-network supervisor can host all nine engines concurrently without port conflict.
 
@@ -168,7 +168,7 @@ All Go, Rust, and C++ EVM execution clients targeting strict-PQ networks (`LP-10
 | **Sender Address Derivation** | **[HIP-0085](./hip-0085-wallet-pq-account-type.md)** (`EVMAddress = Keccak-256(mldsa_pubkey)[12:32]`, bound to the canonical 48-byte `AccountID` under `ProfileID = 0x05`) |
 
 **Cross-Client Convergence Requirement (Open Qualification Gate):**
-Current Go EVM client implementations (`luxfi/geth` / `coreth`) emit typed transaction byte **`0x42`** (distinct from the [HIP-0085](./hip-0085-wallet-pq-account-type.md) / [HIP-0086](./hip-0086-tx-auth-envelope.md) `identity_scheme_id = 0x42` for `ML_DSA_65`), and the C++ execution runtime (`luxcpp/cevm`) is aligning its envelope parser and signer. Go (`0x42` → `0x50`), Rust (`hanzoai/node` / `luxfi/node-rs`), and C++ (`luxcpp/cevm`) MUST all converge on the single canonical **`0x50`** (`keccak256`, FIPS 204 context `"lux-evm-pq-tx-v1"`, [HIP-0085](./hip-0085-wallet-pq-account-type.md) sender derivation) wire envelope and pass byte-exact cross-client signing/verification vectors before mixed-client PQ EVM conformance (§5.1) may be marked `Final`.
+Current Go EVM client implementations (`luxdao/geth` / `coreth`) emit typed transaction byte **`0x42`** (distinct from the [HIP-0085](./hip-0085-wallet-pq-account-type.md) / [HIP-0086](./hip-0086-tx-auth-envelope.md) `identity_scheme_id = 0x42` for `ML_DSA_65`), and the C++ execution runtime (`luxcpp/cevm`) is aligning its envelope parser and signer. Go (`0x42` → `0x50`), Rust (`hanzoai/node` / `luxdao/node-rs`), and C++ (`luxcpp/cevm`) MUST all converge on the single canonical **`0x50`** (`keccak256`, FIPS 204 context `"lux-evm-pq-tx-v1"`, [HIP-0085](./hip-0085-wallet-pq-account-type.md) sender derivation) wire envelope and pass byte-exact cross-client signing/verification vectors before mixed-client PQ EVM conformance (§5.1) may be marked `Final`.
 
 ### 3. Language-Neutral VM Interfaces and Determinism Parity
 
@@ -373,10 +373,10 @@ This specification introduces new normative multi-client schemas (`schemas/genes
 ## Reference Implementation
 
 - **Validator & Vector Generator**: [scripts/validate-multi-client-schemas.py](../scripts/validate-multi-client-schemas.py)
-- **Go Runtime**: `github.com/luxfi/node`, `github.com/luxfi/genesis`, `github.com/luxfi/chains`
-- **Rust Runtime**: `github.com/hanzoai/node`, `github.com/luxfi/node-rs`
-- **C++ Runtime**: `github.com/luxcpp/node`, `github.com/luxcpp/cevm`
-- **Cross-Estate Alignment Specs**: Lux `LP-0180` (`github.com/luxfi/lps`), Zoo `ZIP-0821` (`github.com/zooai/zips`)
+- **Go Runtime**: `factory.hanzo.ai/luxdao/node`, `factory.hanzo.ai/luxdao/genesis`, `factory.hanzo.ai/luxdao/chains`
+- **Rust Runtime**: `factory.hanzo.ai/hanzoai/node`, `factory.hanzo.ai/luxdao/node-rs`
+- **C++ Runtime**: `factory.hanzo.ai/lux-cpp/node`, `factory.hanzo.ai/lux-cpp/cevm`
+- **Cross-Estate Alignment Specs**: Lux `LP-0180` (`factory.hanzo.ai/luxdao/lps`), Zoo `ZIP-0821` (`factory.hanzo.ai/zooai/zips`)
 
 ## References
 

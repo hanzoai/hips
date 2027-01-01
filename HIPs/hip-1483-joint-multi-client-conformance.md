@@ -19,19 +19,19 @@ requires: HIP-0020, HIP-0024, HIP-1479, HIP-1482
 
 This proposal is a thin adoption pointer binding the Hanzo Sovereign L1 network
 (`36963` mainnet, `36962` testnet, `36964` devnet) to the single normative
-joint multi-client conformance specifications maintained in `luxfi/LPs`:
+joint multi-client conformance specifications maintained in `luxdao/lps`:
 
 - **LP-0045** (Joint Multi-Client Conformance Standard — 27-target matrix across Go `luxd`, Rust `hanzod`, and C++ `zood`, mixed-client BFT quorum qualification, and unified CLI target contract)
 - **LP-3602** (Canonical VM Plugin ABI and Deterministic WASM Execution)
 - **LP-0280** (Canonical Node RPC Conformance Standard — `/v1/chain/<slug>/rpc`)
 - **LP-1030** (Genesis Canonical Shape & `registries/networks.v1.json`)
 
-No protocol wire prose is duplicated here; `luxfi/LPs` is the single normative
+No protocol wire prose is duplicated here; `luxdao/lps` is the single normative
 source of truth for wire, plugin ABI, RPC, and multi-client conformance.
 
 ## Motivation
 
-Maintaining one normative specification in `luxfi/LPs` prevents wire, chain-ID,
+Maintaining one normative specification in `luxdao/lps` prevents wire, chain-ID,
 and RPC drift across `LPs`, `HIPs`, and `ZIPs` while letting Hanzo pin its
 ecosystem-specific bindings: canonical EVM chain IDs (`36963/36962/36964`),
 brand genesis homes (`hanzoai/node` and `hanzoai/universe`), strict-PQ profile
@@ -47,7 +47,7 @@ The key words MUST, MUST NOT, REQUIRED, and SHOULD are interpreted per RFC 2119.
 
 Every Hanzo node binary (`luxd`, `hanzod`, `zood`) claiming Hanzo conformance
 MUST satisfy the normative requirements of `LP-0045`, `LP-3602`, `LP-0280`,
-`LP-1030`, `LP-10600`, `LP-10602`, and `LP-10603` as published in `luxfi/LPs`.
+`LP-1030`, `LP-10600`, `LP-10602`, and `LP-10603` as published in `luxdao/lps`.
 
 ### 2. Hanzo Environment Bindings (`registries/networks.v1.json`)
 

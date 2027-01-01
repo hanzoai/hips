@@ -29,7 +29,7 @@ The mechanism is **two planes, decomplected, where consensus orders
 
 - A **control plane** — one small **Quasar** post-quantum BFT replicated
   state machine (RSM) across a fixed seven-voter quorum
-  (`luxfi/consensus/protocol/quasar` `NewEngine`; ordered finality,
+  (`luxdao/consensus/protocol/quasar` `NewEngine`; ordered finality,
   strict-PQ from day one) — whose finalized block sequence holds only tiny
   metadata: cluster membership, the placement map `(plugin, shard) →
   {writer, followers}`, and writer leases carrying fencing epochs. This RSM
@@ -51,7 +51,7 @@ coupled fleet — applied to the Hanzo plugin runtime.
 
 This section governs all deployment profiles and supersedes conflicting historical examples below. Implementation remains partial.
 
-- **Lux Consensus** (`github.com/luxfi/consensus`) provides the Quasar consensus algorithms (`github.com/luxfi/consensus/protocol/quasar`).
+- **Lux Consensus** (`factory.hanzo.ai/luxdao/consensus`) provides the Quasar consensus algorithms (`factory.hanzo.ai/luxdao/consensus/protocol/quasar`).
 - **Hanzo HA** (`hanzoai/ha`) is the canonical infrastructure coordination framework and single coordination authority securing the entire cloud, network/ingress, data planes, and blockchain chains: membership, topology, placement, atomic ownership transitions, writer leases, monotonic fencing epochs and ordered operational decisions. It is backed by Lux Consensus (Quasar algorithms); it is not a new consensus algorithm. Rendezvous (HRW) hashing in `hanzoai/ha` provides placement preferences only; Quasar/Kine coordination provides fenced writer ownership.
 - **Kine** (`hanzoai/kine`) is retained as the Kubernetes etcd-compatible adapter to that Quasar coordination substrate, preserving existing Kine endpoints, persisted logs and deployment compatibility.
 - **Universe** (`hanzoai/universe`) defines desired state; Hanzo CI produces verified artifacts, Hanzo CD reconciles Git to resource specifications, and **Operator** (`hanzoai/operator`) owns lifecycle reconciliation, promotion and repair. Lux Consensus via **Hanzo HA** (`hanzoai/ha`) secures this shared lifecycle across cloud services, network/ingress, data planes, and blockchain validator networks without conflating infrastructure coordination with chain-level block consensus.
@@ -135,7 +135,7 @@ The two planes never braid:
 | | Control plane | Data plane |
 |---|---|---|
 | **What it orders** | Placement decisions (membership, `(plugin,shard)→{writer,followers}`, writer leases + epochs) | Durable bytes (SQLite WAL frames, ZapDB deltas, snapshots) |
-| **Substrate** | **Quasar** PQ-BFT RSM (`luxfi/consensus/protocol/quasar`), 7-voter quorum (5-of-7), ordered finality | `hanzoai/replicate` over `hanzo/vfs`, async age-encrypted S3 log-ship (HIP-0107) |
+| **Substrate** | **Quasar** PQ-BFT RSM (`luxdao/consensus/protocol/quasar`), 7-voter quorum (5-of-7), ordered finality | `hanzoai/replicate` over `hanzo/vfs`, async age-encrypted S3 log-ship (HIP-0107) |
 | **Size** | Kilobytes. The whole placement map is small enough to fit in memory on every node. | Terabytes. Per-tenant WAL/delta streams. |
 | **Consistency** | Linearizable (the RSM is the single source of truth for who-owns-what) | Eventually consistent to the mirror; strongly consistent at the single writer |
 | **On the request path?** | **No** | **Yes** (the writer serves; followers proxy) |
@@ -154,7 +154,7 @@ finality — the correct substrate when the decision being ordered is "who is
 allowed to write," because a *wrong* or *equivocating* answer must be
 **impossible**, not merely improbable, and because the lease-granting quorum
 itself must be quantum-secure on-doctrine. The RSM drives the engine
-(`luxfi/consensus/protocol/quasar` `NewEngine(cfg)`) through its
+(`luxdao/consensus/protocol/quasar` `NewEngine(cfg)`) through its
 ordered-finality API — `Submit(block)` appends a placement command,
 `Finalized() <-chan *Block` yields the finalized block sequence, and
 `IsFinalized(id)` checks a specific command — and the **placement map is the
@@ -206,7 +206,7 @@ profile from the start — *not* classical-now / PQ-later. The RSM calls
 the `Certifier`'s `demandsTriple` gate then requires the post-quantum
 triple-mode certificate before a block finalizes. The threshold signer is
 **Pulsar RoundSigner** (`protocol/quasar/pulsar/round_signer.go` — a
-`PulsarRoundSigner` that adapts `luxfi/pulsar`; `NewPQ` = "BLS + Corona
+`PulsarRoundSigner` that adapts `luxdao/pulsar`; `NewPQ` = "BLS + Corona
 threshold," Corona being the Ring-LWE production threshold), and it **fails
 closed** to the PQ path rather than degrading to a classical signature. The
 quorum that grants a writer lease is therefore quantum-secure by
@@ -227,11 +227,11 @@ many* faulty voters are survived; the second is *what* signs the result.
 
 ### What Quasar provides — and what it does not
 
-Grounded in the actual `github.com/luxfi/consensus/protocol/quasar` package:
+Grounded in the actual `factory.hanzo.ai/luxdao/consensus/protocol/quasar` package:
 
 **Provides:**
 
-- **Native membership.** The `luxfi/validators` Manager tracks a validator
+- **Native membership.** The `luxdao/validators` Manager tracks a validator
   set per network ID — the control-plane voter set maps directly onto it.
 - **An ordered-finality log.** `NewEngine(cfg)`
   (`protocol/quasar/engine.go:59`) returns an `Engine` whose
@@ -241,7 +241,7 @@ Grounded in the actual `github.com/luxfi/consensus/protocol/quasar` package:
 - **Post-quantum BFT finality.** `SetProfile(*config.ChainSecurityProfile)`
   binds a strict-PQ profile; the `Certifier`/`demandsTriple` triple-mode
   gate requires the PQ certificate before a block finalizes; the **Pulsar
-  RoundSigner** (`pulsar/round_signer.go`, adapting `luxfi/pulsar`) is the
+  RoundSigner** (`pulsar/round_signer.go`, adapting `luxdao/pulsar`) is the
   quantum-secure threshold signer. BFT ordered finality suitable for a small
   fixed quorum — quantum-secure from the start.
 - **Pure-Go embed.** Builds with `CGO_ENABLED=0`, so the control plane links
@@ -264,19 +264,19 @@ this HIP defines it.
 **Dependency prerequisite (external, not yet satisfied).** The strict-PQ
 path does **not** build from published module tags today, and this HIP does
 not pretend otherwise. The RoundSigner primitive the adapter consumes **is**
-published — `github.com/luxfi/pulsar/ref/go/pkg/pulsar` in `luxfi/pulsar`
+published — `factory.hanzo.ai/luxdao/pulsar/ref/go/pkg/pulsar` in `luxdao/pulsar`
 **v1.1.5** (build-proven since v1.1.3). The gap is **consensus-side**: the
 cert-profile sub-package `protocol/quasar/pulsar` (the `PulsarRoundSigner`
 adapter itself) is **unpublished** — it appears in **0 of 268**
-`luxfi/consensus` release tags and lives only on the dev branch
+`luxdao/consensus` release tags and lives only on the dev branch
 `feat/quasar-pulsar-profile` (@`009ad013`), where it is wired via a `replace
-github.com/luxfi/pulsar => ../luxfi/pulsar` that **Go ignores for downstream
+factory.hanzo.ai/luxdao/pulsar => ../luxdao/pulsar` that **Go ignores for downstream
 consumers**. So a `cloud` importing any published `consensus` tag cannot
 import `protocol/quasar/pulsar` at all. The base `protocol/quasar` engine
 (`NewEngine`/`Submit`/`Finalized`/…) is already published; only the
 cert-profile sub-package needs releasing. The single prerequisite is
-therefore a **`luxfi/consensus` release tag that carries
-`protocol/quasar/pulsar`, `require`s published `luxfi/pulsar v1.1.5`, and
+therefore a **`luxdao/consensus` release tag that carries
+`protocol/quasar/pulsar`, `require`s published `luxdao/pulsar v1.1.5`, and
 drops the dev-branch `replace`** — a forward-port that is in progress now.
 Until that tag lands, the control plane builds strict-PQ only against local
 sibling checkouts. Stating this is the honest status — a HIP is a proposal,
@@ -285,7 +285,7 @@ and this is a real, unmet external dependency the proposal is blocked on.
 ### Data plane: replication reused unchanged
 
 The data plane is HIP-0107's pipeline, reused **verbatim**:
-`replicate.Source` → frame-pump → `luxfi/age` encrypt → `hanzo/vfs` sink.
+`replicate.Source` → frame-pump → `luxdao/age` encrypt → `hanzo/vfs` sink.
 KMS's `replication.go` already runs it against ZapDB with an age-encrypted
 S3 mirror. Nothing about the byte path changes — same frames, same
 encryption boundary, same bucket layout
@@ -429,8 +429,8 @@ A complete "hello, sharded, replicated, HA plugin" — about twenty lines:
 package hello
 
 import (
-    "github.com/hanzoai/cloud"
-    "github.com/hanzoai/zip"
+    "hanzo.ai/cloud"
+    "hanzo.ai/zip"
 )
 
 // Store is the plugin's per-shard state; the runtime opens it at the
@@ -496,11 +496,11 @@ behavior change that must be adversarially reviewed before it ships).
 
 ### Stage 0 — dependencies + inert config `[M]`
 
-Vendor `luxfi/consensus` (Quasar) and `luxfi/pulsar` into `cloud` — pure-Go,
+Vendor `luxdao/consensus` (Quasar) and `luxdao/pulsar` into `cloud` — pure-Go,
 `CGO_ENABLED=0`. **Gated on the external dependency prerequisite** (see "What
 Quasar provides"): the strict-PQ cert-profile package `protocol/quasar/pulsar`
-is unpublished (dev branch only), so until a `luxfi/consensus` release tag
-carries it (requiring published `luxfi/pulsar v1.1.5`, `replace` removed),
+is unpublished (dev branch only), so until a `luxdao/consensus` release tag
+carries it (requiring published `luxdao/pulsar v1.1.5`, `replace` removed),
 this stage builds strict-PQ only against local sibling checkouts — not yet
 reproducible from module tags. Add the placement-map types and config knobs
 **inert** — compiled in, read nothing, change nothing. Ship. Nothing behaves
@@ -650,21 +650,21 @@ Where the design chose one path, and why:
   452), `hanzoai/kms/lease.go` (interim `writerLease`), `hanzoai/kms/embed.go`
   (ZAP server), `hanzoai/cloud/build.go` (`Register`, line 351),
   `hanzoai/cloud/serve.go` (`IdentityMiddleware`, line 97),
-  `github.com/luxfi/consensus/protocol/quasar`
+  `factory.hanzo.ai/luxdao/consensus/protocol/quasar`
   (`NewEngine`/`Submit`/`Finalized`/`IsFinalized`/`SetProfile`, `engine.go:59`;
   `Certifier`/`demandsTriple` strict-PQ gate; `pulsar/round_signer.go`
   `PulsarRoundSigner` — `Round1`/`Round2`/`Finalize` — importing
-  `github.com/luxfi/pulsar/ref/go/pkg/pulsar` RoundSigner), `luxfi/validators`
+  `factory.hanzo.ai/luxdao/pulsar/ref/go/pkg/pulsar` RoundSigner), `luxdao/validators`
   Manager
 - Quasar + Pulsar (post-quantum BFT ordering + threshold certification): the
-  control plane's consensus engine (`github.com/luxfi/consensus/protocol/quasar`)
-  and its strict-PQ threshold signer (`github.com/luxfi/pulsar`, Pulsar
+  control plane's consensus engine (`factory.hanzo.ai/luxdao/consensus/protocol/quasar`)
+  and its strict-PQ threshold signer (`factory.hanzo.ai/luxdao/pulsar`, Pulsar
   threshold ML-DSA + Corona Ring-LWE threshold). **Dependency prerequisite
-  (unmet):** the RoundSigner primitive is published (`luxfi/pulsar v1.1.5`),
+  (unmet):** the RoundSigner primitive is published (`luxdao/pulsar v1.1.5`),
   but the consensus cert-profile package `protocol/quasar/pulsar` is
   unpublished (0/268 tags; dev branch `feat/quasar-pulsar-profile`
   @`009ad013`, behind a `replace` Go ignores downstream). Needs one
-  `luxfi/consensus` release tag carrying `protocol/quasar/pulsar`, requiring
+  `luxdao/consensus` release tag carrying `protocol/quasar/pulsar`, requiring
   published pulsar v1.1.5, `replace` removed — forward-port in progress
 - Prior art: M. Burrows, *The Chubby Lock Service for Loosely-Coupled
   Distributed Systems* (OSDI 2006); *etcd* Raft coordination kernel

@@ -4,7 +4,7 @@ title: AI Incident Response
 tags: [ai-ethics, safety, incident-response, governance]
 description: Framework for responding to AI safety and ethics incidents.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://github.com/hanzoai/hips/discussions
+discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

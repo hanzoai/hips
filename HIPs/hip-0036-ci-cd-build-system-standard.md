@@ -262,7 +262,7 @@ HIP-0033 is the one statement of where an image goes; `ghcr.io/<org>` is for
 already-published open source that outside users pull, and there is no mirror, no
 second push and no best-effort publication lane.
 
-The org prefix never mixes: Hanzo under `hanzoai`, Lux under `luxfi`, Zoo under
+The org prefix never mixes: Hanzo under `hanzoai`, Lux under `luxdao`, Zoo under
 `zooai`, on whichever host applies.
 
 ### 6. Caching
@@ -301,7 +301,7 @@ Examples:
 oci.hanzo.ai/hanzoai/iam:latest
 oci.hanzo.ai/hanzoai/iam:1.5.2
 oci.hanzo.ai/hanzoai/iam:main-a1b2c3d
-oci.hanzo.ai/luxfi/node:1.17.32
+oci.hanzo.ai/luxdao/node:1.17.32
 ```
 
 A floating tag never reaches a cluster: `hanzoai/universe` pins a semver tag, and
@@ -501,7 +501,7 @@ in `.hanzo/workflows/` and silently stopped running everything else.
 
 ## References
 
-1. [`hanzoai/ci`](https://github.com/hanzoai/ci) -- the one reusable workflow
+1. [`hanzoai/ci`](https://factory.hanzo.ai/hanzoai/ci) -- the one reusable workflow
 2. `hanzoai/.github` -> `RUNNERS.md` -- the runner label taxonomy, single source of truth
 3. [HIP-0142: One Manifest, Five Kinds](./hip-0142-one-manifest-five-kinds.md) -- `hanzo.yml`, and every reader of it
 4. [HIP-0033: Container Registry Standard](./hip-0033-container-registry-standard.md) -- where an image is published

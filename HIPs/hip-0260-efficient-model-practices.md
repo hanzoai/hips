@@ -4,7 +4,7 @@ title: Efficient Model Practices
 tags: [sustainability, efficiency, optimization, energy]
 description: Best practices for developing and deploying energy-efficient AI models.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://github.com/hanzoai/hips/discussions
+discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

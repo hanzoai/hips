@@ -19,7 +19,7 @@ This proposal defines the application deployment standard for the Hanzo ecosyste
 
 Every Hanzo service MUST be deployable through Platform. The deployment flow is: git push to repository, Platform detects the change, builds a container image, pushes it to the registry, deploys it to the target environment, runs health checks, and either promotes the deployment or rolls back. Developers interact with Platform through a web UI at **platform.hanzo.ai** or through the `hanzo` CLI. They never run `kubectl apply` or `docker compose up` on production infrastructure directly.
 
-**Repository**: [github.com/hanzoai/platform](https://github.com/hanzoai/platform) (historical PaaS) · [github.com/hanzoai/universe](https://github.com/hanzoai/universe) (canonical desired state)
+**Repository**: [factory.hanzo.ai/hanzoai/platform](https://factory.hanzo.ai/hanzoai/platform) (historical PaaS) · [factory.hanzo.ai/hanzoai/universe](https://factory.hanzo.ai/hanzoai/universe) (canonical desired state)
 **Production**: https://platform.hanzo.ai · https://cd.hanzo.ai
 **Port**: 3000 (Platform UI), 5173 (legacy admin)
 **Image**: digest-pinned via `releases/lockfile.yaml` (never `:latest`)
@@ -322,7 +322,7 @@ interface Application {
   id: string;
   name: string;                          // e.g., "cloud"
   org: string;                           // e.g., "hanzo"
-  repo: string;                          // e.g., "github.com/hanzoai/cloud"
+  repo: string;                          // e.g., "factory.hanzo.ai/hanzoai/cloud"
   branch: string;                        // e.g., "main"
   runtime: "auto" | "node" | "python" | "go" | "rust" | "docker";
   status: "running" | "deploying" | "failed" | "stopped";
@@ -667,7 +667,7 @@ roles:
 7. [HIP-27: Secrets Management Standard](./hip-0027-secrets-management-standard.md) - KMS for secret injection
 8. [HIP-1104: Base — The Hosted Backend](./hip-1104-base-hosted-backend.md) - SQL for deployment state
 9. [HIP-4: LLM Gateway](./hip-0004-llm-gateway-unified-ai-provider-interface.md) - Example service deployed via Platform
-10. [Hanzo Platform Repository](https://github.com/hanzoai/platform)
+10. [Hanzo Platform Repository](https://factory.hanzo.ai/hanzoai/platform)
 
 ## Copyright
 

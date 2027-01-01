@@ -287,7 +287,7 @@ def generate_markdown(results: list[LicenseInfo], check_build: bool) -> str:
     lines.append("")
     lines.append("## Related")
     lines.append("")
-    lines.append("- [hanzoai/hips#58](https://github.com/hanzoai/hips/issues/58) — License audit issue")
+    lines.append("- [hanzoai/hips#58](https://factory.hanzo.ai/hanzoai/hips/issues/58) — License audit issue")
     lines.append("- [SPDX License List](https://spdx.org/licenses/)")
     lines.append("- [OSI Approved Licenses](https://opensource.org/licenses)")
 

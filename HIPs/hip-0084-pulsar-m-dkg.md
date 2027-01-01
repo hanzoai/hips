@@ -73,7 +73,7 @@ may use `0x51 Pulsar-M-44` for fuzzing and CI; mainnet refuses 0x51.
 For each Q-Block at height H:
   1. Driver computes canonical 32-byte TupleHash256 (NIST SP 800-185) transcript hash
      over ["Q-Chain", <23 bound Q-Block axes>] with customization = "QUASAR-Q-BLOCK-V1"
-     per Lux LP-4015 (matching luxfi/consensus/protocol/quasar/qblock.go commit 1588910a3
+     per Lux LP-4015 (matching luxdao/consensus/protocol/quasar/qblock.go commit 1588910a3
      and conformance/qblock_lp4015_vectors.json).
   2. Pulsar-M committee runs:
        Round 1: per-party commit (Gaussian-sampled mask)

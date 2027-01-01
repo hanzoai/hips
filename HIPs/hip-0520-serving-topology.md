@@ -35,7 +35,7 @@ writer.
 
 ### The tiers
 
-**Ingress** (`hanzoai/ingress`) terminates TLS, routes L4/L7 traffic, and pins stateful connections to the authorized writer published by Hanzo HA (`hanzoai/ha`, backed by `github.com/luxfi/consensus/protocol/quasar`, HIP-0125). It holds no identity, mints no header,
+**Ingress** (`hanzoai/ingress`) terminates TLS, routes L4/L7 traffic, and pins stateful connections to the authorized writer published by Hanzo HA (`hanzoai/ha`, backed by `factory.hanzo.ai/luxdao/consensus/protocol/quasar`, HIP-0125). It holds no identity, mints no header,
 makes no authorization decision. Any replica serves any request.
 
 **Gateway** is the edge (HIP-0519): it strips client-supplied identity, verifies

@@ -256,7 +256,7 @@ module cannot fork a second, dark provider (`apps/ai/ai.go:271-287`).
 
 ### Upstreams
 
-The capability embeds `github.com/hanzoai/ai` v1.833.106 (Apache-2.0), which is
+The capability embeds `factory.hanzo.ai/hanzoai/ai` v1.833.106 (Apache-2.0), which is
 the whole implementation — router, compatible API, memory, rag, finetune. The OpenAI and
 Anthropic request and response shapes are implemented formats, not embedded code. Nothing else
 here derives from an OSS upstream.
