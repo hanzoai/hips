@@ -14,7 +14,7 @@ requires: HIP-0026, HIP-0036, HIP-0119, HIP-0137, HIP-1122, HIP-1146, HIP-1232, 
 
 ## Abstract
 
-This specification defines the **Clean-Room Hanzo CI Dashboard and On-Demand Factory Actions Telemetry Standard** (`ci.hanzo.ai`, `platform.hanzo.ai/ci`, `/v1/ci/*`, `.hanzo/workflows/*.yml`), providing a 100% MIT/Apache-2.0 native CI/CD observability UI and API built strictly around **ephemeral on-demand `hanzo-vm` runners spawned on push**.
+This specification defines the **Clean-Room Hanzo CI Dashboard and On-Demand Factory Actions Telemetry Standard** (`ci.hanzo.ai`, `platform.hanzo.ai/ci`, `/v1/git/*`, `/v1/deploy/*`, `/v1/ci/*`, `.hanzo/workflows/*.yml`), providing a 100% MIT/Apache-2.0 **100% static browser SPA** (zero backend/BFF server pods) and direct Cloud telemetry API built strictly around **ephemeral on-demand `hanzo-vm` `ci-worker` runners spawned on push**.
 
 Conforming implementations enforce five normative contracts:
 
@@ -34,7 +34,9 @@ Standardizing a clean-room MIT/Apache-2.0 CI dashboard and `/v1/ci/*` telemetry 
 
 The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, MAY, and OPTIONAL in this document are to be interpreted as in RFC 2119.
 
-All CI telemetry endpoints MUST mount exclusively under `/v1/ci/*` on `api.hanzo.ai` ([HIP-0119](./hip-0119-hanzo-service-conventions.md)) with zero `/api/` path segments. Static dashboard assets for `ci.hanzo.ai` / `platform.hanzo.ai/ci` MUST be served via `hanzoai/spa` directly from Hanzo S3 ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md) §3).
+All CI, Git, and deployment telemetry endpoints MUST mount exclusively under `/v1/git/*`, `/v1/deploy/*`, and `/v1/ci/*` on `api.hanzo.ai` ([HIP-0119](./hip-0119-hanzo-service-conventions.md)) with zero `/api/` path segments.
+
+**100% Static Browser SPA Mandate (Zero Backend/BFF Pods):** The CI dashboard (`ci.hanzo.ai` and `platform.hanzo.ai/ci`) MUST be delivered strictly as a **100% static browser SPA** compiled with the native Bun toolchain (`bun build --target browser`, zero Vite) and served directly from Hanzo S3 (`s3://hanzo-sites/hanzo/ci-hanzo-ai`) via edge `staticFiles` middleware ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md) §3). Implementations MUST NOT deploy dedicated dashboard backend-for-frontend (BFF) server pods, containers, or standing Kubernetes Deployments. The browser SPA MUST talk directly to `https://api.hanzo.ai/v1/git/*` and `https://api.hanzo.ai/v1/deploy/*` (plus `/v1/ci/*` where mounted) using Hanzo IAM session credentials or Bearer tokens, configurable via `window.__HANZO_CI_CONFIG__`, with a zero-network deterministic demo fallback when unauthenticated and client-side defense-in-depth secret scrubbing prior to DOM rendering.
 
 ### 1. On-Demand Ephemeral Runner Health Semantics
 
@@ -140,9 +142,9 @@ Every workflow run that builds binaries, OCI images (`oci.hanzo.ai`), or package
 
 **Strict Group Isolation Invariant:** `GET /v1/ci/groups/{group}/summary` returns strictly caller-authorized metadata rollups (`org_id`, `repo`, `run_id`, `status`, `duration_ms`, `deployed_sha256`) and MUST NEVER expose private repository source contents, raw build logs, or KMS secrets across sibling or descendant orgs without explicit org-level RBAC ([HIP-1517](./hip-1517-organization-groups.md) §3).
 
-### 6. Clean-Room MIT/Apache-2.0 Licensing Boundary
+### 6. Clean-Room MIT/Apache-2.0 Licensing & Zero-Pod Static Delivery Boundary
 
-The CI dashboard frontend (`ci.hanzo.ai` / `platform.hanzo.ai/ci`) and `/v1/ci/*` telemetry backend MUST be authored clean-room under MIT or Apache-2.0 ([HIP-0137](./hip-0137-one-license.md)) using `@hanzo/ui` primitives and native Go/Rust services, with zero copyleft dependencies.
+The CI dashboard frontend (`ci.hanzo.ai` / `platform.hanzo.ai/ci`) MUST be authored clean-room under dual `Apache-2.0 OR MIT` ([HIP-0137](./hip-0137-one-license.md)) as a 100% static browser SPA using the native Bun toolchain (`bun build`, `bun test`, zero Vite, zero ad-hoc build scripts, zero BFF server pods, zero copyleft dependencies). Direct Cloud API surfaces (`/v1/git/*`, `/v1/deploy/*`, `/v1/ci/*`) are served by the unified Hanzo Cloud gateway without any per-dashboard K8s pod or sidecar.
 
 ## Rationale
 
