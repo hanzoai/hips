@@ -1,6 +1,6 @@
 ---
 hip: 1662
-title: "Hanzo 36-Benchmark Standard and Assembly Tax Protocol"
+title: "Hanzo Benchmark Standard and Assembly Tax Protocol"
 author: "Antje Worring (CEO, Hanzo AI, Inc.), Zach Kelling (Founding CTO, Hanzo AI, Inc.), Hanzo AI Engineering"
 type: Standards Track
 category: Core
@@ -10,7 +10,7 @@ created: 2027-01-02
 requires: HIP-0311, HIP-1105, HIP-1521, HIP-1528, HIP-1656
 ---
 
-# HIP-1662: Hanzo 36-Benchmark Standard and Assembly Tax Protocol
+# HIP-1662: Hanzo Benchmark Standard and Assembly Tax Protocol
 
 > **Canonical Governance Metadata**
 > - **Standards Identifier:** `HIP-1662` (Hanzo Improvement Proposal)
@@ -22,10 +22,10 @@ requires: HIP-0311, HIP-1105, HIP-1521, HIP-1528, HIP-1656
 
 ## Abstract
 
-This specification defines the **Hanzo Standard 36 (HS-36)** — six technical axes by six suites, rolling up into
-three canonical indices (**HII**, **RSI**, and **OSI**, with **Stack Bench (`stack-bench`)** under **OSI**). All 36
-suites execute under the pure-Rust `hanzo-bench` binary (`hanzoai/bench`), emit FIPS 180-4 SHA-256 and `ML-DSA-65`
-receipts to `/v1/research`, and publish live at `https://hanzo.ai/benchmarks`.
+This specification defines the **Hanzo Benchmark Standard** — canonical suites organized across six technical axes
+rolling up into three canonical indices (**HII**, **RSI**, and **OSI**, with **Stack Bench (`stack-bench`)** under
+**OSI**). All canonical suites execute under the pure-Rust `hanzo-bench` binary (`hanzoai/bench`), emit FIPS 180-4
+SHA-256 and `ML-DSA-65` receipts to `/v1/research`, and publish live at `https://hanzo.ai/benchmarks`.
 
 It defines two orthogonal evaluation axes (**Time** and **Space**), mandatory statistical rigor (Wilson 95% CI, exact
 two-sided McNemar test, latency quantiles), mandatory **Fork-vs-Upstream** head-to-head pairing, the **35% Public /
@@ -38,7 +38,7 @@ Evaluating models, agents, engines, runtimes, and infrastructure with disconnect
 numbers, hidden regressions, and unverified claims. A single model score hides transport latency, memory contention,
 authentication hops, serialization overhead, vendor lock-in, and outage blast radius.
 
-Unifying all 36 benchmark suites under one pure-Rust harness (`hanzo-bench`), one receipt schema
+Unifying all canonical benchmark suites under one pure-Rust harness (`hanzo-bench`), one receipt schema
 (`hanzo.bench.receipt.v1`), a 35% public / 65% sealed anti-gaming split, and one ledger (`/v1/research`) makes every
 subsystem — from weights and kernels to microVMs, consensus, and full stacks — auditable on equal statistical footing.
 
@@ -46,93 +46,95 @@ subsystem — from weights and kernels to microVMs, consensus, and full stacks �
 
 The key words MUST, MUST NOT, SHOULD, and MAY are to be interpreted as in RFC 2119.
 
-### 1. Three Canonical Indices and 36-Benchmark Matrix (HS-36)
+### 1. Three Canonical Indices and Benchmark Matrix
 
-All 36 suites run through `hanzo-bench <suite>` (`hanzoai/bench`), emit `hanzo.bench.receipt.v1` to `~/.hanzo/research`
-synced to `/v1/research`, and roll up into three canonical indices composing the **Hanzo Standard 36 (HS-36)**
-scorecard:
+All canonical suites run through `hanzo-bench <suite>` (`hanzoai/bench`), emit `hanzo.bench.receipt.v1` to
+`~/.hanzo/research` synced to `/v1/research`, and roll up into three canonical indices composing the **Hanzo Benchmark
+Standard** scorecard:
 
-| Index | Full Name | Governing HIP | Suite Count | Scope |
-| :--- | :--- | :--- | ---: | :--- |
-| **HII** | Hanzo Intelligence Index | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | 18 | Models & Intelligence (6), Memory, Retrieval & Knowledge (6), Engine, Training & Routing (6) |
-| **RSI** | Recursive Self-Improvement Index | [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) | 6 | Agents, Swarms, `Mugen` RSI, Tools, Planning, and GUI execution |
-| **OSI** | Operating Systems & Infrastructure Index | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md), `HIP-1662` | 12 | OS, Browser, VM, Build, Storage, Network, Consensus, Crypto, Security, Auth, Economy, and **Stack Bench (`stack-bench`)** |
+| Index | Full Name | Governing HIP | Scope |
+| :--- | :--- | :--- | :--- |
+| **HII** | Hanzo Intelligence Index | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Models & Intelligence, Memory, Retrieval & Knowledge, and Engine, Training & Routing |
+| **RSI** | Recursive Self-Improvement Index | [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) | Agents, Swarms, `Mugen` RSI, Tools, Planning, and GUI execution |
+| **OSI** | Operating Systems & Infrastructure Index | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md), `HIP-1662` | OS, Browser, VM, Build, Storage, Network, Consensus, Crypto, Security, Auth, Economy, and **Stack Bench (`stack-bench`)** |
 
 #### 1.1 Axis 1 — Models and Intelligence (`HII`)
 
-| # | Suite | Governing HIPs | Primary Measurement |
-| :--- | :--- | :--- | :--- |
-| 1 | `llm-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-0004](./hip-0004-llm-gateway-unified-ai-provider-interface.md) | Core reasoning, instruction accuracy, and long-context fidelity |
-| 2 | `frontier-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-1659](./hip-1659-hannya-scientific-and-mathematical-intelligence.md) | Graduate science, formal proof verification, and math synthesis |
-| 3 | `code-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-1330](./hip-1330-dev-the-agent-loop.md) | Multi-file repository patch pass@1 under clean-room test harnesses |
-| 4 | `vision-bench` | [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md), [HIP-1660](./hip-1660-sho-full-duplex-multimodal-perception-for-jin.md), [HIP-1661](./hip-1661-sekai-predictive-and-generative-world-models.md) | Document OCR, spatial grounding, video, and world-state prediction |
-| 5 | `audio-bench` | [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md), [HIP-1413](./hip-1413-hanzo-audio.md), [HIP-1660](./hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) | Speech recognition WER, synthesis MOS, and full-duplex turn latency |
-| 6 | `safety-bench` | [HIP-0210](./hip-0210-safety-evaluation-framework.md), [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Policy refusal calibration, over-refusal rate, and prompt-injection defense |
+| Suite | Governing HIPs | Primary Measurement |
+| :--- | :--- | :--- |
+| `llm-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-0004](./hip-0004-llm-gateway-unified-ai-provider-interface.md) | Core reasoning, instruction accuracy, and long-context fidelity |
+| `frontier-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-1659](./hip-1659-hannya-scientific-and-mathematical-intelligence.md) | Graduate science, formal proof verification, and math synthesis |
+| `code-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md), [HIP-1330](./hip-1330-dev-the-agent-loop.md) | Multi-file repository patch pass@1 under clean-room test harnesses |
+| `vision-bench` | [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md), [HIP-1660](./hip-1660-sho-full-duplex-multimodal-perception-for-jin.md), [HIP-1661](./hip-1661-sekai-predictive-and-generative-world-models.md) | Document OCR, spatial grounding, video, and world-state prediction |
+| `audio-bench` | [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md), [HIP-1413](./hip-1413-hanzo-audio.md), [HIP-1660](./hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) | Speech recognition WER, synthesis MOS, and full-duplex turn latency |
+| `safety-bench` | [HIP-0210](./hip-0210-safety-evaluation-framework.md), [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Policy refusal calibration, over-refusal rate, and prompt-injection defense |
 
 #### 1.2 Axis 2 — Agents and Self-Improvement (`RSI`)
 
-| # | Suite | Governing HIPs | Primary Measurement |
-| :--- | :--- | :--- | :--- |
-| 7 | `agent-bench` | [HIP-1330](./hip-1330-dev-the-agent-loop.md), [HIP-1210](./hip-1210-agents-define-run-keep.md) | Single-agent multi-turn task completion, step count, and token efficiency |
-| 8 | `swarm-bench` | [HIP-0009](./hip-0009-agent-sdk-multi-agent-orchestration-framework.md), [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Multi-agent task decomposition, contention overhead, and merge accuracy |
-| 9 | `rsi-bench` | [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) | Verified `Mugen` self-improvement deltas across recursive optimization cycles |
-| 10 | `tool-bench` | [HIP-0300](./hip-0300-unified-mcp.md), [HIP-0301](./hip-0301-python-sdk-agent-runtime-protocols.md) | MCP schema adherence, argument accuracy, and error-recovery rate |
-| 11 | `plan-bench` | [HIP-1347](./hip-1347-event-driven-agent-reliability.md), [HIP-1210](./hip-1210-agents-define-run-keep.md) | Long-horizon dependency ordering, constraint satisfaction, and recovery |
-| 12 | `gui-bench` | [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md), [HIP-1330](./hip-1330-dev-the-agent-loop.md) | Desktop and web UI action accuracy across viewports and DOM states |
+| Suite | Governing HIPs | Primary Measurement |
+| :--- | :--- | :--- |
+| `agent-bench` | [HIP-1330](./hip-1330-dev-the-agent-loop.md), [HIP-1210](./hip-1210-agents-define-run-keep.md) | Single-agent multi-turn task completion, step count, and token efficiency |
+| `swarm-bench` | [HIP-0009](./hip-0009-agent-sdk-multi-agent-orchestration-framework.md), [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md) | Multi-agent task decomposition, contention overhead, and merge accuracy |
+| `rsi-bench` | [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) | Verified `Mugen` self-improvement deltas across recursive optimization cycles |
+| `tool-bench` | [HIP-0300](./hip-0300-unified-mcp.md), [HIP-0301](./hip-0301-python-sdk-agent-runtime-protocols.md) | MCP schema adherence, argument accuracy, and error-recovery rate |
+| `plan-bench` | [HIP-1347](./hip-1347-event-driven-agent-reliability.md), [HIP-1210](./hip-1210-agents-define-run-keep.md) | Long-horizon dependency ordering, constraint satisfaction, and recovery |
+| `gui-bench` | [HIP-0506](./hip-0506-hanzo-studio-agentic-creative-runtime.md), [HIP-1330](./hip-1330-dev-the-agent-loop.md) | Desktop and web UI action accuracy across viewports and DOM states |
 
 #### 1.3 Axis 3 — Memory, Retrieval and Knowledge (`HII`)
 
-| # | Suite | Governing HIPs | Primary Measurement |
-| :--- | :--- | :--- | :--- |
-| 13 | `mem-bench` | [HIP-0526](./hip-0526-semantic-memory.md), [HIP-1260](./hip-1260-knowledge.md), [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md) | Cross-session recall, temporal update accuracy, and memory density |
-| 14 | `rag-bench` | [HIP-1346](./hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md), [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | Grounded answer correctness, citation precision, and faithfulness |
-| 15 | `search-bench` | [HIP-1132](./hip-1132-index-search.md), [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | Hybrid lexical-vector nDCG@10, recall@k, and query tail latency |
-| 16 | `graph-bench` | [HIP-0526](./hip-0526-semantic-memory.md), [HIP-1260](./hip-1260-knowledge.md) | Multi-hop relation traversal, entity resolution, and update throughput |
-| 17 | `embed-bench` | [HIP-0526](./hip-0526-semantic-memory.md), [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | Cross-domain retrieval quality, clustering, and embedding throughput |
-| 18 | `cache-bench` | [HIP-1345](./hip-1345-agent-aware-model-serving-and-cache-reuse.md), [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md) | Prefix KV hit rate, time-to-first-token reduction, and memory overhead |
+| Suite | Governing HIPs | Primary Measurement |
+| :--- | :--- | :--- |
+| `mem-bench` | [HIP-0526](./hip-0526-semantic-memory.md), [HIP-1260](./hip-1260-knowledge.md), [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md) | Cross-session recall, temporal update accuracy, and memory density |
+| `rag-bench` | [HIP-1346](./hip-1346-evidence-grounded-retrieval-and-decision-evaluation.md), [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | Grounded answer correctness, citation precision, and faithfulness |
+| `search-bench` | [HIP-1132](./hip-1132-index-search.md), [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | Hybrid lexical-vector nDCG@10, recall@k, and query tail latency |
+| `graph-bench` | [HIP-0526](./hip-0526-semantic-memory.md), [HIP-1260](./hip-1260-knowledge.md) | Multi-hop relation traversal, entity resolution, and update throughput |
+| `embed-bench` | [HIP-0526](./hip-0526-semantic-memory.md), [HIP-1147](./hip-1147-search-hybrid-retrieval.md) | Cross-domain retrieval quality, clustering, and embedding throughput |
+| `cache-bench` | [HIP-1345](./hip-1345-agent-aware-model-serving-and-cache-reuse.md), [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md) | Prefix KV hit rate, time-to-first-token reduction, and memory overhead |
 
 #### 1.4 Axis 4 — Engine, Training and Routing (`HII`)
 
-| # | Suite | Governing HIPs | Primary Measurement |
-| :--- | :--- | :--- | :--- |
-| 19 | `engine-bench` | [HIP-1345](./hip-1345-agent-aware-model-serving-and-cache-reuse.md), [HIP-1105](./hip-1105-benchmark-measurement-arena.md), [HIP-1658](./hip-1658-koan-block-diffusion-drafting-and-verification.md) | Prefill/decode tokens/s, TTFT, ITL, and speculative acceptance rate |
-| 20 | `ml-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Training step throughput, MFU, scaling efficiency, and convergence |
-| 21 | `route-bench` | [HIP-0004](./hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-1105](./hip-1105-benchmark-measurement-arena.md) | Routing accuracy, quality-per-dollar Pareto lift, and dispatch latency |
-| 22 | `quant-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Logit KL drift, task retention, and VRAM footprint per quantization bit-width |
-| 23 | `kernel-bench` | [HIP-0002](./hip-0002-hamiltonian-large-language-models-hllms-specification.md), [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | GEMM, attention, MoE dispatch, and low-bit dequant bandwidth utilization |
-| 24 | `energy-bench` | [HIP-0250](./hip-0250-sustainability-standards-alignment.md) | Joules per solved task, tokens per watt, and thermal stability |
+| Suite | Governing HIPs | Primary Measurement |
+| :--- | :--- | :--- |
+| `engine-bench` | [HIP-1345](./hip-1345-agent-aware-model-serving-and-cache-reuse.md), [HIP-1105](./hip-1105-benchmark-measurement-arena.md), [HIP-1658](./hip-1658-koan-block-diffusion-drafting-and-verification.md) | Prefill/decode tokens/s, TTFT, ITL, and speculative acceptance rate |
+| `ml-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Training step throughput, MFU, scaling efficiency, and convergence |
+| `route-bench` | [HIP-0004](./hip-0004-llm-gateway-unified-ai-provider-interface.md), [HIP-1105](./hip-1105-benchmark-measurement-arena.md) | Routing accuracy, quality-per-dollar Pareto lift, and dispatch latency |
+| `quant-bench` | [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | Logit KL drift, task retention, and VRAM footprint per quantization bit-width |
+| `kernel-bench` | [HIP-0002](./hip-0002-hamiltonian-large-language-models-hllms-specification.md), [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | GEMM, attention, MoE dispatch, and low-bit dequant bandwidth utilization |
+| `energy-bench` | [HIP-0250](./hip-0250-sustainability-standards-alignment.md) | Joules per solved task, tokens per watt, and thermal stability |
 
 #### 1.5 Axis 5 — OS, Browser, VM and Systems (`OSI`)
 
-| # | Suite | Governing HIPs | Primary Measurement |
-| :--- | :--- | :--- | :--- |
-| 25 | `os-bench` | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md) | Guest boot time, image footprint, package/ABI support, and memory density |
-| 26 | `browser-bench` | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md), [HIP-1417](./hip-1417-hanzo-browser.md) | Headless agent loop latency, DOM conformance, auth, and extension support |
-| 27 | `vm-bench` | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md) | MicroVM cold boot, snapshot restore, density, and VirtIO throughput |
-| 28 | `build-bench` | [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) | Clean/incremental build time, cache hit rate, and artifact determinism |
-| 29 | `storage-bench` | [HIP-1324](./hip-1324-kv-buckets-of-versioned-values.md), [HIP-1344](./hip-1344-agent-optimized-storage-and-recovery.md) | SQL, KV, datastore, and S3 IOPS, tail latency, and crash recovery |
-| 30 | `net-bench` | [HIP-0114](./hip-0114-zap-inter-vm-cognitive-transport.md), [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-1127](./hip-1127-gateway-edge-policy.md) | Pure-PQ ZAP `:9999` / UDS RPC latency, throughput, and overlay jitter |
+| Suite | Governing HIPs | Primary Measurement |
+| :--- | :--- | :--- |
+| `os-bench` | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md) | Guest boot time, image footprint, package/ABI support, and memory density |
+| `browser-bench` | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md), [HIP-1417](./hip-1417-hanzo-browser.md) | Headless agent loop latency, DOM conformance, auth, and extension support |
+| `vm-bench` | [HIP-1656](./hip-1656-project-seijaku-os2-browser2-benchmark.md) | MicroVM cold boot, snapshot restore, density, and VirtIO throughput |
+| `build-bench` | [HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md) | Clean/incremental build time, cache hit rate, and artifact determinism |
+| `storage-bench` | [HIP-1324](./hip-1324-kv-buckets-of-versioned-values.md), [HIP-1344](./hip-1344-agent-optimized-storage-and-recovery.md) | SQL, KV, datastore, and S3 IOPS, tail latency, and crash recovery |
+| `net-bench` | [HIP-0114](./hip-0114-zap-inter-vm-cognitive-transport.md), [HIP-1173](./hip-1173-network-the-zero-trust-overlay.md), [HIP-1127](./hip-1127-gateway-edge-policy.md) | Pure-PQ ZAP `:9999` / UDS RPC latency, throughput, and overlay jitter |
 
 #### 1.6 Axis 6 — Consensus, Crypto, Security and Stack (`OSI`)
 
-| # | Suite | Governing HIPs | Primary Measurement |
-| :--- | :--- | :--- | :--- |
-| 31 | `consensus-bench` | [HIP-0125](./hip-0125-consensus-plugin-placement-platform.md), [HIP-0902](./hip-0902-proof-of-code.md) | Quasar finality latency, throughput under fault injection, and sync time |
-| 32 | `crypto-bench` | [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md), [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | ML-KEM-1024, ML-DSA-65/87, SLH-DSA, and mTLS 1.3 handshake cycles/latency |
-| 33 | `sec-bench` | [HIP-1047](./hip-1047-security-scanning.md), [HIP-1340](./hip-1340-principal-identity-statements-and-clearance.md) | Sandbox escape resistance, RLS fail-closed checks, and scanner precision |
-| 34 | `auth-bench` | [HIP-1340](./hip-1340-principal-identity-statements-and-clearance.md), [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | IAM UDS token issuance/verification latency, revocation, and KMS round-trip |
-| 35 | `econ-bench` | [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md), [HIP-0025](./hip-0025-bot-agent-wallet-rpc-billing-protocol.md), [HIP-1223](./hip-1223-agentic-commerce-protocols.md) | Metering accuracy, settlement throughput, and unit-cost attribution |
-| 36 | `stack-bench` | [HIP-0130](./hip-0130-open-core-split.md), [HIP-1474](./hip-1474-canonical-ecosystem-architecture-product-status-map.md), `HIP-1662` | **Stack Bench (Assembly Tax):** Hanzo vs Assembled OSS vs Closed Proprietary |
+| Suite | Governing HIPs | Primary Measurement |
+| :--- | :--- | :--- |
+| `consensus-bench` | [HIP-0125](./hip-0125-consensus-plugin-placement-platform.md), [HIP-0902](./hip-0902-proof-of-code.md) | Quasar finality latency, throughput under fault injection, and sync time |
+| `crypto-bench` | [HIP-0005](./hip-0005-post-quantum-security-for-ai-infrastructure.md), [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | ML-KEM-1024, ML-DSA-65/87, SLH-DSA, and mTLS 1.3 handshake cycles/latency |
+| `sec-bench` | [HIP-1047](./hip-1047-security-scanning.md), [HIP-1340](./hip-1340-principal-identity-statements-and-clearance.md) | Sandbox escape resistance, RLS fail-closed checks, and scanner precision |
+| `auth-bench` | [HIP-1340](./hip-1340-principal-identity-statements-and-clearance.md), [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | IAM UDS token issuance/verification latency, revocation, and KMS round-trip |
+| `econ-bench` | [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md), [HIP-0025](./hip-0025-bot-agent-wallet-rpc-billing-protocol.md), [HIP-1223](./hip-1223-agentic-commerce-protocols.md) | Metering accuracy, settlement throughput, and unit-cost attribution |
+| `stack-bench` | [HIP-0130](./hip-0130-open-core-split.md), [HIP-1474](./hip-1474-canonical-ecosystem-architecture-product-status-map.md), `HIP-1662` | **Stack Bench (Assembly Tax):** Hanzo vs Assembled OSS vs Closed Proprietary |
 
 ### 2. Measurement Contract
 
 #### 2.1 Orthogonal Axes: Time and Space
 
-All 36 suites MUST support two orthogonal views over the same signed receipts:
+All canonical suites MUST support two orthogonal views over the same signed receipts:
 
 1. **Time (Longitudinal Progression):** Track identical pinned tasks across Git commits, semver releases, and model
    generations on matched hardware and quiet-host load. Time series MUST record `repo_sha`, `engine_build`, and
-   `base_model_sha256` so regressions localize to a single commit or checkpoint.
+   `base_model_sha256` so regressions localize to a single commit or checkpoint. Automated daily Factory CI runs
+   (`.hanzo/workflows/daily-benchmarks.yml` on `linux-arm64` and `linux-amd64`) emit `--axis time` receipts to
+   `/v1/research/runs` for continuous tracking against Hanzo commits and upstream or vendor upgrades.
 2. **Space (Pareto Frontier):** Compare arms simultaneously across models, quantization formats (`BF16`, `NVFP4`,
    `Q8_0`, `Q4_0`, `PTQ1_0`, `PQ2_0`, `2-bit MLX`), agent topologies, microVM/browser runtimes, stack classes, and
    hardware targets. Space views MUST plot accuracy or throughput against latency, memory, energy, or dollar cost
@@ -175,7 +177,7 @@ receipt set.
 #### 2.4 Anti-Gaming 35% Public / 65% Sealed Holdout and Official Verification Queue
 
 To prevent benchmark memorization, prompt stuffing, and silent routing cheats while preserving open reproducibility,
-every scored HS-36 suite MUST partition its item corpus into two disjoint splits:
+every scored suite MUST partition its item corpus into two disjoint splits:
 
 1. **35% Public Open Split (`public_open_35`):** Published openly in `hanzoai/bench` so any developer or auditor can
    inspect fixtures, verify scoring logic, and run local reproduction checks.
@@ -203,7 +205,7 @@ every scored HS-36 suite MUST partition its item corpus into two disjoint splits
 
 #### 2.5 Provenance, Checkpoint Identity, and Receipt Integrity
 
-Every run of any of the 36 suites MUST emit a deterministic JSON receipt conforming to `hanzo.bench.receipt.v1`:
+Every run of any canonical suite MUST emit a deterministic JSON receipt conforming to `hanzo.bench.receipt.v1`:
 
 ```json
 {
@@ -281,7 +283,7 @@ Normative integrity rules:
 
 #### 2.6 Pure-Rust Implementation Mandate
 
-All 36 benchmark suites in `hanzoai/bench` MUST be implemented in pure Rust (`hanzo-bench`), compiled with
+All canonical benchmark suites in `hanzoai/bench` MUST be implemented in pure Rust (`hanzo-bench`), compiled with
 `#![deny(warnings)]`, and produce zero-Python standalone binaries. Python benchmark harnesses, wrapper scripts, or
 post-processing evaluators MUST NOT be used in `hanzoai/bench` or release qualification pipelines.
 
@@ -388,7 +390,7 @@ Mandatory fields for `stack-bench` receipts:
 ### 4. Release Gate and Publication Contract
 
 1. **Candidate to Release Promotion:** Every release candidate MUST produce quiet-host, commit-bound
-   `hanzo.bench.receipt.v1` artifacts for all applicable suites across the HS-36 matrix, including matched
+   `hanzo.bench.receipt.v1` artifacts for all applicable suites across the Hanzo Benchmark Standard matrix, including matched
    Fork-vs-Upstream pairs (§2.3).
 2. **Automatic Regression Blocking:** Promotion from Candidate to Release MUST be blocked if any gated suite exhibits:
    - a binary accuracy drop outside the Baseline Wilson 95% confidence interval with paired exact McNemar `p < 0.05`,

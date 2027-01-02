@@ -534,7 +534,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1659](./HIPs/hip-1659-hannya-scientific-and-mathematical-intelligence.md) | Hannya (般若) — Scientific and Mathematical Intelligen... | Standards Track | Core | Draft | - | - | none |
 | [HIP-1660](./HIPs/hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) | Sho (照) — Full-Duplex Sensory and Multimodal Percept... | Standards Track | Core | Draft | - | - | none |
 | [HIP-1661](./HIPs/hip-1661-sekai-predictive-and-generative-world-models.md) | Sekai (世界) — Predictive and Generative World Models ... | Standards Track | Core | Draft | - | - | partial |
-| [HIP-1662](./HIPs/hip-1662-hanzo-36-benchmark-standard.md) | Hanzo 36-Benchmark Standard and Assembly Tax Protocol | Standards Track | Core | Draft | - | - | partial |
+| [HIP-1662](./HIPs/hip-1662-hanzo-benchmark-standard.md) | Hanzo Benchmark Standard and Assembly Tax Protocol | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1663](./HIPs/hip-1663-words-of-the-software-factory.md) | Words of the Software Factory | Standards Track | Interface | Draft | - | - | partial |
 
 ## HIP Process
