@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 173 | 66 | 3 | 248 |
-| C++ | 1 | 5 | 0 | 484 |
-| Rust | 22 | 64 | 3 | 401 |
+| Go | 173 | 67 | 3 | 248 |
+| C++ | 1 | 5 | 0 | 485 |
+| Rust | 22 | 65 | 3 | 401 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -536,6 +536,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1661](./HIPs/hip-1661-sekai-predictive-and-generative-world-models.md) | Sekai (世界) — Predictive and Generative World Models ... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1662](./HIPs/hip-1662-hanzo-benchmark-standard.md) | Hanzo Benchmark Standard and Assembly Tax Protocol | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1663](./HIPs/hip-1663-words-of-the-software-factory.md) | Words of the Software Factory | Standards Track | Interface | Draft | - | - | partial |
+| [HIP-1664](./HIPs/hip-1664-zero-knowledge-confidential-multi-tenancy.md) | Zero-Knowledge Confidential Multi-Tenancy (Per-Org E... | Standards Track | Security | Draft | partial | - | partial |
 
 ## HIP Process
 
@@ -778,7 +779,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | | Required by | |
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 149 | Identity & Access Management Standard |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 150 | Identity & Access Management Standard |
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 141 | Capability |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 141 | The Hanzo Plugin Contract |
 | [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 111 | Hanzo AI — Application Catalog and Launch Contract |
@@ -789,9 +790,9 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 
 | | Required by | |
 |:--|--:|:--|
-| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 38 | Post-Quantum Security for AI Infrastructure |
+| [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 39 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 30 | Secrets Management Standard |
-| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 27 | SuperAdmin & Tenant Isolation Model |
+| [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 28 | SuperAdmin & Tenant Isolation Model |
 | [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 23 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 21 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 21 | Sandbox — A Lease on Isolated Compute |
@@ -818,6 +819,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0302](./HIPs/hip-0302-encrypted-sqlite-replication-standard.md) | 10 | Hanzo Replicate: Encrypted SQLite Durability for Base Services |
 | [HIP-1493](./HIPs/hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) | 10 | HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0 Interoperability |
 | [HIP-1491](./HIPs/hip-1491-zen8-neural-moe.md) | 10 | Zen 8: Neural Mixture of Experts (Neural MoE) Architecture |
+| [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | 10 | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity |
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 9 | Research — The Unified Research Runtime |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
@@ -826,7 +828,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 9 | Evolutionary Candidate & Population Protocol |
 | [HIP-1472](./HIPs/hip-1472-decentralized-intelligence-factory-and-poui.md) | 9 | Hanzo Software Factory, Decentralized Intelligence Factory & PoSI/PoAI |
 | [HIP-1501](./HIPs/hip-1501-unified-binary-zap-transport-and-event-bus.md) | 9 | Unified Binary ZAP Engine with /v1/zap, /v1/ws, /v1/sse, /v1/graphql, and /v1/mcp Adapters |
-| [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | 9 | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 8 | Resource Surface Standard — Generated REST over ZAP |
 | [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | 8 | Safety Evaluation Framework |
@@ -859,9 +860,11 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0144](./HIPs/hip-0144-where-state-lives.md) | 5 | Where State Lives |
 | [HIP-1220](./HIPs/hip-1220-commerce-the-merchant-half.md) | 5 | Commerce — The Merchant Half |
 | [HIP-1190](./HIPs/hip-1190-event-product-analytics.md) | 5 | Event — The Product Analytics Plane |
+| [HIP-1134](./HIPs/hip-1134-kms-secret-custody.md) | 5 | KMS — Secret Custody |
 | [HIP-0102](./HIPs/hip-0102-omnichain-bridge.md) | 5 | Omnichain Bridge Integration |
 | [HIP-0107](./HIPs/hip-0107-streaming-replication-over-vfs.md) | 5 | Streaming Replication over VFS |
 | [HIP-0201](./HIPs/hip-0201-model-risk-management.md) | 5 | Model Risk Management |
+| [HIP-1173](./HIPs/hip-1173-network-the-zero-trust-overlay.md) | 5 | Network — An Org-Scoped Overlay |
 | [HIP-1330](./HIPs/hip-1330-dev-the-agent-loop.md) | 5 | Dev — The Agent Loop |
 | [HIP-0097](./HIPs/hip-0097-clean-node-identity-did-hanzo-name.md) | 5 | Node Identity and the did:hanzo: DID Method |
 | [HIP-0096](./HIPs/hip-0096-ai-compute-contribution-rewards.md) | 5 | AI Compute Contribution Rewards |

@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:7f56953810cb61666ea7761973ae5e3f7a034db144abbefcb04e08524e9f0860",
+    "digest": "sha256:c7acfb1d2b7eb041fd8fb524d95da536936d345691d8b913a11db9ca080688e8",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 490,
+    "hip_count": 491,
     "status": {
-      "Draft": 218,
+      "Draft": 219,
       "Final": 255,
       "Living": 17
     },
@@ -20,7 +20,7 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 470
+      "Standards Track": 471
     },
     "category": {
       "Application": 144,
@@ -33,17 +33,17 @@
       "Meta": 4,
       "Operator": 17,
       "Platform": 9,
-      "Security": 20
+      "Security": 21
     },
     "architecture_assignment": {
-      "category-inference": 394,
+      "category-inference": 395,
       "domain-mapping": 45,
       "master-anchor": 51
     },
     "architecture_layers": {
       "application-environment": 151,
       "coordination": 19,
-      "economic-production": 43,
+      "economic-production": 44,
       "execution": 153,
       "hanzo": 93,
       "hanzo-os": 10,
@@ -53,23 +53,23 @@
     "implementation": {
       "go": {
         "none": 3,
-        "partial": 66,
+        "partial": 67,
         "shipped": 173,
         "unassessed": 248
       },
       "cpp": {
         "partial": 5,
         "shipped": 1,
-        "unassessed": 484
+        "unassessed": 485
       },
       "rust": {
         "none": 3,
-        "partial": 64,
+        "partial": 65,
         "shipped": 22,
         "unassessed": 401
       }
     },
-    "outstanding_review_hips": 490,
+    "outstanding_review_hips": 491,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -39647,6 +39647,89 @@
           "economics",
           "compatibility",
           "testing",
+          "documentation",
+          "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1664",
+      "file": "HIPs/hip-1664-zero-knowledge-confidential-multi-tenancy.md",
+      "title": "Zero-Knowledge Confidential Multi-Tenancy (Per-Org Encryption, NVIDIA TEE-I/O, SEV-SNP/TDX & Lux FHE)",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Security",
+      "architecture_layers": [
+        "economic-production"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "partial",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0005",
+        "HIP-0026",
+        "HIP-0118",
+        "HIP-0413",
+        "HIP-1134",
+        "HIP-1173",
+        "HIP-1340",
+        "HIP-1341",
+        "HIP-1528",
+        "HIP-1662"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": true,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": false,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": true,
+          "economics": false,
+          "compatibility": false,
+          "testing": true,
+          "implementation": true,
+          "documentation": false,
+          "editorial": false,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "identity",
+          "permissions",
+          "privacy",
+          "reliability",
+          "economics",
+          "compatibility",
           "documentation",
           "editorial",
           "licensing",
