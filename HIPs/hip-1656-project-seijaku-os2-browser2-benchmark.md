@@ -75,9 +75,9 @@ Before promotion, Project Seijaku MUST test four pre-registered hypotheses (`/v1
 
 ### 4. Receipt Schema & Scientific Honesty (HIP-0311 / HIP-1521)
 
-Every run MUST emit a deterministic JSON receipt (`hanzo.seijaku.bench_receipt.v1`) written to the Science Ledger (`~/.hanzo/research` -> `/v1/research`) containing:
+Every run MUST emit a deterministic JSON receipt (`hanzo.os_bench.receipt.v1`) written to the Science Ledger (`~/.hanzo/research` -> `/v1/research`) containing:
 
-- `schema`: `"hanzo.seijaku.bench_receipt.v1"`
+- `schema`: `"hanzo.os_bench.receipt.v1"`
 - `track`: `"S1"`..`"S6"`
 - `arm`: `"os1"` | `"os2"` | `"browser1_blink"` | `"browser1_firefox"` | `"browser2_ladybird"`
 - `repo_sha`: exact Git commit SHA of the evaluated repo
@@ -112,7 +112,7 @@ Measured live inside isolated `hanzo-vm` (`v2.2.0`, KVM `aarch64`, host Linux `7
 
 ## Reference Implementation
 
-- Canonical paired benchmark runner: `hanzoai/os` -> `bench/seijaku-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python, emits `hanzo.seijaku.bench_receipt.v1` JSON for CLI agents, `hanzo-vm`, Factory CI, and `/v1/research`).
+- Canonical paired benchmark runner: `hanzoai/os` -> `bench/os-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python, emits `hanzo.os_bench.receipt.v1` JSON for CLI agents, `hanzo-vm`, Factory CI, and `/v1/research`).
 - Minimal `os1` kernel + rootfs builders: `hanzoai/os` -> `minimal/{kernel,equivs,init,build-kernel.sh,build-rootfs.sh}`.
 - Browser multi-engine driver (`chrome`, `firefox`, `ladybird`, `lightpanda`, `obscura`): `hanzoai/browser` -> `cli/src/native/webdriver/driver.rs`.
 
