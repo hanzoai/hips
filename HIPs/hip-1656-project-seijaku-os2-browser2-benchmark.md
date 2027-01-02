@@ -17,7 +17,7 @@ requires: HIP-0311, HIP-1414, HIP-1417, HIP-1521
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Evaluated Repositories:**
 >   - **Production Track (`os1` / `browser1`):** `hanzoai/os` (`7b676d6`, Ubuntu Base 24.04.5 + `tinyconfig` Linux kernel + Nix) · `hanzoai/browser` (`0e91ec4`, `v0.45.3`, Rust CLI/daemon driving Blink/Chromium + Firefox BiDi) · `hanzoai/vm` (`hanzo-vm`)
->   - **Project Seijaku Track (`os2` / `browser2`):** `hanzoai/os2` (`70bc0eb8`, SerenityOS BSD-2-Clause fork) · `hanzoai/browser2` (`34f265f92`, Ladybird BSD-2-Clause fork)
+>   - **Project Seijaku Track (`os2` / `browser2`):** `hanzoai/os2` (`25fbba26`, SerenityOS BSD-2-Clause fork) · `hanzoai/browser2` (`c32acf2dc`, Ladybird BSD-2-Clause fork)
 > - **Companion Standards:** [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) · [HIP-1414](./hip-1414-hanzo-os-runtime.md) · [HIP-1417](./hip-1417-hanzo-browser.md) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)
 
 ## Abstract
@@ -108,7 +108,7 @@ Measured live inside isolated `hanzo-vm` (`v2.2.0`, KVM `aarch64`, host Linux `7
 | `S1` | `os1` (`hanzo-vm v2.2.0`) | `hanzoai/vm@v2.2.0` | Cold boot + `/bin/true` + exit (`n=10`, 2 vCPU, 512 MB) | min `99.77 ms`, median `142.63 ms`, mean `161.82 ms`, p95 `334.05 ms` | Verified baseline |
 | `S2` | `os1` minimal rootfs | `hanzoai/os@7b676d6` | Ubuntu Base 24.04.5 `arm64` + `hanzo-kernel-dummy` + `openssl` + `ca-certificates` (112 CAs) + `hanzo-init` | `29 MB` compressed / `106 MB` uncompressed, `0` stock `linux-image-*` | Verified baseline |
 | `S3` | `os1` minimal `.deb` | `hanzoai/os@7b676d6` | Chroot `dpkg` + `apt-get update` + `apt-get install ca-certificates` | PASS (`hanzo-kernel-dummy` satisfies `linux-image-*`) | Verified baseline |
-| `S1`–`S6` | `os2` / `browser2` | `hanzoai/os2@70bc0eb8`, `hanzoai/browser2@34f265f92` | Paired runs vs `os1` / `browser1` | Pending first CI build artifacts | Candidate (unmeasured) |
+| `S1`–`S6` | `os2` / `browser2` | `hanzoai/os2@25fbba26`, `hanzoai/browser2@c32acf2dc` | Paired runs vs `os1` / `browser1` | Pending first CI build artifacts | Candidate (unmeasured) |
 
 ## Reference Implementation
 
