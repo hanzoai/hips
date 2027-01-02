@@ -1,6 +1,6 @@
 ---
 hip: 1522
-title: "Pure-PQ Zero-Alloc ZAP v2 Handshake, Connection Pool, and Flow-Control Protocol"
+title: "Pure-PQ Zero-Alloc ZAP Handshake, Connection Pool, and Flow-Control Protocol"
 author: Hanzo AI
 type: Standards Track
 category: Core
@@ -11,23 +11,23 @@ created: 2026-12-31
 requires: HIP-0005, HIP-0120, HIP-0122, HIP-1341, HIP-1501, HIP-1510, HIP-1512
 ---
 
-# HIP-1522: Pure-PQ Zero-Alloc ZAP v2 Handshake, Connection Pool, and Flow-Control Protocol
+# HIP-1522: Pure-PQ Zero-Alloc ZAP Handshake, Connection Pool, and Flow-Control Protocol
 
 ## Abstract
 
 This specification extends [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) (`[be32 len][ZAP\0 v2]`, opcodes `0x82`–`0x84`, portless `zap://` defaulting to `:9999`, `NextProtos: nil`) with the normative **zero-allocation memory lifecycle, pooled Pure-PQ handshake state machine, session resumption, striped connection pooling, and credit-based multiplexed stream flow control** required for high-throughput internal service meshes and node interconnects.
 
-Specifically, conforming Go and Rust ZAP v2 implementations MUST guarantee:
+Specifically, conforming Go and Rust ZAP implementations MUST guarantee:
 
 1. **Zero-Allocation Steady-State Framing (§1):** `0 B/op` and `0 allocs/op` per 64 KiB frame encode, decode, AEAD seal, and AEAD open via deterministic slab/arena `sync.Pool` buffer recycling with fail-closed ownership guards.
 2. **Bounded Cold Pure-PQ Handshake & Zero-Alloc Key Schedule (§2):** Pooled NIST FIPS 203 `ML-KEM-1024` and FIPS 204 `ML-DSA-65` handshake scratchpads holding cold handshake heap overhead to `<= 32 KiB/op`, while `DeriveSession`, `Ratchet`, and `TranscriptFull` execute strictly at `0 B/op` (`0 allocs/op`).
 3. **Pure-PQ Session Resumption (§3):** Forward-secret resumption tickets (`ClientSessionCache`) combining cached `ML-DSA-65` peer identity verification with fresh `ML-KEM-1024` ephemeral encapsulation and strict single-use anti-replay windows.
 4. **Multiplexed Connection Pool & Credit Flow Control (§4–§5):** Per-peer striped connection pools, half-open detection, per-stream and connection-level credit backpressure (`0x85` `WindowUpdate`, `0x86` `StreamReset`, `0x87` `Ping`/`Pong`), and deterministic cancellation without head-of-line stalling.
-5. **Cross-Ecosystem Wire Compatibility (§6):** Full binary interoperability with Lux Network companion specification **`LP-0225`** (Pure-PQ Zero-Alloc ZAP v2 Transport & Handshake Profile) across `hanzoai/*` and `luxdao/*` services.
+5. **Cross-Ecosystem Wire Compatibility (§6):** Full binary interoperability with Lux Network companion specification **`LP-0225`** (Pure-PQ Zero-Alloc ZAP Transport & Handshake Profile) across `hanzoai/*` and `luxdao/*` services.
 
 ## Motivation
 
-[HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) converged all internal Hanzo, Lux, and Zoo transports onto Pure Native Binary PQ ZAP v2 over `ML-KEM-1024` and `ML-DSA-65`. At high RPC rates (tens of thousands of 64 KiB storage, KV, consensus, and inference frames per second), naive post-quantum TLS and frame framing implementations suffer four bottlenecks:
+[HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) converged all internal Hanzo, Lux, and Zoo transports onto Pure Native Binary PQ ZAP over `ML-KEM-1024` and `ML-DSA-65`. At high RPC rates (tens of thousands of 64 KiB storage, KV, consensus, and inference frames per second), naive post-quantum TLS and frame framing implementations suffer four bottlenecks:
 
 1. **Per-Frame Heap Churn:** Allocating fresh 64 KiB read/write slices, header scratch buffers, and AEAD nonces on every `0x82`/`0x83`/`0x84` frame saturates garbage collectors in Go and allocator caches in Rust, inflating tail latency (`p99`).
 2. **Large PQ Handshake Objects:** `ML-KEM-1024` encapsulation keys (`1,568 B`), ciphertexts (`1,568 B`), decapsulation keys (`3,168 B`), and `ML-DSA-65` public keys (`1,952 B`) + signatures (`3,309 B`) allocate hundreds of kilobytes per handshake when transcript buffers, HKDF labels, and verification scratch arrays are heap-allocated on every dial.
@@ -42,7 +42,7 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 ### 1. Zero-Allocation Buffer Pool and Arena Lifecycle
 
-All ZAP v2 transports implementing [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §2 MUST manage frame memory through typed, size-classed buffer pools (`sync.Pool` in Go; fixed-capacity slab arenas / `Arc<AlignedPool>` in Rust).
+All ZAP transports implementing [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §2 MUST manage frame memory through typed, size-classed buffer pools (`sync.Pool` in Go; fixed-capacity slab arenas / `Arc<AlignedPool>` in Rust).
 
 #### 1.1 Canonical Size Classes and Frame Alignment
 
@@ -61,7 +61,7 @@ All ZAP v2 transports implementing [HIP-1512](./hip-1512-pure-native-binary-pq-z
 
 ### 2. Pooled Pure-PQ Handshake State and Zero-Alloc Key Schedule
 
-Every networked ZAP v2 connection negotiates Pure-PQ TLS 1.3 / ZAP-PQ (`ML-KEM-1024` + FIPS 204 `ML-DSA-65`, `NextProtos: nil`) per [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) and [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §1.
+Every networked ZAP connection negotiates Pure-PQ TLS 1.3 / ZAP-PQ (`ML-KEM-1024` + FIPS 204 `ML-DSA-65`, `NextProtos: nil`) per [HIP-1341](./hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) and [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §1.
 
 #### 2.1 Handshake Scratchpad Pool (`HandshakeState`)
 
@@ -96,14 +96,14 @@ To minimize connection establishment latency during pool scale-out or reconnects
 1. **Ticket Scope:** A server MAY issue an opaque, AEAD-encrypted `SessionTicket` (wrapped under a server-local rotating 256-bit ticket key, rotated every `<= 1 hour`, retained for decrypt at most `2 hours`) binding:
    - Peer `ML-DSA-65` leaf certificate fingerprint (SHA-256) and verified SPIFFE ID ([HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md));
    - Certificate `NotAfter` timestamp (ticket TTL MUST NEVER exceed `min(not_after, now + 15m)`);
-   - Negotiated ZAP v2 capability bitmap and `max_concurrent_streams`.
+   - Negotiated ZAP capability bitmap and `max_concurrent_streams`.
 2. **Mandatory Fresh `ML-KEM-1024` Encapsulation:** Resumption skips repeated `ML-DSA-65` full-chain signature verification **only**; every resumed handshake MUST still perform a fresh ephemeral **`ML-KEM-1024`** key exchange mixed into the PSK key schedule so compromise of a ticket key never compromises past or future session confidentiality.
 3. **Single-Use Anti-Replay & Zero 0-RTT Mutating Requests:** Servers MUST maintain a bounded bloom/window cache of ticket IDs for the ticket lifetime and reject duplicate ticket presentations (forcing a full handshake). Application writes (`0x82` `OpRequest` with non-idempotent semantics) MUST NOT execute over 0-RTT early data; traffic begins strictly after server handshake finish.
 4. **Revocation Check:** If the peer's certificate fingerprint or SPIFFE identity appears on the local revocation/CRL delta, the server MUST reject resumption and force a full fail-closed verification.
 
 ### 4. Connection Pool Architecture
 
-Every ZAP v2 client (`zap.Pool` in Go, `ZapPool` in Rust) managing `zap://<host>` endpoints MUST implement deterministic striped connection pooling:
+Every ZAP client (`zap.Pool` in Go, `ZapPool` in Rust) managing `zap://<host>` endpoints MUST implement deterministic striped connection pooling:
 
 1. **Per-Target Striped Connections:** Maintain `min_conns` (default `1`) to `max_conns` (default `min(GOMAXPROCS, 8)`) active Pure-PQ connections per resolved target, dispatching new `stream_id` allocations across stripes via least-inflight selection to avoid single-socket lock contention.
 2. **Stream ID Parity & Exhaustion:** Client-initiated streams MUST use odd `uint64` IDs (`1, 3, 5, ...`); server-initiated streams MUST use even `uint64` IDs (`2, 4, 6, ...`); `stream_id == 0` is reserved exclusively for connection-level control frames. Before a connection approaches `2^62` streams or hits its `max_conn_age` (default `24h`), the pool MUST transparently open a replacement connection and drain existing streams gracefully.
@@ -112,7 +112,7 @@ Every ZAP v2 client (`zap.Pool` in Go, `ZapPool` in Rust) managing `zap://<host>
 
 ### 5. Multiplexed Stream Credit Flow Control
 
-To prevent slow receivers from exhausting memory or stalling control opcodes (`0x39`–`0x56`, `0x87`, `0x88`), ZAP v2 defines explicit credit-based flow control extending [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §2:
+To prevent slow receivers from exhausting memory or stalling control opcodes (`0x39`–`0x56`, `0x87`, `0x88`), ZAP defines explicit credit-based flow control extending [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §2:
 
 | Opcode | Name | `stream_id` | Payload Layout | Semantics |
 | :--- | :--- | :--- | :--- | :--- |
@@ -130,11 +130,11 @@ Normative flow-control invariants:
 
 ### 6. Companion Standard Alignment (`LP-0225`)
 
-This specification is wire-identical to Lux Network **`LP-0225`** (*Pure-PQ Zero-Alloc ZAP v2 Transport and Handshake Profile*). Services spanning `hanzoai/*`, `luxdao/*`, and `zooai/*` MUST preserve identical frame headers, `0x82`–`0x88` opcodes, `ML-KEM-1024` / `ML-DSA-65` transcript labels, and flow-control error codes so cross-network peers interoperate with zero protocol adapters.
+This specification is wire-identical to Lux Network **`LP-0225`** (*Pure-PQ Zero-Alloc ZAP Transport and Handshake Profile*). Services spanning `hanzoai/*`, `luxdao/*`, and `zooai/*` MUST preserve identical frame headers, `0x82`–`0x88` opcodes, `ML-KEM-1024` / `ML-DSA-65` transcript labels, and flow-control error codes so cross-network peers interoperate with zero protocol adapters.
 
 ## Rationale
 
-Post-quantum cryptographic primitives carry larger keys and signatures than legacy elliptic curves, making heap-allocation discipline a first-order protocol concern rather than an optional micro-optimization. Requiring pooled 64 KiB slab buffers, `0 B/op` key schedule and ratcheting primitives, fresh `ML-KEM-1024` resumption, and explicit credit-based backpressure ensures Pure-PQ ZAP v2 delivers lower tail latency and tighter memory bounds than legacy HTTP/2 or gRPC meshes while retaining 100% post-quantum security.
+Post-quantum cryptographic primitives carry larger keys and signatures than legacy elliptic curves, making heap-allocation discipline a first-order protocol concern rather than an optional micro-optimization. Requiring pooled 64 KiB slab buffers, `0 B/op` key schedule and ratcheting primitives, fresh `ML-KEM-1024` resumption, and explicit credit-based backpressure ensures Pure-PQ ZAP delivers lower tail latency and tighter memory bounds than legacy HTTP/2 or gRPC meshes while retaining 100% post-quantum security.
 
 ## Security Considerations
 
@@ -152,7 +152,7 @@ Post-quantum cryptographic primitives carry larger keys and signatures than lega
 - [HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md) — Unified Binary ZAP Transport and Event Bus
 - [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) — Three-Tier Pure-PQ Internal Network PKI and SPIFFE mTLS
 - [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) — Pure Native Binary PQ ZAP and Binary WebSocket Transport
-- Companion Lux Standard: `LP-0225` — Pure-PQ Zero-Alloc ZAP v2 Transport and Handshake Profile
+- Companion Lux Standard: `LP-0225` — Pure-PQ Zero-Alloc ZAP Transport and Handshake Profile
 
 ## Copyright
 

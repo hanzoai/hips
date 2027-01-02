@@ -169,7 +169,7 @@ All messages on a ZAP stream — over Pure-PQ TLS 1.3 TCP, UDS, or `/v1/ws`
 | :--- | :--- | :--- | :--- |
 | `frame_len` | 4 B | `be32` | Exact byte length of everything following `frame_len` (minimum `16` bytes: magic + version/opcode/flags/reserved + `stream_id`). Receivers MUST reject frames exceeding the configured maximum frame limit (default `64 MiB`) before allocating. |
 | `magic` | 4 B | ASCII + NUL | Fixed bytes `0x5A 0x41 0x50 0x00` (`"ZAP\0"`). Any mismatch MUST terminate the connection immediately. |
-| `version` | 1 B | `u8` | MUST equal `0x02` for Pure Native Binary PQ ZAP v2. |
+| `version` | 1 B | `u8` | MUST equal `0x02` for Pure Native Binary PQ ZAP. |
 | `opcode` | 1 B | `u8` | Operation discriminator (§2.3, §3). |
 | `flags` | 1 B | `u8` bitmask | Opcode-scoped control flags (§2.3). Unused bits MUST be `0`. |
 | `reserved` | 1 B | `u8` | MUST be `0x00` on send; receivers MUST reject non-zero values in strict mode. |

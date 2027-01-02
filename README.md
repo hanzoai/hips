@@ -465,7 +465,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1519](./HIPs/hip-1519-proofs-workspace-and-federated-witness-assembly.md) | proofs.hanzo.ai Multi-Prover Verification Pipeline, ... | Standards Track | Infrastructure | Draft | - | - | partial |
 | [HIP-1520](./HIPs/hip-1520-witnessed-ml-engine-and-model-runtime.md) | Witnessed ML Engine and Five-Family Model Runtime Ar... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1521](./HIPs/hip-1521-hanzo-bench-verification-suites.md) | Hanzo Bench Verification Suites, Adversarial Residua... | Standards Track | Infrastructure | Draft | - | - | partial |
-| [HIP-1522](./HIPs/hip-1522-pure-pq-zero-alloc-zap-v2-protocol.md) | Pure-PQ Zero-Alloc ZAP v2 Handshake, Connection Pool... | Standards Track | Core | Draft | partial | - | partial |
+| [HIP-1522](./HIPs/hip-1522-pure-pq-zero-alloc-zap-v2-protocol.md) | Pure-PQ Zero-Alloc ZAP Handshake, Connection Pool... | Standards Track | Core | Draft | partial | - | partial |
 | [HIP-1523](./HIPs/hip-1523-clean-room-hanzo-dataroom-standard.md) | Clean-Room Hanzo DataRoom Standard (MIT/Apache-2.0 N... | Standards Track | Application | Draft | partial | - | - |
 | [HIP-1524](./HIPs/hip-1524-clean-room-hanzo-esign-standard.md) | Clean-Room Hanzo eSign Standard (MIT Native & PQ PDF... | Standards Track | Application | Draft | partial | - | - |
 | [HIP-1525](./HIPs/hip-1525-science-ledger-api-schema-and-provenance.md) | Science Ledger API, Schema, and Cross-Org Provenance... | Standards Track | Platform | Draft | partial | - | partial |

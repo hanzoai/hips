@@ -48,8 +48,8 @@ Every Hanzo Cloud deployment MUST mount all five explicit host-owned protocol ad
 
 | Endpoint | Protocol | Payload | Purpose |
 | :--- | :--- | :--- | :--- |
-| **`/v1/zap`** | HTTP/2 (`POST`, `application/x-zap`) + QUIC WebTransport (`https://zap.hanzo.ai/v1/zap`, TLS 1.3 + `ML-KEM-1024` / `X25519MLKEM768`) | Binary ZAP v2 | **Primary native RPC and streaming** |
-| **`/v1/ws`** | WebSocket (`wss://api.hanzo.ai/v1/ws`, **`permessage-deflate` MUST be disabled**) | Binary ZAP v2 | **Full-duplex TCP fallback** when UDP/QUIC is unavailable |
+| **`/v1/zap`** | HTTP/2 (`POST`, `application/x-zap`) + QUIC WebTransport (`https://zap.hanzo.ai/v1/zap`, TLS 1.3 + `ML-KEM-1024` / `X25519MLKEM768`) | Binary ZAP | **Primary native RPC and streaming** |
+| **`/v1/ws`** | WebSocket (`wss://api.hanzo.ai/v1/ws`, **`permessage-deflate` MUST be disabled**) | Binary ZAP | **Full-duplex TCP fallback** when UDP/QUIC is unavailable |
 | **`/v1/sse`** | HTTP/2 SSE (`GET /v1/sse?topic=...`, `text/event-stream`, `Last-Event-ID` cursor replay) | Text / JSON | **External compatibility and simple unidirectional subscriptions** |
 | **`/v1/graphql`** | HTTP/2 GraphQL (`GET` SDL + `POST` queries/mutations) + ZAP `MethodGraphQL (0x0020)` | GraphQL JSON / Binary ZAP | **Typed fleet query/mutation surface** projected from one Cloud definition (incl. `query { zap { ... } }`) |
 | **`/v1/mcp`** | HTTP/2 JSON-RPC MCP (`POST /v1/mcp`, `/mcp` → 308) + ZAP `MethodMCP (0x0021)` | MCP JSON-RPC / Binary ZAP | **Agent tool catalog & execution** projected from the same Cloud definition |
@@ -72,9 +72,9 @@ Normative Client Transport Defaults:
 4. First-party clients MUST NOT perform application-level HTTP polling or long-polling against ZAP-backed services.
 5. **Single Quasar Pure-PQ ZAP coordination authority (`:9999` / UDS)**: All cluster coordination, exclusive writer leases, and monotonic fencing epochs run exclusively over Quasar Pure-PQ binary ZAP (`:9999` / UDS) with zero internal gRPC and zero redundant `etcd`, ZooKeeper, or Redis/Sentinel distributed locks ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)). The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
 
-### §2 ZAP v2 Router Envelope Wire Contract
+### §2 ZAP Router Envelope Wire Contract
 
-All transports carry byte-identical ZAP v2 router envelopes (`zap-proto.io/go/rpc`, Rust `zaphttp`, TypeScript `sdk/zapmux/ts/zap.ts`):
+All transports carry byte-identical ZAP router envelopes (`zap-proto.io/go/rpc`, Rust `zaphttp`, TypeScript `sdk/zapmux/ts/zap.ts`):
 
 - **16-byte ZAP Header:** `[0..4] = "ZAP\x00"`, `[4..6] = uint16 LE Version2 (2)`, `[6..8] = uint16 LE (200 << 8)`, `[8..12] = uint32 LE rootOffset (16)`, `[12..16] = uint32 LE totalLength`.
 - **Request Object (fixed 28 bytes at offset 16):** `Method: u32 @0`, `PromiseID: u32 @4`, `Target: u32 @8`, `Cap: (relOff u32, len u32) @12`, `Payload: (relOff u32, len u32) @20`.

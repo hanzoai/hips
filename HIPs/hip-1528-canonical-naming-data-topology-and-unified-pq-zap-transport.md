@@ -403,7 +403,7 @@ CI across all conforming repositories MUST enforce:
 - [HIP-1474: Canonical Ecosystem Architecture and Product-Status Map](./hip-1474-canonical-ecosystem-architecture-product-status-map.md)
 - [HIP-1510: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)
 - [HIP-1512: Pure Native Binary PQ ZAP and Binary WebSocket Transport](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)
-- [HIP-1522: Pure-PQ Zero-Alloc ZAP v2 Handshake, Connection Pool, and Flow-Control Protocol](./hip-1522-pure-pq-zero-alloc-zap-v2-protocol.md)
+- [HIP-1522: Pure-PQ Zero-Alloc ZAP Handshake, Connection Pool, and Flow-Control Protocol](./hip-1522-pure-pq-zero-alloc-zap-v2-protocol.md)
 
 ## Copyright
 
