@@ -17,7 +17,7 @@ requires: HIP-0311, HIP-1414, HIP-1417, HIP-1521
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Evaluated Repositories:**
 >   - **Production Track (`os1` / `browser1`):** `hanzoai/os` (`7b676d6`, Ubuntu Base 24.04.5 + `tinyconfig` Linux kernel + Nix) · `hanzoai/browser` (`0e91ec4`, `v0.45.3`, Rust CLI/daemon driving Blink/Chromium + Firefox BiDi) · `hanzoai/vm` (`hanzo-vm`)
->   - **Project Seijaku Track (`os2` / `browser2`):** `hanzoai/os2` (`25fbba26`, SerenityOS BSD-2-Clause fork) · `hanzoai/browser2` (`c32acf2dc`, Ladybird BSD-2-Clause fork)
+>   - **Project Seijaku Track (`os2` / `browser2`):** `hanzoai/os2` (`25fbba26`, SerenityOS BSD-2-Clause fork) · `hanzoai/browser2` (`c32acf2dc`, BSD-2-Clause independent browser engine)
 > - **Companion Standards:** [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) · [HIP-1414](./hip-1414-hanzo-os-runtime.md) · [HIP-1417](./hip-1417-hanzo-browser.md) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)
 
 ## Abstract
@@ -49,7 +49,7 @@ All benchmarks MUST execute paired arms on the same host, CPU architecture, hype
 | **`os1`** | `hanzoai/os` | `tinyconfig` Linux kernel (no modules) + Ubuntu Base 24.04.5 LTS (`glibc`, `apt`, `dpkg`, `hanzo-kernel-dummy`) + Nix | `HANZO_OS_INIT=minimal` (`hanzo-init`) or `systemd` | VirtIO (`blk`, `net`, `fs`, `vsock`) + ZAP UDS/`:9999` |
 | **`os2`** | `hanzoai/os2` | SerenityOS fork (BSD-2-Clause), VirtIO-first guest + cross-compiled Rust Hanzo services | Serenity `SystemServer` + `WindowServer` | VirtIO (`blk`, `net`, `gpu`, `input`, `serial`, `rng`, `vsock` WIP) + ZAP `:9999` |
 | **`browser1`** | `hanzoai/browser` | Rust control daemon (`hanzo-browser` / `@hanzo/browser`) driving minimal Blink/Chromium (CDP + WebMCP) and Firefox (W3C BiDi) | `--engine chrome` / `--engine firefox` | Local ZAP UDS / `*.zt:9999`, `<BrowserViewport />` |
-| **`browser2`** | `hanzoai/browser2` | Ladybird fork (BSD-2-Clause, `LibWeb` + Rust `LibJS` + built-in W3C WebDriver/BiDi `--headless`) | `hanzo-browser --engine ladybird` | Local ZAP UDS / `*.zt:9999`, `<BrowserViewport />` |
+| **`browser2`** | `hanzoai/browser2` | BSD-2-Clause independent engine (`LibWeb` + Rust `LibJS` + built-in W3C WebDriver/BiDi `--headless`) | `hanzo-browser --engine browser2` | Local ZAP UDS / `*.zt:9999`, `<BrowserViewport />` |
 
 ### 2. Pre-Registered Hypotheses (Falsifiable)
 
@@ -69,7 +69,7 @@ Before promotion, Project Seijaku MUST test four pre-registered hypotheses (`/v1
 3. **`S3` — Package & Application Compatibility:**
    - `os1`: verify `apt-get update`, `.deb` install (`ca-certificates`, CLI/server packages), `hanzo-kernel-dummy` zero-stock-kernel invariant, and native ELF execution of `hanzod`/`hanzo-cli`/`hanzo-browser`/`hanzo-mcp`.
    - `os2`: verify native cross-compilation of core Hanzo Rust crates (`*-unknown-serenity`), `browser2` startup, and host-guest ZAP `:9999` round-trip.
-4. **`S4` — Headless Agentic Browser Microbenchmarks:** Driven identically via `hanzo-browser` (`--engine chrome`, `--engine firefox`, `--engine ladybird`) against deterministic local HTTP fixtures: launch -> navigate -> accessibility snapshot -> form fill/click -> JS eval -> screenshot -> close.
+4. **`S4` — Headless Agentic Browser Microbenchmarks:** Driven identically via `hanzo-browser` (`--engine chrome`, `--engine firefox`, `--engine browser2`) against deterministic local HTTP fixtures: launch -> navigate -> accessibility snapshot -> form fill/click -> JS eval -> screenshot -> close.
 5. **`S5` — Real-World Web, Auth & Extension Suite:** Fixed `n >= 20` task corpus (SPA routing, OAuth login, Shadow DOM, file upload, WebSocket streaming, MV3 extension injection). Scored binary PASS/FAIL per task; paired comparison via exact McNemar + Wilson 95% CI.
 6. **`S6` — Multi-Surface Execution Parity:** Run identical `S1`/`S4` suites from three callers: (a) local `hanzo-cli` agent, (b) `hanzoai/cloud` `/v1/sandbox` + `/v1/research`, and (c) desktop/web `<BrowserViewport />` framebuffer stream.
 
@@ -95,7 +95,7 @@ Incompatible panels MUST NOT be stitched. Negative results MUST be published ide
 | :--- | :--- |
 | `os2` passes **H1 + H2 + H4** | Promote `os2` to first-class `hanzo-vm` guest option alongside `os1`; evaluate replacing `os1` for agent desktop sandboxes. |
 | `os2` passes **H1 + H2**, fails **H4** | Keep `os2` as ultra-dense thin-client / browser-only VM tier; keep `os1` as default for `.deb`/Linux/OCI dev sandboxes. |
-| `browser2` passes **H3 + H4** | Promote `browser2` (`--engine ladybird`) to default engine for `hanzo-browser` and `hanzoai/os`/`os2`. |
+| `browser2` passes **H3 + H4** | Promote `browser2` (`--engine browser2`) to default engine for `hanzo-browser` and `hanzoai/os`/`os2`. |
 | `browser2` passes **H3**, fails **H4** | Keep `browser2` as fast headless tier (`nanobrowser` / scraping / CI); keep `browser1` (Blink + Firefox) as default for auth/extension workloads. |
 | Neither beats `os1`/`browser1` | Archive empirical findings in Science Ledger; stay on `os1` (minimal Ubuntu Base + `tinyconfig` kernel) + `browser1` (minimal Blink + Firefox). |
 
@@ -114,7 +114,7 @@ Measured live inside isolated `hanzo-vm` (`v2.2.0`, KVM `aarch64`, host Linux `7
 
 - Canonical three-index pure-Rust workspace (`hanzoai/bench`): **HII** (`hanzo-bench`, HIP-0311), **RSI** (`rsi-bench`, HIP-1521), and **OSI** (`os-bench`, HIP-1656); shell runner in `hanzoai/os` -> `bench/os-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python, emits `hanzo.os_bench.receipt.v1` JSON for CLI agents, `hanzo-vm`, Factory CI, and `/v1/research`).
 - Minimal `os1` kernel + rootfs builders: `hanzoai/os` -> `minimal/{kernel,equivs,init,build-kernel.sh,build-rootfs.sh}`.
-- Browser multi-engine driver (`chrome`, `firefox`, `ladybird`, `lightpanda`, `obscura`): `hanzoai/browser` -> `cli/src/native/webdriver/driver.rs`.
+- Browser multi-engine driver (`chrome`, `firefox`, `browser2`, `lightpanda`, `obscura`): `hanzoai/browser` -> `cli/src/native/webdriver/driver.rs`.
 
 ## Security Considerations
 
