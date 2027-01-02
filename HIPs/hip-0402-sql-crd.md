@@ -67,10 +67,40 @@ Same as `Datastore`: StatefulSet, headless + ClusterIP Services, PVCs.
 
 `~/work/hanzo/operator/src/controllers/datastore.rs` (via `SQL` facade in `crd.rs`).
 
+### Canonical data topology and transport (HIP-1528)
+
+All services backed by `hanzo-sql` MUST follow [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md):
+
+1. **One shared cluster:** Exactly ONE `hanzo-sql` PostgreSQL cluster serves
+   the estate — never per-application PostgreSQL instances.
+2. **1:1 service database parity:** Each stateful service maps 1:1 between
+   OSS/local (`<service>.db` SQLite: `iam.db`, `kms.db`, `mpc.db`,
+   `finance.db`, `commerce.db`, `agents.db`, `git.db`, ...) and production
+   (`<service>` database inside the shared `hanzo-sql` cluster).
+3. **`org_id` + fail-closed RLS (zero per-tenant schemas):** Multi-tenancy
+   inside every service database uses an `org_id` column with forced,
+   fail-closed PostgreSQL Row-Level Security
+   (`USING (org_id = NULLIF(current_setting('app.org_id', true), ''))`).
+   Per-tenant schemas (including `s_<52>`) are strictly **FORBIDDEN**. Only
+   `base` ([HIP-1104](./hip-1104-base-hosted-backend.md)) creates per-tenant
+   isolation for user-defined custom tables, strictly lazily on first write.
+4. **Heavy append-only/index offload:** `audit_log`, `people`/`leads`,
+   observability telemetry (`o11y`), git search indices, and CI logs live in
+   `hanzo-datastore` + `s3`, NEVER PostgreSQL.
+5. **Unified Pure-PQ ZAP transport:** Networked connections ride Pure-PQ mTLS
+   1.3 (`ML-KEM-1024 + ML-DSA-65/87`) ZAP on `:9999` (`zap://sql.zt`, zero port
+   numbers in config); co-located services use ZAP over UDS.
+
 ### Related services
 
-- Used as the relational store by IAM, Console, Commerce, Cloud, Platform, KMS.
+- Used as the single shared relational store (`<service>` DB per service) by
+  IAM, KMS, MPC, Finance, Commerce, Agents, Git, Cloud, Platform, and Console.
 
 ## Status
 
 Implemented in `hanzoai/operator` v0.3.0+. One CR `sql` active in cluster.
+
+## References
+
+- [HIP-1104: Base — The Hosted Backend](./hip-1104-base-hosted-backend.md)
+- [HIP-1528: Canonical Naming, One-DB-Per-Service RLS, and Unified Pure-PQ ZAP Transport](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md)

@@ -7,7 +7,7 @@ category: Infrastructure
 status: Final
 implementation-go: shipped
 created: 2026-07-07
-updated: 2026-12-31
+updated: 2027-01-02
 requires: HIP-0026, HIP-0105, HIP-0114, HIP-0120
 ---
 
@@ -154,21 +154,25 @@ adds a second server core — is nonconformant.
 ### Final wire convergence: Pure Native Binary PQ ZAP and `/v1/ws`
 
 `zip.App` terminates the single converged binary wire specified in
-[HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md), completing
-the stack-wide elimination of `gRPC`, `ttrpc`, `kine.sock`,
-`ZooKeeper`/`NuRaft`, `zap-proto.io/http`, and `zap-stream/1` across `node`,
-`vm`, `k3s`, `datastore`, `sql`, `orm`, `kv`, `s3`, `cloud`, `ai`, `engine`,
-`git`, `ingress`, `dmz`, `gateway`, `base`, `iam`, `tasks`, `cli`, `mcp`,
-`zip`, and `dns`:
+[HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) and
+[HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md),
+completing the stack-wide elimination of `gRPC`, `ttrpc`, `kine.sock`,
+external coordination/consensus RPC stacks, `zap-proto.io/http`, and
+`zap-stream/1` across `node`, `vm`, `k3s`, `datastore`, `sql`, `orm`, `kv`,
+`s3`, `cloud`, `ai`, `engine`, `git`, `ingress`, `dmz`, `gateway`, `base`,
+`iam`, `tasks`, `cli`, `mcp`, `zip`, and `dns`:
 
 - **Canonical binary RPC wire**: Every `zip.App` ZAP listener (default
-  `:9999` for portless `zap://<svc>.zt`, multiplexed `:9182`, or UDS) speaks
-  `[be32 len][ZAP\0 v2]` using **`0x82` (`OpRequest`)**, **`0x83`
-  (`OpResponse`)**, and **`0x84` (`StreamFrame`)** with compact binary `[u16]`
-  KV headers over Strict Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`) and
-  empty ALPN (**`NextProtos: nil`**). Transitional `zap-proto.io/http`
-  envelopes, `zap-stream/1` ALPN negotiation, legacy `:9653` bindings, and
-  `zap+pq://` scheme variants are retired.
+  `:9999` for portless `zap://<svc>.zt` over the network, or ZAP over UDS
+  locally) speaks `[be32 len][ZAP\0 v2]` using **`0x82` (`OpRequest`)**,
+  **`0x83` (`OpResponse`)**, and **`0x84` (`StreamFrame`)** with compact binary
+  `[u16]` KV headers over Strict Pure-PQ mTLS 1.3 (`ML-KEM-1024 + ML-DSA-65/87`)
+  and empty ALPN (**`NextProtos: nil`**). Transitional `zap-proto.io/http`
+  envelopes, `zap-stream/1` ALPN negotiation, HTTP for consensus/P2P/bootstrap/
+  state-sync, legacy internal ports (`:9182`, `:2380`, `:9631`, `:19653`), and
+  `zap+pq://` scheme variants are retired. Optional HTTP JSON-RPC listeners are
+  bounded strictly to `127.0.0.1:3690` (`hanzod` loopback), `:9630` (`luxd`),
+  and `:2000` (`zood`).
 - **Canonical browser and client streaming edge (`/v1/ws`)**: Long-lived
   streams exposed to browsers, CLIs, and external clients ride **`/v1/ws`**
   using RFC 6455 **`BinaryMessage`** carrying raw ZAP frames (`0x82`/`0x83`/
@@ -196,7 +200,7 @@ would make every service opt in to its own platform's transport.
 "how bytes arrive" is the same move HIP-0106 makes for packaging
 ("what the service does" vs "what process it lives in"). Values, not
 method explosions: one `Listen`, schemes as data, `RegisterTransport`
-as the single seam.
+as the single extension point.
 
 **Why no escape hatches.** zip deliberately has no `.Fast()` raw-mode
 bypass and no per-runtime mount APIs (`app.ModuleWasm` does not
@@ -246,6 +250,8 @@ module path forward.
   `NextProtos: nil`, `/v1/ws`)
 - [HIP-1513](./hip-1513-rns-cryptographic-discovery-and-federated-zt-dns.md) —
   RNS Cryptographic Discovery and Federated Zero-Trust DNS
+- [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md) —
+  Canonical Naming, One-DB-Per-Service RLS, and Unified Pure-PQ ZAP Transport
 - `~/work/zap/zip` — reference implementation (`transport.go`,
   `adapt.go`, `ctx.go`, `closers.go`, `mcp.go`, `typed.go`)
 - `hanzoai/cloud` — `serve.go`, `subsystems/subsystems.go`,

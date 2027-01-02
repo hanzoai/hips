@@ -55,12 +55,28 @@ binary (`apps/base/pool.go:34-40`). Every store is single-open, single-writer,
 on the one RWO volume, single-replica by deployment — the durability the
 standalone pod had, without the pod.
 
+Per [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md),
+`base` is the **sole platform service** permitted to create per-tenant storage
+isolation, because it hosts arbitrary user-defined custom tables and
+collections. Isolation MUST be provisioned **strictly lazily on first write** —
+never pre-created as empty shells during signup or read-only probes, and never
+as per-tenant `s_<52>` schemas in `hanzo-sql`. Every other relational service
+(`iam`, `kms`, `mpc`, `finance`, `commerce`, `agents`, `git`, ...) uses 1 DB
+per service (`<service>.db` SQLite locally ↔ `<service>` PostgreSQL DB on the
+single shared `hanzo-sql` cluster) with `org_id` + fail-closed PostgreSQL RLS
+(`USING (org_id = NULLIF(current_setting('app.org_id', true), ''))`). Heavy
+append-only and indexed datasets (`audit_log`, `people`/`leads`, `o11y`, git
+search indices, CI logs) live in `hanzo-datastore` + `s3`, never Postgres or
+Base SQLite.
+
 ### §3 The pool
 
-Instances open on first request, migrate once, and are pooled: LRU-capped at 64,
-idle-evicted after 10 minutes, both env-overridable. Only IDLE instances are
-ever closed — an acquired instance is pinned for the request, so eviction can
-never yank one out from under a live request (`apps/base/pool.go:23-31`).
+Instances open lazily on first write, migrate on initialization, and are pooled:
+LRU-capped at 64, idle-evicted after 10 minutes, both env-overridable. Read-only
+probes against an uninitialized org MUST NOT pre-create empty database shells.
+Only IDLE instances are ever closed — an acquired instance is pinned for the
+request, so eviction can never yank one out from under a live request
+(`apps/base/pool.go:23-31`).
 
 ### §4 Addresses
 
@@ -86,8 +102,10 @@ The embed activates only when `CLOUD_BASE_EMBED` is truthy; absent it, Mount is
 a health-only no-op, so linking this subsystem everywhere changes nothing until
 a single-writer deployment opts in. Free (`plugin/base/main.go`, `cloud.Free`).
 It publishes nothing to the bus. Beyond the request span it emits structured
-log lines only. Stage `ga`: the hosted backend is the data plane of the
-self-service core. Its upstream is `factory.hanzo.ai/hanzoai/base` v1.5.65
+log lines only. Stage `ga`: the hosted backend is the user-table runtime of the
+self-service core. Internal transport uses direct in-process dispatch or ZAP
+over UDS locally, and Pure-PQ mTLS 1.3 (`ML-KEM-1024 + ML-DSA-65/87`) ZAP on
+`:9999` (`zap://<host>.zt`) across hosts per [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md). Its upstream is `factory.hanzo.ai/hanzoai/base` v1.5.65
 (`go.mod:691`), MIT-licensed with the original author's notice preserved in its
 LICENSE; the engine survives whole — this app adds the pool, the tenancy
 resolution and the mount, not a fork of the engine's internals.
@@ -127,6 +145,7 @@ data — its knobs and secrets resolve from KMS at boot, never in code.
 - HIP-0106 — Hanzo Plugin Contract
 - HIP-0139 — Capability
 - HIP-1062 — Tasks — The Durable Run
+- [HIP-1528: Canonical Naming, One-DB-Per-Service RLS, and Unified Pure-PQ ZAP Transport](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md)
 - [The Unified Sovereign-Tenant Cloud](https://papers.hanzo.ai/pdfs/hanzo-unified-tenant-cloud.pdf) (2026-07-08, Hanzo Research Paper)
 
 ## Copyright
