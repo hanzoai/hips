@@ -54,7 +54,7 @@ One SQLite file per tenant, selected by the validated org, under the host's
 data directory. The org selects the file AND scopes every row
 (`apps/captable/captable.go:24-26`): a cross-tenant read requires both a wrong
 file and a wrong predicate, which is the point of paying for two mechanisms.
-The per-tenant schema is seeded on first touch (`apps/captable/schema.go:224`).
+The table schema is seeded on first touch (`apps/captable/schema.go:224`).
 
 ### §3 The addresses
 

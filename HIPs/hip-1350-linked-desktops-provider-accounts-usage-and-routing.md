@@ -431,7 +431,7 @@ picker.
 
 ### Sharing scopes (default-off, fail-closed)
 
-Every linked device (`/v1/devices`, `/v1/sources`) and provider account (`/v1/machines/accounts`,
+Every linked machine (`/v1/machines`, `/v1/sources`) and provider account (`/v1/machines/accounts`,
 `/v1/link`) carries an explicit `share_scope`:
 
 | Scope | Who can see & dispatch | Default |
@@ -445,15 +445,15 @@ Normative invariants:
 
 1. **Default-off & owner-only consent.** No org admin or SuperAdmin may widen another
    user's `share_scope`. Only the owning principal may change `share_scope` via
-   `PATCH /v1/devices/{id}/share`, `PATCH /v1/machines/accounts/{id}/share`, or
+   `PATCH /v1/machines/{id}/share`, `PATCH /v1/machines/accounts/{id}/share`, or
    `PATCH /v1/link/{id}/share`, and may revoke or narrow back to `private` immediately.
 2. **Credentials never move.** Even under `share_scope: "team"` or `"org"`, device-local
    logins and local private AI runtimes stay on the owner's machine; inference dispatches
-   over the encrypted ZAP endpoint (`POST /v1/devices/{id}/dispatch`) under a bounded
+   over the encrypted ZAP endpoint (`POST /v1/machines/{id}/dispatch`) under a bounded
    15-minute lease and is audited with both caller and owner subjects. KMS-sealed API keys
    remain sealed in KMS and are resolved only by the gateway at call time.
 3. **Strict tenant boundary.** Cross-organization reads and dispatches remain impossible:
-   `GET /v1/devices?scope=team`, `GET /v1/machines`, `GET /v1/machines/accounts`, and
+   `GET /v1/machines?scope=team`, `GET /v1/machines`, `GET /v1/machines/accounts`, and
    `GET /v1/link?scope=team` are always bound to the caller's validated `org`.
 4. **Local private AI engines.** Local inference engines reported on a linked desktop or
    workstation (`hanzod`, `hanzo-engine`, `ollama`, `zen`, `zen-local`, `vllm`, `lmstudio`,
@@ -463,7 +463,7 @@ Normative invariants:
    back to external cloud providers.
 5. **Desktop CLI logins under team opt-in.** Where an owner explicitly sets `share_scope`
    to `team` or `org` on a routable desktop provider (`claude`, `codex`, `copilot`),
-   members of the same org may acquire an exclusive lease via `POST /v1/devices/{id}/dispatch`
+   members of the same org may acquire an exclusive lease via `POST /v1/machines/{id}/dispatch`
    to execute on that desktop's unmodified official client; the login credential still
    never leaves the device.
 6. **Paid plans and org connections.** Org-linked Hanzo paid plans (`/v1/billing/link`)
@@ -516,17 +516,17 @@ seat in it:
 - an org admin may detach a device from their own org (the org revoking) and learns
   nothing else; the owner may detach from any org they act in.
 
-### API (`/v1/devices`, owner only, 404 for anyone else)
+### API (`/v1/machines`, owner only, 404 for anyone else)
 
-    GET    /v1/devices?scope=owned          every device I own, whichever orgs it serves
-    GET    /v1/devices/{id}/orgs            {id, orgs[{org, share_scope, weight, quota,
+    GET    /v1/machines?scope=owned         every machine I own, whichever orgs it serves
+    GET    /v1/machines/{id}/orgs           {id, orgs[{org, share_scope, weight, quota,
                                               priority, attached_at, current}], available[]}
-    PUT    /v1/devices/{id}/orgs/{org}      attach, or change {share_scope?, weight?, quota?}
-    DELETE /v1/devices/{id}/orgs/{org}      detach (owner, or an admin of {org})
-    POST   /v1/devices/{id}/orgs/order      {orgs: [...]}: the exact attached set, first = highest
+    PUT    /v1/machines/{id}/orgs/{org}     attach, or change {share_scope?, weight?, quota?}
+    DELETE /v1/machines/{id}/orgs/{org}     detach (owner, or an admin of {org})
+    POST   /v1/machines/{id}/orgs/order     {orgs: [...]}: the exact attached set, first = highest
 
-A device read inside an org carries `orgs` (the orgs it serves, in priority order) for its
-owner. `PATCH /v1/devices/{id}/share` sets the share scope for the calling org only. Linking
+A machine read inside an org carries `orgs` (the orgs it serves, in priority order) for its
+owner. `PATCH /v1/machines/{id}/share` sets the share scope for the calling org only. Linking
 an install whose key is already linked attaches that same device to the calling org and
 returns its existing id. Every attach, update, order and detach is audited.
 
@@ -567,7 +567,7 @@ Normative desktop and CLI auto-discovery rules:
    - the host OS service registry for any installed brand label (`ai.hanzo.hanzod`, `network.lux.luxd`, `ai.zoo.zood`).
 2. **Bind, never duplicate.** If any brand daemon is already installed or running on the host, the desktop app or CLI MUST bind to it as the sole host node and MUST NOT install a second service unit, launch a competing daemon process, or mint a duplicate device/validator signing identity.
 3. **One primary menu-bar / tray brand.** Each machine exposes **one** primary menu-bar or system-tray brand corresponding to the user's chosen primary network (`hanzo`, `lux`, or `zoo`) while co-validating all three networks simultaneously when `HANZO_CHAIN_MULTI=1` is enabled.
-4. **Uniform local private AI and peer-mesh exposure.** The single host daemon exposes its embedded/supervised local private AI models and connected peer-mesh models uniformly across Hanzo App, Lux App, Zoo App, and all of the owner's linked devices (`/v1/devices`, `/v1/machines`), preserving the one rule of this HIP: device credentials and private local prompts never leave the owner's machine without explicit `share_scope` opt-in.
+4. **Uniform local private AI and peer-mesh exposure.** The single host daemon exposes its embedded/supervised local private AI models and connected peer-mesh models uniformly across Hanzo App, Lux App, Zoo App, and all of the owner's linked machines (`/v1/machines`, CLI `hanzo machines`), preserving the one rule of this HIP: device credentials and private local prompts never leave the owner's machine without explicit `share_scope` opt-in.
 
 ## References
 

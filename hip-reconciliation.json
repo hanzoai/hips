@@ -4,7 +4,7 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:b8c6b19e130bb694983e6c91b926b19b899ef59f84784f75ad6b519c6a35e833",
+    "digest": "sha256:f344828c04e82943b441fa6c21f58f01461505065f829a62c46c1572c98d6c2c",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
@@ -34387,8 +34387,10 @@
         "HIP-0119",
         "HIP-0120",
         "HIP-0122",
+        "HIP-0135",
         "HIP-0402",
         "HIP-1104",
+        "HIP-1350",
         "HIP-1474",
         "HIP-1510",
         "HIP-1512",

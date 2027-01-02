@@ -955,7 +955,7 @@ rpc:
 # Settlement configuration (Lux L1 bridge)
 settlement:
   # Lux RPC endpoint
-  lux_rpc: https://api.lux.network/ext/bc/C/rpc
+  lux_rpc: https://api.lux.network/v1/chain/c/rpc
   # Checkpoint interval (in Hanzo blocks)
   checkpoint_interval: 100  # ~20 seconds
   # Bridge contract address on Lux

@@ -8,14 +8,14 @@ status: Draft
 implementation-go: partial
 implementation-rust: partial
 created: 2027-01-02
-requires: HIP-0026, HIP-0106, HIP-0119, HIP-0120, HIP-0122, HIP-0402, HIP-1104, HIP-1474, HIP-1510, HIP-1512, HIP-1522
+requires: HIP-0026, HIP-0106, HIP-0119, HIP-0120, HIP-0122, HIP-0135, HIP-0402, HIP-1104, HIP-1350, HIP-1474, HIP-1510, HIP-1512, HIP-1522
 ---
 
 # HIP-1528: Canonical Naming, One-DB-Per-Service RLS, and Unified Pure-PQ ZAP Transport
 
 ## Abstract
 
-This specification codifies three mandatory architectural invariants across all
+This specification codifies five mandatory architectural invariants across all
 Hanzo, Lux, and Zoo repositories (`hanzoai/*`, `luxdao/*`, `zooai/*`,
 `zap-proto/*`), services, operators, and deployments:
 
@@ -45,6 +45,20 @@ Hanzo, Lux, and Zoo repositories (`hanzoai/*`, `luxdao/*`, `zooai/*`,
    `:9631`, `:19653`) are retired; optional HTTP JSON-RPC is bounded exclusively
    to `127.0.0.1:3690` (`hanzod` loopback), `:9630` (`luxd`), and `:2000`
    (`zood`).
+4. **Canonical Machine Control-Plane (§4):** Physical and virtual compute nodes
+   are addressed strictly under the top-level **`hanzo machines`** CLI noun and
+   the canonical **`/v1/machines`** REST/ZAP surface, superseding `/v1/devices`
+   and `hanzo compute machines`.
+5. **Multi-Agent Coordination, `LLM.md`, Hanzo Factory, and Prompt Separation (§5):**
+   All coding and research agents coordinate exclusively through **`hanzo-mcp`**
+   (`memory`, `tracker`, `agent`/`inbox`, `think`, `research` ledger); every
+   repository tracks ONE minimal `LLM.md` while keeping `CLAUDE.md`,
+   `AGENTS.md`, `GEMINI.md`, and `QWEN.md` as local gitignored symlinks;
+   **Hanzo Factory** (`git@git.zt` / `https://factory.hanzo.ai`) is the sole
+   canonical Git host with zero GitHub pushes; and private cloud-API system
+   prompts stay strictly in the private `hanzo-inc/*` enclave while OSS
+   repositories (`hanzoai/*`, including `hanzoai/prompts`) carry only minimal
+   public prompts.
 
 ## Motivation
 
@@ -259,7 +273,63 @@ are strictly restricted to three canonical bindings:
 
 No other HTTP RPC ports MAY be opened by consensus or chain daemons.
 
-### 4. Conformance Gates
+### 4. Canonical Machine Control-Plane (`hanzo machines` & `/v1/machines`)
+
+1. **Top-Level CLI Noun:** Machine discovery, registration, status, lease
+   dispatch, and sharing MUST live under the top-level **`hanzo machines`** CLI
+   command family. Nested legacy aliases such as `hanzo compute machines` are
+   superseded and MUST NOT be introduced in new documentation or code.
+2. **Canonical API Surface:** All machine inventory, organization attachments,
+   sharing scopes, provider accounts, and dispatch endpoints MUST be mounted
+   under **`/v1/machines`** (e.g., `GET /v1/machines`,
+   `GET /v1/machines/{id}/orgs`, `PATCH /v1/machines/{id}/share`,
+   `POST /v1/machines/{id}/dispatch`, `GET /v1/machines/accounts`), superseding
+   legacy `/v1/devices` paths ([HIP-1350](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)).
+
+### 5. Multi-Agent Coordination, `LLM.md`, Hanzo Factory, and Prompt Separation
+
+#### 5.1 Multi-Agent Coordination over `hanzo-mcp`
+
+Autonomous and interactive agents (Claude, Codex, Antigravity, Hanzo) operating
+across shared repositories or cluster resources MUST coordinate exclusively
+through **`hanzo-mcp`**:
+
+- `memory` — shared architecture facts, invariants, and active decisions
+- `tracker` — issue/work-item claiming to prevent duplicate branches or edits
+- `agent` / `inbox` — peer handoffs, review requests, and completion notices
+- `think` — structured reasoning logs attached to complex changes
+- `research` — Science Ledger attribution, experiment runs, and artifact hashes
+
+#### 5.2 Single Tracked `LLM.md` + Gitignored Local Symlinks
+
+1. Every repository MUST maintain **ONE** minimal, tracked project memory file
+   at the repository root: **`LLM.md`**.
+2. Agent-specific filenames (**`CLAUDE.md`**, **`AGENTS.md`**, **`GEMINI.md`**,
+   and **`QWEN.md`**) MUST be listed in `.gitignore`, MUST NEVER be tracked in
+   Git, and MAY exist locally only as symlinks pointing to `LLM.md`.
+
+#### 5.3 Hanzo Factory Only (`git@git.zt`)
+
+1. **Sole Canonical Git Host:** All source pushes, branches, pull requests,
+   code reviews, issues, releases, and CI workflows live exclusively on **Hanzo
+   Factory** (`git@git.zt` / `git@git.hanzo.zt`, web UI
+   `https://factory.hanzo.ai`).
+2. **Zero GitHub Pushes:** Agents and contributors MUST NOT push branches or
+   tags to GitHub. Public GitHub mirrors are written solely by the Factory
+   mirror app.
+
+#### 5.4 Strict Private vs. OSS Prompt Separation
+
+Per [HIP-0135](./hip-0135-what-is-public.md):
+
+1. Private cloud-API system prompts and internal operational instructions MUST
+   reside strictly inside the private **`hanzo-inc/*`** enclave (never indexed
+   publicly or exposed in public feeds).
+2. Public OSS repositories (**`hanzoai/*`**, including **`hanzoai/prompts`**)
+   MUST carry only minimal public prompts and MUST NOT embed private cloud-API
+   system prompts.
+
+### 6. Conformance Gates
 
 CI across all conforming repositories MUST enforce:
 
@@ -275,6 +345,13 @@ CI across all conforming repositories MUST enforce:
    port numbers on `zap://<host>.zt` URLs, reject any listener binding
    `:9182`, `:2380`, `:9631`, or `:19653`, and reject HTTP endpoints on
    consensus/P2P/bootstrap/state-sync paths.
+4. **Machine Surface Gate:** Reject new `/v1/devices` routes and
+   `hanzo compute machines` commands in favor of `/v1/machines` and
+   `hanzo machines`.
+5. **Repo Hygiene & Factory Gate:** Reject tracked `CLAUDE.md`, `AGENTS.md`,
+   `GEMINI.md`, or `QWEN.md` files; verify `.gitignore` excludes them and root
+   `LLM.md` exists; enforce `git@git.zt` Factory remotes and private vs. OSS
+   prompt separation.
 
 ## Rationale
 
@@ -319,8 +396,10 @@ CI across all conforming repositories MUST enforce:
 - [HIP-0119: Hanzo Service Conventions](./hip-0119-hanzo-service-conventions.md)
 - [HIP-0120: ZAP-Native Transport & gRPC Elimination](./hip-0120-zap-native-transport-and-grpc-elimination.md)
 - [HIP-0122: zip — The ZAP-Native Application Server Core](./hip-0122-zip-zap-native-application-server.md)
+- [HIP-0135: What Is Public](./hip-0135-what-is-public.md)
 - [HIP-0402: SQL CRD](./hip-0402-sql-crd.md)
 - [HIP-1104: Base — The Hosted Backend](./hip-1104-base-hosted-backend.md)
+- [HIP-1350: Linked Desktops, Provider Accounts, Usage & Routing](./hip-1350-linked-desktops-provider-accounts-usage-and-routing.md)
 - [HIP-1474: Canonical Ecosystem Architecture and Product-Status Map](./hip-1474-canonical-ecosystem-architecture-product-status-map.md)
 - [HIP-1510: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)
 - [HIP-1512: Pure Native Binary PQ ZAP and Binary WebSocket Transport](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)

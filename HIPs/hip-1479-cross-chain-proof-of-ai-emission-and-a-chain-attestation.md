@@ -189,7 +189,7 @@ Every signed emission operation is bound to the A-chain's own network id, which 
 
 A record, an anchor attestation and a parameter record are each the payload of a `luxdao/warp` `Message` carried in a warp `Envelope` whose source chain is the A-chain. The signed subject is the keccak256 digest `D` over the message, as warp defines it. The chain config sets the warp profile to strict post-quantum. Under that profile a chain MUST refuse an envelope that has no post-quantum lane, and MUST NOT accept the classical BLS lane alone. The post-quantum lanes warp provides are:
 
-1. the Corona Ringtail Module-LWE threshold signature, an O(1) aggregate over `D`, which alone satisfies strict post-quantum; and
+1. the Corona Module-LWE threshold signature, an O(1) aggregate over `D`, which alone satisfies strict post-quantum; and
 2. the ML-DSA-65 (FIPS 204) per-validator attestation set, an O(n) fallback.
 
 The Pulsar threshold ML-DSA lane is reserved and fail-closed in warp today and MUST NOT be relied on until warp enables it. The chain pins, in its config, the A-chain id and the validator-set root or group key against which the lane is verified; the pin changes only by a chain-config upgrade.

@@ -35,7 +35,7 @@ canonical Zero-Trust service URLs carry **zero port numbers** and **zero scheme
 soup** (`zap://cloud.zt`, `zap://s3.zt`, `zap://sql.zt`, `zap://kv.zt`,
 `zap://datastore.zt`, `zap://pubsub.zt`, `zap://dns.zt`, `zap://git.zt`,
 `zap://dds.zt`, `zap://mpc.zt`, `zap://chain.zt`). It further specifies the
-unified `:9182` Pure-PQ ZAP node multiplexer uniting Quasar Tree
+unified `:9999` Pure-PQ ZAP node multiplexer (and local UDS) uniting Quasar Tree
 (`0x39`–`0x3D`), Leases (`0x40`–`0x45`), RNS Mesh (`0x55`–`0x56`), and
 Chain/Service RPC (`0x82`–`0x84`) on a single mTLS connection, the direct
 in-process `k3s` `storage.Interface` + `WatchHub` eliminating `kine.sock`, and
@@ -218,11 +218,13 @@ Streaming semantics:
    at any time by sending `0x84` with **`StreamFlagCancel` (`0x04`)**; the
    receiver MUST release stream buffers immediately upon receiving cancellation.
 
-### 3. Unified `:9182` Pure-PQ ZAP Multiplexer
+### 3. Unified `:9999` Pure-PQ ZAP Multiplexer
 
 Every node exposes a single persistent Pure-PQ TLS 1.3 ZAP listener on TCP port
-**`:9182`** that multiplexes all control-plane, consensus, coordination,
-discovery, and application RPC traffic over one authenticated socket. External
+**`:9999`** (`zap://<host>.zt`, zero port numbers in config; ZAP over UDS locally)
+that multiplexes all control-plane, consensus, coordination,
+discovery, and application RPC traffic over one authenticated socket. Legacy
+internal ports (`:9182`, `:2380`, `:9631`, `:19653`) and external
 coordination daemons (`ZooKeeper`, `NuRaft`, standalone `etcd`, and `kine`) are
 eliminated.
 
@@ -241,7 +243,7 @@ Normative multiplexer rules:
    `501` (or subsystem error frame) on the matching `stream_id` without tearing
    down unrelated active streams.
 2. **Interleaved Concurrency**: Frames from different `stream_id` values MAY
-   interleave freely on the same `:9182` connection; head-of-line blocking
+   interleave freely on the same `:9999` connection; head-of-line blocking
    across independent streams is prevented by bounding individual `StreamFrame`
    chunk sizes (recommended default `64 KiB` per `0x84` frame).
 3. **Authorization Scope**: Control-plane opcodes (`0x39`–`0x3D`, `0x40`–`0x45`)
@@ -254,12 +256,12 @@ Normative multiplexer rules:
 
 `hanzoai/k3s` eliminates `kine.sock`, loopback gRPC, and protobuf storage shims
 by implementing the Kubernetes `k8s.io/apiserver/pkg/storage.Interface`
-directly in-process over a persistent Pure-PQ ZAP client targeting `:9182`:
+directly in-process over a persistent Pure-PQ ZAP client targeting `:9999` (or local UDS):
 
 ```text
   k3s API Server (in-process)
     ├── storage.Interface (Get / Create / GuaranteedUpdate / Delete / List)
-    │     └── Pure-PQ ZAP Client (:9182) ──► Quasar Tree (0x39–0x3C) + Leases (0x40–0x45)
+    │     └── Pure-PQ ZAP Client (:9999 / UDS) ──► Quasar Tree (0x39–0x3C) + Leases (0x40–0x45)
     └── WatchHub (in-process fan-out)
           └── Single Multiplexed ZAP Watch (0x3D) ──► Revision-Ordered Informer Streams
 ```
@@ -267,9 +269,9 @@ directly in-process over a persistent Pure-PQ ZAP client targeting `:9182`:
 Normative requirements:
 
 1. **Direct Quasar Mapping**: `Create`, `Get`, `GetList`, `Delete`, and
-   `GuaranteedUpdate` (CAS on `modRevision`) translate directly to `:9182`
+   `GuaranteedUpdate` (CAS on `modRevision`) translate directly to `:9999` / UDS
    Quasar Tree opcodes (`0x39`–`0x3C`) with zero intermediate SQL translation or
-   gRPC framing. Object TTLs bind directly to `:9182` Leases (`0x40`–`0x45`).
+   gRPC framing. Object TTLs bind directly to `:9999` / UDS Leases (`0x40`–`0x45`).
 2. **In-Process `WatchHub`**: Each `k3s` API server maintains a single
    multiplexed Quasar watch stream (`0x3D`) per key prefix family and fans out
    revision-ordered events (`ADDED`, `MODIFIED`, `DELETED`, `BOOKMARK`) in
@@ -319,13 +321,13 @@ All 22 canonical Hanzo subsystems converge on Pure Native Binary PQ ZAP and
 
 | Subsystem | Canonical Wire | Eliminated Legacy Wire(s) |
 | :--- | :--- | :--- |
-| `node`, `vm`, `k3s`, `chain` | `zap://chain.zt` (`:9999`) & `:9182` Pure-PQ ZAP (`0x39`–`0x3D`, `0x40`–`0x45`, `0x55`–`0x56`, `0x82`–`0x84`) + in-process `storage.Interface` / `WatchHub` | `gRPC`, `ttrpc`, `kine.sock`, `ZooKeeper`, `NuRaft` |
-| `datastore`, `sql`, `orm`, `kv`, `s3`, `base`, `dds` | `zap://{datastore,sql,kv,s3,dds}.zt` (default `:9999`) / `:9182` / UDS Pure-PQ ZAP (`0x82`–`0x84`) | `gRPC`, `ZooKeeper`, `NuRaft`, `zap-proto.io/http`, `zap+pq://` |
+| `node`, `vm`, `k3s`, `chain` | `zap://chain.zt` (`:9999` / UDS) Pure-PQ ZAP (`0x39`–`0x3D`, `0x40`–`0x45`, `0x55`–`0x56`, `0x82`–`0x84`) + in-process `storage.Interface` / `WatchHub` | `gRPC`, `ttrpc`, `kine.sock`, `ZooKeeper`, `NuRaft`, `:9182`, `:2380`, `:9631`, `:19653` |
+| `datastore`, `sql`, `orm`, `kv`, `s3`, `base`, `dds` | `zap://{datastore,sql,kv,s3,dds}.zt` (`:9999` / UDS) Pure-PQ ZAP (`0x82`–`0x84`) | `gRPC`, `ZooKeeper`, `NuRaft`, `zap-proto.io/http`, `zap+pq://`, `:9182` |
 | `pubsub` | `zap://pubsub.zt` (default `:9999`, `0x82`–`0x84` & ZapDB `0x05` `310..=315`) | `nats://`, `nats-route://`, plaintext `:8222` |
 | `cloud`, `ai`, `engine`, `git`, `iam`, `mpc`, `tasks`, `mcp`, `zip` | `zap://{cloud,git,iam,mpc}.zt` (default `:9999`) / UDS Pure-PQ ZAP (`0x82`–`0x84`, `NextProtos: nil`) + `/v1/ws` (`BinaryMessage`) | `gRPC`, `zap-proto.io/http`, `zap-stream/1`, UTF-8 SSE, `:9653` |
 | `ingress`, `dmz`, `gateway` | Public TLS edge (`/v1/ws` `BinaryMessage` + REST) → internal `zap://<svc>.zt` (`:9999`, `0x82`–`0x84`, `NextProtos: nil`) | `gRPC`, `zap-proto.io/http`, `zap-stream/1`, UTF-8 SSE |
 | `cli` | Portless `.zt` `zap://` (`:9999`, `0x82`–`0x84`) + `/v1/ws` (`BinaryMessage`) | `gRPC`, UTF-8 SSE, `zap+pq://` |
-| `dns` | `zap://dns.zt` (default `:9999`) + `:9182` Pure-PQ ZAP (`0x56` `plugin/rnszt`) + global `~zt` split-DNS (`hanzo-dns`) | Public DNS `.zt` leakage, static hosts / external control-plane RPCs |
+| `dns` | `zap://dns.zt` (`:9999` / UDS) Pure-PQ ZAP (`0x56` `plugin/rnszt`) + global `~zt` split-DNS (`hanzo-dns`) | Public DNS `.zt` leakage, static hosts / external control-plane RPCs, `:9182` |
 
 ## Rationale
 
@@ -338,10 +340,10 @@ All 22 canonical Hanzo subsystems converge on Pure Native Binary PQ ZAP and
   versioning to the TLS layer. Because Pure-PQ ZAP sockets carry only ZAP
   frames, `NextProtos: nil` keeps the TLS layer uniform and moves all opcode
   dispatch cleanly into the authenticated `[be32 len][ZAP\0 v2]` header.
-- **Why unify Quasar Tree, Leases, RNS Mesh, and RPC on `:9182`**: Running
+- **Why unify Quasar Tree, Leases, RNS Mesh, and RPC on `:9999`**: Running
   separate TCP listeners and external coordination clusters (`ZooKeeper`,
-  `NuRaft`, `kine`) multiplies failure modes, firewall rules, and certificate
-  rotation surfaces. One authenticated `:9182` multiplexer handles consensus
+  `NuRaft`, `kine`, legacy `:9182`) multiplies failure modes, firewall rules, and certificate
+  rotation surfaces. One authenticated `:9999` multiplexer (and local UDS) handles consensus
   state, leases, discovery, and RPC with one identity and one connection pool.
 - **Why `/v1/ws` `BinaryMessage` instead of UTF-8 SSE**: SSE is unidirectional,
   UTF-8-only, and cannot transmit binary frames or mid-stream cancellation
@@ -353,7 +355,7 @@ All 22 canonical Hanzo subsystems converge on Pure Native Binary PQ ZAP and
 
 1. **Pre-Allocation Frame Size Enforcement**: Receivers MUST check `frame_len`
    against the configured hard cap before allocating buffers to prevent
-   single-packet memory exhaustion DoS on `:9999`, `:9182`, and `/v1/ws`.
+   single-packet memory exhaustion DoS on `:9999` and `/v1/ws`.
 2. **Protocol & Cipher Downgrade Prevention**: Making `zap://` unconditionally
    fail-closed with `NextProtos: nil` and Strict Pure-PQ TLS 1.3
    (`ML-KEM-1024` + `ML-DSA-65`/`ML-DSA-87`) — while banning `zap+pq://` /
@@ -365,7 +367,7 @@ All 22 canonical Hanzo subsystems converge on Pure Native Binary PQ ZAP and
    keys (`x-org-id`, `x-user-id`, `x-user-email`, `x-user-isadmin`) from
    inbound `[u16]` KV headers and overwrite them exclusively from the validated
    IAM session before forwarding upstream.
-4. **Control-Plane Opcode Isolation**: `:9182` servers MUST enforce certificate
+4. **Control-Plane Opcode Isolation**: `:9999` servers MUST enforce certificate
    authorization per opcode family so unprivileged or permissionless RNS peers
    cannot invoke Quasar Tree (`0x39`–`0x3D`) or Lease (`0x40`–`0x45`) mutations.
 5. **Text-Frame Injection Rejection**: Closing `/v1/ws` immediately with `1003`

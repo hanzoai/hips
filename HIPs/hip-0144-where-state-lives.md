@@ -80,7 +80,7 @@ step down in its own HIP:
    event data, and event data belongs here rather than in a relational table it
    will outgrow. A per-tenant file with rolled-up aggregates in the column store
    is one design, not two.
-3. **The one shared SQL, or the one shared KV.** `hanzo-sql` (`hanzoai/sql`) and `hanzo-kv` (`hanzod` embedded Quasar-replicated **ZapDB** KV via `ZAP_MSG_KV_BIN = 302` on `:9182` with native atomic `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`, retiring separate Valkey pods), one shared instance each for the whole ecosystem alongside shared `hanzo-datastore`, `hanzo-s3`, and `hanzo-base`, when a service truly requires a shared server. For local embedded KV state in Go and Rust services, native **ZapDB** (`lux.network/zapdb` / `lux-rs/zapdb`) is the sole permitted engine (zero BoltDB, Pebble, LevelDB, or RocksDB per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)).
+3. **The one shared SQL, or the one shared KV.** `hanzo-sql` (`hanzoai/sql`) and `hanzo-kv` (`hanzod` embedded Quasar-replicated **ZapDB** KV via `ZAP_MSG_KV_BIN = 302` on `zap://kv.zt` `:9999` / UDS with native atomic `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`, retiring separate Valkey pods), one shared instance each for the whole ecosystem alongside shared `hanzo-datastore`, `hanzo-s3`, and `hanzo-base`, when a service truly requires a shared server. For local embedded KV state in Go and Rust services, native **ZapDB** (`lux.network/zapdb` / `lux-rs/zapdb`) is the sole permitted engine (zero BoltDB, Pebble, LevelDB, or RocksDB per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md)).
 
 "It is what we had" is not a reason to be at rank 3. A service already there that
 is not using what rank 3 provides SHOULD move up.
@@ -111,7 +111,7 @@ The service is `sql`; it is not "postgres" and not "postgresql". The service is
 | service | repository | image / host | what it speaks |
 |---|---|---|---|
 | `hanzo-sql` | `hanzoai/sql` | `oci.hanzo.ai/hanzoai/sql` | the PostgreSQL wire protocol over Pure-PQ ZAP / TLS 1.3 |
-| `hanzo-kv` | `hanzoai/node` (`hanzod` + `lux.network/zapdb` / `lux-rs/zapdb`) | `hanzod` `:9182` (retires separate Valkey pods) | Pure-PQ binary ZAP (`ZAP_MSG_KV_BIN = 302`: `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`) |
+| `hanzo-kv` | `hanzoai/node` (`hanzod` + `lux.network/zapdb` / `lux-rs/zapdb`) | `zap://kv.zt` (`:9999` / UDS; retires separate Valkey pods) | Pure-PQ binary ZAP (`ZAP_MSG_KV_BIN = 302`: `CASDEL`/`CASEXTEND`/`RATELIMIT`/`PUBLISH`) |
 | `hanzo-datastore` | `hanzoai/datastore` | `oci.hanzo.ai/hanzoai/datastore` | the column store's HTTP and native protocols |
 | `hanzo-s3` | `hanzoai/s3` | `oci.hanzo.ai/hanzoai/s3` | S3-compatible object store over VFS |
 | `hanzo-base` | `hanzoai/base` | `oci.hanzo.ai/hanzoai/base` | per-org/per-user SQLite backed by `hanzo-s3` or `hanzo-sql` |

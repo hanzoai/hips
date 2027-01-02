@@ -731,8 +731,8 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 21 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 21 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 19 | Hanzo IAM Authentication Standard |
+| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 19 | What Is Public |
 | [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 19 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
-| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 18 | What Is Public |
 | [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) | 17 | Eval — A Score Over Model Output |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 16 | Kai — The Decision Model and the Decision Plane |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 16 | Responsible AI Principles and Commitments |

@@ -291,7 +291,7 @@ last module has moved, and is then deleted.
 
 | program | repo | what it is | where it listens |
 |---|---|---|---|
-| `hanzod` 0.2.0 | `hanzoai/node` | L1 validator, ~950 lines over `lux-rs/node` (a private dependency fetched with a credential) | `:9630` RPC, `:9631` mesh, `~/.hanzod` |
+| `hanzod` 0.2.0 | `hanzoai/node` | L1 validator, ~950 lines over `lux-rs/node` (a private dependency fetched with a credential) | `127.0.0.1:3690` RPC, `:9999` Pure-PQ ZAP mesh, `~/.hanzod` |
 | `hanzo-node` (its crate also builds a binary named `hanzod`) | `hanzoai/node-v1` (its Factory remote is still `hanzoai/node`) | the old agent node: ~334k lines in 40 crates, a sidecar of `Hanzo.app` (`ai.hanzo.desktop`) | `127.0.0.1:3690`, 27 MiB RSS |
 | `hanzo-cloud` host | `hanzoai/cloud` (Go) | the local cloud: a router that starts each subsystem as a process on the first request to its prefix (cold ~15 ms, warm ~0.5 ms) | ZAP on `<data>/hanzo/host/host.zap.sock`, HTTP on loopback |
 
@@ -515,7 +515,7 @@ release build, not when its code merges.
 | 3 | **Pure decide in Rust.** First `decide(state, command)` is extracted from `Orchestrator.ts` in TS, slice by slice, with I/O moving to the effect worker; each slice is then ported to the `orchestrator` crate. The TS server loads the same `dev.wasm` with Node's built-in WebAssembly (no native addon, no per-platform build) in place of `Orchestrator.ts`. | Replaying every recorded command stream from the V2 test corpus and a snapshot of real `statev2.sqlite` data gives byte-identical events and outbox rows from the Rust and TS decide functions. `Orchestrator.ts` is deleted. |
 | 4 | **Sink, projections and checkpoints in `hanzod`.** Same `statev2.sqlite` schema; checkpoints stay hidden git refs. | An existing user's `statev2.sqlite` opens unchanged, and every projection query returns what TS returned. A checkpoint diff and a restore are identical to the TS ones on the checkpoint test corpus. The TS persistence layer and checkpointing are deleted. |
 | 5 | **Adapters move.** Native drivers in-process, one Rust ACP adapter, then the rest by usage. Each adapter is cut over only when its V2 testkit passes against Rust. | For each provider, its testkit passes against the Rust adapter, and then the TS adapter is deleted. At the end, a machine that runs only Hanzo and ACP providers runs no Node process. When the last one moves, `apps/server` is deleted. |
-| 6 | **Chain opt-in.** Measure first. Then `hanzo-chain` is fetched on opt-in with a pinned digest and runs as a child of `hanzod`. | With chain off, there is no `:9630`/`:9631` listener and no `~/.hanzod` state. After opt-in on devnet the node takes a seat and votes, and turning it off releases the ports. Cost per network (RSS, CPU, disk growth per day) is measured and published before the Settings toggle ships. |
+| 6 | **Chain opt-in.** Measure first. Then `hanzo-chain` is fetched on opt-in with a pinned digest and runs as a child of `hanzod`. | With chain off, there is no `:3690`/`:9999` chain listener and no `~/.hanzod` state. After opt-in on devnet the node takes a seat and votes, and turning it off releases the ports. Cost per network (RSS, CPU, disk growth per day) is measured and published before the Settings toggle ships. |
 
 ### Workstreams
 

@@ -117,7 +117,7 @@ Security MUST NOT rely on system-prompt instructions. Every execution call throu
 | Native ZAP browser extension bridge | `mcp/rust/src/tools/browser_tool.rs`, `cdp_tool.rs` | Shipped |
 | Native Rust headless CDP (replacing Node/Playwright) | `mcp/rust/src/tools/browser_tool.rs` | In progress (this HIP) |
 | Native macOS/Windows/Linux in-process capture | `mcp/rust/src/tools/computer_tool/` | Partial → upgrading |
-| Runtime SecretScrubber & policy gate on `exec` | `mcp/rust/src/tools/exec_tool.rs`, `scrub.rs` | In progress (this HIP) |
+| Runtime SecretRedactor & policy gate on `exec` | `mcp/rust/src/tools/exec_tool.rs`, `redact.rs` | In progress (this HIP) |
 | Zen 7 trajectory schema & RLVR harness | `hanzoai/zen-agentic-dataset` | In progress (this HIP) |
 | Expandable parametric neural memory adapters | `hanzoai/zen`, `hanzo-memory` | Proposed |
 | Zen 7 base weights | `zenlm/zen7-35b-a3b` (Apache-2.0); `zen7`, `zen7_adapters` and `zen7_loop` modules in `hanzoai/engine` | Published 2026-12-08 (HIP-0039 §4.1). Its card does not say the post-training used `zen7.trajectory.v1` rollouts, so §5 is a requirement on the next release, not a description of this one |

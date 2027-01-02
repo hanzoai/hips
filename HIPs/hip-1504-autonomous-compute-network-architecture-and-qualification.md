@@ -17,7 +17,7 @@ requires: HIP-0001, HIP-0020, HIP-0085, HIP-1146, HIP-1341, HIP-1479, HIP-1482, 
 
 This specification defines the end-to-end **Autonomous Compute Network Architecture** unifying Hanzo Cloud's mutable control-plane state, verifiable multi-workload compute accounting, universal node capabilities, release qualification gates, and open model lineage governance across six normative contracts:
 
-1. **Single Authoritative Writer per Mutable Cloud Resource (§1):** Exclusive Quasar leases and monotonically increasing `uint64` fencing tokens over Pure-PQ binary ZAP (`:9182`) governing every mutable Cloud SQL domain (`reservations`, `fleet`, `gpu_queue`, `placement`, `billing`), with an explicit zero-downtime migration path retiring legacy unfenced writers and redundant locks.
+1. **Single Authoritative Writer per Mutable Cloud Resource (§1):** Exclusive Quasar leases and monotonically increasing `uint64` fencing tokens over Pure-PQ binary ZAP (`:9999` / UDS) governing every mutable Cloud SQL domain (`reservations`, `fleet`, `gpu_queue`, `placement`, `billing`), with an explicit zero-downtime migration path retiring legacy unfenced writers and redundant locks.
 2. **Unified `ReceiptEnvelopeV1` Across All 16 Workload Types (§2):** One canonical FIPS 204 `ML-DSA-65` signed compute receipt envelope backed by a crash-safe `fsync` binary outbox, strict `receipt_id` idempotency, and deterministic replay into O11y, A-chain (`achain/poai-v1`), and Hanzo Network L1 (`eip155:36963`, `0x50` PQ settlement).
 3. **Universal `hanzod` Node Architecture (§3):** One unified `hanzod` daemon binary per physical host organizing all **14 canonical infrastructure and compute roles**, stable hardware qualification state, and runtime capability discovery via `GET /v1/node/capabilities`.
 4. **20 Non-Negotiable Acceptance Criteria (§4):** Binary pass/fail release gates (`AC-01` through `AC-20`) spanning Quasar fencing, `hanzo-vm` ONLY isolation (`hanzoai/vm` `v2.2.15`, `RuntimeClass/vm` -> `handler: hanzo-vm`, pure-Rust `hanzo-container` CRI), ZAP-native transport, Pure-PQ TLS 1.3, `ReceiptEnvelopeV1`, finalized L1 settlement, native multi-chain (`Q`, `B`, `M`/`T`, `F`, `Z`, `A`), entity/supply custody (`2T` hard cap, `VEST_4Y`, `VEST_100Y`), and OSS hygiene.
@@ -39,7 +39,7 @@ The key words MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RE
 
 ### 1. Single Authoritative Writer per Mutable Cloud Resource
 
-Every mutable Cloud control-plane resource domain MUST be owned by at most **one authoritative writer** at any instant, coordinated exclusively through **Quasar Pure-PQ binary ZAP (`:9182`)** ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1, [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) §2). Redundant `etcd`, ZooKeeper, Raft, or Redis/Sentinel distributed locks are **FORBIDDEN**; the `:2379` `hanzoai/kine` shim serves upstream K3s compatibility strictly until its last consumer migrates and MUST NOT be used by Cloud services.
+Every mutable Cloud control-plane resource domain MUST be owned by at most **one authoritative writer** at any instant, coordinated exclusively through **Quasar Pure-PQ binary ZAP (`:9999` / UDS)** ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1, [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) §2). Redundant `etcd`, ZooKeeper, Raft, or Redis/Sentinel distributed locks are **FORBIDDEN**; the `:2379` `hanzoai/kine` shim serves upstream K3s compatibility strictly until its last consumer migrates and MUST NOT be used by Cloud services.
 
 #### 1.1 Fenced Cloud SQL Mutable Resource Domains
 
@@ -55,7 +55,7 @@ Every mutable Cloud control-plane resource domain MUST be owned by at most **one
 
 1. **Exclusive lease & monotonic epoch**: A Cloud replica MUST acquire an exclusive Quasar lease (`lease_ttl_ms` default `10000`, `renew_interval_ms <= lease_ttl_ms / 3`, clock-skew margin $\Delta_{\text{skew}} \ge 500$ ms per [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1.3) for each resource domain it mutates. Every new grant increments `fencing_epoch: uint64` strictly monotonically and persists the high-water mark to durable storage before acknowledging.
 2. **Database-enforced fencing**: Application-layer checks alone are insufficient. Every fenced SQL table MUST carry a `fencing_epoch BIGINT NOT NULL` guard (plus a domain high-water fence row updated atomically in the same SQL transaction). Any mutation carrying `epoch < stored_high_water_epoch` MUST abort with `ERR_STALE_EPOCH` without mutating state.
-3. **Fail-closed on quorum or lease loss**: If Quasar `:9182` quorum is lost or lease renewal fails before `local_deadline`, the writer MUST immediately stop accepting mutations for that domain and return `503 Service Unavailable` (or ZAP `StatusUnavailable`); silent fallback to unfenced SQL writes is **FORBIDDEN**.
+3. **Fail-closed on quorum or lease loss**: If Quasar `:9999` quorum is lost or lease renewal fails before `local_deadline`, the writer MUST immediately stop accepting mutations for that domain and return `503 Service Unavailable` (or ZAP `StatusUnavailable`); silent fallback to unfenced SQL writes is **FORBIDDEN**.
 4. **Stateless read/proxy replicas**: Non-leader Cloud replicas MUST serve read-only queries locally (where freshness permits) and forward domain mutations over native binary ZAP (`/v1/zap`) to the active lease holder without holding conflicting write locks.
 
 #### 1.3 Phased Cloud SQL Migration Path
@@ -64,7 +64,7 @@ Migrating existing Cloud SQL domains (`reservations`, `fleet`, `gpu_queue`, `pla
 
 | Phase | Gate & Behavior | Rollback Safety |
 |---|---|---|
-| **Phase 0: Schema & Shadow Lease** | Add `fencing_epoch` columns and `ha_domain_fences` table; acquire Quasar `:9182` leases in shadow mode and emit mismatch telemetry on concurrent writers | Zero behavioral change to live traffic |
+| **Phase 0: Schema & Shadow Lease** | Add `fencing_epoch` columns and `ha_domain_fences` table; acquire Quasar `:9999` leases in shadow mode and emit mismatch telemetry on concurrent writers | Zero behavioral change to live traffic |
 | **Phase 1: Dual-Checked Fencing** | Route all domain writes through the lease holder over binary ZAP; SQL transactions validate `fencing_epoch >= high_water` and log/alert any legacy bypass attempt | Instant feature-flag revert if shadow mismatches remain non-zero |
 | **Phase 2: Enforced Single-Writer Gate** | Reject any unfenced or stale-epoch SQL mutation (`ERR_STALE_EPOCH`); execute chaos drill (`FR-06`..`FR-10`) verifying zero double-bookings and zero duplicate debits | Bounded rollback only prior to legacy lock removal |
 | **Phase 3: Legacy Lock Deletion** | Remove all legacy application mutexes, advisory DB lock loops, and Redis lock code paths; verify static CI scan reports zero competing lock implementations | Final steady state (`AC-02` closed) |
@@ -141,7 +141,7 @@ A node activates only the subset of roles for which its hardware, keys, and loca
 
 | # | Role ID | Responsibility | Qualification Prerequisite |
 |---:|---|---|---|
-| `1` | `quasar_voter` | Domain 1 Pure-PQ Quasar HA (`:9182`) voter & lease authority | Non-volatile `fsync` ZapDB WAL + Pure-PQ `ML-DSA-65` voter cert |
+| `1` | `quasar_voter` | Domain 1 Pure-PQ Quasar HA (`:9999` / UDS) voter & lease authority | Non-volatile `fsync` ZapDB WAL + Pure-PQ `ML-DSA-65` voter cert |
 | `2` | `chain_validator` | Domain 2 BFT chain validator (`Lux`/`Hanzo`/`Zoo`, `HANZO_CHAIN_MULTI=1`) | Independent failure domain + pinned genesis digests + HWM WAL |
 | `3` | `chain_rpc` | Native multi-chain (`Q`, `B`, `M`/`T`, `F`, `Z`, `A`) & EVM RPC gateway | Synced head parity + `GET /v1/chains` declared registry |
 | `4` | `vm_host` | `hanzo-vm` (`v2.2.15`) + pure-Rust `hanzo-container` CRI (`RuntimeClass/vm`) | Native hypervisor (`KVM`/`Virtualization.framework`/`WHPX`) + `ZAP1` + `vm-measure` |
@@ -151,7 +151,7 @@ A node activates only the subset of roles for which its hardware, keys, and loca
 | `8` | `storage_disk` | `hanzoai/disk` ([HIP-1342](./hip-1342-disk-a-filesystem-on-an-object-store.md)) fenced object-backed Disk server | Active Quasar lease + `fsync` barrier verification |
 | `9` | `storage_sql` | `hanzoai/sql` fenced relational primary/replica | Authenticated `pg_is_in_recovery()` probe + arch-safe replication |
 | `10` | `storage_kv` | `hanzoai/kv` fenced key-value primary/replica | Authenticated `ROLE` probe + AOF durability |
-| `11` | `storage_datastore` | `hanzoai/datastore` columnar OLAP + `LP-0400` Keeper over Quasar | Active Quasar `:9182` session + zero NuRaft/ZooKeeper |
+| `11` | `storage_datastore` | `hanzoai/datastore` columnar OLAP + `LP-0400` Keeper over Quasar | Active Quasar `:9999` session + zero NuRaft/ZooKeeper |
 | `12` | `ingress_edge` | `hanzoai/ingress` `quasarHA` L4/L7 routing & Tier-2 PQ TLS edge | `TLS 1.3` + `X25519MLKEM768`/`MLKEM1024`, zero `P-256`, zero `api-retry` on `/v1/zap` |
 | `13` | `zt_router` | `hanzozt/zt` zero-trust overlay router/controller | Valid Pure-PQ `hanzo-ca` identity + Quasar `DomainZT` authority |
 | `14` | `o11y_verifier` | Unprivileged `hanzo-o11y` ([HIP-1499](./hip-1499-unprivileged-native-rust-hanzo-o11y-over-pure-pq-zap.md)) & stateless light-verifier | `ReceiptEnvelopeV1` verifier + `<= 256 MiB` light-verifier budget |
@@ -187,7 +187,7 @@ Every `hanzod` instance MUST expose **`GET /v1/node/capabilities`** (and its bin
     "degraded_reasons": []
   },
   "roles": {
-    "quasar_voter": {"enabled": true, "qualified": true, "endpoint": ":9182"},
+    "quasar_voter": {"enabled": true, "qualified": true, "endpoint": "zap://chain.zt"},
     "vm_host": {"enabled": true, "qualified": true, "runtime_class": "vm", "handler": "hanzo-vm"}
   }
 }
@@ -205,10 +205,10 @@ The autonomous compute network is **NOT production-qualified** until all 20 bina
 
 | ID | Criterion | Normative Verification Requirement |
 |---:|---|---|
-| **AC-01** | **Single Quasar Coordination Authority (`:9182`)** | All cluster planes coordinate solely via Quasar Pure-PQ ZAP (`:9182`); zero standalone `etcd`, ZooKeeper, NuRaft, HashiCorp Raft, or Redis/Sentinel locks; `:2379` (`hanzoai/kine`) strictly confined to K3s compatibility until last consumer migrates. |
+| **AC-01** | **Single Quasar Coordination Authority (`:9999` / UDS)** | All cluster planes coordinate solely via Quasar Pure-PQ ZAP (`:9999` / UDS); zero standalone `etcd`, ZooKeeper, NuRaft, HashiCorp Raft, or Redis/Sentinel locks; `:2379` (`hanzoai/kine`) strictly confined to K3s compatibility until last consumer migrates. |
 | **AC-02** | **Authoritative Cloud SQL Writers (`5` Domains)** | `reservations`, `fleet`, `gpu_queue`, `placement`, and `billing` enforce exclusive Quasar leases + monotonic `fencing_epoch` SQL predicates with zero split-brain writes (`§1`). |
 | **AC-03** | **Zero-Split-Brain Quorum Loss Fail-Closed** | Minority partition and cluster-wide quorum loss halt all fenced writes before `local_deadline` and return `503`; zero divergent commits after partition heal ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §1.5). |
-| **AC-04** | **Two Consensus Domains Strictly Decoupled** | Domain 1 Local Quasar HA (`:9182`) stays live during WAN/L1 outage while Domain 2 Hanzo Network L1 (`36963`) enforces $n = 3f+1 \ge 4$ independent failure domains ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §2). |
+| **AC-04** | **Two Consensus Domains Strictly Decoupled** | Domain 1 Local Quasar HA (`:9999` / UDS) stays live during WAN/L1 outage while Domain 2 Hanzo Network L1 (`36963`) enforces $n = 3f+1 \ge 4$ independent failure domains ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §2). |
 | **AC-05** | **`hanzo-vm` ONLY MicroVM Isolation (`v2.2.15`)** | 100% of untrusted sandboxes, CI builds, runners, and functions run on `RuntimeClass/vm` -> `handler: hanzo-vm` via pure-Rust `hanzo-container` CRI replacing `containerd`/`runc`; zero Kata (`kata-clh`, `kata-fc`), `cloud-hypervisor`, `vm-ch`, `virtiofsd`, or `runsc`/gVisor ([HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R2.1). |
 | **AC-06** | **Measured Boot, Sealed Checkpoints & `vm-store` WAL** | Every `hanzo-vm` boot records SHA-384 `vm-measure`, mounts immutable SquashFS/EROFS + fresh per-lease `overlayfs`, runs `io_uring` `virtio-blk`, and commits state through `vm-store` crash-safe WAL + Quasar-fenced running generations. |
 | **AC-07** | **Unified Binary ZAP Transport & Zero Internal gRPC** | All internal services communicate over native binary ZAP with zero internal gRPC and zero nested JSON inside ZAP frames; clients use one shared `ZapClient` across `/v1/zap`, `/v1/ws` (`permessage-deflate` off), and `/v1/sse` ([HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md)). |
@@ -220,7 +220,7 @@ The autonomous compute network is **NOT production-qualified** until all 20 bina
 | **AC-13** | **Cryptographic Fault-Proof-Only Slashing** | `MinerStakeRegistry` slashes stake exclusively on verified cryptographic fault proofs (equivocation, invalid Merkle proof, or verified [HIP-0095](./hip-0095-qos-challenge-system.md) QoS failure); WAN partition or transient timeout causes zero slashing. |
 | **AC-14** | **Equal-Footing Operator Parity** | Hanzo production nodes and external/community operator nodes traverse identical `/v1/zap`, `ReceiptEnvelopeV1`, O11y verification, A-chain attestation, and `36963` settlement paths with zero privileged bypasses ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) §4.6). |
 | **AC-15** | **Live Native Multi-Chain Suite & Discovery** | `Q` (`qchain/lp-4015-v1`), `B` (`bchain/warp-v1`), `M`/`T` (`mchain/threshold-v1`), `F` (`fchain/fhe-v1`), `Z` (`zchain/stark-pq-v1`, rejecting Groth16), and `A` (`achain/poai-v1`, `ML-DSA-65`) are discoverable via `GET /v1/chains` ([HIP-1484](./hip-1484-joint-multi-client-protocol-interoperability-vm-abi-and-conformance.md) §2.4). |
-| **AC-16** | **Universal `hanzod` 14-Role Qualification & Supervision** | One `hanzod` per host serves `GET /v1/node/capabilities` across all 14 roles (`§3`), isolates child `hanzo-engine` failures from Quasar `:9182` ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md)), and auto-drains degraded roles. |
+| **AC-16** | **Universal `hanzod` 14-Role Qualification & Supervision** | One `hanzod` per host serves `GET /v1/node/capabilities` across all 14 roles (`§3`), isolates child `hanzo-engine` failures from Quasar `:9999` ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md)), and auto-drains degraded roles. |
 | **AC-17** | **Per-Caller Hanzo IAM & Sovereign Registries** | Zero static machine/reader subjects (`forge-reader`, `READER_SUBJECT`, `MACHINE_SUBJECT`); production container images resolve exclusively by digest from `oci.hanzo.ai` and first-party packages publish authoritatively to `pkg.hanzo.ai` ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md) §4). |
 | **AC-18** | **Stateless Cloud Pods & Failover Event Replay** | Cloud pods hold zero sticky local state; `"ZPT1"` session tickets authenticate cross-pod in sub-microsecond and cold pods hydrate `cursor_seq` replay rings from shared binary KV ([HIP-1501](./hip-1501-unified-binary-zap-transport-and-event-bus.md) §5–§6). |
 | **AC-19** | **Supply, vesting and custody** | Reconcile each proposed `2T` cap in its own native unit. Under Draft HIP-1479, Hanzo would reserve `1T` AI for its DAO (`VEST_100Y`, `HALVING_4Y_ANNUAL_STEP`) and `1T` AI for fair mining, including accepted replay. Verify `AISettle.rewardPerReceipt = 0`, PQ Safe payouts and no separate company allocation. Lux and Zoo each retain `1T` for the respective DAO, `100B` for the respective operating company (`VEST_4Y`, `LINEAR`) and `900B` for public work. Verify governance and custody separately under [HIP-0001](./hip-0001-ai-coin-hanzos-native-currency.md), [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md), [HIP-1502](./hip-1502-decentralized-zap-native-quasar-cloud.md) and [HIP-1503](./hip-1503-rsi-banks-infinite-daos-and-foundation-stewardship.md). |
@@ -238,7 +238,7 @@ Every release candidate MUST execute and archive pass/fail artifacts for all 25 
 
 | Case | Injected Fault | Required Deterministic Outcome |
 |---|---|---|
-| **FR-01** | `SIGKILL` active Quasar `:9182` leader under live load | Remaining majority elects new leader, advances `epoch` monotonically, drains superseded RW connections via `hanzoai/ingress` with zero lost committed writes. |
+| **FR-01** | `SIGKILL` active Quasar `:9999` leader under live load | Remaining majority elects new leader, advances `epoch` monotonically, drains superseded RW connections via `hanzoai/ingress` with zero lost committed writes. |
 | **FR-02** | Isolate former primary into minority partition ("zombie writer") | Isolated primary steps down before `local_deadline`; any late write carrying old `epoch` fails with `ERR_STALE_EPOCH`. |
 | **FR-03** | Drop majority of Quasar voters (cluster-wide quorum loss) | All fenced writers halt mutations and fail closed (`503`); zero uncoordinated local promotions occur; clean resume upon quorum restoration. |
 | **FR-04** | Inject host clock skew exceeding $\Delta_{\text{skew}}$ on active lease holder | Drift monitor triggers voluntary step-down; new primary acquires `epoch + 1` only after consensus-verified expiry. |
@@ -269,7 +269,7 @@ Every release candidate MUST execute and archive pass/fail artifacts for all 25 
 | Case | Injected Fault | Required Deterministic Outcome |
 |---|---|---|
 | **FR-16** | `SIGKILL` anchor dispatcher during saturated outbox flush | `fsync` binary outbox drops **zero** `ReceiptEnvelopeV1` records; restart replays in deterministic `(epoch, nonce)` order to completion. |
-| **FR-17** | Sever WAN / `eip155:36963` L1 RPC connectivity for 30 minutes | Local Quasar HA (`:9182`) and local compute stay live; receipts spool in durable outbox; **zero stake slashing** occurs; full settlement catches up on reconnect. |
+| **FR-17** | Sever WAN / `eip155:36963` L1 RPC connectivity for 30 minutes | Local Quasar HA (`:9999` / UDS) and local compute stay live; receipts spool in durable outbox; **zero stake slashing** occurs; full settlement catches up on reconnect. |
 | **FR-18** | Replay identical `ReceiptEnvelopeV1` vs. conflicting payload on same `receipt_id` | Identical replay returns `200 OK` (`idempotent_duplicate: true`, zero double-mint); mutated payload returns `409 Conflict` and triggers equivocation alert. |
 | **FR-19** | Submit L1 settlement tx that reverts on-chain (`receipt.status == 0x0`) | Dispatcher refuses to mark settlement `confirmed`, records failed status for deterministic reconciliation, and confirms only on `status == 0x1` at `blockNumber <= finalizedBlockNumber`. |
 | **FR-20** | Inject `Ed25519`-signed receipt on `/v1/zap` and classical Groth16 proof on `Z`-chain | Both are rejected unconditionally at ingress/verifier boundaries (`ErrInvalidSignature` / `zchain/stark-pq-v1` Groth16 refusal). |
@@ -278,7 +278,7 @@ Every release candidate MUST execute and archive pass/fail artifacts for all 25 
 
 | Case | Injected Fault | Required Deterministic Outcome |
 |---|---|---|
-| **FR-21** | Induce OOM kill / CUDA driver reset inside supervised child `hanzo-engine` | `hanzod` Quasar `:9182` consensus, Kine, and Datastore remain uninterrupted; `hanzo-engine` restarts or rolls back cleanly per [HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) §2. |
+| **FR-21** | Induce OOM kill / CUDA driver reset inside supervised child `hanzo-engine` | `hanzod` Quasar `:9999` consensus, Kine, and Datastore remain uninterrupted; `hanzo-engine` restarts or rolls back cleanly per [HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) §2. |
 | **FR-22** | Block UDP/443 QUIC WebTransport mid-stream on `hanzod` `ZapClient` | Shared `ZapClient` fails over to binary WSS `/v1/ws` (`permessage-deflate` off) and resumes all subscriptions from `cursor_seq` with zero dropped events. |
 | **FR-23** | Rolling restart of all Cloud API pods under active subscriber load | New cold pods validate `"ZPT1"` tickets locally, hydrate tenant binary event rings from shared KV, and replay missed `ev.Seq > cursor_seq` deterministically. |
 | **FR-24** | Simulate `/dev/kvm` or GPU health fault on multi-role `hanzod` host | `GET /v1/node/capabilities` flips affected role `qualified: false`, drains new placements off degraded role while keeping healthy roles online. |

@@ -47,7 +47,7 @@ spec:
   replicas: 1
   env:
     - name: RPC_URL
-      value: https://api.lux.network/mainnet/ext/bc/hanzo/rpc
+      value: https://api.hanzo.ai/v1/chain/hanzo/rpc
     - name: DATABASE_URL
       valueFrom:
         secretKeyRef: { name: indexer-db, key: url }

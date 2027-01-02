@@ -95,8 +95,11 @@ A cross-machine hop on plain TCP is the case worth naming: an agent shipping
 every pod's telemetry across the cluster network carries other services' bodies,
 which is exactly the traffic that must not be readable in transit.
 
-QUIC's TLS 1.3 negotiates **X25519MLKEM768** (X-Wing) by default on Go 1.26, so
-the session key is quantum-secure with no per-caller crypto configuration. That
+Internal cross-machine links run Pure-PQ mTLS 1.3 (**`ML-KEM-1024` + `ML-DSA-65/87`**
+on unified ZAP `:9999`, per [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)
+and [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md);
+hybrid classical+PQ suites are rejected internally), so the session key is
+strictly post-quantum with no per-caller crypto configuration. That
 is the whole reason locality picks the transport rather than a flag: the secure
 choice is the default one, and a caller cannot opt out by forgetting.
 
