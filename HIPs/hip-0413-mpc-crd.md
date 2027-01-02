@@ -92,14 +92,14 @@ Legacy plaintext HTTP/gRPC ports are retired in production. Each `mpc-node` pod 
 
 | Port | Wire Protocol | Purpose | Allowed Callers |
 |---|---|---|---|
-| **`:9653`** | Pure-PQ Binary ZAP (`ML-KEM-1024` + `ML-DSA-65`) | KMS root-encryption-key unseal (`mpcrek`) | SPIFFE-authenticated `cloud` / `kms` workloads ONLY |
+| **`:9999`** (`zap://mpc.zt`) | Pure-PQ Binary ZAP (`ML-KEM-1024` + `ML-DSA-65`) | KMS root-encryption-key unseal (`mpcrek`) | SPIFFE-authenticated `cloud` / `kms` workloads ONLY |
 | **`:9801`** | Pure-PQ Binary ZAP (`ML-KEM-1024` + `ML-DSA-65`) | Safe / Vault / Wallet internal binary ZAP API & Quasar HA coordinator election | Internal MPC peers & authorized internal control-plane services ONLY |
 | **`:9802`** | Pure-PQ mTLS 1.3 ZAP-HTTP (`zap-stream/1`) | MPC Dashboard UI and external HTTP API surface | Edge / Ingress proxy ONLY |
 
 ### 2. Hardened Kubernetes NetworkPolicy
 
 - Every production `MPC` namespace MUST enforce a default-deny ingress `NetworkPolicy` that **strictly restricts `hanzo-ingress` / edge proxies to TCP `:9802` ONLY**.
-- Edge / ingress pods MUST be explicitly blocked at Layer 3/4 from reaching `:9653` (KMS unseal) and `:9801` (internal Safe/Vault binary ZAP), preventing any compromised edge proxy from invoking root unseal or internal custody RPCs.
+- Edge / ingress pods MUST be explicitly blocked at Layer 3/4 from reaching `:9999` (KMS unseal) and `:9801` (internal Safe/Vault binary ZAP), preventing any compromised edge proxy from invoking root unseal or internal custody RPCs.
 - Peer-to-peer threshold signing traffic is restricted strictly to `mpc-node` StatefulSet members bearing valid 24h SPIFFE `ML-DSA-65` leaf certificates (`spiffe://hanzo.internal/ns/hanzo-mpc/sa/mpc-node`).
 
 ### 3. Per-Node Heterogeneous Cloud & Hardware HSM Backing (`luxdao/mpc/pkg/hsm`)
@@ -118,4 +118,4 @@ Legacy plaintext HTTP/gRPC ports are retired in production. Each `mpc-node` pod 
 
 ## Status
 
-Implemented in `hanzoai/operator` v0.3.0+ and `luxdao/mpc` (December 2026 Pure-PQ `:9653`/`:9801`/`:9802`, hardened NetworkPolicy, 8 zero-CGo HSM providers, and fail-closed `ML-KEM-768+` shipped). CR `hanzo-mpc` active in cluster.
+Implemented in `hanzoai/operator` v0.3.0+ and `luxdao/mpc` (Pure-PQ `:9999`/`:9801`/`:9802`, hardened NetworkPolicy, 8 zero-CGo HSM providers, and fail-closed `ML-KEM-768+` shipped). CR `hanzo-mpc` active in cluster.

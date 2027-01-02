@@ -95,7 +95,7 @@ Production Hanzo KMS (`hanzoai/cloud/apps/kms` and `luxdao/kms`) enforces four m
 
 - KMS MUST fail closed whenever production HSM configuration is malformed, an HSM unwrap or integrity check fails, or a required KMS grant policy file is missing or unreadable.
 - KMS MUST NOT silently downgrade to plaintext `env` master keys, ephemeral in-memory `LocalSigner` keys, or permissive `measure` / allow-all policy modes in production.
-- Transient boot-time unreachability of upstream HSM or MPC (`:9653`) unseal backends MUST be handled via bounded exponential retry loops rather than a one-shot `sync.Once` failure latch that leaves pods permanently returning `503 Service Unavailable`.
+- Transient boot-time unreachability of upstream HSM or MPC (`zap://mpc.zt`, default `:9999`) unseal backends MUST be handled via bounded exponential retry loops rather than a one-shot `sync.Once` failure latch that leaves pods permanently returning `503 Service Unavailable`.
 
 ### 3. Non-Exportable `POST /v1/kms/sign` Attestation-Bound Signing
 
@@ -108,7 +108,7 @@ Production Hanzo KMS (`hanzoai/cloud/apps/kms` and `luxdao/kms`) enforces four m
 ### 4. Multi-Cloud M-of-N Threshold KEK Unseal
 
 - In accordance with [HIP-1509](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md), root KEK custody scales from single-cloud HSM auto-unseal to a **3-of-6** (auto-unseal & hot KMS/MPC) and **4-of-6** (Tier-0 Root CA & cold DR) GF(256) Shamir / threshold quorum spanning three independent hyperscaler HSMs (Google Cloud HSM, AWS KMS `ML_DSA_65`, Azure Key Vault / Managed HSM) and three local physical hardware HSMs (`dgx`, `evo`, `van`).
-- All internal KMS traffic between `cloud`, `kms`, and `mpc` (`:9653`) rides Pure-PQ mTLS 1.3 `zap-stream/1` (`ML-KEM-1024` + `ML-DSA-65`) with 24h SPIFFE workload leaf certificates ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)).
+- All internal KMS traffic between `cloud`, `kms`, and `mpc` (`zap://mpc.zt`, default `:9999`) rides Pure-PQ mTLS 1.3 binary ZAP (`ML-KEM-1024` + `ML-DSA-65`) with 24h SPIFFE workload leaf certificates ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md), [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)).
 
 ## Status
 

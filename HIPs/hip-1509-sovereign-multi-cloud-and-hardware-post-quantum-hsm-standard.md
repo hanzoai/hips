@@ -168,7 +168,7 @@ All implementations of HIP-1509 MUST enforce the following seven non-negotiable 
 2. **Integrity & Protection-Level Verification:** Mandatory CRC32C / `LUXAAD01` AAD verification and `protectionLevel == "HSM"` enforcement.
 3. **Zero Silent Fallbacks:** Missing or invalid HSM config, missing grant policy files, or failed unseals MUST fail closed; never fall back to `env` plaintext, in-memory `LocalSigner`, or `measure` allow-all mode.
 4. **No Permanent-503 Latch:** Transient boot-time unseal errors MUST retry with bounded backoff rather than latching permanent failure behind `sync.Once`.
-5. **NetworkPolicy & SPIFFE Isolation:** Unseal ports (`:9653`) and internal MPC APIs (`:9801`) MUST be unreachable from ingress/edge proxies; all internal unseal links MUST run Pure-PQ mTLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`).
+5. **NetworkPolicy & SPIFFE Isolation:** Unseal ports (`:9999`, `zap://mpc.zt`) and internal MPC APIs (`:9801`) MUST be unreachable from ingress/edge proxies; all internal unseal links MUST run Pure-PQ mTLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`).
 6. **Zero `system:masters` in Workloads & Etcd Hygiene:** Internet-facing or application workloads MUST NOT hold `system:masters` kubeconfigs; plaintext secret backups MUST be purged from etcd.
 7. **Memory & Log Hygiene:** Raw KEKs, unwrapped passwords, PKCS#11 PINs, and private keys MUST be stored in mutable `[]byte` buffers (never immutable Go `string` values), zeroized immediately after use, and MUST NEVER appear in logs, metrics, or error strings.
 

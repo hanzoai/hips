@@ -17,7 +17,7 @@ updated: 2026-12-30
 
 ## Abstract
 
-The `KV` CRD describes the fleet's shared key-value surface (`hanzo-kv`). In the canonical production architecture ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md), [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md)), **separate Valkey / Redis pods are retired**: `hanzo-kv` is served natively by **`hanzod` embedded Quasar-replicated ZapDB KV** (`lux.network/zapdb` / `lux-rs/zapdb`) over unified Pure-PQ binary ZAP at **`zap://kv.zt`** (default `:9999` / local UDS) using opcode **`ZAP_MSG_KV_BIN = 302`** with native atomic **`CASDEL`**, **`CASEXTEND`**, **`RATELIMIT`**, and **`PUBLISH`**. The `KV` CRD binds `spec.type: zapdb-quasar` directly to the 3-node infrastructure Quasar HA plane (`dgx`, `evo`, `van`) with zero standalone cache StatefulSets.
+The `KV` CRD describes the fleet's shared key-value surface (`hanzo-kv`). In the canonical production architecture ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md), [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md)), **separate Valkey / Redis pods are retired**: `hanzo-kv` is served natively by **`hanzod` embedded Quasar-replicated ZapDB KV** (`lux.network/zapdb` / `lux-rs/zapdb`) over unified Pure-PQ binary ZAP at **`zap://kv.zt`** (default `:9999` / local UDS) using opcode **`ZAP_MSG_KV_BIN = 302`** with native atomic **`CASDEL`**, **`CASEXTEND`**, **`RATELIMIT`**, and **`PUBLISH`**, accessed via the canonical Go SDK **`hanzo.ai/kv`** (`hanzo.ai/kv/o11y`, `hanzo.ai/kv/metrics`, `hanzo.ai/kv/cmd`; replacing legacy `github.com/hanzokv/go/v9`). The `KV` CRD binds `spec.type: zapdb-quasar` directly to the 3-node infrastructure Quasar HA plane (`dgx`, `evo`, `van`) with zero standalone cache StatefulSets.
 
 ## Specification
 
@@ -57,4 +57,4 @@ Headless and ClusterIP `Service` endpoints routing to `hanzod` `:9999` (`zap://k
 
 ## Status
 
-Implemented in `hanzod` (`hanzoai/node` embedded Quasar ZapDB KV `ZAP_MSG_KV_BIN = 302` on `zap://kv.zt` `:9999` / UDS) and `hanzoai/cloud` (`sdk/cluster`); separate Valkey pods retired.
+Implemented in `hanzod` (`hanzoai/node` embedded Quasar ZapDB KV `ZAP_MSG_KV_BIN = 302` on `zap://kv.zt` `:9999` / UDS), `hanzoai/kv` (Go module `hanzo.ai/kv`, sub-modules `hanzo.ai/kv/o11y`, `hanzo.ai/kv/metrics`, `hanzo.ai/kv/cmd`), and `hanzoai/cloud` (`sdk/cluster`); separate Valkey pods retired.

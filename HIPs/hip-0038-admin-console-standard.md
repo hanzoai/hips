@@ -428,7 +428,7 @@ services:
       IAM_ENDPOINT: https://hanzo.id
       IAM_CLIENT_ID: hanzo-console
       IAM_CLIENT_SECRET: ${IAM_CLIENT_SECRET}   # KMS reference: hanzo/console/…@prod
-      EGRESS_ADDRESS: egress.hanzo.ai:9653      # every outbound call (HIP-0143)
+      EGRESS_ADDRESS: zap://egress.zt           # every outbound call (HIP-0143)
       HANZO_INIT_ORG_IDS: hanzo,lux,zoo,pars
       HANZO_INIT_ORG_NAMES: "Hanzo,Lux Network,Zoo Labs,Pars"
       HANZO_INIT_USER_EMAIL: z@hanzo.ai

@@ -368,7 +368,7 @@ spec:
         - name: IAM_CLIENT_SECRET
           valueFrom: { secretKeyRef: { name: gateway-env, key: IAM_CLIENT_SECRET } }
         - name: EGRESS_ADDRESS
-          value: egress.hanzo.ai:9653
+          value: zap://egress.zt
 ```
 
 The Secret is materialized from KMS by the KMSSecret controller at the path

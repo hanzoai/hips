@@ -144,7 +144,7 @@ Every internal `zap-stream/1` server and client MUST enforce:
 1. **TLS Version:** TLS 1.3 minimum and maximum (`MinVersion: tls.VersionTLS13`).
 2. **Key Exchange:** Pure `ML-KEM-1024` (or `ML-KEM-768+` where explicitly permitted during interoperability gates per [HIP-0413](./hip-0413-mpc-crd.md); zero classical-only downgrade).
 3. **Pure-PQ Chain Verification:** Custom `VerifyPeerCertificate` callback (`pqpki.VerifyChain`) asserting that EVERY certificate in the verified chain (leaf, Tier 1 Intermediate, Tier 0 Root) uses `ML-DSA-65` (OID `2.16.840.1.101.3.4.3.18`), failing closed with `ErrNotPurePQChain` otherwise.
-4. **SPIFFE Peer Authorization:** Sensitive endpoints (notably MPC `:9653` KMS unseal and `:9801` internal Safe/Vault ZAP) MUST validate the peer certificate's SPIFFE URI SAN against an explicit allowlist (e.g., `spiffe://hanzo.internal/ns/hanzo/sa/cloud`), rejecting valid Pure-PQ certificates belonging to unauthorized workloads.
+4. **SPIFFE Peer Authorization:** Sensitive endpoints (notably MPC `:9999` KMS unseal on `zap://mpc.zt` and `:9801` internal Safe/Vault ZAP) MUST validate the peer certificate's SPIFFE URI SAN against an explicit allowlist (e.g., `spiffe://hanzo.internal/ns/hanzo/sa/cloud`), rejecting valid Pure-PQ certificates belonging to unauthorized workloads.
 
 ## Rationale
 
