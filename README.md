@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 173 | 66 | 3 | 246 |
-| C++ | 1 | 5 | 0 | 482 |
-| Rust | 22 | 62 | 3 | 401 |
+| Go | 173 | 66 | 3 | 247 |
+| C++ | 1 | 5 | 0 | 483 |
+| Rust | 22 | 63 | 3 | 401 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -534,6 +534,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1659](./HIPs/hip-1659-hannya-scientific-and-mathematical-intelligence.md) | Hannya (般若) — Scientific and Mathematical Intelligen... | Standards Track | Core | Draft | - | - | none |
 | [HIP-1660](./HIPs/hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) | Sho (照) — Full-Duplex Sensory and Multimodal Percept... | Standards Track | Core | Draft | - | - | none |
 | [HIP-1661](./HIPs/hip-1661-sekai-predictive-and-generative-world-models.md) | Sekai (世界) — Predictive and Generative World Models ... | Standards Track | Core | Draft | - | - | partial |
+| [HIP-1662](./HIPs/hip-1662-hanzo-36-benchmark-standard.md) | Hanzo 36-Benchmark Standard and Assembly Tax Protocol | Standards Track | Core | Draft | - | - | partial |
 
 ## HIP Process
 
@@ -797,9 +798,9 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 19 | What Is Public |
 | [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 19 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
 | [HIP-1488](./HIPs/hip-1488-hanzo-continuous-learning-architecture.md) | 18 | Hanzo Continuous Learning Architecture: Hierarchical Memory (HMEM), Kai Governance, Portable Encrypted Checkpoints & Immutable Safety Boundaries |
+| [HIP-0311](./HIPs/hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | 18 | Hanzo Intelligence Index (HII v1.0), Science & Engineering Index (SEI v1.0), and Recursive Self-Improvement Index (RSI-I v1.0) Standard |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 17 | Kai — The Decision Model and the Decision Plane |
 | [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) | 17 | Eval — A Score Over Model Output |
-| [HIP-0311](./HIPs/hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) | 17 | Hanzo Intelligence Index (HII v1.0), Science & Engineering Index (SEI v1.0), and Recursive Self-Improvement Index (RSI-I v1.0) Standard |
 | [HIP-0039](./HIPs/hip-0039-zen-model-architecture.md) | 16 | Zen — The Open-Weight Generative Family |
 | [HIP-0043](./HIPs/hip-0043-llm-inference-engine-standard.md) | 16 | Hanzo Engine — LLM Inference Engine Standard |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 16 | Responsible AI Principles and Commitments |
@@ -830,6 +831,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | 8 | Safety Evaluation Framework |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 8 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
 | [HIP-1492](./HIPs/hip-1492-nio-deterministic-policy-guard.md) | 8 | Nio — Deterministic Fail-Closed Policy Guard and Constitutional Authority Plane |
+| [HIP-1521](./HIPs/hip-1521-hanzo-bench-verification-suites.md) | 8 | Hanzo Bench Verification Suites, Adversarial Residual Probes, and Satori Science Ledger Receipts |
 | [HIP-0010](./HIPs/hip-0010-model-context-protocol-mcp-integration-standards.md) | 7 | Model Context Protocol (MCP) Integration Standards |
 | [HIP-0084](./HIPs/hip-0084-pulsar-m-dkg.md) | 7 | Pulsar-M — Threshold ML-DSA DKG & Signing |
 | [HIP-0085](./HIPs/hip-0085-wallet-pq-account-type.md) | 7 | Wallet PQ Account Type (ML-DSA-65 native, 48-byte AccountID) |
@@ -842,7 +844,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1504](./HIPs/hip-1504-autonomous-compute-network-architecture-and-qualification.md) | 7 | Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified ReceiptEnvelopeV1, Universal hanzod Roles, and Qualification Matrix |
 | [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | 7 | Pure Native Binary PQ ZAP and Binary WebSocket Transport |
 | [HIP-1515](./HIPs/hip-1515-hanzo-cloud-production-architecture.md) | 7 | Hanzo Cloud Production Architecture — 100% Stateless Deployment/cloud, Zero-Raft 5-Workload Quasar ZapDB, and Four-Profile Ephemeral hanzo-vm Isolation |
-| [HIP-1521](./HIPs/hip-1521-hanzo-bench-verification-suites.md) | 7 | Hanzo Bench Verification Suites, Adversarial Residual Probes, and Satori Science Ledger Receipts |
 | [HIP-0003](./HIPs/hip-0003-jin-multimodal-ai-architecture.md) | 6 | Jin — Predictive Latent State and Bounded One-Step Dynamics |
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 6 | Blockchain Node Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |

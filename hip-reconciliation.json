@@ -4,15 +4,15 @@
   "source": {
     "path": "HIPs/",
     "receipt": "corpus-content-digest",
-    "digest": "sha256:dda555360ee1feb30bd2c1dccc74439fda6fb7f2eadf51d736d322db5cc548f1",
+    "digest": "sha256:c934f99c8c9e63b84f5c6a1e0e4798d1257877fb101c4a59f1cb05d7231721cc",
     "heading_rules": "ATX headings outside fenced code; alias-aware candidate matching; no content-conformance inference."
   },
   "master_architecture_hip": "HIP-0000",
   "review_scope": "Mechanical inventory only; section presence is not content conformance and runtime declarations are not independently reproduced tests.",
   "summary": {
-    "hip_count": 488,
+    "hip_count": 489,
     "status": {
-      "Draft": 216,
+      "Draft": 217,
       "Final": 255,
       "Living": 17
     },
@@ -20,12 +20,12 @@
       "Informational": 4,
       "Meta": 13,
       "Process": 3,
-      "Standards Track": 468
+      "Standards Track": 469
     },
     "category": {
       "Application": 144,
       "Bridge": 2,
-      "Core": 85,
+      "Core": 86,
       "Cryptography": 8,
       "Governance": 17,
       "Infrastructure": 124,
@@ -36,7 +36,7 @@
       "Security": 20
     },
     "architecture_assignment": {
-      "category-inference": 392,
+      "category-inference": 393,
       "domain-mapping": 45,
       "master-anchor": 51
     },
@@ -45,7 +45,7 @@
       "coordination": 19,
       "economic-production": 43,
       "execution": 153,
-      "hanzo": 92,
+      "hanzo": 93,
       "hanzo-os": 10,
       "intelligence": 16,
       "knowledge": 9
@@ -55,21 +55,21 @@
         "none": 3,
         "partial": 66,
         "shipped": 173,
-        "unassessed": 246
+        "unassessed": 247
       },
       "cpp": {
         "partial": 5,
         "shipped": 1,
-        "unassessed": 482
+        "unassessed": 483
       },
       "rust": {
         "none": 3,
-        "partial": 62,
+        "partial": 63,
         "shipped": 22,
         "unassessed": 401
       }
     },
-    "outstanding_review_hips": 488,
+    "outstanding_review_hips": 489,
     "targeted_review_issues": 46,
     "material_discrepancy_count": 15,
     "dangling_reference_ids": 14,
@@ -39035,7 +39035,7 @@
           "performance": true,
           "economics": false,
           "compatibility": false,
-          "testing": false,
+          "testing": true,
           "implementation": true,
           "documentation": false,
           "editorial": false,
@@ -39058,7 +39058,6 @@
           "reliability",
           "economics",
           "compatibility",
-          "testing",
           "documentation",
           "editorial",
           "licensing",
@@ -39490,6 +39489,84 @@
           "testing",
           "documentation",
           "editorial",
+          "licensing",
+          "governance"
+        ],
+        "terminology_candidates": [],
+        "issues": []
+      }
+    },
+    {
+      "hip": "HIP-1662",
+      "file": "HIPs/hip-1662-hanzo-36-benchmark-standard.md",
+      "title": "Hanzo 36-Benchmark Standard and Assembly Tax Protocol",
+      "status": "Draft",
+      "type": "Standards Track",
+      "category": "Core",
+      "architecture_layers": [
+        "hanzo"
+      ],
+      "architecture_assignment": "category-inference",
+      "architecture_confidence": "low",
+      "implementation": {
+        "go": "unassessed",
+        "cpp": "unassessed",
+        "rust": "partial"
+      },
+      "dependencies": [
+        "HIP-0311",
+        "HIP-1105",
+        "HIP-1521",
+        "HIP-1528",
+        "HIP-1656"
+      ],
+      "dependency_cycle": null,
+      "dangling_references": [],
+      "review": {
+        "status": "unassessed",
+        "applicability": "unassessed",
+        "section_candidates": {
+          "architecture": false,
+          "terminology": false,
+          "motivation": true,
+          "scope": false,
+          "ownership": false,
+          "dependencies": false,
+          "interfaces": true,
+          "semantics": false,
+          "state": false,
+          "events": false,
+          "identity": true,
+          "permissions": false,
+          "security": true,
+          "privacy": false,
+          "reliability": false,
+          "performance": true,
+          "economics": false,
+          "compatibility": false,
+          "testing": false,
+          "implementation": true,
+          "documentation": false,
+          "editorial": true,
+          "licensing": false,
+          "governance": false
+        },
+        "missing_section_candidates": [
+          "architecture",
+          "terminology",
+          "scope",
+          "ownership",
+          "dependencies",
+          "semantics",
+          "state",
+          "events",
+          "permissions",
+          "privacy",
+          "reliability",
+          "economics",
+          "compatibility",
+          "testing",
+          "documentation",
           "licensing",
           "governance"
         ],
