@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 173 | 66 | 3 | 247 |
-| C++ | 1 | 5 | 0 | 483 |
-| Rust | 22 | 63 | 3 | 401 |
+| Go | 173 | 66 | 3 | 248 |
+| C++ | 1 | 5 | 0 | 484 |
+| Rust | 22 | 64 | 3 | 401 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -535,6 +535,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1660](./HIPs/hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) | Sho (照) — Full-Duplex Sensory and Multimodal Percept... | Standards Track | Core | Draft | - | - | none |
 | [HIP-1661](./HIPs/hip-1661-sekai-predictive-and-generative-world-models.md) | Sekai (世界) — Predictive and Generative World Models ... | Standards Track | Core | Draft | - | - | partial |
 | [HIP-1662](./HIPs/hip-1662-hanzo-36-benchmark-standard.md) | Hanzo 36-Benchmark Standard and Assembly Tax Protocol | Standards Track | Core | Draft | - | - | partial |
+| [HIP-1663](./HIPs/hip-1663-words-of-the-software-factory.md) | Words of the Software Factory | Standards Track | Interface | Draft | - | - | partial |
 
 ## HIP Process
 
@@ -778,8 +779,8 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
 | [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 149 | Identity & Access Management Standard |
+| [HIP-0139](./HIPs/hip-0139-capability.md) | 141 | Capability |
 | [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 141 | The Hanzo Plugin Contract |
-| [HIP-0139](./HIPs/hip-0139-capability.md) | 140 | Capability |
 | [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 111 | Hanzo AI — Application Catalog and Launch Contract |
 | [HIP-1600](./HIPs/hip-1600-hanzo-professional-application-catalog.md) | 55 | Hanzo Professional Application Catalog & Native Rust/Go Foundation Standard |
 | [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 45 | Hanzo Service Conventions |
@@ -838,6 +839,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0068](./HIPs/hip-0068-ingress-standard.md) | 7 | Ingress Standard |
 | [HIP-1480](./HIPs/hip-1480-hanzo-governance-token-stack-ai-sai-si-xsi-vesi-and-k.md) | 7 | Hanzo Governance Token Stack - AI, sAI, SI, xSI, veSI and K |
 | [HIP-1498](./HIPs/hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md) | 7 | Zero-Raft Native hanzod Quasar HA and Hot-Swappable Bare-Metal hanzo-engine Supervision |
+| [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 7 | Unified MCP — one endpoint, and local servers that forward to it |
 | [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) | 7 | Git — Repository Hosting |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | 7 | Hanzo OS — Reproducible Native and Web Runtime |
@@ -848,7 +850,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 6 | Blockchain Node Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
 | [HIP-0136](./HIPs/hip-0136-one-secret-one-path.md) | 6 | One Secret, One Path |
-| [HIP-0300](./HIPs/hip-0300-unified-mcp.md) | 6 | Unified MCP — one endpoint, and local servers that forward to it |
 | [HIP-1400](./HIPs/hip-1400-os-conformance-and-specification-manifest.md) | 6 | Hanzo OS Conformance & Specification Manifest |
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-1520](./HIPs/hip-1520-witnessed-ml-engine-and-model-runtime.md) | 6 | Witnessed ML Engine and Five-Family Model Runtime Architecture (Zen 8, Kai, Jin, Sekai, Enso) |
