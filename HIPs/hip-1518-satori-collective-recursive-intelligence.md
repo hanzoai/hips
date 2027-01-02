@@ -54,6 +54,21 @@ Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md
 | **M4 — Longitudinal 20-Gen Autonomous RSI (`EvolutionBench`)** | — | **OPEN (not claimed)** | Multi-generation Mugen/Satori autonomous loops, drift bounds, and retention floors remain strictly open pending signed Science Ledger receipts. |
 | **M5 — Federated Collective Open-Network Assembly** | — | **OPEN (not claimed)** | Production Cloud `/v1/research/*`, `/v1/science`, `/v1/zoo/witness` multi-node open commons execution and all 12 Launch Gates (`G01..G12`) remain strictly open. |
 
+### Canonical Zen 8 Research Lanes and Unified Architecture Map
+
+Satori (`zen8-satori`, `hanzoai/satori`) operates as the validated recursive learning and continual adaptation lane inside the six-lane Zen 8 research architecture:
+
+| Codename | Japanese | Meaning | Responsibility | Factory Lane | Repository | Canonical HIP |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Koku** | 虚空 | Boundless space | Shared global KV, dual-subspace adapters & memory infrastructure | `zen8-koku` | `hanzoai/koku` | [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md) |
+| **Koan** | 公案 | Transformative inquiry | Block-diffusion parallel drafting & autoregressive verification | `zen8-koan` | `hanzoai/koan` | [HIP-1658](./hip-1658-koan-block-diffusion-drafting-and-verification.md) |
+| **Satori** | 悟り | Awakening | Validated recursive learning & continual adaptation | `zen8-satori` | `hanzoai/satori` | [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md) · [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) · `HIP-1518` |
+| **Hannya** | 般若 | Wisdom | Scientific & mathematical intelligence, continual learning & RLVR | `zen8-hannya` | `hanzoai/hannya` | [HIP-1659](./hip-1659-hannya-scientific-and-mathematical-intelligence.md) |
+| **Sho** | 照 | Illumination | Full-duplex sensory & multimodal perception (internal codename under **Jin**, not a standalone model family) | `zen8-sho` | `hanzoai/jin` (internal layer; historical `hanzoai/sho` preserved untouched) | [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md) · [HIP-1660](./hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) |
+| **Sekai** | 世界 | World | Predictive & generative world models & historical latent memory | `sekai-koku` | `hanzoai/sekai` | [HIP-1661](./hip-1661-sekai-predictive-and-generative-world-models.md) |
+
+Unified Architecture Map: **Sho** perceives (under **Jin**) · **Enso** routes (`hanzoai/enso`, [HIP-0510](./hip-0510-enso-learned-router.md)) · **HMEM** remembers ([HIP-1489](./hip-1489-programmable-memory-banks-hmem-and-marketplace.md), [HIP-1493](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md)) · **Jin** reasons (`hanzoai/jin`, [HIP-0003](./hip-0003-jin-multimodal-ai-architecture.md)) · **Hannya** specializes in scientific & mathematical intelligence (`hanzoai/hannya`, [HIP-1659](./hip-1659-hannya-scientific-and-mathematical-intelligence.md)) · **Kai** decides (`hanzoai/kai`, [HIP-1332](./hip-1332-kai-the-decision-model.md)) · **Koan** accelerates generation (`hanzoai/koan`, [HIP-1658](./hip-1658-koan-block-diffusion-drafting-and-verification.md)) · **Satori** learns (`hanzoai/satori`, [HIP-0369](./hip-0369-satori1-recursive-latent-architecture.md) / [HIP-1495](./hip-1495-satori-unified-cognitive-architecture-interface.md) / `HIP-1518`) · **Koku** provides shared global KV & memory infrastructure (`hanzoai/koku`, [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md)) · **Sekai** models the world (`hanzoai/sekai`, [HIP-1661](./hip-1661-sekai-predictive-and-generative-world-models.md)) · **Zen** unifies them ([HIP-1491](./hip-1491-zen8-neural-moe.md), [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)).
+
 ## Motivation
 
 Executing a collective mathematical and representational research program across human researchers, formal proof kernels, and autonomous ML agents requires a clean separation of concerns:
@@ -348,6 +363,11 @@ Public beta release requires all twelve fail-closed Launch Gates to pass with si
 - [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) — `proofs.hanzo.ai` Multi-Prover Verification Pipeline, Federated Witness Assembly, and Kai Epistemic Acceptance Boundary
 - [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) — Witnessed ML Engine and Five-Family Model Runtime Architecture (Zen 8, Kai, Jin, Sekai, Enso)
 - [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) — Hanzo Bench Verification Suites, Adversarial Residual Probes, and Satori Science Ledger Receipts
+- [HIP-1657](./hip-1657-koku-shared-global-kv-and-memory-infrastructure.md) — Koku (虚空): Shared Global KV Cache, Dual-Subspace Adapters, and Long-Context Memory Infrastructure
+- [HIP-1658](./hip-1658-koan-block-diffusion-drafting-and-verification.md) — Koan (公案): Block-Diffusion Parallel Drafting and Autoregressive Verification
+- [HIP-1659](./hip-1659-hannya-scientific-and-mathematical-intelligence.md) — Hannya (般若): Scientific and Mathematical Intelligence, Continual Learning, and Verifiable RLVR
+- [HIP-1660](./hip-1660-sho-full-duplex-multimodal-perception-for-jin.md) — Sho (照): Full-Duplex Sensory and Multimodal Perception Layer for Jin
+- [HIP-1661](./hip-1661-sekai-predictive-and-generative-world-models.md) — Sekai (世界): Predictive and Generative World Models with Historical Latent Memory
 - `ZIP-0903` — Zoo Open Mathematical Commons, Distributed Horn Research, and Federated Superintelligence Attribution (`https://zips.zoo.ngo`)
 - `ZIP-0904` — Conformal Geometric Algebra $Cl(4,1)$ and Hypergeometric CSG Semantic Lexicons (`https://zips.zoo.ngo`)
 - `ZIP-0905` — Cayley–Dickson Degeneracy Diagnostics and Off-Shell Witness Pullback Recovery (`https://zips.zoo.ngo`)
