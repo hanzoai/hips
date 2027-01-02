@@ -528,6 +528,7 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1653](./HIPs/hip-1653-hanzo-floor-plans.md) | Hanzo Floor Plans — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1654](./HIPs/hip-1654-hanzo-product-catalog.md) | Hanzo Product Catalog — Application Standard | Standards Track | Application | Draft | - | - | - |
 | [HIP-1655](./HIPs/hip-1655-hanzo-estimating.md) | Hanzo Estimating — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1656](./HIPs/hip-1656-project-seijaku-os2-browser2-benchmark.md) | Project Seijaku — Paired OS1/Browser1 vs. OS2/Browser2 Virtualization & Agentic Benchmark Standard | Standards Track | Infrastructure | Draft | - | - | - |
 
 ## HIP Process
 
