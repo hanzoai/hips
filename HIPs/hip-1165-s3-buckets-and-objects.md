@@ -234,7 +234,7 @@ is not logged: the URL is the capability.
 
 ### §8 Upstream
 
-It derives from `factory.hanzo.ai/hanzos3/go` v1.0.2 (Apache-2.0), the Hanzo S3
+It derives from `git.zt/hanzos3/go` v1.0.2 (Apache-2.0), the Hanzo S3
 client built on the MinIO Go client; the S3 request signing, the bucket and
 object calls and the presigner survive in HEAD, and the app adds the tenancy
 derivation, the gate and the route set rather than a fork of the client's

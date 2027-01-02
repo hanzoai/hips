@@ -96,7 +96,7 @@ row (`manifest/apps.go:366`) carries no stage.
 
 The capability derives from no forked, embedded or mirrored OSS project. Its
 one non-standard-library import beyond the app framework is
-`factory.hanzo.ai/hanzoai/account` v0.3.3 (MIT OR Apache-2.0), the billing-account
+`git.zt/hanzoai/account` v0.3.3 (MIT OR Apache-2.0), the billing-account
 rule as a library.
 
 ## Rationale

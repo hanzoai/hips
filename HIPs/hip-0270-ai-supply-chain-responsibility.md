@@ -4,7 +4,7 @@ title: AI Supply Chain Responsibility
 tags: [sustainability, supply-chain, ethics, governance]
 description: Framework for responsible sourcing of compute, hardware, and data for AI systems.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
+discussions-to: https://git.zt/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

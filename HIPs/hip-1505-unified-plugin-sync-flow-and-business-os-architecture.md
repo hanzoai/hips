@@ -200,7 +200,7 @@ SyncPlugin {
 ```
 
 1. **Tridirectional `Factory ⇆ GitHub ⇆ GitLab`:**
-   - `git`: Bidirectional ref synchronization upholding [HIP-1154](./hip-1154-sync-endpoint-reconciliation.md) — Hanzo Factory (`factory.hanzo.ai`) is canonical, and inbound mirrors MAY only fast-forward Factory refs (non-fast-forward writes fail closed with an auditable conflict).
+   - `git`: Bidirectional ref synchronization upholding [HIP-1154](./hip-1154-sync-endpoint-reconciliation.md) — Hanzo Factory (`git.zt`) is canonical, and inbound mirrors MAY only fast-forward Factory refs (non-fast-forward writes fail closed with an auditable conflict).
    - `collab`: Bidirectional issues, pull/merge requests, labels, and comments protected by content-hash link rows and `<!-- hanzo-sync:origin=... -->` markers.
    - `ci`: Commit and check status mirroring protected by one-hop `<ctx> [sync:<origin>]` context tagging.
 2. **Pluggable external & Business OS kinds:** Synchronizing Google Drive, Gmail, CRM, CMS, or SaaS databases registers a stateless `SyncPlugin` invoking external endpoints strictly through `/v1/plugins` with zero changes to `engine.go`.
@@ -263,7 +263,7 @@ Adding a native Business OS `app` requires zero hand-written CRUD endpoints or b
 Hanzo OS upgrades itself continuously through one closed, auditable Software Factory loop ([HIP-1472](./hip-1472-decentralized-intelligence-factory-and-poui.md), [HIP-1481](./hip-1481-factory-coordination-plane.md), [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)):
 
 ```text
-1. Commit to `factory.hanzo.ai` (canonical Hanzo Git; tridirectional `/v1/sync` mirrors GitHub/GitLab)
+1. Commit to `git.zt` (canonical Hanzo Git; tridirectional `/v1/sync` mirrors GitHub/GitLab)
         │
         ▼
 2. `hanzo-ci` on Ephemeral `hanzo-vm` Runners (`POST /v1/platform/runner`, BuildKit)

@@ -19,7 +19,7 @@ Hanzo Data Prep (`hanzo-apps/data-prep`) is application #44 of the Hanzo 99 Prof
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/data-prep.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/data-prep.git`
 - **Canonical Spec:** `HIP-1617` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Development and publishing
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

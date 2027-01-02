@@ -101,7 +101,7 @@ Additional platform backends (x86_64 `vm-linux` full §R9 cohort receipts, macOS
 The canonical microVM RuntimeClass is **`RuntimeClass/vm`** (`runtimeClassName: vm`,
 `handler: hanzo-vm`, node label `hanzo.ai/vm=true`), backed **exclusively by
 `hanzo-vm`** (`hanzoai/vm` **`v2.2.15`**) and the pure-Rust **`hanzo-container`**
-CRI (`https://git.hanzo.ai/hanzoai/vm` / `crates/hanzo-container`), which
+CRI (`https://git.zt/hanzoai/vm` / `crates/hanzo-container`), which
 replaces `containerd` and `runc` on qualified cluster nodes. Legacy
 `RuntimeClass/kvm` is retained strictly as a deprecated migration alias during
 node cutover; Kata Containers (`kata-clh`, `kata-fc`, `kata-qemu`),
@@ -299,7 +299,7 @@ separation from **Hanzo Kata** (Hanzo's agentic orchestration product):
 - **Node qualification selector**: `hanzo.ai/vm=true` paired on multi-tenant
   pools with the administrator-controlled
   `hanzo.ai.node-restriction.kubernetes.io/vm-isolated=true` label.
-- **Sole canonical implementation ([`hanzoai/vm`](https://git.hanzo.ai/hanzoai/vm) `v2.2.15`)**:
+- **Sole canonical implementation ([`hanzoai/vm`](https://git.zt/hanzoai/vm) `v2.2.15`)**:
   Pure-Rust **`hanzo-vm`** + **`hanzo-container`** CRI built on native platform
   hypervisors — **Linux KVM** (`vm-linux`, both x86_64 and arm64), **macOS
   Apple Virtualization.framework** (`vm-darwin`), and **Windows Hypervisor
@@ -1039,9 +1039,9 @@ tenant and accelerator nodes and audit the grant separately (HIP-0118 §8).
 - HIP-1165 — S3 conditional writes (A1)
 - HIP-1482 — Quasar writer authority, S3 HA, and canonical `kvm` retirement gate (§1, §3.4, §6.3)
 - HIP-1486 — Post-Quantum Transport, Quasar HA, ZapDB Storage, and Workload Security Standard (§4.4)
-- `https://git.hanzo.ai/hanzoai/vm` — **`hanzo-vm` (`v2.2.15`)** and pure-Rust **`crates/hanzo-container`** CRI, the sole canonical microVM runtime (`RuntimeClass/vm` -> `handler: hanzo-vm`, native Linux KVM / macOS / Windows WHPX, `ZAP1` fabric, SHA-384 measured boot, sealed checkpoints, SquashFS/EROFS + `overlayfs`, `io_uring` `virtio-blk`, `vm-store` WAL + fenced generations; zero Kata/`cloud-hypervisor`/`vm-ch`/`virtiofsd`/`runsc`/`containerd`/`runc`)
-- `https://git.hanzo.ai/hanzoai/kvm` — **[RETIRED / ARCHIVED]** transitional `hanzo-kvm` Kata fork superseded by `hanzo-container` in `hanzoai/vm`
-- `zap-proto.io/protobuf` (`https://git.hanzo.ai/zap-proto/protobuf`) & `zap-proto.io/pb2zap` (`https://git.hanzo.ai/zap-proto/pb2zap`) — canonical external protobuf/gRPC boundary adaptor and mechanical CLI conversion tool ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md))
+- `https://git.zt/hanzoai/vm` — **`hanzo-vm` (`v2.2.15`)** and pure-Rust **`crates/hanzo-container`** CRI, the sole canonical microVM runtime (`RuntimeClass/vm` -> `handler: hanzo-vm`, native Linux KVM / macOS / Windows WHPX, `ZAP1` fabric, SHA-384 measured boot, sealed checkpoints, SquashFS/EROFS + `overlayfs`, `io_uring` `virtio-blk`, `vm-store` WAL + fenced generations; zero Kata/`cloud-hypervisor`/`vm-ch`/`virtiofsd`/`runsc`/`containerd`/`runc`)
+- `https://git.zt/hanzoai/kvm` — **[RETIRED / ARCHIVED]** transitional `hanzo-kvm` Kata fork superseded by `hanzo-container` in `hanzoai/vm`
+- `zap-proto.io/protobuf` (`https://git.zt/zap-proto/protobuf`) & `zap-proto.io/pb2zap` (`https://git.zt/zap-proto/pb2zap`) — canonical external protobuf/gRPC boundary adaptor and mechanical CLI conversion tool ([HIP-0120](./hip-0120-zap-native-transport-and-grpc-elimination.md))
 - HIP-0134 — One Process, One Socket, One Identity
 - HIP-0139 — Capability
 - HIP-1172 — Compute: Machines You Rent or Link

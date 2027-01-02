@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Unified mailbox, threads, drafts, attachments and provider synchronization. Its candidate source foundations are [hanzoai/mail](https://factory.hanzo.ai/hanzoai/mail). Repository-level license indications: MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Unified mailbox, threads, drafts, attachments and provider synchronization. Its candidate source foundations are [hanzoai/mail](https://git.zt/hanzoai/mail). Repository-level license indications: MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

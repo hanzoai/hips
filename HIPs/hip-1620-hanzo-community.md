@@ -19,7 +19,7 @@ Hanzo Community (`hanzo-apps/community`) is application #50 of the Hanzo 99 Prof
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/community.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/community.git`
 - **Canonical Spec:** `HIP-1620` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Development and publishing
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

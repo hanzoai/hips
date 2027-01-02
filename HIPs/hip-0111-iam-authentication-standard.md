@@ -47,7 +47,7 @@ whose `issuer` is that host, and so does the copy served from `api.hanzo.ai`.
 
 The library is brand-agnostic. You select the brand by setting `serverUrl`; nothing else changes.
 
-**SDK**: [`@hanzo/iam`](https://factory.hanzo.ai/hanzoai/iam) (npm, v0.11.0+)
+**SDK**: [`@hanzo/iam`](https://git.zt/hanzoai/iam) (npm, v0.11.0+)
 **Source of truth for paths**: `@hanzo/iam` → `src/paths.ts` → `OIDC_PATHS`
 
 ## Motivation
@@ -400,7 +400,7 @@ is the test.
 7. [HIP-0136: One Secret, One Path](./hip-0136-one-secret-one-path.md) — where a client secret is addressed
 8. [HIP-0143: Egress — The Outbound Trust Boundary](./hip-0143-egress-outbound-trust-boundary.md) — the machine identity a caller presents in order to spend
 9. [HIP-0449: hanzo-login](./hip-0449-hanzo-login.md) — the ID portal that serves the sign-in pages (§6, §10)
-10. [`@hanzo/iam`](https://factory.hanzo.ai/hanzoai/iam) — the SDK; `src/paths.ts` is the canonical path source
+10. [`@hanzo/iam`](https://git.zt/hanzoai/iam) — the SDK; `src/paths.ts` is the canonical path source
 11. Standards this surface implements (the wire contract, in full):
    - [RFC 6749](https://datatracker.ietf.org/doc/html/rfc6749) OAuth 2.0 — authorize, token (authorization_code / refresh_token / client_credentials / password grants)
    - [RFC 7636](https://datatracker.ietf.org/doc/html/rfc7636) PKCE `S256`

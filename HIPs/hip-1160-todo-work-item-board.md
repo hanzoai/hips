@@ -44,7 +44,7 @@ as in RFC 2119.
 
 ### §1 Hanzo Factory is the store
 
-Hanzo Factory (`factory.hanzo.ai` / `git.hanzo.ai`) is the single source of truth for boards
+Hanzo Factory (`git.zt`) is the single source of truth for boards
 and issues: a task project is a repository, an issue is its issue, a board
 column is a label from the closed status set, a deadline is a milestone's due
 date (`apps/task/source.go`). Nothing here MAY mirror, cache-as-table, or
@@ -110,7 +110,7 @@ own log lines; no additional spans or metrics.
 It forks and embeds nothing. It is a client of the deployment's Hanzo Factory,
 speaking Factory's REST dialect, and the recipient of GitHub issues the
 integrations feeder mirrors in through the sink in §2. The per-tenant index
-rides `factory.hanzo.ai/hanzoai/sqlite` (MIT / Apache-2.0 dual).
+rides `git.zt/hanzoai/sqlite` (MIT / Apache-2.0 dual).
 
 ### §7 Stage
 

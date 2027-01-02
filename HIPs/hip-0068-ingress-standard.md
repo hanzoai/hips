@@ -21,7 +21,7 @@ Hanzo Ingress is a maintained fork of **Traefik v3.6**. It watches Kubernetes In
 
 This HIP is explicitly distinct from **HIP-44 (API Gateway)**, which is the application-level gateway handling authentication, rate limiting, and request transformation for `api.hanzo.ai`. Ingress operates one layer below: it routes `api.hanzo.ai` traffic to the API Gateway, `hanzo.ai` traffic to the marketing site, `platform.hanzo.ai` traffic to Dokploy, and so on. The API Gateway is one of many backends behind Ingress.
 
-**Repository**: [factory.hanzo.ai/hanzoai/ingress](https://factory.hanzo.ai/hanzoai/ingress)
+**Repository**: [git.zt/hanzoai/ingress](https://git.zt/hanzoai/ingress)
 **Entrypoints**: web (8080), websecure (8443), served by pods on a microVM class (HIP-1146 §R2) behind a Service. A listener on a node's own address (`hostNetwork`, `hostPort`) is a host feature, and exists only in a namespace a SuperAdmin approved with that permit (HIP-0118 §8).
 **Image**: digest-pinned `ghcr.io/hanzoai/ingress:<semver>@sha256:...` (see `hanzoai/universe` `releases/lockfile.yaml`; never `:latest` in production)
 **Providers**: File, KubernetesIngress, KubernetesCRD
@@ -676,7 +676,7 @@ Each layer has a single responsibility. Ingress does not authenticate requests. 
 7. HIP-44: API Gateway Standard
 8. [HIP-26: Identity & Access Management](./hip-0026-identity-access-management-standard.md)
 9. [HIP-132: One Telemetry Plane](./hip-0132-one-telemetry-plane.md)
-10. [Ingress Repository](https://factory.hanzo.ai/hanzoai/ingress)
+10. [Ingress Repository](https://git.zt/hanzoai/ingress)
 
 ## Copyright
 

@@ -40,7 +40,7 @@ as in RFC 2119.
 ### §1 Logic and storage are two artifacts
 
 The cap-table logic — validation, conversion math, round mechanics — lives in a
-self-contained bundle, `factory.hanzo.ai/hanzoai/captable` (v1.0.0 in `go.mod:140`),
+self-contained bundle, `git.zt/hanzoai/captable` (v1.0.0 in `go.mod:140`),
 executed by the reusable goja host (`apps/goja`, over `dop251/goja`, MIT). The
 Go host injects exactly three primitives — `__db`, `__newId`, `__now` — and
 gives each request one SQLite transaction (`apps/captable/captable.go:9-22`).

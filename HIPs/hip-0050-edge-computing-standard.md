@@ -18,13 +18,13 @@ requires: HIP-0019, HIP-0043
 
 This proposal defines Hanzo Edge, the on-device AI inference runtime for mobile, web, and embedded platforms. Edge is the lightweight counterpart to Hanzo Engine (HIP-0043): where Engine runs on cloud/datacenter GPUs, Edge runs on end-user hardware -- iPhones, Android phones, web browsers, and embedded ARM devices.
 
-Edge is built on the same Rust ML framework (Candle, [factory.hanzo.ai/hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml)) as Engine. Both share the same model format and quantization pipeline. A model quantized for Engine can be further compressed for Edge deployment. This shared foundation means a single model development workflow produces artifacts for both cloud and on-device inference.
+Edge is built on the same Rust ML framework (Candle, [git.zt/hanzoai/ml](https://git.zt/hanzoai/ml)) as Engine. Both share the same model format and quantization pipeline. A model quantized for Engine can be further compressed for Edge deployment. This shared foundation means a single model development workflow produces artifacts for both cloud and on-device inference.
 
 Edge is optimized for small Zen models: the `zen6-nano` tiers (0.8B, 2B, 4B, and 9B GGUF `Q4_K_M` / True Ternary `PTQ1_0` and MLX 4-bit builds, HIP-0904) and `zen7-mini` (`PTQ1_0` true ternary GGUF) at 4-bit or lower quantization. It provides streaming inference within fixed memory budgets, local MCP tool execution, and platform-native SDKs for Swift (iOS), Kotlin (Android), JavaScript/WASM (Web), and Rust (embedded).
 
-**Repository**: [factory.hanzo.ai/hanzoai/edge](https://factory.hanzo.ai/hanzoai/edge) (Rust, built on Engine + ML)
-**ML Framework**: [factory.hanzo.ai/hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml) (Candle, Rust)
-**Engine**: [factory.hanzo.ai/hanzoai/engine](https://factory.hanzo.ai/hanzoai/engine) (cloud counterpart)
+**Repository**: [git.zt/hanzoai/edge](https://git.zt/hanzoai/edge) (Rust, built on Engine + ML)
+**ML Framework**: [git.zt/hanzoai/ml](https://git.zt/hanzoai/ml) (Candle, Rust)
+**Engine**: [git.zt/hanzoai/engine](https://git.zt/hanzoai/engine) (cloud counterpart)
 **Target Models**: `zen6-nano` (0.8B, 2B, 4B, 9B), `zen7-mini` (`PTQ1_0`), `zen-embedding`, `zen-guard`
 **Binary**: `hanzo-edge`
 
@@ -214,9 +214,9 @@ Edge binaries are signed with Hanzo's code signing keys. Model weights are distr
 
 ## References
 
-1. [Hanzo Edge Repository](https://factory.hanzo.ai/hanzoai/edge)
+1. [Hanzo Edge Repository](https://git.zt/hanzoai/edge)
 2. [Hanzo Engine (HIP-0043)](./hip-0043-llm-inference-engine-standard.md)
-3. [Hanzo ML Framework (Candle)](https://factory.hanzo.ai/hanzoai/ml)
+3. [Hanzo ML Framework (Candle)](https://git.zt/hanzoai/ml)
 4. [Metal Performance Shaders](https://developer.apple.com/documentation/metalperformanceshaders)
 5. [Vulkan Compute](https://www.khronos.org/vulkan/)
 6. [WebGPU Specification](https://www.w3.org/TR/webgpu/)

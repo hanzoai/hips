@@ -19,7 +19,7 @@ Hanzo Payroll (`hanzo-apps/payroll`) is application #75 of the Hanzo 99 Professi
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/payroll.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/payroll.git`
 - **Canonical Spec:** `HIP-1636` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

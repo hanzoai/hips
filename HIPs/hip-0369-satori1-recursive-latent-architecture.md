@@ -132,7 +132,7 @@ Before any Satori-1 checkpoint may claim empirical parity or gain over Zen 7 or 
 - [HIP-1493: HMEM and .mem — Pure-PQ ML-DSA-65 Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0](./hip-1493-hmem-pq-provenance-quote-gate-and-mif.md)
 - [HIP-1494: Mugen — Bounded Multi-Timescale Evolution](./hip-1494-mugen-bounded-multi-timescale-evolution.md)
 - [HIP-1495: Satori — Unified Cognitive Architecture Interface](./hip-1495-satori-unified-cognitive-architecture-interface.md)
-- [Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) (note: retired untrained `zenlm/satori` Open-Sora video scaffold had zero weights released and is superseded by Satori-1)
+- [Zen LM on Hanzo Factory](https://git.zt/zenlm) (note: retired untrained `zenlm/satori` Open-Sora video scaffold had zero weights released and is superseded by Satori-1)
 
 ## Copyright
 

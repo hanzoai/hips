@@ -671,12 +671,12 @@ routing intelligence is a hosted service, because it could not be anything else.
 #### 3.0 Excluding Enso and Zen is a dependency drop, not an extraction
 
 Verified: **no scoring or selection algorithm is in this repo.** The router
-lives entirely in `factory.hanzo.ai/hanzoai/ai`. The git history proves it — the
+lives entirely in `git.zt/hanzoai/ai`. The git history proves it — the
 v1.801.140 release that shipped the allowlist and the dial (`db2e9284`) touches
 `go.mod` and `go.sum` and nothing else, three lines changed. Every Enso commit
 in this repo's history has that shape.
 
-Zen is the same: `factory.hanzo.ai/hanzoai/zen v1.4.4`, mounted through clean
+Zen is the same: `git.zt/hanzoai/zen v1.4.4`, mounted through clean
 interfaces (`zen.Config{Logger, Key, Tenant, Gate, Meter}`, `apps/zen.go:62`).
 `apps/zen.go` is billing and tenancy glue; the serving stack is elsewhere.
 
@@ -805,7 +805,7 @@ transfer.
 
 1. **The release gate — silent, and the worst of these.**
    `clients/platform/release.go:46` pins
-   `releaseRepoURL = "https://factory.hanzo.ai/hanzoai/cloud"`;
+   `releaseRepoURL = "https://git.zt/hanzoai/cloud"`;
    `clients/platform/push.go:107` gates every release on
    `sameRepo(releaseRepoURL, ev.CloneURL)`. There is **no `else` branch** on
    `if isReleasePush(ev)` in `buildFromPush` (`push.go:28`) — no log, no metric,
@@ -847,7 +847,7 @@ transfer.
    very tree, `cloud-wt`, is one). Deduplicated by gitdir: **12 distinct repos**
    require or replace `hanzoai/cloud` — `ai, vm, licensing, kms, commerce, o11y,
    mpc, visor, gateway, iam, ml, mcp` — and **8** reference `hanzoai/commerce`.
-   The OSS module keeps the path `factory.hanzo.ai/hanzoai/cloud`, so all 12 need **no
+   The OSS module keeps the path `git.zt/hanzoai/cloud`, so all 12 need **no
    edit**. That is the point of importing rather than forking. The private build
    takes a new path. Go modules stay v1.x.x; this is not a v2.
 
@@ -1218,9 +1218,9 @@ a follow-up.
 
 Stated here because it changes what this HIP is for.
 
-**The Enso router is already public.** `factory.hanzo.ai/hanzoai/ai` is a public
+**The Enso router is already public.** `git.zt/hanzoai/ai` is a public
 repository. As of this writing the following are readable without
-authentication at `factory.hanzo.ai/hanzoai/ai/raw/branch/main/`, all returning
+authentication at `git.zt/hanzoai/ai/raw/branch/main/`, all returning
 HTTP 200:
 
 ```

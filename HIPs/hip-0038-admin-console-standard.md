@@ -31,7 +31,7 @@ secret management (HIP-0027), and operator-grade access controls.
 
 The distinction between Console and Cloud is fundamental to Hanzo's architecture. Cloud (cloud.hanzo.ai) is the customer-facing product where teams manage their AI workloads. Console is the operator-facing product where Hanzo administrators manage the platform itself. This separation follows the control plane vs. management plane pattern established by cloud infrastructure providers.
 
-**Repository**: [factory.hanzo.ai/hanzoai/console](https://factory.hanzo.ai/hanzoai/console)
+**Repository**: [git.zt/hanzoai/console](https://git.zt/hanzoai/console)
 **Served**: the `hanzo-console` Sites release
 
 ## Hosts and convergence
@@ -500,7 +500,7 @@ Only users with OWNER or ADMIN role in at least one organization can access Cons
 
 ```bash
 # Clone repository
-git clone https://factory.hanzo.ai/hanzoai/console
+git clone https://git.zt/hanzoai/console
 cd console
 
 # Install dependencies
@@ -655,7 +655,7 @@ pnpm build:check
 2. [HIP-26: Identity & Access Management Standard](./hip-0026-identity-access-management-standard.md) - User/org CRUD, authentication, balances
 3. [HIP-0027: Secrets Management Standard](./hip-0027-secrets-management-standard.md) - secret resolution and rotation
 4. [Langfuse](https://github.com/langfuse/langfuse) - Open-source LLM engineering platform (upstream fork)
-5. [Hanzo Console Repository](https://factory.hanzo.ai/hanzoai/console)
+5. [Hanzo Console Repository](https://git.zt/hanzoai/console)
 6. [HIP-0115: Hanzo Frontend Delivery](./hip-0115-hanzo-frontend-delivery.md) - Canonical `hanzoai/spa` compiler and runtime
 7. [HIP-0504: Unified Cross-Platform Design System](./hip-0504-unified-design-system.md) - Shared `@hanzo/gui` + `@hanzo/ui` + `Zen Mono` design system
 8. [HIP-0144: Where State Lives](./hip-0144-where-state-lives.md) - the tier this console is a tenant of

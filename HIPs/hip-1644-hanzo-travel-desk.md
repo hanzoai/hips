@@ -19,7 +19,7 @@ Hanzo Travel Desk (`hanzo-apps/travel-desk`) is application #88 of the Hanzo 99 
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/travel-desk.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/travel-desk.git`
 - **Canonical Spec:** `HIP-1644` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

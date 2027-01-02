@@ -19,7 +19,7 @@ Hanzo Git Client (`hanzo-apps/git-client`) is application #40 of the Hanzo 99 Pr
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/git-client.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/git-client.git`
 - **Canonical Spec:** `HIP-1615` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Development and publishing
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

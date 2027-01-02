@@ -134,15 +134,15 @@ and `zen6-coder` are not in it: they are private, or gone. A served id may also 
 
 #### §4.1 Generations
 
-[Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) hosts the source and research archive, co-developed by **Zoo Labs Foundation Inc.** (501(c)(3)) in partnership with **Hanzo AI, Inc.** (San Francisco). Every canonical generation from **Zen 1** through **Zen 8** is **100% Pure Apache-2.0**: **Zen 1–5** are retired/archival Apache-2.0 generations, **Zen 6–7** are active 2026 Apache-2.0 releases, and **Zen 8** is our Apache-2.0 continual-learning research horizon built on the Zen 7 (`Qwen 4`) backbone.
+[Zen LM on Hanzo Factory](https://git.zt/zenlm) hosts the source and research archive, co-developed by **Zoo Labs Foundation Inc.** (501(c)(3)) in partnership with **Hanzo AI, Inc.** (San Francisco). Every canonical generation from **Zen 1** through **Zen 8** is **100% Pure Apache-2.0**: **Zen 1–5** are retired/archival Apache-2.0 generations, **Zen 6–7** are active 2026 Apache-2.0 releases, and **Zen 8** is our Apache-2.0 continual-learning research horizon built on the Zen 7 (`Qwen 4`) backbone.
 
 | Generation | Upstream Foundation | Zen LM Release | License | Intelligence Paradigm | Intermediate Releases | Status | Served SKUs / Open Weights (`zenlm/…`) |
 |:--|:--|:--|:--|:--|:--|:--|:--|
 | **Zen 1** | **Qwen 2** (`Qwen2-7B-Instruct`, Jun 2024) | **Sep 2025** (`zooai/{nano,eco,coder}-1` `2025-09-12`; `zenlm/zen` `2025-09-24`; archival `Dec 2026`) | **Apache-2.0** | **Language & Knowledge** (Multilingual, MoE, 128K ctx) | `Zen 1.0` (Qwen 2) | Retired / Archival | `zen1` archive (`zenlm/zen1`) |
 | **Zen 2** | **Qwen 2.5** (`Qwen2.5-7B-Instruct`, Sep 2024) | **Nov 2025** (`zen-vl-*` `2025-11-04`; `zen-world`/`musician` `2025-11-13`; archival `Dec 2026`) | **Apache-2.0** | **Specialization** (Coding, mathematics & reasoning) | `Zen 2.0` (Qwen 2.5), `Zen 2.1` (Coder), `Zen 2.2` (Math), `Zen 2.5` (QwQ-32B) | Retired / Archival | `zen2` archive (`zenlm/zen2`) |
 | **Zen 3** | **Qwen 3** (`Qwen3-8B`, Apr 2025) | **Feb 2026** (`zen3-{nano,omni,vl,guard}` `2026-02-24`; `asr`/`tts` `2026-05-30`; `image` `2026-06-16`) | **Apache-2.0** | **Reasoning** (Hybrid thinking, reasoning & sparse MoE) | `Zen 3.0` (Qwen 3), `Zen 3.1` (2507), `Zen 3.2` (Coder), `Zen 3 Omni` / `VL` | Retired / Archival | SKUs: `zen3-image`, `zen3-tts`; weights: `zen3-asr*`, `zen3-guard`, `zen3-image*`, `zen3-nano`, `zen3-omni`, `zen3-tts*`, `zen3-vl` |
-| **Zen 4** | **Qwen 3-Next** (`Qwen3-Next-80B-A3B`, Sep 2025) | **Feb 2026** (`factory.hanzo.ai/zenlm/zen4*` `2026-02-10`) | **Apache-2.0** | **Efficiency** (Hybrid attention, Gated DeltaNet & ultra-sparse MoE) | `Zen 4.0` (Qwen 3-Next), `Zen 4.1` (Coder-Next) | Retired / Archival | `zen4` archive (`zenlm/zen4`) |
-| **Zen 5** | **Qwen 3.5** (`Qwen3.5-9B`, Feb 2026) | **Mar–May 2026** (`factory.hanzo.ai/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | **Apache-2.0** | **Multimodality** (Native vision/audio & edge) | `Zen 5.0` (Qwen 3.5) | Retired / Archival | Weights: `zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` |
+| **Zen 4** | **Qwen 3-Next** (`Qwen3-Next-80B-A3B`, Sep 2025) | **Feb 2026** (`git.zt/zenlm/zen4*` `2026-02-10`) | **Apache-2.0** | **Efficiency** (Hybrid attention, Gated DeltaNet & ultra-sparse MoE) | `Zen 4.0` (Qwen 3-Next), `Zen 4.1` (Coder-Next) | Retired / Archival | `zen4` archive (`zenlm/zen4`) |
+| **Zen 5** | **Qwen 3.5** (`Qwen3.5-9B`, Feb 2026) | **Mar–May 2026** (`git.zt/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | **Apache-2.0** | **Multimodality** (Native vision/audio & edge) | `Zen 5.0` (Qwen 3.5) | Retired / Archival | Weights: `zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` |
 | **Zen 6** | **Qwen 3.6 → 3.8** (`Qwen3.6-35B-A3B` → `Qwen3.8-27B` + True Ternary `PTQ1_0` QAT, May–Aug 2026; `6.0` harmonized w/ `zen5.8`, `6.1`) | **Sep–Nov 2026** (`zen6` `2026-09-21`; `zen6-nano-*`/`mlx` `2026-11-11`–`15`) | **Apache-2.0** | **Agency** (Native multimodality, autonomous agents & True Ternary `PTQ1_0` QAT) | `Zen 6.0` (Qwen 3.6; harmonized w/ historical `zen5.8`), `Zen 6.1` (Qwen 3.8) | **Active 2026** | SKUs: `zen6`, `zen6-coder`, `zen6-max`; weights: `zen6`, `zen6-gguf`, `zen6-mlx`, `zen6-nano*` (HIP-0904; Flash aliases retired) |
 | **Zen 7** | **Qwen 4** (`Qwen4-35B-A3B`, Dec 2026) | **Dec 2026** (`zen7-35b-a3b-*` `2026-12-07`–`19`) | **Apache-2.0** | **Memory & neural editing** (Per-layer N-gram embeddings, efficient MoE, native 1M ctx, 19-tool MCP) | `Zen 7.0` (strictly Qwen 4) | **Active 2026 Flagship** | SKUs: `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber` (waitlist); weights: `zen7-35b-a3b` (BF16) + `NVFP4`, `MLX 4-bit`, `GGUF` (`Q4_K_M`/`Q8_0`), `zen7-mini-35b-a3b-GGUF` (True Ternary `PTQ1_0`), `zen7-coder-*`, `zen7-cyber-*` |
 | **Zen 8** | **Zen 7 (`Qwen 4`) backbone + Hanzo continual-learning & recursive architecture** | **Dec 2026** open research (`hanzoai/zen8`) | **Apache-2.0** | **Continual learning & recursive self-improvement** (Unlimited QSA + Titans TTT + DeltaProduct + Shortcut MoE) | Research Preview ([HIP-1491](./hip-1491-zen8-neural-moe.md)) | **Research** | Planned open release through Zen LM and Zoo Labs Foundation |
@@ -207,7 +207,7 @@ chat.
 
 #### §4.4 Catalog
 
-`@zenlm/models` 1.0.4 (published 2026-08-15; `factory.hanzo.ai/zenlm/models` has moved on to
+`@zenlm/models` 1.0.4 (published 2026-08-15; `git.zt/zenlm/models` has moved on to
 `0467fd2`) calls itself the single source of truth for Zen model definitions. It covers the zen3
 and zen5 generations and the unversioned lines. It has no zen5.8, zen6 or zen7, so it is behind
 §4.1.
@@ -272,7 +272,7 @@ Zen's generative reasoning model candidates MAY use HIP-1401/1403 for architectu
 - HIP-0510 Enso router; HIP-0511 model families; HIP-0904 Zen6; HIP-1211 model API; HIP-1332 Kai.
 - Zen7 weights: https://huggingface.co/zenlm/zen7-35b-a3b
 - Weights: https://huggingface.co/zenlm
-- Catalog: https://factory.hanzo.ai/zenlm/models (`@zenlm/models` 1.0.4)
+- Catalog: https://git.zt/zenlm/models (`@zenlm/models` 1.0.4)
 - [HIP-1491](./hip-1491-zen8-neural-moe.md) — Zen 8 Neural Mixture of Experts
 - [Zen 7: Open-Weight 35B-A3B Mixture-of-Experts with Configurable Recurrent Depth, Ternary/NVFP4 Quantization, and Dense-Only Alignment](https://papers.hanzo.ai/pdfs/zen7.pdf) (2026-12-15, Hanzo Research Paper)
 - [Zen 6: Hybrid Attention-State-Space Architecture, Nano Edge Inference, and Cyber Specialization](https://papers.hanzo.ai/pdfs/zen6.pdf) (2026-11-20, Hanzo Research Paper)

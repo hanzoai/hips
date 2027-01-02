@@ -124,7 +124,7 @@ and errors are value-free. Stage `ga`: secrets are identity-plane core.
 
 ### §6 Upstream
 
-It embeds `factory.hanzo.ai/luxdao/kms` v1.12.22 (Lux Ecosystem License 1.2): the
+It embeds `git.zt/luxdao/kms` v1.12.22 (Lux Ecosystem License 1.2): the
 secret store and client primitives survive in HEAD as the library face behind
 both the in-process client and the REST surface. HIP-0027 describes the earlier
 standalone deployment of the same lineage; this HIP specifies the embedded

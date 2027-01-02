@@ -19,7 +19,7 @@ Hanzo Proofing (`hanzo-apps/proofing`) is application #27 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/proofing.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/proofing.git`
 - **Canonical Spec:** `HIP-1609` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

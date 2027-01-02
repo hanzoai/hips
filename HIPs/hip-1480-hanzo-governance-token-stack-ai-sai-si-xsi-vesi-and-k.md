@@ -173,7 +173,7 @@ None. HIP-1479 named a generic governance parameters contract; this HIP names it
 
 ## Reference Implementation
 
-`factory.hanzo.ai/luxdao/standard` (`contracts/governance`, `contracts/staking`, `contracts/liquid`, `contracts/treasury`, `contracts/ai/governance`, `contracts/ai/mining`). Lux LP-3002, LP-3062 and LP-3063.
+`git.zt/luxdao/standard` (`contracts/governance`, `contracts/staking`, `contracts/liquid`, `contracts/treasury`, `contracts/ai/governance`, `contracts/ai/mining`). Lux LP-3002, LP-3062 and LP-3063.
 
 ## Copyright
 

@@ -4,7 +4,7 @@ title: AI Transparency & Explainability
 tags: [ai-ethics, transparency, explainability, governance]
 description: Framework for ensuring transparency and explainability of Hanzo AI systems.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
+discussions-to: https://git.zt/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

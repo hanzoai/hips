@@ -370,14 +370,14 @@ follows the phases below.
 - HIP-0405 — S3 CRD (the `hanzoai/s3` workload behind the `s3://`
   sink this pipeline writes to in production)
 - Reference implementations:
-  - `~/work/hanzo/ha` (SHIPPED) — `factory.hanzo.ai/hanzoai/ha`, HRW single-writer
+  - `~/work/hanzo/ha` (SHIPPED) — `git.zt/hanzoai/ha`, HRW single-writer
     election (`Owner`/`IsOwner`/`Replicas`/`Member`) + the `Membership` seam
     and `Static`. Pure Go, stdlib only; election with no storage dependency.
   - `~/work/hanzo/vfs/replica` (SHIPPED) — the `Replicator` (`replica.go`),
     the real `SQLiteDB` snapshot/restore + `SnapshotFile`/`RestoreFile`
     adoption primitives (`sqlite.go`), and `BackendStore` over a `vfs`
     backend (`store.go`). Replication only; election lives in `hanzoai/ha`.
-  - `~/work/hanzo/replicate` — `factory.hanzo.ai/hanzoai/replicate`, the
+  - `~/work/hanzo/replicate` — `git.zt/hanzoai/replicate`, the
     Litestream fork: streaming WAL → immutable LTX → object store, files
     stored as age-encrypted `.zap.age`; the canonical replication
     transport.

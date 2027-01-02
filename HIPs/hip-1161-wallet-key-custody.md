@@ -104,10 +104,10 @@ best-effort (`apps/wallet/wallets.go:839-855`).
 
 ### §6 Upstream
 
-`factory.hanzo.ai/luxdao/kms` v1.12.22 and `factory.hanzo.ai/luxdao/crypto` v1.20.5 (both
+`git.zt/luxdao/kms` v1.12.22 and `git.zt/luxdao/crypto` v1.20.5 (both
 Lux Ecosystem License 1.2) are embedded — envelope custody and
 secp256k1/Keccak respectively. `luxdao/mpc` is a deployed service spoken to
-over HTTP, not a dependency. Persistence is `factory.hanzo.ai/hanzoai/sqlite`
+over HTTP, not a dependency. Persistence is `git.zt/hanzoai/sqlite`
 (MIT / Apache-2.0 dual).
 
 ### §7 Stage

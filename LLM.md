@@ -3,7 +3,7 @@
 Hanzo Improvement Proposals: the specs in `HIPs/`, indexed by `README.md`, and
 the site at https://hips.hanzo.ai built from `docs/`.
 
-Link Zen source through https://factory.hanzo.ai/zenlm and the model guide through https://docs.hanzo.ai/docs/models/zen.
+Link Zen source through https://git.zt/zenlm and the model guide through https://docs.hanzo.ai/docs/models/zen.
 HIP-0039 and HIP-0511 cover the Zen 1 through Zen 8 lineage and access. HIP-1491
 defines Zen 8 Neural MoE, the infinite stream and the tests for recall after
 eviction. HIP-0369 specifies Satori-1 (Recursive Latent Architecture) over
@@ -11,7 +11,7 @@ Zen 8 Neural MoE. HIP-1488 governs consent and persistence across memory lifetim
 
 ## How this ships
 
-    push  ->  git@git.hanzo.zt:hanzoai/hips.git (https://factory.hanzo.ai/hanzoai/hips)   main
+    push  ->  git@git.zt:hanzoai/hips.git (https://git.zt/hanzoai/hips)   main
       ->  .hanzo/workflows/ci.yml       the lint, on every push
       ->  .hanzo/workflows/deploy.yml   builds docs/out, publishes it
       ->  api.hanzo.ai/v1/projects/hips/deploy   the Sites plane
@@ -19,7 +19,7 @@ Zen 8 Neural MoE. HIP-1488 governs consent and persistence across memory lifetim
 
 Both workflows run on **Hanzo Factory Actions** (`.hanzo/workflows/`), with
 on-demand runners provisioned per push on the canonical `hanzoai-linux-amd64`
-runner pool. Zero-Trust Git (`git@git.hanzo.zt:hanzoai/hips.git`) is the sole
+runner pool. Zero-Trust Git (`git@git.zt:hanzoai/hips.git`) is the sole
 canonical remote.
 
 Check a publish by reading the page, not the run: `curl -s

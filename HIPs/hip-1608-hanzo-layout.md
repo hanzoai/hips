@@ -19,7 +19,7 @@ Hanzo Layout (`hanzo-apps/layout`) is application #24 of the Hanzo 99 Profession
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/layout.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/layout.git`
 - **Canonical Spec:** `HIP-1608` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

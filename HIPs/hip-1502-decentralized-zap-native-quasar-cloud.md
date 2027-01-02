@@ -55,10 +55,10 @@ Effective December 25, 2026, all four seams below and the full decentralized ZAP
 | [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md), [HIP-1475](./hip-1475-opt-in-compute-sharing.md) | Hanzo Mesh placement, mobile app-store compliance, default-off compute sharing, and the 4 explicit pools (`open-research`, `open-source`, `free-network`, `idle-resale`) |
 | [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | A-chain attestation (`lux/poai/record/v2`), strict-PQ warp envelopes, and `0x0300000000000000000000000000000000000000` precompile |
 | [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Two consensus domains (Local Quasar HA `:9999` / UDS vs. Hanzo L1 `36963`), monotonic fencing epochs, canonical `FIPS 204 ML-DSA-65` receipt (`hanzo-receipt-v1`), durable binary outbox, sign-off invariants, equal-footing operator rule |
-| Lux `LP-0200` / `LP-0270` (<https://git.hanzo.ai/luxdao/lps>) | Quasar BFT consensus and post-quantum `QuasarCert` finality |
-| Lux `LP-0510` (<https://git.hanzo.ai/luxdao/lps>) | Stateless light client header chain and Merkle proof verification |
-| Lux `LP-1050` (<https://git.hanzo.ai/luxdao/lps>) | Post-quantum EVM `0x50` transaction lane and `pqOnlyTimestamp` enforcement |
-| Lux `LP-5610`, `LP-5624`, `LP-5626` (<https://git.hanzo.ai/luxdao/lps>) | Confidential compute baseline, hardware attestation verification, `CompositeAttestation.Root()`, and `ConfidentialIOLevel` |
+| Lux `LP-0200` / `LP-0270` (<https://git.zt/luxdao/lps>) | Quasar BFT consensus and post-quantum `QuasarCert` finality |
+| Lux `LP-0510` (<https://git.zt/luxdao/lps>) | Stateless light client header chain and Merkle proof verification |
+| Lux `LP-1050` (<https://git.zt/luxdao/lps>) | Post-quantum EVM `0x50` transaction lane and `pqOnlyTimestamp` enforcement |
+| Lux `LP-5610`, `LP-5624`, `LP-5626` (<https://git.zt/luxdao/lps>) | Confidential compute baseline, hardware attestation verification, `CompositeAttestation.Root()`, and `ConfidentialIOLevel` |
 
 ### 2. Seam 1: Typed `zip` ZAP Op → On-Chain Execution & Receipt ABI
 
@@ -130,7 +130,7 @@ Closed epochs from O11y (`EpochCommitment`, [HIP-1482](./hip-1482-quasar-infrast
 
 #### 3.3 `lux/standard` Settlement, Staking, and Public-Goods Vault Contracts (`WAI`)
 
-On-chain commercial clearing, operator bonding, and OSS public-goods funding execute through three canonical `lux/standard` (<https://git.hanzo.ai/luxdao/standard>) contracts denominated in **`WAI`** (Wrapped `$AI`):
+On-chain commercial clearing, operator bonding, and OSS public-goods funding execute through three canonical `lux/standard` (<https://git.zt/luxdao/standard>) contracts denominated in **`WAI`** (Wrapped `$AI`):
 
 | Contract | Normative Role & Invariant |
 |---|---|
@@ -263,9 +263,9 @@ An implementation conforms to HIP-1502 when it passes all six deterministic gate
 - [HIP-1491: Zen 8 Neural MoE](./hip-1491-zen8-neural-moe.md)
 - [HIP-1501: Unified Binary ZAP Engine with `/v1/zap`, `/v1/ws`, `/v1/sse`, `/v1/graphql`, and `/v1/mcp` Adapters](./hip-1501-unified-binary-zap-transport-and-event-bus.md)
 - [HIP-1504: Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified `ReceiptEnvelopeV1`, Universal `hanzod` Roles, and Qualification Matrix](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)
-- Lux Proposals (<https://git.hanzo.ai/luxdao/lps>): `LP-0200`, `LP-0270`, `LP-0510`, `LP-1050`, `LP-5610`, `LP-5624`, `LP-5626`
-- Lux Standard Contracts (<https://git.hanzo.ai/luxdao/standard>): `AISettle`, `MinerStakeRegistry`, `AIVault`, `Karma.sol`, `SafeMLDSASigner`, `WAI`
-- Hanzo Cloud (<https://git.hanzo.ai/hanzoai/cloud>), Hanzo Node (`hanzod` / `hanzod_ffi`, <https://git.hanzo.ai/hanzoai/node>), Hanzo Explorer (<https://git.hanzo.ai/hanzoai/explorer>)
+- Lux Proposals (<https://git.zt/luxdao/lps>): `LP-0200`, `LP-0270`, `LP-0510`, `LP-1050`, `LP-5610`, `LP-5624`, `LP-5626`
+- Lux Standard Contracts (<https://git.zt/luxdao/standard>): `AISettle`, `MinerStakeRegistry`, `AIVault`, `Karma.sol`, `SafeMLDSASigner`, `WAI`
+- Hanzo Cloud (<https://git.zt/hanzoai/cloud>), Hanzo Node (`hanzod` / `hanzod_ffi`, <https://git.zt/hanzoai/node>), Hanzo Explorer (<https://git.zt/hanzoai/explorer>)
 
 ## Copyright
 

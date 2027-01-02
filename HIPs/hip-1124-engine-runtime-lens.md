@@ -16,7 +16,7 @@ requires: HIP-0026, HIP-0106, HIP-0139
 ## Abstract
 
 `/v1/engine` reports what the serving runtime behind Hanzo's models has loaded
-and the hardware under it. The product is `factory.hanzo.ai/hanzoai/engine` — the
+and the hardware under it. The product is `git.zt/hanzoai/engine` — the
 Rust inference engine — and the cloud subsystem at `apps/engine` reimplements
 none of it: every operation is a typed passthrough to the engine deployment's
 own management plane over an HTTP call (`apps/engine/engine.go:9-16`). This HIP
@@ -90,7 +90,7 @@ engine is `ga` — its manifest row declares no stage, and absent means `ga`.
 
 ### §7 Upstream
 
-The product this plane fronts is `factory.hanzo.ai/hanzoai/engine`, a Hanzo
+The product this plane fronts is `git.zt/hanzoai/engine`, a Hanzo
 repository; the cloud subsystem imports no third-party code for it and derives
 from none.
 

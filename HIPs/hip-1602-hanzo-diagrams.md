@@ -19,7 +19,7 @@ Hanzo Diagrams (`hanzo-apps/diagrams`) is application #12 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/diagrams.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/diagrams.git`
 - **Canonical Spec:** `HIP-1602` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Workspace and collaboration
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

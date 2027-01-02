@@ -19,7 +19,7 @@ Hanzo Test Plans (`hanzo-apps/test-plans`) is application #95 of the Hanzo 99 Pr
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/test-plans.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/test-plans.git`
 - **Canonical Spec:** `HIP-1651` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

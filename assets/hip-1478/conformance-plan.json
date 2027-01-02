@@ -28,7 +28,7 @@
         "Gate",
         "Comparison"
       ],
-      "source_url": "https://factory.hanzo.ai/hanzoai/hips/blob/main/HIPs/hip-1334-research-unified-runtime.md",
+      "source_url": "https://git.zt/hanzoai/hips/blob/main/HIPs/hip-1334-research-unified-runtime.md",
       "inspected_blob_sha": "c06f65054370af3841b9ba6f56842d898ce2f47e"
     },
     {
@@ -44,7 +44,7 @@
     "observations": [
       {
         "component": "CLI",
-        "pull_request": "https://factory.hanzo.ai/hanzoai/cli/pull/176",
+        "pull_request": "https://git.zt/hanzoai/cli/pull/176",
         "commit_prefix": "9e2dc73",
         "reported_schema_identifier": "hanzo.open_science.receipt.v1",
         "observed_groups": [

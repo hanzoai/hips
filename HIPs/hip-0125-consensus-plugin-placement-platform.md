@@ -51,7 +51,7 @@ coupled fleet — applied to the Hanzo plugin runtime.
 
 This section governs all deployment profiles and supersedes conflicting historical examples below. Implementation remains partial.
 
-- **Lux Consensus** (`factory.hanzo.ai/luxdao/consensus`) provides the Quasar consensus algorithms (`factory.hanzo.ai/luxdao/consensus/protocol/quasar`).
+- **Lux Consensus** (`git.zt/luxdao/consensus`) provides the Quasar consensus algorithms (`git.zt/luxdao/consensus/protocol/quasar`).
 - **Hanzo HA** (`hanzoai/ha`) is the canonical infrastructure coordination framework and single coordination authority securing the entire cloud, network/ingress, data planes, and blockchain chains: membership, topology, placement, atomic ownership transitions, writer leases, monotonic fencing epochs and ordered operational decisions. It is backed by Lux Consensus (Quasar algorithms); it is not a new consensus algorithm. Rendezvous (HRW) hashing in `hanzoai/ha` provides placement preferences only; Quasar/Kine coordination provides fenced writer ownership.
 - **Kine** (`hanzoai/kine`) is retained as the Kubernetes etcd-compatible adapter to that Quasar coordination substrate, preserving existing Kine endpoints, persisted logs and deployment compatibility.
 - **Universe** (`hanzoai/universe`) defines desired state; Hanzo CI produces verified artifacts, Hanzo CD reconciles Git to resource specifications, and **Operator** (`hanzoai/operator`) owns lifecycle reconciliation, promotion and repair. Lux Consensus via **Hanzo HA** (`hanzoai/ha`) secures this shared lifecycle across cloud services, network/ingress, data planes, and blockchain validator networks without conflating infrastructure coordination with chain-level block consensus.
@@ -227,7 +227,7 @@ many* faulty voters are survived; the second is *what* signs the result.
 
 ### What Quasar provides — and what it does not
 
-Grounded in the actual `factory.hanzo.ai/luxdao/consensus/protocol/quasar` package:
+Grounded in the actual `git.zt/luxdao/consensus/protocol/quasar` package:
 
 **Provides:**
 
@@ -264,13 +264,13 @@ this HIP defines it.
 **Dependency prerequisite (external, not yet satisfied).** The strict-PQ
 path does **not** build from published module tags today, and this HIP does
 not pretend otherwise. The RoundSigner primitive the adapter consumes **is**
-published — `factory.hanzo.ai/luxdao/pulsar/ref/go/pkg/pulsar` in `luxdao/pulsar`
+published — `git.zt/luxdao/pulsar/ref/go/pkg/pulsar` in `luxdao/pulsar`
 **v1.1.5** (build-proven since v1.1.3). The gap is **consensus-side**: the
 cert-profile sub-package `protocol/quasar/pulsar` (the `PulsarRoundSigner`
 adapter itself) is **unpublished** — it appears in **0 of 268**
 `luxdao/consensus` release tags and lives only on the dev branch
 `feat/quasar-pulsar-profile` (@`009ad013`), where it is wired via a `replace
-factory.hanzo.ai/luxdao/pulsar => ../luxdao/pulsar` that **Go ignores for downstream
+git.zt/luxdao/pulsar => ../luxdao/pulsar` that **Go ignores for downstream
 consumers**. So a `cloud` importing any published `consensus` tag cannot
 import `protocol/quasar/pulsar` at all. The base `protocol/quasar` engine
 (`NewEngine`/`Submit`/`Finalized`/…) is already published; only the
@@ -650,15 +650,15 @@ Where the design chose one path, and why:
   452), `hanzoai/kms/lease.go` (interim `writerLease`), `hanzoai/kms/embed.go`
   (ZAP server), `hanzoai/cloud/build.go` (`Register`, line 351),
   `hanzoai/cloud/serve.go` (`IdentityMiddleware`, line 97),
-  `factory.hanzo.ai/luxdao/consensus/protocol/quasar`
+  `git.zt/luxdao/consensus/protocol/quasar`
   (`NewEngine`/`Submit`/`Finalized`/`IsFinalized`/`SetProfile`, `engine.go:59`;
   `Certifier`/`demandsTriple` strict-PQ gate; `pulsar/round_signer.go`
   `PulsarRoundSigner` — `Round1`/`Round2`/`Finalize` — importing
-  `factory.hanzo.ai/luxdao/pulsar/ref/go/pkg/pulsar` RoundSigner), `luxdao/validators`
+  `git.zt/luxdao/pulsar/ref/go/pkg/pulsar` RoundSigner), `luxdao/validators`
   Manager
 - Quasar + Pulsar (post-quantum BFT ordering + threshold certification): the
-  control plane's consensus engine (`factory.hanzo.ai/luxdao/consensus/protocol/quasar`)
-  and its strict-PQ threshold signer (`factory.hanzo.ai/luxdao/pulsar`, Pulsar
+  control plane's consensus engine (`git.zt/luxdao/consensus/protocol/quasar`)
+  and its strict-PQ threshold signer (`git.zt/luxdao/pulsar`, Pulsar
   threshold ML-DSA + Corona Ring-LWE threshold). **Dependency prerequisite
   (unmet):** the RoundSigner primitive is published (`luxdao/pulsar v1.1.5`),
   but the consensus cert-profile package `protocol/quasar/pulsar` is

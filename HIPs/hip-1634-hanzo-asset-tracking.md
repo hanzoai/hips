@@ -19,7 +19,7 @@ Hanzo Asset Tracking (`hanzo-apps/asset-tracking`) is application #72 of the Han
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/asset-tracking.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/asset-tracking.git`
 - **Canonical Spec:** `HIP-1634` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

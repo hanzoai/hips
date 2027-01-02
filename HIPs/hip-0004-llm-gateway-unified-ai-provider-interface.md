@@ -17,7 +17,7 @@ requires: HIP-0001
 
 This proposal defines the LLM Gateway specification, Hanzo's unified proxy for 100+ LLM providers with OpenAI-compatible API, intelligent routing, cost optimization, and enterprise features. The gateway serves as the central infrastructure for all AI operations in the Hanzo ecosystem.
 
-**Repository**: [factory.hanzo.ai/hanzoai/gateway](https://factory.hanzo.ai/hanzoai/gateway) (historically `hanzoai/llm`)
+**Repository**: [git.zt/hanzoai/gateway](https://git.zt/hanzoai/gateway) (historically `hanzoai/llm`)
 **Port**: 4000
 **Image**: `oci.hanzo.ai/hanzoai/gateway` (HIP-0033)
 **Upstream credentials**: none in this process — see §Deployment and HIP-0143
@@ -418,7 +418,7 @@ const response = await gateway.chat.completions.create({
 });
 ```
 
-5. [LLM Gateway Repository](https://factory.hanzo.ai/hanzoai/gateway)
+5. [LLM Gateway Repository](https://git.zt/hanzoai/gateway)
 
 ## References
 

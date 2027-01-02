@@ -250,18 +250,18 @@ are marked `unverified` pending probe.
 | 1 | `hanzo-ai` | Hanzo AI | HIP-1418 | `live` | https://hanzo.app/chat | 2026-11-29 | Brand entry point via Chat; app-catalog.json live_count=10 |
 | 2 | `hanzo-bot` | Hanzo Bot | HIP-1107 | `live` | https://hanzo.app/bots | 2026-11-29 | app-catalog.json status=live, live_route=/bots |
 | 3 | `hanzo-team` | Hanzo Team | HIP-1048 | `live` | https://hanzo.team | 2026-11-29 | app-catalog.json status=live, live_route=https://hanzo.team |
-| 4 | `hanzo-os` | Hanzo OS | HIP-1414 | `beta` | https://factory.hanzo.ai/hanzoai/os | 2026-11-29 | HIP-1414 status=Draft, implementation-go absent; repo exists |
+| 4 | `hanzo-os` | Hanzo OS | HIP-1414 | `beta` | https://git.zt/hanzoai/os | 2026-11-29 | HIP-1414 status=Draft, implementation-go absent; repo exists |
 | 5 | `hanzo-dev` | Hanzo Dev | HIP-1330 | `live` | https://hanzo.app/dev | 2026-11-29 | app-catalog.json status=live, live_route=/dev |
 | 6 | `hanzo-science` | Hanzo Science | HIP-1403 | `live` | https://hanzo.app/science | 2026-11-29 | app-catalog.json status=live, live_route=/science |
-| 7 | `hanzo-cyber` | Hanzo Cyber | HIP-1418 §11 | `proposed` | https://factory.hanzo.ai/hanzoai/hips/blob/main/HIPs/hip-1418-hanzo-ai-application-catalog.md | 2026-11-29 | Proposed in HIP-1418 §11; no owning HIP or repo yet |
-| 8 | `hanzo-commerce` | Hanzo Commerce | HIP-1220 | `beta` | https://factory.hanzo.ai/hanzoai/commerce | 2026-11-29 | app-catalog.json status=beta; repo exists, no public route |
-| 9 | `hanzo-business-graph` | Hanzo Business Graph | HIP-1198 | `in_development` | https://factory.hanzo.ai/hanzoai/cloud/tree/main/apps/graph | 2026-11-29 | Graph capability (HIP-1198) shipped in cloud; no app entry |
-| 10 | `hanzo-cloud` | Hanzo Cloud | HIP-1230 | `beta` | https://factory.hanzo.ai/hanzoai/cloud | 2026-11-29 | app-catalog.json status=beta; repo exists, no public route |
+| 7 | `hanzo-cyber` | Hanzo Cyber | HIP-1418 §11 | `proposed` | https://git.zt/hanzoai/hips/blob/main/HIPs/hip-1418-hanzo-ai-application-catalog.md | 2026-11-29 | Proposed in HIP-1418 §11; no owning HIP or repo yet |
+| 8 | `hanzo-commerce` | Hanzo Commerce | HIP-1220 | `beta` | https://git.zt/hanzoai/commerce | 2026-11-29 | app-catalog.json status=beta; repo exists, no public route |
+| 9 | `hanzo-business-graph` | Hanzo Business Graph | HIP-1198 | `in_development` | https://git.zt/hanzoai/cloud/tree/main/apps/graph | 2026-11-29 | Graph capability (HIP-1198) shipped in cloud; no app entry |
+| 10 | `hanzo-cloud` | Hanzo Cloud | HIP-1230 | `beta` | https://git.zt/hanzoai/cloud | 2026-11-29 | app-catalog.json status=beta; repo exists, no public route |
 | 11 | `enso` | Enso (Router Family) | HIP-0510 | `live` | https://api.hanzo.ai/v1/models | 2026-11-29 | HIP-0510 status=Final, implementation-go=shipped; router served |
-| 12 | `kai` | Kai (Decision Model) | HIP-1332 | `beta` | https://factory.hanzo.ai/hanzoai/kai | 2026-11-29 | HIP-1332 status=Draft, implementation-rust=partial; no public endpoint |
+| 12 | `kai` | Kai (Decision Model) | HIP-1332 | `beta` | https://git.zt/hanzoai/kai | 2026-11-29 | HIP-1332 status=Draft, implementation-rust=partial; no public endpoint |
 | 13 | `zen` | Zen (Generative Family) | HIP-0039, HIP-0904 | `live` | https://huggingface.co/zenlm | 2026-11-29 | HIP-0039 status=Final; open weights on HF; SKUs on api.hanzo.ai |
 | 14 | `network` | Network (Zero Trust Overlay) | HIP-1173 | `live` | https://api.hanzo.ai/v1/network | 2026-11-29 | HIP-1173 status=Final, implementation-go=shipped; served at /v1/network |
-| 15 | `dollar-ai` | $AI (Native Currency) | HIP-0001 | `proposed` | https://factory.hanzo.ai/hanzoai/hips/blob/main/HIPs/hip-0001-ai-coin-hanzos-native-currency.md | 2026-11-29 | HIP-0001 status=Final; chain/token params pending; ico.hanzo.network not changed |
+| 15 | `dollar-ai` | $AI (Native Currency) | HIP-0001 | `proposed` | https://git.zt/hanzoai/hips/blob/main/HIPs/hip-0001-ai-coin-hanzos-native-currency.md | 2026-11-29 | HIP-0001 status=Final; chain/token params pending; ico.hanzo.network not changed |
 
 **Evidence Sources Consulted:**
 - `app-catalog.json` (schema_version 1.1.0, verified_at 2026-11-29): 10 live, 89 beta apps with `status`, `live_route`, `tier` fields

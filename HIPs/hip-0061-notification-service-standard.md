@@ -20,7 +20,7 @@ Notify includes a template engine with Handlebars rendering and optional LLM-pow
 
 The service distinguishes between transactional notifications (auth codes, receipts, system alerts) and marketing notifications (campaigns, digests, product updates), applying different delivery policies, rate limits, and compliance rules to each category.
 
-**Repository**: [factory.hanzo.ai/hanzoai/notify](https://factory.hanzo.ai/hanzoai/notify)
+**Repository**: [git.zt/hanzoai/notify](https://git.zt/hanzoai/notify)
 **Port**: 8061
 **Docker**: `ghcr.io/hanzoai/notify:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **Cluster**: `hanzo-k8s`
@@ -734,7 +734,7 @@ Outbound webhooks carry potentially sensitive notification data. Security measur
 10. [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging)
 11. [Apple Push Notification Service](https://developer.apple.com/documentation/usernotifications)
 12. [RFC 8058: One-Click Unsubscribe](https://datatracker.ietf.org/doc/html/rfc8058)
-13. [Hanzo Notify Repository](https://factory.hanzo.ai/hanzoai/notify)
+13. [Hanzo Notify Repository](https://git.zt/hanzoai/notify)
 
 ## Copyright
 

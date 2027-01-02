@@ -35,7 +35,7 @@ contract debuggable in a browser DevTools panel.
 
 ### 1.2 Between services: ZAP only
 
-Every Hanzo-authored service-to-service call uses [ZAP](https://factory.hanzo.ai/luxdao/zap)
+Every Hanzo-authored service-to-service call uses [ZAP](https://git.zt/luxdao/zap)
 binary envelopes. No JSON between subsystems, no gRPC between
 subsystems, no Cap'n Proto anywhere. ZAP is zero-copy on parse, has
 typed in-process and over-wire dispatch from the same generated code,

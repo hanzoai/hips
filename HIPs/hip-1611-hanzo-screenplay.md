@@ -19,7 +19,7 @@ Hanzo Screenplay (`hanzo-apps/screenplay`) is application #33 of the Hanzo 99 Pr
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/screenplay.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/screenplay.git`
 - **Canonical Spec:** `HIP-1611` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

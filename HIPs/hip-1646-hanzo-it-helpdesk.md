@@ -19,7 +19,7 @@ Hanzo IT Helpdesk (`hanzo-apps/it-helpdesk`) is application #90 of the Hanzo 99 
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/it-helpdesk.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/it-helpdesk.git`
 - **Canonical Spec:** `HIP-1646` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

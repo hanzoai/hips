@@ -29,7 +29,7 @@ each of the four deployment modes — `local`, `hybrid`, `sovereign`, `cloud` �
 permits.
 
 The contract's machine copy lives in this repository under
-[`schemas/workspace-blueprint/v1/`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/):
+[`schemas/workspace-blueprint/v1/`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/):
 four JSON Schemas (the blueprint, policy layers, the plan, the export manifest),
 the credential-shape list, the conformance fixtures, and the reference
 implementation `scripts/workspace_blueprint.py`. Runtimes — the local daemon,
@@ -91,14 +91,14 @@ as in RFC 2119.
 ### 2. The document
 
 A blueprint is a JSON object that validates against
-[`workspace-blueprint.schema.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/workspace-blueprint.schema.json)
+[`workspace-blueprint.schema.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/workspace-blueprint.schema.json)
 (JSON Schema Draft 2020-12) and against the rules of §4. Every object in the
 schema sets `additionalProperties: false` — an unknown field is an error, never
 ignored — with one exception: a record type's `schema` (§2.6) is itself a JSON
 Schema, so its members are JSON Schema keywords, checked as a schema instead.
 
 The complete worked example is
-[`fixtures/valid/executive-assistant-1.0.0.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/valid/executive-assistant-1.0.0.json):
+[`fixtures/valid/executive-assistant-1.0.0.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/valid/executive-assistant-1.0.0.json):
 a private executive assistant that writes a morning briefing, and its upgrade
 `1.1.0`. The digests quoted in this section are the fixture's: each listing and
 weight digest is `sha256("fixture:" + <what it names>)`, a well-formed value
@@ -371,7 +371,7 @@ artifact of a HIP-1335 `pack` listing whose bytes are exactly the canonical
 form, so the listing's `artifact.hash` equals the blueprint digest.
 
 Every runtime MUST reproduce
-[`fixtures/digest-vectors.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/digest-vectors.json)
+[`fixtures/digest-vectors.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/digest-vectors.json)
 byte for byte. This repository runs that proof in two languages:
 `scripts/workspace_blueprint.py` and `scripts/test-workspace-blueprint-digest.mjs`.
 
@@ -448,7 +448,7 @@ names only the `connector:<provider>` grant.
 
 Validators MUST additionally reject any string or member name matching a pattern
 in
-[`secret-shapes.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/secret-shapes.json)
+[`secret-shapes.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/secret-shapes.json)
 (WB006), because a blueprint has no field where a credential belongs. The list
 is data, written in the regular-expression syntax Python and ECMAScript read
 identically (ASCII classes and lookaround, no `\b`), with vectors every runtime
@@ -496,7 +496,7 @@ Effective policy is computed from up to five layers, always in this order:
 5. `user` — the member who applies it.
 
 Layers have the shape of
-[`policy-layers.schema.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/policy-layers.schema.json)
+[`policy-layers.schema.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/policy-layers.schema.json)
 (WB001): only `organization` and `user` carry `consent`, only `blueprint`
 carries `permissions`, and `mode` carries only the mode name. A layer may be
 absent; layers out of order, or repeated, are an error (POL002).
@@ -537,7 +537,7 @@ withheld grant disables the routines that need it (§2.7); it never fails the
 apply.
 
 Worked example
-([`fixtures/policy/local-mode-narrows-everything.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/policy/local-mode-narrows-everything.json)):
+([`fixtures/policy/local-mode-narrows-everything.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/policy/local-mode-narrows-everything.json)):
 the organization opens all egress, aggregate telemetry and `send`, and consents
 to everything; the executive-assistant blueprint asks for draft-only, Google
 egress and five grants; the user consents to three and sets 90-day retention. The
@@ -577,7 +577,7 @@ client of the same operations.
 #### 9.2 The plan
 
 A plan validates against
-[`plan.schema.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/plan.schema.json).
+[`plan.schema.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/plan.schema.json).
 It carries: the `base` revision it was computed against (0 for a first apply);
 the target blueprint (`publisher`, `name`, `version`, `digest`); the workspace
 `document` it produces, as `{digest, value}`, which is exactly what apply
@@ -694,7 +694,7 @@ migration if the target field already exists; `drop` removes a field. There is
 no downgrade migration: a rollback keeps newer records as written (§9.6).
 
 Worked example
-([`fixtures/migrate/briefing-1-to-2.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/migrate/briefing-1-to-2.json)):
+([`fixtures/migrate/briefing-1-to-2.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/fixtures/migrate/briefing-1-to-2.json)):
 `{"date": "2026-11-27", "body": "Two replies owed."}` at revision 1 becomes
 `{"date": "2026-11-27", "summary": "Two replies owed.", "meetings": 0}` at
 revision 2; a record that already had `meetings: 3` keeps it.
@@ -714,7 +714,7 @@ prose, and fixtures that were wrong.
 An export is a POSIX tar archive with, at its root:
 
 - `manifest.json`, valid against
-  [`export.schema.json`](https://factory.hanzo.ai/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/export.schema.json):
+  [`export.schema.json`](https://git.zt/hanzoai/hips/blob/main/schemas/workspace-blueprint/v1/export.schema.json):
   the mode, the revision, the answers, the effective policy, the secret
   **declarations**, and the path and digest of every other file;
 - `blueprint.json`, the installed blueprint exactly as published;

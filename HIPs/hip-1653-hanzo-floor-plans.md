@@ -19,7 +19,7 @@ Hanzo Floor Plans (`hanzo-apps/floor-plans`) is application #97 of the Hanzo 99 
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/floor-plans.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/floor-plans.git`
 - **Canonical Spec:** `HIP-1653` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

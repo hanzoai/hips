@@ -17,7 +17,7 @@ tags: [brand, white-label, federation, governance, pointer]
 
 ## Abstract
 
-Hanzo adopts [LP-0010](https://factory.hanzo.ai/luxdao/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) verbatim. The Lux Proposal is the canonical spec for the schema, the per-org sovereignty rule, the white-label-by-fork model, the `/.well-known/<appId>.json` discovery endpoint (IETF RFC 8615), and the ConfigMap peer overlay. Hanzo's `hanzoai/*` repos carry only Hanzo brand data; HTTP federation discovery for Hanzo apps happens at `/.well-known/<appId>.json` per the shared spec.
+Hanzo adopts [LP-0010](https://git.zt/luxdao/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) verbatim. The Lux Proposal is the canonical spec for the schema, the per-org sovereignty rule, the white-label-by-fork model, the `/.well-known/<appId>.json` discovery endpoint (IETF RFC 8615), and the ConfigMap peer overlay. Hanzo's `hanzoai/*` repos carry only Hanzo brand data; HTTP federation discovery for Hanzo apps happens at `/.well-known/<appId>.json` per the shared spec.
 
 This document records Hanzo-specific adoption details and the commit log; the normative text lives in LP-0010.
 
@@ -40,8 +40,8 @@ This document records Hanzo-specific adoption details and the commit log; the no
 
 ## See also
 
-- [LP-0010](https://factory.hanzo.ai/luxdao/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) — canonical spec
-- [ZIP-0031](https://factory.hanzo.ai/zooai/zips/blob/main/ZIPs/zip-0031-brand-sovereignty-and-federation-discovery.md) — Zoo's adoption pointer
+- [LP-0010](https://git.zt/luxdao/lps/blob/main/LPs/lp-0010-brand-sovereignty-and-federation-discovery.md) — canonical spec
+- [ZIP-0031](https://git.zt/zooai/zips/blob/main/ZIPs/zip-0031-brand-sovereignty-and-federation-discovery.md) — Zoo's adoption pointer
 - HIP-0005 — Post-Quantum Security for AI Infrastructure
 - HIP-0010 — Model Context Protocol (MCP) Integration Standards
 - HIP-0014 — Application Deployment Standard

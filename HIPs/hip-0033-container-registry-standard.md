@@ -28,7 +28,7 @@ most first-party workloads still resolve from GHCR and 13 resolve from
 `oci.hanzo.ai`; the counts are in §Conformance status. What is settled is the
 direction and the rules below, not the current distribution.
 
-**Repository**: [factory.hanzo.ai/hanzoai/registry](https://factory.hanzo.ai/hanzoai/registry)
+**Repository**: [git.zt/hanzoai/registry](https://git.zt/hanzoai/registry)
 
 The org prefix never mixes. Hanzo publishes under `hanzoai`, Lux under `luxdao`,
 Zoo under `zooai`, on whichever of the two hosts applies. A Lux image under a
@@ -421,7 +421,7 @@ cosign sign --yes \
 # Verify before pull (in cluster)
 cosign verify \
   --certificate-oidc-issuer=https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp="factory.hanzo.ai/hanzoai/.*" \
+  --certificate-identity-regexp="git.zt/hanzoai/.*" \
   ghcr.io/hanzoai/iam@sha256:${DIGEST}
 ```
 

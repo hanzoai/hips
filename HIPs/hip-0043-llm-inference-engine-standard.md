@@ -19,16 +19,16 @@ requires: HIP-0004, HIP-0019, HIP-0039
 
 This proposal defines Hanzo Engine, the high-performance LLM inference runtime for cloud and datacenter GPU deployment. The engine serves Zen models (HIP-0039). Its source has a model module per Zen generation: `zen5`, `zen6` and `zen7` (with `zen7_adapters` and `zen7_loop`).
 
-The engine is a Rust-based inference server forked from mistral.rs ([factory.hanzo.ai/hanzoai/engine](https://factory.hanzo.ai/hanzoai/engine)), extended with Hanzo-specific optimizations for PagedAttention, FlashAttention, in-situ quantization (ISQ), speculative decoding, and continuous batching. It implements one module per model architecture, listed in `hanzo-engine/src/models`, across CUDA, Metal, ROCm, Vulkan and CPU backends. It exposes an OpenAI-compatible HTTP API, a Rust SDK, a Python SDK (via PyO3), and an MCP interface, and serves as the execution backend for the LLM Gateway (HIP-0004) and the Enso router (HIP-0510).
+The engine is a Rust-based inference server forked from mistral.rs ([git.zt/hanzoai/engine](https://git.zt/hanzoai/engine)), extended with Hanzo-specific optimizations for PagedAttention, FlashAttention, in-situ quantization (ISQ), speculative decoding, and continuous batching. It implements one module per model architecture, listed in `hanzo-engine/src/models`, across CUDA, Metal, ROCm, Vulkan and CPU backends. It exposes an OpenAI-compatible HTTP API, a Rust SDK, a Python SDK (via PyO3), and an MCP interface, and serves as the execution backend for the LLM Gateway (HIP-0004) and the Enso router (HIP-0510).
 
 The engine supports GGUF, SafeTensors, AWQ, GPTQ, HQQ, FP8, and AFQ model formats. Quantization options include ISQ (in-situ), GGUF, GPTQ, AWQ, HQQ, FP8, and AFQ. It is designed for deterministic memory management and zero-downtime model swaps.
 
-The engine is built on the Hanzo ML framework (Candle, [factory.hanzo.ai/hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml)) for core tensor operations and GPU kernel dispatch.
+The engine is built on the Hanzo ML framework (Candle, [git.zt/hanzoai/ml](https://git.zt/hanzoai/ml)) for core tensor operations and GPU kernel dispatch.
 
 It is also a library: `hanzo_engine` for Rust callers and `hanzo_engine_ffi`, the C ABI that HIP-0113 providers load. A device SHOULD run one engine per GPU so a single scheduler can account for all memory allocations. Under [HIP-1146](./hip-1146-sandbox-compute-primitive.md) §R7 the engine MUST run inside `hanzod` on the host.
 
-**Repository**: [factory.hanzo.ai/hanzoai/engine](https://factory.hanzo.ai/hanzoai/engine) (mistral.rs fork, Rust)
-**ML Framework**: [factory.hanzo.ai/hanzoai/ml](https://factory.hanzo.ai/hanzoai/ml) (Candle, Rust)
+**Repository**: [git.zt/hanzoai/engine](https://git.zt/hanzoai/engine) (mistral.rs fork, Rust)
+**ML Framework**: [git.zt/hanzoai/ml](https://git.zt/hanzoai/ml) (Candle, Rust)
 **Port**: 36900 by default
 **Binary**: `hanzo-engine`
 **Container**: `ghcr.io/hanzoai/engine:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
@@ -627,9 +627,9 @@ The engine does not modify model weights or tokenizers. Outputs from two runtime
 9. [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
 10. [GGML/GGUF: Tensor Library for Machine Learning](https://github.com/ggerganov/ggml)
 11. [Orca: A Distributed Serving System for Transformer-Based Models](https://www.usenix.org/conference/osdi22/presentation/yu)
-12. [Zen LM on Hanzo Factory](https://factory.hanzo.ai/zenlm) and [model documentation](https://docs.hanzo.ai/docs/models/zen)
-13. [Hanzo Engine Repository](https://factory.hanzo.ai/hanzoai/engine)
-14. [Hanzo ML Framework (Candle)](https://factory.hanzo.ai/hanzoai/ml)
+12. [Zen LM on Hanzo Factory](https://git.zt/zenlm) and [model documentation](https://docs.hanzo.ai/docs/models/zen)
+13. [Hanzo Engine Repository](https://git.zt/hanzoai/engine)
+14. [Hanzo ML Framework (Candle)](https://git.zt/hanzoai/ml)
 15. [HIP-0050: Edge AI Runtime Standard](./hip-0050-edge-computing-standard.md)
 16. [HIP-0068: Ingress Standard](./hip-0068-ingress-standard.md)
 - Paper IV — [The Cost of Serving Language Model Streams](https://papers.hanzo.ai/pdfs/llm-stream-serving.pdf) (2026-12-19, Hanzo Research Paper)

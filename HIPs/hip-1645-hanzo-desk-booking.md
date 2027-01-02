@@ -19,7 +19,7 @@ Hanzo Desk Booking (`hanzo-apps/desk-booking`) is application #89 of the Hanzo 9
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/desk-booking.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/desk-booking.git`
 - **Canonical Spec:** `HIP-1645` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

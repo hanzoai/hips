@@ -19,7 +19,7 @@ Hanzo Localization (`hanzo-apps/localization`) is application #53 of the Hanzo 9
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/localization.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/localization.git`
 - **Canonical Spec:** `HIP-1623` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Development and publishing
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

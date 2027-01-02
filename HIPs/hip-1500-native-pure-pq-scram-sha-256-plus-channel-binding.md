@@ -14,7 +14,7 @@ requires: HIP-0005, HIP-1341, HIP-1486
 
 ## Abstract
 
-This proposal specifies the deterministic `tls-server-end-point` channel-binding hash rule enabling native **`SCRAM-SHA-256-PLUS`** PostgreSQL authentication over Pure-PQ TLS 1.3 (`ML-KEM-1024` + FIPS 204 `ML-DSA-{44,65,87}`). Across both the PostgreSQL server/`libpq` implementation (**`hanzoai/sql`**, mapping `OBJ_find_sigid_algs` `NID_undef -> EVP_sha256()`) and the canonical Go client (**`factory.hanzo.ai/hanzoai/pgx/v5`**), single-pass / hashless certificate signature algorithms (**`ML-DSA-44`**, **`ML-DSA-65`**, **`ML-DSA-87`**, and **`PureEd25519`**) deterministically compute `tls-server-end-point` channel binding using **`SHA-256`**. Setting `channel_binding=disable` to work around post-quantum certificates is strictly **FORBIDDEN**.
+This proposal specifies the deterministic `tls-server-end-point` channel-binding hash rule enabling native **`SCRAM-SHA-256-PLUS`** PostgreSQL authentication over Pure-PQ TLS 1.3 (`ML-KEM-1024` + FIPS 204 `ML-DSA-{44,65,87}`). Across both the PostgreSQL server/`libpq` implementation (**`hanzoai/sql`**, mapping `OBJ_find_sigid_algs` `NID_undef -> EVP_sha256()`) and the canonical Go client (**`git.zt/hanzoai/pgx/v5`**), single-pass / hashless certificate signature algorithms (**`ML-DSA-44`**, **`ML-DSA-65`**, **`ML-DSA-87`**, and **`PureEd25519`**) deterministically compute `tls-server-end-point` channel binding using **`SHA-256`**. Setting `channel_binding=disable` to work around post-quantum certificates is strictly **FORBIDDEN**.
 
 ## Motivation
 
@@ -46,10 +46,10 @@ Given a DER-encoded X.509 server leaf certificate `cert_der` presented during a 
 1. In `hanzoai/sql` (`be-secure-openssl.c` and `fe-secure-openssl.c`), when `OBJ_find_sigid_algs(X509_get_signature_nid(cert), &algo_nid, NULL)` succeeds with `algo_nid == NID_undef` (including `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, and `Ed25519`) or encounters `NID_md5` / `NID_sha1`, the implementation MUST map `algo_nid` to `EVP_sha256()` and compute the 32-byte `SHA-256` digest over `cert_der`.
 2. `hanzoai/sql` servers configured for Tier 1 Pure-PQ TLS MUST advertise `SCRAM-SHA-256-PLUS` in `AuthenticationSASL` whenever TLS is active and MUST validate the client's `c=` GS2 channel-binding payload against the exact `SHA-256(cert_der)` bytes.
 
-### §3 Go Client Normative Behavior (`factory.hanzo.ai/hanzoai/pgx/v5`)
+### §3 Go Client Normative Behavior (`git.zt/hanzoai/pgx/v5`)
 
-1. `factory.hanzo.ai/hanzoai/pgx/v5` MUST recognize Go `x509` signature algorithms for `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, and `PureEd25519` and compute `sha256.Sum256(peerCert.Raw)` as the `tls-server-end-point` channel-binding data.
-2. When TLS is active and the server advertises `SCRAM-SHA-256-PLUS`, `factory.hanzo.ai/hanzoai/pgx/v5` MUST select `SCRAM-SHA-256-PLUS` and MUST NOT silently downgrade to bare `SCRAM-SHA-256`.
+1. `git.zt/hanzoai/pgx/v5` MUST recognize Go `x509` signature algorithms for `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, and `PureEd25519` and compute `sha256.Sum256(peerCert.Raw)` as the `tls-server-end-point` channel-binding data.
+2. When TLS is active and the server advertises `SCRAM-SHA-256-PLUS`, `git.zt/hanzoai/pgx/v5` MUST select `SCRAM-SHA-256-PLUS` and MUST NOT silently downgrade to bare `SCRAM-SHA-256`.
 
 ### §4 Prohibition on `channel_binding=disable`
 
@@ -59,7 +59,7 @@ Given a DER-encoded X.509 server leaf certificate `cert_der` presented during a 
 
 ## Rationale
 
-`SHA-256` is universally available in OpenSSL (`EVP_sha256()`), Go stdlib (`crypto/sha256`), and Rust, offers 128-bit post-quantum collision resistance against Grover-accelerated preimage/collision bounds appropriate for ephemeral TLS channel binding, and matches the RFC 5929 §4.1 default fallback used for MD5/SHA-1 certificates. Mapping `NID_undef -> EVP_sha256()` symmetrically in `hanzoai/sql` and `factory.hanzo.ai/hanzoai/pgx/v5` restores full `SCRAM-SHA-256-PLUS` protection on Pure-PQ connections with zero wire-format breakage.
+`SHA-256` is universally available in OpenSSL (`EVP_sha256()`), Go stdlib (`crypto/sha256`), and Rust, offers 128-bit post-quantum collision resistance against Grover-accelerated preimage/collision bounds appropriate for ephemeral TLS channel binding, and matches the RFC 5929 §4.1 default fallback used for MD5/SHA-1 certificates. Mapping `NID_undef -> EVP_sha256()` symmetrically in `hanzoai/sql` and `git.zt/hanzoai/pgx/v5` restores full `SCRAM-SHA-256-PLUS` protection on Pure-PQ connections with zero wire-format breakage.
 
 ## Security Considerations
 
@@ -70,7 +70,7 @@ Given a DER-encoded X.509 server leaf certificate `cert_der` presented during a 
 ## Backwards Compatibility
 
 - Connections using classical SHA-256/384/512 certificates follow RFC 5929 §4.1 identically.
-- `hanzoai/sql` and `factory.hanzo.ai/hanzoai/pgx/v5` interoperate byte-for-byte on `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, and `PureEd25519` certificates with zero schema or protocol version changes.
+- `hanzoai/sql` and `git.zt/hanzoai/pgx/v5` interoperate byte-for-byte on `ML-DSA-44`, `ML-DSA-65`, `ML-DSA-87`, and `PureEd25519` certificates with zero schema or protocol version changes.
 
 ## References
 

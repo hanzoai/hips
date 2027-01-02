@@ -118,7 +118,7 @@ lementation
 
 ## References
 
-1. [LP-100: NIST PQC Integration for Lux](https://factory.hanzo.ai/luxdao/lps/blob/main/LPs/lp-100.md)
+1. [LP-100: NIST PQC Integration for Lux](https://git.zt/luxdao/lps/blob/main/LPs/lp-100.md)
 2. [NIST PQC Project](https://csrc.nist.gov/projects/post-quantum-cryptography)
 3. [HIP-0003: Jin — Predictive Latent State and Bounded One-Step Dynamics](./hip-0003-jin-multimodal-ai-architecture.md)
 

@@ -19,7 +19,7 @@ Hanzo Feedback (`hanzo-apps/feedback`) is application #17 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/feedback.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/feedback.git`
 - **Canonical Spec:** `HIP-1605` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Workspace and collaboration
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

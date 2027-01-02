@@ -54,7 +54,7 @@ Hanzo, Lux, and Zoo repositories (`hanzoai/*`, `luxdao/*`, `zooai/*`,
    (`memory`, `tracker`, `agent`/`inbox`, `think`, `research` ledger); every
    repository tracks ONE minimal `LLM.md` while keeping `CLAUDE.md`,
    `AGENTS.md`, `GEMINI.md`, and `QWEN.md` as local gitignored symlinks;
-   **Hanzo Factory** (`git@git.zt` / `https://factory.hanzo.ai`) is the sole
+   **Hanzo Factory** (`git@git.zt` / `https://git.zt`) is the sole
    canonical Git host with zero GitHub pushes; and private cloud-API system
    prompts stay strictly in the private `hanzo-inc/*` enclave while OSS
    repositories (`hanzoai/*`, including `hanzoai/prompts`) carry only minimal
@@ -312,8 +312,8 @@ through **`hanzo-mcp`**:
 
 1. **Sole Canonical Git Host:** All source pushes, branches, pull requests,
    code reviews, issues, releases, and CI workflows live exclusively on **Hanzo
-   Factory** (`git@git.zt` / `git@git.hanzo.zt`, web UI
-   `https://factory.hanzo.ai`).
+   Factory** (`git@git.zt`, web UI
+   `https://git.zt`).
 2. **Zero GitHub Pushes:** Agents and contributors MUST NOT push branches or
    tags to GitHub. Public GitHub mirrors are written solely by the Factory
    mirror app.

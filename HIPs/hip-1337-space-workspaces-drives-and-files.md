@@ -15,7 +15,7 @@ requires: HIP-0106, HIP-0118, HIP-1165
 
 ## Abstract
 
-Package `space` (`/v1/space`) establishes a multi-tenant workspace, drive, and file abstraction layered over Hanzo's S-Chain distributed object store ([`hanzoai/s3`](https://factory.hanzo.ai/hanzoai/s3)). While Hanzo IAM answers "who" (organization, team, user, agent), `space` answers "where" (namespaces, drives, and file trees).
+Package `space` (`/v1/space`) establishes a multi-tenant workspace, drive, and file abstraction layered over Hanzo's S-Chain distributed object store ([`hanzoai/s3`](https://git.zt/hanzoai/s3)). While Hanzo IAM answers "who" (organization, team, user, agent), `space` answers "where" (namespaces, drives, and file trees).
 
 This proposal specifies the virtual drive model, presigned zero-copy file uploads/downloads, and cardinality management across organizations and team spaces.
 

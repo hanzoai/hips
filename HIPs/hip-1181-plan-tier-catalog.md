@@ -173,7 +173,7 @@ definition of the product.
 
 ### §8 Upstream
 
-The catalog and its transforms are `factory.hanzo.ai/hanzoai/plans` v1.4.20
+The catalog and its transforms are `git.zt/hanzoai/plans` v1.4.20
 (Apache-2.0, Hanzo AI) — Hanzo's own data package, embedded whole as catalog plus
 bundle and not forked; what survives in HEAD is all of it, unmodified, loaded at
 mount. The one third-party upstream is the ECMAScript interpreter the bundle runs

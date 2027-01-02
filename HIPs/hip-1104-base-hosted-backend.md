@@ -19,7 +19,7 @@ requires: HIP-0026, HIP-0106, HIP-0139
 records, access rules and sign-in — one engine instance per org, each on its own
 SQLite. It also serves the platform's public waitlist at `/v1/waitlist`. It is
 implemented in `hanzoai/cloud` at `apps/base`, embedding the
-`factory.hanzo.ai/hanzoai/base` engine in-process.
+`git.zt/hanzoai/base` engine in-process.
 
 ## Motivation
 
@@ -105,7 +105,7 @@ It publishes nothing to the bus. Beyond the request span it emits structured
 log lines only. Stage `ga`: the hosted backend is the user-table runtime of the
 self-service core. Internal transport uses direct in-process dispatch or ZAP
 over UDS locally, and Pure-PQ mTLS 1.3 (`ML-KEM-1024 + ML-DSA-65/87`) ZAP on
-`:9999` (`zap://<host>.zt`) across hosts per [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md). Its upstream is `factory.hanzo.ai/hanzoai/base` v1.5.65
+`:9999` (`zap://<host>.zt`) across hosts per [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md). Its upstream is `git.zt/hanzoai/base` v1.5.65
 (`go.mod:691`), MIT-licensed with the original author's notice preserved in its
 LICENSE; the engine survives whole — this app adds the pool, the tenancy
 resolution and the mount, not a fork of the engine's internals.

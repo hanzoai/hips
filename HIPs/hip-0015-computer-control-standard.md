@@ -17,7 +17,7 @@ requires: HIP-0009, HIP-0010
 
 This proposal defines the Computer Control Standard for Hanzo Operative, a unified interface that enables AI agents to perceive, interpret, and interact with computer environments. The standard covers screen capture and recording, mouse and keyboard input, touch emulation, browser automation via Playwright, AI-driven visual interpretation of screen content, and device emulation across platforms. All computer control in the Hanzo ecosystem MUST conform to this interface.
 
-**Repository**: [factory.hanzo.ai/hanzoai/operative](https://factory.hanzo.ai/hanzoai/operative)
+**Repository**: [git.zt/hanzoai/operative](https://git.zt/hanzoai/operative)
 **MCP Package**: `hanzo-mcp` (computer use tools)
 **Platforms**: macOS (Quartz), Linux (X11/Wayland), Windows (Win32)
 
@@ -950,7 +950,7 @@ async def test_browser_navigation():
 1. [HIP-9: Agent SDK](./hip-0009-agent-sdk-multi-agent-orchestration-framework.md)
 2. [HIP-10: MCP Integration Standards](./hip-0010-model-context-protocol-mcp-integration-standards.md)
 3. [HIP-4: LLM Gateway](./hip-0004-llm-gateway-unified-ai-provider-interface.md)
-4. [Operative Repository](https://factory.hanzo.ai/hanzoai/operative)
+4. [Operative Repository](https://git.zt/hanzoai/operative)
 5. [Playwright Documentation](https://playwright.dev/)
 6. [Model Context Protocol Specification](https://modelcontextprotocol.io/)
 7. [Apple Quartz Event Services](https://developer.apple.com/documentation/coregraphics/quartz_event_services)

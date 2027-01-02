@@ -25,7 +25,7 @@ capability and are in no public document — the stage is `alpha`
 (`manifest/apps.go`), so no generated client, tool list, command group or public
 page carries them. What is proposed here is the boundary that keeps this plane
 and knowledge's renderer from both owning nodes and edges (§1), the retention
-this capability does not yet have (§7), and the engine `factory.hanzo.ai/hanzoai/graph`,
+this capability does not yet have (§7), and the engine `git.zt/hanzoai/graph`,
 which is forked and not linked into the served binary (§8).
 
 ## Motivation
@@ -227,7 +227,7 @@ HIP-0140 §4.
 The served surface embeds no third-party engine: its store is SQLite through
 `cloud.OrgDB`, and `hanzoai/cloud` does not require `hanzoai/graph`.
 
-The capability forks one project. **`factory.hanzo.ai/hanzoai/graph`** derives from
+The capability forks one project. **`git.zt/hanzoai/graph`** derives from
 Dgraph (`github.com/dgraph-io/dgraph`, Apache-2.0), taken at `64804bd2`, with the
 upstream notice preserved.
 
@@ -250,13 +250,13 @@ access, index seeks and set algebra, not traversal, filters or response shaping.
 There is no timestamp allocator either; a host opens the store in managed mode
 and supplies its own commit timestamps.
 
-Storage is **`factory.hanzo.ai/luxdao/zapdb`** (Apache-2.0), a Badger fork, which
+Storage is **`git.zt/luxdao/zapdb`** (Apache-2.0), a Badger fork, which
 `hanzoai/cloud` already requires at v1.10.6.
 
 One measured fact sets the order of work between the fork and any use of it here.
 The generated descriptor names three message dependencies from Badger's own
 protobuf package (`protos/pb/pb.pb.go:7119`, `:7122`, `:7123`) and binds that
-package to `factory.hanzo.ai/luxdao/zapdb/pb` (`:19`), whose default build defines `KV`
+package to `git.zt/luxdao/zapdb/pb` (`:19`), whose default build defines `KV`
 as a plain struct with no `ProtoReflect` method (`pb/types_zap.go`,
 `//go:build !grpc`). The file descriptor cannot resolve, and both paths marshal
 through it — the write at `posting/list.go:976`, the read at

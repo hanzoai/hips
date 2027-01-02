@@ -19,7 +19,7 @@ Hanzo Revenue Recognition (`hanzo-apps/revenue-recognition`) is application #81 
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/revenue-recognition.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/revenue-recognition.git`
 - **Canonical Spec:** `HIP-1638` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

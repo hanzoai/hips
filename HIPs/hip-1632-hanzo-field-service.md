@@ -19,7 +19,7 @@ Hanzo Field Service (`hanzo-apps/field-service`) is application #70 of the Hanzo
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/field-service.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/field-service.git`
 - **Canonical Spec:** `HIP-1632` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

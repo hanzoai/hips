@@ -1,16 +1,16 @@
 # Hanzo Improvement Proposals (HIPs)
 
-[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=factory.hanzo.ai/hanzoai/hips&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=factory.hanzo.ai/hanzoai/hips&ref=main&action=edit)
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=git.zt/hanzoai/hips&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=git.zt/hanzoai/hips&ref=main&action=edit)
 
 Hanzo Improvement Proposals (HIPs) are the primary mechanism for proposing new features, gathering community input, and documenting design decisions for the [Hanzo AI](https://hanzo.ai) ecosystem. This process ensures that changes to the Hanzo platform are transparently reviewed and achieve community consensus before implementation.
 
 ## Infrastructure coordination
 
-[HIP-0125](HIPs/hip-0125-consensus-plugin-placement-platform.md) defines **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms from `factory.hanzo.ai/luxdao/consensus/protocol/quasar`) as the single coordination authority securing the cloud, network/ingress, data planes, and blockchain chains, with **Kine** (`hanzoai/kine`) retained as the Kubernetes compatibility adapter. [HIP-0520](HIPs/hip-0520-serving-topology.md) defines the separate **Ingress** (canonical L4/L7 networking and consensus-backed failover plane; legacy `hanzo-ha-proxy` and embedded Rust HA proxy retired), **Gateway**, and **Cloud** serving planes.
+[HIP-0125](HIPs/hip-0125-consensus-plugin-placement-platform.md) defines **Hanzo HA** (`hanzoai/ha`, backed by **Lux Consensus** Quasar algorithms from `git.zt/luxdao/consensus/protocol/quasar`) as the single coordination authority securing the cloud, network/ingress, data planes, and blockchain chains, with **Kine** (`hanzoai/kine`) retained as the Kubernetes compatibility adapter. [HIP-0520](HIPs/hip-0520-serving-topology.md) defines the separate **Ingress** (canonical L4/L7 networking and consensus-backed failover plane; legacy `hanzo-ha-proxy` and embedded Rust HA proxy retired), **Gateway**, and **Cloud** serving planes.
 
 | Canonical Term | Repository / Module | Authoritative Role |
 |---|---|---|
-| **Lux Consensus** | `factory.hanzo.ai/luxdao/consensus` | Quasar consensus algorithms |
+| **Lux Consensus** | `git.zt/luxdao/consensus` | Quasar consensus algorithms |
 | **Hanzo HA** | `hanzoai/ha` | Infrastructure coordination (membership, placement, writer leases, fencing epochs) |
 | **Kine** | `hanzoai/kine` | Kubernetes etcd-compatible adapter |
 | **Universe** | `hanzoai/universe` | Desired state declarations |
@@ -730,7 +730,7 @@ Technical papers and engineering reports published on [papers.hanzo.ai](https://
 - Documentation: [docs.hanzo.ai](https://docs.hanzo.ai)
 - Research Papers: [papers.hanzo.ai](https://papers.hanzo.ai)
 - Discord: [discord.gg/XthHQQj](https://discord.gg/XthHQQj)
-- GitHub: [factory.hanzo.ai/hanzoai](https://factory.hanzo.ai/hanzoai)
+- GitHub: [git.zt/hanzoai](https://git.zt/hanzoai)
 - Twitter: [@hanzoai](https://twitter.com/hanzoai)
 
 ## License

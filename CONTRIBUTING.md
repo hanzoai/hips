@@ -24,7 +24,7 @@ Join [Hanzo Discord](https://discord.gg/XthHQQj) (`#hips` and `#docs`) to discus
    python3 scripts/index.py              # project HIPs/ onto README.md
    python3 scripts/index.py --check      # verify README.md is in sync
    ```
-5. **Open a pull request** against `main` on [`hanzoai/hips`](https://factory.hanzo.ai/hanzoai/hips).
+5. **Open a pull request** against `main` on [`hanzoai/hips`](https://git.zt/hanzoai/hips).
 
 ## Rewards
 
@@ -32,5 +32,5 @@ Merged contributions can earn points on Hanzo Rewards: see [hanzo.ai/bounty](htt
 
 ## Security & Conduct
 
-- Never report a security vulnerability in a public issue or PR. Follow [SECURITY.md](https://factory.hanzo.ai/hanzoai/.github/blob/main/SECURITY.md) (`security@hanzo.ai`).
-- Everyone participating follows the [Code of Conduct](https://factory.hanzo.ai/hanzoai/.github/blob/main/CODE_OF_CONDUCT.md).
+- Never report a security vulnerability in a public issue or PR. Follow [SECURITY.md](https://git.zt/hanzoai/.github/blob/main/SECURITY.md) (`security@hanzo.ai`).
+- Everyone participating follows the [Code of Conduct](https://git.zt/hanzoai/.github/blob/main/CODE_OF_CONDUCT.md).

@@ -99,8 +99,8 @@ declares it (`manifest/apps.go:401`, `Stage: Beta`; HIP-0139 §8).
 
 The capability derives from no forked, embedded or mirrored OSS project. Its
 non-standard-library imports beyond the app framework are
-`factory.hanzo.ai/hanzoai/cek` v0.2.7 (MIT — the encrypted-at-rest SQLite opener
-under `sqlpool`) and `factory.hanzo.ai/hanzoai/namespace` v1.2.0 (MIT).
+`git.zt/hanzoai/cek` v0.2.7 (MIT — the encrypted-at-rest SQLite opener
+under `sqlpool`) and `git.zt/hanzoai/namespace` v1.2.0 (MIT).
 
 ## Rationale
 

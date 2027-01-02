@@ -22,9 +22,9 @@ reachable through the published SDKs as anything but a generated method over a
 raw address.
 
 This HIP specifies a hand-written surface over the generated client in
-[`hanzoai/go-sdk`](https://factory.hanzo.ai/hanzoai/go-sdk),
-[`hanzoai/python-sdk`](https://factory.hanzo.ai/hanzoai/python-sdk) and
-[`hanzoai/js-sdk`](https://factory.hanzo.ai/hanzoai/js-sdk): one credential path, one
+[`hanzoai/go-sdk`](https://git.zt/hanzoai/go-sdk),
+[`hanzoai/python-sdk`](https://git.zt/hanzoai/python-sdk) and
+[`hanzoai/js-sdk`](https://git.zt/hanzoai/js-sdk): one credential path, one
 answer type, and six accessors named `budget`, `policy`, `audit`, `search`, `kb`
 and `graph`.
 
@@ -143,7 +143,7 @@ accessor is built over them; it does not replace them and MUST NOT hide them.
 - **The substrate under the graph.** How a source becomes a document, a document
   becomes chunks, and a chunk becomes an assertion with the span it was read from
   is specified by HIP-0526 and implemented by
-  [`factory.hanzo.ai/hanzoai/semantic`](https://factory.hanzo.ai/hanzoai/semantic) (MIT). The
+  [`git.zt/hanzoai/semantic`](https://git.zt/hanzoai/semantic) (MIT). The
   `graph` accessor is a client for the plane above that substrate. It restates
   none of it, and an implementer of this HIP needs none of it.
 - **How the served document is produced.** HIP-1030 governs that. §11 depends on
@@ -1023,7 +1023,7 @@ authorized, and no route in §8 may rely on a client not knowing its address.
 - HIP-1202 — Entitlement, what an org may run, read by `budget.plan`
 - HIP-1220 — Commerce, the merchant half that answers the money reads
 - HIP-1260 — Knowledge, documents and their vector index
-- `factory.hanzo.ai/hanzoai/semantic` — the reference implementation of HIP-0526
+- `git.zt/hanzoai/semantic` — the reference implementation of HIP-0526
 - RFC 2119 — Key words for use in RFCs
 - RFC 3339 — Date and Time on the Internet: Timestamps
 - RFC 6749 §4.4 — The OAuth 2.0 client credentials grant

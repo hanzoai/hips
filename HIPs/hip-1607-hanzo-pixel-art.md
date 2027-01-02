@@ -19,7 +19,7 @@ Hanzo Pixel Art (`hanzo-apps/pixel-art`) is application #23 of the Hanzo 99 Prof
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/pixel-art.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/pixel-art.git`
 - **Canonical Spec:** `HIP-1607` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

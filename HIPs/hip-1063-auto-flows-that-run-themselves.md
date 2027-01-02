@@ -230,7 +230,7 @@ What survives in HEAD is the MIT-licensed shared contract, ported to Go —
 nothing from that upstream's separately-licensed enterprise tree, and no
 upstream code runs: the engine here is Go on the shared durable runtime, and a
 connector action executes in the in-process runtime HIP-0126 names. Persistence
-is `factory.hanzo.ai/hanzoai/sqlite`.
+is `git.zt/hanzoai/sqlite`.
 
 Only the MIT Expat portion of `hanzoai/auto` is admitted. Its separately
 licensed enterprise tree — including `packages/ee` where present — is

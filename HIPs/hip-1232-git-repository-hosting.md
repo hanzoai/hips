@@ -17,7 +17,7 @@ capability: git
 
 ## Abstract
 
-`git` is Git hosting for an org on **Hanzo Factory** (`git.hanzo.ai` / `api.hanzo.ai/v1/git`): create repos, clone, push, browse, and measure usage. In the shipped production architecture ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)), **stateless control-plane routing is strictly separated from ephemeral microVM repository execution**:
+`git` is Git hosting for an org on **Hanzo Factory** (`git.zt` / `api.hanzo.ai/v1/git`): create repos, clone, push, browse, and measure usage. In the shipped production architecture ([HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)), **stateless control-plane routing is strictly separated from ephemeral microVM repository execution**:
 
 - **`cloud` (3/3 active-active stateless Deployment)** serves `/v1/git/*` control/browse/smart-HTTP coordination, `/v2/*` OCI registry endpoints, and **`/v1/ssh/authorize`**, with **zero embedded `:2222` SSH server** and **zero HA `ds/git` DaemonSet**.
 - **Ephemeral `hanzo-vm` `git-worker`** (`runtimeClassName: kvm` / `vm`, scrubbed env, idle exit to `0 MiB`) executes all single-repository `git` pack, repack, and gc operations directly against **`hanzo-s3`** under Quasar ref-write fencing (`DomainGit = 0x48410009`), ensuring zero cross-repo disk visibility.

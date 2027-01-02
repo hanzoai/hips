@@ -19,7 +19,7 @@ Hanzo Client Portals (`hanzo-apps/client-portals`) is application #18 of the Han
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/client-portals.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/client-portals.git`
 - **Canonical Spec:** `HIP-1606` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Workspace and collaboration
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

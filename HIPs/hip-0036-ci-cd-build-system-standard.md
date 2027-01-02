@@ -17,7 +17,7 @@ capability: ci
 
 ## Abstract
 
-CI is **Hanzo Factory** (`factory.hanzo.ai` / `git.hanzo.ai`), executed by ephemeral **`hanzo-vm` `ci-worker`** microVMs (`runtimeClassName: kvm` / `vm`, scrubbed environment, idle exit to `0 MiB` per [HIP-1146](./hip-1146-sandbox-compute-primitive.md) and [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) — runners that each belong to one owner (`hanzoai`, `luxdao`, `zooai`, `parsdao`, `zenlm`, ...) and serve only that owner's repositories, capability-routed with two-plane trust isolation ([HIP-1514](./hip-1514-worker-bee-isolation-two-plane-trust-split.md)). Workflows live in **`.hanzo/workflows/`**. GitHub Actions is not part of this path and has no runners here; a workflow left under `.github/workflows/` queues forever while looking like CI.
+CI is **Hanzo Factory** (`git.zt`), executed by ephemeral **`hanzo-vm` `ci-worker`** microVMs (`runtimeClassName: kvm` / `vm`, scrubbed environment, idle exit to `0 MiB` per [HIP-1146](./hip-1146-sandbox-compute-primitive.md) and [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) — runners that each belong to one owner (`hanzoai`, `luxdao`, `zooai`, `parsdao`, `zenlm`, ...) and serve only that owner's repositories, capability-routed with two-plane trust isolation ([HIP-1514](./hip-1514-worker-bee-isolation-two-plane-trust-split.md)). Workflows live in **`.hanzo/workflows/`**. GitHub Actions is not part of this path and has no runners here; a workflow left under `.github/workflows/` queues forever while looking like CI.
 
 A repository needs two files: `hanzo.yml` at the root, which declares what to
 test and what images to build (HIP-0142), and a short `.hanzo/workflows/cicd.yml`
@@ -501,7 +501,7 @@ in `.hanzo/workflows/` and silently stopped running everything else.
 
 ## References
 
-1. [`hanzoai/ci`](https://factory.hanzo.ai/hanzoai/ci) -- the one reusable workflow
+1. [`hanzoai/ci`](https://git.zt/hanzoai/ci) -- the one reusable workflow
 2. `hanzoai/.github` -> `RUNNERS.md` -- the runner label taxonomy, single source of truth
 3. [HIP-0142: One Manifest, Five Kinds](./hip-0142-one-manifest-five-kinds.md) -- `hanzo.yml`, and every reader of it
 4. [HIP-0033: Container Registry Standard](./hip-0033-container-registry-standard.md) -- where an image is published

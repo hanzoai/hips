@@ -19,7 +19,7 @@ Hanzo Storyboards (`hanzo-apps/storyboards`) is application #34 of the Hanzo 99 
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/storyboards.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/storyboards.git`
 - **Canonical Spec:** `HIP-1612` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

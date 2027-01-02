@@ -19,7 +19,7 @@ Hanzo Issues (`hanzo-apps/issues`) is application #16 of the Hanzo 99 Profession
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/issues.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/issues.git`
 - **Canonical Spec:** `HIP-1604` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Workspace and collaboration
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

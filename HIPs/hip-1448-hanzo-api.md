@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support HTTP request collections, variables, secret references, response inspection and schema tests. Its candidate source foundations are [hanzoai/app](https://factory.hanzo.ai/hanzoai/app). Repository-level license indications: Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support HTTP request collections, variables, secret references, response inspection and schema tests. Its candidate source foundations are [hanzoai/app](https://git.zt/hanzoai/app). Repository-level license indications: Apache-2.0. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

@@ -17,7 +17,7 @@ This proposal defines the monitoring, visualization, and supervision standard fo
 Visor is the presentation and intelligence layer that sits on top of the observability stack (HIP-1241, Zap) and the analytics platform (HIP-1190, Insights). Zap collects metrics, traces, and logs. Insights collects product analytics. Visor consumes both data streams and turns them into actionable dashboards, intelligent alerts, and cost reports. It is the single pane of glass through which operators, engineers, and business stakeholders understand the health, performance, and economics of the Hanzo platform.
 
 > **The name no longer belongs to this system.** `hanzoai/visor` today is
-> `factory.hanzo.ai/hanzoai/compute` — "Hanzo Compute, the multi-cloud compute plane for
+> `git.zt/hanzoai/compute` — "Hanzo Compute, the multi-cloud compute plane for
 > Hanzo Cloud: machines, GPUs, and clusters across AWS, GCP, Azure, DigitalOcean
 > and bare metal". It manages instances, GPU accelerators, block storage and BYO
 > Kubernetes clusters. It is not a monitoring product: the repository contains
@@ -29,7 +29,7 @@ Visor is the presentation and intelligence layer that sits on top of the observa
 > rewritten, and the compute plane needs a HIP of its own; it cannot be marked
 > Final on the strength of a service that happens to share its name.
 
-**Repository**: [factory.hanzo.ai/hanzoai/visor](https://factory.hanzo.ai/hanzoai/visor) — now Hanzo Compute, see above
+**Repository**: [git.zt/hanzoai/visor](https://git.zt/hanzoai/visor) — now Hanzo Compute, see above
 **Docker**: `ghcr.io/hanzoai/visor:<semver>@sha256:<digest>` (immutable digest-pinned release per HIP-0036)
 **API Port**: 8053
 **Grafana Port**: 3053
@@ -903,7 +903,7 @@ Cost data and SLA metrics are not PII, but they are commercially sensitive. The 
 6. [Prometheus Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/)
 7. [Grafana Plugin Development](https://grafana.com/developers/plugin-tools/)
 8. [Google SRE: Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/)
-9. [Visor Repository](https://factory.hanzo.ai/hanzoai/visor) -- Reference implementation
+9. [Visor Repository](https://git.zt/hanzoai/visor) -- Reference implementation
 
 ## Copyright
 

@@ -19,7 +19,7 @@ Hanzo Training (`hanzo-apps/training`) is application #86 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/training.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/training.git`
 - **Canonical Spec:** `HIP-1642` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

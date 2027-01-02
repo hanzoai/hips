@@ -15,7 +15,7 @@ requires: HIP-0040, HIP-0111, HIP-0119, HIP-0128, HIP-0135
 
 ## Abstract
 
-`factory.hanzo.ai/hanzoai/cli` is the terminal surface of Hanzo Cloud: one binary,
+`git.zt/hanzoai/cli` is the terminal surface of Hanzo Cloud: one binary,
 `hanzo`, whose command tree is **generated from the API document the cloud
 serves** rather than written by hand. Every operation the cloud publishes is
 reachable as a command, and no command exists that the cloud does not publish.

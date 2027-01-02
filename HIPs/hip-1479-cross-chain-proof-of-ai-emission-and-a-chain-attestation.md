@@ -101,7 +101,7 @@ A record is 274 bytes, canonical and strict (exact length, version 2, no trailin
 | `issued` | 8 | unix seconds |
 | `expiry` | 8 | unix seconds; `issued + ClaimTTL` |
 
-The reference codec is the `poai` package of `factory.hanzo.ai/luxdao/precompile`; its test vectors govern. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches; `quality` is within `QualityMin..100`; `requests` is at least 1; `epoch < eraEpochs` and `eraEpochs` is within 1 to 4096; `work` equals `requests * quality`, is nonzero and at most `epochWork`; `epochBudget` equals the recomputed budget; `gross` equals the payout formula and is nonzero; `gross <= cumulativeAfter <= epochBudget`; `fee >= gross` (`poai.ErrFee`, which `mint` returns under its own name); and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past an epoch budget, the per-request ceiling, or a pro-rata share.
+The reference codec is the `poai` package of `git.zt/luxdao/precompile`; its test vectors govern. `Check` MUST hold for a record against its named parameters: `paramsEpoch` matches; `quality` is within `QualityMin..100`; `requests` is at least 1; `epoch < eraEpochs` and `eraEpochs` is within 1 to 4096; `work` equals `requests * quality`, is nonzero and at most `epochWork`; `epochBudget` equals the recomputed budget; `gross` equals the payout formula and is nonzero; `gross <= cumulativeAfter <= epochBudget`; `fee >= gross` (`poai.ErrFee`, which `mint` returns under its own name); and `expiry > issued`. The A-chain checks it before signing; every destination chain checks it again before crediting, so a faulty attester set with valid signatures still cannot mint past an epoch budget, the per-request ceiling, or a pro-rata share.
 
 The destination credits `user = floor(gross * UserBps / 10000)` and `provider = gross - user`. The proposed default uses `UserBps = 7000` and `ProviderBps = 3000`. The separate fee burn leaves this split unchanged.
 
@@ -360,7 +360,7 @@ An approved release MUST identify one activation boundary across destinations an
 
 The following components are implementation references. Their presence does not demonstrate conformance with the proposed allocation or finalized settlement.
 
-`factory.hanzo.ai/luxdao/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `factory.hanzo.ai/luxdao/chains/aivm`: the A-chain ledger. `factory.hanzo.ai/luxdao/warp`: envelope and verification. `hanzoai/contracts`: `src/governance/NetworkParamsV1.sol` and `src/governance/LinearVestingVaultV1.sol`.
+`git.zt/luxdao/precompile`: package `poai` (values and codecs), package `ai` (the precompile). `git.zt/luxdao/chains/aivm`: the A-chain ledger. `git.zt/luxdao/warp`: envelope and verification. `hanzoai/contracts`: `src/governance/NetworkParamsV1.sol` and `src/governance/LinearVestingVaultV1.sol`.
 
 ## References
 

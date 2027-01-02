@@ -172,7 +172,7 @@ This HIP moves to Final only when all of the following hold:
 
 - HIP-0007 active inference, Sekai; HIP-0019 tensor operations; HIP-0039 Zen; HIP-0510 Enso;
   HIP-0511 model families; HIP-1332 Kai.
-- https://factory.hanzo.ai/hanzoai/jin: `README.md`, `MODEL_CARD.md`, `schemas/`, `sdk/`,
+- https://git.zt/hanzoai/jin: `README.md`, `MODEL_CARD.md`, `schemas/`, `sdk/`,
   `receipts/2026-12-15-open-science-jin-ablation.json`, `papers/hanzo-jin-whitepaper.pdf`.
 - Jin 1 upstream: https://github.com/LumenPallidium/jepa (MIT).
 - I-JEPA: https://arxiv.org/abs/2301.08243

@@ -19,7 +19,7 @@ Hanzo Onboarding (`hanzo-apps/onboarding`) is application #83 of the Hanzo 99 Pr
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/onboarding.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/onboarding.git`
 - **Canonical Spec:** `HIP-1639` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

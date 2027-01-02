@@ -19,7 +19,7 @@ Hanzo Remote Desktop (`hanzo-apps/remote-desktop`) is application #91 of the Han
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/remote-desktop.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/remote-desktop.git`
 - **Canonical Spec:** `HIP-1647` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

@@ -19,7 +19,7 @@ Hanzo Inventory (`hanzo-apps/inventory`) is application #65 of the Hanzo 99 Prof
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/inventory.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/inventory.git`
 - **Canonical Spec:** `HIP-1627` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

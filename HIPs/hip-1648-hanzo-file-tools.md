@@ -19,7 +19,7 @@ Hanzo File Tools (`hanzo-apps/file-tools`) is application #92 of the Hanzo 99 Pr
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/file-tools.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/file-tools.git`
 - **Canonical Spec:** `HIP-1648` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

@@ -19,7 +19,7 @@ Hanzo Shipping (`hanzo-apps/shipping`) is application #66 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/shipping.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/shipping.git`
 - **Canonical Spec:** `HIP-1628` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

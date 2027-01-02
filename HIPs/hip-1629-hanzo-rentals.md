@@ -19,7 +19,7 @@ Hanzo Rentals (`hanzo-apps/rentals`) is application #67 of the Hanzo 99 Professi
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/rentals.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/rentals.git`
 - **Canonical Spec:** `HIP-1629` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

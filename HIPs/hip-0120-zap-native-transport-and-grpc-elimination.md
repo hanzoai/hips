@@ -20,7 +20,7 @@ requires: HIP-0106, HIP-0114
 
 Hanzo has exactly one inter-service transport: **ZAP**, the Hanzo-native
 binary wire (`zap-proto.io/*`, canonical repositories at
-`https://git.hanzo.ai/zap-proto/*`). This HIP makes the corollary a
+`https://git.zt/zap-proto/*`). This HIP makes the corollary a
 platform-wide standard:
 
 > **A Hanzo service speaks ZAP, HTTP, or WS. It never speaks gRPC.**
@@ -37,7 +37,7 @@ attack surface — into the graph.
 This HIP specifies: the rule and its RFC 2119 force; the three permitted
 protocols for internal Hanzo services; the **sanctioned external-boundary
 adaptor** (**`zap-proto.io/protobuf`** and **`zap-proto.io/protobuf/grpcbridge`**,
-canonical repo `https://git.hanzo.ai/zap-proto/protobuf`, with
+canonical repo `https://git.zt/zap-proto/protobuf`, with
 `zap-proto.io/zap2pb` retained as a backward-compatible alias; mirroring Lux
 MPC's external classical chain bridges, which isolates both protobuf wire and
 `grpcbridge` gRPC↔ZAP adaptors at the external edge so third-party gRPC and
@@ -45,7 +45,7 @@ protobuf systems connect natively and migrate incrementally); **OTLP-over-ZAP**
 (the shipped exemplar — OpenTelemetry spans ride the ZAP wire to the o11y
 collector, standard OTLP protobuf payload, ZAP transport, never OTLP-HTTP
 `:4318` or OTLP-gRPC `:4317`); the **`zap-proto.io/pb2zap`** mechanical CLI
-conversion tool (`https://git.hanzo.ai/zap-proto/pb2zap`); the
+conversion tool (`https://git.zt/zap-proto/pb2zap`); the
 architectural invariant that internal Hanzo services carry **no runtime
 gRPC-over-ZAP shim**; and the **canonical conformance gate** — zero first-party
 `google.golang.org/grpc` imports in internal services, enforced by grep over
@@ -117,7 +117,7 @@ The keywords MUST, MUST NOT, SHALL, SHOULD, MAY are used per RFC 2119.
 - **Sanctioned external-boundary adaptor (`zap-proto.io/protobuf`).** Mirroring
   Lux MPC's external classical chain bridges (where core MPC remains pure while
   dedicated edge bridges connect external chains), **`zap-proto.io/protobuf`**
-  (canonical repository `https://git.hanzo.ai/zap-proto/protobuf`;
+  (canonical repository `https://git.zt/zap-proto/protobuf`;
   `zap-proto.io/zap2pb` maintained as a backward-compatible alias) is **the
   single sanctioned external protobuf & gRPC boundary adaptor** in the
   Hanzo/Lux/Zoo stack:
@@ -151,10 +151,10 @@ The keywords MUST, MUST NOT, SHALL, SHOULD, MAY are used per RFC 2119.
 | **HTTP** | The external request/response edge (JSON in/out, terminated by `ingress → gateway` per HIP-0112). Internally, HTTP semantics are eliminated in favor of direct binary ZAP `0x82`/`0x83`/`0x84` frames (retiring `zap-proto.io/http`). | `zap-proto.io/zip` edge handlers; stdlib `encoding/json`(/v2) at the edge |
 | **WS** | Long-lived bidirectional client streams at the browser/client edge via `/v1/ws` carrying RFC 6455 `BinaryMessage` ZAP frames (`0x82`/`0x83`/`0x84`), replacing UTF-8 SSE ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)). | `zap-proto.io/ws`, `zap-proto.io/web`, `/v1/ws` |
 
-The rest of the ZAP family (`zap-proto.io/zapd` router, `https://git.hanzo.ai/zap-proto/zap-spec`) are
+The rest of the ZAP family (`zap-proto.io/zapd` router, `https://git.zt/zap-proto/zap-spec`) are
 part of the same ecosystem. **Note the namespace:** the ZAP *transport and
 framework* Go modules live under `zap-proto.io/*` (canonical git origin
-`https://git.hanzo.ai/zap-proto/*`); this is distinct from
+`https://git.zt/zap-proto/*`); this is distinct from
 `hanzoai/zap`, the Hanzo SQL/KV/Datastore sidecar, which keeps the `hanzoai`
 namespace and is not a transport.
 
@@ -216,7 +216,7 @@ Migrating an ecosystem off protobuf and gRPC is a two-step strangler process
 that keeps internal services 100% pure ZAP from day one without breaking
 external gRPC/protobuf callers:
 
-1. **Bridge external gRPC/protobuf edges with `zap-proto.io/protobuf` (`https://git.hanzo.ai/zap-proto/protobuf`).**
+1. **Bridge external gRPC/protobuf edges with `zap-proto.io/protobuf` (`https://git.zt/zap-proto/protobuf`).**
    Deploy `zap-proto.io/protobuf/grpcbridge` at the external boundary (edge
    gateway or sidecar) so stock external gRPC clients (Go, Rust/tonic, Python,
    Java, Envoy) invoke internal ZAP handlers natively and boundary services can
@@ -225,7 +225,7 @@ external gRPC/protobuf callers:
    root `zap-proto.io/protobuf` package (`zap-proto.io/zap2pb` remains
    supported as a backward-compatible alias). As external callers adopt native
    ZAP over time, retire their bridge routes.
-2. **Convert schemas and internal call sites mechanically with `zap-proto.io/pb2zap` (`https://git.hanzo.ai/zap-proto/pb2zap`).**
+2. **Convert schemas and internal call sites mechanically with `zap-proto.io/pb2zap` (`https://git.zt/zap-proto/pb2zap`).**
    `zap-proto.io/pb2zap` is strictly a **mechanical CLI conversion tool**
    (one-time `.proto` → `.zap` schema and `go/ast` source conversion, **not**
    a runtime library or in-service shim). For each Go construction site it:
@@ -249,7 +249,7 @@ The **canonical, CI-enforceable gate** for every internal Hanzo service repo
 permitted to import `google.golang.org/protobuf` and `google.golang.org/grpc`
 is **`zap-proto.io/protobuf`** (`zap-proto.io/protobuf` and
 `zap-proto.io/protobuf/grpcbridge`, canonical repo
-`https://git.hanzo.ai/zap-proto/protobuf`, with `zap-proto.io/zap2pb` as a
+`https://git.zt/zap-proto/protobuf`, with `zap-proto.io/zap2pb` as a
 backward-compatible alias).
 
 ```sh
@@ -462,9 +462,9 @@ As of December 2026, Hanzo Cloud and its entire stateful and stateless control/d
 - [HIP-1528: Canonical Naming, One-DB-Per-Service RLS, and Unified Pure-PQ ZAP Transport](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md) — Canonical CS naming, 1-DB-per-service + RLS data topology, and unified Pure-PQ ZAP `:9999` + UDS transport mandate.
 - [HIP-1509: Sovereign Multi-Cloud & Hardware Post-Quantum HSM Standard for Hanzo Cloud](./hip-1509-sovereign-multi-cloud-and-hardware-post-quantum-hsm-standard.md) — Multi-cloud + local M-of-N HSM custody and delegation rules (adopts Lux `LP-7410` & `LP-7420`; aligned with Zoo `ZIP-0825`).
 - [HIP-1510: Three-Tier Pure-PQ Internal Network PKI & Zero-Wildcard SPIFFE mTLS Standard](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md) — 3-Tier `ML-DSA-65` PKI and 24h SPIFFE workload certificates for Pure-PQ ZAP (adopts Lux `LP-7430`; aligned with Zoo `ZIP-0826`).
-- `zap-proto.io/{go,zip,ws,web,zapd}` (`https://git.hanzo.ai/zap-proto/*`, including `zap-spec`) — the ZAP transport and framework ecosystem.
-- `zap-proto.io/protobuf` & `zap-proto.io/protobuf/grpcbridge` (`https://git.hanzo.ai/zap-proto/protobuf`; backward-compatible alias `zap-proto.io/zap2pb`) — the single sanctioned external protobuf wire and bidirectional gRPC↔ZAP boundary adaptor.
-- `zap-proto.io/pb2zap` (`https://git.hanzo.ai/zap-proto/pb2zap`) — the mechanical CLI conversion tool for `.proto`/Go AST protobuf→ZAP migration.
+- `zap-proto.io/{go,zip,ws,web,zapd}` (`https://git.zt/zap-proto/*`, including `zap-spec`) — the ZAP transport and framework ecosystem.
+- `zap-proto.io/protobuf` & `zap-proto.io/protobuf/grpcbridge` (`https://git.zt/zap-proto/protobuf`; backward-compatible alias `zap-proto.io/zap2pb`) — the single sanctioned external protobuf wire and bidirectional gRPC↔ZAP boundary adaptor.
+- `zap-proto.io/pb2zap` (`https://git.zt/zap-proto/pb2zap`) — the mechanical CLI conversion tool for `.proto`/Go AST protobuf→ZAP migration.
 - OpenTelemetry OTLP specification — the span payload format ZAP carries unchanged (transport-substituted, not payload-modified).
 - Engineering Report — [Hanzo Vertical Agentic Cloud](https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf) (2026-12-19, Hanzo Research Paper)
 - Paper II — [ZAP: A Binary Transport for Secure, Low-Overhead RPC](https://papers.hanzo.ai/pdfs/zap-binary-transport.pdf) (2026-12-19, Hanzo Research Paper)

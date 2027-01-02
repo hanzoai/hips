@@ -19,7 +19,7 @@ Hanzo Forecasting (`hanzo-apps/forecasting`) is application #76 of the Hanzo 99 
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/forecasting.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/forecasting.git`
 - **Canonical Spec:** `HIP-1637` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Finance and workforce
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

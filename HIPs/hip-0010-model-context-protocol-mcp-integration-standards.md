@@ -25,10 +25,10 @@ HIP carries in the same three words and the index counts.
 
 | Language | Repository | Package |
 |----------|------------|---------|
-| **Python** | [factory.hanzo.ai/hanzoai/mcp](https://factory.hanzo.ai/hanzoai/mcp) | `hanzo-mcp` (PyPI) |
-| **TypeScript** | [factory.hanzo.ai/hanzoai/mcp](https://factory.hanzo.ai/hanzoai/mcp) | `@hanzoai/mcp` (NPM) |
-| **Rust** | [factory.hanzo.ai/hanzoai/mcp/rust](https://factory.hanzo.ai/hanzoai/mcp/tree/main/rust) | `hanzo-mcp` (crates.io) |
-| **Go** | [factory.hanzo.ai/hanzoai/mcp/go](https://factory.hanzo.ai/hanzoai/mcp/tree/main/go) | `factory.hanzo.ai/hanzoai/mcp/go` |
+| **Python** | [git.zt/hanzoai/mcp](https://git.zt/hanzoai/mcp) | `hanzo-mcp` (PyPI) |
+| **TypeScript** | [git.zt/hanzoai/mcp](https://git.zt/hanzoai/mcp) | `@hanzoai/mcp` (NPM) |
+| **Rust** | [git.zt/hanzoai/mcp/rust](https://git.zt/hanzoai/mcp/tree/main/rust) | `hanzo-mcp` (crates.io) |
+| **Go** | [git.zt/hanzoai/mcp/go](https://git.zt/hanzoai/mcp/tree/main/go) | `git.zt/hanzoai/mcp/go` |
 
 **CLI**: `hanzo-mcp`, the native Rust server, served over stdio when run bare (`-t sse` for HTTP).
 The canonical install is the unified `hanzo` package, on any OS: `npx -y hanzo mcp` runs it with
@@ -605,7 +605,7 @@ computer-control = ["enigo", "screenshots"]
 
 3. [Claude Desktop MCP](https://claude.ai/docs/mcp)
 4. [HIP-0009: Agent SDK - Multi-Agent Orchestration Framework](./hip-0009-agent-sdk-multi-agent-orchestration-framework.md)
-5. [MCP Repository](https://factory.hanzo.ai/hanzoai/mcp)
+5. [MCP Repository](https://git.zt/hanzoai/mcp)
 
 ## Copyright
 

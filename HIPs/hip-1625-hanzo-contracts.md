@@ -19,7 +19,7 @@ Hanzo Contracts (`hanzo-apps/contracts`) is application #59 of the Hanzo 99 Prof
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/contracts.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/contracts.git`
 - **Canonical Spec:** `HIP-1625` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

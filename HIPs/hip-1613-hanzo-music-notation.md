@@ -19,7 +19,7 @@ Hanzo Music Notation (`hanzo-apps/music-notation`) is application #35 of the Han
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/music-notation.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/music-notation.git`
 - **Canonical Spec:** `HIP-1613` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

@@ -101,8 +101,8 @@ carries no stage, which HIP-0139 §8 reads as `ga`.
 
 The capability derives from no forked, embedded or mirrored OSS project. Two
 non-standard-library imports are facts worth naming:
-`factory.hanzo.ai/hanzoai/account` v0.3.3 (MIT OR Apache-2.0 — the billing-account
-rule as a dependency-free library) and `factory.hanzo.ai/luxdao/crypto` v1.20.5
+`git.zt/hanzoai/account` v0.3.3 (MIT OR Apache-2.0 — the billing-account
+rule as a dependency-free library) and `git.zt/luxdao/crypto` v1.20.5
 (Lux Ecosystem License 1.2 — the keyed-BLAKE3 MAC the CSRF token uses,
 `apps/account/csrf.go`).
 

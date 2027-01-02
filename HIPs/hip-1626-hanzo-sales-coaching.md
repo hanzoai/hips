@@ -19,7 +19,7 @@ Hanzo Sales Coaching (`hanzo-apps/sales-coaching`) is application #61 of the Han
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/sales-coaching.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/sales-coaching.git`
 - **Canonical Spec:** `HIP-1626` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

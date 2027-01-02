@@ -597,7 +597,7 @@ Transitioning from legacy `MemoLedger` fleet folds and transitional `hanzo.fleet
 
 #### 8.6 Unified Global Schema Bridge (`hanzoai/orm/schema` + ZAP + Zip)
 
-To permanently eliminate schema drift across operational SQL tables, ClickHouse analytical DDL, wire protocols, and API/MCP catalogs, canonical Hanzo entities are declared once in `factory.hanzo.ai/hanzoai/orm/schema` (`hanzoai/orm#22`) via typed Go structs (`Reflect[T]` / `RegisterStruct[T]`) or ZAP `.zap` IDL (`ParseZAP`) and deterministically compiled to:
+To permanently eliminate schema drift across operational SQL tables, ClickHouse analytical DDL, wire protocols, and API/MCP catalogs, canonical Hanzo entities are declared once in `git.zt/hanzoai/orm/schema` (`hanzoai/orm#22`) via typed Go structs (`Reflect[T]` / `RegisterStruct[T]`) or ZAP `.zap` IDL (`ParseZAP`) and deterministically compiled to:
 
 1. **Hanzo SQL (`hanzoai/sql`) DDL** — PostgreSQL and SQLite parity, `CHECK ("org" <> '')`, forced PostgreSQL Row-Level Security (`ENABLE`/`FORCE ROW LEVEL SECURITY`), and direct `ToTenantTable()` integration with `orm/tenant`.
 2. **Hanzo Datastore (`hanzoai/datastore`) ClickHouse 26.2-Safe DDL** — L0 `ReplacingMergeTree(version)`/`MergeTree` tables, L1 `AggregatingMergeTree`/`SummingMergeTree` rollups + `MaterializedView`s, L3 `ReplacingMergeTree(refreshed_at)` serving snapshots, and compile-time static validation (`CheckClickHouse262Safety`, zero floats on financial entities, HIP-1405 §4.1 invariant blocking `ReplacingMergeTree` -> `SummingMergeTree` MVs, zero raw `event.*` scans in L3 snapshots).

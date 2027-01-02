@@ -373,10 +373,10 @@ This specification introduces new normative multi-client schemas (`schemas/genes
 ## Reference Implementation
 
 - **Validator & Vector Generator**: [scripts/validate-multi-client-schemas.py](../scripts/validate-multi-client-schemas.py)
-- **Go Runtime**: `factory.hanzo.ai/luxdao/node`, `factory.hanzo.ai/luxdao/genesis`, `factory.hanzo.ai/luxdao/chains`
-- **Rust Runtime**: `factory.hanzo.ai/hanzoai/node`, `factory.hanzo.ai/luxdao/node-rs`
-- **C++ Runtime**: `factory.hanzo.ai/lux-cpp/node`, `factory.hanzo.ai/lux-cpp/cevm`
-- **Cross-Estate Alignment Specs**: Lux `LP-0180` (`factory.hanzo.ai/luxdao/lps`), Zoo `ZIP-0821` (`factory.hanzo.ai/zooai/zips`)
+- **Go Runtime**: `git.zt/luxdao/node`, `git.zt/luxdao/genesis`, `git.zt/luxdao/chains`
+- **Rust Runtime**: `git.zt/hanzoai/node`, `git.zt/luxdao/node-rs`
+- **C++ Runtime**: `git.zt/lux-cpp/node`, `git.zt/lux-cpp/cevm`
+- **Cross-Estate Alignment Specs**: Lux `LP-0180` (`git.zt/luxdao/lps`), Zoo `ZIP-0821` (`git.zt/zooai/zips`)
 
 ## References
 

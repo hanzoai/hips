@@ -19,7 +19,7 @@ Hanzo Events (`hanzo-apps/events`) is application #51 of the Hanzo 99 Profession
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/events.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/events.git`
 - **Canonical Spec:** `HIP-1621` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Development and publishing
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

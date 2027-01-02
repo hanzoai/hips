@@ -19,7 +19,7 @@ Hanzo Dispatch (`hanzo-apps/dispatch`) is application #68 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/dispatch.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/dispatch.git`
 - **Canonical Spec:** `HIP-1630` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

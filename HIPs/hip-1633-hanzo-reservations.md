@@ -19,7 +19,7 @@ Hanzo Reservations (`hanzo-apps/reservations`) is application #71 of the Hanzo 9
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/reservations.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/reservations.git`
 - **Canonical Spec:** `HIP-1633` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

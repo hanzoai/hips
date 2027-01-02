@@ -4,7 +4,7 @@ title: AI Compute Carbon Footprint
 tags: [sustainability, carbon, compute, emissions]
 description: Methodology for measuring and reporting carbon emissions from AI training and inference.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
+discussions-to: https://git.zt/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

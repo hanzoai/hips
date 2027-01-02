@@ -18,7 +18,7 @@ requires: HIP-0106, HIP-0139, HIP-1323
 `amqp` is AMQP 0-9-1 spoken on `:5672` and translated to and from the JetStream
 that `pubsub` serves. A standard RabbitMQ client points at the port and works
 unchanged. It is implemented in `hanzoai/cloud` at `apps/amqp` (HIP-0106) over
-the adaptor at `factory.hanzo.ai/hanzoai/amqp`.
+the adaptor at `git.zt/hanzoai/amqp`.
 
 It is the second wire in the family HIP-1323 opened, and it is the one that
 tests the family's rule. A Kafka client names a topic and the bus already has

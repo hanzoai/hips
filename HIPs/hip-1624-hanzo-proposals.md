@@ -19,7 +19,7 @@ Hanzo Proposals (`hanzo-apps/proposals`) is application #57 of the Hanzo 99 Prof
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/proposals.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/proposals.git`
 - **Canonical Spec:** `HIP-1624` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

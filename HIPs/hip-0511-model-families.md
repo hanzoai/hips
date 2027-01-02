@@ -181,8 +181,8 @@ All canonical Zen 6, Zen 7, and Zen 8 training, quantization, gating, and servin
 | **Zen 1** | *Language & Knowledge* (7B-class initial open instruct lineage) | **Sep 2025** (`zooai/{nano,eco,coder}-1` `2025-09-12`; `zenlm/zen` `2025-09-24`; archival `Dec 2026`) | `zenlm/zen1` (`Zen 1.0`) | none | Retired / Archival (Apache-2.0) |
 | **Zen 2** | *Specialization* (`2.1` Coder, `2.2` Math, `2.5` reasoning) | **Nov 2025** (`zen-vl-*` `2025-11-04`; `zen-world`/`musician` `2025-11-13`; archival `Dec 2026`) | `zenlm/zen2` | none | Retired / Archival (Apache-2.0) |
 | **Zen 3** | *Reasoning* (`3.1` instruct, `3.2` Coder, Omni, VL, speech) | **Feb 2026** (`zen3-{nano,omni,vl,guard}` `2026-02-24`; `asr`/`tts` `2026-05-30`; `image` `2026-06-16`) | Zen 3 speech, vision, Omni and Nano | `zen3-image`, `zen3-tts` | Retired / Archival (Apache-2.0) |
-| **Zen 4** | *Efficiency* (80B-A3B sparse MoE; `4.1` Coder-Next) | **Feb 2026** (`factory.hanzo.ai/zenlm/zen4*` `2026-02-10`) | `zenlm/zen4` | none | Retired / Archival (Apache-2.0) |
-| **Zen 5** | *Multimodality* (native multimodal MoE & coding specialists) | **Mar–May 2026** (`factory.hanzo.ai/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; price catalog legacy entries | Retired / Archival (Apache-2.0) |
+| **Zen 4** | *Efficiency* (80B-A3B sparse MoE; `4.1` Coder-Next) | **Feb 2026** (`git.zt/zenlm/zen4*` `2026-02-10`) | `zenlm/zen4` | none | Retired / Archival (Apache-2.0) |
+| **Zen 5** | *Multimodality* (native multimodal MoE & coding specialists) | **Mar–May 2026** (`git.zt/zenlm/zen5` `2026-03-03`; `zen5-*-gguf` `2026-05-29`–`30`) | GGUF: `zenlm/zen5-gguf`, `zen5-coder-gguf`, `zen5-mini-gguf`, `zen5-pro-gguf`, `zen5-max-gguf`, `zen5-nano-9B-gguf` | none in `/v1/models`; price catalog legacy entries | Retired / Archival (Apache-2.0) |
 | **Zen 6** | *Agency* (hybrid attention/SSM `0.8B/2B/4B/9B/27B`, 16-bit BF16-first + True Ternary `PTQ1_0` QAT) | **Sep–Nov 2026** (`zen6` `2026-09-21`; `zen6-nano-*`/`mlx` `2026-11-11`–`15`) | `zenlm/zen6`, `zen6-gguf`, `zen6-nano` (0.8B, 2B, 4B, 9B), and MLX 4-bit builds | `zen6`, `zen6-coder`, `zen6-max` | **Active 2026** (Apache-2.0; [HIP-0904](./hip-0904-zen6.md); Flash aliases retired) |
 | **Zen 7** | *Memory & Neural Editing* (Sparse Hybrid MoE `35B-A3B`: 30 GDN + 10 QSA + 256 routed MoE + PLE `L2`, 1M ctx, 19-tool MCP, shared `L16..39` backbone) | **Dec 2026** (`zen7-35b-a3b-*` `2026-12-07`–`19`) | `zenlm/zen7-35b-a3b` (BF16, Apache-2.0), `NVFP4`, `MLX 4-bit`, `GGUF` (`Q4_K_M`/`Q8_0`), `zen7-mini-35b-a3b-GGUF` (True Ternary `PTQ1_0`), `zen7-coder`, `zen7-cyber` | `zen7`, `zen7-mini`, `zen7-coder`, `zen7-cyber` (waitlist) | **Active 2026 Flagship** (Apache-2.0; [HIP-0039](./hip-0039-zen-model-architecture.md) §4.1) |
 | **Zen 8** | *Continual Learning & Witnessed Adaptation* (Neural MoE: shared `L16..39` BF16-first backbone + Unlimited QSA + Titans TTT + `MappedWitnessedPleBank` + 1-bit `BitDelta` + `DegeneracyGate`) | **Dec 2026** open research (`hanzoai/zen8`, `hanzo-zen8-witness`) | Planned Apache-2.0 open release under `zenlm/*` (Zen LM / Zoo Labs Foundation) after `12/12` `hanzo-gate` | Research Preview Alpha (no public API id) | **Research Preview Alpha** (Apache-2.0; [HIP-1491](./hip-1491-zen8-neural-moe.md), [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md)) |
@@ -199,7 +199,7 @@ All canonical Zen 6, Zen 7, and Zen 8 training, quantization, gating, and servin
 
 #### §6.3 Creative Intelligence and Studio
 
-Studio exposes named creative model selections alongside the Zen media lines. The following names and operation mappings are present in [Studio's executor source](https://factory.hanzo.ai/hanzoai/cloud/blob/1df19a9aed08f353a0c1a1c9e5f6841776a8ff9b/apps/studio/exec.go).
+Studio exposes named creative model selections alongside the Zen media lines. The following names and operation mappings are present in [Studio's executor source](https://git.zt/hanzoai/cloud/blob/1df19a9aed08f353a0c1a1c9e5f6841776a8ff9b/apps/studio/exec.go).
 
 | Name | Versioned selection | Studio operation |
 |---|---|---|
@@ -315,7 +315,7 @@ Aligning the five operational model families with the **Seven Research Programs*
 - `ZIP-0903..0909` — Zoo Open Mathematical Commons & Orthogonal Mathematical Primitives ([`zips.zoo.ngo`](https://zips.zoo.ngo))
 - [`proofs.hanzo.ai`](https://proofs.hanzo.ai) — Multi-prover formal verification workspace (`Lean 4`, `Z3`, staged `Cubical Agda`, `Rocq`)
 - [`papers.hanzo.ai`](https://papers.hanzo.ai) — Hanzo AI Research papers, technical reports, and reproducible monographs
-- `https://factory.hanzo.ai/hanzoai/jin` — public Jin 2 contracts, SDK, card, and receipt
+- `https://git.zt/hanzoai/jin` — public Jin 2 contracts, SDK, card, and receipt
 
 ## Copyright
 

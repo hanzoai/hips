@@ -19,7 +19,7 @@ Hanzo Fleet (`hanzo-apps/fleet`) is application #69 of the Hanzo 99 Professional
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/fleet.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/fleet.git`
 - **Canonical Spec:** `HIP-1631` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Clients and operations
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

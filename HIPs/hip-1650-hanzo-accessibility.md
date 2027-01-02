@@ -19,7 +19,7 @@ Hanzo Accessibility (`hanzo-apps/accessibility`) is application #94 of the Hanzo
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/accessibility.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/accessibility.git`
 - **Canonical Spec:** `HIP-1650` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

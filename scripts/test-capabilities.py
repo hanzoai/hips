@@ -232,7 +232,7 @@ def m_cap015_agpl_claim_in_catalog(root: Path) -> None:
 
 def m_cap015_private_link_in_marketing(root: Path) -> None:
     doc = load_json(root, "app-marketing-catalog.json")
-    doc["apps"][0]["contribute_route"] = "https://factory.hanzo.ai/hanzo-inc/app/issues/589"
+    doc["apps"][0]["contribute_route"] = "https://git.zt/hanzo-inc/app/issues/589"
     save_json(root, "app-marketing-catalog.json", doc)
 
 

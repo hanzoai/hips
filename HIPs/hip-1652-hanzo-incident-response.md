@@ -19,7 +19,7 @@ Hanzo Incident Response (`hanzo-apps/incident-response`) is application #96 of t
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/incident-response.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/incident-response.git`
 - **Canonical Spec:** `HIP-1652` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `F` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

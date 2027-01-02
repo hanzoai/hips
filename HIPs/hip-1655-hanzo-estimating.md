@@ -19,7 +19,7 @@ Hanzo Estimating (`hanzo-apps/estimating`) is application #99 of the Hanzo 99 Pr
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/estimating.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/estimating.git`
 - **Canonical Spec:** `HIP-1655` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

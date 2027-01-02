@@ -26,7 +26,7 @@ It specifies no address. `/v1/graph` is HIP-1198's; the noun those assertions
 land as is HIP-0522's; documents and their vector index are HIP-1260's. This is
 what sits under all three.
 
-The reference implementation is **`factory.hanzo.ai/hanzoai/semantic`** v0.2.2 (MIT,
+The reference implementation is **`git.zt/hanzoai/semantic`** v0.2.2 (MIT,
 Go): fifteen packages, 30,717 lines outside tests and 16,052 in them, with
 eighteen runnable example programs under `examples/`.
 
@@ -548,7 +548,7 @@ them.
 - HIP-1198 — Graph, the assertion plane at `/v1/graph`
 - HIP-1260 — Knowledge, documents and their vector index
 - W3C PROV-O — the provenance vocabulary §5 keeps verbatim
-- `factory.hanzo.ai/hanzoai/semantic` — the reference implementation
+- `git.zt/hanzoai/semantic` — the reference implementation
 - `bench/locomo/README.md` in that repository — §7's tables, sweeps and reproduction
 - `hanzoai/papers`, `hanzo-multi-hop-retrieval` — the multi-hop retrieval result over the same dataset
 - [Linkage, Not Similarity](https://papers.hanzo.ai/pdfs/hanzo-context-memory.pdf) (2026-09-15, Hanzo Research Paper)

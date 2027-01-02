@@ -19,7 +19,7 @@ Hanzo Screen Recorder (`hanzo-apps/screen-recorder`) is application #32 of the H
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/screen-recorder.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/screen-recorder.git`
 - **Canonical Spec:** `HIP-1610` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Creative production
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

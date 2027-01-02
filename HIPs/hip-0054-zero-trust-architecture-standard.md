@@ -22,12 +22,12 @@ Hanzo ZT replaces traditional perimeter security (firewalls, VPNs, trusted inter
 
 The policy engine runs on port 8054 and evaluates every access decision against a declarative policy set. All decisions --- allow and deny --- are logged to an immutable audit trail.
 
-**Repository**: [factory.hanzo.ai/hanzoai/zt](https://factory.hanzo.ai/hanzoai/zt)
+**Repository**: [git.zt/hanzoai/zt](https://git.zt/hanzoai/zt)
 **Port**: 8054 (policy engine)
 **Image**: digest-pinned via `hanzoai/universe` (never `:latest`)
 
 > **Canonical Production Topology (2026-12-30):**
-> Production runs on the sovereign **3-node infrastructure Quasar HA** k3s cluster (`dgx`, `evo`, `van`) alongside **5-node consensus validators** and provider-agnostic multi-AZ profiles (`profiles/distributed/` in **Universe**), enforcing **Gateway** (`hanzoai/gateway`) behind **Ingress** (`hanzoai/ingress`) and in front of **Cloud** (`hanzoai/cloud` 3/3 active-active stateless control plane). All internal mTLS and overlay links enforce **Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`)** with Three-Tier zero-wildcard SPIFFE leaf certificates ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)) — retiring legacy ECDSA P-256 certificates, Envoy sidecars, and retired DOKS references below. Operator and developer `.zt` access (including `git@git.hanzo.zt`, cluster RPCs, and mesh hosts) multiplexes over the **unified single-tunnel `hanzo link` ZT SOCKS5 mux**, replacing per-service port-forward tunnels and legacy VPNs.
+> Production runs on the sovereign **3-node infrastructure Quasar HA** k3s cluster (`dgx`, `evo`, `van`) alongside **5-node consensus validators** and provider-agnostic multi-AZ profiles (`profiles/distributed/` in **Universe**), enforcing **Gateway** (`hanzoai/gateway`) behind **Ingress** (`hanzoai/ingress`) and in front of **Cloud** (`hanzoai/cloud` 3/3 active-active stateless control plane). All internal mTLS and overlay links enforce **Pure-PQ TLS 1.3 (`ML-KEM-1024` + `ML-DSA-65`)** with Three-Tier zero-wildcard SPIFFE leaf certificates ([HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1510](./hip-1510-three-tier-pure-pq-internal-network-pki-and-spiffe-mtls.md)) — retiring legacy ECDSA P-256 certificates, Envoy sidecars, and retired DOKS references below. Operator and developer `.zt` access (including `git@git.zt`, cluster RPCs, and mesh hosts) multiplexes over the **unified single-tunnel `hanzo link` ZT SOCKS5 mux**, replacing per-service port-forward tunnels and legacy VPNs.
 
 ## Motivation
 
@@ -588,7 +588,7 @@ The SPIFFE certificates and WireGuard keys used in this architecture are classic
 9. [HIP-0009: Agent SDK](./hip-0009-agent-sdk-multi-agent-orchestration-framework.md) - Agent authentication patterns
 10. [HIP-0025: Bot Agent Wallet & RPC Billing](./hip-0025-bot-agent-wallet-rpc-billing-protocol.md) - Agent identity and billing
 11. [Kubernetes Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/) - Pod-level network segmentation
-12. [Hanzo ZT Repository](https://factory.hanzo.ai/hanzoai/zt)
+12. [Hanzo ZT Repository](https://git.zt/hanzoai/zt)
 - Paper III — [Credential Isolation in Multi-Tenant AI Systems](https://papers.hanzo.ai/pdfs/credential-isolation.pdf) (2026-12-19, Hanzo Research Paper)
 
 ## Copyright

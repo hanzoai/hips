@@ -170,11 +170,11 @@ class HLLMArchitecture:
 - **Multimodal Alignment**: Cross-modal consistency checks
 
 ### Open Source Repositories
-- **Jin**: [factory.hanzo.ai/hanzoai/jin](https://factory.hanzo.ai/hanzoai/jin) — the public Jin 2 contracts and SDK (HIP-0003). Jin is a predictive latent model, not an HLLM.
-- **LLM Gateway**: [factory.hanzo.ai/hanzoai/gateway](https://factory.hanzo.ai/hanzoai/gateway)
-- **Agent Framework**: [factory.hanzo.ai/hanzoai/agent](https://factory.hanzo.ai/hanzoai/agent)
-- **MCP Tools**: [factory.hanzo.ai/hanzoai/mcp](https://factory.hanzo.ai/hanzoai/mcp)
-- **Chat Platform**: [factory.hanzo.ai/hanzoai/chat](https://factory.hanzo.ai/hanzoai/chat)
+- **Jin**: [git.zt/hanzoai/jin](https://git.zt/hanzoai/jin) — the public Jin 2 contracts and SDK (HIP-0003). Jin is a predictive latent model, not an HLLM.
+- **LLM Gateway**: [git.zt/hanzoai/gateway](https://git.zt/hanzoai/gateway)
+- **Agent Framework**: [git.zt/hanzoai/agent](https://git.zt/hanzoai/agent)
+- **MCP Tools**: [git.zt/hanzoai/mcp](https://git.zt/hanzoai/mcp)
+- **Chat Platform**: [git.zt/hanzoai/chat](https://git.zt/hanzoai/chat)
 
 ### Model Checkpoints
 - None. `huggingface.co/hanzoai/hllm-7b` and `hllm-32b`, which this HIP once linked, are not public.

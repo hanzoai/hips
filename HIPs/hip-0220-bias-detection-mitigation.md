@@ -4,7 +4,7 @@ title: Bias Detection & Mitigation
 tags: [ai-ethics, fairness, bias, evaluation]
 description: Framework for detecting, measuring, and mitigating bias in AI systems.
 author: Hanzo AI Team (@hanzoai)
-discussions-to: https://factory.hanzo.ai/hanzoai/hips/discussions
+discussions-to: https://git.zt/hanzoai/hips/discussions
 status: Living
 type: Meta
 category: Governance

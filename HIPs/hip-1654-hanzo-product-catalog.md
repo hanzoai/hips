@@ -19,7 +19,7 @@ Hanzo Product Catalog (`hanzo-apps/product-catalog`) is application #98 of the H
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/product-catalog.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/product-catalog.git`
 - **Canonical Spec:** `HIP-1654` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Professional tools
 - **Implementation Route:** `B` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

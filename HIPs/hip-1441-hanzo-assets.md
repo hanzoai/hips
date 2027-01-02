@@ -23,7 +23,7 @@ Users and agents need a durable, typed, portable way to perform this workload ra
 
 ### 1. Product boundary
 
-The app MUST support Creative asset catalog, metadata, rights, previews, versions and reusable references. Its candidate source foundations are [hanzoai/s3](https://factory.hanzo.ai/hanzoai/s3), [quickwit-oss/tantivy](https://github.com/quickwit-oss/tantivy). Repository-level license indications: Apache-2.0; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
+The app MUST support Creative asset catalog, metadata, rights, previews, versions and reusable references. Its candidate source foundations are [hanzoai/s3](https://git.zt/hanzoai/s3), [quickwit-oss/tantivy](https://github.com/quickwit-oss/tantivy). Repository-level license indications: Apache-2.0; MIT. The implementation MUST pin reviewed source revisions and audit dependencies, assets and model licenses; unknown or nonpermissive components MUST NOT be silently incorporated. Source mappings are proposed, not a fork receipt.
 
 ### 2. Application and command contract
 

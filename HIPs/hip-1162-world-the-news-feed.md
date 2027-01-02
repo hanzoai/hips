@@ -91,7 +91,7 @@ product's own edge functions (`hanzoai/world` `api/gdelt-doc.js`,
 `api/rss-proxy.js`). What it consumes are public data services — the GDELT 2.0
 Doc API and the ~180 allowlisted RSS/Atom hosts, ported verbatim from the
 frontend's list (`apps/world/allowlist.go`). Persistence is
-`factory.hanzo.ai/hanzoai/sqlite` (MIT / Apache-2.0 dual).
+`git.zt/hanzoai/sqlite` (MIT / Apache-2.0 dual).
 
 ### §7 Stage
 

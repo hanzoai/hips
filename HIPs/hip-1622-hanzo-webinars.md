@@ -19,7 +19,7 @@ Hanzo Webinars (`hanzo-apps/webinars`) is application #52 of the Hanzo 99 Profes
 
 ### 1. Product Boundary & Candidate Foundation
 
-- **Canonical Repository:** `git@git.hanzo.zt:hanzo-apps/webinars.git`
+- **Canonical Repository:** `git@git.zt:hanzo-apps/webinars.git`
 - **Canonical Spec:** `HIP-1622` (Catalog umbrellas: `HIP-1418`, `HIP-1600`)
 - **Suite / Category:** Development and publishing
 - **Implementation Route:** `E` (`F` = Fork, `E` = Engine integration, `B` = Build on shared components)

@@ -179,7 +179,7 @@ export function SearchDialog() {
           label: 'Edit on GitHub',
           description: `Edit HIP-${currentHIP} source`,
           icon: <Github className="h-4 w-4" />,
-          action: () => window.open(`https://factory.hanzo.ai/hanzoai/hips/edit/main/HIPs/hip-${currentHIP}.md`, '_blank'),
+          action: () => window.open(`https://git.zt/hanzoai/hips/edit/main/HIPs/hip-${currentHIP}.md`, '_blank'),
           keywords: ['edit', 'github', 'source', 'modify'],
         },
         {
@@ -187,7 +187,7 @@ export function SearchDialog() {
           label: 'View Raw Markdown',
           description: 'See the raw markdown file',
           icon: <FileText className="h-4 w-4" />,
-          action: () => window.open(`https://factory.hanzo.ai/hanzoai/hips/raw/branch/main/HIPs/hip-${currentHIP}.md`, '_blank'),
+          action: () => window.open(`https://git.zt/hanzoai/hips/raw/branch/main/HIPs/hip-${currentHIP}.md`, '_blank'),
           keywords: ['raw', 'markdown', 'source'],
         },
         {

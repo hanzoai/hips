@@ -32,7 +32,7 @@ This proposal defines the standard for Hanzo Node (`hanzod`), a Rust-based block
 
 All nodes participating in the Hanzo compute network MUST implement the active normative contracts in `LP-0045`, `LP-10600..10603`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), and [HIP-1483](./hip-1483-joint-multi-client-conformance.md).
 
-**Repository**: [factory.hanzo.ai/hanzoai/node](https://factory.hanzo.ai/hanzoai/node)
+**Repository**: [git.zt/hanzoai/node](https://git.zt/hanzoai/node)
 **Language**: Rust (`hanzod`, interoperable with Go `luxd` and C++ `zood`)
 **Networking**: ZAP + `NODE_PQ_HANDSHAKE_V1` (`LP-10600`, `LP-10602`, [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md); supersedes legacy `libp2p`/`gossipsub`)
 **Consensus**: Quasar (`LP-0100`/`LP-0110`, `lux-rs/node`) + PoAI A-chain attestation ([HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md))
@@ -1174,7 +1174,7 @@ The SHA-256 hash of the canonical JSON encoding of this genesis block header is 
 
 ## Reference Implementation
 
-**Repository**: [factory.hanzo.ai/hanzoai/node](https://factory.hanzo.ai/hanzoai/node)
+**Repository**: [git.zt/hanzoai/node](https://git.zt/hanzoai/node)
 
 **Crate Structure**:
 - `hanzo-node` -- Binary entry point and CLI

@@ -104,7 +104,7 @@ A request with `minLevel < 3` MUST be rejected with HTTP `422 Unprocessable Enti
   "minLevel": 5,
   "domain": "confidential-compute",
   "title": "Audit SEV-SNP KMS key-release policy before production cutover",
-  "contextUri": "https://git.hanzo.ai/acme/sovereign-deploy/pulls/42",
+  "contextUri": "https://git.zt/acme/sovereign-deploy/pulls/42",
   "acceptanceCriteria": [
     "Verify PCR/RTMR policy rejects unsigned initramfs digests",
     "Sign principal attestation statement upon completion"
