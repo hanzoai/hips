@@ -1,6 +1,6 @@
 ---
 hip: 1656
-title: "Project Seijaku — Paired OS1/Browser1 vs. OS2/Browser2 Virtualization & Agentic Benchmark Standard"
+title: "Operating Systems Index (OSI v1.0) — Project Seijaku Paired OS1/Browser1 vs. OS2/Browser2 Benchmark Standard"
 author: "Antje Worring (CEO, Hanzo AI, Inc.), Zach Kelling (Founding CTO, Hanzo AI, Inc.), Hanzo AI Engineering"
 type: Standards Track
 category: Infrastructure
@@ -9,7 +9,7 @@ created: 2027-01-01
 requires: HIP-0311, HIP-1414, HIP-1417, HIP-1521
 ---
 
-# HIP-1656: Project Seijaku — Paired OS1/Browser1 vs. OS2/Browser2 Virtualization & Agentic Benchmark Standard
+# HIP-1656: Operating Systems Index (OSI v1.0) — Project Seijaku Paired OS1/Browser1 vs. OS2/Browser2 Benchmark Standard
 
 > **Canonical Governance Metadata**
 > - **Standards Identifier:** `HIP-1656` (Hanzo Improvement Proposal)
@@ -112,7 +112,7 @@ Measured live inside isolated `hanzo-vm` (`v2.2.0`, KVM `aarch64`, host Linux `7
 
 ## Reference Implementation
 
-- Canonical paired benchmark runner: `hanzoai/os` -> `bench/os-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python, emits `hanzo.os_bench.receipt.v1` JSON for CLI agents, `hanzo-vm`, Factory CI, and `/v1/research`).
+- Canonical three-index pure-Rust workspace (`hanzoai/bench`): **HII** (`hanzo-bench`, HIP-0311), **RSI** (`rsi-bench`, HIP-1521), and **OSI** (`os-bench`, HIP-1656); shell runner in `hanzoai/os` -> `bench/os-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python, emits `hanzo.os_bench.receipt.v1` JSON for CLI agents, `hanzo-vm`, Factory CI, and `/v1/research`).
 - Minimal `os1` kernel + rootfs builders: `hanzoai/os` -> `minimal/{kernel,equivs,init,build-kernel.sh,build-rootfs.sh}`.
 - Browser multi-engine driver (`chrome`, `firefox`, `ladybird`, `lightpanda`, `obscura`): `hanzoai/browser` -> `cli/src/native/webdriver/driver.rs`.
 
