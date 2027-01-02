@@ -25,7 +25,7 @@ discovery keypairs. Nodes advertise reachability via signed `RnsAnnounce`
 envelopes (`ML-DSA-65` signature over an immutable origin payload paired with a
 mutable relay hop counter bounded at `hops <= 16`) across four composable
 transports: LAN multicast (`224.0.0.252:9185`), mDNS (`_hanzo-zap._tcp.local`),
-Pure-PQ ZAP `:9182` gossip (`0x55`), and `hanzo-dns` `plugin/rnszt` resolution
+Pure-PQ ZAP `:9999` gossip (`0x55`), and `hanzo-dns` `plugin/rnszt` resolution
 queries (`0x56`).
 
 `hanzo-dns` (`plugin/rnszt`, reachable at **`zap://dns.zt`**) projects verified
@@ -171,10 +171,10 @@ Four orthogonal transports populate and synchronize each node's `RnsRouteTable`:
 
 | Transport | Address / Identifier | Role & Scope |
 | :--- | :--- | :--- |
-| **LAN Multicast** | `224.0.0.252:9185` (UDP) | Zero-configuration L2 segment discovery. Nodes periodically broadcast signed announce digests or full announces; when a datagram exceeds path MTU, peers fetch the full `RnsAnnounce` over `:9182` (`0x55`). |
-| **mDNS / DNS-SD** | `_hanzo-zap._tcp.local` | Local network workstation, desktop, and appliance advertisement carrying TXT records (`dest=<hex32>`, `zone=<org_zone>`, `port=9182`). Triggers signed `RnsAnnounce` verification over `:9182` before trusting routes. |
-| **Pure-PQ ZAP Gossip** | TCP `:9182`, opcode **`0x55`** ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §3) | Authenticated L3 / WAN / cross-VLAN multi-hop `RnsAnnounce` synchronization (`hops <= 16`) over persistent Pure-PQ TLS 1.3 links. |
-| **DNS Resolution RPC** | TCP `:9182` / UDS, opcode **`0x56`** ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §3) | Low-latency lookup interface queried by `hanzo-dns` `plugin/rnszt` to resolve FQDN and `DestHash` records from `RnsRouteTable`. |
+| **LAN Multicast** | `224.0.0.252:9185` (UDP) | Zero-configuration L2 segment discovery. Nodes periodically broadcast signed announce digests or full announces; when a datagram exceeds path MTU, peers fetch the full `RnsAnnounce` over `:9999` (`0x55`). |
+| **mDNS / DNS-SD** | `_hanzo-zap._tcp.local` | Local network workstation, desktop, and appliance advertisement carrying TXT records (`dest=<hex32>`, `zone=<org_zone>`, `port=9999`). Triggers signed `RnsAnnounce` verification over `:9999` before trusting routes. |
+| **Pure-PQ ZAP Gossip** | TCP `:9999`, opcode **`0x55`** ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §3) | Authenticated L3 / WAN / cross-VLAN multi-hop `RnsAnnounce` synchronization (`hops <= 16`) over persistent Pure-PQ TLS 1.3 links. |
+| **DNS Resolution RPC** | TCP `:9999` / UDS, opcode **`0x56`** ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) §3) | Low-latency lookup interface queried by `hanzo-dns` `plugin/rnszt` to resolve FQDN and `DestHash` records from `RnsRouteTable`. |
 
 Route selection order when multiple paths exist for one `DestHash`:
 
@@ -214,7 +214,7 @@ enforce global `.zt` split-DNS so `.zt` queries route exclusively to
    `systemd-resolved` `Domains=~zt`, macOS `/etc/resolver/zt`, Kubernetes
    CoreDNS/NodeLocalDNS `zt` server block) MUST pin the `~zt` routing-only
    domain strictly to `hanzo-dns` (local stub or `zap://dns.zt` over Pure-PQ
-   ZAP `:9999` / `:9182` `0x56`).
+   ZAP `:9999` / UDS `0x56`).
 2. **Zero Public DNS Leakage**: Resolvers MUST fail closed (`NXDOMAIN` /
    `SERVFAIL`) if `hanzo-dns` cannot answer a `.zt` query; forwarding any
    `*.zt` query to public DNS upstreams (`1.1.1.1`, `8.8.8.8`, ISP resolvers,
@@ -237,7 +237,7 @@ caching:
    immediately without issuing a `0x56` upstream query.
 2. **Stale Hit (`soft_ttl < age <= hard_ttl`, default `300s`)**: Return the
    cached records immediately to the caller while triggering one coalesced
-   asynchronous background refresh over `:9182` (`0x56`). Single-flight
+   asynchronous background refresh over `:9999` / UDS (`0x56`). Single-flight
    deduplication prevents concurrent thundering herds for the same FQDN.
 3. **Hard Expiry (`age > hard_ttl`) or Explicit Revocation**: Perform a
    synchronous `0x56` lookup; return `NXDOMAIN` or `SERVFAIL` if no valid
@@ -274,10 +274,10 @@ Canonical internal `.zt` bootstrap and core services (resolved via `hanzo-dns`
   origin payload immutable while mutating only `hops <= 16` in the relay header
   allows arbitrary untrusted intermediate relays to propagate announces across
   segmented networks without weakening end-to-end cryptographic provenance.
-- **Why combine LAN multicast, mDNS, and `:9182` ZAP gossip**: LAN multicast
+- **Why combine LAN multicast, mDNS, and `:9999` ZAP gossip**: LAN multicast
   (`224.0.0.252:9185`) and mDNS (`_hanzo-zap._tcp.local`) provide zero-config
   cold-start discovery on local segments where no seed peers are configured,
-  while `:9182` (`0x55`) extends convergence seamlessly across L3 routed links
+  while `:9999` (`0x55`) extends convergence seamlessly across L3 routed links
   and overlay tunnels where multicast is blocked.
 - **Why stale-while-revalidate in `plugin/rnszt`**: Serving warm cached records
   during asynchronous `0x56` revalidation keeps DNS latency predictable under
@@ -301,7 +301,7 @@ Canonical internal `.zt` bootstrap and core services (resolved via `hanzo-dns`
    limits prevents routing loops and multicast amplification attacks.
 4. **DNS Cache Poisoning**: `plugin/rnszt` queries local or authenticated peer
    `RnsRouteTable` instances exclusively over UDS or Strict Pure-PQ mTLS
-   (`:9182` opcode `0x56`), preventing on-path DNS tampering.
+   (`:9999` / UDS opcode `0x56`), preventing on-path DNS tampering.
 5. **Public Spec Hygiene**: Endpoints in `RnsAnnounce` are learned dynamically
    at runtime; public specifications and default configurations MUST NOT embed
    private cluster LAN IP addresses or secret paths.

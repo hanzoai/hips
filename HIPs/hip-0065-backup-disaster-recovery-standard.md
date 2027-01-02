@@ -347,7 +347,7 @@ automated restore tests on every backup:
 3. **Data consistency check**: For Hanzo SQL, run `sql_restore --list` to
    verify the dump TOC is valid. For Hanzo Datastore, run `CHECK TABLE` on
    restored tables. For KV, verify the restored ZapDB snapshot key count via
-   `hanzod` (`ZAP_MSG_KV_BIN = 302` on `:9182`).
+   `hanzod` (`ZAP_MSG_KV_BIN = 302` on `zap://kv.zt` `:9999` / UDS).
 
 Verification runs as a CronJob at 04:00 UTC daily (`backup-verify --all-critical`).
 Failures trigger PagerDuty alerts at the same severity as a production outage.

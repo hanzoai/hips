@@ -103,7 +103,7 @@ Hanzo CA MUST expose its service interface via `zip.App` ([HIP-0122](./hip-0122-
 - **Primary Transport**: Pure Native Binary PQ ZAP (`zap://`, `0x82`
   `OpRequest`, `0x83` `OpResponse`, `0x84` `StreamFrame`, `NextProtos: nil`,
   fail-closed `ML-KEM-1024` + `ML-DSA-65`, zero `zap+pq://` scheme soup) over
-  default TCP port **`:9999`** (and multiplexed `:9182`) and Unix sockets
+  default TCP port **`:9999`** and Unix sockets
   ([HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
 - **Edge Transport**: HTTP/JSON via fasthttp on `:8080` and native Binary
   WebSocket at `/v1/ws` when explicitly enabled at the edge.
@@ -191,7 +191,7 @@ for cluster workloads):
   exclusively over **Pure Native Binary PQ ZAP** (`0x82` `OpRequest`, `0x83`
   `OpResponse`, `0x84` `StreamFrame` per [HIP-1512](./hip-1512-pure-native-binary-pq-zap-and-binary-ws.md)).
 - Nodes hot-swap rotated keypairs and chains atomically in memory without
-  terminating active `:9999` or `:9182` multiplexed ZAP connections.
+  terminating active `:9999` multiplexed ZAP connections.
 
 #### 5.4 Permissionless RNS Peer Isolation
 

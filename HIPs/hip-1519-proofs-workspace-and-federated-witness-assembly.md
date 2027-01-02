@@ -17,7 +17,7 @@ requires: HIP-0005, HIP-0129, HIP-0311, HIP-1332, HIP-1403, HIP-1478, HIP-1482, 
 > - **Executive Leadership:** **Antje Worring** (CEO, Hanzo AI, Inc.) · **Zach Kelling** (Founding CTO, Hanzo AI, Inc.)
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Open Mathematical Commons:** Zoo Labs Foundation (`https://zips.zoo.ngo`, `ZIP-0903..0909`)
-> - **Verification Corpus Anchor:** `hanzoai/proofs@542c92e2` (`crates/hanzo-witness-abi`, `provers/`, `manifest/away_theorems.yaml`) · **Kai Verifier Anchor:** `hanzoai/kai@28320b01`
+> - **Verification Corpus Anchor (M0):** `hanzoai/proofs@534c4ecf6b` (`crates/hanzo-witness-abi`, `provers/`, `manifest/away_theorems.yaml`) · **Kai Verifier Anchor (M2):** `hanzoai/kai@6d80b091e2` · **Paper Anchor:** `hanzoai/papers@064e40a` ([*A Witness Is All You Need*](https://papers.hanzo.ai/a-witness-is-all-you-need/))
 > - **Companion Hanzo Standards:** [HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) (Satori RSI Harness & Cloud Plane) · [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (Witnessed ML Engine & Model Runtime) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (Hanzo Bench Verification Suites & Satori Ledger Receipts)
 
 ## Abstract
@@ -30,7 +30,7 @@ In accordance with the **Hanzo HIP vs. Zoo ZIP** architectural split ([HIP-1518]
 2. **`proofs.hanzo.ai` Two-Plane Workspace & 80-Node Dependency Graph (§2):** Public vs. `private_staging` workspace architecture behind `/v1/zoo/editorial` ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md)), canonical `proofs/` layout, machine-readable `<artifact>.meta.json` manifests, and the deterministic **80-node Mathematical Dependency Graph** for blocking-lemma prioritization, cycle/axiom-conflict rejection, and retraction propagation.
 3. **Federated Witness Assembly & FIPS 204 `ML-DSA-65` Receipts (§3):** Clean-room ingestion of distributed local patch witnesses from the Zoo Mathematical Commons (`ZIP-0903`), fail-closed `ZIP-0906` sheaf-descent gluing enforcement, and canonical `hanzo-witness-receipt-v1` post-quantum receipts.
 4. **Independent Verifier-Evolution Trust Boundary (§4):** Seven-gate fail-closed upgrade protocol for $V_t \longrightarrow V_{t+1}$ anchored in FIPS 204 **`ML-DSA-65` human steward authorization tokens**, preventing self-modifying models or RSI loops from weakening proof kernels, holdouts, or acceptance policies.
-5. **Kai `POST /v1/decisions` Six-Verdict Epistemic Acceptance Boundary (§5):** Integration of `hanzoai/kai@28320b01` beneath **Nio**'s absorbing deterministic `DENY` lattice ([HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)), enforcing six epistemic verdicts over independent kernel and empirical Science Ledger receipts while strictly prohibiting Kai from replacing proof kernels.
+5. **Kai `POST /v1/decisions` Six-Verdict Epistemic Acceptance Boundary (§5):** Integration of `hanzoai/kai@6d80b091e2` beneath **Nio**'s absorbing deterministic `DENY` lattice ([HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)), enforcing six epistemic verdicts over FIPS 204 `ML-DSA-65` attested 10-gate kernel receipts and empirical Science Ledger receipts while strictly prohibiting Kai from replacing proof kernels.
 6. **Science Ledger Verification Receipt Schema (§6):** Immutable, post-quantum attested provenance record (`hanzo.science.math_receipt.v1`) binding kernel outputs, witness assemblies, Kai verdicts, and retractions across Hanzo Cloud and Zoo (`ZIP-0903`).
 
 ### Epistemic Discipline and Verified Corpus Baseline (HIP-0311)
@@ -39,13 +39,13 @@ Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md
 
 | Component | Status | Verified Baseline / Exact Scope |
 | :--- | :--- | :--- |
-| Universal Rust `Witness` ABI (`hanzoai/proofs@542c92e2`, `crates/hanzo-witness-abi`) | **Verified pure-Rust baseline** | Zero-dependency `std`-only Rust crate implementing `Witness`, all 16 `FoundationId` institutions, fail-closed `verify_translation`, checked `compose_witnesses`, `DegeneracyGate`, and `#[cfg(kani)]` bounded harnesses (`13/13` tests + negative controls + release microbenchmarks passing; `0` clippy warnings). |
-| Lean 4.14.0 verification corpus (`hanzoai/proofs@542c92e2`) | **Machine-checked baseline** | `108/108` Satori theorems across 10 modules (`ZIP-0904..0909` anchors, including `WitnessAlgebra` and `HopfSymbolicDynamics`) pass with `0 sorry`, `0` custom axioms, and `0 Classical.choice`. |
-| Z3 5.5.0 SMT obligation suite (`hanzoai/proofs@542c92e2`) | **Machine-checked baseline** | `48/48` Satori SMT obligations (`satori/**/*.smt2`) plus `9/9` `provers/smt/` `QF_LRA` + `QF_FP` (`PTQ1_0` ternary quantization and IEEE-754 `DegeneracyGate`) obligations (`57/57` total) verified `unsat` in `< 1s`. |
-| P0/P1 multi-prover harnesses (`provers/` in `hanzoai/proofs@542c92e2`) | **Active / Staged CI** | `provers/verus/certified_transition.rs` (Verus), `provers/cubical-agda/CayleyDicksonHorn.agda` (`--cubical --safe`), `provers/cvc5/check_alethe.sh` (dual Z3 + cvc5 Alethe runner), and `provers/tla/CertifiedLineage.tla` (TLA+/Apalache). |
-| Mathematical Dependency Graph & `AWAY-*` Manifest (`hanzoai/proofs`) | **Active baseline** | Indexes `100+` verified definitions, theorems, SMT obligations, and obstruction anchors alongside `manifest/away_theorems.yaml` enforcing the 8-Point Release Gate (`G1..G8`). |
-| Kai 6-verdict epistemic boundary (`hanzoai/kai@28320b01`) | **Partial / Staged integration** | Obstruction-aware decision verifier and sheaf-descent hooks landed in `hanzoai/kai@28320b01`; full multi-generation RSI gating remains gated behind Milestone-1 ([HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) §5.3). |
-| `proofs.hanzo.ai` public web workspace & federated `/v1/zoo/witness` assembly | **Draft / Partial** | Extends shipped `/v1/rlvr`, `/v1/zoo/editorial`, and `ML-DSA-65` receipt infrastructure ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md), [HIP-1511](./hip-1511-safe-public-rlvr-mining-and-poai-merkle-settlement.md)). |
+| Universal Rust `Witness` ABI (`hanzoai/proofs@534c4ecf6b`, `crates/hanzo-witness-abi`) | **M0 Complete (verified pure-Rust baseline)** | Zero-dependency `std`-only Rust crate implementing `Witness`, all 16 `FoundationId` institutions, fail-closed `verify_translation`, checked `compose_witnesses`, `DegeneracyGate`, and `#[cfg(kani)]` bounded harnesses (`13/13` tests + negative controls + release microbenchmarks passing; `0` clippy warnings). |
+| Lean 4.14.0 verification corpus (`hanzoai/proofs@534c4ecf6b`) | **M0 Complete (machine-checked baseline)** | `114/114` Satori theorems across `10` modules and `386/386` total theorems across `47` corpus modules (`ZIP-0904..0909` anchors, including typed 10-gate `HardGateRecord`, 5-way `HornOutcome`, and constructive fiber lower bound `|F_g| <= 2^b`) pass under strict transitive `{propext, Quot.sound}` allowlist with `0 sorry`, `0` custom axioms, and `hanzo-proof-check --strict-satori` (`11/11`). |
+| Z3 5.5.0 SMT obligation suite (`hanzoai/proofs@534c4ecf6b`) | **M0 Complete (machine-checked baseline)** | `48/48` Satori SMT obligations (`satori/**/*.smt2`) plus `9/9` `provers/smt/` `QF_LRA` + `QF_FP` (`PTQ1_0` ternary quantization and IEEE-754 `DegeneracyGate`) obligations (`57/57` total) verified `unsat` in `< 1s`. |
+| P0/P1 multi-prover harnesses (`provers/` in `hanzoai/proofs@534c4ecf6b`) | **Active / Staged CI** | `provers/verus/certified_transition.rs` (Verus), `provers/cubical-agda/CayleyDicksonHorn.agda` (`--cubical --safe`), `provers/cvc5/check_alethe.sh` (dual Z3 + cvc5 Alethe runner), and `provers/tla/CertifiedLineage.tla` (TLA+/Apalache). |
+| Mathematical Dependency Graph & `AWAY-*` Manifest (`hanzoai/proofs@534c4ecf6b`) | **M0 Complete** | Indexes verified definitions, theorems, SMT obligations, and obstruction anchors alongside `manifest/away_theorems.yaml` enforcing the 8-Point Release Gate (`G1..G8`) and typed 10-gate `HardGateRecord`. |
+| Kai 6-verdict epistemic boundary (`hanzoai/kai@6d80b091e2`) | **M2 Complete (hardened boundary)** | Pinned `Lean4 4.14.0` / `Z3 5.5.0`, real FIPS 204 `ML-DSA-65` `HumanAuthorizationToken` verification over canonical `(target_version, target_root_sha256, steward_id)`, signed `ProverCiAttestation`, and complete typed 10-gate `ProofKernelReceipt` (`29/29` tests passing, `0` clippy warnings). Live M3–M5 multi-generation neural/collective RSI gating remains strictly **OPEN**. |
+| `proofs.hanzo.ai` public web workspace & federated `/v1/zoo/witness` assembly | **M5 OPEN (Draft / Partial)** | Extends shipped `/v1/rlvr`, `/v1/zoo/editorial`, and `ML-DSA-65` receipt infrastructure ([HIP-1508](./hip-1508-editorial-publication-gate-science-fleet-and-native-latex-cms.md), [HIP-1511](./hip-1511-safe-public-rlvr-mining-and-poai-merkle-settlement.md)); multi-node federated commons execution remains strictly open. |
 
 ## Motivation
 
@@ -88,7 +88,7 @@ Conforming `proofs.hanzo.ai` pipelines organize **16 formal foundations** (`Foun
 
 | Tier | Foundation (`FoundationId`) | Canonical ID | Institution / Primary Verification Role | Default Axiom Profile & Mandatory Audit |
 | :--- | :--- | :--- | :--- | :--- |
-| **`P0`** | **Lean 4** | `lean4` | Primary algebraic, categorical, witnessed-morphism, and safety-invariant kernel (`4.14.0`, `108/108` Satori) | `PropExt`, `QuotSound`, `ClassicalChoice`, `AxiomK`; zero `sorry`/`admit`; automated `#print axioms` audit (`0 Classical.choice` in Satori core). |
+| **`P0`** | **Lean 4** | `lean4` | Primary algebraic, categorical, witnessed-morphism, and safety-invariant kernel (`4.14.0`, `114/114` Satori / `386/386` corpus) | Strict transitive `{propext, Quot.sound}` allowlist in Satori core; zero `sorry`/`admit`; automated `hanzo-proof-check --strict-satori` (`11/11`) axiom audit. |
 | **`P0`** | **Cubical Agda** | `cubical-agda` | Constructive homotopy theory, 2D Kan horn filling (`hfill`), and witnessed reconstruction equivalence (`provers/cubical-agda/CayleyDicksonHorn.agda`) | `ConstructiveCore`, `FunExt`, `Univalence`; strictly `--cubical --safe` (implies `--without-K`, rejects `AxiomK`). |
 | **`P0`** | **Z3** | `z3` | Bounded algebraic (`QF_LRA`/`QF_NRA`), IEEE-754 floating-point (`QF_FP`), and finite-model counterexample search (`5.5.0`, `57/57` obligations) | `ClassicalLogic`, `BoundedSmtDecision`; deterministic timeout (`-T:10`) and explicit `CHECK_*_EXPECT_(UNSAT\|SAT)` verdicts. |
 | **`P0`** | **cvc5** | `cvc5` | Dual-SMT cross-verification emitting independently checkable Alethe proof certificates (`provers/cvc5/check_alethe.sh`) | `ClassicalLogic`, `BoundedSmtDecision`, `AletheProofCertificate`; `--produce-proofs --dump-proofs --proof-format=alethe`. |
@@ -171,7 +171,9 @@ prover:
   z3_version: "5.5.0"
   verify_command: "./scripts/verify-lean.sh && ./scripts/verify-z3.sh"
   satori_modules: 10
-  satori_theorems_verified: 108
+  satori_theorems_verified: 114
+  corpus_modules: 47
+  corpus_theorems_verified: 386
   z3_obligations_verified: 57
   custom_axioms: 0
   classical_choice: 0
@@ -246,7 +248,7 @@ Formal artifacts MUST adhere to the canonical `proofs/` taxonomy (`foundations/`
 
 #### 2.3 Deterministic 80-Node Mathematical Dependency Graph
 
-`proofs.hanzo.ai` maintains an append-only, deterministically rebuilt **Mathematical Dependency Graph** $G = (V, E)$ (baseline: **`80` indexed Satori nodes** anchored to `hanzoai/proofs@d2c1310d`, expanding monotonically as new definitions, theorems, SMT obligations, obstructions, and experiments land):
+`proofs.hanzo.ai` maintains an append-only, deterministically rebuilt **Mathematical Dependency Graph** $G = (V, E)$ (anchored to `hanzoai/proofs@534c4ecf6b`, expanding monotonically as new definitions, theorems, SMT obligations, obstructions, and experiments land):
 
 - **Typed Edges $E$:** `depends_on`, `refutes`, `obstructs`, `translates_to`, `witnesses`, `empirically_tests`, and `retracts`.
 - **Mandatory Automated Graph Audits:**
@@ -309,7 +311,7 @@ The verification environment $V_t$ comprises pinned proof-kernel container diges
 
 ### 5. Kai `POST /v1/decisions` Six-Verdict Epistemic Acceptance Boundary
 
-**Kai** (`POST /v1/decisions`, [HIP-1332](./hip-1332-kai-the-decision-model.md), `hanzoai/kai@28320b01`) enforces the typed epistemic policy boundary over independently generated proof-kernel and empirical Science Ledger receipts, composed strictly beneath **Nio**'s absorbing deterministic `DENY` lattice (`v_eff = v_det ⊔ v_kai`, [HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)).
+**Kai** (`POST /v1/decisions`, [HIP-1332](./hip-1332-kai-the-decision-model.md), `hanzoai/kai@6d80b091e2`) enforces the typed epistemic policy boundary over independently generated, FIPS 204 `ML-DSA-65` attested 10-gate proof-kernel receipts and empirical Science Ledger receipts, composed strictly beneath **Nio**'s absorbing deterministic `DENY` lattice (`v_eff = v_det ⊔ v_kai`, [HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)).
 
 #### 5.1 Hard Separation From Proof Kernels
 
@@ -349,7 +351,7 @@ Every proof check, federated witness assembly, obstruction proof, Kai acceptance
     "artifact_sha256": "<64-hex>"
   },
   "environment": {
-    "prover_or_service": "lean4@4.14.0 | z3@5.5.0 | cubical-agda | kai@28320b01",
+    "prover_or_service": "lean4@4.14.0 | z3@5.5.0 | cubical-agda | kai@6d80b091e2",
     "container_digest": "sha256:<64-hex>",
     "git_commit": "<40-hex>"
   },
@@ -384,7 +386,7 @@ Every proof check, federated witness assembly, obstruction proof, Kai acceptance
 
 ## Rationale
 
-- **Why pair Lean 4.14.0 (`59/59` Satori / `331/331` total) + Z3 5.5.0 (`40/40`) with staged Cubical Agda:** Lean 4 and Z3 deliver immediate machine-checked coverage for algebraic, categorical, and bounded constraint theorems (`ZIP-0904..0909`), while staged Cubical Agda adds constructive homotopy and open-box Kan filling behind a strict axiom-compatibility gate.
+- **Why pair Lean 4.14.0 (`114/114` Satori across `10` modules / `386/386` total across `47` corpus modules) + Z3 5.5.0 (`57/57`) with staged Cubical Agda:** Lean 4 and Z3 deliver immediate machine-checked coverage for algebraic, categorical, and bounded constraint theorems (`ZIP-0904..0909`), while staged Cubical Agda adds constructive homotopy and open-box Kan filling behind a strict axiom-compatibility gate.
 - **Why require `ML-DSA-65` human steward tokens for $V_t \to V_{t+1}$:** Cryptographically binding verifier upgrades to hardware-backed human quorum tokens physically enforces the separation between self-improving learners and the verification root of trust.
 - **Why split benchmarking into [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md):** Decoupling formal verification infrastructure (`HIP-1519`) from empirical evaluation harnesses (`HIP-1521`) mirrors the fundamental epistemic separation between deductive proof checking and statistical benchmarking.
 

@@ -56,25 +56,25 @@ Implementations MUST treat **chain** as the polymorphic unit across L0, L1, and 
 
 The closed product `{lux, hanzo, zoo} x {mainnet, testnet, devnet}` defines nine canonical environments. The machine-readable authority is [schemas/genesis-networks.json](../schemas/genesis-networks.json), validated against Draft 2020-12 schema [schemas/genesis-networks.schema.json](../schemas/genesis-networks.schema.json).
 
-#### 2.1 Network Identifiers, Topology, and Disjoint Port Allocation
+#### 2.1 Network Identifiers, Topology, and Unified Transport
 
-Every conforming runtime MUST pin the exact identifiers, genesis artifact digests, and disjoint default port blocks below:
+Every conforming runtime MUST pin the exact identifiers, genesis artifact digests, and canonical transport bindings below. Per [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md), all P2P consensus, Quasar, and control-plane traffic across every network multiplexes over **ONE unified Pure-PQ mTLS 1.3 ZAP port (`:9999`, `zap://<host>.zt`)** or local UDS with strict cryptographic domain separation (§2.2) — zero HTTP for consensus/P2P/state-sync and zero legacy `:9631` / `:9182` / `:2380` / `:19653` ports. Optional external HTTP JSON-RPC listeners are strictly bounded to `:9630` (`luxd`), `127.0.0.1:3690` (`hanzod` loopback), and `:2000` (`zood`):
 
-| ID | Family | Env | Topology | Primary Net ID | Logical Net ID | EVM Chain ID (`CAIP-2`) | Native Token | Ports (RPC / P2P / ZAP / Metrics) | Genesis `SHA3-256` (prefix) |
+| ID | Family | Env | Topology | Primary Net ID | Logical Net ID | EVM Chain ID (`CAIP-2`) | Native Token | Canonical Transport (ZAP P2P / Optional JSON-RPC) | Genesis `SHA3-256` (prefix) |
 |---|---|---|---|---:|---:|---:|---|---|---|
-| `lux-mainnet` | `lux` | `mainnet` | `primary-l0` | `1` | `1` | `96369` (`eip155:96369`) | `LUX` | `9630 / 9631 / 9632 / 9633` | `0xf13c908479979391...` |
-| `lux-testnet` | `lux` | `testnet` | `primary-l0` | `2` | `2` | `96368` (`eip155:96368`) | `LUX` | `9640 / 9641 / 9642 / 9643` | `0x63fdeddb64f32bb3...` |
-| `lux-devnet` | `lux` | `devnet` | `primary-l0` | `3` | `3` | `96367` (`eip155:96367`) | `LUX` | `9650 / 9651 / 9652 / 9653` | `0xd7399195c11e24ac...` |
-| `hanzo-mainnet` | `hanzo` | `mainnet` | `sovereign-l1` | `1` | `36963` | `36963` (`eip155:36963`) | `AI` | `9730 / 9731 / 9732 / 9733` | `0x430a7c57389335dd...` |
-| `hanzo-testnet` | `hanzo` | `testnet` | `sovereign-l1` | `2` | `36962` | `36962` (`eip155:36962`) | `AI` | `9740 / 9741 / 9742 / 9743` | `0x039e2f91f10367aa...` |
-| `hanzo-devnet` | `hanzo` | `devnet` | `sovereign-l1` | `3` | `36964` | `36964` (`eip155:36964`) | `AI` | `9750 / 9751 / 9752 / 9753` | `0xee089dd4da82cb7a...` |
-| `zoo-mainnet` | `zoo` | `mainnet` | `anchored-l2` | `1` | `200200` | `200200` (`eip155:200200`) | `ZOO` | `9830 / 9831 / 9832 / 9833` | `0xda437997057a3116...` |
-| `zoo-testnet` | `zoo` | `testnet` | `anchored-l2` | `2` | `200201` | `200201` (`eip155:200201`) | `ZOO` | `9840 / 9841 / 9842 / 9843` | `0x183ea0332bb4eb85...` |
-| `zoo-devnet` | `zoo` | `devnet` | `anchored-l2` | `3` | `200202` | `200202` (`eip155:200202`) | `ZOO` | `9850 / 9851 / 9852 / 9853` | `0x9713b5659000643c...` |
+| `lux-mainnet` | `lux` | `mainnet` | `primary-l0` | `1` | `1` | `96369` (`eip155:96369`) | `LUX` | `zap://chain.zt` (`:9999` / UDS) / `:9630` | `0xf13c908479979391...` |
+| `lux-testnet` | `lux` | `testnet` | `primary-l0` | `2` | `2` | `96368` (`eip155:96368`) | `LUX` | `zap://chain.zt` (`:9999` / UDS) / `:9630` | `0x63fdeddb64f32bb3...` |
+| `lux-devnet` | `lux` | `devnet` | `primary-l0` | `3` | `3` | `96367` (`eip155:96367`) | `LUX` | `zap://chain.zt` (`:9999` / UDS) / `:9630` | `0xd7399195c11e24ac...` |
+| `hanzo-mainnet` | `hanzo` | `mainnet` | `sovereign-l1` | `1` | `36963` | `36963` (`eip155:36963`) | `AI` | `zap://chain.zt` (`:9999` / UDS) / `127.0.0.1:3690` | `0x430a7c57389335dd...` |
+| `hanzo-testnet` | `hanzo` | `testnet` | `sovereign-l1` | `2` | `36962` | `36962` (`eip155:36962`) | `AI` | `zap://chain.zt` (`:9999` / UDS) / `127.0.0.1:3690` | `0x039e2f91f10367aa...` |
+| `hanzo-devnet` | `hanzo` | `devnet` | `sovereign-l1` | `3` | `36964` | `36964` (`eip155:36964`) | `AI` | `zap://chain.zt` (`:9999` / UDS) / `127.0.0.1:3690` | `0xee089dd4da82cb7a...` |
+| `zoo-mainnet` | `zoo` | `mainnet` | `anchored-l2` | `1` | `200200` | `200200` (`eip155:200200`) | `ZOO` | `zap://chain.zt` (`:9999` / UDS) / `:2000` | `0xda437997057a3116...` |
+| `zoo-testnet` | `zoo` | `testnet` | `anchored-l2` | `2` | `200201` | `200201` (`eip155:200201`) | `ZOO` | `zap://chain.zt` (`:9999` / UDS) / `:2000` | `0x183ea0332bb4eb85...` |
+| `zoo-devnet` | `zoo` | `devnet` | `anchored-l2` | `3` | `200202` | `200202` (`eip155:200202`) | `ZOO` | `zap://chain.zt` (`:9999` / UDS) / `:2000` | `0x9713b5659000643c...` |
 
 Full 32-byte `sha256` and `sha3_256` genesis artifact digests, primary network artifact digests (`luxdao/genesis/configs/{mainnet,testnet,devnet}/network.json`), and security/certificate profiles (`LUX_STRICT_PQ`, `HANZO_STRICT_PQ`, `ZOO_STRICT_PQ`; `aurora` for mainnet/testnet, `pulsar` for devnet) are pinned in [schemas/genesis-networks.json](../schemas/genesis-networks.json).
 
-All 36 default TCP/UDP ports across the nine environments MUST remain mutually disjoint so a single multi-network supervisor can host all nine engines concurrently without port conflict.
+All nine environments multiplex cleanly over the single unified `:9999` Pure-PQ ZAP socket (or local UDS) using `(family, environment, logicalNetworkId)` domain separation (§2.2) so a single multi-network supervisor hosts all nine engines concurrently with zero per-network port sprawl.
 
 #### 2.2 Cryptographic Domain Separation Formulas
 

@@ -273,6 +273,37 @@ are marked `unverified` pending probe.
 proposal-level evidence (HIP or repo). If a product had zero evidence, it
 would be `unverified` with `proof_url: null`, `last_verified: null`.
 
+### 7. Mandatory Cross-Ecosystem Architectural Invariants
+
+Every canonical product in the ecosystem map MUST conform to the three
+platform-wide invariants specified in
+[HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md):
+
+1. **Canonical CS/Systems Naming:** Packages, modules, types, and symbols MUST
+   use plain CS/systems nouns (`db`, `lease`, `id`, `idempotency`, `redact`,
+   `geo`, `meter`, `drain`, `rpc`, `cluster`, `testutil`) in flat namespaces
+   with no compound words and hidden internals. Poetic/thesaurus-Latin names
+   (`locus`, `tenure`, `mint`, `once`, `scrub`, `locate`, `supply`, `plane`,
+   `coord`, `kit`, `seam`, `wire`, `forge`) are forbidden.
+2. **Canonical Data Topology:** Every relational service maps 1:1 between
+   OSS/local (`<service>.db` SQLite) and production (`<service>` PostgreSQL DB
+   on the single shared `hanzo-sql` cluster), isolating tenants via `org_id` +
+   fail-closed PostgreSQL RLS
+   (`USING (org_id = NULLIF(current_setting('app.org_id', true), ''))`).
+   Per-tenant `s_<52>` schemas are forbidden; only `base`
+   ([HIP-1104](./hip-1104-base-hosted-backend.md)) creates per-tenant isolation
+   for user-defined custom tables, strictly lazily on first write. Heavy
+   append-only and indexed datasets (`audit_log`, `people`/`leads`, `o11y`, git
+   search indices, CI logs) live in `hanzo-datastore` + `s3`, never Postgres.
+3. **Unified Pure-PQ ZAP `:9999` + UDS Transport:** All native binary protocols
+   (consensus P2P, Quasar, SQL, KV, Datastore, S3, MPC, KMS, IAM, Edge, Cloud)
+   share ONE Pure-PQ mTLS 1.3 (`ML-KEM-1024 + ML-DSA-65/87`) ZAP port `:9999`
+   (`zap://<host>.zt`, zero port numbers in config) over the network and ZAP
+   over UDS locally. Zero HTTP for consensus, P2P, bootstrap, or state-sync;
+   zero legacy ports (`:9182`, `:2380`, `:9631`, `:19653`); optional HTTP
+   JSON-RPC bounded strictly to `127.0.0.1:3690` (`hanzod` loopback), `:9630`
+   (`luxd`), and `:2000` (`zood`).
+
 ## Rationale
 
 ### Why a separate HIP instead of extending HIP-1418?
@@ -328,6 +359,7 @@ other is "unknown." Conflating them hides gaps.
 - HIP-1414 — Hanzo OS — Reproducible Native and Web Runtime
 - HIP-1418 — Hanzo AI — Application Catalog and Launch Contract
 - HIP-1400 — Hanzo OS Conformance & Specification Manifest
+- [HIP-1528](./hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md) — Canonical Naming, One-DB-Per-Service RLS, and Unified Pure-PQ ZAP Transport
 
 ## Copyright
 

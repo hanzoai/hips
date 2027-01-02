@@ -27,7 +27,7 @@ This HIP specifies the capability and, because the split that created it is the
 interesting part, the store boundary that made the split legal under
 HIP-0139 §7.2. For infrastructure-level distributed KV, rate limiting, and lease
 coordination (`hanzo-kv`), `hanzod` embeds Quasar-replicated **ZapDB** KV directly
-on `:9182` via Pure-PQ binary ZAP opcode `ZAP_MSG_KV_BIN = 302` (`CASDEL`,
+on `zap://kv.zt` (`:9999` / UDS) via Pure-PQ binary ZAP opcode `ZAP_MSG_KV_BIN = 302` (`CASDEL`,
 `CASEXTEND`, `RATELIMIT`, `PUBLISH`), retiring separate Valkey pods
 ([HIP-0403](./hip-0403-kv-crd.md), [HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md),
 [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)).

@@ -54,7 +54,7 @@ Effective December 25, 2026, all four seams below and the full decentralized ZAP
 | [HIP-1163](./hip-1163-x402-pay-per-request.md) | `x402` v2 pay-per-request wire format and settle-once store |
 | [HIP-1473](./hip-1473-hanzo-mesh-collective-intelligence-civilization.md), [HIP-1475](./hip-1475-opt-in-compute-sharing.md) | Hanzo Mesh placement, mobile app-store compliance, default-off compute sharing, and the 4 explicit pools (`open-research`, `open-source`, `free-network`, `idle-resale`) |
 | [HIP-1479](./hip-1479-cross-chain-proof-of-ai-emission-and-a-chain-attestation.md) | A-chain attestation (`lux/poai/record/v2`), strict-PQ warp envelopes, and `0x0300000000000000000000000000000000000000` precompile |
-| [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Two consensus domains (Local Quasar HA `:9182` vs. Hanzo L1 `36963`), monotonic fencing epochs, canonical `FIPS 204 ML-DSA-65` receipt (`hanzo-receipt-v1`), durable binary outbox, sign-off invariants, equal-footing operator rule |
+| [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | Two consensus domains (Local Quasar HA `:9999` / UDS vs. Hanzo L1 `36963`), monotonic fencing epochs, canonical `FIPS 204 ML-DSA-65` receipt (`hanzo-receipt-v1`), durable binary outbox, sign-off invariants, equal-footing operator rule |
 | Lux `LP-0200` / `LP-0270` (<https://git.hanzo.ai/luxdao/lps>) | Quasar BFT consensus and post-quantum `QuasarCert` finality |
 | Lux `LP-0510` (<https://git.hanzo.ai/luxdao/lps>) | Stateless light client header chain and Merkle proof verification |
 | Lux `LP-1050` (<https://git.hanzo.ai/luxdao/lps>) | Post-quantum EVM `0x50` transaction lane and `pqOnlyTimestamp` enforcement |

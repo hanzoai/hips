@@ -40,9 +40,9 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 
 | | shipped | partial | none | not assessed |
 |:--|--:|--:|--:|--:|
-| Go | 173 | 65 | 3 | 184 |
-| C++ | 1 | 5 | 0 | 419 |
-| Rust | 22 | 58 | 1 | 344 |
+| Go | 173 | 66 | 3 | 240 |
+| C++ | 1 | 5 | 0 | 476 |
+| Rust | 22 | 59 | 1 | 400 |
 
 | Number | Title | Type | Category | Status | Go | C++ | Rust |
 |:-------|:------|:-----|:---------|:-------|:--|:--|:--|
@@ -471,6 +471,64 @@ A Hanzo Improvement Proposal (HIP) is a design document that provides informatio
 | [HIP-1525](./HIPs/hip-1525-science-ledger-api-schema-and-provenance.md) | Science Ledger API, Schema, and Cross-Org Provenance... | Standards Track | Platform | Draft | partial | - | partial |
 | [HIP-1526](./HIPs/hip-1526-clean-room-ci-dashboard-and-factory-telemetry.md) | Clean-Room Hanzo CI Dashboard and On-Demand Factory ... | Standards Track | Platform | Draft | partial | - | - |
 | [HIP-1527](./HIPs/hip-1527-managed-lab-gpu-queue-and-qualification-budget.md) | Managed Lab GPU Queue, Idle-Only Lease, and Qualific... | Standards Track | Infrastructure | Draft | partial | - | partial |
+| [HIP-1528](./HIPs/hip-1528-canonical-naming-data-topology-and-unified-pq-zap-transport.md) | Canonical Naming, One-DB-Per-Service RLS, and Unifie... | Standards Track | Core | Draft | partial | - | partial |
+| [HIP-1600](./HIPs/hip-1600-hanzo-professional-application-catalog.md) | Hanzo Professional Application Catalog & Native Rust... | Standards Track | Application | Draft | - | - | - |
+| [HIP-1601](./HIPs/hip-1601-hanzo-tables.md) | Hanzo Tables — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1602](./HIPs/hip-1602-hanzo-diagrams.md) | Hanzo Diagrams — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1603](./HIPs/hip-1603-hanzo-roadmaps.md) | Hanzo Roadmaps — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1604](./HIPs/hip-1604-hanzo-issues.md) | Hanzo Issues — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1605](./HIPs/hip-1605-hanzo-feedback.md) | Hanzo Feedback — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1606](./HIPs/hip-1606-hanzo-client-portals.md) | Hanzo Client Portals — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1607](./HIPs/hip-1607-hanzo-pixel-art.md) | Hanzo Pixel Art — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1608](./HIPs/hip-1608-hanzo-layout.md) | Hanzo Layout — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1609](./HIPs/hip-1609-hanzo-proofing.md) | Hanzo Proofing — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1610](./HIPs/hip-1610-hanzo-screen-recorder.md) | Hanzo Screen Recorder — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1611](./HIPs/hip-1611-hanzo-screenplay.md) | Hanzo Screenplay — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1612](./HIPs/hip-1612-hanzo-storyboards.md) | Hanzo Storyboards — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1613](./HIPs/hip-1613-hanzo-music-notation.md) | Hanzo Music Notation — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1614](./HIPs/hip-1614-hanzo-show-control.md) | Hanzo Show Control — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1615](./HIPs/hip-1615-hanzo-git-client.md) | Hanzo Git Client — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1616](./HIPs/hip-1616-hanzo-sql-client.md) | Hanzo SQL Client — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1617](./HIPs/hip-1617-hanzo-data-prep.md) | Hanzo Data Prep — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1618](./HIPs/hip-1618-hanzo-load-test.md) | Hanzo Load Test — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1619](./HIPs/hip-1619-hanzo-links.md) | Hanzo Links — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1620](./HIPs/hip-1620-hanzo-community.md) | Hanzo Community — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1621](./HIPs/hip-1621-hanzo-events.md) | Hanzo Events — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1622](./HIPs/hip-1622-hanzo-webinars.md) | Hanzo Webinars — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1623](./HIPs/hip-1623-hanzo-localization.md) | Hanzo Localization — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1624](./HIPs/hip-1624-hanzo-proposals.md) | Hanzo Proposals — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1625](./HIPs/hip-1625-hanzo-contracts.md) | Hanzo Contracts — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1626](./HIPs/hip-1626-hanzo-sales-coaching.md) | Hanzo Sales Coaching — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1627](./HIPs/hip-1627-hanzo-inventory.md) | Hanzo Inventory — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1628](./HIPs/hip-1628-hanzo-shipping.md) | Hanzo Shipping — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1629](./HIPs/hip-1629-hanzo-rentals.md) | Hanzo Rentals — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1630](./HIPs/hip-1630-hanzo-dispatch.md) | Hanzo Dispatch — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1631](./HIPs/hip-1631-hanzo-fleet.md) | Hanzo Fleet — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1632](./HIPs/hip-1632-hanzo-field-service.md) | Hanzo Field Service — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1633](./HIPs/hip-1633-hanzo-reservations.md) | Hanzo Reservations — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1634](./HIPs/hip-1634-hanzo-asset-tracking.md) | Hanzo Asset Tracking — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1635](./HIPs/hip-1635-hanzo-expenses.md) | Hanzo Expenses — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1636](./HIPs/hip-1636-hanzo-payroll.md) | Hanzo Payroll — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1637](./HIPs/hip-1637-hanzo-forecasting.md) | Hanzo Forecasting — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1638](./HIPs/hip-1638-hanzo-revenue-recognition.md) | Hanzo Revenue Recognition — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1639](./HIPs/hip-1639-hanzo-onboarding.md) | Hanzo Onboarding — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1640](./HIPs/hip-1640-hanzo-shifts.md) | Hanzo Shifts — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1641](./HIPs/hip-1641-hanzo-timesheets.md) | Hanzo Timesheets — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1642](./HIPs/hip-1642-hanzo-training.md) | Hanzo Training — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1643](./HIPs/hip-1643-hanzo-performance-reviews.md) | Hanzo Performance Reviews — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1644](./HIPs/hip-1644-hanzo-travel-desk.md) | Hanzo Travel Desk — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1645](./HIPs/hip-1645-hanzo-desk-booking.md) | Hanzo Desk Booking — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1646](./HIPs/hip-1646-hanzo-it-helpdesk.md) | Hanzo IT Helpdesk — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1647](./HIPs/hip-1647-hanzo-remote-desktop.md) | Hanzo Remote Desktop — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1648](./HIPs/hip-1648-hanzo-file-tools.md) | Hanzo File Tools — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1649](./HIPs/hip-1649-hanzo-usability-tests.md) | Hanzo Usability Tests — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1650](./HIPs/hip-1650-hanzo-accessibility.md) | Hanzo Accessibility — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1651](./HIPs/hip-1651-hanzo-test-plans.md) | Hanzo Test Plans — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1652](./HIPs/hip-1652-hanzo-incident-response.md) | Hanzo Incident Response — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1653](./HIPs/hip-1653-hanzo-floor-plans.md) | Hanzo Floor Plans — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1654](./HIPs/hip-1654-hanzo-product-catalog.md) | Hanzo Product Catalog — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1655](./HIPs/hip-1655-hanzo-estimating.md) | Hanzo Estimating — Application Standard | Standards Track | Application | Draft | - | - | - |
+| [HIP-1656](./HIPs/hip-1656-project-seijaku-os2-browser2-benchmark.md) | Operating Systems Index (OSI v1.0) — Project Seijaku Paired OS1/Browser1 vs. OS2/Browser2 Benchmark Standard | Standards Track | Infrastructure | Draft | - | - | - |
 
 ## HIP Process
 
@@ -713,11 +771,12 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | | Required by | |
 |:--|--:|:--|
 | [HIP-0000](./HIPs/hip-0000-hanzo-ai-architecture-framework.md) | — | Hanzo AI Architecture & Framework — the map |
-| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 148 | Identity & Access Management Standard |
+| [HIP-0026](./HIPs/hip-0026-identity-access-management-standard.md) | 149 | Identity & Access Management Standard |
+| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 141 | The Hanzo Plugin Contract |
 | [HIP-0139](./HIPs/hip-0139-capability.md) | 140 | Capability |
-| [HIP-0106](./HIPs/hip-0106-hanzo-plugin-contract.md) | 140 | The Hanzo Plugin Contract |
-| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 55 | Hanzo AI — Application Catalog and Launch Contract |
-| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 44 | Hanzo Service Conventions |
+| [HIP-1418](./HIPs/hip-1418-hanzo-ai-application-catalog.md) | 111 | Hanzo AI — Application Catalog and Launch Contract |
+| [HIP-1600](./HIPs/hip-1600-hanzo-professional-application-catalog.md) | 55 | Hanzo Professional Application Catalog & Native Rust/Go Foundation Standard |
+| [HIP-0119](./HIPs/hip-0119-hanzo-service-conventions.md) | 45 | Hanzo Service Conventions |
 
 ### Then the invariants
 
@@ -726,12 +785,12 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-0005](./HIPs/hip-0005-post-quantum-security-for-ai-infrastructure.md) | 38 | Post-Quantum Security for AI Infrastructure |
 | [HIP-0027](./HIPs/hip-0027-secrets-management-standard.md) | 30 | Secrets Management Standard |
 | [HIP-0118](./HIPs/hip-0118-superadmin-and-tenant-isolation-model.md) | 27 | SuperAdmin & Tenant Isolation Model |
-| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 22 | ZAP-Native Transport & gRPC Elimination |
+| [HIP-0120](./HIPs/hip-0120-zap-native-transport-and-grpc-elimination.md) | 23 | ZAP-Native Transport & gRPC Elimination |
 | [HIP-0001](./HIPs/hip-0001-ai-coin-hanzos-native-currency.md) | 21 | AI Coin - Hanzo Network's Native Currency |
 | [HIP-1146](./HIPs/hip-1146-sandbox-compute-primitive.md) | 21 | Sandbox — A Lease on Isolated Compute |
 | [HIP-0111](./HIPs/hip-0111-iam-authentication-standard.md) | 19 | Hanzo IAM Authentication Standard |
+| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 19 | What Is Public |
 | [HIP-1482](./HIPs/hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md) | 19 | Quasar Infrastructure HA, Fencing, Dataservice Contracts, and O11y-to-PoAI Compute Receipts |
-| [HIP-0135](./HIPs/hip-0135-what-is-public.md) | 18 | What Is Public |
 | [HIP-0129](./HIPs/hip-0129-eval-the-judgment-plane.md) | 17 | Eval — A Score Over Model Output |
 | [HIP-1332](./HIPs/hip-1332-kai-the-decision-model.md) | 16 | Kai — The Decision Model and the Decision Plane |
 | [HIP-0200](./HIPs/hip-0200-responsible-ai-principles.md) | 16 | Responsible AI Principles and Commitments |
@@ -751,6 +810,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1334](./HIPs/hip-1334-research-unified-runtime.md) | 9 | Research — The Unified Research Runtime |
 | [HIP-0024](./HIPs/hip-0024-hanzo-sovereign-l1-chain-architecture.md) | 9 | Hanzo Sovereign L1 Chain Architecture |
 | [HIP-0504](./HIPs/hip-0504-unified-design-system.md) | 9 | Unified Cross-Platform Design System |
+| [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md) | 9 | zip — The ZAP-Native Application Server Core |
 | [HIP-1489](./HIPs/hip-1489-programmable-memory-banks-hmem-and-marketplace.md) | 9 | Programmable Memory Banks (.hmem) and Decentralized Marketplace |
 | [HIP-1494](./HIPs/hip-1494-mugen-bounded-multi-timescale-evolution.md) | 9 | Mugen — Bounded Multi-Timescale Evolution, External Stage-Gate Verification, and Deterministic Rollback |
 | [HIP-1401](./HIPs/hip-1401-evolutionary-candidate-and-population-protocol.md) | 9 | Evolutionary Candidate & Population Protocol |
@@ -759,7 +819,6 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1341](./HIPs/hip-1341-hanzo-ca-post-quantum-pki-and-workload-identity.md) | 9 | Hanzo CA — Post-Quantum PKI and Zero-Trust Workload Identity |
 | [HIP-0004](./HIPs/hip-0004-llm-gateway-unified-ai-provider-interface.md) | 8 | LLM Gateway - Unified AI Provider Interface |
 | [HIP-0128](./HIPs/hip-0128-resource-surface-standard.md) | 8 | Resource Surface Standard — Generated REST over ZAP |
-| [HIP-0122](./HIPs/hip-0122-zip-zap-native-application-server.md) | 8 | zip — The ZAP-Native Application Server Core |
 | [HIP-0210](./HIPs/hip-0210-safety-evaluation-framework.md) | 8 | Safety Evaluation Framework |
 | [HIP-1493](./HIPs/hip-1493-hmem-pq-provenance-quote-gate-and-mif.md) | 8 | HMEM and .mem — Pure-PQ ML-DSA-65 Memory Provenance, Signed Recall Receipts, Verbatim Quote Gate, and MIF 1.0 Interoperability |
 | [HIP-0126](./HIPs/hip-0126-integrations-connectors-and-the-extension-runtime.md) | 8 | Integrations, Connectors & the Extension Runtime — One Registry, One Way |
@@ -773,6 +832,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1232](./HIPs/hip-1232-git-repository-hosting.md) | 7 | Git — Repository Hosting |
 | [HIP-1406](./HIPs/hip-1406-hanzo-creative-standard-library.md) | 7 | Hanzo Creative — Shared Standard Library |
 | [HIP-1504](./HIPs/hip-1504-autonomous-compute-network-architecture-and-qualification.md) | 7 | Autonomous Compute Network Architecture — Quasar Authoritative Writers, Unified ReceiptEnvelopeV1, Universal hanzod Roles, and Qualification Matrix |
+| [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | 7 | Pure Native Binary PQ ZAP and Binary WebSocket Transport |
 | [HIP-1515](./HIPs/hip-1515-hanzo-cloud-production-architecture.md) | 7 | Hanzo Cloud Production Architecture — 100% Stateless Deployment/cloud, Zero-Raft 5-Workload Quasar ZapDB, and Four-Profile Ephemeral hanzo-vm Isolation |
 | [HIP-0020](./HIPs/hip-0020-blockchain-node-standard.md) | 6 | Blockchain Node Standard |
 | [HIP-0105](./HIPs/hip-0105-in-process-extension-runtime-standard.md) | 6 | In-Process Extension Runtime Standard |
@@ -782,7 +842,7 @@ Start with the guided learning paths; they are conceptual reading sequences, not
 | [HIP-1415](./HIPs/hip-1415-generative-ui-a2ui-protocol.md) | 6 | Generative UI Protocol (A2UI 1.0) |
 | [HIP-1414](./HIPs/hip-1414-hanzo-os-runtime.md) | 6 | Hanzo OS — Reproducible Native and Web Runtime |
 | [HIP-1492](./HIPs/hip-1492-nio-deterministic-policy-guard.md) | 6 | Nio — Deterministic Fail-Closed Policy Guard and Constitutional Authority Plane |
-| [HIP-1512](./HIPs/hip-1512-pure-native-binary-pq-zap-and-binary-ws.md) | 6 | Pure Native Binary PQ ZAP and Binary WebSocket Transport |
+| [HIP-1104](./HIPs/hip-1104-base-hosted-backend.md) | 5 | Base — The Hosted Backend |
 | [HIP-0018](./HIPs/hip-0018-payment-processing-standard.md) | 5 | Payment Processing Standard |
 | [HIP-0101](./HIPs/hip-0101-hanzo-lux-bridge-protocol-integration.md) | 5 | Hanzo-Lux Bridge Protocol Integration |
 | [HIP-0144](./HIPs/hip-0144-where-state-lives.md) | 5 | Where State Lives |

@@ -36,7 +36,7 @@ Prior first-party services proliferated per-service endpoints, mixed transports 
 3. **Delivery reliability gaps:** Fire-and-forget socket writes counted receipts as submitted before server confirmation, while bounded process-local brokers dropped events under backpressure without cursor replay across pod restarts or failovers.
 4. **Polling & idle memory waste:** Long-poll loops and per-message WebSocket compression (`permessage-deflate`) inflated idle memory and connection overhead across 10K–100K concurrent clients.
 
-HIP-1501 resolves all four by unifying every first-party client and Cloud service onto a single typed binary `/v1/zap` gateway, a single `.zap` schema source of truth across Go, Rust, and TypeScript, and a multi-replica durable event bus backed by `sdk/coord`.
+HIP-1501 resolves all four by unifying every first-party client and Cloud service onto a single typed binary `/v1/zap` gateway, a single `.zap` schema source of truth across Go, Rust, and TypeScript, and a multi-replica durable event bus backed by `sdk/cluster`.
 
 ## Specification
 
@@ -64,13 +64,13 @@ Normative Client Transport Defaults:
 | **CLI** | Binary HTTP/2 streaming (`/v1/zap`) | Binary WSS (`/v1/ws`) for duplex |
 | **`hanzod`** | QUIC WebTransport (`zap.hanzo.ai/v1/zap`) | Binary WSS (`/v1/ws`) |
 | **Third-party integrations** | HTTP/2 SSE (`/v1/sse`) | HTTP |
-| **Internal services** (KV, PubSub, SQL, Datastore, HA `:9182`, Base-HA, Cloud) | Native binary ZAP (zero internal gRPC; [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)) | Native binary ZAP over Pure-PQ TLS 1.3 |
+| **Internal services** (KV, PubSub, SQL, Datastore, HA `:9999` / UDS, Base-HA, Cloud) | Native binary ZAP (zero internal gRPC; [HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md)) | Native binary ZAP over Pure-PQ TLS 1.3 |
 
 1. A dedicated WebTransport origin (`zap.hanzo.ai`) MUST be preserved where CDN proxies do not establish HTTP/3 to origin. Both `/v1/zap` and `/v1/dev/zap/<id>` share the single UDP/443 ML-KEM-1024 WebTransport listener.
 2. WebSocket servers serving `/v1/ws` MUST disable `permessage-deflate` (`EnableCompression: false`) to prevent per-connection zlib sliding-window memory blowup under broadcast fanout. `/v1/zap` MUST NOT serve a competing WebSocket alias.
 3. `/v1/sse` MUST set `Content-Type: text/event-stream; charset=utf-8`, `Cache-Control: no-cache, no-transform`, and `X-Accel-Buffering: no`, MUST emit monotonic `id: <seq>` headers on every event, and MUST replay missed events when `Last-Event-ID` or `?cursor=` is supplied.
 4. First-party clients MUST NOT perform application-level HTTP polling or long-polling against ZAP-backed services.
-5. **Single Quasar Pure-PQ ZAP coordination authority (`:9182`)**: All cluster coordination, exclusive writer leases, and monotonic fencing epochs run exclusively over Quasar Pure-PQ binary ZAP (`:9182`) with zero internal gRPC and zero redundant `etcd`, ZooKeeper, or Redis/Sentinel distributed locks ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)). The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
+5. **Single Quasar Pure-PQ ZAP coordination authority (`:9999` / UDS)**: All cluster coordination, exclusive writer leases, and monotonic fencing epochs run exclusively over Quasar Pure-PQ binary ZAP (`:9999` / UDS) with zero internal gRPC and zero redundant `etcd`, ZooKeeper, or Redis/Sentinel distributed locks ([HIP-1482](./hip-1482-quasar-infrastructure-ha-fencing-and-poai-compute-receipts.md), [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md), [HIP-1504](./hip-1504-autonomous-compute-network-architecture-and-qualification.md)). The `:2379` K3s etcd-compat shim (`hanzoai/kine`) is retained strictly until its last upstream K3s consumer migrates.
 
 ### §2 ZAP v2 Router Envelope Wire Contract
 
@@ -105,7 +105,7 @@ Canonical Method-ID Allocation Table:
 | `0x0021` | `MethodMCP` | Client → Server | `[u8 ver=1][str method][bytes params]` → host `/v1/mcp` |
 | `0x0200..0x0204` | `network.*` | Duplex | Community compute attach (`0x0200`), state (`0x0201`), task push (`0x0202`), ACK-confirmed receipt submit (`0x0203`), settle push (`0x0204`) |
 | `0x0300..0x0302` | `workflow.*` | Duplex | Science & fleet GPU worker attach (`0x0300`), ready update (`0x0301`), instant wake push (`0x0302`) |
-| `302` (`0x012E`, `:9182`) | `ZAP_MSG_KV_BIN` | Duplex | `hanzod` embedded Quasar-replicated ZapDB KV on `:9182` (`GET`/`SET`/`DEL` + native atomic `CASDEL`, `CASEXTEND`, `RATELIMIT`, `PUBLISH`), retiring separate Valkey pods ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) |
+| `302` (`0x012E`, `:9999` / UDS) | `ZAP_MSG_KV_BIN` | Duplex | `hanzod` embedded Quasar-replicated ZapDB KV on `zap://kv.zt` (`:9999` / UDS; `GET`/`SET`/`DEL` + native atomic `CASDEL`, `CASEXTEND`, `RATELIMIT`, `PUBLISH`), retiring separate Valkey pods ([HIP-1498](./hip-1498-native-hanzod-quasar-ha-and-child-engine-supervision.md), [HIP-1515](./hip-1515-hanzo-cloud-production-architecture.md)) |
 
 ### §4 Single Shared Client, Correlation IDs, and Guaranteed Delivery
 
@@ -116,15 +116,15 @@ Canonical Method-ID Allocation Table:
 
 ### §5 Multi-Replica HA Event Bus & Failover Replay
 
-1. Cloud replicas MUST attach `zapmux.Default()` to Hanzo Cloud's AES-GCM-sealed, replay-protected coordination bus (`sdk/coord`, subject `zapmux/events`) using zero-JSON binary replica frames:
+1. Cloud replicas MUST attach `zapmux.Default()` to Hanzo Cloud's AES-GCM-sealed, replay-protected cluster event bus (`sdk/cluster`, subject `zapmux/events`) using zero-JSON binary replica frames:
    `[u8 ver=1][u64 LE seq][str org][str topic][bytes payload]`.
-2. When Pod A publishes an event for `(org, topic)`, it appends the event to its tenant-isolated replay ring, pushes immediately to local subscribers, and publishes one sealed binary frame to `sdk/coord`.
+2. When Pod A publishes an event for `(org, topic)`, it appends the event to its tenant-isolated replay ring, pushes immediately to local subscribers, and publishes one sealed binary frame to `sdk/cluster`.
 3. Peer Pod B receives the frame, records the event in its local tenant replay ring (advancing its monotonic sequence watermark and deduplicating by `seq`), and pushes immediately to Pod B's matching subscribers without re-broadcasting.
 4. If a client disconnects from Pod A and reconnects to Pod B passing its last processed `cursor_seq`, Pod B deterministically replays every missed event with `ev.Seq > cursor_seq` for that tenant and topic.
 
 ### §6 Stateless Pods: KV-Backed Cold-Pod Replay & Cross-Pod `"ZPT1"` Session Tickets
 
-Production Cloud pods MUST remain **100% stateless** (zero sticky-session requirement, zero lost state across rolling deploys or autoscaling) by riding `hanzod` embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302` on `:9182` via `sdk/coord.Values("zapmux")`, retiring separate Valkey pods) and deployment master secret (`sdk/coord.Coord.DeriveKey`):
+Production Cloud pods MUST remain **100% stateless** (zero sticky-session requirement, zero lost state across rolling deploys or autoscaling) by riding `hanzod` embedded Quasar-replicated ZapDB KV (`ZAP_MSG_KV_BIN = 302` on `zap://kv.zt` `:9999` / UDS via `sdk/cluster.Values("zapmux")`, retiring separate Valkey pods) and deployment master secret (`sdk/cluster.Cluster.DeriveKey`):
 
 1. **KV-Backed Cold-Pod Replay Hydration:**
    - Every `Publish(org, topic, payload)` asynchronously persists the tenant's bounded binary event ring (`EncodeEventRingBin`, up to 256 latest events, 24 h TTL, zero JSON) under `log:<org>` in `KV_URL`.
@@ -142,7 +142,7 @@ Production Cloud pods MUST remain **100% stateless** (zero sticky-session requir
 
 - **Go Gateway, HA Bus, QUIC WebTransport & Codegen (`hanzoai/cloud`):**
   - `sdk/zapmux/zapmux.go` — `/v1/zap` dispatcher, WS (`EnableCompression: false`), HTTP/2 `POST /v1/zap`, WebTransport handler, tenant-isolated durable replay ring.
-  - `sdk/zapmux/coord.go` — multi-replica HA fanout & failover replay over `sdk/coord`.
+  - `sdk/zapmux/cluster.go` — multi-replica HA fanout & failover replay over `sdk/cluster`.
   - `apps/dev/zap.go` — unified ML-KEM-1024 QUIC WebTransport listener serving `/v1/zap` and `/v1/dev/zap/<id>`.
   - `sdk/zapmux/schema/zap.zap` & `sdk/zapmux/gen/main.go` — single canonical `.zap` schema and zero-JSON TypeScript codec generator.
   - `apps/network/zap.go` & `apps/workflow/zap.go` — zero-JSON binary handlers registered on `zapmux.Default()`.
@@ -164,7 +164,7 @@ Production Cloud pods MUST remain **100% stateless** (zero sticky-session requir
 - **Single authentication boundary:** Every `/v1/zap` session MUST validate an IAM bearer token (`MethodAuth` or first-frame `Cap`) through Cloud's identity verifier before any service method or topic subscription executes; application-scoped tokens are rejected for user ZAP sessions.
 - **Tenant isolation:** Event logs, sequence replay, and live subscriptions are strictly keyed by authenticated `org` (`org + "\x00" + topic`); cross-tenant subscription or replay is structurally impossible.
 - **Post-quantum transport:** WebTransport sessions pin TLS 1.3 key exchange to `ML-KEM-1024` / `X25519MLKEM768` per [HIP-1486](./hip-1486-post-quantum-infrastructure-quasar-ha-zapdb-and-workload-standard.md).
-- **Cross-replica integrity:** Cross-pod `sdk/coord` frames are AES-GCM sealed under the deployment master key with sender sequence/timestamp freshness checks, dropping forged or replayed frames unread.
+- **Cross-replica integrity:** Cross-pod `sdk/cluster` frames are AES-GCM sealed under the deployment master key with sender sequence/timestamp freshness checks, dropping forged or replayed frames unread.
 
 ## Backwards Compatibility & Zero Competing Layers
 

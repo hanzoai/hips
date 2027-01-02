@@ -17,6 +17,7 @@ requires: HIP-0005, HIP-0129, HIP-0311, HIP-1403, HIP-1494, HIP-1508, HIP-1518, 
 > - **Executive Leadership:** **Antje Worring** (CEO, Hanzo AI, Inc.) · **Zach Kelling** (Founding CTO, Hanzo AI, Inc.)
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Open Mathematical Primitives Evaluated:** Zoo Labs Foundation (`https://zips.zoo.ngo`, `ZIP-0903..0909`)
+> - **Verified Harness & Boundary Anchors (M0–M2):** `hanzoai/gen@97065110fa` (M2 RSI power + coupling probes) · `hanzoai/kai@6d80b091e2` (M2) · `hanzoai/engine@f83803427a` (M1) · `hanzoai/proofs@534c4ecf6b` (M0) · `hanzoai/papers@064e40a` ([*A Witness Is All You Need*](https://papers.hanzo.ai/a-witness-is-all-you-need/))
 > - **Companion Hanzo Standards:** [HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) (Satori RSI Harness & Cloud Plane) · [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (`proofs.hanzo.ai` Multi-Prover CI & Kai Acceptance Boundary) · [HIP-1520](./hip-1520-witnessed-ml-engine-and-model-runtime.md) (Witnessed ML Engine & Five-Family Model Runtime)
 
 ## Abstract
@@ -42,8 +43,8 @@ Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md
 
 | Component | Status | Exact Scope and Caveats |
 | :--- | :--- | :--- |
-| [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) statistical scoring & `hanzo-gate` infrastructure | **Shipped substrate** | Pure-Rust scoring, `weight_only` vs `adaptive_zen8` separation, and `12/12` `hanzo-gate` exist in Hanzo's Rust evaluation stack. |
-| `HornBench`, `ResidualBench` (Arms A–F + coupling probes), `LexiconBench`, `EvolutionBench` | **Draft / Partial Rust** | Suite specifications, adversarial coupling gates, and receipt schemas defined here; zero superiority claims are valid prior to signed `hanzo.satori.*` receipts on sealed holdouts. |
+| [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) statistical scoring, `n >= 12` confirmatory RSI power & coupling probes (`hanzoai/gen@97065110fa`) | **M2 Complete (verified pure-Rust harness)** | Pure-Rust exact `2^n` paired sign-flip permutation + Holm-Bonferroni (`n >= 12` confirmatory vs `n >= 5` exploratory screening), strict Enso SWE / Zen RSI-LCB / Kai separation, `weight_only` vs `adaptive_zen8` track separation, and HIP-1521 §3.2 adversarial `E(x)`-coupling probes emitting `hanzo.satori.residual_coupling_probe.v1` (`85/85` RSI + Satori tests passing). |
+| Sealed-holdout empirical runs: `HornBench`, `ResidualBench` (Arms A–F), `LexiconBench`, `EvolutionBench` | **M3–M5 OPEN (zero superiority claims)** | Pure-Rust suite harnesses and anti-cheat gates are landed; **zero empirical superiority claims are valid prior to signed `hanzo.satori.*` Science Ledger receipts on frozen sealed holdouts** across M3–M5. |
 | External `hanzoai.satori` Python SDK client | **Draft client interface** | Thin typed HTTP/ZAP client for external researchers querying `/v1/science` and submitting public evaluations; zero internal Hanzo eval/training scripts use Python. |
 
 ## Motivation
@@ -93,7 +94,12 @@ Every evaluation conforming to HIP-1521 MUST enforce five non-negotiable rules f
    - Confirmatory splits for `HornBench`, `ResidualBench`, `LexiconBench`, and `EvolutionBench` are frozen, encrypted at rest, and keyed by immutable `holdout_manifest_sha256`.
    - Holdout items MUST remain strictly unreachable by training pipelines, `gen satori` proposer operators, and public endpoints.
    - Every candidate model or training bundle evaluated on frozen holdouts MUST supply a verifiable `decontam_proof_sha256` proving zero item/n-gram/AST overlap between training corpora and the frozen holdout manifest.
-4. **Paired Statistical Reporting:** Every comparative claim MUST report sample size $n$, `coverage_pct`, `score_observed`, `score_lower_bound` (assuming missed items score 0), Wilson or paired bootstrap 95% confidence interval (`[ci95_low, ci95_high]`), and exact paired McNemar $p$-value (`mcnemar_p`) on identical item IDs.
+4. **Paired Statistical Reporting, Confirmatory Power (`n >= 12`), and Score-Family Separation (`hanzoai/gen@97065110fa`):**
+   - **Confirmatory vs. Exploratory Power Floor:** Multi-seed factorial RSI evaluations MUST declare an explicit `StudyMode`:
+     - **`StudyMode::Confirmatory` (Mandatory `n >= 12` paired seeds):** Enforces `n >= 12` distinct paired seeds so the exact two-sided paired sign-flip permutation test achieves $p_{\min}(n) = 2 / 2^n \le 2 / 4096 = 0.00048828125$, supporting Holm–Bonferroni step-down FWER control across up to `64` planned comparisons at $\alpha = 0.05$ ($64 \times 2/4096 = 0.03125 < 0.05$). Any confirmatory configuration with $n < 12$ MUST fail closed.
+     - **`StudyMode::ExploratoryScreening` (`n >= 5` paired seeds):** Strictly non-confirmatory (`confirmatory: false` with a mandatory power warning). Because $p_{\min}(5) = 2 / 2^5 = 0.0625 > 0.05$, an $n = 5$ paired-seed study cannot clear $\alpha = 0.05$ even for a single unadjusted comparison and MUST NEVER be reported as confirmatory significance.
+   - **Strict Score-Family Isolation:** **Enso SWE**, **Zen RSI-LCB**, and **Kai Decision** scores MUST be stored and compared in distinct typed result structs (`EnsoSweScore`, `ZenRsiLcbScore`, `KaiDecisionScore`) across the 5 HIP-0311 track-separated factorial arms (Arm A `weight_only` vs. Arms B–E `adaptive_zen8`) and MUST NEVER be conflated into one composite scalar.
+   - **Item-Level Paired Metrics:** Every comparative claim MUST additionally report sample size $n$, `coverage_pct`, `score_observed`, `score_lower_bound` (assuming missed items score 0), Wilson or paired bootstrap 95% confidence interval (`[ci95_low, ci95_high]`), and exact paired McNemar $p$-value (`mcnemar_p`) on identical item IDs.
 5. **Zero Score Fabrication:** Every metric cell MUST carry an explicit status (`measured | pending | pending_audit | not_applicable`). Pre-registered runs that fail, time out, or underperform baselines MUST still emit permanent Science Ledger receipts.
 
 ---
