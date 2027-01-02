@@ -8,7 +8,7 @@ on:
 
 jobs:
   lint:
-    runs-on: [light-linux]
+    runs-on: [ramfs]
     steps:
       - uses: actions/checkout@v4
 
