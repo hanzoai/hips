@@ -16,9 +16,9 @@ requires: HIP-0311, HIP-1414, HIP-1417, HIP-1521
 > - **Executive Leadership:** **Antje Worring** (CEO, Hanzo AI, Inc.) · **Zach Kelling** (Founding CTO, Hanzo AI, Inc.)
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Evaluated Repositories:**
->   - **Production Track (`os1` / `browser1`):** `hanzoai/os` (`2efcebae`, Ubuntu Base 24.04.5 + `tinyconfig` Linux `6.12.19` kernel + Nix) · `hanzoai/browser` (`5a26528`, `v0.45.4`, Rust CLI/daemon driving Blink/Chromium + Firefox BiDi + Lightpanda + `browser2`) · `hanzoai/vm` (`hanzo-vm v2.2.0`)
->   - **Project Seijaku Track (`os2` / `browser2`):** `hanzoai/os2` (`e50be3e3`, SerenityOS BSD-2-Clause fork, VirtIO microVM kernel + static-PIE `seijaku-init`) · `hanzoai/browser2` (`76e74926e`, BSD-2-Clause independent engine with `-DENABLE_HEADLESS_ONLY=ON`)
->   - **Benchmark Harness (`OSI v1.0`):** `hanzoai/bench` (`914dd83`, `v0.1.3`, zero-dep pure Rust: `os-bench`, `browser-bench`, `vm-bench` alongside `hanzo-bench` HII and `rsi-bench` RSI)
+>   - **Production Track (`os1` / `browser1`):** `hanzoai/os` (`e4b55a8f`, Ubuntu Base 24.04.5 + SOTA `tinyconfig` Linux `6.12.19` kernel + Nix) · `hanzoai/browser` (`a4165f5`, `v0.45.5`, Rust CLI/daemon auto-preferring `chrome-headless-shell` + Firefox BiDi + Lightpanda + `browser2`) · `hanzoai/vm` (`1e4b22ae`, native pure-Rust KVM/VZ/WHPX + `--guest os2` + cross-arch `--arch` `qemu`)
+>   - **Project Seijaku Track (`os2` / `browser2`):** `hanzoai/os2` (`33a2ee65`, SerenityOS BSD-2-Clause fork, ARM64 Image header + VirtIO 1.2 MMIO v2 + direct `hanzo-vm` boot) · `hanzoai/browser2` (`76e74926e`, BSD-2-Clause independent engine with `-DENABLE_HEADLESS_ONLY=ON`)
+>   - **Benchmark Harness (`OSI v1.0`):** `hanzoai/bench` (`659bf7d`, `v0.2.1`, zero-dep pure Rust, 72/72 tests: `os-bench`, `browser-bench`, `vm-bench` `V1`–`V5` alongside `hanzo-bench` HII and `rsi-bench` RSI)
 > - **Companion Standards:** [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md) · [HIP-1414](./hip-1414-hanzo-os-runtime.md) · [HIP-1417](./hip-1417-hanzo-browser.md) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md)
 
 ## Abstract
@@ -100,43 +100,51 @@ Incompatible panels MUST NOT be stitched. Negative results MUST be published ide
 | `browser2` passes **H3**, fails **H4** | Keep `browser2` as fast headless tier (`nanobrowser` / scraping / CI); keep `browser1` (Blink + Firefox) as default for auth/extension workloads. |
 | Neither beats `os1`/`browser1` | Archive empirical findings in Science Ledger; stay on `os1` (minimal Ubuntu Base + `tinyconfig` kernel) + `browser1` (minimal Blink + Firefox). |
 
-### 6. Edition 2 Measured Receipts (`dgx`, `aarch64`, `2027-01-02`)
+### 6. Edition 3 Measured Receipts (Symmetric `dgx` ARM64 × `evo` x86_64, `2027-01-02`)
 
-All raw signed receipts are published in `hanzoai/benchmarks` under `osi/editions/e2-dgx-aarch64/` and mirrored in `osi/latest.json` (`hanzoai/bench v0.1.3 @ 914dd83`):
+All 55 raw signed receipts are published in `hanzoai/benchmarks` under `osi/editions/e3-dgx-aarch64/` and `osi/editions/e3-evo-x86_64/` (`hanzoai/bench v0.2.1 @ 659bf7d`):
 
-#### 6.1 VM-Bench (`V1_cold_boot`, `n=10`, `aarch64`, identical Linux `6.12.17` kernel + initramfs for KVM arms)
+#### 6.1 VM-Bench `V1` Cold Boot (`n=10`, 2 vCPU, 512 MiB) & `V2`–`V5` (`hanzo-vm`)
 
-| Runtime | Version | Isolation Class | Median (ms) | Min / Mean / P95 (ms) | Receipt SHA-256 |
-| :--- | :--- | :--- | ---: | ---: | :--- |
-| **`hanzo-vm`** | `v2.2.0` | `hardware_kvm_microvm` | **`147.39`** | `120.99 / 148.21 / 169.80` | `e77db34aa50f473394954db6bea28210684d3eae2adcd10fd6b3f8bf9c1dcbed` |
-| `firecracker` | `v1.19.0` | `hardware_kvm_microvm` | `157.81` | `117.90 / 154.45 / 177.83` | `82ad61030f2c27be1e3704895a06ca7dcde96090cfa17d6e841f9fb629a301e2` |
-| `cloud-hypervisor` | `v55.0` | `hardware_kvm_microvm` | `258.26` | `167.45 / 320.80 / 640.94` | `27232c5c3bdf0693a75884ec354cd6749d70c805b2bb0ce739b718bc15917398` |
-| `qemu` (KVM) | `8.2.2` | `full_vmm_emulator` | `387.05` | `213.01 / 380.66 / 590.56` | `ab52c5a1f46a12fb565a10f12412668d3440bde0c41eb29745e129b8a1e7909f` |
-| `gvisor` (`runsc`) | `20261231.0` | `userspace_kernel_sandbox` | `56.99` | `24.79 / 61.39 / 118.76` | `962996185dffb70902dd5d13e25290b5af2f98708663d62a7e248f10a09d9268` |
-| `runc` | `1.1.15` | `shared_kernel_container` | `31.66` | `25.17 / 41.84 / 142.23` | `934f2bf6b3c6bb17115761dc02c0159ad249e4b83be7e33f00aca6cd363530b7` |
-| `crun` | `1.21` | `shared_kernel_container` | `5.06` | `3.16 / 6.28 / 21.19` | `786070be50d6eab7f9ffe437044e391bfb1552e5afac0a8b1e29a8bfeb460fca` |
+| Runtime | Isolation Class | `dgx` (`aarch64`) Median / P95 | `evo` (`x86_64`) Median / P95 |
+| :--- | :--- | ---: | ---: |
+| `crun` (`1.21`) | `shared_kernel_container` | `5.06 / 21.19 ms` | `5.00 / 14.76 ms` |
+| `runc` (`1.1.15`) | `shared_kernel_container` | `31.66 / 142.23 ms` | `32.64 / 40.44 ms` |
+| `gvisor` (`runsc`) | `userspace_kernel_sandbox` | `56.99 / 118.76 ms` | `212.41 / 286.90 ms` |
+| **`hanzo-vm`** (full ext4 + vsock) | **`hardware_kvm_microvm`** | **`147.39 / 169.80 ms`** (`v2.2.0`) | **`255.01 / 562.77 ms`** (`230.14 ms` w/ OS1) |
+| `firecracker` (`v1.19.0`) | `hardware_kvm_microvm` | `157.81 / 177.83 ms` | `216.08 / 227.09 ms` |
+| **`qemu_microvm`** (tuned) | `hardware_kvm_microvm` | **`191.27 / 262.42 ms`** (`2.02×` vs stock) | **`154.27 / 218.99 ms`** (`2.84×` vs stock) |
+| `cloud-hypervisor` | `hardware_kvm_microvm` | `258.26 / 640.94 ms` | `149.50 / 182.62 ms` |
+| `qemu` (stock KVM) | `full_vmm_emulator` | `387.05 / 590.56 ms` | `437.89 / 458.36 ms` |
 
-#### 6.2 Browser-Bench (`S4` Latency `n=10` + `S5` Conformance, `aarch64`, isolated `ci-bench` microVM)
+- **`V2` Storage & `virtiofs` (`hanzo-vm`)**: `dgx` `244,810` 4K rand W IOPS (`0.99 µs` p50), `111,620` 4K rand R IOPS, `virtiofs` `1,244.0 MB/s` seq R (`1e690411...`); `evo` `1,212.5 MB/s` `virtio-blk` seq R, `199,748` 4K rand W IOPS (`0.77 µs`), `virtiofs` `1,343.9 MB/s` seq R (`bda7f940...`).
+- **`V3` Net & IPC (`hanzo-vm`)**: guest loopback `4,029.1 MB/s` / `14.66 µs` RTT (`dgx`, `29a6c70d...`) and `3,972.0 MB/s` / `35.60 µs` RTT (`evo`, `e64e9eef...`); `virtio-net` HTTP `128.2 MB/s` (`dgx`) / `194.3 MB/s` (`evo`).
+- **`V4` Density (`c=8` parallel VMs, `4,096 MiB` nominal)**: `612.2 ms` wall / `319.3 MiB` RSS (`39.6 MiB`/VM, `12.8×` density) on `dgx` (`3bb96295...`); `740.6 ms` wall / `621.4 MiB` RSS (`79.9 MiB`/VM, `6.6×` density) on `evo` (`1e4f7a47...`).
+- **`V5` Checkpoint (`hanzo-vm`)**: ext4 disk `--from` restore `159.06 ms` (`dgx`, `de045087...`) and `290.80 ms` (`evo`, `f5215f1c...`); live memory snapshot creation CLI flag tracked as next `hanzo-vm` optimization.
 
-| Arm | Engine / Version | S4 Median (ms) | S4 Min / P95 (ms) | S5 Conformance (Wilson 95% CI) | S4 Receipt SHA-256 |
-| :--- | :--- | ---: | ---: | :--- | :--- |
-| **`lightpanda`** | Lightpanda `1.0.12` (`hanzo-browser` CDP) | **`142.61`** | `136.72 / 183.29` | **`8/8`** `[0.6756, 1.0000]` | `b48f5a2e886b8ce3e20b4b978550bc1f3fbaf5210f34e6a66a37d2cef193dcf3` |
-| **`browser1_headless_shell`** | Chromium Headless Shell `156.0.8078.79` (`hanzo-browser` CDP) | **`235.96`** | `171.50 / 1101.42` | **`8/8`** `[0.6756, 1.0000]` | `5ef6dad4e5e05900f78e57c628fd32a0db4aef221b23278a3a0149a00dcac84d` |
-| `webkit` | WebKitGTK `2.52.6` (pure-Rust W3C `WebKitWebDriver`) | `407.84` | `371.37 / 2610.08` | **`8/8`** `[0.6756, 1.0000]` | `ce269fdd6ad190dec66302b1aaabe6d86b331630956e69352882861ec595fc4e` |
-| `browser1` | Chromium `156.0.8078.79` (`hanzo-browser` CDP, `5a26528`) | `427.28` | `360.13 / 517.62` | **`8/8`** `[0.6756, 1.0000]` | `7821063f8fe7e81ce901770b769e9ac48fc816733cfb1580ae63caad1c580371` |
-| `browser1_firefox` | Firefox ESR `153.5.1esr` (`hanzo-browser` BiDi, `5a26528`) | `2005.77` | `1770.53 / 2195.15` | **`8/8`** `[0.6756, 1.0000]` | `4c01489d16f50e5854c95d40302d021ee27ee92eb35afb09acf10bf455a44c08` |
-| `browser2` | `hanzoai/browser2@76e74926e` (`-DENABLE_HEADLESS_ONLY=ON`) | *build target ready* | — | pending full vcpkg cold compile | `—` |
+#### 6.2 Browser-Bench (`S4` Latency `n=10` + `S5` Conformance, `dgx` × `evo`)
 
-#### 6.3 OS1 vs OS2 (`S1`–`S3`, `aarch64`)
+| Arm | `dgx` (`aarch64`) S4 Median | `evo` (`x86_64`) S4 Median | S5 (Wilson 95% CI) |
+| :--- | ---: | ---: | :--- |
+| **`lightpanda`** | **`142.61 ms`** | **`274.37 ms`** | **`8/8`** `[0.6756, 1.0000]` |
+| **`browser1_headless_shell`** | **`235.96 ms`** | **`584.85 ms`** | **`8/8`** `[0.6756, 1.0000]` |
+| **`browser1` (`v0.45.5` SOTA default)** | **`272.53 ms`** (**`2.79×`** vs `v0.45.4` `761.37 ms` paired, `edd757ea...`) | `647.53 ms` (`v0.45.4` baseline) | **`8/8`** `[0.6756, 1.0000]` |
+| `webkit` (`WebKitGTK 2.52.6`) | `407.84 ms` | `1048.29 ms` | **`8/8`** `[0.6756, 1.0000]` |
+| `browser1_firefox` (`153.5.1esr`) | `2005.77 ms` | `3097.96 ms` | **`8/8`** `[0.6756, 1.0000]` |
+| `browser2` (`hanzoai/browser2@76e74926e`) | *`-DENABLE_HEADLESS_ONLY=ON` wired* | — | pending cold vcpkg compile |
 
-| Track | Arm | Commit / Build | Measured Result | Status |
+#### 6.3 OS1 vs OS2 (`S1`–`S3`, Native `hanzo-vm` KVM vs QEMU KVM)
+
+| Arm | Host / VMM | Commit | Measured Result | Receipt SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| `S1` + `S2` + `S3` | **OS1** (`hanzoai/os`) | `2efcebae` (`tinyconfig` Linux `6.12.19`) | `Image.gz` `2.63 MiB` / `Image` `5.98 MiB` (`-35.42%` vs stock); `177.45 ms` median (`n=15` KVM, `109.38 ms` kernel-to-init; stock `6.12.17`: `142.80 ms`); Ubuntu Base 24.04.5 `minimal` `27.13 MiB` gz / `96.28 MiB` raw (`systemd` `33.33 / 118.31 MiB`); `apt-get install jq curl` PASS; `0` stock `linux-image-*` | Verified |
-| `S1` + `S2` | **OS2** (`hanzoai/os2`) | `e50be3e3` (Clang 19 + LLD `aarch64` Kernel + `8.8 KiB` `seijaku-init`) | QEMU `tcg` `865.62 ms` median (`n=10`, `819.75 ms` to `SEIJAKU_READY`, `10/10` `rc=0`, receipt `9a8882c3...`); `28.15 MiB` boot payload (`26.15 MiB` `Kernel.bin` + `2.00 MiB` ext2); `45.31 MiB` guest physical RAM (`1.23 MiB` `kmalloc`) | Verified (`tcg` accel; KVM pending) |
+| **OS1** | `dgx` `aarch64` `hanzo-vm` KVM | `hanzoai/os@e4b55a8f` | **`19.43 ms`** kernel-to-init (`4.90×` vs stock); **`103.56 ms`** median (`73.22 ms` min; `120.80 ms` vs `212.16 ms` stock under load = `-43.1%`); `5.92 MiB` `Image` / `2.58 MiB` `Image.gz`; Ubuntu 24.04.5 `minimal` `27.13 / 96.28 MiB`; `apt-get install jq curl` PASS | `db7ee0f6b26718f1efc4e62218d82a993d87f9bbf80a6adc0cfc049d5b882924` |
+| **OS1** | `evo` `x86_64` `hanzo-vm` KVM | `hanzoai/os@2efcebae` | `2.67 MiB` `bzImage` / `17.75 MiB` `vmlinux.stripped`; **`230.14 ms`** median (`n=15`, beats stock `235.18 ms`); Ubuntu 24.04.5 `amd64` `minimal` `27.91 / 74.69 MiB` | `b93ebbd9629b5cf32033dcefc5776a75a79886c01378c82b78dfcc47b512bf37` |
+| **OS2** | **`dgx` `aarch64` native `hanzo-vm` KVM (zero QEMU)** | `hanzoai/os2@33a2ee65` + `hanzoai/vm@1e4b22ae` | **`116.32 ms`** median to PID 1 (`82.82 ms` min), **`154.80 ms`** full boot->Ext2->PSCI exit (**`5.59×`** faster than QEMU `865.62 ms`), **`44.83 MiB`** RAM (`0.93 MiB` `kmalloc`), VirtIO 1.2 MMIO v2 | `273a11c45be4d75321a5c58dcd7e55b8f3001be402898c2b7aabbfa534248ad1` |
+| **OS2** | `evo` `x86_64` QEMU `10.2.1` KVM | `hanzoai/os2@653093bc` | `760.60 ms` to PID 1 / `852.37 ms` full cycle (`10/10` `KVMKVMKVM`); `18.38 MiB` payload; `45.23 MiB` RAM (`0.93 MiB` `kmalloc`) | `80403a2369220da5e758c14100b0c5f68b4ef87ca7282e693f77f77db9a4fa71` |
 
 ## Reference Implementation
 
-- Canonical three-index pure-Rust workspace (`hanzoai/bench` `v0.1.3 @ 914dd83`): **HII** (`hanzo-bench`, HIP-0311), **RSI** (`rsi-bench`, HIP-1521), and **OSI** (`os-bench` + `browser-bench` + `vm-bench`, HIP-1656); shell runner in `hanzoai/os` -> `bench/os-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python).
+- Canonical three-index pure-Rust workspace (`hanzoai/bench` `v0.2.1 @ 659bf7d`, 72/72 tests PASS): **HII** (`hanzo-bench`, HIP-0311), **RSI** (`rsi-bench`, HIP-1521), and **OSI** (`os-bench` + `browser-bench` + `vm-bench` `V1`–`V5`, HIP-1656); shell runner in `hanzoai/os` -> `bench/os-bench.sh` (pure shell/`awk`/`sha256sum`, zero Python).
 - Minimal `os1` kernel + rootfs builders: `hanzoai/os` -> `minimal/{kernel,equivs,init,build-kernel.sh,build-rootfs.sh}`.
 - Browser multi-engine driver (`chrome`, `firefox`, `browser2`, `lightpanda`, `obscura`): `hanzoai/browser` -> `cli/src/native/webdriver/driver.rs`.
 
