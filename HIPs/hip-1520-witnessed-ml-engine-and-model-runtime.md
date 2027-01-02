@@ -17,7 +17,7 @@ requires: HIP-0005, HIP-0311, HIP-0511, HIP-1332, HIP-1488, HIP-1489, HIP-1491, 
 > - **Executive Leadership:** **Antje Worring** (CEO, Hanzo AI, Inc.) · **Zach Kelling** (Founding CTO, Hanzo AI, Inc.)
 > - **Canonical Corporate Entity:** Hanzo AI, Inc. · San Francisco, CA (`https://hanzo.ai`)
 > - **Open Mathematical Primitives Consumed:** Zoo Labs Foundation (`https://zips.zoo.ngo`, `ZIP-0903..0909`)
-> - **Runtime Anchors:** `hanzoai/engine@6cb5eaf3` (`hanzo-zen8-witness`) · `hanzoai/kai@28320b01` · `hanzoai/enso@33a33499`
+> - **Runtime Anchors:** `hanzoai/engine@f83803427a` (`hanzo-zen8-witness`, M1) · `hanzoai/kai@6d80b091e2` (M2) · `hanzoai/enso@33a33499` · `hanzoai/papers@064e40a` ([*A Witness Is All You Need*](https://papers.hanzo.ai/a-witness-is-all-you-need/))
 > - **Companion Hanzo Standards:** [HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) (Satori RSI Harness & Cloud Plane) · [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) (`proofs.hanzo.ai` Multi-Prover CI & Kai Acceptance Boundary) · [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md) (Hanzo Bench Verification Suites & Satori Ledger Receipts)
 
 ## Abstract
@@ -27,8 +27,8 @@ This specification defines Hanzo's **100% pure-Rust witnessed ML framework, infe
 Strictly honoring the **Hanzo HIP vs. Zoo ZIP** architectural split ([HIP-1518](./hip-1518-satori-collective-recursive-intelligence.md) §1), HIP-1520 does not duplicate mathematical derivations — it specifies the binary formats, memory-mapped storage contracts, runtime guards, zero-VRAM adapter registries, canonical 16-bit BF16-first training & quantization regimes, and cross-family execution pipelines that consume `ZIP-0903..0909` inside Hanzo's production Rust engine (`CUDA`, `Metal`, `ROCm`, `Vulkan`, `CPU`):
 
 1. **Five-Family Primitive Consumption Matrix (§1):** Clean runtime mapping binding `ZIP-0903..0909` to Hanzo's five model families with zero duplicated math proofs and zero Python infrastructure scripts.
-2. **Zen 8 Runtime (`hanzo-zen8-witness` in `hanzoai/engine@6cb5eaf3`, §2):** `MappedWitnessedPleBank` (`PLEWIT01`, `0.0 GiB` GPU VRAM NVMe-`mmap`, FIPS 204 `ML-DSA-65`), `EpistemicBitDeltaRegistry` over frozen Shared Routed MoE (`L16..39`), millisecond `DegeneracyGate` (`hanzo-gate` runtime & release pre-flight), `HmemHornRetriever` & `HmemPushoutGuard`, bit-exact `zen7-ple2-v1 -> zen8-adaptive-v2` functor migration, and canonical 16-bit BF16-first training + `PTQ1_0` QAT distillation into `zenlm/*`.
-3. **Kai Runtime (`hanzoai/kai@28320b01`, §3):** Obstruction-aware six-verdict decision verifier and `ZIP-0906` sheaf-descent gluing runtime beneath Nio's absorbing `DENY` lattice.
+2. **Zen 8 Runtime (`hanzo-zen8-witness` in `hanzoai/engine@f83803427a`, §2):** `MappedWitnessedPleBank` (`PLEWIT01`, `0.0 GiB` GPU VRAM NVMe-`mmap`, FIPS 204 `ML-DSA-65`), real coupled `ExactFiberWitness` (`decode(E(x), w) == x`) strictly separated from `QuantizedBoundWitness`, typed `KnowledgeObject` `k = (φ, Γ, w, π, I, v, σ)` + monotonic provenance/retraction graph, `TypedTenGateCertificate`, `StrictK0Verifier`, atomic two-phase commit/rollback, `EpistemicBitDeltaRegistry` over frozen Shared Routed MoE (`L16..39`), millisecond `DegeneracyGate`, `HmemHornRetriever` & `HmemPushoutGuard`, bit-exact `zen7-ple2-v1 -> zen8-adaptive-v2` functor migration, and canonical 16-bit BF16-first training + `PTQ1_0` QAT distillation into `zenlm/*`.
+3. **Kai Runtime (`hanzoai/kai@6d80b091e2`, §3):** Hardened obstruction-aware six-verdict decision verifier with FIPS 204 `ML-DSA-65` steward & prover-CI attestations, typed 10-gate `ProofKernelReceipt`, pinned `Lean4 4.14.0` / `Z3 5.5.0`, and `ZIP-0906` sheaf-descent gluing runtime beneath Nio's absorbing `DENY` lattice.
 4. **Jin Runtime (`hanzo-jin-conformal`, §4):** Cross-modal $Cl(4,1)$ conformal latent alignment (`ZIP-0904`), non-scalarized off-shell modal residual witnesses (`ZIP-0905`), and modal 2-horn filling (`ZIP-0906`).
 5. **Sekai Runtime (`hanzo-sekai-world`, §5):** Exact $Cl(4,1)$ conformal CSG/SDF world geometry (`ZIP-0904`), off-shell state witnesses (`ZIP-0905`), and multi-agent epistemic societies (`ZIP-0908`).
 6. **Enso Runtime (`hanzoai/enso@33a33499`, §6):** `ZIP-0907` stratified symbolic handoff packets over canonical Unicode Mathematical Operators (`U+2200..=U+22FF`) and `ZIP-0909` categorical pushout branch merges with conflict obstruction certificates.
@@ -39,8 +39,8 @@ Per [HIP-0311](./hip-0311-hanzo-intelligence-index-and-rsi-benchmark-standard.md
 
 | Family / Crate | Repo Anchor | Status | Exact Scope |
 | :--- | :--- | :--- | :--- |
-| **Zen 8** (`hanzo-zen8-witness`) | `hanzoai/engine@6cb5eaf3` | **Partial / Landed Rust crate** | `PLEWIT01` NVMe-`mmap` bank, `EpistemicBitDeltaRegistry`, `DegeneracyGate`, `HmemHornRetriever`, `HmemPushoutGuard`, `zen7-ple2-v1 -> zen8-adaptive-v2` migration landed in engine crate; full Zen 8 weights gated behind `12/12` `hanzo-gate` and [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md). |
-| **Kai** (obstruction & sheaf verifier) | `hanzoai/kai@28320b01` | **Partial / Landed** | Six-verdict obstruction-aware verifier and sheaf-descent checks landed in `hanzoai/kai@28320b01`; wired behind `POST /v1/decisions` ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §5). |
+| **Zen 8** (`hanzo-zen8-witness`) | `hanzoai/engine@f83803427a` | **M1 Complete (engineering substrate)** | Coupled `ExactFiberWitness` (`decode(E(x), w) == x`), separate `QuantizedBoundWitness`, typed `KnowledgeObject` `k = (φ, Γ, w, π, I, v, σ)` + monotonic provenance/retraction graph, `TypedTenGateCertificate`, `StrictK0Verifier`, atomic two-phase commit/rollback, `PLEWIT01` NVMe-`mmap` bank, `EpistemicBitDeltaRegistry`, `DegeneracyGate`, `HmemHornRetriever`, `HmemPushoutGuard`, and `zen7-ple2-v1 -> zen8-adaptive-v2` migration (`22/22` tests, `0` clippy warnings). **M3–M5 neural Zen 8 weights, longitudinal evolution, and collective scaling remain strictly OPEN** pending `12/12` `hanzo-gate` and [HIP-1521](./hip-1521-hanzo-bench-verification-suites.md). |
+| **Kai** (obstruction & sheaf verifier) | `hanzoai/kai@6d80b091e2` | **M2 Complete (hardened boundary)** | Six-verdict obstruction-aware verifier, sheaf-descent checks, pinned `Lean4 4.14.0` / `Z3 5.5.0`, FIPS 204 `ML-DSA-65` `HumanAuthorizationToken` + signed `ProverCiAttestation` + 10-gate `ProofKernelReceipt` (`29/29` tests, `0` clippy warnings); wired behind `POST /v1/decisions` ([HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §5). M3–M5 live neural/collective gating remains strictly **OPEN**. |
 | **Enso** (stratified handoffs & pushout merges) | `hanzoai/enso@33a33499` | **Partial / Landed** | `ZIP-0907` (`U+2200..=U+22FF`) stratified packet codec and `ZIP-0909` pushout branch reconciliation landed in `hanzoai/enso@33a33499`. |
 | **Jin** (`hanzo-jin-conformal`) | `hanzoai/jin` / `hanzoai/engine` | **Draft / Staged** | Pure-Rust $Cl(4,1)$ cross-modal latent alignment, modal off-shell witnesses, and 2-horn filling runtime contract specified here. |
 | **Sekai** (`hanzo-sekai-world`) | `hanzoai/sekai` / `hanzoai/engine` | **Draft / Staged** | Exact conformal CSG/SDF world engine, state witness rollback, and multi-agent epistemic society runtime contract specified here. |
@@ -68,15 +68,15 @@ Every Hanzo model family ([HIP-0511](./hip-0511-model-families.md)) consumes a w
 
 | Model Family | Role ([HIP-0511](./hip-0511-model-families.md)) | Rust Runtime Module / Repo | Consumed `ZIP` Primitives | Core Runtime Guarantee |
 | :--- | :--- | :--- | :--- | :--- |
-| **Zen 8** | Generates & adapts | `hanzo-zen8-witness` (`hanzoai/engine@6cb5eaf3`) | `ZIP-0905`, `ZIP-0906`, `ZIP-0908`, `ZIP-0909` | `0.0 GiB` VRAM signed `PLEWIT01` banks, 1-bit `BitDelta` over frozen `L16..39`, millisecond `DegeneracyGate`, bit-exact `zen7 -> zen8` migration |
-| **Kai** | Decides & gates | `hanzoai/kai@28320b01` | `ZIP-0906`, `ZIP-0903` | Six-verdict obstruction-aware decision verifier & sheaf-descent gluing beneath Nio `DENY` |
+| **Zen 8** | Generates & adapts | `hanzo-zen8-witness` (`hanzoai/engine@f83803427a`) | `ZIP-0905`, `ZIP-0906`, `ZIP-0908`, `ZIP-0909` | Coupled `ExactFiberWitness` + `QuantizedBoundWitness`, typed `KnowledgeObject`, `StrictK0Verifier`, atomic two-phase commit/rollback, `0.0 GiB` VRAM signed `PLEWIT01` banks, 1-bit `BitDelta` over frozen `L16..39`, millisecond `DegeneracyGate`, bit-exact `zen7 -> zen8` migration |
+| **Kai** | Decides & gates | `hanzoai/kai@6d80b091e2` | `ZIP-0906`, `ZIP-0903` | Hardened six-verdict obstruction-aware verifier (`ML-DSA-65` steward/CI attestations + 10-gate receipt + `Lean4 4.14.0`/`Z3 5.5.0` pins) & sheaf-descent gluing beneath Nio `DENY` |
 | **Jin** | Predicts & perceives | `hanzo-jin-conformal` | `ZIP-0904`, `ZIP-0905`, `ZIP-0906` | Cross-modal $Cl(4,1)$ conformal latent alignment, off-shell modal residuals, modal 2-horn filling |
 | **Sekai** | Models the world | `hanzo-sekai-world` | `ZIP-0904`, `ZIP-0905`, `ZIP-0908` | Exact conformal CSG/SDF world geometry, off-shell state rollback witnesses, multi-agent epistemic societies |
 | **Enso** | Routes & coordinates | `hanzoai/enso@33a33499` | `ZIP-0907`, `ZIP-0909` | Stratified symbolic handoff packets (`U+2200..=U+22FF`) & categorical pushout branch merges |
 
 ---
 
-### 2. Zen 8 Runtime (`hanzo-zen8-witness` in `hanzoai/engine@6cb5eaf3`)
+### 2. Zen 8 Runtime (`hanzo-zen8-witness` in `hanzoai/engine@f83803427a`)
 
 #### 2.1 `MappedWitnessedPleBank` (`PLEWIT01` Binary Format — `0.0 GiB` VRAM)
 
@@ -136,9 +136,9 @@ All Zen 6, Zen 7, and Zen 8 training, QAT, quantization, and publication pipelin
 
 ---
 
-### 3. Kai Runtime (`hanzoai/kai@28320b01`) — Obstruction-Aware Verifier & Sheaf-Descent Gluing
+### 3. Kai Runtime (`hanzoai/kai@6d80b091e2`) — Obstruction-Aware Verifier & Sheaf-Descent Gluing
 
-The pure-Rust Kai inference and decision runtime ([HIP-1332](./hip-1332-kai-the-decision-model.md), `hanzoai/kai@28320b01`) implements two runtime extensions behind `POST /v1/decisions`:
+The pure-Rust Kai inference and decision runtime ([HIP-1332](./hip-1332-kai-the-decision-model.md), `hanzoai/kai@6d80b091e2`) implements two runtime extensions behind `POST /v1/decisions`:
 
 1. **Obstruction-Aware 6-Verdict Decision Pipeline:** Ingests deterministic pre-verification envelopes (`hanzo.science.math_receipt.v1`, `hanzo.satori.*`, `ML-DSA-65` signatures, and `OBS-01..08` obstruction tags) and emits calibrated decisions constrained to the six epistemic verdicts of [HIP-1519](./hip-1519-proofs-workspace-and-federated-witness-assembly.md) §5 beneath Nio's absorbing `DENY` lattice ([HIP-1492](./hip-1492-nio-deterministic-policy-guard.md)).
 2. **Runtime Sheaf-Descent Gluing Check (`ZIP-0906`):** Before approving multi-chart evidence aggregation or cross-agent consensus decisions, Kai's deterministic gluing module validates pairwise overlap compatibility and triple-overlap cocycle coherence across submitted evidence shards, failing closed to `Contradicted` (`OBS-04`/`OBS-05`) or `Unverified` (`OBS-06`) when local evidence cannot coherently glue.
